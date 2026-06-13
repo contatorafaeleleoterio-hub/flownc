@@ -1,18 +1,17 @@
 """Modal de Publicação — barra de progresso + gravação real (mockup v4).
 
 `QDialog` que NÃO pode ser fechado durante a publicação. Mostra a barra de
-progresso (Backup → Gravação → Conferência SHA-256), grava de verdade cada
-programa marcado e, ao concluir, exibe a tela de resultado ("Publicado ✓",
-caminho do backup, "Ver no Histórico" / "OK — novo lote").
+progresso (Gravação → Conferência SHA-256), grava de verdade cada programa
+marcado e, ao concluir, exibe a tela de resultado ("Publicado ✓",
+"Ver no Histórico" / "OK — novo lote").
 
-Gravação segura (o original nunca se perde): copia o original para uma pasta de
-backup versionada por data/hora e grava in-place via `core.inplace_save`
-(atômico + conferência SHA-256). Em caso de falha, o backup é preservado e o erro
-é exibido — nunca silenciado.
+Gravação segura (sem backup, por decisão de produto): grava in-place via
+`core.inplace_save` de forma atômica (arquivo temporário + troca) com conferência
+dupla SHA-256 — nenhum arquivo fica parcial/corrompido. Em caso de falha, o erro é
+exibido — nunca silenciado.
 """
 from __future__ import annotations
 
-import shutil
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -31,7 +30,7 @@ from PySide6.QtWidgets import (
 
 from core.file_handler import read_file
 from core.inplace_save import salvar_no_lugar
-from ui.lote_scan import ScanLote, aplicar_edicoes
+from ui.lote_scan import ScanLote, aplicar_edicoes_no_programa
 from ui.components.compositor_v4 import Edicao
 
 
@@ -45,7 +44,6 @@ class PublicacaoEntrada:
     programas: int
     trocas: int
     blocos: int
-    backup: str
 
 
 class PublicacaoModal(QDialog):
@@ -59,7 +57,6 @@ class PublicacaoModal(QDialog):
         scan: ScanLote,
         edicoes: list[Edicao],
         paths: list[Path],
-        backup_dir: str,
         config: str,
         parent: QWidget | None = None,
     ) -> None:
@@ -71,7 +68,6 @@ class PublicacaoModal(QDialog):
         self._scan = scan
         self._edicoes = edicoes
         self._paths = paths
-        self._backup_dir = backup_dir
         self._config = config
         self._entrada: PublicacaoEntrada | None = None
         self._publicando = True
@@ -95,7 +91,7 @@ class PublicacaoModal(QDialog):
         root.addWidget(self._body, stretch=1)
 
         self._etapa = QLabel(
-            "Backup dos originais → grava na pasta original → conferência SHA-256…")
+            "Gravando na pasta original → conferência SHA-256…")
         self._etapa.setObjectName("PubStep")
         self._etapa.setWordWrap(True)
         self._blay.addWidget(self._etapa)
@@ -121,26 +117,22 @@ class PublicacaoModal(QDialog):
         try:
             entrada, erros = self._publicar()
         except Exception as exc:  # noqa: BLE001 — falha nunca silenciada
-            self._mostrar_erro(str(exc), None)
+            self._mostrar_erro(str(exc))
             return
         self._publicando = False
         if erros or entrada is None:
-            backup = entrada.backup if entrada else None
-            self._mostrar_erro("\n".join(erros) or "Falha desconhecida", backup)
+            self._mostrar_erro("\n".join(erros) or "Falha desconhecida")
             return
         self._entrada = entrada
         self._mostrar_sucesso(entrada)
 
     def _publicar(self) -> tuple[PublicacaoEntrada | None, list[str]]:
-        """Grava de verdade: backup versionado + gravação in-place conferida."""
+        """Grava de verdade: gravação in-place atômica + conferência SHA-256."""
         erros: list[str] = []
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        backup_folder = Path(self._backup_dir) / f"_backup_orig_{timestamp}"
         tot_swap = 0
         tot_ins = 0
         gravados = 0
 
-        backup_criado = False
         for path in self._paths:
             try:
                 texto, info = read_file(path)
@@ -148,20 +140,13 @@ class PublicacaoModal(QDialog):
                 erros.append(f"{path.name}: não foi possível ler ({exc})")
                 continue
             editor_text = texto.replace("\r\n", "\n").replace("\r", "\n")
-            final, n_swap, n_ins = aplicar_edicoes(editor_text, self._edicoes)
+            final, n_swap, n_ins = aplicar_edicoes_no_programa(
+                editor_text, self._edicoes, path.name)
             tot_swap += n_swap
             tot_ins += n_ins
             if final == editor_text:
                 continue  # nada mudou neste programa
-            # 1) backup do original
-            try:
-                backup_folder.mkdir(parents=True, exist_ok=True)
-                backup_criado = True
-                shutil.copy2(path, backup_folder / path.name)
-            except OSError as exc:
-                erros.append(f"{path.name}: falha no backup ({exc})")
-                continue
-            # 2) gravação in-place (atômica + SHA-256)
+            # gravação in-place (atômica + SHA-256; nunca deixa arquivo parcial)
             out = final if info.eol == "\n" else final.replace("\n", info.eol)
             res = salvar_no_lugar(path, out, info)
             if res.ok:
@@ -170,7 +155,6 @@ class PublicacaoModal(QDialog):
                 erros.append(f"{path.name}: {res.mensagem}")
 
         quando = datetime.now().strftime("%d/%m %H:%M")
-        backup_str = f"{backup_folder}\\" if backup_criado else "(nenhum arquivo alterado)"
         entrada = PublicacaoEntrada(
             quando=quando,
             config=self._config,
@@ -178,7 +162,6 @@ class PublicacaoModal(QDialog):
             programas=gravados,
             trocas=tot_swap,
             blocos=self._scan.programas_com_bloco,
-            backup=backup_str,
         )
         return entrada, erros
 
@@ -210,17 +193,11 @@ class PublicacaoModal(QDialog):
         resumo = QLabel(
             f"{self._facts(entrada.trocas, entrada.blocos)} — gravado em "
             f"{entrada.programas} programa{'s' if entrada.programas != 1 else ''} · "
-            "originais no backup · conferência dupla OK")
+            "conferência dupla OK")
         resumo.setObjectName("PubStep")
         resumo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         resumo.setWordWrap(True)
         self._blay.addWidget(resumo)
-        cam = QLabel(f"backup: {entrada.backup}")
-        cam.setObjectName("PubMono")
-        cam.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        cam.setWordWrap(True)
-        cam.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self._blay.addWidget(cam)
 
         acoes = QHBoxLayout()
         acoes.addStretch(1)
@@ -237,7 +214,7 @@ class PublicacaoModal(QDialog):
         cont.setLayout(acoes)
         self._blay.addWidget(cont)
 
-    def _mostrar_erro(self, mensagem: str, backup: str | None) -> None:
+    def _mostrar_erro(self, mensagem: str) -> None:
         self._publicando = False
         self._head.setText("Falha na publicação")
         self._limpar_corpo()
@@ -249,11 +226,6 @@ class PublicacaoModal(QDialog):
         msg.setObjectName("PubStep")
         msg.setWordWrap(True)
         self._blay.addWidget(msg)
-        if backup:
-            cam = QLabel(f"Backup já criado e preservado: {backup}")
-            cam.setObjectName("PubMono")
-            cam.setWordWrap(True)
-            self._blay.addWidget(cam)
         acoes = QHBoxLayout()
         acoes.addStretch(1)
         btn = QPushButton("Fechar")

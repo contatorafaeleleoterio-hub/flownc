@@ -23,8 +23,6 @@ from PySide6.QtWidgets import (
 
 import app_paths
 from core.library_store import CodeEntry, LibraryError, load_library
-from core.models import Preset, Rule
-from core.preset_store import PresetError, load_preset, save_preset
 from core.settings_store import AppSettings, load_settings
 from ui import theme
 from ui.components import RailWidget, TopBar
@@ -52,8 +50,6 @@ class MainWindow(QMainWindow):
         # Estado carregado do disco (usado pelas telas a partir dos Blocos 3+).
         self._library: list[CodeEntry] = []
         self._settings: AppSettings = AppSettings()
-        self._preset_paths: dict[str, str] = {}
-        self._backup_dir: str = "D:\\CNC\\backup\\"
         self._historico_entries: list[PublicacaoEntrada] = []
 
         self._build_ui()
@@ -114,9 +110,6 @@ class MainWindow(QMainWindow):
 
     def _connect_signals(self) -> None:
         self._rail.tela_mudou.connect(self._ir_para_tela)
-        self._top.receita_alterada.connect(self._on_receita_alterada)
-        self._top.salvar_receita_solicitado.connect(self._on_salvar_receita)
-        self._top.backup_clicado.connect(self._on_trocar_backup)
         self._lote.conferir_solicitado.connect(self._on_conferir)
         self._lote.abrir_arquivo.connect(self._on_abrir_no_editor)
         self._lote.program_list.programas_alterados.connect(self._sync_editor_programs)
@@ -143,7 +136,7 @@ class MainWindow(QMainWindow):
         self._editor_screen.set_library(self._library)
         if self._library:
             pares = [(e.find, e.label) for e in self._library]
-            self._lote.compositor.set_biblioteca(pares)
+            self._lote.set_biblioteca(pares)
         self._lote.compositor.set_modelos(self._codigos.get_modelos())
 
     def _on_biblioteca_alterada(self, entries: list[CodeEntry]) -> None:
@@ -154,30 +147,31 @@ class MainWindow(QMainWindow):
     # ============ Conferência → Publicação (Blocos 5 e 6) ============
     def _on_conferir(self) -> None:
         edicoes = self._lote.get_edicoes()
-        marcados = self._lote.program_list.get_marcados()
-        if not edicoes or not marcados:
+        if not edicoes:
             return
-        programas = programas_texto(marcados)
-        modal = ConferenciaModal(edicoes, programas, self._backup_dir, self)
-        modal.trocar_backup_solicitado.connect(
-            lambda m=modal: self._on_trocar_backup_modal(m))
+        # União dos programas de todas as edições (cada edição tem seu escopo).
+        nome_para_path: dict[str, Path] = {}
+        for ed in edicoes:
+            for s in ed.programas:
+                p = Path(s)
+                nome_para_path[p.name] = p
+        if not nome_para_path:
+            return
+        paths = list(nome_para_path.values())
+        programas = programas_texto(paths)
+        modal = ConferenciaModal(edicoes, programas, self)
         modal.publicar_confirmado.connect(
-            lambda scan, m=modal: self._on_publicar(scan, m, edicoes, marcados))
+            lambda scan, m=modal: self._on_publicar(scan, m, edicoes, paths))
         modal.exec()
 
     def _on_publicar(self, scan: ScanLote, conf: ConferenciaModal,
                      edicoes: list[Edicao], marcados: list[Path]) -> None:
         conf.accept()
         pub = PublicacaoModal(
-            scan, edicoes, marcados, self._backup_dir,
-            self._top.cb_receita.currentText() or "sem configuração", self)
+            scan, edicoes, marcados, self._lote.config_nome(), self)
         pub.ver_historico.connect(self._on_publicado_ver_historico)
         pub.novo_lote.connect(self._on_publicado_novo_lote)
         pub.exec()
-
-    def _on_trocar_backup_modal(self, modal: ConferenciaModal) -> None:
-        if self._escolher_backup():
-            modal.atualizar_backup(self._backup_dir)
 
     def _registrar_historico(self, entrada: PublicacaoEntrada) -> None:
         self._historico_entries.insert(0, entrada)
@@ -204,70 +198,6 @@ class MainWindow(QMainWindow):
         if self._stack.currentIndex() == TELA_EDITOR:
             self._editor_screen.abrir(Path(caminho))
 
-    # ============ topo (receita/backup — Bloco 11) ============
-    def _on_receita_alterada(self, nome: str) -> None:
-        """Carregar a receita selecionada (Bloco 11.1)."""
-        from PySide6.QtWidgets import QMessageBox
-        caminho = self._preset_paths.get(nome)
-        if not caminho:
-            return
-        try:
-            preset = load_preset(Path(caminho))
-        except PresetError:
-            return
-        edicoes = [
-            Edicao(tipo="swap", origem=r.find, destino=r.replace, remover=r.replace == "")
-            for r in preset.global_rules
-        ]
-        if self._lote.tem_edicoes():
-            resp = QMessageBox.question(
-                self,
-                "Carregar configuração",
-                f"Carregar “{nome}” substitui o lote de edições atual. Continuar?",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            )
-            if resp != QMessageBox.StandardButton.Yes:
-                return
-        self._lote.set_edicoes(edicoes)
-
-    def _on_salvar_receita(self) -> None:
-        """Salvar o lote atual como receita (Bloco 11.2)."""
-        from PySide6.QtWidgets import QInputDialog
-        nome, ok = QInputDialog.getText(
-            self, "Salvar lote atual como…", "Nome da configuração:")
-        nome = nome.strip()
-        if not ok or not nome:
-            return
-        rules = [
-            Rule(id=f"r{i + 1}", find=ed.origem, replace=ed.destino)
-            for i, ed in enumerate(self._lote.get_edicoes())
-            if ed.tipo == "swap"
-        ]
-        preset = Preset(machine=nome, global_rules=rules)
-        pdir = app_paths.presets_dir()
-        try:
-            pdir.mkdir(parents=True, exist_ok=True)
-            save_preset(preset, pdir / f"{nome}.json")
-        except (PresetError, OSError):
-            return
-        self._preset_paths[nome] = str(pdir / f"{nome}.json")
-        self._top.set_receitas(list(self._preset_paths.keys()))
-
-    def _escolher_backup(self) -> bool:
-        """Abre QFileDialog para escolher a pasta de backup; atualiza chip e estado."""
-        from PySide6.QtWidgets import QFileDialog
-        pasta = QFileDialog.getExistingDirectory(
-            self, "Escolher pasta de backup", self._backup_dir)
-        if pasta:
-            self._backup_dir = pasta if pasta.endswith(("\\", "/")) else pasta + "\\"
-            self._top.set_backup_path(self._backup_dir)
-            return True
-        return False
-
-    def _on_trocar_backup(self) -> None:
-        """Trocar a pasta de backup (Bloco 11.3)."""
-        self._escolher_backup()
-
     # ============ carga de estado (defensiva) ============
     def _load_state(self) -> None:
         try:
@@ -280,13 +210,3 @@ class MainWindow(QMainWindow):
             self._settings = load_settings(app_paths.settings_path())
         except OSError:
             self._settings = AppSettings()
-        backup_dir = self._settings.backup_dir or self._settings.output_dir
-        if backup_dir:
-            self._backup_dir = backup_dir if backup_dir.endswith(("\\", "/")) \
-                else backup_dir + "\\"
-            self._top.set_backup_path(self._backup_dir)
-
-        pdir = app_paths.presets_dir()
-        files = sorted(pdir.glob("*.json")) if pdir.is_dir() else []
-        self._preset_paths = {f.stem: str(f) for f in files}
-        self._top.set_receitas(list(self._preset_paths.keys()))

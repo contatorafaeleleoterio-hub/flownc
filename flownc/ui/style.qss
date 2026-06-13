@@ -1297,6 +1297,56 @@ QPushButton#RcActDel:hover {
     font-weight: 600;
 }
 
+/* Seta entre os dropdowns inline de troca (origem → destino) */
+#RArrow {
+    font-family: ${FONT_MONO};
+    font-size: 15px;
+    font-weight: 700;
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+/* Controle "N programas ▾" na ponta direita do cartão */
+QPushButton#RcProg {
+    padding: 4px 10px;
+    background-color: ${COLOR_INTERACTIVE_BG};
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_INTERACTIVE};
+}
+
+QPushButton#RcProg:hover {
+    background-color: ${COLOR_ACCENT_BG};
+}
+
+QPushButton#RcProg[warn="true"] {
+    background-color: ${COLOR_WARNING_BG};
+    color: ${COLOR_WARNING};
+}
+
+/* Popup de programas da edição (linha por programa + ✕/desfazer) */
+#ProgPopName {
+    font-family: ${FONT_MONO};
+    font-size: 13px;
+    color: ${COLOR_INTERACTIVE};
+    padding: 2px 4px;
+}
+
+QPushButton#ProgPopX {
+    padding: 0px 8px;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_DANGER};
+}
+
+QPushButton#ProgPopX:hover {
+    background-color: ${COLOR_DANGER_BG};
+}
+
 #LoteFacts {
     color: ${COLOR_TEXT_SECONDARY};
     font-size: 12px;

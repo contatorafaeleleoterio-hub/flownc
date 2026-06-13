@@ -1,24 +1,20 @@
 """Tela Histórico (mockup v4): uma linha por publicação, mais recente no topo.
 
-Cada linha mostra quando, o resumo (edições · trocas/bloco · programas), o caminho
-do backup e a configuração usada, com o botão "↩ Restaurar originais". O estado
-vazio orienta o operador. A restauração real (copiar os originais de volta) é da
-Fase 3 — aqui a ação confirma e registra a intenção.
+Cada linha mostra quando, o resumo (edições · trocas/bloco · programas) e a
+configuração usada. É um registro cronológico das publicações — sem backup nem
+restauração (o backup foi removido do app; a cópia-mestre fica na programação).
 """
 from __future__ import annotations
 
-from pathlib import Path
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt
 
 from ui.icons import icon_pixmap
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
-    QMessageBox,
-    QPushButton,
     QScrollArea,
     QVBoxLayout,
     QWidget,
@@ -39,8 +35,6 @@ def _facts(trocas: int, blocos: int) -> str:
 
 class HistoricoScreen(QWidget):
     """Tela-lugar 'Histórico' (índice 3 do QStackedWidget)."""
-
-    restaurar_solicitado = Signal(object)  # PublicacaoEntrada
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -85,7 +79,7 @@ class HistoricoScreen(QWidget):
         t1.setObjectName("EmptyT1")
         t1.setAlignment(Qt.AlignmentFlag.AlignCenter)
         t2 = QLabel(
-            "Cada “Publicar” aparece aqui, com o backup dos originais e a opção de restaurar.")
+            "Cada “Publicar” aparece aqui, com data, resumo e a configuração usada.")
         t2.setObjectName("EmptyT2")
         t2.setAlignment(Qt.AlignmentFlag.AlignCenter)
         t2.setWordWrap(True)
@@ -127,7 +121,7 @@ class HistoricoScreen(QWidget):
         prog_pl = "s" if entrada.programas != 1 else ""
         facts = QLabel(
             f"{entrada.edicoes} edição{plural} · {_facts(entrada.trocas, entrada.blocos)} "
-            f"em {entrada.programas} programa{prog_pl} · backup {entrada.backup}")
+            f"em {entrada.programas} programa{prog_pl}")
         facts.setObjectName("HistFacts")
         facts.setWordWrap(True)
         lay.addWidget(facts, stretch=1)
@@ -135,38 +129,7 @@ class HistoricoScreen(QWidget):
         cfg = QLabel(entrada.config)
         cfg.setObjectName("HistCfg")
         lay.addWidget(cfg)
-
-        btn = QPushButton("Restaurar originais")
-        btn.setObjectName("GhostBtnV4")
-        btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        existe = self._backup_existe(entrada.backup)
-        btn.setEnabled(existe)
-        if not existe:
-            btn.setToolTip("Backup não encontrado nesta pasta")
-        btn.clicked.connect(lambda _=False, e=entrada: self._on_restaurar(e))
-        lay.addWidget(btn)
         return row
-
-    @staticmethod
-    def _backup_existe(backup: str) -> bool:
-        caminho = backup.rstrip("\\/")
-        if not caminho or caminho.startswith("("):
-            return False
-        try:
-            return Path(caminho).is_dir()
-        except OSError:
-            return False
-
-    def _on_restaurar(self, entrada: PublicacaoEntrada) -> None:
-        resp = QMessageBox.question(
-            self,
-            "Restaurar originais",
-            f"Restaurar os originais da publicação de {entrada.quando}?\n\n"
-            f"Backup: {entrada.backup}",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-        if resp == QMessageBox.StandardButton.Yes:
-            self.restaurar_solicitado.emit(entrada)
 
     def _refresh(self) -> None:
         tem = bool(self._entries)

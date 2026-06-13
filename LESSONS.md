@@ -1,5 +1,8 @@
 # Lessons — FlowNC
 
+## 2026-06-13 — Remover uma feature: mapear o que depende dela antes
+Ao tirar o backup "totalmente" (decisão do Mestre: redundante na oficina), o alvo óbvio era o controle na tela Lote — mas o backup sustentava também a **cópia de originais na publicação** e o **"↩ Restaurar originais" do Histórico**. Antes de prometer "remover X", `grep -i x` em todo o código e listar o que cai junto; surfacing do efeito colateral (perder o "desfazer publicação") na proposta, não no meio do apply. A garantia anti-corrupção (escrita atômica + SHA-256 do `inplace_save`) é **independente** do backup e permaneceu — separar "segurança contra corrupção" de "cópia para desfazer" evita remover demais.
+
 ## 2026-06-13 — `openspec archive` é estrito e NÃO é atômico
 Arquivar uma change com specs-delta exige que as specs casem 100% com a main, senão aborta — e em alguns casos **deixa pasta parcial** em `openspec/specs/` (limpar antes de repetir). Checklist quando recusar: (1) toda spec (delta e main) precisa de `# titulo` + `## Purpose` + `## Requirements`; requisitos fora da seção `## Requirements` ficam invisíveis. (2) `## MODIFIED Requirements` só aceita header **idêntico** a um já existente na main — requisito novo vai em `## ADDED Requirements`; para "renomear", use o nome antigo no header (o corpo atualiza). (3) `## REMOVED Requirements` precisa do header existir na main. Rodar `openspec archive <nome> --yes` e ir corrigindo o que ele aponta, um erro por vez. Alternativa rápida só p/ doc/infra: `--skip-specs`.
 

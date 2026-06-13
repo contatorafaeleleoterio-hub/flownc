@@ -200,6 +200,12 @@ class ProgramListV4(QWidget):
         self._btn_all.setCursor(Qt.CursorShape.PointingHandCursor)
         self._btn_all.clicked.connect(self._toggle_all)
         phead.addWidget(self._btn_all)
+        self._btn_clear = QPushButton("Desmarcar selecionados")
+        self._btn_clear.setObjectName("GhostBtnV4")
+        self._btn_clear.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_clear.setToolTip("Limpa a marcação atual (para escolher outros programas)")
+        self._btn_clear.clicked.connect(self.desmarcar_todos)
+        phead.addWidget(self._btn_clear)
         btn_add = QPushButton("+ Adicionar programa(s)…")
         btn_add.setObjectName("GhostBtnV4")
         btn_add.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -359,6 +365,7 @@ class ProgramListV4(QWidget):
         todos = total > 0 and marcados == total
         self._btn_all.setText("Desmarcar todos" if todos else "Marcar todos")
         self._btn_all.setEnabled(total > 0)
+        self._btn_clear.setEnabled(marcados > 0)
 
     def _abrir_dialogo(self) -> None:
         arquivos, _ = QFileDialog.getOpenFileNames(

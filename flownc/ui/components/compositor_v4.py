@@ -70,9 +70,13 @@ class Edicao:
     modo: str = "code"  # "code" | "line"
     codigo: str = ""
     linha: int = 1
+    # escopo: programas que recebem esta edição (caminhos, snapshot ao adicionar).
+    # Tupla (não lista) para manter o dataclass frozen/hashável; vazio = compat
+    # com o comportamento antigo (aplica a todos os programas da varredura).
+    programas: tuple[str, ...] = ()
 
     def duplicada(self) -> "Edicao":
-        """Cópia completa (⧉) — preserva o tipo e todos os campos."""
+        """Cópia completa (⧉) — preserva o tipo, o escopo e todos os campos."""
         return replace(self)
 
 
@@ -455,6 +459,7 @@ class CompositorV4(QWidget):
     def set_marcados(self, paths: list[Path]) -> None:
         """Programas marcados (a prévia usa o primeiro que recebe o bloco)."""
         self._marcados = list(paths)
+        self._refresh_add()
         self._atualizar_previa()
 
     def set_modelos(self, modelos: list[tuple[str, str, str]]) -> None:
@@ -527,26 +532,33 @@ class CompositorV4(QWidget):
         return self.rad_line.isChecked() or bool(self.drop_ancora.value())
 
     def _refresh_add(self) -> None:
+        tem_prog = len(self._marcados) >= 1
         if self.tabs.currentIndex() == 0:
-            ok = self._swap_ok()
-            if ok:
-                dica = "Adicionar esta edição ao lote"
-            elif not self.drop_origem.value():
+            campos = self._swap_ok()
+            if not campos and not self.drop_origem.value():
                 dica = "Escolha o código de origem"
-            else:
+            elif not campos:
                 dica = "Escolha o destino — ou × Remover para apagar o código"
-        else:
-            ok = self._ins_ok()
-            if ok:
-                dica = "Adicionar esta edição ao lote"
-            elif not self.ins_texto.toPlainText().strip():
-                dica = "Digite o bloco a inserir"
             else:
+                dica = ""
+        else:
+            campos = self._ins_ok()
+            if not campos and not self.ins_texto.toPlainText().strip():
+                dica = "Digite o bloco a inserir"
+            elif not campos:
                 dica = "Escolha o código de referência"
+            else:
+                dica = ""
+        ok = campos and tem_prog
+        if campos and not tem_prog:
+            dica = "Marque ao menos 1 programa"
+        elif ok:
+            dica = "Adicionar esta edição ao lote"
         self.btn_add.setEnabled(ok)
         self.btn_add.setToolTip(dica)
 
     def _montar_edicao(self) -> Edicao | None:
+        programas = tuple(str(p) for p in self._marcados)
         if self.tabs.currentIndex() == 0:
             if not self._swap_ok():
                 return None
@@ -555,6 +567,7 @@ class CompositorV4(QWidget):
                 origem=self.drop_origem.value(),
                 destino=self.drop_destino.value(),
                 remover=self.drop_destino.is_remove(),
+                programas=programas,
             )
         if not self._ins_ok():
             return None
@@ -564,6 +577,7 @@ class CompositorV4(QWidget):
             modo="line" if self.rad_line.isChecked() else "code",
             codigo=self.drop_ancora.value(),
             linha=self.ins_linha.value(),
+            programas=programas,
         )
 
     def _emit_add(self) -> None:

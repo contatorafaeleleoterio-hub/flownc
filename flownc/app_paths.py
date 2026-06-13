@@ -30,6 +30,11 @@ def presets_dir() -> Path:
     return base_dir() / "data" / "presets"
 
 
+def configs_dir() -> Path:
+    """Configuracoes de lote (edicoes nomeadas), compartilhadas na instalacao."""
+    return base_dir() / "data" / "configs"
+
+
 def library_path() -> Path:
     return base_dir() / "data" / "library.json"
 

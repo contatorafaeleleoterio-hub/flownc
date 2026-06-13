@@ -79,6 +79,17 @@ def icon_pixmap(kind: str, size: int, color: str) -> QPixmap:
         p.setBrush(c)
         p.setPen(Qt.PenStyle.NoPen)
         p.drawEllipse(QRectF(s * 0.22, s * 0.22, s * 0.56, s * 0.56))
+    elif kind == "flowmark":  # marca FlowNC: 3 linhas decrescentes (ideia de "flow")
+        # Traço mais grosso e cantos redondos; larguras 100/70/45% da faixa útil,
+        # alinhadas à direita, espaçamento vertical uniforme.
+        fpen = QPen(c, max(2.0, size / 7))
+        fpen.setCapStyle(Qt.PenCapStyle.RoundCap)
+        p.setPen(fpen)
+        x_dir = s * 0.84
+        largura = s * 0.68
+        for i, frac in enumerate((1.0, 0.70, 0.45)):
+            y = s * 0.28 + i * s * 0.22
+            p.drawLine(QPointF(x_dir - largura * frac, y), QPointF(x_dir, y))
     elif kind == "warn":  # triângulo de atenção com "!"
         poly = QPolygonF([
             QPointF(s * 0.50, s * 0.14), QPointF(s * 0.88, s * 0.82),

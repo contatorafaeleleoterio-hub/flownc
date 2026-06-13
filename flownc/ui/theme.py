@@ -158,6 +158,8 @@ COLOR_RAIL = "#2B3A4A"
 COLOR_TOP = "#2B3A4A"
 COLOR_RAIL_TEXT = "#B9C6D6"
 COLOR_RAIL_FOOT = "#5E748B"
+# Azul da marca FlowNC (símbolo "flow" no topo do rail) — lê bem no fundo escuro.
+COLOR_BRAND = "#5AA9E6"
 COLOR_TOP_BORDER_SOFT = "#4A6076"
 COLOR_TOP_BTN_TEXT = "#D7E0EA"
 

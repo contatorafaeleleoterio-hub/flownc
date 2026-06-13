@@ -1,19 +1,26 @@
 # Handoff — FlowNC — 2026-06-13
-Status: **Fase 2 aprovada (64/64)**. Docs alinhados ao v4 e change arquivada. Repo no GitHub atualizado.
+
+Status: Fase 2 (port v4) — evolução da tela Lote concluída; 1 change aguardando arquivamento.
+
 Feito nesta sessão:
-- Documentação alinhada ao **mockup v4** (estava no v2): PRD, DECISOES, PRODUTO, README,
-  CONTEXTO-IA (§13 estado atual), CHANGELOG; nota de v4 em RESPONSIVIDADE/PALETA; corrigido
-  link quebrado README→CONTEXTO-IA.md.
-- Change OpenSpec `plano-execucao-mockup-v4` **arquivada** (archive/2026-06-13-...); as 12 specs
-  v4 sincronizadas para `openspec/specs/` (8 novas + 4 atualizadas). Tive que consertar as
-  delta-specs (ADDED vs MODIFIED, `## Purpose`/`## Requirements`) — ver LESSONS.
-- Commit feito e **push enviado** para github.com/contatorafaeleleoterio-hub/flownc
-  (3 commits parados + commit desta sessão). Local == origin/master.
-Onde parou: tudo salvo no GitHub; documentação coerente com o v4.
-Próximo passo: rodar revisões dos docs de negócio no Fable 5; depois execução técnica
-  (Stripe, code signing, instalador, licença). Avaliar propor Fase 3 (ligar backend a telas).
+- Pipeline de refino do PLAN.md finalizado (status: pronto).
+- Implementadas e ARQUIVADAS 4 changes: `lote-edicoes-por-programa` (programas por edição,
+  cartão com dropdowns inline + "N programas" com desfazer, conferência por escopo),
+  `lote-configuracoes-salvas` (config_store, salvar/abrir na tela Lote, "Aplicar aos marcados",
+  topo sem seletor), `backup-antes-de-executar` (backup saiu do topo → controle na tela Lote)
+  e `marca-flow-no-rail` (ícone `flowmark` azul no topo do rail).
+- Implementada a change `remover-backup` (reversão a pedido do Mestre): backup removido de ponta a
+  ponta (Lote, Conferência, Publicação, Histórico) e do main_window; `PublicacaoEntrada` sem campo
+  `backup`; gravação segue atômica + SHA-256. 186 testes verdes, ruff/mypy ok (6 erros pré-existentes).
+
+Onde parou: `remover-backup` com 12/13 tarefas; falta só o smoke manual (6.3) e o arquivamento.
+
+Próximo passo: confirmar o smoke da `remover-backup` e rodar `openspec archive remover-backup`.
+
 Blockers: nenhum.
-Resíduo menor: `layout-principal` ainda tem o requisito "HeaderBar" (v2) não tocado pela delta;
-  o topo do v4 já está em `topo-global-configuracao`. Limpar quando conveniente.
-Arquivos tocados: docs/*, openspec/specs/*, openspec/changes/archive/*, HANDOFF.md, LESSONS.md.
+
+Arquivos tocados: flownc/ui/screens/lote_screen.py, main_window.py, components/{top_bar,rail,
+program_list_v4,compositor_v4}.py, modals/{conferencia,publicacao}_modal.py, screens/historico_screen.py,
+icons.py, theme.py, style.qss, app_paths.py, core/config_store.py, tests/test_ui_smoke.py.
+
 Retomar com: "continuar"

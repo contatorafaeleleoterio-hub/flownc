@@ -7,21 +7,28 @@ Conferência liga no CTA pelo sinal `conferir_solicitado` (Bloco 5).
 """
 from __future__ import annotations
 
+from dataclasses import replace
+from pathlib import Path
+
 from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QCloseEvent, QIcon
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
+    QMenu,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QVBoxLayout,
     QWidget,
 )
 
+from core import config_store
 from ui import theme
 from ui.icons import icon_pixmap
-from ui.components.compositor_v4 import CompositorV4, Edicao
+from ui.components.compositor_v4 import CompositorV4, Edicao, LibDropdown
 from ui.components.program_list_v4 import ProgramListV4
 
 
@@ -73,50 +80,184 @@ class _CtaButton(QFrame):
         super().mousePressEvent(event)
 
 
+class _ProgramasPopup(QFrame):
+    """Popup com os programas de uma edição — ✕ risca/restaura (desfazer).
+
+    A remoção só é efetivada ao fechar: `confirmado` carrega os programas que
+    sobraram (os riscados não desfeitos saem do conjunto da edição).
+    """
+
+    confirmado = Signal(tuple)  # programas restantes (caminhos como string)
+
+    def __init__(self, programas: tuple[str, ...], parent: QWidget | None = None) -> None:
+        super().__init__(parent, Qt.WindowType.Popup)
+        self.setObjectName("LibPop")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self._programas = list(programas)
+        self._riscados: set[int] = set()
+        self._labels: list[QLabel] = []
+
+        play = QVBoxLayout(self)
+        play.setContentsMargins(8, 8, 8, 8)
+        play.setSpacing(8)
+        n = len(self._programas)
+        cab = QLabel(f"{n} programa{'s' if n != 1 else ''} nesta edição")
+        cab.setObjectName("LibHint")
+        play.addWidget(cab)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        host = QWidget()
+        lst = QVBoxLayout(host)
+        lst.setContentsMargins(0, 0, 0, 0)
+        lst.setSpacing(2)
+        for i, prog in enumerate(self._programas):
+            row = QHBoxLayout()
+            row.setSpacing(8)
+            nome = QLabel(Path(prog).name)
+            nome.setObjectName("ProgPopName")
+            self._labels.append(nome)
+            row.addWidget(nome, stretch=1)
+            btn = QPushButton("×")
+            btn.setObjectName("ProgPopX")
+            btn.setFixedHeight(24)
+            btn.setMinimumWidth(72)
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn.setToolTip("Remover desta edição")
+            btn.clicked.connect(lambda _=False, idx=i, b=btn: self._toggle(idx, b))
+            row.addWidget(btn)
+            wrap = QWidget()
+            wrap.setLayout(row)
+            lst.addWidget(wrap)
+        lst.addStretch(1)
+        scroll.setWidget(host)
+        play.addWidget(scroll)
+
+        self.setFixedWidth(260)
+        self.setMaximumHeight(280)
+
+    def _toggle(self, idx: int, btn: QPushButton) -> None:
+        lbl = self._labels[idx]
+        fonte = lbl.font()
+        if idx in self._riscados:
+            self._riscados.discard(idx)
+            fonte.setStrikeOut(False)
+            btn.setText("×")
+            btn.setToolTip("Remover desta edição")
+        else:
+            self._riscados.add(idx)
+            fonte.setStrikeOut(True)
+            btn.setText("desfazer")
+            btn.setToolTip("Manter na edição")
+        lbl.setFont(fonte)
+
+    def restantes(self) -> tuple[str, ...]:
+        return tuple(
+            p for i, p in enumerate(self._programas) if i not in self._riscados)
+
+    def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802
+        self.confirmado.emit(self.restantes())
+        super().closeEvent(event)
+
+
 class _EdicaoCard(QFrame):
-    """Cartão numerado de uma edição do lote (✎ editar, ⧉ duplicar, ✕ excluir)."""
+    """Cartão numerado de uma edição do lote.
+
+    Troca (`swap`): origem e destino são dropdowns editáveis inline; emite
+    `origem_alterada`/`destino_alterada`. Bloco (`ins`): resumo textual + ✎ que
+    volta ao compositor. Os dois mostram **"N programas"** (abre o popup com
+    desfazer, emite `programas_alterados`), ⧉ duplicar e ✕ excluir.
+    """
 
     editar = Signal()
     duplicar = Signal()
     excluir = Signal()
+    origem_alterada = Signal(str)
+    destino_alterada = Signal(str, bool)  # (codigo, remover)
+    programas_alterados = Signal(tuple)   # programas restantes
 
     def __init__(
-        self, indice: int, ed: Edicao, conflito: bool, parent: QWidget | None = None
+        self,
+        indice: int,
+        ed: Edicao,
+        conflito: bool,
+        biblioteca: list[tuple[str, str]] | None = None,
+        frequentes: list[str] | None = None,
+        parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self.setObjectName("RCard")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        self.setProperty("warn", conflito)
+        self._ed = ed
+        sem_prog = len(ed.programas) == 0
+        self.setProperty("warn", conflito or sem_prog)
 
         lay = QVBoxLayout(self)
         lay.setContentsMargins(12, 8, 12, 8)
         lay.setSpacing(8)
 
         linha = QHBoxLayout()
-        linha.setSpacing(12)
+        linha.setSpacing(8)
         idx = QLabel(f"{indice + 1:02d}")
         idx.setObjectName("RIdx")
         linha.addWidget(idx)
 
-        formula = QLabel(self._formula(ed))
-        formula.setObjectName("RFormula")
-        formula.setTextFormat(Qt.TextFormat.RichText)
-        linha.addWidget(formula, stretch=1)
+        if ed.tipo == "swap":
+            self.drop_o = LibDropdown(big=False)
+            self.drop_o.setFixedWidth(128)
+            if biblioteca is not None:
+                self.drop_o.set_biblioteca(biblioteca, frequentes)
+            self.drop_o.set_value(ed.origem)
+            self.drop_o.alterado.connect(
+                lambda: self.origem_alterada.emit(self.drop_o.value()))
+            linha.addWidget(self.drop_o)
+            seta = QLabel("→")
+            seta.setObjectName("RArrow")
+            linha.addWidget(seta)
+            self.drop_d = LibDropdown(big=False, com_remover=True)
+            self.drop_d.setFixedWidth(128)
+            if biblioteca is not None:
+                self.drop_d.set_biblioteca(biblioteca, frequentes)
+            self.drop_d.set_value(ed.destino, remover=ed.remover)
+            self.drop_d.alterado.connect(
+                lambda: self.destino_alterada.emit(
+                    self.drop_d.value(), self.drop_d.is_remove()))
+            linha.addWidget(self.drop_d)
+            linha.addStretch(1)
+        else:
+            formula = QLabel(self._formula(ed))
+            formula.setObjectName("RFormula")
+            formula.setTextFormat(Qt.TextFormat.RichText)
+            linha.addWidget(formula, stretch=1)
+            btn_ed = QPushButton()
+            btn_ed.setObjectName("RcAct")
+            btn_ed.setIcon(QIcon(icon_pixmap("pencil", 16, theme.COLOR_TEXT_SECONDARY)))
+            btn_ed.setFixedSize(32, 32)
+            btn_ed.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn_ed.setToolTip("Editar (volta ao compositor)")
+            btn_ed.clicked.connect(self.editar.emit)
+            linha.addWidget(btn_ed)
 
-        # Editar/duplicar usam ícones desenhados (a fonte da UI não tem ✎/⧉);
-        # excluir usa "×" (latin-1, presente em qualquer fonte).
-        for icone, dica, sinal in (
-            ("pencil", "Editar (volta ao compositor)", self.editar),
-            ("copy", "Duplicar", self.duplicar),
-        ):
-            btn = QPushButton()
-            btn.setObjectName("RcAct")
-            btn.setIcon(QIcon(icon_pixmap(icone, 16, theme.COLOR_TEXT_SECONDARY)))
-            btn.setFixedSize(32, 32)
-            btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn.setToolTip(dica)
-            btn.clicked.connect(sinal.emit)
-            linha.addWidget(btn)
+        # "N programas ▾" — abre o popup de programas da edição.
+        n = len(ed.programas)
+        self._btn_prog = QPushButton(f"{n} programa{'s' if n != 1 else ''}  ▾")
+        self._btn_prog.setObjectName("RcProg")
+        self._btn_prog.setProperty("warn", sem_prog)
+        self._btn_prog.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_prog.setToolTip("Ver/editar os programas desta edição")
+        self._btn_prog.clicked.connect(self._abrir_programas)
+        linha.addWidget(self._btn_prog)
+
+        # Duplicar (ícone) + excluir ("×" latin-1, presente em qualquer fonte).
+        btn_dup = QPushButton()
+        btn_dup.setObjectName("RcAct")
+        btn_dup.setIcon(QIcon(icon_pixmap("copy", 16, theme.COLOR_TEXT_SECONDARY)))
+        btn_dup.setFixedSize(32, 32)
+        btn_dup.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_dup.setToolTip("Duplicar")
+        btn_dup.clicked.connect(self.duplicar.emit)
+        linha.addWidget(btn_dup)
         btn_x = QPushButton("×")
         btn_x.setObjectName("RcActDel")
         btn_x.setFixedSize(32, 32)
@@ -126,12 +267,24 @@ class _EdicaoCard(QFrame):
         linha.addWidget(btn_x)
         lay.addLayout(linha)
 
-        if conflito:
+        if sem_prog:
+            aviso = QLabel(
+                "Sem programas — adicione programas (em “+ programas”) ou remova esta edição.")
+            aviso.setObjectName("RcConflict")
+            lay.addWidget(aviso)
+        elif conflito:
             aviso = QLabel(
                 f"Conflito: <b>{ed.origem}</b> é alterado por mais de uma edição.")
             aviso.setObjectName("RcConflict")
             aviso.setTextFormat(Qt.TextFormat.RichText)
             lay.addWidget(aviso)
+
+    def _abrir_programas(self) -> None:
+        pop = _ProgramasPopup(self._ed.programas, self)
+        pop.confirmado.connect(self.programas_alterados.emit)
+        canto = self._btn_prog.mapToGlobal(self._btn_prog.rect().bottomLeft())
+        pop.move(canto.x() - 130, canto.y() + 4)
+        pop.show()
 
     @staticmethod
     def _formula(ed: Edicao) -> str:
@@ -175,6 +328,9 @@ class LoteScreen(QWidget):
         self.setObjectName("LoteScreen")
         self._edicoes: list[Edicao] = []
         self._cards: list[_EdicaoCard] = []
+        self._biblioteca: list[tuple[str, str]] | None = None
+        self._frequentes: list[str] | None = None
+        self._config_nome: str = "sem configuração"
 
         lay = QHBoxLayout(self)
         lay.setContentsMargins(16, 16, 16, 16)
@@ -211,6 +367,18 @@ class LoteScreen(QWidget):
         self._chip.setProperty("estado", "mut")
         phead.addWidget(self._chip)
         phead.addStretch(1)
+        self._btn_abrir = QPushButton("Abrir configuração")
+        self._btn_abrir.setObjectName("GhostBtnV4")
+        self._btn_abrir.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_abrir.setToolTip("Carregar um conjunto de edições salvo")
+        self._btn_abrir.clicked.connect(self._on_abrir_config)
+        phead.addWidget(self._btn_abrir)
+        self._btn_salvar = QPushButton("Salvar configuração")
+        self._btn_salvar.setObjectName("GhostBtnV4")
+        self._btn_salvar.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_salvar.setToolTip("Salvar as edições atuais com um nome (sem os programas)")
+        self._btn_salvar.clicked.connect(self._on_salvar_config)
+        phead.addWidget(self._btn_salvar)
         rlay.addLayout(phead)
 
         # Compositor com abas
@@ -233,7 +401,13 @@ class LoteScreen(QWidget):
         self._empty = self._build_empty()
         rlay.addWidget(self._empty, stretch=1)
 
-        # Rodapé: facts + CTA
+        # Rodapé: "Aplicar aos marcados" + facts + CTA
+        self._btn_aplicar = QPushButton("Aplicar aos marcados")
+        self._btn_aplicar.setObjectName("GhostBtnV4")
+        self._btn_aplicar.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_aplicar.clicked.connect(self._on_aplicar_marcados)
+        rlay.addWidget(self._btn_aplicar)
+
         self._facts = QLabel()
         self._facts.setObjectName("LoteFacts")
         rlay.addWidget(self._facts)
@@ -270,6 +444,16 @@ class LoteScreen(QWidget):
         return box
 
     # ============ API pública (Blocos 5/6 usam) ============
+    def set_biblioteca(
+        self, biblioteca: list[tuple[str, str]], frequentes: list[str] | None = None
+    ) -> None:
+        """Biblioteca real (código, descrição) para o compositor e os dropdowns
+        inline dos cartões de troca."""
+        self._biblioteca = list(biblioteca)
+        self._frequentes = list(frequentes) if frequentes is not None else None
+        self.compositor.set_biblioteca(biblioteca, frequentes)
+        self._render_lote()
+
     def get_edicoes(self) -> list[Edicao]:
         return list(self._edicoes)
 
@@ -284,6 +468,93 @@ class LoteScreen(QWidget):
 
     def tem_edicoes(self) -> bool:
         return bool(self._edicoes)
+
+    def config_nome(self) -> str:
+        """Nome da configuração ativa (rótulo da publicação no Histórico)."""
+        return self._config_nome
+
+    # ============ configurações salvas (salvar/abrir) ============
+    def _on_salvar_config(self) -> None:
+        if not self._edicoes:
+            QMessageBox.information(
+                self, "Salvar configuração", "Monte ao menos 1 edição antes de salvar.")
+            return
+        nome, ok = QInputDialog.getText(
+            self, "Salvar configuração", "Nome da configuração:")
+        nome = nome.strip()
+        if not ok or not nome:
+            return
+        if config_store.config_exists(nome):
+            resp = QMessageBox.question(
+                self,
+                "Sobrescrever?",
+                f"Já existe a configuração “{nome}”. Sobrescrever?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if resp != QMessageBox.StandardButton.Yes:
+                return
+        try:
+            config_store.save_config(nome, self._edicoes)
+        except config_store.ConfigError as exc:
+            QMessageBox.warning(self, "Nome inválido", str(exc))
+            return
+        self._config_nome = nome
+
+    def _on_abrir_config(self) -> None:
+        nomes = config_store.list_configs()
+        if not nomes:
+            QMessageBox.information(
+                self, "Abrir configuração", "Nenhuma configuração salva ainda.")
+            return
+        menu = QMenu(self)
+        for nome in nomes:
+            menu.addAction(nome, lambda n=nome: self._carregar_config(n))
+        menu.exec(self._btn_abrir.mapToGlobal(self._btn_abrir.rect().bottomLeft()))
+
+    def _carregar_config(self, nome: str) -> None:
+        try:
+            edicoes = config_store.load_config(nome)
+        except config_store.ConfigError as exc:
+            QMessageBox.warning(self, "Configuração inválida", str(exc))
+            return
+        if self._edicoes:
+            resp = QMessageBox.question(
+                self,
+                "Abrir configuração",
+                f"Carregar “{nome}” substitui o lote de edições atual. Continuar?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if resp != QMessageBox.StandardButton.Yes:
+                return
+        self._config_nome = nome
+        self.set_edicoes(edicoes)
+
+    # ============ aplicar aos marcados ============
+    def _on_aplicar_marcados(self) -> None:
+        marcados = tuple(str(p) for p in self.program_list.get_marcados())
+        if not marcados:
+            return
+        mudou = False
+        for i, ed in enumerate(self._edicoes):
+            if not ed.programas:
+                self._edicoes[i] = replace(ed, programas=marcados)
+                mudou = True
+        if mudou:
+            self._render_lote()
+
+    def _refresh_aplicar(self) -> None:
+        sem_prog = any(not ed.programas for ed in self._edicoes)
+        marcados = len(self.program_list.get_marcados())
+        self._btn_aplicar.setEnabled(sem_prog and marcados > 0)
+        if not self._edicoes:
+            dica = "Carregue ou monte edições primeiro"
+        elif not sem_prog:
+            dica = "Todas as edições já têm programas"
+        elif marcados == 0:
+            dica = "Marque ao menos 1 programa"
+        else:
+            dica = "Atribui os programas marcados às edições que estão sem programas"
+        self._btn_aplicar.setToolTip(dica)
 
     # ============ lote de edições ============
     def _conflitos_por_origem(self) -> dict[str, int]:
@@ -310,6 +581,23 @@ class LoteScreen(QWidget):
         self._render_lote()
         self.compositor.carregar_edicao(ed)
 
+    def _on_origem(self, i: int, code: str) -> None:
+        if 0 <= i < len(self._edicoes) and self._edicoes[i].origem != code:
+            self._edicoes[i] = replace(self._edicoes[i], origem=code)
+            self._render_lote()
+
+    def _on_destino(self, i: int, code: str, remover: bool) -> None:
+        if 0 <= i < len(self._edicoes):
+            ed = self._edicoes[i]
+            if ed.destino != code or ed.remover != remover:
+                self._edicoes[i] = replace(ed, destino=code, remover=remover)
+                self._render_lote()
+
+    def _on_programas(self, i: int, programas: tuple[str, ...]) -> None:
+        if 0 <= i < len(self._edicoes) and self._edicoes[i].programas != programas:
+            self._edicoes[i] = replace(self._edicoes[i], programas=tuple(programas))
+            self._render_lote()
+
     def _render_lote(self, flash: bool = False) -> None:
         for card in self._cards:
             card.setParent(None)
@@ -319,10 +607,16 @@ class LoteScreen(QWidget):
         origem = self._conflitos_por_origem()
         for i, ed in enumerate(self._edicoes):
             conflito = ed.tipo == "swap" and origem.get(ed.origem, 0) > 1
-            card = _EdicaoCard(i, ed, conflito)
+            card = _EdicaoCard(
+                i, ed, conflito, self._biblioteca, self._frequentes)
             card.editar.connect(lambda i=i: self._on_editar(i))
             card.duplicar.connect(lambda i=i: self._on_duplicar(i))
             card.excluir.connect(lambda i=i: self._on_excluir(i))
+            card.origem_alterada.connect(lambda code, i=i: self._on_origem(i, code))
+            card.destino_alterada.connect(
+                lambda code, rem, i=i: self._on_destino(i, code, rem))
+            card.programas_alterados.connect(
+                lambda progs, i=i: self._on_programas(i, progs))
             self._lista_lay.insertWidget(self._lista_lay.count() - 1, card)
             self._cards.append(card)
 
@@ -336,6 +630,7 @@ class LoteScreen(QWidget):
 
         self._update_chip()
         self._refresh_cta()
+        self._refresh_aplicar()
 
     def _update_chip(self) -> None:
         if not self._edicoes:
@@ -358,19 +653,25 @@ class LoteScreen(QWidget):
     def _on_selecao_alterada(self) -> None:
         self.compositor.set_marcados(self.program_list.get_marcados())
         self._refresh_cta()
+        self._refresh_aplicar()
 
     def _refresh_cta(self) -> None:
         n = len(self._edicoes)
-        p = len(self.program_list.get_marcados())
+        total = sum(len(ed.programas) for ed in self._edicoes)
         ed_txt = "1 edição" if n == 1 else f"{n} edições"
-        pr_txt = "1 programa marcado" if p == 1 else f"{p} programas marcados"
+        pr_txt = (
+            "1 programa no total" if total == 1
+            else f"{total} programas no total")
         self._facts.setText(f"{ed_txt} · {pr_txt}")
 
-        habilita = n > 0 and p > 0
+        sem_prog = [i for i, ed in enumerate(self._edicoes) if not ed.programas]
+        habilita = n > 0 and not sem_prog
         self._cta.setEnabled(habilita)
         if n == 0:
             self._cta.setToolTip("Adicione ao menos 1 edição ao lote")
-        elif p == 0:
-            self._cta.setToolTip("Marque ao menos 1 programa")
+        elif sem_prog:
+            self._cta.setToolTip(
+                f"A edição {sem_prog[0] + 1:02d} está sem programas — "
+                "abra “programas” no cartão e desfaça as remoções, ou exclua a edição")
         else:
-            self._cta.setToolTip("Varre os programas marcados e mostra a conferência")
+            self._cta.setToolTip("Varre os programas de cada edição e mostra a conferência")

@@ -147,6 +147,12 @@ empacotamento**, nunca o layout aprovado. Será proposta como uma ou mais change
 > `[CRÍTICO]` = não pode avançar com falha: **parar, reportar ao Mestre e só seguir após resolver.**
 > Regra geral de parada segura: nenhum `git commit` enquanto pytest/mypy/ruff da mudança não
 > estiverem verdes; em qualquer falha não prevista, parar e reportar em vez de improvisar.
+>
+> **Verificar antes de avançar:** o `_Concluído quando:_` de cada passo é também o **teste de
+> sucesso** — só passar ao próximo passo depois de confirmá-lo (rodar/abrir e observar, não supor).
+> Num passo `[CRÍTICO]`, se o critério não bate, **não improvisar nem seguir**: aplicar o `↳ Se
+> falhar:`, e se ainda assim não resolver, parar e reportar ao Mestre. Num passo cosmético/secundário,
+> aplicar o fallback, anotar o pendente e seguir — sem travar o bloco por um detalhe visual.
 
 ### Gate 0 — Quadro limpo ✅ (2026-06-12)
 
@@ -190,12 +196,22 @@ empacotamento**, nunca o layout aprovado. Será proposta como uma ou mais change
    backup._
    ↳ Se falhar: componente isolado; se o combo/chip não montar, entregar o mínimo (logo + combo) e
    anotar o resto.
-2.5 **Criar** o pacote `flownc/ui/screens/` (com `__init__.py`) e os 4 stubs de tela — _Concluído
-   quando: `flownc/ui/screens/__init__.py` existe e `lote_screen.py` (classe `LoteScreen`),
-   `editor_screen.py` (`EditorScreen`), `codigos_screen.py` (`CodigosScreen`) e `historico_screen.py`
-   (`HistoricoScreen`) existem, cada um com a classe nomeada herdando de `QWidget`._
-   ↳ Se falhar: trivial; cada stub é uma classe `QWidget` com um `QLabel` de título. Atenção: sem o
-   `__init__.py` os imports do maestro falham.
+2.5a **Criar** o pacote `flownc/ui/screens/` — _Concluído quando: `flownc/ui/screens/__init__.py`
+   existe e `import flownc.ui.screens` não levanta erro._
+   ↳ Se falhar: trivial; o `__init__.py` pode ser um arquivo vazio. Sem ele os imports do maestro
+   falham.
+2.5b **Criar** o stub `lote_screen.py` — _Concluído quando: o arquivo existe com a classe
+   `LoteScreen(QWidget)` exibindo um `QLabel` de título._
+   ↳ Se falhar: trivial; classe `QWidget` com um `QLabel`.
+2.5c **Criar** o stub `editor_screen.py` — _Concluído quando: o arquivo existe com a classe
+   `EditorScreen(QWidget)` exibindo um `QLabel` de título._
+   ↳ Se falhar: trivial; classe `QWidget` com um `QLabel`.
+2.5d **Criar** o stub `codigos_screen.py` — _Concluído quando: o arquivo existe com a classe
+   `CodigosScreen(QWidget)` exibindo um `QLabel` de título._
+   ↳ Se falhar: trivial; classe `QWidget` com um `QLabel`.
+2.5e **Criar** o stub `historico_screen.py` — _Concluído quando: o arquivo existe com a classe
+   `HistoricoScreen(QWidget)` exibindo um `QLabel` de título._
+   ↳ Se falhar: trivial; classe `QWidget` com um `QLabel`.
 2.6 **[CRÍTICO] Reestruturar** `flownc/ui/main_window.py` para topo + (rail + `QStackedWidget`),
    inserindo as telas na ordem fixa **índice 0 = Lote, 1 = Editor, 2 = Códigos, 3 = Histórico**
    (mesma ordem dos botões do rail) — _Concluído quando: não há mais `QSplitter` raiz e o app abre
@@ -244,6 +260,9 @@ empacotamento**, nunca o layout aprovado. Será proposta como uma ou mais change
    ↳ Se falhar: começar com uma aba funcional e adicionar a segunda depois.
 4.2 **Montar** a aba "Trocar código" com dois dropdowns pesquisáveis — _Concluído quando: os dois
    `QComboBox` abrem com busca + seção "★ Frequentes" e mostram só o código (descrição no tooltip)._
+   (Na Fase 2, "★ Frequentes" é uma **seção fixa de exemplo** no topo da lista — alguns códigos
+   escritos direto no código da UI; o cálculo real de "mais usados" a partir do histórico é da
+   Fase 3, não desta etapa.)
    ↳ Se falhar (dropdown pesquisável difícil): usar `QComboBox` editável simples como meio-termo e
    anotar "★ Frequentes"/tooltip como ajuste.
 4.3 **Adicionar** a opção "✕ Remover (sem código)" no dropdown de destino — _Concluído quando:
@@ -275,9 +294,12 @@ empacotamento**, nunca o layout aprovado. Será proposta como uma ou mais change
 
 ### Bloco 5 — Modal Conferência
 
-5.1 **Criar** o pacote `flownc/ui/modals/` (com `__init__.py`) e `conferencia_modal.py` (`QDialog`
-   bloqueante) — _Concluído quando: `flownc/ui/modals/__init__.py` existe e o modal abre exibindo
-   faixa de total, avisos, cartões por edição, linha de backup e rodapé fixo._
+5.1a **Criar** o pacote `flownc/ui/modals/` — _Concluído quando: `flownc/ui/modals/__init__.py`
+   existe e `import flownc.ui.modals` não levanta erro._
+   ↳ Se falhar: trivial; o `__init__.py` pode ser um arquivo vazio.
+5.1b **Criar** `conferencia_modal.py` como `QDialog` bloqueante — _Concluído quando: o modal abre
+   (modal/`exec()`) exibindo faixa de total, avisos, cartões por edição, linha de backup e rodapé
+   fixo._
    ↳ Se falhar: modal novo isolado; montar as seções de cima pra baixo (faixa → avisos → cartões →
    backup → rodapé), validando uma de cada vez.
 5.2 **Preencher** o modal com dados de exemplo — _Concluído quando: a faixa mostra um total e os
@@ -372,6 +394,9 @@ empacotamento**, nunca o layout aprovado. Será proposta como uma ou mais change
    `label`=descrição, `replace`="").
 9.3 **Marcar** com a tag "bloco" os códigos com bloco e expô-los como modelos — _Concluído quando:
    códigos com bloco mostram a tag e aparecem como chips nos inseridores de bloco._
+   ("Modelo" = um código da biblioteca cujo campo de bloco (texto a inserir) não está vazio; os
+   "chips de modelos" são esses códigos exibidos como botões nas abas "➕ Inserir bloco" (4.5) e no
+   inseridor de bloco do Editor (8.7), que ao clicar preenchem a textarea com o bloco.)
    ↳ Se falhar: o campo bloco é opcional; entregar código+descrição primeiro e o bloco depois.
 
 ### Bloco 10 — Tela Histórico
@@ -407,6 +432,9 @@ empacotamento**, nunca o layout aprovado. Será proposta como uma ou mais change
 ### Bloco 12 — Verificação da Fase 2
 
 12.1 **[CRÍTICO] Rodar** o pytest — _Concluído quando: zero regressões frente ao baseline._
+   ("Baseline" = a lista de testes que passam **antes** de começar a mudança; capturá-la rodando o
+   comando de pytest da seção Verificação no início e comparando os mesmos testes no fim. Zero
+   regressões = nenhum teste que passava agora falha; testes novos podem somar ao total.)
    ↳ Se falhar: corrigir antes de pedir o aval do Mestre; não aprovar nem commitar com teste vermelho.
 12.2 **[CRÍTICO] Rodar** o mypy — _Concluído quando: sem novos erros de tipo._
    ↳ Se falhar: corrigir os tipos dos arquivos novos da UI; não silenciar com `type: ignore` sem motivo.

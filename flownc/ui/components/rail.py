@@ -69,7 +69,7 @@ class RailWidget(QWidget):
         logo = QLabel()
         logo.setObjectName("RailLogo")
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        logo.setPixmap(icon_pixmap("dot", 18, theme.COLOR_WHITE))
+        logo.setPixmap(icon_pixmap("flowmark", 24, theme.COLOR_BRAND))
         lay.addWidget(logo, alignment=Qt.AlignmentFlag.AlignHCenter)
 
         grupo = QButtonGroup(self)

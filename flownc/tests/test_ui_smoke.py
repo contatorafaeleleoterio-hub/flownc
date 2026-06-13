@@ -8,6 +8,7 @@ medida que cada tela é construída (Blocos 3+).
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -62,6 +63,23 @@ def test_componentes_v4_instanciam_isolados(app: QApplication) -> None:
     assert EditorScreen() is not None
     assert CodigosScreen() is not None
     assert HistoricoScreen() is not None
+
+
+def test_icon_flowmark_renderiza(app: QApplication) -> None:
+    """A marca FlowNC do rail desenha sem erro em tamanhos pequenos (18–24px)."""
+    from ui.icons import icon_pixmap
+
+    for size in (18, 20, 24):
+        pm = icon_pixmap("flowmark", size, "#5AA9E6")
+        assert not pm.isNull()
+        assert pm.size().width() == size and pm.size().height() == size
+
+
+def test_rail_instancia_com_marca(app: QApplication) -> None:
+    """O rail monta com a marca no topo (flowmark) sem exceção."""
+    rail = RailWidget()
+    assert rail is not None
+    assert len(rail._botoes) == 4
 
 
 def test_maestro_monta_estrutura_v4(win: MainWindow) -> None:
@@ -182,9 +200,22 @@ def test_compositor_swap_habilita_so_com_origem_e_destino(app: QApplication) -> 
     from ui.components.compositor_v4 import CompositorV4
 
     c = CompositorV4()
+    c.set_marcados([Path("O1.nc")])  # ≥1 programa marcado é pré-requisito
     c.drop_origem.set_value("M8")
     assert not c.btn_add.isEnabled()  # falta destino
     c.drop_destino.set_value("M08")
+    assert c.btn_add.isEnabled()
+
+
+def test_compositor_sem_programa_marcado_nao_habilita(app: QApplication) -> None:
+    from ui.components.compositor_v4 import CompositorV4
+
+    c = CompositorV4()
+    c.drop_origem.set_value("M8")
+    c.drop_destino.set_value("M08")
+    assert not c.btn_add.isEnabled()  # campos ok, mas nenhum programa marcado
+    assert c.btn_add.toolTip() == "Marque ao menos 1 programa"
+    c.set_marcados([Path("O1.nc")])
     assert c.btn_add.isEnabled()
 
 
@@ -192,16 +223,18 @@ def test_compositor_remover_explicito_habilita(app: QApplication) -> None:
     from ui.components.compositor_v4 import CompositorV4
 
     c = CompositorV4()
+    c.set_marcados([Path("O1.nc")])
     c.drop_origem.set_value("M9")
     c.drop_destino.set_value("", remover=True)
     assert c.drop_destino.is_remove()
     assert c.btn_add.isEnabled()
 
 
-def test_compositor_emite_edicao_e_limpa(app: QApplication) -> None:
+def test_compositor_emite_edicao_com_programas_e_limpa(app: QApplication) -> None:
     from ui.components.compositor_v4 import CompositorV4, Edicao
 
     c = CompositorV4()
+    c.set_marcados([Path("O1.nc"), Path("O2.nc")])
     recebidas: list[Edicao] = []
     c.adicionar.connect(recebidas.append)
     c.drop_origem.set_value("M8")
@@ -210,6 +243,8 @@ def test_compositor_emite_edicao_e_limpa(app: QApplication) -> None:
     assert len(recebidas) == 1
     assert recebidas[0].tipo == "swap"
     assert (recebidas[0].origem, recebidas[0].destino) == ("M8", "M08")
+    # snapshot dos programas marcados no momento de adicionar
+    assert {Path(p).name for p in recebidas[0].programas} == {"O1.nc", "O2.nc"}
     assert c.drop_origem.value() == ""  # compositor limpa após adicionar
 
 
@@ -217,6 +252,7 @@ def test_compositor_aba_inserir_exige_texto(app: QApplication) -> None:
     from ui.components.compositor_v4 import CompositorV4
 
     c = CompositorV4()
+    c.set_marcados([Path("O1.nc")])
     c.tabs.setCurrentIndex(1)
     assert not c.btn_add.isEnabled()  # textarea vazia
     c.ins_texto.setPlainText("G68 R90.\nG54")
@@ -266,18 +302,64 @@ def test_lote_screen_duplicar_preserva_tipo(app: QApplication) -> None:
     assert all(e.tipo == "ins" for e in lote.get_edicoes())
 
 
-def test_lote_screen_cta_regra_habilitacao(app: QApplication, tmp_path) -> None:
+def test_lote_screen_cta_regra_habilitacao(app: QApplication) -> None:
     from ui.components.compositor_v4 import Edicao
 
     lote = LoteScreen()
-    assert not lote._cta.isEnabled()  # sem edição nem programa
+    assert not lote._cta.isEnabled()  # sem edição
+    # edição SEM programas no conjunto: continua desabilitado
     lote._on_adicionar(Edicao(tipo="swap", origem="M8", destino="M08"))
-    assert not lote._cta.isEnabled()  # tem edição, falta programa marcado
-    p = tmp_path / "O1.nc"
-    p.write_text("M8\n", encoding="utf-8")
-    lote.program_list.set_programs([p])
-    lote.program_list._rows[0].toggled.emit()
-    assert lote._cta.isEnabled()  # edição + programa marcado
+    assert not lote._cta.isEnabled()
+    # uma segunda edição com programas não basta: a primeira ainda está vazia
+    lote._on_adicionar(
+        Edicao(tipo="swap", origem="G54", destino="G55", programas=("O1.nc",)))
+    assert not lote._cta.isEnabled()
+    lote._on_excluir(0)  # remove a edição sem programas
+    assert lote._cta.isEnabled()  # toda edição restante tem ≥1 programa
+
+
+def test_lote_card_mostra_contagem_de_programas(app: QApplication) -> None:
+    from ui.components.compositor_v4 import Edicao
+
+    lote = LoteScreen()
+    lote._on_adicionar(
+        Edicao(tipo="swap", origem="M8", destino="M08",
+               programas=("a/O1.nc", "b/O2.nc")))
+    assert lote._cards[0]._btn_prog.text() == "2 programas  ▾"
+
+
+def test_lote_card_remover_programa_via_popup(app: QApplication) -> None:
+    from ui.components.compositor_v4 import Edicao
+
+    lote = LoteScreen()
+    lote._on_adicionar(
+        Edicao(tipo="swap", origem="M8", destino="M08",
+               programas=("O1.nc", "O2.nc")))
+    # fecha o popup deixando só O1.nc (O2.nc foi riscado e não desfeito)
+    lote._on_programas(0, ("O1.nc",))
+    assert lote.get_edicoes()[0].programas == ("O1.nc",)
+    assert lote._cards[0]._btn_prog.text() == "1 programa  ▾"
+
+
+def test_lote_card_origem_inline_atualiza_edicao(app: QApplication) -> None:
+    from ui.components.compositor_v4 import Edicao
+
+    lote = LoteScreen()
+    lote._on_adicionar(
+        Edicao(tipo="swap", origem="M8", destino="M08", programas=("O1.nc",)))
+    lote._cards[0].drop_o.set_value("G54")  # edição inline da origem
+    assert lote.get_edicoes()[0].origem == "G54"
+
+
+def test_program_list_botao_desmarcar_habilitacao(app: QApplication, tmp_path) -> None:
+    pl = ProgramListV4()
+    pl.set_programs(_criar_programas(tmp_path, 2))
+    assert not pl._btn_clear.isEnabled()  # nada marcado
+    pl._rows[0].toggled.emit()
+    assert pl._btn_clear.isEnabled()
+    pl._btn_clear.click()
+    assert pl.get_marcados() == []
+    assert not pl._btn_clear.isEnabled()
 
 
 def test_lote_screen_cta_emite_conferir(app: QApplication, tmp_path) -> None:
@@ -318,6 +400,48 @@ def test_scan_lote_encadeia_e_conta(app: QApplication, tmp_path) -> None:
     assert scan.sem_efeito() == []
 
 
+def test_scan_lote_escopo_por_edicao(app: QApplication, tmp_path) -> None:
+    """Cada edição só atinge os programas do seu próprio conjunto."""
+    from ui.components.compositor_v4 import Edicao
+    from ui.lote_scan import scan_lote
+    from ui.modals.conferencia_modal import programas_texto
+
+    p1 = tmp_path / "O1.NC"
+    p1.write_text("N10 M8\n", encoding="utf-8")
+    p2 = tmp_path / "O2.NC"
+    p2.write_text("N10 M8\n", encoding="utf-8")
+    # a edição só vale para O1.NC, embora O2.NC também tenha M8
+    edic = [Edicao(tipo="swap", origem="M8", destino="M08", programas=(str(p1),))]
+    scan = scan_lote(edic, programas_texto([p1, p2]))
+    assert scan.total_trocas == 1  # só O1 conta
+    assert scan.finais["O1.NC"] == "N10 M08\n"
+    assert scan.finais["O2.NC"] == "N10 M8\n"  # fora do escopo: intocado
+    # denominador "por programa" reflete o escopo (1 programa), não a união
+    assert len(scan.resultados[0].por_programa) == 1
+
+
+def test_publicacao_respeita_escopo_por_edicao(app: QApplication, tmp_path) -> None:
+    """A gravação só altera os programas do conjunto de cada edição."""
+    from ui.components.compositor_v4 import Edicao
+    from ui.lote_scan import scan_lote
+    from ui.modals.conferencia_modal import programas_texto
+    from ui.modals.publicacao_modal import PublicacaoModal
+
+    p1 = tmp_path / "O1.NC"
+    p1.write_text("N10 M8\n", encoding="utf-8")
+    p2 = tmp_path / "O2.NC"
+    p2.write_text("N10 M8\n", encoding="utf-8")
+    edic = [Edicao(tipo="swap", origem="M8", destino="M08", programas=(str(p1),))]
+    scan = scan_lote(edic, programas_texto([p1, p2]))
+    modal = PublicacaoModal(scan, edic, [p1, p2], "cfg")
+    entrada, erros = modal._publicar()
+    assert erros == []
+    assert entrada is not None
+    assert entrada.programas == 1  # só O1 gravado
+    assert "M08" in p1.read_text(encoding="utf-8")
+    assert p2.read_text(encoding="utf-8") == "N10 M8\n"  # O2 intocado
+
+
 def test_conferencia_modal_botao_por_estado(app: QApplication, tmp_path) -> None:
     from ui.components.compositor_v4 import Edicao
     from ui.modals.conferencia_modal import ConferenciaModal, programas_texto
@@ -325,7 +449,7 @@ def test_conferencia_modal_botao_por_estado(app: QApplication, tmp_path) -> None
     p = tmp_path / "O1.NC"
     p.write_text("N10 M8\nN20 M8\n", encoding="utf-8")
     edic = [Edicao(tipo="swap", origem="M8", destino="M08")]
-    modal = ConferenciaModal(edic, programas_texto([p]), "D:\\bk\\")
+    modal = ConferenciaModal(edic, programas_texto([p]))
     assert modal._btn_pub.isEnabled()
     assert "Publicar — 2 trocas" in modal._btn_pub.text()
 
@@ -337,12 +461,12 @@ def test_conferencia_modal_total_zero_desabilita(app: QApplication, tmp_path) ->
     p = tmp_path / "O1.NC"
     p.write_text("N10 G54\n", encoding="utf-8")
     edic = [Edicao(tipo="swap", origem="M8", destino="M08")]  # M8 não existe
-    modal = ConferenciaModal(edic, programas_texto([p]), "D:\\bk\\")
+    modal = ConferenciaModal(edic, programas_texto([p]))
     assert not modal._btn_pub.isEnabled()
     assert modal._btn_pub.text() == "Nada a publicar"
 
 
-def test_publicacao_modal_grava_e_faz_backup(app: QApplication, tmp_path) -> None:
+def test_publicacao_modal_grava_sem_backup(app: QApplication, tmp_path) -> None:
     from ui.components.compositor_v4 import Edicao
     from ui.lote_scan import scan_lote
     from ui.modals.conferencia_modal import programas_texto
@@ -350,11 +474,9 @@ def test_publicacao_modal_grava_e_faz_backup(app: QApplication, tmp_path) -> Non
 
     p = tmp_path / "O1.NC"
     p.write_text("N10 M8\nN20 M8\n", encoding="utf-8")
-    bk = tmp_path / "backup"
-    bk.mkdir()
     edic = [Edicao(tipo="swap", origem="M8", destino="M08")]
     scan = scan_lote(edic, programas_texto([p]))
-    modal = PublicacaoModal(scan, edic, [p], str(bk) + "\\", "cfg")
+    modal = PublicacaoModal(scan, edic, [p], "cfg")
     entrada, erros = modal._publicar()
     assert erros == []
     assert entrada is not None
@@ -362,10 +484,52 @@ def test_publicacao_modal_grava_e_faz_backup(app: QApplication, tmp_path) -> Non
     assert entrada.programas == 1
     assert "M08" in p.read_text(encoding="utf-8")
     assert "M8\n" not in p.read_text(encoding="utf-8")
-    # backup versionado preservou o original
-    backups = list(bk.glob("_backup_orig_*/O1.NC"))
-    assert len(backups) == 1
-    assert backups[0].read_text(encoding="utf-8") == "N10 M8\nN20 M8\n"
+    # gravação atômica + SHA-256, sem nenhuma pasta de backup criada
+    assert not hasattr(entrada, "backup")
+    assert list(tmp_path.glob("_backup_orig_*")) == []
+
+
+def test_config_store_round_trip(app: QApplication, tmp_path, monkeypatch) -> None:
+    import app_paths
+    from core import config_store
+    from ui.components.compositor_v4 import Edicao
+
+    monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
+    edic = [
+        Edicao(tipo="swap", origem="G54", destino="G55", programas=("X.nc",)),
+        Edicao(tipo="ins", texto="G68 R90.\nG54", modo="code", codigo="G54"),
+    ]
+    config_store.save_config("Mudar ponto zero", edic)
+    assert config_store.list_configs() == ["Mudar ponto zero"]
+    assert config_store.config_exists("Mudar ponto zero")
+    carregadas = config_store.load_config("Mudar ponto zero")
+    assert [e.tipo for e in carregadas] == ["swap", "ins"]
+    assert (carregadas[0].origem, carregadas[0].destino) == ("G54", "G55")
+    assert carregadas[0].programas == ()  # programas nunca persistem
+    assert carregadas[1].texto == "G68 R90.\nG54"
+    assert carregadas[1].codigo == "G54" and carregadas[1].modo == "code"
+
+
+def test_config_store_sobrescrever(app: QApplication, tmp_path, monkeypatch) -> None:
+    import app_paths
+    from core import config_store
+    from ui.components.compositor_v4 import Edicao
+
+    monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
+    config_store.save_config("cfg", [Edicao(tipo="swap", origem="M8", destino="M9")])
+    config_store.save_config("cfg", [Edicao(tipo="swap", origem="G54", destino="G55")])
+    carregadas = config_store.load_config("cfg")
+    assert len(carregadas) == 1 and carregadas[0].origem == "G54"
+    assert config_store.list_configs() == ["cfg"]  # não duplica arquivo
+
+
+def test_config_store_nome_invalido(app: QApplication, tmp_path, monkeypatch) -> None:
+    import app_paths
+    from core import config_store
+
+    monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
+    with pytest.raises(config_store.ConfigError):
+        config_store.save_config("../escapar", [])
 
 
 def test_historico_screen_estado_vazio_e_linhas(app: QApplication) -> None:
@@ -374,7 +538,7 @@ def test_historico_screen_estado_vazio_e_linhas(app: QApplication) -> None:
 
     h = HistoricoScreen()
     assert not h._empty.isHidden()
-    h.set_historico([PublicacaoEntrada("12/06 10:00", "fanuc", 2, 3, 2, 1, "D:\\bk\\")])
+    h.set_historico([PublicacaoEntrada("12/06 10:00", "fanuc", 2, 3, 2, 1)])
     assert len(h._rows) == 1
     assert h._empty.isHidden()
 
@@ -452,24 +616,84 @@ def test_codigos_screen_modelos_de_bloco(app: QApplication, tmp_path, monkeypatc
     assert modelos == [("REFRIG", "Liga refrig", "M8\nG43 H01")]
 
 
-# ============ topo · receitas (Bloco 11) ============
+# ============ topo · sem seletor + configurações na tela Lote ============
 
 
-def test_topo_carrega_receita_em_edicoes(win: MainWindow, tmp_path) -> None:
-    from core.models import Preset, Rule
-    from core.preset_store import save_preset
+def test_topo_so_marca(app: QApplication) -> None:
+    """O topo perdeu o seletor de receita e o chip de backup (migraram p/ Lote)."""
+    bar = TopBar()
+    assert not hasattr(bar, "cb_receita")
+    assert not hasattr(bar, "set_receitas")
+    assert not hasattr(bar, "btn_backup")
+    assert not hasattr(bar, "set_backup_path")
 
-    p = tmp_path / "fanuc.json"
-    save_preset(Preset(machine="fanuc", global_rules=[
-        Rule(id="r1", find="M8", replace="M08"),
-        Rule(id="r2", find="G54", replace=""),
-    ]), p)
-    win._preset_paths["fanuc"] = str(p)
-    win._on_receita_alterada("fanuc")
-    eds = win._lote.get_edicoes()
-    assert len(eds) == 2
-    assert (eds[0].origem, eds[0].destino) == ("M8", "M08")
-    assert eds[1].origem == "G54" and eds[1].remover is True
+
+def test_lote_sem_controle_de_backup(app: QApplication) -> None:
+    """A tela Lote não tem mais controle nem estado de backup."""
+    lote = LoteScreen()
+    assert not hasattr(lote, "_btn_backup")
+    assert not hasattr(lote, "set_backup_path")
+    assert not hasattr(lote, "backup_dir")
+
+
+def test_conferir_abre_sem_pedir_backup(
+    win: MainWindow, tmp_path, monkeypatch) -> None:
+    """Sem backup no app, "Conferir" abre a conferência direto (sem seletor)."""
+    import ui.main_window as mw
+    from unittest.mock import MagicMock
+
+    from ui.components.compositor_v4 import Edicao
+
+    p = tmp_path / "O1.nc"
+    p.write_text("M8\n", encoding="utf-8")
+    win._lote.set_edicoes(
+        [Edicao(tipo="swap", origem="M8", destino="M08", programas=(str(p),))])
+    fake_modal = MagicMock()
+    monkeypatch.setattr(mw, "ConferenciaModal", fake_modal)
+    win._on_conferir()
+    assert fake_modal.called  # abriu direto, sem guarda de backup
+    assert not hasattr(win, "_backup_dir")  # estado de backup removido
+
+
+def test_lote_salvar_e_abrir_config(app: QApplication, tmp_path, monkeypatch) -> None:
+    import app_paths
+    from PySide6.QtWidgets import QInputDialog
+    from ui.components.compositor_v4 import Edicao
+
+    monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
+    lote = LoteScreen()
+    lote._on_adicionar(
+        Edicao(tipo="swap", origem="G54", destino="G55", programas=("O1.nc",)))
+    lote._on_adicionar(
+        Edicao(tipo="swap", origem="M8", destino="M9", programas=("O1.nc",)))
+    monkeypatch.setattr(
+        QInputDialog, "getText", staticmethod(lambda *a, **k: ("Mudar ponto zero", True)))
+    lote._on_salvar_config()
+    assert lote.config_nome() == "Mudar ponto zero"
+
+    lote.limpar_edicoes()
+    assert lote.get_edicoes() == []
+    lote._carregar_config("Mudar ponto zero")  # sem lote montado: não pede confirmação
+    eds = lote.get_edicoes()
+    assert [(e.origem, e.destino) for e in eds] == [("G54", "G55"), ("M8", "M9")]
+    assert all(e.programas == () for e in eds)  # config entra sem programas
+
+
+def test_lote_aplicar_aos_marcados(app: QApplication, tmp_path) -> None:
+    from ui.components.compositor_v4 import Edicao
+
+    lote = LoteScreen()
+    lote._on_adicionar(Edicao(tipo="swap", origem="G54", destino="G55"))  # 0 programas
+    assert not lote._btn_aplicar.isEnabled()  # nada marcado ainda
+    progs = _criar_programas(tmp_path, 3)
+    lote.program_list.set_programs(progs)
+    lote.program_list._toggle_all()
+    assert lote._btn_aplicar.isEnabled()  # edição sem programas + marcados
+    lote._on_aplicar_marcados()
+    nomes = {Path(p).name for p in lote.get_edicoes()[0].programas}
+    assert nomes == {p.name for p in progs}
+    # já com programas, o botão desabilita
+    assert not lote._btn_aplicar.isEnabled()
 
 
 # ============ editor · inserir bloco (Bloco 8.7) ============
@@ -529,11 +753,9 @@ def test_publicacao_fechar_pelo_x_apos_sucesso_limpa_lote(app: QApplication, tmp
 
     p = tmp_path / "O1.NC"
     p.write_text("N10 M8\n", encoding="utf-8")
-    bk = tmp_path / "bk"
-    bk.mkdir()
     edic = [Edicao(tipo="swap", origem="M8", destino="M08")]
     scan = scan_lote(edic, programas_texto([p]))
-    modal = PublicacaoModal(scan, edic, [p], str(bk) + "\\", "cfg")
+    modal = PublicacaoModal(scan, edic, [p], "cfg")
     recebidos: list = []
     modal.novo_lote.connect(recebidos.append)
     entrada, erros = modal._publicar()

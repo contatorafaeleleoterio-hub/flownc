@@ -51,13 +51,11 @@ class ConferenciaModal(QDialog):
     """Conferência do lote — números reais; emite `publicar_confirmado(ScanLote)`."""
 
     publicar_confirmado = Signal(object)  # ScanLote
-    trocar_backup_solicitado = Signal()
 
     def __init__(
         self,
         edicoes: list[Edicao],
         programas: dict[str, str],
-        backup_dir: str,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
@@ -67,7 +65,6 @@ class ConferenciaModal(QDialog):
         self.setMinimumSize(720, 600)
         self._edicoes = edicoes
         self._programas = programas
-        self._backup_dir = backup_dir
         self._scan: ScanLote = scan_lote(edicoes, programas)
         self._build()
         self._preencher()
@@ -144,10 +141,10 @@ class ConferenciaModal(QDialog):
         fx.addWidget(num)
         col = QVBoxLayout()
         if total == 0:
-            t1 = QLabel("nenhuma alteração encontrada nos programas marcados")
+            t1 = QLabel("nenhuma alteração encontrada nos programas do lote")
         else:
             plural = "ão" if total == 1 else "ões"
-            t1 = QLabel(f"alteraç{plural} em {n_hit} de {n_sel} programas marcados")
+            t1 = QLabel(f"alteraç{plural} em {n_hit} de {n_sel} programas do lote")
         t1.setObjectName("ConfSumT")
         t1.setWordWrap(True)
         col.addWidget(t1)
@@ -178,21 +175,18 @@ class ConferenciaModal(QDialog):
         for i, res in enumerate(scan.resultados):
             self._body.addWidget(self._cartao(i, res))
 
-        # Linha de backup
+        # Nota de gravação (sem backup — escrita atômica + conferência dupla)
         linha = QFrame()
         linha.setObjectName("BackupLine")
         linha.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         bl = QHBoxLayout(linha)
         bl.setContentsMargins(12, 10, 12, 10)
         txt = QLabel(
-            f"Ao publicar: originais vão para {self._backup_dir} (versionado por "
-            "data/hora) · gravação na pasta original com conferência dupla")
+            "Ao publicar: gravação na pasta original com conferência dupla "
+            "(SHA-256) — nenhum arquivo fica pela metade")
         txt.setObjectName("BackupLineTxt")
         txt.setWordWrap(True)
         bl.addWidget(txt, stretch=1)
-        btn_mudar = QPushButton("Mudar pasta")
-        btn_mudar.clicked.connect(self.trocar_backup_solicitado.emit)
-        bl.addWidget(btn_mudar)
         self._body.addWidget(linha)
         self._body.addStretch(1)
 
@@ -208,7 +202,7 @@ class ConferenciaModal(QDialog):
                        if n_conf else "")
             self._facts_lbl.setText(
                 prefixo
-                + "nada foi gravado — “Publicar” aplica e guarda os originais no backup")
+                + "nada foi gravado — “Publicar” aplica com conferência dupla (SHA-256)")
             facts = _facts(scan.total_trocas, scan.programas_com_bloco)
             verbo = "Publicar mesmo assim — " if n_conf else "Publicar — "
             self._btn_pub.setText(verbo + facts)
@@ -318,19 +312,6 @@ class ConferenciaModal(QDialog):
     # ============ ações ============
     def _on_publicar(self) -> None:
         self.publicar_confirmado.emit(self._scan)
-
-    def atualizar_backup(self, backup_dir: str) -> None:
-        """Reabre a varredura/visual com a nova pasta de backup."""
-        self._backup_dir = backup_dir
-        # Recria o corpo (simples e seguro: limpa e repreenche).
-        while self._body.count():
-            item = self._body.takeAt(0)
-            if item is None:
-                continue
-            w = item.widget()
-            if w is not None:
-                w.deleteLater()
-        self._preencher()
 
 
 def programas_texto(paths: list[Path]) -> dict[str, str]:

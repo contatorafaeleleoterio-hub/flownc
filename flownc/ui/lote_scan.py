@@ -10,7 +10,9 @@ marcados, chama `scan_lote` e apresenta os resultados.
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from core.matcher import find_spans
 from core.models import Mode
@@ -138,6 +140,33 @@ def aplicar_edicoes(texto: str, edicoes: list[Edicao]) -> tuple[str, int, int]:
     return texto, n_swap, n_ins
 
 
+def _escopo_nomes(ed: Edicao, todos: Iterable[str]) -> set[str]:
+    """Nomes de programa que a edição atinge.
+
+    Escopo vazio = compat com o comportamento antigo: a edição vale para todos
+    os programas da varredura (`todos`). Caso contrário, só os nomes do conjunto
+    da edição (compara por `Path(...).name`, como o resto da conferência).
+    """
+    if not ed.programas:
+        return set(todos)
+    return {Path(p).name for p in ed.programas}
+
+
+def no_escopo(ed: Edicao, nome: str) -> bool:
+    """True se o programa `nome` está no escopo da edição (vazio = todos)."""
+    if not ed.programas:
+        return True
+    return nome in {Path(p).name for p in ed.programas}
+
+
+def aplicar_edicoes_no_programa(
+    texto: str, edicoes: list[Edicao], nome: str
+) -> tuple[str, int, int]:
+    """Como `aplicar_edicoes`, mas só aplica as edições cujo escopo inclui `nome`."""
+    sel = [ed for ed in edicoes if no_escopo(ed, nome)]
+    return aplicar_edicoes(texto, sel)
+
+
 def scan_lote(edicoes: list[Edicao], programas: dict[str, str]) -> ScanLote:
     """Aplica as edições em cadeia, por programa, e devolve os números reais.
 
@@ -151,10 +180,13 @@ def scan_lote(edicoes: list[Edicao], programas: dict[str, str]) -> ScanLote:
     resultados = [EdicaoResultado(edicao=ed) for ed in edicoes]
     finais: dict[str, str] = {}
     originais: dict[str, str] = dict(programas)
+    escopos = [_escopo_nomes(ed, programas.keys()) for ed in edicoes]
 
     for nome, original in programas.items():
         texto = original
         for i, ed in enumerate(edicoes):
+            if nome not in escopos[i]:
+                continue  # fora do escopo desta edição: não aplica nem conta
             if ed.tipo == "ins":
                 texto, n = _aplicar_ins(texto, ed)
             else:
