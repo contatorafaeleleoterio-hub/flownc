@@ -1,26 +1,25 @@
-# Handoff — FlowNC — 2026-06-13
+# Handoff — FlowNC — 2026-06-14
 
-Status: Fase 2 (port v4) — evolução da tela Lote concluída; 1 change aguardando arquivamento.
+Status: Fase 2 (port v4) — ajustes da tela Lote; 1 change implementada (falta arquivar) + 1 proposta.
 
 Feito nesta sessão:
-- Pipeline de refino do PLAN.md finalizado (status: pronto).
-- Implementadas e ARQUIVADAS 4 changes: `lote-edicoes-por-programa` (programas por edição,
-  cartão com dropdowns inline + "N programas" com desfazer, conferência por escopo),
-  `lote-configuracoes-salvas` (config_store, salvar/abrir na tela Lote, "Aplicar aos marcados",
-  topo sem seletor), `backup-antes-de-executar` (backup saiu do topo → controle na tela Lote)
-  e `marca-flow-no-rail` (ícone `flowmark` azul no topo do rail).
-- Implementada a change `remover-backup` (reversão a pedido do Mestre): backup removido de ponta a
-  ponta (Lote, Conferência, Publicação, Histórico) e do main_window; `PublicacaoEntrada` sem campo
-  `backup`; gravação segue atômica + SHA-256. 186 testes verdes, ruff/mypy ok (6 erros pré-existentes).
+- Change `lote-compositor-edicoes-inline` IMPLEMENTADA (4 ajustes): aba "Trocar código" compacta;
+  lista de programas da edição vira acordeão inline no cartão (sem popup); configurações salvas
+  redesenhadas (config = 1 troca, carrega nos campos do compositor; QMenu legível, fim do fundo
+  preto); balanceamento dos painéis. 186 testes verdes, ruff/mypy ok.
+- Follow-up do balanceamento: o `stretch` não pegava porque os painéis eram `Preferred`; forcei
+  `Expanding` nos dois e proporção 12/13 (≈48/52, divisor mais ao centro). Ver LESSONS 2026-06-14.
+- Change `abrir-programas-filtro-todos` PROPOSTA (proposal+design+specs+tasks validados): diálogo
+  "+ Adicionar programa(s)" deve abrir com "Todos os arquivos" como filtro padrão. NÃO implementada.
 
-Onde parou: `remover-backup` com 12/13 tarefas; falta só o smoke manual (6.3) e o arquivamento.
+Onde parou: `lote-compositor-edicoes-inline` com 18/19 tarefas (falta smoke manual 6.3 + arquivar).
 
-Próximo passo: confirmar o smoke da `remover-backup` e rodar `openspec archive remover-backup`.
+Próximo passo: (1) `openspec archive lote-compositor-edicoes-inline`; (2) `/opsx:apply abrir-programas-filtro-todos`.
 
 Blockers: nenhum.
 
-Arquivos tocados: flownc/ui/screens/lote_screen.py, main_window.py, components/{top_bar,rail,
-program_list_v4,compositor_v4}.py, modals/{conferencia,publicacao}_modal.py, screens/historico_screen.py,
-icons.py, theme.py, style.qss, app_paths.py, core/config_store.py, tests/test_ui_smoke.py.
+Arquivos tocados: flownc/ui/screens/lote_screen.py, components/{compositor_v4,program_list_v4}.py,
+ui/style.qss, core/config_store.py, tests/test_ui_smoke.py; openspec/changes/{lote-compositor-edicoes-inline,
+abrir-programas-filtro-todos}/*; LESSONS.md.
 
 Retomar com: "continuar"

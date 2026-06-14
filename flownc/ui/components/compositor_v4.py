@@ -467,8 +467,28 @@ class CompositorV4(QWidget):
         self._modelos = list(modelos)
         self._render_chips()
 
-    def carregar_edicao(self, ed: Edicao) -> None:
-        """✎ de um cartão: recarrega a edição na aba certa; botão vira 'Atualizar'."""
+    def troca_atual(self) -> Edicao | None:
+        """A troca montada nos campos (origem→destino); None se incompleta.
+
+        Usado por "Salvar configuração" — uma configuração é uma troca de código.
+        """
+        if not self._swap_ok():
+            return None
+        return Edicao(
+            tipo="swap",
+            origem=self.drop_origem.value(),
+            destino=self.drop_destino.value(),
+            remover=self.drop_destino.is_remove(),
+        )
+
+    def carregar_edicao(self, ed: Edicao, como_edicao: bool = True) -> None:
+        """Recarrega a edição nos campos da aba certa.
+
+        `como_edicao=True` (✎ de um cartão): o botão vira "Atualizar".
+        `como_edicao=False` (abrir configuração): mantém "+ Adicionar ao lote",
+        pois a troca foi só carregada nos campos — o operador ainda vai marcar
+        programas e adicionar.
+        """
         if ed.tipo == "ins":
             self.tabs.setCurrentIndex(1)
             self.ins_texto.setPlainText(ed.texto)
@@ -483,7 +503,7 @@ class CompositorV4(QWidget):
             self.tabs.setCurrentIndex(0)
             self.drop_origem.set_value(ed.origem)
             self.drop_destino.set_value(ed.destino, remover=ed.remover)
-        self.btn_add.setText("Atualizar")
+        self.btn_add.setText("Atualizar" if como_edicao else "+ Adicionar ao lote")
         self._refresh_add()
 
     # ============ interno ============
@@ -493,10 +513,10 @@ class CompositorV4(QWidget):
         self._atualizar_previa()
 
     def _ajustar_altura_aba(self) -> None:
-        """Faz o QTabWidget encolher para a altura da aba ativa.
+        """Fixa a altura do QTabWidget na da aba ativa (tab bar + conteúdo).
 
         Sem isto, o tab assume a altura da aba mais alta e a aba de troca de
-        código fica com um vão vazio enorme.
+        código fica com um vão vazio enorme abaixo dos dropdowns.
         """
         atual = self.tabs.currentIndex()
         for i in range(self.tabs.count()):
@@ -508,10 +528,14 @@ class CompositorV4(QWidget):
                 else QSizePolicy.Policy.Ignored
             )
             w.setSizePolicy(QSizePolicy.Policy.Preferred, vpol)
-        atual_w = self.tabs.widget(atual)
-        if atual_w is not None:
-            atual_w.adjustSize()
-        self.tabs.adjustSize()
+        page = self.tabs.widget(atual)
+        if page is None:
+            return
+        page.adjustSize()
+        conteudo = page.sizeHint().height()
+        barra = self.tabs.tabBar().sizeHint().height()
+        # +4 cobre a borda/frame do QTabWidget; mantém a aba justa ao conteúdo.
+        self.tabs.setMaximumHeight(conteudo + barra + 4)
         self.updateGeometry()
 
     def _on_pos_mudou(self, _checked: bool) -> None:

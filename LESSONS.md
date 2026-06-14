@@ -1,5 +1,8 @@
 # Lessons — FlowNC
 
+## 2026-06-14 — `stretch` em QHBoxLayout só vale com SizePolicy Expanding
+Mudei o `stretch` dos painéis da tela Lote (8/13) e visualmente nada mudou — continuavam quase iguais. Causa: QWidget/QFrame têm política horizontal **Preferred** por padrão, então o `stretch` divide só a *sobra* depois dos `sizeHint`, e o sizeHint da tabela de Programas dominava. Correção: `setSizePolicy(Expanding, Expanding)` nos **dois** painéis — aí a proporção do `stretch` passa a valer de fato (ficou 12/13 ≈ 48%/52%). Regra: quando ajustar proporção via `stretch` e não surtir efeito, conferir a SizePolicy antes de mexer nos números.
+
 ## 2026-06-13 — Remover uma feature: mapear o que depende dela antes
 Ao tirar o backup "totalmente" (decisão do Mestre: redundante na oficina), o alvo óbvio era o controle na tela Lote — mas o backup sustentava também a **cópia de originais na publicação** e o **"↩ Restaurar originais" do Histórico**. Antes de prometer "remover X", `grep -i x` em todo o código e listar o que cai junto; surfacing do efeito colateral (perder o "desfazer publicação") na proposta, não no meio do apply. A garantia anti-corrupção (escrita atômica + SHA-256 do `inplace_save`) é **independente** do backup e permaneceu — separar "segurança contra corrupção" de "cópia para desfazer" evita remover demais.
 

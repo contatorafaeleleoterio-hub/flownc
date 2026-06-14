@@ -1,10 +1,13 @@
-"""Armazenamento de configuracoes de lote (edicoes nomeadas) em JSON atomico.
+"""Armazenamento de configuracoes de lote (uma troca nomeada) em JSON atomico.
 
-Uma configuracao guarda apenas as REGRAS das edicoes — troca de codigo (`swap`)
-e insercao de bloco (`ins`) — e **nunca os programas**: o conjunto de programas
-varia a cada execucao e entra depois via "Aplicar aos marcados". As configuracoes
-ficam em `app_paths.configs_dir()`, compartilhadas entre operadores da mesma
-instalacao.
+Uma configuracao guarda **uma troca de codigo** (`swap`: origem -> destino, com
+o estado "remover") e **nunca os programas**: o conjunto de programas varia a
+cada execucao e entra depois, quando o operador marca os programas e clica
+"+ Adicionar ao lote". As configuracoes ficam em `app_paths.configs_dir()`,
+compartilhadas entre operadores da mesma instalacao.
+
+Compat: arquivos no formato antigo (lista de edicoes) sao lidos sem erro —
+`load_config` devolve a primeira troca de codigo encontrada.
 
 Falhas de leitura/JSON malformado viram sempre `ConfigError` (campo + motivo) —
 nunca `KeyError`/`ValueError` cru que derrubaria a GUI. IO atomico via
@@ -110,13 +113,15 @@ def _edicao_from_dict(d: object, where: str) -> Edicao:
     )
 
 
-def save_config(nome: str, edicoes: list[Edicao]) -> Path:
-    """Grava a configuracao (so as regras das edicoes) de forma atomica."""
+def save_config(nome: str, edicao: Edicao) -> Path:
+    """Grava a configuracao (uma troca de codigo, sem programas) de forma atomica."""
     _validate_name(nome)
+    if edicao.tipo != "swap":
+        raise ConfigError("So e possivel salvar uma troca de codigo (swap).")
     data = {
         "schema_version": SUPPORTED_SCHEMA,
         "nome": nome,
-        "edicoes": [_edicao_to_dict(e) for e in edicoes],
+        "edicoes": [_edicao_to_dict(edicao)],
     }
     caminho = _path(nome)
     write_json_atomic(caminho, data)
@@ -135,8 +140,12 @@ def list_configs() -> list[str]:
     return sorted(p.stem for p in pasta.glob("*.json"))
 
 
-def load_config(nome: str) -> list[Edicao]:
-    """Le a configuracao e reconstroi as edicoes (cada uma com 0 programas)."""
+def load_config(nome: str) -> Edicao:
+    """Le a configuracao e reconstroi a troca de codigo (sem programas).
+
+    Aceita o formato antigo (lista de edicoes), devolvendo a primeira troca
+    (`swap`) encontrada.
+    """
     try:
         data = read_json(_path(nome))
     except (OSError, json.JSONDecodeError) as exc:
@@ -150,4 +159,8 @@ def load_config(nome: str) -> list[Edicao]:
     edicoes_raw = data.get("edicoes", [])
     if not isinstance(edicoes_raw, list):
         raise ConfigError("Campo 'edicoes': esperado lista.")
-    return [_edicao_from_dict(e, f"edicoes[{i}]") for i, e in enumerate(edicoes_raw)]
+    for i, e in enumerate(edicoes_raw):
+        ed = _edicao_from_dict(e, f"edicoes[{i}]")
+        if ed.tipo == "swap":
+            return ed
+    raise ConfigError(f"Configuracao '{nome}' nao contem uma troca de codigo.")

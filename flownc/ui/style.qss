@@ -1325,7 +1325,20 @@ QPushButton#RcProg[warn="true"] {
     color: ${COLOR_WARNING};
 }
 
-/* Popup de programas da edição (linha por programa + ✕/desfazer) */
+/* Acordeão de programas dentro do cartão (largura total, embutido) */
+#RcProgExpand {
+    background-color: ${COLOR_BG_SURFACE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+}
+
+#RcProgEmpty {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 12px;
+    padding: 2px 4px;
+}
+
+/* Lista de programas da edição (linha por programa + ✕/desfazer) */
 #ProgPopName {
     font-family: ${FONT_MONO};
     font-size: 13px;
@@ -1351,6 +1364,34 @@ QPushButton#ProgPopX:hover {
     color: ${COLOR_TEXT_SECONDARY};
     font-size: 12px;
     font-weight: 600;
+}
+
+/* Menu de "Abrir configuração" (e menus em geral) — legível na paleta v4.
+   Sem isto o QMenu herda fundo escuro e os nomes ficam invisíveis. */
+QMenu {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: 6px;
+    padding: 4px;
+}
+
+QMenu::item {
+    background-color: transparent;
+    color: ${COLOR_TEXT_PRIMARY};
+    padding: 6px 24px 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+QMenu::item:selected {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: ${COLOR_BORDER};
+    margin: 4px 8px;
 }
 
 /* CTA "Conferir lote →" (laranja, 2 linhas) — QFrame clicável */

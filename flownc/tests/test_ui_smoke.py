@@ -495,19 +495,15 @@ def test_config_store_round_trip(app: QApplication, tmp_path, monkeypatch) -> No
     from ui.components.compositor_v4 import Edicao
 
     monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
-    edic = [
-        Edicao(tipo="swap", origem="G54", destino="G55", programas=("X.nc",)),
-        Edicao(tipo="ins", texto="G68 R90.\nG54", modo="code", codigo="G54"),
-    ]
+    # Configuração = UMA troca de código (sem programas).
+    edic = Edicao(tipo="swap", origem="G54", destino="G55", programas=("X.nc",))
     config_store.save_config("Mudar ponto zero", edic)
     assert config_store.list_configs() == ["Mudar ponto zero"]
     assert config_store.config_exists("Mudar ponto zero")
-    carregadas = config_store.load_config("Mudar ponto zero")
-    assert [e.tipo for e in carregadas] == ["swap", "ins"]
-    assert (carregadas[0].origem, carregadas[0].destino) == ("G54", "G55")
-    assert carregadas[0].programas == ()  # programas nunca persistem
-    assert carregadas[1].texto == "G68 R90.\nG54"
-    assert carregadas[1].codigo == "G54" and carregadas[1].modo == "code"
+    carregada = config_store.load_config("Mudar ponto zero")
+    assert carregada.tipo == "swap"
+    assert (carregada.origem, carregada.destino) == ("G54", "G55")
+    assert carregada.programas == ()  # programas nunca persistem
 
 
 def test_config_store_sobrescrever(app: QApplication, tmp_path, monkeypatch) -> None:
@@ -516,20 +512,22 @@ def test_config_store_sobrescrever(app: QApplication, tmp_path, monkeypatch) -> 
     from ui.components.compositor_v4 import Edicao
 
     monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
-    config_store.save_config("cfg", [Edicao(tipo="swap", origem="M8", destino="M9")])
-    config_store.save_config("cfg", [Edicao(tipo="swap", origem="G54", destino="G55")])
-    carregadas = config_store.load_config("cfg")
-    assert len(carregadas) == 1 and carregadas[0].origem == "G54"
+    config_store.save_config("cfg", Edicao(tipo="swap", origem="M8", destino="M9"))
+    config_store.save_config("cfg", Edicao(tipo="swap", origem="G54", destino="G55"))
+    carregada = config_store.load_config("cfg")
+    assert carregada.origem == "G54" and carregada.destino == "G55"
     assert config_store.list_configs() == ["cfg"]  # não duplica arquivo
 
 
 def test_config_store_nome_invalido(app: QApplication, tmp_path, monkeypatch) -> None:
     import app_paths
     from core import config_store
+    from ui.components.compositor_v4 import Edicao
 
     monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
     with pytest.raises(config_store.ConfigError):
-        config_store.save_config("../escapar", [])
+        config_store.save_config(
+            "../escapar", Edicao(tipo="swap", origem="G54", destino="G55"))
 
 
 def test_historico_screen_estado_vazio_e_linhas(app: QApplication) -> None:
@@ -658,25 +656,24 @@ def test_conferir_abre_sem_pedir_backup(
 def test_lote_salvar_e_abrir_config(app: QApplication, tmp_path, monkeypatch) -> None:
     import app_paths
     from PySide6.QtWidgets import QInputDialog
-    from ui.components.compositor_v4 import Edicao
 
     monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
     lote = LoteScreen()
-    lote._on_adicionar(
-        Edicao(tipo="swap", origem="G54", destino="G55", programas=("O1.nc",)))
-    lote._on_adicionar(
-        Edicao(tipo="swap", origem="M8", destino="M9", programas=("O1.nc",)))
+    # Configuração salva = a troca montada nos campos do compositor.
+    lote.compositor.drop_origem.set_value("G54")
+    lote.compositor.drop_destino.set_value("G55")
     monkeypatch.setattr(
         QInputDialog, "getText", staticmethod(lambda *a, **k: ("Mudar ponto zero", True)))
     lote._on_salvar_config()
     assert lote.config_nome() == "Mudar ponto zero"
 
-    lote.limpar_edicoes()
-    assert lote.get_edicoes() == []
-    lote._carregar_config("Mudar ponto zero")  # sem lote montado: não pede confirmação
-    eds = lote.get_edicoes()
-    assert [(e.origem, e.destino) for e in eds] == [("G54", "G55"), ("M8", "M9")]
-    assert all(e.programas == () for e in eds)  # config entra sem programas
+    # Abrir carrega a troca NOS CAMPOS — não vira cartão na lista.
+    lote.compositor.drop_origem.clear()
+    lote.compositor.drop_destino.clear()
+    lote._carregar_config("Mudar ponto zero")
+    assert lote.compositor.drop_origem.value() == "G54"
+    assert lote.compositor.drop_destino.value() == "G55"
+    assert lote.get_edicoes() == []  # nada entra na lista automaticamente
 
 
 def test_lote_aplicar_aos_marcados(app: QApplication, tmp_path) -> None:

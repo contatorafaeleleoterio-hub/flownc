@@ -11,7 +11,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QCloseEvent, QIcon
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QScrollArea,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -80,87 +81,6 @@ class _CtaButton(QFrame):
         super().mousePressEvent(event)
 
 
-class _ProgramasPopup(QFrame):
-    """Popup com os programas de uma edição — ✕ risca/restaura (desfazer).
-
-    A remoção só é efetivada ao fechar: `confirmado` carrega os programas que
-    sobraram (os riscados não desfeitos saem do conjunto da edição).
-    """
-
-    confirmado = Signal(tuple)  # programas restantes (caminhos como string)
-
-    def __init__(self, programas: tuple[str, ...], parent: QWidget | None = None) -> None:
-        super().__init__(parent, Qt.WindowType.Popup)
-        self.setObjectName("LibPop")
-        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        self._programas = list(programas)
-        self._riscados: set[int] = set()
-        self._labels: list[QLabel] = []
-
-        play = QVBoxLayout(self)
-        play.setContentsMargins(8, 8, 8, 8)
-        play.setSpacing(8)
-        n = len(self._programas)
-        cab = QLabel(f"{n} programa{'s' if n != 1 else ''} nesta edição")
-        cab.setObjectName("LibHint")
-        play.addWidget(cab)
-
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        host = QWidget()
-        lst = QVBoxLayout(host)
-        lst.setContentsMargins(0, 0, 0, 0)
-        lst.setSpacing(2)
-        for i, prog in enumerate(self._programas):
-            row = QHBoxLayout()
-            row.setSpacing(8)
-            nome = QLabel(Path(prog).name)
-            nome.setObjectName("ProgPopName")
-            self._labels.append(nome)
-            row.addWidget(nome, stretch=1)
-            btn = QPushButton("×")
-            btn.setObjectName("ProgPopX")
-            btn.setFixedHeight(24)
-            btn.setMinimumWidth(72)
-            btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn.setToolTip("Remover desta edição")
-            btn.clicked.connect(lambda _=False, idx=i, b=btn: self._toggle(idx, b))
-            row.addWidget(btn)
-            wrap = QWidget()
-            wrap.setLayout(row)
-            lst.addWidget(wrap)
-        lst.addStretch(1)
-        scroll.setWidget(host)
-        play.addWidget(scroll)
-
-        self.setFixedWidth(260)
-        self.setMaximumHeight(280)
-
-    def _toggle(self, idx: int, btn: QPushButton) -> None:
-        lbl = self._labels[idx]
-        fonte = lbl.font()
-        if idx in self._riscados:
-            self._riscados.discard(idx)
-            fonte.setStrikeOut(False)
-            btn.setText("×")
-            btn.setToolTip("Remover desta edição")
-        else:
-            self._riscados.add(idx)
-            fonte.setStrikeOut(True)
-            btn.setText("desfazer")
-            btn.setToolTip("Manter na edição")
-        lbl.setFont(fonte)
-
-    def restantes(self) -> tuple[str, ...]:
-        return tuple(
-            p for i, p in enumerate(self._programas) if i not in self._riscados)
-
-    def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802
-        self.confirmado.emit(self.restantes())
-        super().closeEvent(event)
-
-
 class _EdicaoCard(QFrame):
     """Cartão numerado de uma edição do lote.
 
@@ -176,6 +96,7 @@ class _EdicaoCard(QFrame):
     origem_alterada = Signal(str)
     destino_alterada = Signal(str, bool)  # (codigo, remover)
     programas_alterados = Signal(tuple)   # programas restantes
+    expandido_alterado = Signal(bool)     # acordeão abriu/fechou
 
     def __init__(
         self,
@@ -192,6 +113,9 @@ class _EdicaoCard(QFrame):
         self._ed = ed
         sem_prog = len(ed.programas) == 0
         self.setProperty("warn", conflito or sem_prog)
+        self._riscados: set[int] = set()
+        self._prog_labels: list[QLabel] = []
+        self._expanded = False
 
         lay = QVBoxLayout(self)
         lay.setContentsMargins(12, 8, 12, 8)
@@ -239,14 +163,13 @@ class _EdicaoCard(QFrame):
             btn_ed.clicked.connect(self.editar.emit)
             linha.addWidget(btn_ed)
 
-        # "N programas ▾" — abre o popup de programas da edição.
-        n = len(ed.programas)
-        self._btn_prog = QPushButton(f"{n} programa{'s' if n != 1 else ''}  ▾")
+        # "N programas ▾" — expande/recolhe a lista de programas dentro do cartão.
+        self._btn_prog = QPushButton()
         self._btn_prog.setObjectName("RcProg")
         self._btn_prog.setProperty("warn", sem_prog)
         self._btn_prog.setCursor(Qt.CursorShape.PointingHandCursor)
         self._btn_prog.setToolTip("Ver/editar os programas desta edição")
-        self._btn_prog.clicked.connect(self._abrir_programas)
+        self._btn_prog.clicked.connect(self._toggle_prog)
         linha.addWidget(self._btn_prog)
 
         # Duplicar (ícone) + excluir ("×" latin-1, presente em qualquer fonte).
@@ -279,12 +202,93 @@ class _EdicaoCard(QFrame):
             aviso.setTextFormat(Qt.TextFormat.RichText)
             lay.addWidget(aviso)
 
-    def _abrir_programas(self) -> None:
-        pop = _ProgramasPopup(self._ed.programas, self)
-        pop.confirmado.connect(self.programas_alterados.emit)
-        canto = self._btn_prog.mapToGlobal(self._btn_prog.rect().bottomLeft())
-        pop.move(canto.x() - 130, canto.y() + 4)
-        pop.show()
+        # Área expansível (acordeão): a lista de programas desta edição, em
+        # largura total, oculta por padrão. Expandir aumenta a altura do cartão.
+        self._prog_expand = self._build_prog_expand()
+        self._prog_expand.setVisible(False)
+        lay.addWidget(self._prog_expand)
+
+        self._sync_btn_prog()
+
+    def _build_prog_expand(self) -> QWidget:
+        host = QFrame()
+        host.setObjectName("RcProgExpand")
+        host.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        lst = QVBoxLayout(host)
+        lst.setContentsMargins(8, 8, 8, 8)
+        lst.setSpacing(2)
+        if not self._ed.programas:
+            vazio = QLabel("Nenhum programa nesta edição")
+            vazio.setObjectName("RcProgEmpty")
+            lst.addWidget(vazio)
+            return host
+        for i, prog in enumerate(self._ed.programas):
+            row = QHBoxLayout()
+            row.setSpacing(8)
+            nome = QLabel(Path(prog).name)
+            nome.setObjectName("ProgPopName")
+            nome.setToolTip(prog)
+            self._prog_labels.append(nome)
+            row.addWidget(nome, stretch=1)
+            btn = QPushButton("×")
+            btn.setObjectName("ProgPopX")
+            btn.setFixedHeight(24)
+            btn.setMinimumWidth(72)
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn.setToolTip("Remover desta edição")
+            btn.clicked.connect(lambda _=False, idx=i, b=btn: self._toggle_risca(idx, b))
+            row.addWidget(btn)
+            wrap = QWidget()
+            wrap.setLayout(row)
+            lst.addWidget(wrap)
+        return host
+
+    def _sync_btn_prog(self) -> None:
+        n = len(self._ed.programas)
+        caret = "▴" if self._expanded else "▾"
+        self._btn_prog.setText(f"{n} programa{'s' if n != 1 else ''}  {caret}")
+
+    def _toggle_prog(self) -> None:
+        if self._expanded:
+            self._recolher()
+        else:
+            self._expanded = True
+            self._prog_expand.setVisible(True)
+            self._sync_btn_prog()
+            self.expandido_alterado.emit(True)
+
+    def _recolher(self) -> None:
+        """Recolhe o acordeão e efetiva as remoções (programas riscados saem)."""
+        self._expanded = False
+        self._prog_expand.setVisible(False)
+        self._sync_btn_prog()
+        self.expandido_alterado.emit(False)
+        if self._riscados:
+            restantes = tuple(
+                p for i, p in enumerate(self._ed.programas) if i not in self._riscados)
+            self.programas_alterados.emit(restantes)
+
+    def set_expandido(self, on: bool) -> None:
+        """Reabre o acordeão após um re-render (preserva o estado do usuário)."""
+        if on and not self._expanded and self._ed.programas:
+            self._expanded = True
+            self._prog_expand.setVisible(True)
+            self._sync_btn_prog()
+
+    def _toggle_risca(self, idx: int, btn: QPushButton) -> None:
+        lbl = self._prog_labels[idx]
+        fonte = lbl.font()
+        if idx in self._riscados:
+            self._riscados.discard(idx)
+            fonte.setStrikeOut(False)
+            btn.setText("×")
+            btn.setToolTip("Remover desta edição")
+        else:
+            self._riscados.add(idx)
+            fonte.setStrikeOut(True)
+            btn.setText("desfazer")
+            btn.setToolTip("Manter na edição")
+        lbl.setFont(fonte)
 
     @staticmethod
     def _formula(ed: Edicao) -> str:
@@ -331,6 +335,7 @@ class LoteScreen(QWidget):
         self._biblioteca: list[tuple[str, str]] | None = None
         self._frequentes: list[str] | None = None
         self._config_nome: str = "sem configuração"
+        self._expandido_idx: int | None = None  # cartão com acordeão aberto
 
         lay = QHBoxLayout(self)
         lay.setContentsMargins(16, 16, 16, 16)
@@ -341,10 +346,19 @@ class LoteScreen(QWidget):
         self.program_list.abrir_arquivo.connect(self.abrir_arquivo.emit)
         self.program_list.selecao_alterada.connect(self._on_selecao_alterada)
         self.program_list.programas_alterados.connect(self._on_selecao_alterada)
-        lay.addWidget(self.program_list, stretch=11)
+        # Programas é praticamente estático (só seleção): fica um pouco menor. O
+        # painel direito (edição/conferência/ações) recebe a prioridade de largura.
+        # Expanding nos dois é o que faz o `stretch` valer — sem isso o sizeHint
+        # da tabela de programas dominaria e os painéis ficariam quase iguais.
+        self.program_list.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        lay.addWidget(self.program_list, stretch=12)
 
         # Coluna direita — Lote de edições
-        lay.addWidget(self._build_right(), stretch=9)
+        painel_dir = self._build_right()
+        painel_dir.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        lay.addWidget(painel_dir, stretch=13)
         self._render_lote()
 
     # ============ construção (painel direito) ============
@@ -475,9 +489,12 @@ class LoteScreen(QWidget):
 
     # ============ configurações salvas (salvar/abrir) ============
     def _on_salvar_config(self) -> None:
-        if not self._edicoes:
+        troca = self.compositor.troca_atual()
+        if troca is None:
             QMessageBox.information(
-                self, "Salvar configuração", "Monte ao menos 1 edição antes de salvar.")
+                self,
+                "Salvar configuração",
+                "Preencha “Código de origem” e “Trocar por” antes de salvar.")
             return
         nome, ok = QInputDialog.getText(
             self, "Salvar configuração", "Nome da configuração:")
@@ -494,7 +511,7 @@ class LoteScreen(QWidget):
             if resp != QMessageBox.StandardButton.Yes:
                 return
         try:
-            config_store.save_config(nome, self._edicoes)
+            config_store.save_config(nome, troca)
         except config_store.ConfigError as exc:
             QMessageBox.warning(self, "Nome inválido", str(exc))
             return
@@ -513,21 +530,14 @@ class LoteScreen(QWidget):
 
     def _carregar_config(self, nome: str) -> None:
         try:
-            edicoes = config_store.load_config(nome)
+            troca = config_store.load_config(nome)
         except config_store.ConfigError as exc:
             QMessageBox.warning(self, "Configuração inválida", str(exc))
             return
-        if self._edicoes:
-            resp = QMessageBox.question(
-                self,
-                "Abrir configuração",
-                f"Carregar “{nome}” substitui o lote de edições atual. Continuar?",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            )
-            if resp != QMessageBox.StandardButton.Yes:
-                return
+        # Carrega a troca nos campos do compositor — NÃO vira cartão. O operador
+        # confere, marca os programas e clica "+ Adicionar ao lote".
         self._config_nome = nome
-        self.set_edicoes(edicoes)
+        self.compositor.carregar_edicao(troca, como_edicao=False)
 
     # ============ aplicar aos marcados ============
     def _on_aplicar_marcados(self) -> None:
@@ -598,6 +608,9 @@ class LoteScreen(QWidget):
             self._edicoes[i] = replace(self._edicoes[i], programas=tuple(programas))
             self._render_lote()
 
+    def _on_expandido(self, i: int, on: bool) -> None:
+        self._expandido_idx = i if on else None
+
     def _render_lote(self, flash: bool = False) -> None:
         for card in self._cards:
             card.setParent(None)
@@ -617,8 +630,14 @@ class LoteScreen(QWidget):
                 lambda code, rem, i=i: self._on_destino(i, code, rem))
             card.programas_alterados.connect(
                 lambda progs, i=i: self._on_programas(i, progs))
+            card.expandido_alterado.connect(
+                lambda on, i=i: self._on_expandido(i, on))
             self._lista_lay.insertWidget(self._lista_lay.count() - 1, card)
             self._cards.append(card)
+
+        # Reabre o acordeão que o usuário tinha aberto antes do re-render.
+        if self._expandido_idx is not None and 0 <= self._expandido_idx < len(self._cards):
+            self._cards[self._expandido_idx].set_expandido(True)
 
         tem = bool(self._edicoes)
         self._scroll.setVisible(tem)
