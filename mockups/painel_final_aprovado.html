@@ -138,7 +138,7 @@
     --app-min:1180px; --app-max:1800px;
     /* grade da lista de programas: chk | Nome | Modificado | Tamanho | abrir | ✕
        (coluna "Tipo" do v2 removida: era sempre "NC" — não diferenciava nada) */
-    --file-cols:20px minmax(120px,1.8fr) 1fr .7fr auto auto;
+    --file-cols:20px minmax(110px,1fr) 76px 60px auto;
 
     --border-width:1px;
     --focus-ring:0 0 0 3px rgba(43,58,74,.28);
@@ -240,12 +240,13 @@
   #view-lote .panel.programas{flex:2 1 0;min-width:420px}
   #view-lote .panel.lotep{flex:3 1 0;min-width:520px;background:var(--color-panel-right)}
 
-  .files-head{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-12);
+  .files-head{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-8);
     padding:var(--sp-4) calc(var(--sp-12) + 6px) var(--sp-4) var(--sp-12);margin-bottom:var(--sp-8);
     font:var(--t-label);letter-spacing:.6px;text-transform:uppercase;color:var(--color-text-tertiary);
     border-bottom:var(--border-width) solid var(--color-border)}
+  .files-head .th-size{text-align:right}
   .files{display:flex;flex-direction:column;gap:var(--sp-8);flex:1;overflow:auto}
-  .file{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-12);height:50px;cursor:pointer;
+  .file{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-8);height:50px;cursor:pointer;
     background:var(--color-bg-subtle);border-radius:var(--radius-sm);padding:0 var(--sp-12);box-shadow:var(--metal)}
   .file.off{opacity:.72}
   .file:not(.off){background:var(--color-success-bg);box-shadow:inset 3px 0 0 var(--color-success), var(--metal)}
@@ -257,6 +258,7 @@
   .chk.off:hover{border-color:var(--color-interactive);background:var(--color-interactive-bg)}
   .fname{font:var(--t-mono-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fcol{font:var(--t-caption);color:var(--color-text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fcol.fsize{text-align:right}
   .editbtn{display:flex;align-items:center;gap:var(--sp-4);height:var(--h-ghost);padding:0 var(--sp-12);
     border:none;border-radius:var(--radius-sm);background:var(--color-interactive-bg);color:var(--color-interactive);
     font:var(--t-caption);cursor:pointer;box-shadow:var(--metal);white-space:nowrap}
@@ -331,10 +333,33 @@
   .rc-prog-expand .pp-row{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-2) var(--sp-4)}
   .rc-prog-expand .pp-name{flex:1;font:var(--t-mono-sm);color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rc-prog-expand .pp-name.struck{text-decoration:line-through;color:var(--color-text-tertiary)}
-  .rc-prog-expand .pp-x{min-width:72px;height:24px;border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+  .rc-prog-expand .pp-x{display:inline-flex;align-items:center;gap:var(--sp-4);min-width:84px;justify-content:center;height:24px;
+    border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
     background:var(--color-white);color:var(--color-danger);font:var(--t-caption);cursor:pointer;box-shadow:var(--metal)}
   .rc-prog-expand .pp-x:hover{background:var(--color-danger-bg)}
+  .rc-prog-expand .pp-x .ai{font-size:13px;line-height:1}
+  .rc-prog-expand .pp-note{font:var(--t-caption);color:var(--color-text-tertiary);flex-shrink:0}
   .rc-prog-expand .pp-empty{font:var(--t-caption);color:var(--color-text-tertiary);padding:var(--sp-4)}
+
+  /* ====== BOTÃO DE AÇÃO PADRÃO (ícone + texto) — cartões e lista de Programas ====== */
+  .act-group{display:inline-flex;align-items:center;gap:var(--sp-8);flex-shrink:0}
+  .act-btn{display:inline-flex;align-items:center;gap:var(--sp-4);height:var(--h-ghost);padding:0 var(--sp-12);
+    border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-white);
+    color:var(--color-text-secondary);font:var(--t-caption);cursor:pointer;box-shadow:var(--metal);white-space:nowrap}
+  .act-btn .ai{font-size:14px;line-height:1}
+  .act-btn:hover{background:var(--color-interactive-bg);color:var(--color-interactive)}
+  .act-btn--del{color:var(--color-danger)}
+  .act-btn--del:hover{background:var(--color-danger-bg);color:var(--color-danger)}
+  .rspace{flex:1}
+  /* tag "editando…" no cartão + destaque do cartão em edição */
+  .rc-editing{font:var(--t-caption);color:var(--color-accent);background:var(--color-accent-bg,rgba(232,93,4,.12));
+    border-radius:var(--radius-pill);padding:2px var(--sp-8);flex-shrink:0;font-weight:600}
+  .rcard.is-editing{border-color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent),var(--metal)}
+  /* banner de edição em curso acima das abas */
+  .comp-edit-banner{display:flex;align-items:center;gap:var(--sp-12);justify-content:space-between;
+    padding:var(--sp-8) var(--sp-12);border:var(--border-width) solid var(--color-accent);
+    background:var(--color-accent-bg,rgba(232,93,4,.10));border-radius:var(--radius-sm);margin-bottom:var(--sp-8)}
+  .comp-edit-banner .ceb-txt{font:var(--t-caption);color:var(--color-text-primary)}
 
   .lotefoot{margin-top:var(--sp-12);flex-shrink:0;display:flex;flex-direction:column;gap:var(--sp-8)}
   .lotefacts{display:flex;align-items:center;gap:var(--sp-8);font:var(--t-caption);color:var(--color-text-secondary);flex-wrap:wrap}
@@ -642,7 +667,7 @@
         <div class="note">🛈 <b>Intenção:</b> "Marcar todos / Desmarcar todos" — essencial numa ferramenta de lote (faltava no v2).
           A coluna "Tipo" foi removida: era sempre "NC", não diferenciava nada. Clicar em qualquer ponto da linha marca/desmarca.</div>
         <div class="files-head" id="filesHead">
-          <span></span><span>Nome</span><span>Modificado</span><span>Tamanho</span><span></span><span></span>
+          <span></span><span>Nome</span><span>Modificado</span><span class="th-size">Tamanho</span><span></span>
         </div>
         <div class="files" id="files" tabindex="0" ondragover="fzOver(event)" ondragleave="fzLeave(event)" ondrop="fzDrop(event)" onkeydown="fzKey(event)"></div>
       </div>
@@ -656,6 +681,10 @@
             <button class="btn-soft" onclick="openConfigMenu(this)" title="Carregar uma troca salva nos campos do compositor">Abrir configuração</button>
             <button class="btn-soft" onclick="openSaveConfig()" title="Salvar a troca montada no compositor com um nome (sem os programas)">Salvar configuração</button>
           </div>
+        </div>
+        <div class="comp-edit-banner gone" id="compEditBanner">
+          <span class="ceb-txt">✎ Editando edição <b id="ceIdx">01</b> — altere os campos e clique em <b>“Atualizar”</b>.</span>
+          <button class="ghost" onclick="cancelEdit()">Cancelar</button>
         </div>
         <div class="comp-tabs" role="tablist">
           <button class="ctab sel" id="ctabSwap" onclick="setCompMode('swap')">Trocar código</button>
@@ -1053,6 +1082,7 @@
                     'Máquina 02':{code:'M9',dst:'',remove:true}};
   var activeConfig='sem configuração';
   var expandedIdx=null;                           /* cartão com o acordeão aberto */
+  var editingIdx=null;                            /* índice do cartão em edição (modo "Atualizar") */
 
   /* ============ navegação (lugares) ============ */
   function go(v){
@@ -1139,9 +1169,8 @@
         return '<div class="file'+(p.sel?'':' off')+(open?' editing-row':'')+'" data-i="'+i+'">'
           +'<span class="chk'+(p.sel?'':' off')+'" onclick="toggleProg(event,'+i+')">✓</span>'
           +'<span class="fname">'+esc(p.name)+'</span>'
-          +'<span class="fcol">'+esc(p.mod)+'</span><span class="fcol">'+esc(p.size)+'</span>'
-          +'<button class="editbtn" onclick="openFromLote(event,'+i+')" title="Abrir no editor (tela Editor)">✎ Abrir</button>'
-          +'<button class="filex" onclick="removeProg(event,'+i+')" title="Remover da lista">✕</button></div>';
+          +'<span class="fcol">'+esc(p.mod)+'</span><span class="fcol fsize">'+esc(p.size)+'</span>'
+          +'<button class="act-btn act-btn--edit" onclick="openFromLote(event,'+i+')" title="Editar este programa no Editor"><span class="ai">✎</span>Editar</button></div>';
       }).join('');
     }
     var n=selProgs().length, tot=PROGS.length;
@@ -1176,7 +1205,7 @@
   document.addEventListener('click',function(ev){
     var row=ev.target.closest('#files .file');
     if(!row) return;
-    if(ev.target.closest('.editbtn')||ev.target.closest('.filex')||ev.target.closest('.chk')) return;
+    if(ev.target.closest('.act-btn')||ev.target.closest('.chk')) return;
     toggleProg(null,parseInt(row.dataset.i,10));
   });
 
@@ -1189,17 +1218,18 @@
      — e sem modal de confirmação extra: o estado vermelho + o cartão "→ remover" + o Conferir
      já são três travas antes de qualquer gravação. */
   function refreshAddBtn(){
+    var editing=editingIdx!=null;            /* ao editar, o escopo é preservado: não exige marcados */
     var campos=!!srcVal && (dstVal!=='' || dstIsRemove);
-    var temProg=selProgs().length>=1;
+    var temProg=editing || selProgs().length>=1;
     var ok=campos && temProg;
     $('addBtn').disabled=!ok;
-    $('addBtn').title = ok ? 'Adicionar esta edição ao lote'
+    $('addBtn').title = ok ? (editing?'Atualizar esta edição':'Adicionar esta edição ao lote')
       : (!srcVal ? 'Escolha o código de origem'
         : !campos ? 'Escolha o destino — ou ✕ Remover para apagar o código'
         : 'Marque ao menos 1 programa');
-    /* aba inserir bloco: o botão também exige programas marcados */
+    /* aba inserir bloco: o botão também exige programas marcados (exceto ao editar) */
     var il=$('ilOk');
-    if(il){ il.disabled=!temProg; il.title=temProg?'Adicionar este bloco ao lote':'Marque ao menos 1 programa'; }
+    if(il){ il.disabled=!temProg; il.title=temProg?(editing?'Atualizar este bloco':'Adicionar este bloco ao lote'):'Marque ao menos 1 programa'; }
     /* aba renomear: exige EXATAMENTE 1 programa marcado + nome preenchido */
     var rn=$('rnOk');
     if(rn){
@@ -1230,10 +1260,14 @@
   function selNames(){ return selProgs().map(function(p){return p.name;}); }
   function addToLote(){
     if(!srcVal || (dstVal==='' && !dstIsRemove)) return;
-    if(!selProgs().length){ toast('Marque ao menos 1 programa','warn'); return; }
+    if(editingIdx==null && !selProgs().length){ toast('Marque ao menos 1 programa','warn'); return; }
     commitAdd();
   }
   function commitAdd(){
+    if(editingIdx!=null){
+      lote[editingIdx]={type:'swap',code:srcVal,dst:dstVal,progs:progsOf(lote[editingIdx])};
+      finishEdit(); clearComposer(); renderLote(true); toast('Edição atualizada','ok'); return;
+    }
     lote.push({type:'swap',code:srcVal,dst:dstVal,progs:selNames()});
     clearComposer(); renderLote(true);
     toast('Edição adicionada ao lote','ok');
@@ -1253,14 +1287,30 @@
       +'<button class="libdrop-btn'+codeCls+'" onclick="toggleLib(this)"><span class="code">'+txt+'</span><span class="caret">▾</span></button>'
       +'<div class="libdrop-pop"><input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()"><div class="libdrop-list"></div></div></div>';
   }
+  /* botão de ação padronizado (ícone + texto), usado em cartões e na lista de Programas */
+  var ACT_ICON={edit:'✎',dup:'⧉',del:'🗑'};
+  function actBtn(kind,label,onclick,title){
+    return '<button class="act-btn act-btn--'+kind+'" onclick="'+onclick+'" title="'+esc(title||label)+'">'
+      +'<span class="ai">'+ACT_ICON[kind]+'</span>'+esc(label)+'</button>';
+  }
+  /* ===== modo de edição (feedback visual "editando") ===== */
+  function setAddLabels(txt){ ['addBtn','ilOk','rnOk'].forEach(function(id){ var b=$(id); if(b) b.textContent=txt; }); }
+  function startEdit(i){ editingIdx=i; var b=$('compEditBanner'); $('ceIdx').textContent=('0'+(i+1)).slice(-2); b.classList.remove('gone'); setAddLabels('Atualizar'); }
+  function finishEdit(){ editingIdx=null; $('compEditBanner').classList.add('gone'); setAddLabels('+ Adicionar ao lote'); }
+  function cancelEdit(){ if(editingIdx==null) return; finishEdit(); clearComposer(); $('ilText').value=''; ilPreview(); renderLote(); toast('Edição cancelada','' ); }
   function progExpandHtml(r,i){
     var ps=progsOf(r);
     if(!ps.length) return '<div class="rc-prog-expand"><div class="pp-empty">Nenhum programa nesta edição</div></div>';
+    /* renomear: 1 arquivo intrínseco — lista só leitura (remover = excluir a edição) */
+    if(r.type==='rename'){
+      return '<div class="rc-prog-expand"><div class="pp-row"><span class="pp-name">'+esc(ps[0])+'</span>'
+        +'<span class="pp-note">arquivo renomeado por esta edição</span></div></div>';
+    }
     var struck=r._struck||[];
     var rows=ps.map(function(name,j){
       var on=struck.indexOf(j)>=0;
       return '<div class="pp-row"><span class="pp-name'+(on?' struck':'')+'">'+esc(name)+'</span>'
-        +'<button class="pp-x" onclick="toggleStruck('+i+','+j+')">'+(on?'desfazer':'×')+'</button></div>';
+        +'<button class="pp-x" onclick="toggleStruck('+i+','+j+')" title="'+(on?'Manter na edição':'Remover desta edição')+'"><span class="ai">'+(on?'↩':'🗑')+'</span>'+(on?'desfazer':'remover')+'</button></div>';
     }).join('');
     return '<div class="rc-prog-expand">'+rows+'</div>';
   }
@@ -1277,34 +1327,37 @@
         var rnDup=r.type==='rename'&&renameC[rnKey]>1;
         var semProg=progsOf(r).length===0;
         var warn=(r.type==='swap'&&origin[r.code]>1)||semProg||rnDup;
+        var editing=(editingIdx===i);
         var np=progsOf(r).length, caret=(expandedIdx===i)?'▴':'▾';
-        var btnProg='<button class="rc-prog'+(semProg?' warn':'')+'" onclick="toggleCardProg('+i+')" title="Ver/editar os programas desta edição">'+np+' programa'+(np===1?'':'s')+'  '+caret+'</button>';
-        var dup='<span title="Duplicar" onclick="dupRule('+i+')">⧉</span>';
-        var del='<span class="del" title="Remover do lote" onclick="delRule('+i+')">✕</span>';
-        var head;
+        /* escopo: SEMPRE visível — mostra os programas que recebem esta edição */
+        var scopeLbl=r.type==='rename'?'1 arquivo':(np+' programa'+(np===1?'':'s'));
+        var btnProg='<button class="rc-prog'+(semProg?' warn':'')+'" onclick="toggleCardProg('+i+')" title="Ver os programas que recebem esta edição">'+scopeLbl+'  '+caret+'</button>';
+        /* barra de ações padronizada (ícone + texto), idêntica em todos os tipos */
+        var acts='<span class="act-group">'
+          +actBtn('edit','Editar','editRule('+i+')','Editar (abre no compositor)')
+          +actBtn('dup','Duplicar','dupRule('+i+')','Duplicar esta edição')
+          +actBtn('del','Excluir','delRule('+i+')','Excluir esta edição do lote')
+          +'</span>';
+        /* resumo read-only por tipo */
+        var formula;
         if(r.type==='rename'){
           var ext=r.ext||rnExtOf(r.from);
-          var fR='✎ <span class="rfrom">'+esc(r.from)+'</span> <span class="rarrow">→</span> <b>'+esc(r.to+ext)+'</b>';
-          head='<span class="rformula">'+fR+'</span>'
-            +'<span class="racts"><span title="Editar (volta ao compositor)" onclick="editRule('+i+')">✎</span></span>'
-            +'<span style="flex:1"></span><span class="racts">'+del+'</span>';
+          formula='<span class="rformula">✎ <span class="rfrom">'+esc(r.from)+'</span> <span class="rarrow">→</span> <b>'+esc(r.to+ext)+'</b></span>';
         } else if(r.type==='ins'){
           var nl=r.text.split('\n').length;
           var anchor=r.mode==='code'?'após '+esc(r.code):'após a linha '+r.line;
-          var formula='➕ bloco · '+nl+' linha'+(nl>1?'s':'')+' <span class="insanchor">'+anchor+'</span>';
-          head='<span class="rformula">'+formula+'</span>'
-            +'<span class="racts"><span title="Editar (volta ao compositor)" onclick="editRule('+i+')">✎</span></span>'
-            +btnProg+'<span class="racts">'+dup+del+'</span>';
+          formula='<span class="rformula">➕ bloco · '+nl+' linha'+(nl>1?'s':'')+' <span class="insanchor">'+anchor+'</span></span>';
         } else {
-          head=cardDrop('cardsrc',i,r.code,false)+'<span class="rarrow">→</span>'+cardDrop('carddst',i,r.dst,r.dst==='')
-            +'<span style="flex:1"></span>'+btnProg+'<span class="racts">'+dup+del+'</span>';
+          formula='<span class="rformula">'+(r.dst===''?esc(r.code)+' → <span class="rm">remover</span>':esc(r.code)+' → '+esc(r.dst))+'</span>';
         }
+        var tag=editing?'<span class="rc-editing">editando…</span>':'';
+        var head=formula+tag+'<span class="rspace"></span>'+btnProg+acts;
         var aviso='';
         if(semProg) aviso='<div class="rc-conflict"><span>▲</span> Sem programas — abra “'+np+' programas” ou remova esta edição.</div>';
         else if(r.type==='swap'&&origin[r.code]>1) aviso='<div class="rc-conflict"><span>▲</span> Conflito: <b>'+esc(r.code)+'</b> é alterado por mais de uma edição.</div>';
         else if(rnDup) aviso='<div class="rc-conflict"><span>▲</span> Nome repetido: <b>'+esc(r.to+(r.ext||rnExtOf(r.from)))+'</b> é usado por mais de uma renomeação.</div>';
         var expand=(expandedIdx===i)?progExpandHtml(r,i):'';
-        return '<div class="rcard'+(warn?' is-warn':'')+'">'
+        return '<div class="rcard'+(warn?' is-warn':'')+(editing?' is-editing':'')+'">'
           +'<div class="rc-row"><span class="ridx">'+idx+'</span>'+head+'</div>'+aviso+expand+'</div>';
       }).join('');
       if(flash && box.lastElementChild){ box.lastElementChild.classList.add('flash'); box.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'}); }
@@ -1334,14 +1387,20 @@
     if(k>=0) r._struck.splice(k,1); else r._struck.push(j);
     renderLote();
   }
-  function delRule(i){ lote.splice(i,1); if(expandedIdx===i)expandedIdx=null; renderLote(); toast('Edição removida do lote','warn'); }
-  function dupRule(i){ var c=JSON.parse(JSON.stringify(lote[i])); c._struck=[]; lote.splice(i+1,0,c); renderLote(); toast('Edição duplicada','ok'); }
+  function delRule(i){
+    if(editingIdx===i){ finishEdit(); clearComposer(); $('ilText').value=''; }
+    else if(editingIdx!=null && editingIdx>i){ editingIdx--; }
+    lote.splice(i,1); if(expandedIdx===i)expandedIdx=null; renderLote(); toast('Edição removida do lote','warn');
+  }
+  function dupRule(i){ var c=JSON.parse(JSON.stringify(lote[i])); c._struck=[]; lote.splice(i+1,0,c); if(editingIdx!=null && editingIdx>i)editingIdx++; renderLote(); toast('Edição duplicada','ok'); }
   function editRule(i){
-    var r=lote[i]; lote.splice(i,1); if(expandedIdx===i)expandedIdx=null; renderLote();
-    if(r.type==='ins'){ loadInsRule(r); return; }
-    if(r.type==='rename'){ loadRenameRule(r); return; }
-    setCompMode('swap');
-    setSrc(r.code,libDesc(r.code)); setDst(r.dst,libDesc(r.dst),r.dst==='');
+    var r=lote[i]; if(expandedIdx===i)expandedIdx=null;
+    startEdit(i);                       /* não remove o cartão: marca como "editando" */
+    if(r.type==='ins'){ loadInsRule(r); }
+    else if(r.type==='rename'){ loadRenameRule(r); }
+    else { setCompMode('swap'); setSrc(r.code,libDesc(r.code)); setDst(r.dst,libDesc(r.dst),r.dst===''); }
+    renderLote();
+    $('compEditBanner').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   /* atribui os programas marcados às edições que estão sem programas */
   function aplicarMarcados(){
@@ -1388,6 +1447,8 @@
   /* v4: compositor com abas — o bloco é montado inline, sem modal */
   var compMode='swap';
   function setCompMode(m){
+    /* trocar de aba durante uma edição (para outro tipo) cancela a edição em curso */
+    if(editingIdx!=null && lote[editingIdx] && lote[editingIdx].type!==m){ cancelEdit(); }
     compMode=m;
     $('ctabSwap').classList.toggle('sel',m==='swap');
     $('ctabIns').classList.toggle('sel',m==='ins');
@@ -1442,6 +1503,10 @@
     var r=ilRule();
     if(!r.text){ $('ilText').focus(); return; }
     if(r.mode==='code'&&!r.code){ toast('Escolha o código de referência','warn'); return; }
+    if(editingIdx!=null){
+      r.progs=progsOf(lote[editingIdx]); lote[editingIdx]=r; finishEdit();
+      $('ilText').value=''; ilPreview(); renderLote(true); toast('Edição atualizada','ok'); return;
+    }
     if(!selProgs().length){ toast('Marque ao menos 1 programa','warn'); return; }
     r.progs=selNames();
     lote.push(r); $('ilText').value=''; ilPreview();
@@ -1471,6 +1536,10 @@
     if(!to){ $('rnName').focus(); return; }
     if(/[\\\/:*?"<>|]/.test(to)){ toast('Nome inválido: não use \\ / : * ? " < > |','warn'); return; }
     var ext=rnExtOf(p.name);
+    if(editingIdx!=null){
+      lote[editingIdx]={type:'rename',from:p.name,to:to,ext:ext,progs:[p.name]};
+      finishEdit(); p.sel=false; renderProgs(); renderLote(true); toast('Renomeação atualizada','ok'); return;
+    }
     lote.push({type:'rename',from:p.name,to:to,ext:ext,progs:[p.name]});
     var nx=rnNextFrom(to);
     if(nx){ $('rnPrefix').value=nx.prefix; rnCounter=nx.num; } else { rnCounter++; }
@@ -1731,7 +1800,7 @@
       var hasBlk=BLOCKS.some(function(b){return b.name===c[0];});
       return '<div class="lib-row"><span class="code">'+esc(c[0])+'</span><span class="desc">'+esc(c[1])+'</span>'
         +(hasBlk?'<span class="blk">bloco</span>':'')
-        +'<button class="filex" data-c="'+esc(c[0])+'" onclick="removeLibCode(this.dataset.c)" title="Remover da biblioteca">✕</button></div>';
+        +'<button class="act-btn act-btn--del" data-c="'+esc(c[0])+'" onclick="removeLibCode(this.dataset.c)" title="Remover da biblioteca"><span class="ai">🗑</span>Excluir</button></div>';
     }).join('') : '<div class="lib-row empty">Nenhum código encontrado.</div>';
   }
   function removeLibCode(code){

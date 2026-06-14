@@ -1,19 +1,19 @@
 # Handoff — FlowNC — 2026-06-14
 
-Status: Nova feature "Renomear programa" prototipada no mockup v4 (aguardando validação visual do Mestre).
+Status: Plano de finalização pronto + continuidade preparada. Pronto para iniciar a implementação.
 
 Feito nesta sessão:
-- **Nova função "✎ Renomear programa"** no mockup `mockups/painel-final.v4.html` (MOCKUP PRIMEIRO), como 3º tipo de edição ao lado de "Inserir bloco".
-- **Decisões do Mestre:** muda o NOME DO ARQUIVO no disco (extensão mantida); formato personalizado (prefixo + nº inicial); dinâmica "1 por vez": escolhe 1 programa → confirma nome → "+ Adicionar ao lote" → número incrementa sozinho + programa sai da seleção → repete; pode digitar qualquer nome.
-- **Implementado no mockup:** aba + compositor (prefixo/início/programa/novo nome), auto-incremento, auto-desmarcar, cartão `de → para`, detecção de nome repetido (âmbar + chip + Publicar bloqueado), resumo na Conferência, renomeação real em 2 fases no Publicar, CSS.
-- **Plano completo** salvo em `C:\Users\USUARIO\.claude\plans\quero-adicionar-uma-nova-jolly-toast.md` (mockup→core→app→testes) — NÃO aprovado ainda (ExitPlanMode rejeitado: Mestre pediu mockup primeiro).
+- **Mockup** `painel_final_aprovado.html` (renomeado de painel-final.v4.html): nova função **Renomear programa**; **cartões uniformes** + barra de ações ícone+texto (Editar/Duplicar/Excluir); feedback "editando"; lista de Programas sem "Excluir" e em colunas estilo Explorer.
+- **Auditoria app × mockup** + verificação da logo; divergências mapeadas e validadas com o Mestre.
+- **Change OpenSpec** `renomear-programa-lote` criada (proposal/design/specs/tasks) — pronta para `/opsx:apply`.
+- **Continuidade (Fase 0):** criado `docs/CONTEXTO-FLOWNC.md` (fonte de verdade única); `PLAN.md` reescrito (Fases 0–5); protocolos de início/fim de sessão gravados no `CLAUDE.md`.
 
-Onde parou: mockup pronto e aberto no navegador para validação visual.
+Onde parou: Fase 0 concluída (docs de continuidade prontos).
 
-Próximo passo: Mestre valida o mockup; depois criar a mudança OpenSpec `renomear-programa-lote` e PORTAR para o app (`flownc/`) — destaque: nova função de core p/ renomear arquivo no disco com segurança (hoje só reescreve conteúdo, nunca renomeou), com testes próprios.
+Próximo passo: **Fase 1 — implementar Renomear programa** via `/opsx:apply` (change `renomear-programa-lote`). Depois Fase 2 (padronizar cartões/ações no app), Fase 3 (logo/rail), Fase 4 (verificação), Fase 5 (docs).
 
-Blockers: Aguardando validação visual do Mestre.
+Blockers: nenhum.
 
-Arquivos tocados: mockups/painel-final.v4.html, HANDOFF.md.
+Arquivos tocados: mockups/painel_final_aprovado.html, docs/CONTEXTO-FLOWNC.md, PLAN.md, CLAUDE.md, HANDOFF.md, openspec/changes/renomear-programa-lote/*.
 
 Retomar com: "continuar"
