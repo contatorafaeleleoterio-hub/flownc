@@ -305,6 +305,16 @@
   .racts .del{color:var(--color-danger);font-weight:700}
   .racts .del:hover{background:var(--color-danger-bg)}
   .rc-conflict{display:flex;align-items:center;gap:var(--sp-8);font:var(--t-caption);color:var(--color-warning)}
+  /* aba renomear programa */
+  .rformula .rfrom{color:var(--color-text-secondary)}
+  .rn-sel{height:var(--h-field);display:flex;align-items:center;padding:0 var(--sp-12);
+    border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    background:var(--color-bg-rail);font:var(--t-mono-md);color:var(--color-interactive);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rn-sel.warn{color:var(--color-text-tertiary);font:var(--t-ui)}
+  .rn-name-wrap{display:flex;align-items:center;gap:var(--sp-8)}
+  .rn-name-wrap .ac-input{flex:1}
+  .rn-ext{font:var(--t-mono-md);color:var(--color-text-tertiary);flex-shrink:0}
   /* dropdowns inline no cartão de troca (origem → destino editáveis) */
   .rc-row .libdrop{flex:0 0 auto}
   .rc-row .libdrop .libdrop-btn{width:128px}
@@ -650,6 +660,7 @@
         <div class="comp-tabs" role="tablist">
           <button class="ctab sel" id="ctabSwap" onclick="setCompMode('swap')">Trocar código</button>
           <button class="ctab" id="ctabIns" onclick="setCompMode('ins')">➕ Inserir bloco</button>
+          <button class="ctab" id="ctabRename" onclick="setCompMode('rename')">✎ Renomear programa</button>
         </div>
         <div class="note nv4">✦ <b>Mudança v4:</b> os dois tipos de edição viraram <b>abas do mesmo compositor</b>, com um
           único botão <b>"+ Adicionar ao lote"</b>, e a prévia do bloco aparece aqui mesmo, sem modal. <b>Programas por edição:</b>
@@ -702,6 +713,23 @@
           </div>
           <div class="sa-group" id="ilBlocks"></div>
           <div class="preview"><div class="pvh" id="ilPvh">Prévia</div><pre class="ins-preview" id="ilPreviewBox">—</pre></div>
+        </div>
+        <div id="compRename" class="gone">
+          <div class="comp-row">
+            <div class="comp-field" style="max-width:110px"><span class="label-caps">Prefixo</span>
+              <input class="ac-input" id="rnPrefix" value="" placeholder="(opcional)" oninput="rnSync()"></div>
+            <div class="comp-field" style="max-width:120px"><span class="label-caps">Começar em Nº</span>
+              <input class="ac-input ins-num" id="rnStart" type="number" min="0" value="1" oninput="rnReset()"></div>
+            <div class="comp-field"><span class="label-caps">Programa selecionado</span>
+              <div class="rn-sel" id="rnSelInfo">Marque 1 programa à esquerda</div></div>
+            <div class="comp-field"><span class="label-caps">Novo nome do arquivo</span>
+              <div class="rn-name-wrap"><input class="ac-input" id="rnName" value="" placeholder="novo nome" oninput="refreshAddBtn()"><span class="rn-ext" id="rnExt"></span></div></div>
+            <button class="comp-addbtn" id="rnOk" onclick="rnConfirm()" disabled>+ Adicionar ao lote</button>
+          </div>
+          <div class="note">🛈 <b>Renomear programa (1 por vez):</b> escolha <b>1</b> programa, confirme o novo nome e clique em
+            "+ Adicionar ao lote". O número <b>sobe sozinho</b> e o programa <b>sai da seleção</b> — marque o próximo e repita.
+            Pode digitar <b>qualquer nome</b> no lugar do sugerido. Renomeia o <b>arquivo</b> (a extensão é mantida); nomes não
+            podem se repetir — o lote avisa em âmbar se houver dois iguais.</div>
         </div>
         <div class="note">🛈 <b>Intenção (funil unificado):</b> a edição montada cai <b>direto</b> no lote, aqui embaixo.
           No v2 existiam duas listas ("Edições montadas" + Resumo) e dois botões "adicionar" — um passo a mais e o risco
@@ -1120,7 +1148,7 @@
     var chip=$('progChip');
     chip.textContent = tot? (n+' de '+tot+' marcado'+(n===1?'':'s')) : 'nenhum programa';
     chip.className='chip '+(n>0?'ok':'mut');
-    refreshCta(); refreshAddBtn(); refreshAplicar();
+    refreshCta(); refreshAddBtn(); refreshAplicar(); rnSync();
   }
   function toggleProg(ev,i){ if(ev)ev.stopPropagation(); PROGS[i].sel=!PROGS[i].sel; renderProgs(); }
   function marcarTodos(){ PROGS.forEach(function(p){p.sel=true;}); renderProgs(); }
@@ -1172,6 +1200,14 @@
     /* aba inserir bloco: o botão também exige programas marcados */
     var il=$('ilOk');
     if(il){ il.disabled=!temProg; il.title=temProg?'Adicionar este bloco ao lote':'Marque ao menos 1 programa'; }
+    /* aba renomear: exige EXATAMENTE 1 programa marcado + nome preenchido */
+    var rn=$('rnOk');
+    if(rn){
+      var oneSel=selProgs().length===1, hasName=!!($('rnName').value||'').trim();
+      rn.disabled=!(oneSel&&hasName);
+      rn.title = !oneSel ? 'Marque exatamente 1 programa para renomear'
+        : !hasName ? 'Digite o novo nome' : 'Adicionar renomeação ao lote';
+    }
   }
   function setSrc(code,desc){
     srcVal=code||'';
@@ -1229,7 +1265,7 @@
     return '<div class="rc-prog-expand">'+rows+'</div>';
   }
   function renderLote(flash){
-    var box=$('loteList'), origin=loteConflicts();
+    var box=$('loteList'), origin=loteConflicts(), renameC=renameConflicts();
     if(!lote.length){
       box.innerHTML='<div class="empty"><div class="e-ic">📋</div>'
         +'<div><div class="e-t1">Lote vazio</div>'
@@ -1237,14 +1273,22 @@
     } else {
       box.innerHTML=lote.map(function(r,i){
         var idx=('0'+(i+1)).slice(-2);
+        var rnKey=r.type==='rename'?(r.to+(r.ext||'')).toLowerCase():'';
+        var rnDup=r.type==='rename'&&renameC[rnKey]>1;
         var semProg=progsOf(r).length===0;
-        var warn=(r.type==='swap'&&origin[r.code]>1)||semProg;
+        var warn=(r.type==='swap'&&origin[r.code]>1)||semProg||rnDup;
         var np=progsOf(r).length, caret=(expandedIdx===i)?'▴':'▾';
         var btnProg='<button class="rc-prog'+(semProg?' warn':'')+'" onclick="toggleCardProg('+i+')" title="Ver/editar os programas desta edição">'+np+' programa'+(np===1?'':'s')+'  '+caret+'</button>';
         var dup='<span title="Duplicar" onclick="dupRule('+i+')">⧉</span>';
         var del='<span class="del" title="Remover do lote" onclick="delRule('+i+')">✕</span>';
         var head;
-        if(r.type==='ins'){
+        if(r.type==='rename'){
+          var ext=r.ext||rnExtOf(r.from);
+          var fR='✎ <span class="rfrom">'+esc(r.from)+'</span> <span class="rarrow">→</span> <b>'+esc(r.to+ext)+'</b>';
+          head='<span class="rformula">'+fR+'</span>'
+            +'<span class="racts"><span title="Editar (volta ao compositor)" onclick="editRule('+i+')">✎</span></span>'
+            +'<span style="flex:1"></span><span class="racts">'+del+'</span>';
+        } else if(r.type==='ins'){
           var nl=r.text.split('\n').length;
           var anchor=r.mode==='code'?'após '+esc(r.code):'após a linha '+r.line;
           var formula='➕ bloco · '+nl+' linha'+(nl>1?'s':'')+' <span class="insanchor">'+anchor+'</span>';
@@ -1258,6 +1302,7 @@
         var aviso='';
         if(semProg) aviso='<div class="rc-conflict"><span>▲</span> Sem programas — abra “'+np+' programas” ou remova esta edição.</div>';
         else if(r.type==='swap'&&origin[r.code]>1) aviso='<div class="rc-conflict"><span>▲</span> Conflito: <b>'+esc(r.code)+'</b> é alterado por mais de uma edição.</div>';
+        else if(rnDup) aviso='<div class="rc-conflict"><span>▲</span> Nome repetido: <b>'+esc(r.to+(r.ext||rnExtOf(r.from)))+'</b> é usado por mais de uma renomeação.</div>';
         var expand=(expandedIdx===i)?progExpandHtml(r,i):'';
         return '<div class="rcard'+(warn?' is-warn':'')+'">'
           +'<div class="rc-row"><span class="ridx">'+idx+'</span>'+head+'</div>'+aviso+expand+'</div>';
@@ -1267,7 +1312,8 @@
     var chip=$('loteChip');
     if(!lote.length){ chip.textContent='vazio'; chip.className='chip mut'; }
     else{
-      var nConf=lote.filter(function(r){return r.type==='swap'&&origin[r.code]>1;}).length;
+      var nConf=lote.filter(function(r){return r.type==='swap'&&origin[r.code]>1;}).length
+        + lote.filter(function(r){return r.type==='rename'&&renameC[(r.to+(r.ext||'')).toLowerCase()]>1;}).length;
       if(nConf){ chip.textContent='⚠ '+nConf+' conflito'+(nConf>1?'s':''); chip.className='chip warn'; }
       else{ chip.textContent=lote.length+' edição'+(lote.length>1?'ões':''); chip.className='chip ok'; }
     }
@@ -1293,6 +1339,7 @@
   function editRule(i){
     var r=lote[i]; lote.splice(i,1); if(expandedIdx===i)expandedIdx=null; renderLote();
     if(r.type==='ins'){ loadInsRule(r); return; }
+    if(r.type==='rename'){ loadRenameRule(r); return; }
     setCompMode('swap');
     setSrc(r.code,libDesc(r.code)); setDst(r.dst,libDesc(r.dst),r.dst==='');
   }
@@ -1344,9 +1391,12 @@
     compMode=m;
     $('ctabSwap').classList.toggle('sel',m==='swap');
     $('ctabIns').classList.toggle('sel',m==='ins');
+    $('ctabRename').classList.toggle('sel',m==='rename');
     $('compSwap').classList.toggle('gone',m!=='swap');
     $('compIns').classList.toggle('gone',m!=='ins');
+    $('compRename').classList.toggle('gone',m!=='rename');
     if(m==='ins'){ renderIlBlocks(); ilPreview(); }
+    if(m==='rename'){ rnSync(); }
   }
   function renderIlBlocks(){
     var box=$('ilBlocks');
@@ -1398,6 +1448,50 @@
     renderLote(true); toast('Bloco adicionado ao lote','ok');
   }
 
+  /* ============ RENOMEAR PROGRAMA (3º tipo de edição) ============ */
+  /* Dinâmica: 1 programa por vez. Escolhe na lista → confirma o nome → "+ Adicionar".
+     O número sobe sozinho e o programa sai da seleção; pode digitar qualquer nome. */
+  var rnCounter=1;
+  function rnExtOf(name){ var d=name.lastIndexOf('.'); return d>0?name.slice(d):''; }
+  /* deriva o próximo número a partir do nome usado (ex.: "abc5" → prefixo "abc", nº 6) */
+  function rnNextFrom(name){ var m=name.match(/^(.*?)(\d+)$/); return m?{prefix:m[1],num:parseInt(m[2],10)+1}:null; }
+  function rnReset(){ rnCounter=parseInt($('rnStart').value,10); if(isNaN(rnCounter))rnCounter=1; rnSync(); }
+  function rnSync(){
+    if(compMode!=='rename') return;
+    var sel=selProgs(), info=$('rnSelInfo'), ext=$('rnExt');
+    if(sel.length===1){ info.textContent=sel[0].name; info.classList.remove('warn'); ext.textContent=rnExtOf(sel[0].name); }
+    else{ info.textContent=(sel.length===0?'Marque 1 programa à esquerda':'Marque apenas 1 programa'); info.classList.add('warn'); ext.textContent=''; }
+    $('rnName').value=($('rnPrefix').value||'')+rnCounter;
+    refreshAddBtn();
+  }
+  function rnConfirm(){
+    var sel=selProgs();
+    if(sel.length!==1){ toast('Marque exatamente 1 programa para renomear','warn'); return; }
+    var p=sel[0], to=($('rnName').value||'').trim();
+    if(!to){ $('rnName').focus(); return; }
+    if(/[\\\/:*?"<>|]/.test(to)){ toast('Nome inválido: não use \\ / : * ? " < > |','warn'); return; }
+    var ext=rnExtOf(p.name);
+    lote.push({type:'rename',from:p.name,to:to,ext:ext,progs:[p.name]});
+    var nx=rnNextFrom(to);
+    if(nx){ $('rnPrefix').value=nx.prefix; rnCounter=nx.num; } else { rnCounter++; }
+    p.sel=false;                 /* desmarca o programa usado */
+    renderProgs();               /* re-render (chama rnSync → atualiza nome sugerido) */
+    renderLote(true);
+    toast('Renomeação adicionada ao lote','ok');
+  }
+  function loadRenameRule(r){
+    setCompMode('rename');
+    PROGS.forEach(function(p){ p.sel=(p.name===r.from); });
+    renderProgs();
+    $('rnName').value=r.to;       /* depois do renderProgs, para não sobrescrever */
+    refreshAddBtn();
+  }
+  /* nomes finais repetidos = conflito (programas não podem ter nomes iguais) */
+  function renameConflicts(){
+    var seen={}; lote.forEach(function(r){ if(r.type!=='rename')return; var k=(r.to+(r.ext||'')).toLowerCase(); seen[k]=(seen[k]||0)+1; });
+    return seen;
+  }
+
   /* ============ CONFERIR (varredura real) → PUBLICAR ============ */
   var lastScan=null;
   /* v4 (correção de honestidade): a varredura agora simula o MESMO pipeline da publicação —
@@ -1421,6 +1515,8 @@
           var t=insertAt(txt,r);
           res[i].per.push({name:name,n:t.ok?1:0,at:t.at});
           if(t.ok) txt=t.text;
+        } else if(r.type==='rename'){
+          res[i].per.push({name:name,n:0});   /* renomear não mexe no texto */
         } else {
           var a=applyRule(txt,r.code,r.dst);
           res[i].per.push({name:name,n:a.n});
@@ -1432,10 +1528,11 @@
     return res;
   }
   /* monta o texto "X trocas · bloco em Y programas" só com as partes que existem */
-  function pubFacts(sw,ins){
+  function pubFacts(sw,ins,ren){
     var parts=[];
     if(sw) parts.push(sw+' troca'+(sw===1?'':'s'));
     if(ins) parts.push('bloco em '+ins+' programa'+(ins===1?'':'s'));
+    if(ren) parts.push(ren+' renomeação'+(ren===1?'':'ões'));
     return parts.length?parts.join(' · '):'nada a alterar';
   }
   function exampleFor(r){
@@ -1457,18 +1554,22 @@
     lastScan=scanLote();
     var origin=loteConflicts();
     var totSwap=0, totIns=0;
-    lastScan.forEach(function(r){ if(r.rule.type==='ins') totIns+=r.total; else totSwap+=r.total; });
+    lastScan.forEach(function(r){ if(r.rule.type==='ins') totIns+=r.total; else if(r.rule.type!=='rename') totSwap+=r.total; });
+    var totRen=lote.filter(function(r){return r.type==='rename';}).length;
+    var renameC=renameConflicts();
     var totAll=totSwap+totIns;
+    var hasAction=totAll>0||totRen>0;
     var union=loteProgs();
     var nSel=union.length;
     var nHit=union.filter(function(name){ return lastScan.some(function(r){ return r.per.some(function(q){return q.name===name&&q.n>0;}); }); }).length;
     /* v4: o número da decisão abre o modal — antes o total ficava miúdo no rodapé */
     var html='<div class="note nv4">✦ <b>Mudança v4:</b> o total da decisão agora abre o modal em destaque, e os programas com 0 ocorrência ficam recolhidos numa linha por edição — antes cada edição listava todos os programas e os zeros afogavam o que de fato muda. O rodapé fixo repete o veredito: com conflito no lote, o botão vira <b>"Publicar mesmo assim"</b> (âmbar), para o aviso não sumir rolando a lista. E a contagem agora simula o mesmo encadeamento da publicação — número conferido = número gravado.</div>';
-    html+='<div class="conf-sum'+(totAll===0?' zero':'')+'"><span class="cs-n">'+totAll+'</span>'
+    html+='<div class="conf-sum'+(!hasAction?' zero':'')+'"><span class="cs-n">'+totAll+'</span>'
       +'<div class="cs-t">'+(totAll===0
-        ? 'nenhuma alteração encontrada nos programas do lote'
+        ? (totRen>0 ? '<b>'+totRen+'</b> programa'+(totRen>1?'s serão renomeados':' será renomeado')
+                    : 'nenhuma alteração encontrada nos programas do lote')
         : 'alteraç'+(totAll===1?'ão':'ões')+' em <b>'+nHit+' de '+nSel+'</b> programas do lote')
-      +'<div class="cs-sub">'+pubFacts(totSwap,totIns)+' · nada foi gravado ainda</div></div></div>';
+      +'<div class="cs-sub">'+pubFacts(totSwap,totIns,totRen)+' · nada foi gravado ainda</div></div></div>';
     /* avisos primeiro: conflito e zero-ocorrência */
     Object.keys(origin).filter(function(k){return origin[k]>1;}).forEach(function(k){
       html+='<div class="confwarn">▲ Conflito: <b>'+esc(k)+'</b> é alterado por mais de uma edição — revise antes de publicar.</div>';
@@ -1524,19 +1625,34 @@
         +'<span class="tot">'+(r.total===0?'0 trocas':r.total+' troca'+(r.total>1?'s':'')+' em '+hit+' programa'+(hit>1?'s':''))+'</span></div>'
         +per+exh+'</div>';
     }).join('');
+    /* resumo das renomeações (não mexem no texto — entram como bloco próprio) */
+    if(totRen>0){
+      var rows=lote.filter(function(r){return r.type==='rename';}).map(function(r){
+        var ext=r.ext||rnExtOf(r.from), dup=renameC[(r.to+ext).toLowerCase()]>1;
+        return '<div class="confprog'+(dup?' zero':'')+'"><span class="cf-name">'+esc(r.from)+' → <b>'+esc(r.to+ext)+'</b></span>'
+          +'<span class="cf-n">'+(dup?'⚠ nome repetido':'renomeia o arquivo')+'</span></div>';
+      }).join('');
+      html+='<div class="confcard"><div class="conf-h"><span class="ridx">✎</span>'
+        +'<span class="f">✎ Renomear programa</span><span class="tot">'+totRen+' arquivo'+(totRen>1?'s':'')+'</span></div>'+rows+'</div>';
+    }
     html+='<div class="grava-line">🛡 Ao publicar: gravação <b>atômica</b> na pasta original, com <b>conferência dupla SHA-256</b> '
-        +'— o arquivo nunca fica parcial. Sem cópia de backup no app.</div>';
+        +'— o arquivo nunca fica parcial. Renomear move o arquivo (extensão mantida); nomes repetidos travam a publicação. Sem cópia de backup no app.</div>';
     $('confBody').innerHTML=html;
     /* v4: o veredito mora no rodapé FIXO (que não rola) — com conflito, o botão muda de cara
        ("Publicar mesmo assim", âmbar) para o aviso não sumir na hora exata da decisão */
     var nConf=Object.keys(origin).filter(function(k){return origin[k]>1;}).length;
-    $('confFacts').innerHTML = totAll===0 ? 'nada a publicar'
+    var nRenDup=Object.keys(renameC).filter(function(k){return renameC[k]>1;}).length;
+    var canPub=hasAction && nRenDup===0;
+    $('confFacts').innerHTML = !hasAction ? 'nada a publicar'
+      : nRenDup ? '<span class="cf-warnfoot">▲ '+nRenDup+' nome'+(nRenDup>1?'s':'')+' repetido'+(nRenDup>1?'s':'')+' — corrija antes de publicar</span>'
       : (nConf?'<span class="cf-warnfoot">▲ '+nConf+' conflito'+(nConf>1?'s':'')+' no lote</span> · ':'')
         +'nada foi gravado — “Publicar” aplica com gravação atômica + SHA-256';
     var pb=$('pubBtn');
-    pb.disabled=(totAll===0);
-    pb.textContent = totAll===0 ? 'Nada a publicar' : (nConf?'Publicar mesmo assim — ':'Publicar — ')+pubFacts(totSwap,totIns);
-    pb.className='mbtn '+(totAll===0?'ghost':(nConf?'warn':'orange'));
+    pb.disabled=!canPub;
+    pb.textContent = !hasAction ? 'Nada a publicar'
+      : nRenDup ? 'Corrija os nomes repetidos'
+      : (nConf?'Publicar mesmo assim — ':'Publicar — ')+pubFacts(totSwap,totIns,totRen);
+    pb.className='mbtn '+(!canPub?(nRenDup?'warn':'ghost'):(nConf?'warn':'orange'));
     show('ovConf');
   }
   function two(n){return ('0'+n).slice(-2);}
@@ -1557,22 +1673,32 @@
   function finishPub(){
     /* aplica de verdade nos arquivos de exemplo (realismo: o editor passa a mostrar o resultado);
        as regras rodam na ordem do lote — uma troca antes pode mudar a âncora de um bloco depois */
-    var totSwap=0, totIns=0, union=loteProgs();
+    var totSwap=0, totIns=0, totRen=0, union=loteProgs();
     union.forEach(function(name){
       var txt=FILES[name]||'';
       lote.forEach(function(r){
         if(progsOf(r).indexOf(name)<0) return;
         if(r.type==='ins'){ var t=insertAt(txt,r); if(t.ok){ txt=t.text; totIns++; } }
+        else if(r.type==='rename'){ return; }   /* renomear é feito depois, em duas fases */
         else { var res=applyRule(txt,r.code,r.dst); txt=res.text; totSwap+=res.n; }
       });
       FILES[name]=txt;
     });
+    /* renomeação do ARQUIVO em duas fases (temp → final) para suportar trocas circulares */
+    var ops=[];
+    lote.forEach(function(r){
+      if(r.type!=='rename') return;
+      var p=null; for(var z=0;z<PROGS.length;z++){ if(PROGS[z].name===r.from){ p=PROGS[z]; break; } }
+      if(p) ops.push({p:p,to:r.to+(r.ext||rnExtOf(r.from))});
+    });
+    ops.forEach(function(o,k){ var tmp=' tmp'+k; FILES[tmp]=FILES[o.p.name]; delete FILES[o.p.name]; o.tmp=tmp; });
+    ops.forEach(function(o){ FILES[o.to]=FILES[o.tmp]; delete FILES[o.tmp]; if(currentFile===o.p.name)currentFile=o.to; o.p.name=o.to; totRen++; });
     var d=new Date();
     var when=two(d.getDate())+'/'+two(d.getMonth()+1)+' '+two(d.getHours())+':'+two(d.getMinutes());
-    HIST.unshift({when:when,cfg:activeConfig,edits:lote.length,progs:union.length,swaps:totSwap,ins:totIns});
+    HIST.unshift({when:when,cfg:activeConfig,edits:lote.length,progs:union.length,swaps:totSwap,ins:totIns,ren:totRen});
     $('pubH').textContent='Publicado ✓';
     $('pubBody').innerHTML='<div class="saved-ic">✓</div>'
-      +'<div class="step act">'+pubFacts(totSwap,totIns)+' — gravado em '+union.length+' programa'+(union.length===1?'':'s')+' · gravação atômica · conferência dupla OK</div>'
+      +'<div class="step act">'+pubFacts(totSwap,totIns,totRen)+' — gravado em '+union.length+' programa'+(union.length===1?'':'s')+' · gravação atômica · conferência dupla OK</div>'
       +'<div class="saved-actions"><button class="mbtn ghost" onclick="hide(\'ovPub\');go(\'historico\')">Ver no Histórico</button> '
       +'<button class="mbtn save" onclick="novoLote()">OK — novo lote</button></div>';
     lote=[]; lastScan=null; renderLote();
@@ -1591,7 +1717,7 @@
     }
     box.innerHTML=HIST.map(function(h){
       return '<div class="histrow"><span class="hw">'+esc(h.when)+'</span>'
-        +'<span class="hfacts">'+h.edits+' edição'+(h.edits>1?'ões':'')+' · '+pubFacts(h.swaps,h.ins||0)+' em '+h.progs+' programa'+(h.progs>1?'s':'')+'</span>'
+        +'<span class="hfacts">'+h.edits+' edição'+(h.edits>1?'ões':'')+' · '+pubFacts(h.swaps,h.ins||0,h.ren||0)+' em '+h.progs+' programa'+(h.progs>1?'s':'')+'</span>'
         +'<span class="hcfg">'+esc(h.cfg)+'</span></div>';
     }).join('');
   }

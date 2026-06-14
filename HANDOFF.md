@@ -1,20 +1,19 @@
 # Handoff — FlowNC — 2026-06-14
 
-Status: Planejamento da Landing Page Concluído — Plano de Implementação aprovado e consolidado em `docs/PLANO-LANDING-PAGE.md`.
+Status: Nova feature "Renomear programa" prototipada no mockup v4 (aguardando validação visual do Mestre).
 
 Feito nesta sessão:
-- **Alinhamento de Copy e Roteiro:** Otimização do roteiro de vendas em `docs/PAGINA-DE-VENDAS.md` utilizando jargão de chão de fábrica (setup de máquina, tempo de máquina parada, quebra de ferramenta, colisão de cabeçote, tecnologia Borda CNC).
-- **Consolidação do Plano:** Atualização do plano de implementação técnico para a criação local do site na pasta `site/` (HTML, CSS e JS puros), integrando a paleta de cores (fundo claro, slate contrastante, laranja exclusivo para CTAs) e tipografia IBM Plex Sans/Mono do mockup v4.
-- **Registro de Decisão:** Adicionada a Decisão `#13` em `docs/DECISOES.md` mantendo o site dentro do repositório local na pasta `site/`.
-- **Limpeza de Arquivos:** O plano de execução aprovado substituiu as propostas e sugestões anteriores, deixando apenas a versão consolidada em `docs/PLANO-LANDING-PAGE.md`.
+- **Nova função "✎ Renomear programa"** no mockup `mockups/painel-final.v4.html` (MOCKUP PRIMEIRO), como 3º tipo de edição ao lado de "Inserir bloco".
+- **Decisões do Mestre:** muda o NOME DO ARQUIVO no disco (extensão mantida); formato personalizado (prefixo + nº inicial); dinâmica "1 por vez": escolhe 1 programa → confirma nome → "+ Adicionar ao lote" → número incrementa sozinho + programa sai da seleção → repete; pode digitar qualquer nome.
+- **Implementado no mockup:** aba + compositor (prefixo/início/programa/novo nome), auto-incremento, auto-desmarcar, cartão `de → para`, detecção de nome repetido (âmbar + chip + Publicar bloqueado), resumo na Conferência, renomeação real em 2 fases no Publicar, CSS.
+- **Plano completo** salvo em `C:\Users\USUARIO\.claude\plans\quero-adicionar-uma-nova-jolly-toast.md` (mockup→core→app→testes) — NÃO aprovado ainda (ExitPlanMode rejeitado: Mestre pediu mockup primeiro).
 
-Onde parou: O planejamento de copy, design e comportamento da Landing Page foi inteiramente concluído e aprovado. 
+Onde parou: mockup pronto e aberto no navegador para validação visual.
 
-Próximo passo: Ao iniciar uma nova sessão, **iniciar imediatamente a execução e codificação da Landing Page** na pasta `site/` (criando `index.html`, `style.css`, `js/main.js` e assets) com base no plano em `docs/PLANO-LANDING-PAGE.md`.
+Próximo passo: Mestre valida o mockup; depois criar a mudança OpenSpec `renomear-programa-lote` e PORTAR para o app (`flownc/`) — destaque: nova função de core p/ renomear arquivo no disco com segurança (hoje só reescreve conteúdo, nunca renomeou), com testes próprios.
 
-Blockers: Nenhum.
+Blockers: Aguardando validação visual do Mestre.
 
-Arquivos tocados: docs/PLANO-LANDING-PAGE.md, docs/PAGINA-DE-VENDAS.md, docs/DECISOES.md, flownc-estado.md, HANDOFF.md.
+Arquivos tocados: mockups/painel-final.v4.html, HANDOFF.md.
 
-Retomar com: "Iniciar a execução do plano da Landing Page do FlowNC"
-
+Retomar com: "continuar"
