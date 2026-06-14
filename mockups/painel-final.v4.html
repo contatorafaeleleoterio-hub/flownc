@@ -40,11 +40,12 @@
   2. UM CAMINHO, UMA LISTA — a edição montada cai DIRETO no lote. Acabou o estágio intermediário
      "Edições montadas" e os dois botões "adicionar" quase iguais do v2.
   3. NOME DO BOTÃO = EFEITO DO BOTÃO — "Conferir lote" só confere (nada é gravado);
-     "Publicar" grava com backup. O v2 dizia "Executar" num botão que não executava.
+     "Publicar" grava (atômico + SHA-256). O v2 dizia "Executar" num botão que não executava.
   4. LUGARES, NÃO MODOS — barra lateral com 4 lugares fixos (Lote · Editor · Códigos · Histórico).
      O editor ganha tela própria (linhas de NC são longas); a Biblioteca deixa de ser modal.
-  5. TODA GRAVAÇÃO TEM VOLTA — Histórico com "restaurar originais" (usa o backup versionado que o
-     app já cria) e "Desfazer" após salvar no editor (compensa o salvar-sem-cópia, que é decisão mantida).
+  5. GRAVAÇÃO SEGURA, SEM BACKUP NO APP — a publicação grava de forma atômica com conferência dupla
+     SHA-256 (o arquivo nunca fica parcial). O app NÃO guarda cópia dos originais (a fonte de verdade
+     é o PC dos programadores); o Histórico é só registro. No editor, "Desfazer" no toast após salvar.
 
   As anotações dentro da tela explicam cada decisão no lugar onde ela vive:
   🛈 laranja = intenção herdada do v3 · ✦ azul = mudança do v4.
@@ -202,12 +203,6 @@
     font:var(--t-caption);cursor:pointer;background:transparent;color:#D7E0EA}
   .topbtn:hover{background:var(--color-slate-2);color:var(--color-white)}
   .topbtn.on{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-white)}
-  /* verdade global: pasta de backup sempre visível */
-  .chip-backup{height:var(--h-ghost);display:flex;align-items:center;gap:var(--sp-8);padding:0 var(--sp-12);
-    border-radius:var(--radius-sm);border:var(--border-width) solid #4A6076;background:transparent;cursor:pointer;
-    font:var(--t-caption);color:#D7E0EA}
-  .chip-backup:hover{background:var(--color-slate-2)}
-  .chip-backup code{font:var(--t-mono-sm);color:var(--color-white)}
 
   /* ====== VIEWS ====== */
   .view{display:none;flex:1;min-height:0;padding:var(--sp-16);gap:var(--sp-16)}
@@ -239,8 +234,11 @@
   .editbtn:focus-visible,.racts span:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
   /* ====== VIEW LOTE — Programas (esq) | Lote de edições (dir) ====== */
-  #view-lote .panel.programas{flex:11 1 0;min-width:560px}
-  #view-lote .panel.lotep{flex:9 1 0;min-width:460px;background:var(--color-panel-right)}
+  /* o painel direito (edição/conferência/ações) é o mais importante e ganha mais
+     espaço (~60%); Programas é praticamente estático (só seleção) e fica compacto
+     (~40%). Proporção 2/3. */
+  #view-lote .panel.programas{flex:2 1 0;min-width:420px}
+  #view-lote .panel.lotep{flex:3 1 0;min-width:520px;background:var(--color-panel-right)}
 
   .files-head{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-12);
     padding:var(--sp-4) calc(var(--sp-12) + 6px) var(--sp-4) var(--sp-12);margin-bottom:var(--sp-8);
@@ -307,6 +305,26 @@
   .racts .del{color:var(--color-danger);font-weight:700}
   .racts .del:hover{background:var(--color-danger-bg)}
   .rc-conflict{display:flex;align-items:center;gap:var(--sp-8);font:var(--t-caption);color:var(--color-warning)}
+  /* dropdowns inline no cartão de troca (origem → destino editáveis) */
+  .rc-row .libdrop{flex:0 0 auto}
+  .rc-row .libdrop .libdrop-btn{width:128px}
+  .rarrow{font:var(--t-mono-md);color:var(--color-text-tertiary)}
+  /* botão "N programas ▾" — abre/fecha o acordeão dentro do cartão */
+  .rc-prog{height:var(--h-ghost);padding:0 var(--sp-12);border:var(--border-width) solid var(--color-border);
+    border-radius:var(--radius-sm);background:var(--color-white);color:var(--color-interactive);
+    font:var(--t-caption);cursor:pointer;box-shadow:var(--metal);white-space:nowrap}
+  .rc-prog:hover{background:var(--color-interactive-bg)}
+  .rc-prog.warn{color:var(--color-warning);border-color:var(--color-warning-border);background:var(--color-warning-bg)}
+  /* área expansível (acordeão): a lista de programas da edição, largura total */
+  .rc-prog-expand{background:var(--color-bg-rail);border-radius:var(--radius-sm);padding:var(--sp-8);
+    display:flex;flex-direction:column;gap:var(--sp-2)}
+  .rc-prog-expand .pp-row{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-2) var(--sp-4)}
+  .rc-prog-expand .pp-name{flex:1;font:var(--t-mono-sm);color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rc-prog-expand .pp-name.struck{text-decoration:line-through;color:var(--color-text-tertiary)}
+  .rc-prog-expand .pp-x{min-width:72px;height:24px;border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    background:var(--color-white);color:var(--color-danger);font:var(--t-caption);cursor:pointer;box-shadow:var(--metal)}
+  .rc-prog-expand .pp-x:hover{background:var(--color-danger-bg)}
+  .rc-prog-expand .pp-empty{font:var(--t-caption);color:var(--color-text-tertiary);padding:var(--sp-4)}
 
   .lotefoot{margin-top:var(--sp-12);flex-shrink:0;display:flex;flex-direction:column;gap:var(--sp-8)}
   .lotefacts{display:flex;align-items:center;gap:var(--sp-8);font:var(--t-caption);color:var(--color-text-secondary);flex-wrap:wrap}
@@ -503,9 +521,9 @@
   .confex .where{font:var(--t-caption);color:var(--color-text-tertiary)}
   .confwarn{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-8) var(--sp-12);font:var(--t-caption);
     color:var(--color-warning);background:var(--color-warning-bg);border-radius:var(--radius-sm);margin-bottom:var(--sp-8)}
-  .backup-line{display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap;padding:var(--sp-8) var(--sp-12);
+  .grava-line{display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap;padding:var(--sp-8) var(--sp-12);
     background:var(--color-success-bg);border-radius:var(--radius-sm);font:var(--t-caption);color:var(--color-success)}
-  .backup-line code{font:var(--t-mono-sm);color:var(--color-text-secondary)}
+  .grava-line code{font:var(--t-mono-sm);color:var(--color-text-secondary)}
 
   /* toast (com botão de ação opcional, ex.: Desfazer) */
   .toast{position:absolute;left:50%;bottom:var(--sp-24);transform:translateX(-50%) translateY(8px);
@@ -582,15 +600,11 @@
     <!-- ===== TOPO: verdades globais ===== -->
     <div class="top">
       <div class="brand"><div class="nm">FlowNC</div><div class="sub">Editor de Lotes</div></div>
-      <div class="cfgsel" id="cfgCtl" onclick="toggleCfg(event)" title="Configuração (receita) ativa — carregar uma preenche o lote inteiro">
-        <span class="mname" id="cfgName">Máquina 01</span><span class="caret">▾</span>
-        <div class="cfgmenu" id="cfgMenu"></div>
-      </div>
-      <!-- v4: botão "Salvar configuração" removido do topo — fazia o MESMO que o item
-           "+ Nova configuração…" do menu ao lado (dois controles, uma ação). Agora a ação
-           mora só no menu da receita, com nome claro: "Salvar lote atual como…". -->
+      <!-- v4 (sincronia com o app): a configuração deixou de ser um seletor global no topo.
+           Agora "Abrir/Salvar configuração" moram no painel "Lote de edições", e uma
+           configuração é UMA TROCA de código (origem→destino) que carrega nos campos do
+           compositor — não um lote inteiro. -->
       <span class="spacer"></span>
-      <button class="chip-backup" onclick="changeBackup()" title="Pasta onde os originais são guardados a cada publicação — clique para trocar">📁 backup: <code id="bkPath">D:\CNC\backup\</code> · mudar</button>
       <button class="topbtn on" id="noteBtn" onclick="toggleNotes()">🛈 Anotações</button>
     </div>
 
@@ -609,7 +623,9 @@
           <div class="ptitle">Programas</div>
           <span class="chip mut" id="progChip">0 de 0 marcados</span>
           <div class="phead-actions">
-            <button class="ghost" id="selAllBtn" onclick="toggleSelAll()">Marcar todos</button>
+            <button class="ghost" onclick="atualizarLista()" title="Relê data e tamanho dos arquivos; remove da lista os que não existem mais">↻ Atualizar</button>
+            <button class="ghost" id="selAllBtn" onclick="marcarTodos()">Marcar todos</button>
+            <button class="ghost" onclick="desmarcarSel()" title="Limpa a marcação atual (para escolher outros programas)">Desmarcar selecionados</button>
             <button class="ghost" onclick="addProgs()">+ Adicionar programa(s)…</button>
           </div>
         </div>
@@ -624,19 +640,22 @@
       <!-- LOTE DE EDIÇÕES -->
       <div class="panel lotep">
         <div class="phead">
-          <div class="ptitle">Lote de edições</div>
+          <div class="ptitle">Editar Lote</div>
           <span class="chip mut" id="loteChip">vazio</span>
+          <div class="phead-actions">
+            <button class="btn-soft" onclick="openConfigMenu(this)" title="Carregar uma troca salva nos campos do compositor">Abrir configuração</button>
+            <button class="btn-soft" onclick="openSaveConfig()" title="Salvar a troca montada no compositor com um nome (sem os programas)">Salvar configuração</button>
+          </div>
         </div>
         <div class="comp-tabs" role="tablist">
           <button class="ctab sel" id="ctabSwap" onclick="setCompMode('swap')">Trocar código</button>
           <button class="ctab" id="ctabIns" onclick="setCompMode('ins')">➕ Inserir bloco</button>
         </div>
         <div class="note nv4">✦ <b>Mudança v4:</b> os dois tipos de edição viraram <b>abas do mesmo compositor</b>, com um
-          único botão <b>"+ Adicionar ao lote"</b>. O v3 tinha dois botões de adicionar lado a lado (o mesmo defeito que
-          ele criticava no v2) e o bloco era montado num <b>modal</b>, fora do funil. Agora os dois caminhos têm o mesmo
-          gesto — e a prévia real do bloco aparece aqui mesmo, sem janela por cima. <b>Também:</b> o botão só habilita
-          com origem <b>e</b> destino escolhidos — esquecer o destino não cai mais no fluxo de remover; remover é escolha
-          explícita (✕ no dropdown, estado vermelho), sem modal de confirmação extra (o Conferir é a trava real).</div>
+          único botão <b>"+ Adicionar ao lote"</b>, e a prévia do bloco aparece aqui mesmo, sem modal. <b>Programas por edição:</b>
+          ao adicionar, a edição <b>captura os programas marcados</b> à esquerda como seu escopo — cada cartão tem sua própria
+          lista (veja em "N programas ▾"). Por isso o botão só habilita com os campos preenchidos <b>e ao menos 1 programa
+          marcado</b>. Remover é escolha explícita (✕ no dropdown, vermelho); o Conferir é a trava real.</div>
         <div id="compSwap">
           <div class="comp-row">
             <div class="comp-field"><span class="label-caps">Código de origem</span>
@@ -695,7 +714,8 @@
           <div class="note">🛈 <b>Intenção (números honestos):</b> sem contador "Alterações" estimado — o v2 mostrava
             regras × programas, um número inventado. Aqui o número real aparece no <b>Conferir</b>, que varre os arquivos
             de verdade (mesma borda CNC do app: M8 ≠ M80). E o botão diz o que faz: conferir <b>não grava nada</b>.</div>
-          <div class="lotefacts" id="loteFacts">0 edições · 0 programas marcados</div>
+          <button class="ghost" id="btnAplicar" onclick="aplicarMarcados()" style="align-self:flex-start" title="Atribui os programas marcados às edições que estão sem programas">Aplicar aos marcados</button>
+          <div class="lotefacts" id="loteFacts">0 edições · 0 programas no total</div>
           <button class="cta" id="ctaConf" onclick="conferir()" disabled>
             <span class="big">Conferir lote →</span>
             <span class="small">varre os programas e mostra os números reais — nada é gravado</span>
@@ -805,9 +825,9 @@
     <section class="view" id="view-historico">
       <div class="panel">
         <div class="phead"><div class="ptitle">Histórico de publicações</div></div>
-        <div class="note">🛈 <b>Intenção (toda gravação tem volta):</b> o app já cria backup versionado por data/hora a cada
-          publicação — mas ele era invisível. Agora cada publicação tem rosto e um <b>Restaurar originais</b> de 1 clique.
-          Isso transforma o backup de "promessa" em segurança que o operador consegue ver e usar.</div>
+        <div class="note">🛈 <b>Intenção (registro do que foi feito):</b> cada publicação fica registrada com data/hora,
+          edições e programas gravados. A segurança da gravação é a escrita atômica com conferência dupla SHA-256
+          (o arquivo nunca fica parcial); o app não guarda cópia dos originais — a fonte de verdade é o PC dos programadores.</div>
         <div class="histlist" id="histlist"></div>
       </div>
     </section>
@@ -835,17 +855,15 @@
   <!-- v4: o modal "Confirmar remoção" (ovRemove) foi REMOVIDO — remover agora exige escolha
        explícita do "✕ Remover" no dropdown (estado vermelho), e o Conferir é a trava real. -->
 
-  <!-- v4: trocar de configuração com lote montado pede confirmação (no v3 apagava sem aviso) -->
-  <div class="overlay" id="ovCfgLoad"><div class="modal confirm">
-    <div class="mh">Carregar configuração <span class="x" onclick="hide('ovCfgLoad')">✕</span></div>
-    <div class="mb"><p class="confirm-txt">Carregar <b id="clName">—</b> substitui as <b id="clCount">0</b> edições do lote atual. Continuar?</p></div>
-    <div class="mf"><button class="mbtn ghost" onclick="hide('ovCfgLoad')">Cancelar</button><button class="mbtn warn" onclick="cfgLoadConfirm()">Substituir lote</button></div>
-  </div></div>
+  <!-- config menu (Abrir configuração) — preenchido por openConfigMenu() -->
+  <div class="cfgmenu" id="cfgMenu" style="display:none;position:absolute;z-index:50;min-width:220px;
+    background:var(--color-white);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-modal);padding:var(--sp-8);flex-direction:column;gap:var(--sp-2)"></div>
 
   <!-- editor: alterações não salvas ao trocar de arquivo -->
   <div class="overlay" id="ovSwitch"><div class="modal confirm">
     <div class="mh">Alterações não salvas <span class="x" onclick="cancelSwitch()">✕</span></div>
-    <div class="mb"><p class="confirm-txt">Há alterações não salvas em <b id="switchFrom">arquivo</b>. O editor grava <b>sem backup</b>. O que deseja fazer?</p></div>
+    <div class="mb"><p class="confirm-txt">Há alterações não salvas em <b id="switchFrom">arquivo</b>. O editor grava <b>direto, sem cópia</b>. O que deseja fazer?</p></div>
     <div class="mf"><button class="mbtn ghost" onclick="cancelSwitch()">Cancelar</button><button class="mbtn warn" onclick="discardSwitch()">Descartar</button><button class="mbtn save" onclick="saveSwitch()">Salvar e continuar</button></div>
   </div></div>
 
@@ -927,20 +945,11 @@
   <div class="overlay" id="ovCfg"><div class="modal confirm">
     <div class="mh">Salvar configuração <span class="x" onclick="hide('ovCfg')">✕</span></div>
     <div class="mb">
-      <p class="confirm-txt">Guarda o lote de edições atual e as preferências (pasta de backup) com um nome, para reutilizar depois — sua "receita" de correções.</p>
+      <p class="confirm-txt">Guarda a troca de código montada no compositor com um nome, para reutilizar depois — sua "receita" de correção.</p>
       <span class="label-caps">Nome da configuração</span>
       <div class="sa-group"><input class="ac-input" id="cfgInput" placeholder="ex.: Máquina 03 — turno noite" onkeydown="if(event.key==='Enter')saveConfigConfirm()"></div>
-      <span class="label-caps">Pasta de backup (lembrada e fixa até você trocar)</span>
-      <div class="sa-group"><code id="cfgBackup">D:\CNC\backup\</code> <button class="btn-soft" onclick="changeBackup()">Mudar</button></div>
     </div>
     <div class="mf"><button class="mbtn ghost" onclick="hide('ovCfg')">Cancelar</button><button class="mbtn save" onclick="saveConfigConfirm()">Salvar</button></div>
-  </div></div>
-
-  <!-- histórico: restaurar originais -->
-  <div class="overlay" id="ovRestore"><div class="modal confirm">
-    <div class="mh">Restaurar originais <span class="x" onclick="hide('ovRestore')">✕</span></div>
-    <div class="mb"><p class="confirm-txt">Os arquivos da publicação de <b id="rsWhen">—</b> serão substituídos pelas cópias do backup <b id="rsPath">—</b>. Os arquivos atuais serão preservados num novo backup antes da troca. Continuar?</p></div>
-    <div class="mf"><button class="mbtn ghost" onclick="hide('ovRestore')">Cancelar</button><button class="mbtn warn" onclick="restoreConfirm()">Restaurar</button></div>
   </div></div>
 
   <div class="toast" id="toast"></div>
@@ -1003,14 +1012,19 @@
     {name:'O1005_BUCHA_A.NC',mod:'30/05',size:'3,2 KB',sel:false},
     {name:'O1006_BUCHA_B.NC',mod:'30/05',size:'3,2 KB',sel:false}
   ];
-  var lote=[];                                   /* [{code,dst}] — A lista única */
+  /* cada edição carrega SEU escopo de programas (snapshot ao adicionar):
+     {type:'swap',code,dst,progs:[nome,…]} ou {type:'ins',text,mode,code,line,progs:[…]} */
+  var lote=[];
   var HIST=[                                     /* exemplos pré-carregados p/ demonstrar a tela */
-    {when:'09/06 16:41',cfg:'Máquina 01',edits:2,progs:5,swaps:11,ins:0,backup:'D:\\CNC\\backup\\2026-06-09_1641\\'},
-    {when:'05/06 09:12',cfg:'Máquina 02',edits:1,progs:3,swaps:0, ins:3,backup:'D:\\CNC\\backup\\2026-06-05_0912\\'}
+    {when:'09/06 16:41',cfg:'Máquina 01',edits:2,progs:5,swaps:11,ins:0},
+    {when:'05/06 09:12',cfg:'Máquina 02',edits:1,progs:3,swaps:0, ins:3}
   ];
-  var savedConfigs=['Máquina 01','Máquina 02'], activeConfig='Máquina 01';
-  var backupFolders=['D:\\CNC\\backup\\','E:\\backups\\cnc\\','\\\\servidor\\cnc\\backup\\'];
-  var bki=0, backupFolder=backupFolders[0];
+  /* configuração = UMA troca (origem→destino). Salvar guarda a troca do compositor;
+     abrir carrega a troca nos campos do compositor (não vira cartão). */
+  var savedConfigs={'Máquina 01':{code:'M8',dst:'M08',remove:false},
+                    'Máquina 02':{code:'M9',dst:'',remove:true}};
+  var activeConfig='sem configuração';
+  var expandedIdx=null;                           /* cartão com o acordeão aberto */
 
   /* ============ navegação (lugares) ============ */
   function go(v){
@@ -1041,45 +1055,43 @@
   }
   function toastAct(){ var f=_toastFn; _toastFn=null; $('toast').classList.remove('show'); if(f)f(); }
 
-  /* ============ topo: configurações (receitas) + backup ============ */
-  function renderCfgMenu(){
-    $('cfgMenu').innerHTML=savedConfigs.map(function(n){
-      return '<button class="cfgitem'+(n===activeConfig?' sel':'')+'" data-n="'+esc(n)+'" onclick="pickConfig(event,this.dataset.n)">'+esc(n)+'</button>';
-    }).join('')+'<button class="cfgitem new" onclick="newConfig(event)">💾 Salvar lote atual como…</button>';
+  /* ============ configurações salvas (uma troca) ============ */
+  /* Abrir: menu com os nomes salvos; selecionar carrega a TROCA nos campos do
+     compositor (não vira cartão). Salvar: guarda a troca montada no compositor. */
+  function openConfigMenu(anchor){
+    var nomes=Object.keys(savedConfigs);
+    var menu=$('cfgMenu');
+    if(!nomes.length){ toast('Nenhuma configuração salva ainda','warn'); return; }
+    menu.innerHTML=nomes.map(function(n){
+      return '<button class="cfgitem'+(n===activeConfig?' sel':'')+'" data-n="'+esc(n)+'" onclick="pickConfig(this.dataset.n)">'+esc(n)+'</button>';
+    }).join('');
+    var r=anchor.getBoundingClientRect();
+    menu.style.left=(r.left)+'px'; menu.style.top=(r.bottom+4)+'px';
+    menu.style.display='flex';
   }
-  function toggleCfg(ev){ if(ev)ev.stopPropagation(); $('cfgCtl').classList.toggle('open'); }
-  function closeCfg(){ $('cfgCtl').classList.remove('open'); }
-  /* v4 (correção de segurança): no v3, clicar numa configuração APAGAVA o lote montado sem aviso —
-     agora, com lote não vazio, pede confirmação antes de substituir. */
-  var pendingCfg=null;
-  function pickConfig(ev,n){
-    ev.stopPropagation(); closeCfg();
-    if(lote.length){ pendingCfg=n; $('clName').textContent=n; $('clCount').textContent=lote.length; show('ovCfgLoad'); return; }
-    applyConfig(n);
+  function closeCfgMenu(){ $('cfgMenu').style.display='none'; }
+  function pickConfig(n){
+    closeCfgMenu();
+    var t=savedConfigs[n]; if(!t) return;
+    /* carrega a troca nos campos do compositor — NÃO vira cartão */
+    setCompMode('swap');
+    setSrc(t.code,libDesc(t.code));
+    setDst(t.dst,libDesc(t.dst),t.remove);
+    activeConfig=n;
+    toast('Configuração “'+n+'” carregada nos campos — marque programas e adicione','ok');
   }
-  function cfgLoadConfirm(){ hide('ovCfgLoad'); if(pendingCfg) applyConfig(pendingCfg); pendingCfg=null; }
-  function applyConfig(n){
-    activeConfig=n; $('cfgName').textContent=n; renderCfgMenu();
-    /* carregar uma receita preenche o lote (demonstração) */
-    if(n==='Máquina 02'){ lote=[{type:'swap',code:'M8',dst:'M08'},{type:'ins',text:'G68 R90.',mode:'code',code:'G54',line:1}]; }
-    else{ lote=[]; }
-    renderLote();
-    toast('Configuração “'+n+'” carregada'+(lote.length?(' — '+lote.length+' edições no lote'):''),'ok');
+  function openSaveConfig(){
+    /* exige uma troca completa montada no compositor */
+    if(!srcVal || (dstVal==='' && !dstIsRemove)){
+      toast('Preencha “Código de origem” e “Trocar por” antes de salvar','warn'); return;
+    }
+    $('cfgInput').value=''; show('ovCfg'); setTimeout(function(){$('cfgInput').focus();},50);
   }
-  function newConfig(ev){ ev.stopPropagation(); closeCfg(); openSaveConfig(); }
-  function openSaveConfig(){ $('cfgInput').value=''; show('ovCfg'); setTimeout(function(){$('cfgInput').focus();},50); }
   function saveConfigConfirm(){
     var n=$('cfgInput').value.trim(); if(!n){ $('cfgInput').focus(); return; }
-    if(savedConfigs.indexOf(n)<0) savedConfigs.push(n);
-    activeConfig=n; $('cfgName').textContent=n; renderCfgMenu(); hide('ovCfg');
+    savedConfigs[n]={code:srcVal,dst:dstVal,remove:dstIsRemove};
+    activeConfig=n; hide('ovCfg');
     toast('Configuração “'+n+'” salva','ok');
-  }
-  function changeBackup(){
-    bki=(bki+1)%backupFolders.length; backupFolder=backupFolders[bki]; reflectBackup();
-    toast('Pasta de backup: '+backupFolder,'');
-  }
-  function reflectBackup(){
-    ['bkPath','cfgBackup'].forEach(function(id){ var el=$(id); if(el) el.textContent=backupFolder; });
   }
 
   /* ============ PROGRAMAS ============ */
@@ -1108,14 +1120,12 @@
     var chip=$('progChip');
     chip.textContent = tot? (n+' de '+tot+' marcado'+(n===1?'':'s')) : 'nenhum programa';
     chip.className='chip '+(n>0?'ok':'mut');
-    $('selAllBtn').textContent=(tot && n===tot)?'Desmarcar todos':'Marcar todos';
-    refreshCta();
+    refreshCta(); refreshAddBtn(); refreshAplicar();
   }
   function toggleProg(ev,i){ if(ev)ev.stopPropagation(); PROGS[i].sel=!PROGS[i].sel; renderProgs(); }
-  function toggleSelAll(){
-    var all=PROGS.length && PROGS.every(function(p){return p.sel;});
-    PROGS.forEach(function(p){p.sel=!all;}); renderProgs();
-  }
+  function marcarTodos(){ PROGS.forEach(function(p){p.sel=true;}); renderProgs(); }
+  function desmarcarSel(){ PROGS.forEach(function(p){p.sel=false;}); renderProgs(); }
+  function atualizarLista(){ renderProgs(); toast('Lista atualizada','ok'); }
   function removeProg(ev,i){ if(ev)ev.stopPropagation(); PROGS.splice(i,1); renderProgs(); renderStrip(); }
   function defaultNC(name){
     return '%\n'+name.replace(/\..*$/,'')+' (NOVO)\nN10 G21 G90 G54\nN20 T1 M6\nN30 S1000 M3\nN40 M8\nN50 G1 Z-2 F100\nN60 X30\nN70 M9\nN80 M5\nN90 M30\n%';
@@ -1151,11 +1161,17 @@
      — e sem modal de confirmação extra: o estado vermelho + o cartão "→ remover" + o Conferir
      já são três travas antes de qualquer gravação. */
   function refreshAddBtn(){
-    var ok=!!srcVal && (dstVal!=='' || dstIsRemove);
+    var campos=!!srcVal && (dstVal!=='' || dstIsRemove);
+    var temProg=selProgs().length>=1;
+    var ok=campos && temProg;
     $('addBtn').disabled=!ok;
     $('addBtn').title = ok ? 'Adicionar esta edição ao lote'
       : (!srcVal ? 'Escolha o código de origem'
-                 : 'Escolha o destino — ou ✕ Remover para apagar o código');
+        : !campos ? 'Escolha o destino — ou ✕ Remover para apagar o código'
+        : 'Marque ao menos 1 programa');
+    /* aba inserir bloco: o botão também exige programas marcados */
+    var il=$('ilOk');
+    if(il){ il.disabled=!temProg; il.title=temProg?'Adicionar este bloco ao lote':'Marque ao menos 1 programa'; }
   }
   function setSrc(code,desc){
     srcVal=code||'';
@@ -1175,12 +1191,14 @@
     refreshAddBtn();
   }
   function clearComposer(){ setSrc(''); setDst(''); }
+  function selNames(){ return selProgs().map(function(p){return p.name;}); }
   function addToLote(){
     if(!srcVal || (dstVal==='' && !dstIsRemove)) return;
+    if(!selProgs().length){ toast('Marque ao menos 1 programa','warn'); return; }
     commitAdd();
   }
   function commitAdd(){
-    lote.push({type:'swap',code:srcVal,dst:dstVal});
+    lote.push({type:'swap',code:srcVal,dst:dstVal,progs:selNames()});
     clearComposer(); renderLote(true);
     toast('Edição adicionada ao lote','ok');
   }
@@ -1188,30 +1206,61 @@
     var origin={}; lote.forEach(function(r){ if(r.type!=='swap') return; origin[r.code]=(origin[r.code]||0)+1; });
     return origin;
   }
+  function progsOf(r){ return r.progs||[]; }
+  /* monta o dropdown inline (origem/destino) de um cartão de troca */
+  function cardDrop(role,i,val,isRemove){
+    var cls='libdrop', codeCls='', txt;
+    if(isRemove){ codeCls=' is-remove'; txt='✕ remover'; }
+    else if(!val){ codeCls=' is-empty'; txt=(role==='cardsrc'?'origem':'destino'); }
+    else txt=esc(val);
+    return '<div class="'+cls+'" data-role="'+role+'" data-i="'+i+'" data-val="'+esc(val||'')+'">'
+      +'<button class="libdrop-btn'+codeCls+'" onclick="toggleLib(this)"><span class="code">'+txt+'</span><span class="caret">▾</span></button>'
+      +'<div class="libdrop-pop"><input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()"><div class="libdrop-list"></div></div></div>';
+  }
+  function progExpandHtml(r,i){
+    var ps=progsOf(r);
+    if(!ps.length) return '<div class="rc-prog-expand"><div class="pp-empty">Nenhum programa nesta edição</div></div>';
+    var struck=r._struck||[];
+    var rows=ps.map(function(name,j){
+      var on=struck.indexOf(j)>=0;
+      return '<div class="pp-row"><span class="pp-name'+(on?' struck':'')+'">'+esc(name)+'</span>'
+        +'<button class="pp-x" onclick="toggleStruck('+i+','+j+')">'+(on?'desfazer':'×')+'</button></div>';
+    }).join('');
+    return '<div class="rc-prog-expand">'+rows+'</div>';
+  }
   function renderLote(flash){
     var box=$('loteList'), origin=loteConflicts();
     if(!lote.length){
       box.innerHTML='<div class="empty"><div class="e-ic">📋</div>'
         +'<div><div class="e-t1">Lote vazio</div>'
-        +'<div class="e-t2">Monte uma edição acima — troca de código ou bloco a inserir — e clique em “+ Adicionar ao lote”. Ou carregue uma configuração salva no topo.</div></div></div>';
+        +'<div class="e-t2">Marque programas à esquerda, monte uma edição acima — troca de código ou bloco a inserir — e clique em “+ Adicionar ao lote”. Ou carregue uma configuração salva (botão acima).</div></div></div>';
     } else {
       box.innerHTML=lote.map(function(r,i){
-        var idx=('0'+(i+1)).slice(-2), warn=(r.type==='swap'&&origin[r.code]>1);
-        var formula;
+        var idx=('0'+(i+1)).slice(-2);
+        var semProg=progsOf(r).length===0;
+        var warn=(r.type==='swap'&&origin[r.code]>1)||semProg;
+        var np=progsOf(r).length, caret=(expandedIdx===i)?'▴':'▾';
+        var btnProg='<button class="rc-prog'+(semProg?' warn':'')+'" onclick="toggleCardProg('+i+')" title="Ver/editar os programas desta edição">'+np+' programa'+(np===1?'':'s')+'  '+caret+'</button>';
+        var dup='<span title="Duplicar" onclick="dupRule('+i+')">⧉</span>';
+        var del='<span class="del" title="Remover do lote" onclick="delRule('+i+')">✕</span>';
+        var head;
         if(r.type==='ins'){
           var nl=r.text.split('\n').length;
           var anchor=r.mode==='code'?'após '+esc(r.code):'após a linha '+r.line;
-          formula='➕ bloco · '+nl+' linha'+(nl>1?'s':'')+' <span class="insanchor">'+anchor+'</span>';
+          var formula='➕ bloco · '+nl+' linha'+(nl>1?'s':'')+' <span class="insanchor">'+anchor+'</span>';
+          head='<span class="rformula">'+formula+'</span>'
+            +'<span class="racts"><span title="Editar (volta ao compositor)" onclick="editRule('+i+')">✎</span></span>'
+            +btnProg+'<span class="racts">'+dup+del+'</span>';
         } else {
-          formula = r.dst==='' ? esc(r.code)+' → <span class="rm">remover</span>' : esc(r.code)+' → '+esc(r.dst);
+          head=cardDrop('cardsrc',i,r.code,false)+'<span class="rarrow">→</span>'+cardDrop('carddst',i,r.dst,r.dst==='')
+            +'<span style="flex:1"></span>'+btnProg+'<span class="racts">'+dup+del+'</span>';
         }
-        var conf = warn ? '<div class="rc-conflict"><span>▲</span> Conflito: <b>'+esc(r.code)+'</b> é alterado por mais de uma edição.</div>' : '';
+        var aviso='';
+        if(semProg) aviso='<div class="rc-conflict"><span>▲</span> Sem programas — abra “'+np+' programas” ou remova esta edição.</div>';
+        else if(r.type==='swap'&&origin[r.code]>1) aviso='<div class="rc-conflict"><span>▲</span> Conflito: <b>'+esc(r.code)+'</b> é alterado por mais de uma edição.</div>';
+        var expand=(expandedIdx===i)?progExpandHtml(r,i):'';
         return '<div class="rcard'+(warn?' is-warn':'')+'">'
-          +'<div class="rc-row"><span class="ridx">'+idx+'</span>'
-          +'<span class="rformula">'+formula+'</span>'
-          +'<span class="racts"><span title="Editar (volta ao compositor)" onclick="editRule('+i+')">✎</span>'
-          +'<span title="Duplicar" onclick="dupRule('+i+')">⧉</span>'
-          +'<span class="del" title="Remover do lote" onclick="delRule('+i+')">✕</span></span></div>'+conf+'</div>';
+          +'<div class="rc-row"><span class="ridx">'+idx+'</span>'+head+'</div>'+aviso+expand+'</div>';
       }).join('');
       if(flash && box.lastElementChild){ box.lastElementChild.classList.add('flash'); box.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'}); }
     }
@@ -1222,26 +1271,59 @@
       if(nConf){ chip.textContent='⚠ '+nConf+' conflito'+(nConf>1?'s':''); chip.className='chip warn'; }
       else{ chip.textContent=lote.length+' edição'+(lote.length>1?'ões':''); chip.className='chip ok'; }
     }
-    refreshCta();
+    refreshCta(); refreshAplicar();
   }
-  function delRule(i){ lote.splice(i,1); renderLote(); toast('Edição removida do lote','warn'); }
-  /* v4 (correção): duplicar preservava só code/dst — perdia o type ('swap'/'ins') e quebrava
-     a contagem de conflitos e a duplicação de blocos. Agora copia o objeto inteiro. */
-  function dupRule(i){ lote.splice(i+1,0,JSON.parse(JSON.stringify(lote[i]))); renderLote(); toast('Edição duplicada','ok'); }
+  function toggleCardProg(i){
+    if(expandedIdx===i){
+      /* recolher: efetiva as remoções (programas riscados saem da edição) */
+      var r=lote[i], struck=r._struck||[];
+      if(struck.length){ r.progs=progsOf(r).filter(function(_,j){return struck.indexOf(j)<0;}); }
+      r._struck=[]; expandedIdx=null;
+    } else { expandedIdx=i; }
+    renderLote();
+  }
+  function toggleStruck(i,j){
+    var r=lote[i]; r._struck=r._struck||[];
+    var k=r._struck.indexOf(j);
+    if(k>=0) r._struck.splice(k,1); else r._struck.push(j);
+    renderLote();
+  }
+  function delRule(i){ lote.splice(i,1); if(expandedIdx===i)expandedIdx=null; renderLote(); toast('Edição removida do lote','warn'); }
+  function dupRule(i){ var c=JSON.parse(JSON.stringify(lote[i])); c._struck=[]; lote.splice(i+1,0,c); renderLote(); toast('Edição duplicada','ok'); }
   function editRule(i){
-    var r=lote[i]; lote.splice(i,1); renderLote();
+    var r=lote[i]; lote.splice(i,1); if(expandedIdx===i)expandedIdx=null; renderLote();
     if(r.type==='ins'){ loadInsRule(r); return; }
     setCompMode('swap');
     setSrc(r.code,libDesc(r.code)); setDst(r.dst,libDesc(r.dst),r.dst==='');
   }
+  /* atribui os programas marcados às edições que estão sem programas */
+  function aplicarMarcados(){
+    var nomes=selNames(); if(!nomes.length){ toast('Marque ao menos 1 programa','warn'); return; }
+    var mudou=0;
+    lote.forEach(function(r){ if(!progsOf(r).length){ r.progs=nomes.slice(); mudou++; } });
+    if(mudou){ renderLote(); toast(mudou+' edição'+(mudou>1?'ões receberam':' recebeu')+' os programas marcados','ok'); }
+    else toast('Todas as edições já têm programas','');
+  }
+  function refreshAplicar(){
+    var semProg=lote.some(function(r){return !progsOf(r).length;});
+    var marcados=selProgs().length;
+    var btn=$('btnAplicar'); if(!btn) return;
+    btn.disabled=!(semProg && marcados>0);
+    btn.title = !lote.length ? 'Carregue ou monte edições primeiro'
+      : !semProg ? 'Todas as edições já têm programas'
+      : marcados===0 ? 'Marque ao menos 1 programa'
+      : 'Atribui os programas marcados às edições que estão sem programas';
+  }
   function refreshCta(){
-    var n=lote.length, p=selProgs().length;
-    $('loteFacts').textContent=n+' edição'+(n===1?'':'ões')+' · '+p+' programa'+(p===1?'':'s')+' marcado'+(p===1?'':'s');
+    var n=lote.length;
+    var total=lote.reduce(function(a,r){return a+progsOf(r).length;},0);
+    $('loteFacts').textContent=n+' edição'+(n===1?'':'ões')+' · '+total+' programa'+(total===1?'':'s')+' no total';
+    var semProg=lote.some(function(r){return !progsOf(r).length;});
     var cta=$('ctaConf');
-    cta.disabled=(n===0||p===0);
+    cta.disabled=(n===0||semProg);
     cta.title = n===0 ? 'Adicione ao menos 1 edição ao lote'
-              : p===0 ? 'Marque ao menos 1 programa'
-              : 'Varre os programas marcados e mostra a conferência';
+              : semProg ? 'Há edição sem programas — abra “programas” no cartão ou exclua a edição'
+              : 'Varre os programas de cada edição e mostra a conferência';
   }
 
   /* ============ INSERIR BLOCO EM LOTE (2º tipo de edição) ============ */
@@ -1310,6 +1392,8 @@
     var r=ilRule();
     if(!r.text){ $('ilText').focus(); return; }
     if(r.mode==='code'&&!r.code){ toast('Escolha o código de referência','warn'); return; }
+    if(!selProgs().length){ toast('Marque ao menos 1 programa','warn'); return; }
+    r.progs=selNames();
     lote.push(r); $('ilText').value=''; ilPreview();
     renderLote(true); toast('Bloco adicionado ao lote','ok');
   }
@@ -1320,19 +1404,26 @@
      regras aplicadas EM CADEIA, por programa, na ordem do lote. No v3 cada regra era contada
      contra o arquivo original: com [M8→M08, M08→M9] o modal somava trocas que se encadeiam,
      e um bloco ancorado num código já trocado dizia "insere" mas a publicação não inseria. */
+  /* união dos programas de todas as edições, preservando a 1ª aparição (ordem) */
+  function loteProgs(){
+    var seen={}, out=[];
+    lote.forEach(function(r){ progsOf(r).forEach(function(n){ if(!seen[n]){ seen[n]=1; out.push(n); } }); });
+    return out;
+  }
   function scanLote(){
-    var sel=selProgs();
     var res=lote.map(function(r){ return {rule:r,per:[],total:0}; });
-    sel.forEach(function(p){
-      var txt=FILES[p.name]||'';
+    /* cada programa passa pelo encadeamento só das edições que o incluem (escopo por edição) */
+    loteProgs().forEach(function(name){
+      var txt=FILES[name]||'';
       lote.forEach(function(r,i){
+        if(progsOf(r).indexOf(name)<0) return;
         if(r.type==='ins'){
           var t=insertAt(txt,r);
-          res[i].per.push({name:p.name,n:t.ok?1:0,at:t.at});
+          res[i].per.push({name:name,n:t.ok?1:0,at:t.at});
           if(t.ok) txt=t.text;
         } else {
           var a=applyRule(txt,r.code,r.dst);
-          res[i].per.push({name:p.name,n:a.n});
+          res[i].per.push({name:name,n:a.n});
           txt=a.text;
         }
       });
@@ -1348,34 +1439,35 @@
     return parts.length?parts.join(' · '):'nada a alterar';
   }
   function exampleFor(r){
-    var sel=selProgs();
-    for(var i=0;i<sel.length;i++){
-      var lines=(FILES[sel[i].name]||'').split('\n');
+    var ps=progsOf(r.rule||r);  /* aceita {rule} ou a própria edição */
+    for(var i=0;i<ps.length;i++){
+      var lines=(FILES[ps[i]]||'').split('\n');
       for(var j=0;j<lines.length;j++){
-        var ms=findAll(lines[j],r.code);
+        var ms=findAll(lines[j],(r.rule||r).code);
         if(ms.length){
-          var neu=spliceAll(lines[j],ms,r.dst).replace(/\s{2,}/g,' ').replace(/\s+$/,'');
-          return {file:sel[i].name,no:j+1,old:lines[j],neu:(neu===''?null:neu)};
+          var neu=spliceAll(lines[j],ms,(r.rule||r).dst).replace(/\s{2,}/g,' ').replace(/\s+$/,'');
+          return {file:ps[i],no:j+1,old:lines[j],neu:(neu===''?null:neu)};
         }
       }
     }
     return null;
   }
   function conferir(){
-    if(!lote.length||!selProgs().length) return;
+    if(!lote.length||lote.some(function(r){return !progsOf(r).length;})) return;
     lastScan=scanLote();
     var origin=loteConflicts();
     var totSwap=0, totIns=0;
     lastScan.forEach(function(r){ if(r.rule.type==='ins') totIns+=r.total; else totSwap+=r.total; });
     var totAll=totSwap+totIns;
-    var nSel=selProgs().length;
-    var nHit=selProgs().filter(function(p){ return lastScan.some(function(r){ return r.per.some(function(q){return q.name===p.name&&q.n>0;}); }); }).length;
+    var union=loteProgs();
+    var nSel=union.length;
+    var nHit=union.filter(function(name){ return lastScan.some(function(r){ return r.per.some(function(q){return q.name===name&&q.n>0;}); }); }).length;
     /* v4: o número da decisão abre o modal — antes o total ficava miúdo no rodapé */
     var html='<div class="note nv4">✦ <b>Mudança v4:</b> o total da decisão agora abre o modal em destaque, e os programas com 0 ocorrência ficam recolhidos numa linha por edição — antes cada edição listava todos os programas e os zeros afogavam o que de fato muda. O rodapé fixo repete o veredito: com conflito no lote, o botão vira <b>"Publicar mesmo assim"</b> (âmbar), para o aviso não sumir rolando a lista. E a contagem agora simula o mesmo encadeamento da publicação — número conferido = número gravado.</div>';
     html+='<div class="conf-sum'+(totAll===0?' zero':'')+'"><span class="cs-n">'+totAll+'</span>'
       +'<div class="cs-t">'+(totAll===0
-        ? 'nenhuma alteração encontrada nos programas marcados'
-        : 'alteraç'+(totAll===1?'ão':'ões')+' em <b>'+nHit+' de '+nSel+'</b> programas marcados')
+        ? 'nenhuma alteração encontrada nos programas do lote'
+        : 'alteraç'+(totAll===1?'ão':'ões')+' em <b>'+nHit+' de '+nSel+'</b> programas do lote')
       +'<div class="cs-sub">'+pubFacts(totSwap,totIns)+' · nada foi gravado ainda</div></div></div>';
     /* avisos primeiro: conflito e zero-ocorrência */
     Object.keys(origin).filter(function(k){return origin[k]>1;}).forEach(function(k){
@@ -1385,10 +1477,10 @@
       if(r.total!==0) return;
       if(r.rule.type==='ins'){
         html+='<div class="confwarn">⚠ Bloco sem destino: '+(r.rule.mode==='code'
-          ? 'o código <b>'+esc(r.rule.code)+'</b> não aparece em nenhum programa marcado'
-          : 'nenhum programa marcado recebe a posição')+' — nada será inserido.</div>';
+          ? 'o código <b>'+esc(r.rule.code)+'</b> não aparece em nenhum programa desta edição'
+          : 'nenhum programa desta edição recebe a posição')+' — nada será inserido.</div>';
       } else {
-        html+='<div class="confwarn">⚠ <b>'+esc(r.rule.code)+'</b> não aparece em nenhum programa marcado — esta edição não vai trocar nada.</div>';
+        html+='<div class="confwarn">⚠ <b>'+esc(r.rule.code)+'</b> não aparece em nenhum programa desta edição — não vai trocar nada.</div>';
       }
     });
     html+=lastScan.map(function(r,i){
@@ -1432,15 +1524,15 @@
         +'<span class="tot">'+(r.total===0?'0 trocas':r.total+' troca'+(r.total>1?'s':'')+' em '+hit+' programa'+(hit>1?'s':''))+'</span></div>'
         +per+exh+'</div>';
     }).join('');
-    html+='<div class="backup-line">🛡 Ao publicar: originais vão para <code>'+esc(backupFolder)+'</code> (versionado por data/hora) '
-        +'· gravação na pasta original com conferência dupla <button class="btn-soft" onclick="changeBackup();conferir()">Mudar pasta</button></div>';
+    html+='<div class="grava-line">🛡 Ao publicar: gravação <b>atômica</b> na pasta original, com <b>conferência dupla SHA-256</b> '
+        +'— o arquivo nunca fica parcial. Sem cópia de backup no app.</div>';
     $('confBody').innerHTML=html;
     /* v4: o veredito mora no rodapé FIXO (que não rola) — com conflito, o botão muda de cara
        ("Publicar mesmo assim", âmbar) para o aviso não sumir na hora exata da decisão */
     var nConf=Object.keys(origin).filter(function(k){return origin[k]>1;}).length;
     $('confFacts').innerHTML = totAll===0 ? 'nada a publicar'
       : (nConf?'<span class="cf-warnfoot">▲ '+nConf+' conflito'+(nConf>1?'s':'')+' no lote</span> · ':'')
-        +'nada foi gravado — “Publicar” aplica e guarda os originais no backup';
+        +'nada foi gravado — “Publicar” aplica com gravação atômica + SHA-256';
     var pb=$('pubBtn');
     pb.disabled=(totAll===0);
     pb.textContent = totAll===0 ? 'Nada a publicar' : (nConf?'Publicar mesmo assim — ':'Publicar — ')+pubFacts(totSwap,totIns);
@@ -1453,7 +1545,7 @@
     hide('ovConf'); show('ovPub');
     $('pubH').textContent='Publicando…';
     $('pubBody').innerHTML='<div class="bigspin"></div>'
-      +'<div class="step act">Backup dos originais → grava na pasta original → conferência SHA-256…</div>'
+      +'<div class="step act">Gravação atômica na pasta original → conferência dupla SHA-256…</div>'
       +'<div class="progress"><div class="progress-fill" id="pubFill"></div></div><div class="progress-pct" id="pubPct">0%</div>';
     var pct=0;
     var iv=setInterval(function(){
@@ -1465,23 +1557,22 @@
   function finishPub(){
     /* aplica de verdade nos arquivos de exemplo (realismo: o editor passa a mostrar o resultado);
        as regras rodam na ordem do lote — uma troca antes pode mudar a âncora de um bloco depois */
-    var totSwap=0, totIns=0, sel=selProgs();
-    sel.forEach(function(p){
-      var txt=FILES[p.name]||'';
+    var totSwap=0, totIns=0, union=loteProgs();
+    union.forEach(function(name){
+      var txt=FILES[name]||'';
       lote.forEach(function(r){
+        if(progsOf(r).indexOf(name)<0) return;
         if(r.type==='ins'){ var t=insertAt(txt,r); if(t.ok){ txt=t.text; totIns++; } }
         else { var res=applyRule(txt,r.code,r.dst); txt=res.text; totSwap+=res.n; }
       });
-      FILES[p.name]=txt;
+      FILES[name]=txt;
     });
     var d=new Date();
     var when=two(d.getDate())+'/'+two(d.getMonth()+1)+' '+two(d.getHours())+':'+two(d.getMinutes());
-    var stamp=d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+'_'+two(d.getHours())+two(d.getMinutes());
-    HIST.unshift({when:when,cfg:activeConfig,edits:lote.length,progs:sel.length,swaps:totSwap,ins:totIns,backup:backupFolder+stamp+'\\'});
+    HIST.unshift({when:when,cfg:activeConfig,edits:lote.length,progs:union.length,swaps:totSwap,ins:totIns});
     $('pubH').textContent='Publicado ✓';
     $('pubBody').innerHTML='<div class="saved-ic">✓</div>'
-      +'<div class="step act">'+pubFacts(totSwap,totIns)+' — gravado em '+sel.length+' programa'+(sel.length===1?'':'s')+' · originais no backup · conferência dupla OK</div>'
-      +'<div class="step mono">backup: '+esc(HIST[0].backup)+'</div>'
+      +'<div class="step act">'+pubFacts(totSwap,totIns)+' — gravado em '+union.length+' programa'+(union.length===1?'':'s')+' · gravação atômica · conferência dupla OK</div>'
       +'<div class="saved-actions"><button class="mbtn ghost" onclick="hide(\'ovPub\');go(\'historico\')">Ver no Histórico</button> '
       +'<button class="mbtn save" onclick="novoLote()">OK — novo lote</button></div>';
     lote=[]; lastScan=null; renderLote();
@@ -1490,33 +1581,19 @@
   function novoLote(){ hide('ovPub'); go('lote'); }
 
   /* ============ HISTÓRICO ============ */
-  var restoreIdx=-1;
   function renderHist(){
     var box=$('histlist');
     if(!HIST.length){
       box.innerHTML='<div class="empty"><div class="e-ic">🕘</div>'
         +'<div><div class="e-t1">Nenhuma publicação ainda</div>'
-        +'<div class="e-t2">Cada “Publicar” aparece aqui, com o backup dos originais e a opção de restaurar.</div></div></div>';
+        +'<div class="e-t2">Cada “Publicar” aparece aqui, como registro do que foi gravado (data/hora, edições e programas).</div></div></div>';
       return;
     }
-    box.innerHTML=HIST.map(function(h,i){
+    box.innerHTML=HIST.map(function(h){
       return '<div class="histrow"><span class="hw">'+esc(h.when)+'</span>'
-        +'<span class="hfacts">'+h.edits+' edição'+(h.edits>1?'ões':'')+' · '+pubFacts(h.swaps,h.ins||0)+' em '+h.progs+' programa'+(h.progs>1?'s':'')
-        +' · backup <code>'+esc(h.backup)+'</code></span>'
-        +'<span class="hcfg">'+esc(h.cfg)+'</span>'
-        +'<button class="btn-soft" onclick="openRestore('+i+')">↩ Restaurar originais</button></div>';
+        +'<span class="hfacts">'+h.edits+' edição'+(h.edits>1?'ões':'')+' · '+pubFacts(h.swaps,h.ins||0)+' em '+h.progs+' programa'+(h.progs>1?'s':'')+'</span>'
+        +'<span class="hcfg">'+esc(h.cfg)+'</span></div>';
     }).join('');
-  }
-  function openRestore(i){
-    restoreIdx=i;
-    $('rsWhen').textContent=HIST[i].when;
-    $('rsPath').textContent=HIST[i].backup;
-    show('ovRestore');
-  }
-  function restoreConfirm(){
-    hide('ovRestore');
-    toast('Originais de '+HIST[restoreIdx].when+' restaurados (simulação)','ok');
-    restoreIdx=-1;
   }
 
   /* ============ BIBLIOTECA (página) ============ */
@@ -1761,7 +1838,7 @@
   function renderLib(list,q){
     q=(q||'').toLowerCase();
     var dd=list.closest('.libdrop'), role=dd?dd.dataset.role:'';
-    var head=(role==='dst'&&!q)
+    var head=((role==='dst'||role==='carddst')&&!q)
       ? '<button class="libitem remove" onclick="pickLib(this)" data-code="" title="Destino vazio = remover o código"><span class="code">✕ Remover (sem código)</span></button>'
       : '';
     if(!q){
@@ -1788,6 +1865,8 @@
     var dd=item.closest('.libdrop'), code=item.dataset.code, role=dd.dataset.role, desc=item.getAttribute('title')||'';
     if(role==='src'){ setSrc(code,desc); }
     else if(role==='dst'){ setDst(code,desc,code===''); }
+    else if(role==='cardsrc'){ var i=parseInt(dd.dataset.i,10); if(lote[i]&&lote[i].code!==code){ lote[i].code=code; renderLote(); } dd.classList.remove('open'); return; }
+    else if(role==='carddst'){ var i2=parseInt(dd.dataset.i,10); if(lote[i2]){ lote[i2].dst=code; renderLote(); } dd.classList.remove('open'); return; }
     else if(role==='inscode'){ dd.dataset.val=code; dd.querySelector('.libdrop-btn .code').textContent=code; dd.querySelector('.libdrop-btn').title=desc; insPreview(); }
     else if(role==='illote'){ dd.dataset.val=code; dd.querySelector('.libdrop-btn .code').textContent=code; dd.querySelector('.libdrop-btn').title=desc; ilPreview(); }
     else if(role==='find'){ dd.dataset.val=code; dd.querySelector('.libdrop-btn .code').textContent=code; dd.querySelector('.libdrop-btn').title=desc; findCode=code; if(currentFile) runScan(); }
@@ -1798,7 +1877,7 @@
   /* ============ fechar dropdowns/modais ============ */
   document.addEventListener('click',function(e){
     if(!e.target.closest('.libdrop')) document.querySelectorAll('.libdrop').forEach(function(d){d.classList.remove('open');});
-    if(!e.target.closest('#cfgCtl')) closeCfg();
+    if(!e.target.closest('#cfgMenu')&&!(e.target.closest('.btn-soft')&&/Abrir configuração/.test(e.target.textContent||''))) closeCfgMenu();
     if(e.target.classList&&e.target.classList.contains('overlay')&&e.target.id!=='ovPub'){
       e.target.classList.remove('show');
     }
@@ -1814,8 +1893,6 @@
   renderProgs();
   clearComposer();
   renderLote();
-  renderCfgMenu();
-  reflectBackup();
   buildLibLists();
   renderLibrary();
   renderHist();

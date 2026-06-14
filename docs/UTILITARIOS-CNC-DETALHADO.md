@@ -187,3 +187,99 @@ Este documento especifica a implementação das calculadoras e utilitários sat�
 - Geometria e Bolt Circle: Fundamentos da matemática de oficina e referências de programação ISO e CNC-Cookbook.
 
 ---
+
+# Grupo 3 — Roscas, ferramentas e tolerâncias (itens 9, 12, 15, 16)
+
+## 9. Calculadora de roscas / tap drill
+
+*   **O que faz:** Informa qual a broca correta a ser usada antes de passar o macho de rosca (ou rosca fresada) e as medidas de passo, dado o padrão da rosca (Métrica, UNC, UNF, NPT).
+*   **Como funciona / fórmulas:**
+    *   **Métrica (Corte):** $D_{broca} = D_{rosca} - Passo$. (Ex: M10x1.5 $\rightarrow$ Broca 8.5mm).
+    *   **UNC / UNF (Corte):** $D_{broca} = D_{rosca} - \left(\frac{1}{TPI}\right)$. (Ex: 1/2"-20 UNF $\rightarrow$ Broca 0.450").
+    *   **Formadoras (Laminadoras):** Exigem broca maior. Métrica: $D_{broca} = D_{rosca} - \left(\frac{Passo}{2}\right)$.
+    *   **Entradas:** Tipo da rosca (Métrica, UNC, UNF), Diâmetro Nominal e Passo/Fios por Polegada (TPI). Tipo de macho (Corte vs. Formação/Laminador).
+    *   **Saídas:** Diâmetro exato e comercial da broca.
+*   **Como implementar:**
+    *   **Entradas do usuário:** Dropdowns em cascata (Tipo da Rosca $\rightarrow$ Medida Nominal).
+    *   **Validações:** Impedir passo zerado.
+    *   **Dependências:** Tabela JSON interna com os padrões de roscas e equivalentes de brocas comerciais.
+    *   **Esforço:** Médio (pela necessidade de tabular dados extensos, embora a fórmula seja simples para os casos onde as tabelas falham).
+*   **Design de interação:**
+    *   **Layout:** Estilo buscador rápido. O usuário seleciona a rosca (ex: M8) e já aparece o grande texto em destaque: "Broca: 6.8 mm".
+*   **Fluxo de uso:**
+    1. Usuário precisa fazer um furo rosqueado de 3/8-16 UNC.
+    2. Escolhe "UNC", depois "3/8-16".
+    3. O app informa "Broca recomendada de corte: 5/16 polegadas (0.3125")".
+*   **Prioridade:** Alta. Uso diário. Essencial como utilitário grátis/básico.
+
+## 12. Tabela / calculadora de tolerâncias e ajustes ISO
+
+*   **O que faz:** Traduz as tolerâncias dimensionais dos desenhos técnicos (ex: furo H7, eixo g6) para as medidas máximas e mínimas reais de usinagem, em milésimos de milímetro.
+*   **Como funciona / fórmulas:**
+    *   Baseado no padrão ISO 286 ("Limits and Fits").
+    *   As tolerâncias variam com a dimensão base e a letra/número (Fator de tolerância $i \approx 0.45\sqrt[3]{D} + 0.001D$). Onde letras maiúsculas definem desvios de furos (H, G, F), minúsculas para eixos (h, g, f).
+    *   **Entradas:** Diâmetro nominal (mm), Classe de tolerância do Furo (ex: H7), Classe de tolerância do Eixo (opcional para achar a folga/interferência do ajuste, ex: g6).
+    *   **Saídas:** Medida máxima e mínima do furo/eixo e a classificação do ajuste (Folga, Transição, Interferência).
+*   **Como implementar:**
+    *   **Dependências:** Evitar os cálculos (que as vezes envolvem degraus e exceções na norma). É o padrão da indústria embutir as tabelas base ISO 286-1 e 286-2 no código via JSON/SQLite.
+    *   **Esforço:** Alto (para digitalizar/estruturar os dados de tabela com garantia de precisão).
+*   **Design de interação:**
+    *   **Layout:** Input do diâmetro + dois inputs auto-complete para classe (Furo e Eixo). Visual exibindo a zona de tolerância através de 3 "barras" coloridas dispostas verticalmente mostrando a relação (se o eixo cruza o furo ou tem folga).
+*   **Fluxo de uso:**
+    1. Operador recebe peça com eixo $\varnothing 50 \text{ g6}$.
+    2. Ele digita "50" e seleciona "g6" para o eixo.
+    3. O app informa: "Eixo 50.000mm nominal. Máximo permitido: 49.991mm. Mínimo permitido: 49.975mm".
+*   **Prioridade:** Média. (Demanda muito técnica e nichada, isca média, atrai um público de preparadores de máquina ou orçamentistas experientes).
+
+## 15. Decodificador de código de pastilha (ISO)
+
+*   **O que faz:** Traduz o código gravado na caixa das pastilhas de metal duro (ex: CNMG 12 04 08) explicando cada letra, raio e aplicação. Evita o uso de ferramentas inadequadas.
+*   **Como funciona / fórmulas:**
+    *   Baseado na norma ISO 1832 de nomenclatura de insertos.
+    *   Exemplo de decodificação de **CNMG120408**:
+        *   **C:** Formato Rômbica 80°
+        *   **N:** Ângulo de folga de 0° (inserto negativo)
+        *   **M:** Classe de tolerância média
+        *   **G:** Tipo de furo e quebra-cavaco
+        *   **12:** Comprimento da aresta principal (12mm)
+        *   **04:** Espessura (4.76mm)
+        *   **08:** Raio de ponta da pastilha (0.8mm)
+    *   **Entradas:** String de até 10 caracteres alfanuméricos.
+    *   **Saídas:** Tradução de cada caracter individual.
+*   **Como implementar:**
+    *   **Entradas:** Um `QLineEdit` em letras maiúsculas, limitando pelo regex de padrão de insertos.
+    *   **Dependências:** Mapeamento JSON de todas as opções da norma ISO 1832.
+    *   **Esforço:** Baixo.
+*   **Design de interação:**
+    *   **Layout:** O usuário digita o código. Abaixo, o app lista o código em tamanho grande e usa setas/linhas para puxar uma descrição daquela parte específica da tabela ISO, com mini ícones (ex: desenhar um losango no 'C').
+*   **Fluxo de uso:**
+    1. Operador vai à prateleira e acha uma pastilha CCMT09T304.
+    2. Digita no app e o mesmo revela seu formato e, mais vitalmente, seu raio e folga positiva.
+*   **Prioridade:** Baixa. É um utilitário divertido tipo "easter egg" e muito útil para treinamentos de jovens, porém os experientes já sabem as de uso diário de cabeça.
+
+## 16. Conversor de offset / correção de ferramenta
+
+*   **O que faz:** Ajuda o operador a descobrir qual valor e qual sinal aritmético ele deve somar ou subtrair na tela de corretores (Wear Offsets) da máquina CNC para consertar a medida final da peça. Isso previne o erro clássico de inverter o sinal (pôr + ao invés de -) resultando em um descarte de peça de metal.
+*   **Como funciona / fórmulas:**
+    *   A fórmula depende muito da natureza de medição. Para torneamento de perfis externos em modo Diâmetro:
+        *   **Correção X = Alvo (Desejado) - Medido (Real)**
+        *   Se Alvo é $50.0$ e Mediu $50.2$, a peça está grande. Correção é $-0.2$. O operador entra com `-0.2` no Painel da Máquina (Registrador de Wear X). A ferramenta aproximará $-0.2mm$ do material.
+    *   **Entradas:** Dimensão Nominal exigida, Dimensão Medida pelo paquímetro, Tipo de Operação (Torneamento Externo, Interno, Fresamento, etc).
+    *   **Saídas:** Valor exato da correção (com sinal explícito).
+*   **Como implementar:**
+    *   **Entradas do usuário:** Alternador de modo da máquina (Torneamento Raio/Diâmetro), Alternador Externo/Interno, Medida Alvo, Medida Real.
+    *   **Esforço:** Baixo. A matemática é puramente adição e subtração dependente da UX.
+*   **Design de interação:**
+    *   **Layout:** Muito didático. Dois cartões superiores, "O que o desenho pede?" e "O que você mediu na peça?". Embaixo um grande bloco de texto em destaque dizendo "A peça está GRANDE! Digite -0.05 no Wear de X."
+*   **Fluxo de uso:**
+    1. O torneiro executa o ciclo G71. Tira o paquímetro e dá 25.04mm.
+    2. Ele queria 25.00mm. Entra com as medidas no app.
+    3. O app responde o valor imediato `-0.04` em vermelho (para lembrar de tirar).
+*   **Prioridade:** Média/Alta. Ferramenta de "hand-holding" que reduz exponencialmente a carga cognitiva e o medo de errar em iniciantes e reduz perdas em usinagens noturnas com sono.
+
+**Fontes do Grupo 3:**
+- Tolerâncias e Ajustes: ISO 286 (Limits and Fits).
+- Insertos: Nomenclatura Padrão ISO 1832 de pastilhas de metal duro.
+- Roscas e tap drill: Machinists' Ready Reference, Catálogos gerais de Roscas Sandvik Coromant.
+
+---

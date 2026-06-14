@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "nome": "ponto zero",
+  "edicoes": [
+    {
+      "tipo": "swap",
+      "origem": "G54",
+      "destino": "G55",
+      "remover": false,
+      "texto": "",
+      "modo": "code",
+      "codigo": "",
+      "linha": 1
+    }
+  ]
+}

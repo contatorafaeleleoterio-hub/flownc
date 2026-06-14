@@ -4,7 +4,10 @@
 > (pesquisa, análise de mercado, copywriting, ideação de funções, UX, aprimoramentos em geral)
 > como base única e suficiente sobre o produto. Ele reflete **exatamente o design aprovado**:
 > o mockup `mockups/painel-final.v4.html` (aprovado pelo dono do projeto em 2026-06-11).
-> Atualizado por último em: 2026-06-13.
+> Atualizado por último em: 2026-06-14.
+>
+> **Processo — MOCKUP PRIMEIRO:** o mockup v4 é o contrato de design e decisões. Toda alteração
+> de interface nasce primeiro no mockup e só depois é portada para o app; o app reflete o mockup.
 
 ---
 
@@ -13,9 +16,10 @@
 O **FlowNC** é um aplicativo desktop para Windows que permite a operadores de máquinas CNC
 **corrigir e padronizar códigos G/M em dezenas de programas NC de uma vez**, com segurança:
 nada é gravado sem antes uma **conferência com números reais** ("o que vai mudar, onde, quantas
-vezes"), toda publicação cria **backup automático versionado** e qualquer publicação pode ser
-**restaurada com 1 clique**. Ele substitui o processo manual de abrir arquivo por arquivo no
-bloco de notas — lento, repetitivo e sujeito a erro humano que pode quebrar ferramenta ou peça.
+vezes"), e a gravação é **atômica com conferência dupla SHA-256** (o arquivo nunca fica parcial).
+O app **não guarda cópia de backup** dos originais — a fonte de verdade é o PC dos programadores;
+o Histórico é só registro do que foi publicado. Ele substitui o processo manual de abrir arquivo
+por arquivo no bloco de notas — lento, repetitivo e sujeito a erro humano que pode quebrar ferramenta ou peça.
 
 ## 2. Público e problema
 
