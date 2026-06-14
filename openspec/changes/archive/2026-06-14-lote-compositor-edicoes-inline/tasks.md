@@ -33,4 +33,4 @@
 
 - [x] 6.1 Rodar `ruff` e `mypy` (core: testes de `config_store` ajustados ao novo contrato) sem regressões.
 - [x] 6.2 Rodar `pytest` no venv `flownc/.venv` (suite verde — 186 testes).
-- [ ] 6.3 Smoke manual: expandir/recolher cartão (riscar/desfazer + contagem); aba de troca compacta; painel direito mais largo; salvar uma troca, abrir e ver os campos preenchidos; seletor de configurações legível.
+- [x] 6.3 Smoke manual: expandir/recolher cartão (riscar/desfazer + contagem); aba de troca compacta; painel direito mais largo; salvar uma troca, abrir e ver os campos preenchidos; seletor de configurações legível.

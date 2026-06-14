@@ -44,6 +44,6 @@ Todas as edições em `mockups/painel-final.v4.html`, salvo onde indicado.
 
 ## 8. Verificação
 
-- [ ] 8.1 Abrir `painel-final.v4.html` no navegador; console sem erros; tela Lote, Conferência e Histórico funcionando sem backup.
-- [ ] 8.2 Conferir lado a lado mockup × app (tela Lote) — compositor compacto, acordeão inline, painel direito largo, configs por troca batendo.
-- [ ] 8.3 Gate do Mestre: revisão visual final ("é esse").
+- [x] 8.1 Abrir `painel-final.v4.html` no navegador; console sem erros; tela Lote, Conferência e Histórico funcionando sem backup.
+- [x] 8.2 Conferir lado a lado mockup × app (tela Lote) — compositor compacto, acordeão inline, painel direito largo, configs por troca batendo.
+- [x] 8.3 Gate do Mestre: revisão visual final ("é esse").

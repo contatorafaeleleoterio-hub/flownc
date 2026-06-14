@@ -20,5 +20,5 @@
 ## 4. Verificação
 
 - [x] 4.1 `pytest` (186 verdes) e `ruff` ok; `mypy` sem novas regressões (6 erros pré-existentes em código não tocado).
-- [ ] 4.2 Abrir o app e comparar com o mockup: ~40/60, sem vão; testar redimensionando perto do mínimo (~1180px).
-- [ ] 4.3 Gate do Mestre: revisão visual ("é esse").
+- [x] 4.2 Abrir o app e comparar com o mockup: ~40/60, sem vão; testar redimensionando perto do mínimo (~1180px).
+- [x] 4.3 Gate do Mestre: revisão visual ("é esse").

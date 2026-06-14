@@ -28,4 +28,4 @@
 
 - [x] 6.1 Atualizar `test_ui_smoke.py`: remover testes de guarda/controle de backup; `PublicacaoEntrada` sem `backup`; conferência/publicação/histórico sem `backup_dir`
 - [x] 6.2 Rodar pytest (venv `flownc/.venv`), mypy e ruff — zero regressões
-- [ ] 6.3 Smoke manual: montar lote, conferir (sem pedir backup), publicar (sucesso sem citar backup), abrir Histórico (linha sem backup, sem botão restaurar)
+- [x] 6.3 Smoke manual: montar lote, conferir (sem pedir backup), publicar (sucesso sem citar backup), abrir Histórico (linha sem backup, sem botão restaurar)

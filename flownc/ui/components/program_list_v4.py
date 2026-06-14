@@ -381,7 +381,7 @@ class ProgramListV4(QWidget):
             self,
             "Escolher programa(s) NC",
             "",
-            f"Programas CNC ({_CNC_EXTS});;Todos os arquivos (*.*)",
+            f"Todos os arquivos (*.*);;Programas CNC ({_CNC_EXTS})",
         )
         if arquivos:
             self.add_programs([Path(a) for a in arquivos])
