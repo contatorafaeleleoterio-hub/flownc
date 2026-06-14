@@ -1,30 +1,20 @@
 # Handoff — FlowNC — 2026-06-14
 
-Status: Fase 2 (port v4) — mockup = contrato, sincronizado; proporção 2/3 portada ao app.
+Status: Planejamento da Landing Page Concluído — Plano de Implementação aprovado e consolidado em `docs/PLANO-LANDING-PAGE.md`.
 
 Feito nesta sessão:
-- `mockup-v4-contrato-sincronia` IMPLEMENTADA no mockup: backup removido por completo;
-  tela Lote reescrita espelhando o app (programas por edição, acordeão "N programas ▾" com
-  riscar/desfazer, dropdowns origem→destino inline, "Aplicar aos marcados", config = uma troca,
-  painel direito maior); regra "mockup primeiro" em CLAUDE.md e CONTEXTO-IA. Tarefa 7.3 feita:
-  expurgo profundo do backup + atualização geral do CONTEXTO-IA (Editar Lote, 40/60, config=troca,
-  programas por edição). JS do mockup validado.
-- Ajustes do Mestre no mockup: proporção Programas/Lote → 2/3 (~40/60); título "Editar Lote";
-  cabeçalho Programas com os 4 botões (rótulos compactos "Desmarcar"/"+ Adicionar").
-- `lote-corrigir-vao-paineis` IMPLEMENTADA no app: `lote_screen.py` stretch 2/3 + título "Editar
-  Lote"; `program_list_v4.py` cabeçalho em 2 linhas + rótulos compactos (deixa o painel encolher).
-  186 testes verdes, ruff ok, mypy sem novas regressões.
+- **Alinhamento de Copy e Roteiro:** Otimização do roteiro de vendas em `docs/PAGINA-DE-VENDAS.md` utilizando jargão de chão de fábrica (setup de máquina, tempo de máquina parada, quebra de ferramenta, colisão de cabeçote, tecnologia Borda CNC).
+- **Consolidação do Plano:** Atualização do plano de implementação técnico para a criação local do site na pasta `site/` (HTML, CSS e JS puros), integrando a paleta de cores (fundo claro, slate contrastante, laranja exclusivo para CTAs) e tipografia IBM Plex Sans/Mono do mockup v4.
+- **Registro de Decisão:** Adicionada a Decisão `#13` em `docs/DECISOES.md` mantendo o site dentro do repositório local na pasta `site/`.
+- **Limpeza de Arquivos:** O plano de execução aprovado substituiu as propostas e sugestões anteriores, deixando apenas a versão consolidada em `docs/PLANO-LANDING-PAGE.md`.
 
-Onde parou: tudo codado e atualizado; faltam só os gates visuais do Mestre.
+Onde parou: O planejamento de copy, design e comportamento da Landing Page foi inteiramente concluído e aprovado. 
 
-Próximo passo: (1) Mestre validar visualmente a proporção 40/60 no app (gate 4.2/4.3); (2) arquivar
-as changes concluídas: `mockup-v4-contrato-sincronia`, `lote-corrigir-vao-paineis`,
-`lote-compositor-edicoes-inline` (smoke 6.3), `remover-backup`; (3) aplicar `abrir-programas-filtro-todos`.
+Próximo passo: Ao iniciar uma nova sessão, **iniciar imediatamente a execução e codificação da Landing Page** na pasta `site/` (criando `index.html`, `style.css`, `js/main.js` e assets) com base no plano em `docs/PLANO-LANDING-PAGE.md`.
 
-Blockers: nenhum.
+Blockers: Nenhum.
 
-Arquivos tocados: mockups/painel-final.v4.html, CLAUDE.md, docs/CONTEXTO-IA.md,
-flownc/ui/screens/lote_screen.py, flownc/ui/components/program_list_v4.py,
-openspec/changes/{mockup-v4-contrato-sincronia,lote-corrigir-vao-paineis}/*.
+Arquivos tocados: docs/PLANO-LANDING-PAGE.md, docs/PAGINA-DE-VENDAS.md, docs/DECISOES.md, flownc-estado.md, HANDOFF.md.
 
-Retomar com: "continuar"
+Retomar com: "Iniciar a execução do plano da Landing Page do FlowNC"
+
