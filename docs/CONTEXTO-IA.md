@@ -31,9 +31,9 @@ por arquivo no bloco de notas — lento, repetitivo e sujeito a erro humano que 
 - **Dores que o produto ataca:**
   1. Editar em massa no "localizar e substituir" comum é perigoso: `M8` casa dentro de `M80`,
      `T1` dentro de `T1.0` — o FlowNC usa **borda CNC** (regra de fronteira que impede isso).
-  2. Medo de gravar errado: o FlowNC **nunca grava no lote sem conferência prévia** e sempre
-     guarda os originais em backup datado.
-  3. Falta de rastro: o **Histórico** mostra cada publicação e permite **restaurar originais**.
+  2. Medo de gravar errado: o FlowNC **nunca grava no lote sem conferência prévia** e a gravação
+     é **atômica com conferência dupla SHA-256** (o arquivo nunca fica parcial/corrompido).
+  3. Falta de rastro: o **Histórico** registra cada publicação (data/hora, edições, programas).
 
 ## 3. Princípios de design (a "constituição" do produto)
 
@@ -45,17 +45,19 @@ Estes 5 princípios guiam toda decisão de interface (herdados do redesign v3 e 
 2. **Um caminho, uma lista** — a edição montada cai direto no lote; não há estágios
    intermediários nem botões duplicados.
 3. **Nome do botão = efeito do botão** — "Conferir lote" só confere (nada grava);
-   "Publicar" grava com backup.
+   "Publicar" grava (atômico + SHA-256).
 4. **Lugares, não modos** — navegação por 4 telas fixas (Lote · Editor · Códigos · Histórico)
    numa barra lateral, em vez de janelas/modos que se sobrepõem.
-5. **Toda gravação tem volta** — backup versionado + "Restaurar originais" no Histórico;
-   no editor (que salva direto, sem cópia), há "Desfazer" imediato após salvar.
+5. **Gravação segura, sem backup no app** — a publicação grava de forma atômica com conferência
+   dupla SHA-256 (o arquivo nunca fica parcial). O app **não guarda cópia dos originais** (a fonte
+   de verdade é o PC dos programadores); o Histórico é só registro. No editor (salva direto, sem
+   cópia), há "Desfazer" imediato após salvar.
 
 ## 4. Estrutura geral da interface (mockup v4)
 
 ```
 ┌──────┬──────────────────────────────────────────────────────┐
-│ RAIL │ TOPO: FlowNC · [Configuração ▾] · backup: D:\..\ ·🛈  │
+│ RAIL │ TOPO: FlowNC · Editor de Lotes ·············· 🛈     │
 │ Lote ├──────────────────────────────────────────────────────┤
 │ Edit │                                                      │
 │ Cód. │                ÁREA DA TELA ATIVA                    │
@@ -66,13 +68,9 @@ Estes 5 princípios guiam toda decisão de interface (herdados do redesign v3 e 
 - **Rail (barra lateral escura):** 4 botões-lugar — **Lote** (tela principal), **Editor**,
   **Códigos** (biblioteca), **Histórico**. O item ativo tem filete laranja; o item Editor
   ganha **bolinha laranja** quando há alteração não salva.
-- **Topo (verdades globais, visível em todas as telas):**
-  - **Seletor de configuração ("receita")** — um dropdown com configurações salvas
-    (ex.: "Máquina 01"). Carregar uma receita preenche o lote inteiro de edições.
-    O menu tem o item **"💾 Salvar lote atual como…"** (guarda lote + preferências com um nome).
-    **Proteção:** carregar uma receita com lote já montado pede confirmação antes de substituir.
-  - **Chip de backup** — mostra a pasta de backup atual (ex.: `D:\CNC\backup\`) o tempo todo;
-    clicar troca a pasta.
+- **Topo (visível em todas as telas):** marca **FlowNC · Editor de Lotes** e o botão **🛈 Anotações**.
+  Não há mais seletor de configuração nem chip de backup no topo — configuração agora mora no
+  painel "Editar Lote" (ver 5.3) e o app não usa backup.
 - **Paleta visual:** "Precisão Laranja" — fundo claro acinzentado, painéis em cinza-azulado,
   topo/rail em azul-ardósia escuro, **laranja (#E85D04) como cor de ação principal (CTA)**,
   verde para sucesso/confirmação, âmbar para avisos, vermelho para perigo/remoção.
@@ -81,14 +79,16 @@ Estes 5 princípios guiam toda decisão de interface (herdados do redesign v3 e 
 
 ## 5. Tela LOTE (principal) — dinâmica completa
 
-Duas colunas: **Programas** (esquerda) e **Lote de edições** (direita).
+Duas colunas: **Programas** (esquerda, ~40%) e **Editar Lote** (direita, ~60% — é a área de
+interação principal, por isso ganha mais espaço).
 
 ### 5.1 Painel Programas
 - Lista de arquivos NC carregados, em linhas com: checkbox, nome (fonte mono), data de
   modificação, tamanho, botão **"✎ Abrir"** (abre o arquivo na tela Editor) e **✕** (remove da lista).
 - **Marcar/desmarcar:** clique em qualquer ponto da linha alterna a marcação; linha marcada fica
-  com fundo verde-claro e filete verde; desmarcada fica esmaecida. Botão **"Marcar todos /
-  Desmarcar todos"** no cabeçalho. Chip mostra "N de M marcados".
+  com fundo verde-claro e filete verde; desmarcada fica esmaecida. Chip mostra "N de M marcados".
+  Cabeçalho com 4 ações: **↻ Atualizar**, **Marcar todos**, **Desmarcar selecionados** e
+  **+ Adicionar programa(s)…**.
 - **Adicionar programas:** botão "+ Adicionar programa(s)…" ou **arrastar-e-soltar** arquivos
   na lista (a área ganha contorno tracejado ao arrastar por cima). Estado vazio tem ícone,
   texto-guia e botão grande de adicionar.
@@ -102,9 +102,11 @@ Um único compositor com **duas abas** e **um único botão "+ Adicionar ao lote
   - **Remover código:** no dropdown de destino existe a opção explícita
     **"✕ Remover (sem código)"** — escolhida, o botão de destino fica vermelho ("✕ remover").
   - **Proteção (v4):** o botão "+ Adicionar ao lote" só habilita com origem **e** destino
-    escolhidos. Esquecer o destino **não** cai no fluxo de remoção (no passado, vazio = remover
-    por padrão — perigoso). Não há modal de confirmação para remover: a escolha explícita +
-    o cartão vermelho "→ remover" + a Conferência são as travas.
+    escolhidos **e ao menos 1 programa marcado**. Esquecer o destino **não** cai no fluxo de
+    remoção (no passado, vazio = remover por padrão — perigoso). Não há modal de confirmação para
+    remover: a escolha explícita + o cartão vermelho "→ remover" + a Conferência são as travas.
+  - **Programas por edição:** ao adicionar, a edição **captura os programas marcados** como seu
+    escopo (cada edição tem sua própria lista de programas).
 - **Aba "➕ Inserir bloco":** monta a inserção de um bloco de linhas em todos os programas
   marcados, **inline** (sem modal):
   - Textarea "Bloco a inserir (uma instrução por linha)";
@@ -114,16 +116,23 @@ Um único compositor com **duas abas** e **um único botão "+ Adicionar ao lote
   - **Prévia real:** mostra o trecho exato do primeiro programa marcado que receberia o bloco,
     com as linhas novas destacadas (`+ ▶`).
 
-### 5.3 Lote de edições (a lista única)
-- Cada edição vira um **cartão numerado**: `M8 → M08`, `G54 → remover` (vermelho) ou
-  `➕ bloco · 2 linhas após G54`.
-- Ações por cartão: **✎ editar** (volta a edição para o compositor, na aba certa),
-  **⧉ duplicar**, **✕ excluir**.
+### 5.3 Editar Lote (a lista de edições)
+- Cabeçalho com chip de estado + botões **"Abrir configuração"** e **"Salvar configuração"**.
+  **Configuração = uma troca** (origem→destino): *Salvar* guarda a troca montada no compositor
+  com um nome (sem os programas); *Abrir* mostra um menu e **carrega a troca nos campos do
+  compositor** (não vira cartão — o operador então marca programas e adiciona).
+- Cada edição vira um **cartão numerado**. Troca: dropdowns **origem → destino editáveis inline**
+  no próprio cartão. Bloco: fórmula `➕ bloco · 2 linhas após G54` + ✎ editar.
+- Cada cartão tem **"N programas ▾"** — um **acordeão inline**: expande dentro do cartão a lista
+  de programas daquela edição; cada item tem **✕** que risca (vira "desfazer"); ao recolher, os
+  riscados são removidos da edição. Mais **⧉ duplicar** e **✕ excluir**.
+- **Sem programas:** se uma edição fica sem programas, o cartão avisa (âmbar) e o CTA bloqueia.
+- **Aplicar aos marcados:** botão que atribui os programas marcados às edições que estão sem programas.
 - **Conflito:** se duas edições alteram o mesmo código de origem, os cartões ficam âmbar com
   aviso "▲ Conflito" e o chip do painel mostra "⚠ N conflitos".
-- Rodapé com o **CTA laranja grande**: **"Conferir lote →"** com subtítulo
-  "varre os programas e mostra os números reais — nada é gravado".
-  Desabilitado se não houver edições ou programas marcados (tooltip explica o que falta).
+- Rodapé: facts "N edições · M programas no total" + **CTA laranja grande "Conferir lote →"**
+  ("varre os programas e mostra os números reais — nada é gravado"). Desabilitado se não houver
+  edições ou se alguma edição estiver sem programas (tooltip explica o que falta).
 
 ## 6. Conferência e Publicação — o coração do produto
 
@@ -131,17 +140,17 @@ Um único compositor com **duas abas** e **um único botão "+ Adicionar ao lote
 Abre ao clicar em "Conferir lote". Conteúdo, de cima para baixo:
 
 1. **Resumo da decisão (v4):** faixa verde com **número grande** — total de alterações — e
-   o texto "alterações em **X de Y** programas marcados · N trocas · bloco em M programas ·
+   o texto "alterações em **X de Y** programas do lote · N trocas · bloco em M programas ·
    nada foi gravado ainda". Se total = 0, a faixa fica âmbar ("nenhuma alteração encontrada").
 2. **Avisos:** conflitos ("▲ Conflito: M8 é alterado por mais de uma edição") e edições sem
-   efeito ("⚠ M5 não aparece em nenhum programa marcado").
+   efeito ("⚠ M5 não aparece em nenhum programa desta edição").
 3. **Um cartão por edição:** fórmula no cabeçalho + total ("11 trocas em 4 programas"),
    lista **apenas dos programas afetados** com a contagem de cada um; os programas com zero
    ocorrência ficam **recolhidos numa única linha** ("+ 2 programas sem M8 — nada muda").
    Cada cartão de troca mostra um **exemplo real**: a linha original riscada → a linha nova,
    com arquivo e número da linha.
-4. **Linha de backup:** "🛡 Ao publicar: originais vão para `D:\CNC\backup\` (versionado por
-   data/hora) · gravação com conferência dupla", com botão para trocar a pasta.
+4. **Linha de gravação:** "🛡 Ao publicar: gravação **atômica** na pasta original, com
+   **conferência dupla SHA-256** — o arquivo nunca fica parcial. Sem cópia de backup no app."
 5. **Rodapé fixo (não rola — v4):** repete o veredito. Sem problemas → botão laranja
    **"Publicar — 11 trocas · bloco em 4 programas"**. Com conflito → o aviso aparece no rodapé
    e o botão vira âmbar **"Publicar mesmo assim — …"**. Total 0 → botão desabilitado
@@ -152,10 +161,10 @@ publicação (as edições rodam em sequência, por programa — uma troca anter
 âncora de um bloco posterior). O número que o operador confere é o número que será gravado.
 
 ### 6.2 Publicação
-- Modal "Publicando…" com barra de progresso e etapas: **backup dos originais → gravação na
-  pasta original → conferência dupla SHA-256**.
-- Ao concluir: "Publicado ✓", resumo do que foi feito, caminho do backup criado, e botões
-  **"Ver no Histórico"** e **"OK — novo lote"** (limpa o lote para a próxima tarefa).
+- Modal "Publicando…" com barra de progresso e etapa: **gravação atômica na pasta original →
+  conferência dupla SHA-256**.
+- Ao concluir: "Publicado ✓", resumo do que foi feito, e botões **"Ver no Histórico"** e
+  **"OK — novo lote"** (limpa o lote para a próxima tarefa).
 
 ## 7. Tela EDITOR — dinâmica completa
 
@@ -202,11 +211,9 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 
 ## 9. Tela HISTÓRICO
 
-- Uma linha por publicação: **quando**, resumo ("2 edições · 11 trocas em 5 programas"),
-  caminho do **backup** criado e qual **configuração** estava ativa.
-- Botão **"↩ Restaurar originais"** por linha: confirma e devolve os arquivos da publicação
-  escolhida a partir do backup — e os arquivos atuais são preservados num **novo** backup antes
-  da troca (restaurar também tem volta).
+- Uma linha por publicação: **quando**, resumo ("2 edições · 11 trocas em 5 programas") e qual
+  **configuração** estava ativa. É só **registro** do que foi publicado — sem backup nem
+  "restaurar" (o app não guarda cópia dos originais).
 
 ## 10. Comportamentos transversais de interação
 
@@ -225,14 +232,15 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 
 1. **Borda CNC:** um código só casa quando isolado — `M8` **não** casa em `M80`, `M81`, `T1.0`.
    É a regra de segurança nº 1 de qualquer substituição.
-2. **Conferir ≠ Publicar:** conferir nunca grava; publicar sempre faz backup antes de gravar
-   e verifica a gravação com soma de verificação (SHA-256) dupla.
+2. **Conferir ≠ Publicar:** conferir nunca grava; publicar grava de forma **atômica** e verifica
+   com soma de verificação (SHA-256) dupla — o arquivo nunca fica parcial.
 3. **Edições rodam em cadeia, na ordem do lote** — e a conferência conta nessa mesma ordem.
 4. **Remover = trocar por vazio**, sempre por escolha explícita; linhas que ficarem vazias após
    a remoção são apagadas.
-5. **Lote** = lista de edições + programas marcados; **Configuração/receita** = lote + preferências
-   salvos com nome para reutilizar (ex.: rotina mensal de padronização da "Máquina 03").
-6. **Editor salva sem backup** (decisão consciente, com Desfazer); **o Lote nunca grava sem backup**.
+5. **Lote** = lista de edições (cada edição com seu próprio escopo de programas);
+   **Configuração** = uma troca (origem→destino) salva com nome para reutilizar no compositor.
+6. **Sem backup no app:** a segurança é a gravação atômica + SHA-256; a fonte de verdade dos
+   originais é o PC dos programadores. No editor, "Desfazer" no toast logo após salvar.
 
 ## 12. Glossário rápido
 
@@ -240,12 +248,12 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 |---|---|
 | Programa NC | Arquivo de texto com instruções para máquina CNC (`.NC`, `.tap`, `.iso`…) |
 | Código G/M | Instruções padrão CNC (`G54` origem de peça, `M8` liga refrigeração, `M30` fim) |
-| Lote | Conjunto de edições a aplicar nos programas marcados |
+| Lote | Conjunto de edições; cada edição carrega seu próprio escopo de programas |
 | Edição | Uma troca de código (origem → destino/remover) **ou** uma inserção de bloco |
 | Bloco | Grupo de linhas de instrução inserido numa posição ancorada |
 | Conferir | Varredura real que mostra o que mudaria, sem gravar |
-| Publicar | Gravar as edições com backup versionado e conferência dupla |
-| Receita/Configuração | Lote + preferências salvos com nome, reutilizáveis |
+| Publicar | Gravar as edições com gravação atômica + conferência dupla SHA-256 |
+| Configuração | Uma troca (origem→destino) salva com nome, reutilizável no compositor |
 | Borda CNC | Regra que impede `M8` de casar dentro de `M80`/`T1.0` |
 
 ## 13. Estado do projeto e stack (resumo técnico honesto)
@@ -256,8 +264,8 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
   Anotações" liga/desliga). A interatividade do mockup é real: a conferência varre arquivos
   de exemplo de verdade.
 - **App:** Python 3.11+ / PySide6 (Qt), desktop Windows, com CLI auxiliar. O **núcleo está
-  pronto e testado**: motor de substituição com borda CNC, contagem, publicação com backup
-  versionado + SHA-256, gravação in-place preservando codificação/BOM/quebra de linha,
+  pronto e testado**: motor de substituição com borda CNC, contagem, publicação com gravação
+  atômica + SHA-256, gravação in-place preservando codificação/BOM/quebra de linha,
   biblioteca de códigos.
 - **Interface v4:** **portada e aprovada pelo Mestre (Fase 2, 64/64 tarefas)** via change
   OpenSpec `plano-execucao-mockup-v4` — rail + 4 telas, compositor com abas, conferência com

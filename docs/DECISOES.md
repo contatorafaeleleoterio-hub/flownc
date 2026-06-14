@@ -31,6 +31,12 @@
 - Nome de exibição adotado: `FlowNC`.
 - Nome técnico/distribuição adotado: `FlowNC`.
 - Nome de pacote/projeto adotado: `flownc`.
-- Pasta de código adotada: `flownc/`, com venv recriado a partir de `requirements.lock`.
 - Manter a pasta-raiz `Sistema_verificador_codigos_cnc/` para preservar referências externas já em uso.
 - Não apagar histórico de imediato: mover o obsoleto para `_descarte/`.
+
+## Decisões de marketing e distribuição
+
+| ID | Decisão |
+| --- | --- |
+| `#13` | A landing page do FlowNC vive dentro do próprio repositório na pasta `site/` por simplicidade (deploy futuro independente é possível sem refatorar). |
+

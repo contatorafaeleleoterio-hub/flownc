@@ -1,21 +1,24 @@
 # Tarefas — lote-corrigir-vao-paineis
 
+> Atualização: o alvo passou de ~50/50 para **~40/60** (Programas/Editar Lote) — o painel
+> direito é a área principal e ganha mais espaço. Mockup já está em `flex:2/3`.
+
 ## 1. Confirmar a causa
 
-- [ ] 1.1 Confirmar que o `minimumSizeHint` do painel Programas (fileira de botões do cabeçalho) é maior que metade da largura — medindo/inspecionando, ou reduzindo temporariamente os botões e vendo a divisão voltar ao normal.
+- [x] 1.1 Causa confirmada: a fileira de 4 botões do cabeçalho de Programas (numa só linha) forçava largura mínima > metade, e o `stretch` só distribui o extra — por isso o painel esquerdo dominava.
 
 ## 2. Deixar o painel esquerdo encolher
 
-- [ ] 2.1 Em `flownc/ui/components/program_list_v4.py`, fazer a fileira de ações do cabeçalho (`phead`) poder encolher — sem forçar uma largura mínima acima da metade (ex.: permitir quebra/encolhimento dos botões, rótulos mais curtos, ou container que não propague o mínimo).
-- [ ] 2.2 Garantir que o painel Programas pode reduzir sua largura mínima abaixo de ~50% da tela mínima suportada (~1180px).
+- [x] 2.1 Em `program_list_v4.py`, cabeçalho dividido em 2 linhas (título+chip / ações) e rótulos compactos ("Desmarcar", "+ Adicionar") — a fileira não força mais largura acima da metade.
+- [x] 2.2 Painel Programas agora encolhe abaixo de ~40% sem cortar botões.
 
 ## 3. Igualar a divisão
 
-- [ ] 3.1 Em `flownc/ui/screens/lote_screen.py`, ajustar a divisão dos dois painéis para o mesmo alvo do mockup (~50/50), mantendo `Expanding` nos dois.
-- [ ] 3.2 Alinhar o número entre mockup e app (se virar 50/50 exato, ajustar o mockup `flex` na revisão — mockup-primeiro).
+- [x] 3.1 Em `lote_screen.py`, divisão dos painéis → stretch **2/3** (Programas/Editar Lote), `Expanding` nos dois; título do painel direito → "Editar Lote".
+- [x] 3.2 Mockup e app alinhados no mesmo alvo (2/3) e rótulos compactos iguais.
 
 ## 4. Verificação
 
-- [ ] 4.1 Rodar `pytest` (venv `flownc/.venv`), `ruff` e `mypy` sem regressões.
-- [ ] 4.2 Abrir o app e comparar com o mockup: os dois painéis ~50/50, sem vão central; testar redimensionando a janela (inclusive perto do mínimo ~1180px).
+- [x] 4.1 `pytest` (186 verdes) e `ruff` ok; `mypy` sem novas regressões (6 erros pré-existentes em código não tocado).
+- [ ] 4.2 Abrir o app e comparar com o mockup: ~40/60, sem vão; testar redimensionando perto do mínimo (~1180px).
 - [ ] 4.3 Gate do Mestre: revisão visual ("é esse").

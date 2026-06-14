@@ -178,16 +178,23 @@ class ProgramListV4(QWidget):
         root.setContentsMargins(16, 16, 16, 16)
         root.setSpacing(12)
 
-        # Cabeçalho: título + chip + ações
-        phead = QHBoxLayout()
-        phead.setSpacing(12)
+        # Cabeçalho em duas linhas para o painel poder encolher (~40% da tela):
+        # linha 1 = título + chip; linha 2 = ações compactas. Numa só linha, a
+        # fileira de botões forçava uma largura mínima maior que a metade e roubava
+        # espaço do painel "Editar Lote" (que é a área principal).
+        ptop = QHBoxLayout()
+        ptop.setSpacing(12)
         titulo = QLabel("Programas")
         titulo.setObjectName("PTitle")
-        phead.addWidget(titulo)
+        ptop.addWidget(titulo)
         self._chip = QLabel()
         self._chip.setObjectName("ProgChip")
-        phead.addWidget(self._chip)
-        phead.addStretch(1)
+        ptop.addWidget(self._chip)
+        ptop.addStretch(1)
+        root.addLayout(ptop)
+
+        phead = QHBoxLayout()
+        phead.setSpacing(8)
         btn_refresh = QPushButton("↻ Atualizar")
         btn_refresh.setObjectName("GhostBtnV4")
         btn_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -200,17 +207,19 @@ class ProgramListV4(QWidget):
         self._btn_all.setCursor(Qt.CursorShape.PointingHandCursor)
         self._btn_all.clicked.connect(self._toggle_all)
         phead.addWidget(self._btn_all)
-        self._btn_clear = QPushButton("Desmarcar selecionados")
+        self._btn_clear = QPushButton("Desmarcar")
         self._btn_clear.setObjectName("GhostBtnV4")
         self._btn_clear.setCursor(Qt.CursorShape.PointingHandCursor)
         self._btn_clear.setToolTip("Limpa a marcação atual (para escolher outros programas)")
         self._btn_clear.clicked.connect(self.desmarcar_todos)
         phead.addWidget(self._btn_clear)
-        btn_add = QPushButton("+ Adicionar programa(s)…")
+        btn_add = QPushButton("+ Adicionar")
         btn_add.setObjectName("GhostBtnV4")
         btn_add.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_add.setToolTip("Adicionar programa(s) à lista")
         btn_add.clicked.connect(self._abrir_dialogo)
         phead.addWidget(btn_add)
+        phead.addStretch(1)
         root.addLayout(phead)
 
         # Cabeçalho de colunas

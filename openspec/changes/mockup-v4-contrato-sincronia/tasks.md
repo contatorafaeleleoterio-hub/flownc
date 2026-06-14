@@ -40,7 +40,7 @@ Todas as edições em `mockups/painel-final.v4.html`, salvo onde indicado.
 
 - [x] 7.1 Em `CLAUDE.md` (raiz), registrado que o mockup v4 é o contrato e que toda alteração nasce primeiro no mockup.
 - [x] 7.2 Em `docs/CONTEXTO-IA.md`, adicionada a nota de processo + corrigida a intro (backup → gravação atômica/SHA-256).
-- [ ] 7.3 PENDENTE: expurgo profundo do backup no corpo do `CONTEXTO-IA.md` (≈15 menções nas seções 2–fim: topo, conferência, publicação, histórico/restaurar, tabela de ações).
+- [x] 7.3 Expurgo profundo do backup no corpo do `CONTEXTO-IA.md` (seções 2–13: topo, princípios, telas Lote/Conferência/Publicação/Histórico, regras e glossário). Também atualizado para "Editar Lote", proporção ~40/60, config=troca e programas por edição.
 
 ## 8. Verificação
 

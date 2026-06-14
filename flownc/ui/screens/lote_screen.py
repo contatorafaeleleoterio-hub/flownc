@@ -352,13 +352,13 @@ class LoteScreen(QWidget):
         # da tabela de programas dominaria e os painéis ficariam quase iguais.
         self.program_list.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        lay.addWidget(self.program_list, stretch=12)
+        lay.addWidget(self.program_list, stretch=2)
 
-        # Coluna direita — Lote de edições
+        # Coluna direita — Editar Lote (área de interação principal, ganha ~60%)
         painel_dir = self._build_right()
         painel_dir.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        lay.addWidget(painel_dir, stretch=13)
+        lay.addWidget(painel_dir, stretch=3)
         self._render_lote()
 
     # ============ construção (painel direito) ============
@@ -373,7 +373,7 @@ class LoteScreen(QWidget):
         # Cabeçalho: título + chip de estado
         phead = QHBoxLayout()
         phead.setSpacing(12)
-        titulo = QLabel("Lote de edições")
+        titulo = QLabel("Editar Lote")
         titulo.setObjectName("PTitle")
         phead.addWidget(titulo)
         self._chip = QLabel("vazio")
