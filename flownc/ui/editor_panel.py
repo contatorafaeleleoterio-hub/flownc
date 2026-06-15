@@ -177,6 +177,10 @@ class CodeEditor(QPlainTextEdit):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        # objectName + regra QSS própria: sem fundo explícito, a regra global
+        # `QWidget { color }` deixa o QPlainTextEdit TRANSPARENTE e o texto escuro
+        # some no fundo (tela "preta"). O #InsText já se protege assim.
+        self.setObjectName("CodeEditor")
         self.setFont(QFont("Consolas", 11))
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         self._lna = _LineNumberArea(self)
@@ -720,7 +724,10 @@ class EditorPanel(QWidget):
         self._navigate_to(self._idx + step)
 
     def _on_replace_all(self) -> None:
-        code = self._combo_code(self.cb_find)
+        # Origem da troca = campo "Substituir" (cb_repl); o "Localizar" (cb_find)
+        # serve só para navegar/realçar. Antes lia cb_find por engano, deixando o
+        # campo "Substituir" sem efeito.
+        code = self._combo_code(self.cb_repl)
         repl = self._combo_code(self.cb_repl_dest)
         text = self.editor.toPlainText()
         spans = count_matches(text, code, self._case_sensitive)
@@ -735,7 +742,8 @@ class EditorPanel(QWidget):
     # ---------- stepbar Um a um ----------
 
     def _on_one_by_one_start(self) -> None:
-        code = self._combo_code(self.cb_find)
+        # Origem da troca = campo "Substituir" (cb_repl), igual ao "Substituir todos".
+        code = self._combo_code(self.cb_repl)
         text = self.editor.toPlainText()
         spans = count_matches(text, code, self._case_sensitive)
         if not spans:
@@ -744,6 +752,8 @@ class EditorPanel(QWidget):
         self._spans = spans
         self._step_idx = 0
         self._step_decisions = [False] * len(spans)
+        # Realça as ocorrências da origem real durante o passo-a-passo.
+        self._highlighter.set_term(code, spans, self._case_sensitive)
         self._stepbar.show()
         self.btn_one.setEnabled(False)
         self._step_update()
@@ -772,7 +782,7 @@ class EditorPanel(QWidget):
 
     def _step_end(self) -> None:
         repl = self._combo_code(self.cb_repl_dest)
-        code = self._combo_code(self.cb_find)
+        code = self._combo_code(self.cb_repl)
         text = self.editor.toPlainText()
         if any(self._step_decisions):
             novo = replace_one_by_one(

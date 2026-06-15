@@ -1,10 +1,15 @@
 # Paleta "Precisão Laranja" — FlowNC
 
 **Fonte da verdade de cores do FlowNC.** Paleta mantida intacta do v3/v2 ao **v4**
-(`mockups/painel-final.v4.html`, contrato visual vigente) e já portada ao app. As referências a
+(`mockups/painel_final_aprovado.html`, contrato visual vigente) e já portada ao app. As referências a
 `painel-final.v2.html` abaixo são históricas; as cores valem para o v4. Filosofia: fundo slate azulado sóbrio
 (seriedade técnica) + um laranja industrial de alto contraste **reservado exclusivamente**
 para a ação executável de maior impacto por tela. O laranja nunca é decoração.
+
+> **Exceção pontual (2026-06-15):** o botão/CTA **"+ Adicionar programa"** usa o **azul da marca**
+> (`COLOR_BRAND_ACTION = #2563EB`, do wordmark), única quebra deliberada da regra "azul = só a
+> marca". Todo o resto do painel mantém laranja = ação principal / slate = ação secundária.
+> "Adicionar código" (tela Códigos) permanece slate. Ver `DECISOES.md` #13.
 
 ---
 

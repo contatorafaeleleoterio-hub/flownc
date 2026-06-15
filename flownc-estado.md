@@ -4,19 +4,20 @@
 
 - Produto: FlowNC.
 - Pasta de codigo: `flownc/`.
-- Documentacao ativa: `docs/README.md` como entrada unica.
-- Mockup v4 `mockups/painel-final.v4.html`: **aprovado** (contrato visual de telas e lógica).
-- Editor integrado por arquivo: **implementado** (`core/inplace_save.py` + `ui/editor_panel.py` + integração no `main_window`).
-- EXE novo: **gerado** em `flownc/dist/FlowNC/FlowNC.exe` (contém o editor). Atenção: ainda tem o **visual antigo** — o redesenho v4 está em andamento na Fase 2.
-- OpenSpec pendente: `motor-contagem-e-publicacao` (proposta+validada; renomeada — a parte "Retirar" saiu do escopo).
-- **Plano de execução vigente: `PLAN.md` (raiz).** Termos e definições em `docs/CONTEXTO.md`.
+- Documentacao ativa: `docs/README.md` como entrada unica; **fonte de verdade: `docs/CONTEXTO-FLOWNC.md`**.
+- Mockup v4 `mockups/painel_final_aprovado.html`: **aprovado** (contrato visual de telas e lógica).
+- **Interface v4 portada e aprovada pelo Mestre** (rail + 4 telas, compositor com **3 abas**, conferência com números reais, publicação in-place com progresso).
+- Editor integrado por arquivo: **implementado** (`core/inplace_save.py` + `ui/editor_panel.py`).
+- **Renomear programa: implementado e aprovado (2026-06-15)** — `core/rename_file.py`; change OpenSpec `renomear-programa-lote` arquivada.
+- Segurança: gravação **in-place, sem backup**, atômica + dupla SHA-256. Histórico é só registro.
+- EXE portátil: gerado em `flownc/dist/FlowNC/FlowNC.exe`.
+- Testes: `203 passed` (venv `flownc/.venv`, PySide6 6.11.1); mypy/ruff limpos.
+- **Plano de execução vigente: `PLAN.md` (raiz).**
 - **Design antigo: descartado.** Única referência válida para o app é o mockup v4.
-- **Plano de Landing Page:** Aprovado e consolidado em `docs/PLANO-LANDING-PAGE.md` (repositório local na pasta `site/`).
 
-## Proximo passo imediato
+## Proximo passo
 
-**Execução da Landing Page do FlowNC (Pasta `site/`).**
-O plano de implementação da página de vendas de alta conversão está aprovado em `docs/PLANO-LANDING-PAGE.md`. Ao iniciar uma nova sessão de desenvolvimento, deve-se **iniciar imediatamente a codificação do site** (criar os arquivos `site/index.html`, `site/style.css` e `site/js/main.js`), incorporando a simulação interativa baseada no visual do mockup v4 e as diretrizes de cores/tipografia.
-
-A Fase 2 (redesenho visual do app) e smoke tests adicionais serão retomados após a conclusão da Landing Page.
+Conforme `PLAN.md`: **Fase 2 — padronizar cartões e ações** (componente único de botão de ação,
+cartões read-only, lista de Programas estilo Explorer), depois Fase 3 (logo/rail) e Fase 4
+(verificação). A landing page (`site/`) segue o plano em `docs/PLANO-LANDING-PAGE.md`.
 

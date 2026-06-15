@@ -160,6 +160,11 @@ COLOR_RAIL_TEXT = "#B9C6D6"
 COLOR_RAIL_FOOT = "#5E748B"
 # Azul da marca FlowNC (símbolo "flow" no topo do rail) — lê bem no fundo escuro.
 COLOR_BRAND = "#5AA9E6"
+# Azul do wordmark da marca, usado como AÇÃO em painel claro (exceção pontual à
+# Regra de Ouro: só o botão "+ Adicionar programa" leva o azul da marca; o resto
+# do painel mantém laranja=ação principal / slate=ação secundária). Ver DECISOES.
+COLOR_BRAND_ACTION = "#2563EB"
+COLOR_BRAND_ACTION_HV = "#1D4FD7"
 COLOR_TOP_BORDER_SOFT = "#4A6076"
 COLOR_TOP_BTN_TEXT = "#D7E0EA"
 

@@ -12,11 +12,12 @@ Nenhuma UI no app sem estar antes no mockup aprovado (`painel_final_aprovado.htm
 ## Fase 0 — Continuidade ✅ (feita nesta sessão)
 - Plano salvo em `PLAN.md`; contexto consolidado em `docs/CONTEXTO-FLOWNC.md`; protocolos de início/fim de sessão no `CLAUDE.md`; `HANDOFF.md` apontando o próximo passo.
 
-## Fase 1 — Renomear programa (change `renomear-programa-lote`, já proposta)
-Implementar via `/opsx:apply` seguindo `openspec/changes/renomear-programa-lote/tasks.md`:
-- Core novo `flownc/core/rename_file.py` (renomeação segura no disco; duas fases p/ troca circular) + testes.
+## Fase 1 — Renomear programa ✅ (concluída e aprovada — 2026-06-15)
+Implementada via `/opsx:apply` (change `renomear-programa-lote` **arquivada**, 20/20 tasks):
+- Core novo `flownc/core/rename_file.py` (renomeação segura no disco; duas fases p/ troca circular; tudo-ou-nada) + testes.
 - `Edicao` ganha `tipo="rename"` + `novo_nome` (`compositor_v4.py`); 3ª aba (auto-incremento, auto-desmarcar, validação 1-marcado).
 - `lote_screen.py` (desmarcar após adicionar; cartão de rename), `lote_scan.py` (rename não mexe no texto + tracking/conflito), `conferencia_modal.py` (resumo + trava de nome repetido), `publicacao_modal.py` (renomeação em 2 fases + contagem; Histórico com renomeações).
+- Extra aprovado: botão "+ Adicionar programa" em azul da marca (#2563EB); correção do fundo do Editor. 203 testes verdes.
 
 ## Fase 2 — Padronizar cartões e ações (nova change `padronizar-cartoes-e-acoes`)
 Portar do mockup para o app:
@@ -35,6 +36,8 @@ Portar do mockup para o app:
 
 ## Fase 5 (ÚLTIMA) — Atualização geral de TODA a documentação
 **Só após Fases 1–4 concluídas e verificadas.** Refletir o estado final em todos os docs vivos e trocar referências `painel-final.v4.html` → `painel_final_aprovado.html`.
+
+> **Adiantamento parcial (2026-06-15):** os docs técnicos/produto já foram sincronizados ao estado pós-Fase 1 (sem backup, 3 abas, renomear, novo path do mockup): `GUIA-DE-USO`, `README`, `CONTEXTO-IA`, `DECISOES`, `PRD`, `PRODUTO`, `CHANGELOG`, `PALETA`, `flownc-estado`, `docs/README`, `PLAN`. **Pendente:** revisão final após Fases 2–4 e decisão comercial em `MONETIZACAO`/`PAGINA-DE-VENDAS` (ainda citam backup/restaurar).
 - **Raiz:** `CLAUDE.md`, `PLAN.md`, `HANDOFF.md`, `README.md`, `GUIA-DE-USO.md`, `MEMORY.md`.
 - **docs/ produto:** `CONTEXTO-FLOWNC.md`, `CONTEXTO-IA.md`, `PRD.md`, `PRODUTO.md`, `DECISOES.md`, `CHANGELOG.md`, `README.md`.
 - **docs/ visual:** `RESPONSIVIDADE.md`, `PALETA_PRECISAO_LARANJA.md`.

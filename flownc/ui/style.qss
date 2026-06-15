@@ -878,6 +878,22 @@ QPushButton#GhostBtnV4:disabled {
     color: ${COLOR_TEXT_TERTIARY};
 }
 
+/* "+ Adicionar programa" — exceção pontual: azul da marca (ver theme.py). */
+QPushButton#AddProgBtn {
+    background-color: ${COLOR_BRAND_ACTION};
+    color: ${COLOR_WHITE};
+    border: none;
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#AddProgBtn:hover {
+    background-color: ${COLOR_BRAND_ACTION_HV};
+}
+
 #FilesHead {
     border-bottom: 1px solid ${COLOR_BORDER};
 }
@@ -983,7 +999,7 @@ QPushButton#RowFileX:hover {
     font-size: 12px;
 }
 
-QPushButton#EmptyCTA {
+QPushButton#EmptyCTA, QPushButton#AddProgCTA {
     background-color: ${COLOR_INTERACTIVE};
     color: ${COLOR_WHITE};
     border: none;
@@ -996,6 +1012,15 @@ QPushButton#EmptyCTA {
 
 QPushButton#EmptyCTA:hover {
     background-color: ${COLOR_INTERACTIVE_HV};
+}
+
+/* CTA do estado vazio da lista de programas — azul da marca (exceção pontual). */
+QPushButton#AddProgCTA {
+    background-color: ${COLOR_BRAND_ACTION};
+}
+
+QPushButton#AddProgCTA:hover {
+    background-color: ${COLOR_BRAND_ACTION_HV};
 }
 
 /* -----------------------------------------------------------------------
@@ -1123,6 +1148,16 @@ QPlainTextEdit#InsText {
     padding: 8px;
     font-family: ${FONT_MONO};
     font-size: 12px;
+}
+
+/* Editor principal por arquivo — fundo claro explícito (a regra global
+   QWidget{color} tornaria o QPlainTextEdit transparente → texto some no fundo). */
+QPlainTextEdit#CodeEditor {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: none;
+    selection-background-color: ${COLOR_OCCURRENCE_CURRENT};
+    selection-color: ${COLOR_TEXT_PRIMARY};
 }
 
 QPlainTextEdit#InsText:focus {

@@ -1,129 +1,142 @@
 # GUIA DE USO — FlowNC
 
-> Guia passo a passo para trocar códigos em lote nos seus programas CNC, com
-> segurança. **O programa NUNCA altera seus arquivos originais** — ele sempre
-> grava cópias em uma pasta nova.
+> Guia passo a passo para corrigir, padronizar e renomear programas CNC em lote,
+> com segurança. **O FlowNC grava direto na pasta de origem (in-place), sem cópia
+> de backup** — a segurança vem da **conferência antes de gravar** + **gravação
+> atômica com dupla verificação SHA-256** (o arquivo nunca fica pela metade). A
+> fonte de verdade dos seus originais é o próprio PC.
 
 ---
 
 ## 0. Antes de começar (1 minuto)
 
-1. A pasta `FlowNC` (no pen drive ou no PC) precisa ter, lado a lado:
-   - `FlowNC.exe`           ← o programa
-   - pasta `_internal`      ← as "tripas" (não precisa abrir)
-   - pasta `data`           ← dentro tem `presets` (os perfis de máquina)
-2. Dê **dois cliques** em `FlowNC.exe`. A janela abre direto, sem instalar
-   nada e sem tela preta de comando. **Isso é o normal.**
-3. Se o Windows mostrar "SmartScreen" (tela azul "Windows protegeu seu PC"):
-   clique em **"Mais informações" → "Executar assim mesmo"**. É falso positivo
-   (o programa não é assinado digitalmente, mas é seguro e 100% offline).
+1. A pasta `FlowNC` (no pen drive ou no PC) tem, lado a lado:
+   - `FlowNC.exe`        ← o programa
+   - pasta `_internal`   ← as "tripas" (não precisa abrir)
+   - pasta `data`        ← biblioteca de códigos e configurações
+2. Dê **dois cliques** em `FlowNC.exe`. A janela abre direto, sem instalar nada.
+3. Se o Windows mostrar "SmartScreen": **"Mais informações" → "Executar assim mesmo"**.
+   É falso positivo (o programa não é assinado, mas é seguro e 100% offline).
+
+A janela tem uma **barra lateral (rail)** à esquerda com 4 lugares:
+**Lote · Editor · Códigos · Histórico**. Você passa quase todo o tempo no **Lote**.
 
 ---
 
-## 1. O fluxo, em 7 passos
+## 1. Tela LOTE — o fluxo principal, em 5 passos
 
-### Passo 1 — Conferir o perfil
-No alto da janela, em **"Perfil:"**, deve aparecer `MAZAK_VTC530` (ou o seu).
-O perfil guarda as trocas que você costuma usar, para reaproveitar.
+A tela Lote tem duas colunas: **Programas** (esquerda) e **Editar Lote** (direita).
 
-### Passo 2 — Abrir os programas
-Use um dos dois botões:
-- **"Abrir pasta..."** → escolhe uma pasta inteira; ele lista todos os programas.
-- **"Abrir programa(s)..."** → escolhe arquivos específicos.
+### Passo 1 — Carregar os programas
+Na coluna **Programas**, clique no botão azul **"+ Adicionar"** (ou **arraste e solte**
+os arquivos `.nc` na lista). Aceita qualquer arquivo de texto, inclusive Fanuc sem
+extensão (no seletor, use o filtro "Todos os arquivos").
 
-> **IMPORTANTE — arquivos sem extensão (tipo `O2169`):** agora o programa
-> aceita **qualquer arquivo de texto**, inclusive os Fanuc sem extensão. No
-> "Abrir programa(s)...", o filtro já vem em **"Todos os arquivos"** — se não
-> aparecerem, confira que está nesse filtro (canto inferior direito da janela
-> de escolha).
+### Passo 2 — Marcar quais programas vão receber a edição
+Clique em cima de um programa para **marcar/desmarcar** (a linha marcada fica
+destacada). Só os marcados recebem a edição. O cabeçalho tem **Marcar todos** e
+**Desmarcar**.
 
-Os programas aparecem na lista da **esquerda**, cada um com uma **caixinha ✓**.
+### Passo 3 — Montar a edição (3 abas no compositor)
+Na coluna direita, o compositor tem **três abas**:
 
-### Passo 3 — Marcar quais programas vão receber as trocas
-Só os **marcados (✓)** serão alterados. Por padrão vêm todos marcados.
-Clicar em cima do nome de um programa **seleciona ele** para você ver/editar as
-trocas que são só dele (lado direito, parte de baixo).
+- **Trocar código:** escolha o **código de origem** e o **trocar por** (dropdowns
+  pesquisáveis, com "★ Frequentes"). Para apagar um código, escolha **"✕ Remover
+  (sem código)"** no destino. Clique **"+ Adicionar ao lote"**.
+- **➕ Inserir bloco:** digite o bloco (uma instrução por linha), escolha a posição
+  ("abaixo da 1ª ocorrência de um código" — recomendado — ou "abaixo da linha Nº").
+  A **prévia** mostra como ficaria no primeiro programa marcado.
+- **✎ Renomear programa:** muda o **nome do arquivo** (a extensão é preservada).
+  É **1 programa por vez**: defina um **prefixo** (opcional) e o **número inicial**,
+  marque **1** programa, confira o novo nome e clique **"+ Adicionar ao lote"**. O
+  número **sobe sozinho** e o programa **sai da seleção** — é só repetir para o próximo.
 
-### Passo 4 — Definir as trocas
-No lado **direito**:
-- **"Trocas COMUNS"** (em cima): valem para **todos** os programas marcados.
-  Ex.: `M08` → `M07` (troca fluido por névoa).
-- **"Trocas SÓ DESTE programa"** (embaixo): valem só para o programa selecionado.
-  Ex.: na PECA01, `T1` → `T21`.
+Cada edição adicionada vira um **cartão numerado** na lista (com editar / duplicar /
+excluir; o de renomear tem só editar e excluir). **Conflitos** aparecem em âmbar:
+duas trocas no mesmo código, ou dois renomes com o mesmo nome final.
 
-Para cada linha de troca:
-- **Aplicar (✓):** se está marcada, a troca é feita.
-- **Buscar (o que está):** o código atual. Ex.: `M08`
-- **Trocar por:** o código novo. Ex.: `M07`  (deixe **vazio** para *remover*)
-- **Obs:** anotação livre (opcional).
+### Passo 4 — Conferir (preview obrigatório, nada é gravado)
+Clique no botão laranja **"CONFERIR LOTE →"**. Abre o modal **"Conferência do lote —
+números reais"** que **varre os arquivos de verdade** e mostra:
+- o total de alterações e em quantos programas;
+- um cartão por edição, com a contagem e um **exemplo real** (linha antiga → nova);
+- **"N programas serão renomeados"**, quando houver renomeações.
 
-Botões úteis: **"+ troca comum"** / **"+ troca só deste"** (nova linha),
-**"- remover"** (apaga a linha selecionada), **"+ da lista"** (puxa de uma
-biblioteca de códigos salvos).
+Se houver **nome de renomeação repetido** (ou colisão com um arquivo que já existe na
+pasta), o botão de publicar fica **bloqueado** — corrija os nomes e confira de novo.
 
-### Passo 5 — Executar (preview obrigatório)
-Clique em **"Executar substituições (preview)"**.
+### Passo 5 — Publicar
+Clique em **"Publicar — …"**. Abre a barra de progresso (**gravação atômica →
+conferência dupla SHA-256 → renomeação**). Ao concluir: **"Publicado ✓"** com o
+resumo (trocas, blocos, renomeados) e os botões **"Ver no Histórico"** e
+**"OK — novo lote"**.
 
-Abre uma tela de **revisão** onde você vê, **antes de salvar**:
-- **CHECKLIST DE TROCAS PLANEJADAS** — quantas vezes cada troca foi encontrada:
-  - `[OK] 'M08' -> 'M07': 3 ocorrência(s)` ✅ encontrou
-  - `[aviso] 'M8' -> 'M7': 0 ocorrências` ⚠️ não achou (confira: era `M08`?)
-- As **linhas alteradas** de cada programa (diff).
-- **Alertas** (amarelo = atenção, vermelho = bloqueia salvar).
+> **Importante:** o FlowNC grava **direto na pasta de origem, sem backup**. Não há
+> "desfazer" depois de publicar o lote. Por isso o passo 4 (Conferir) é obrigatório —
+> é onde você vê exatamente o que vai mudar antes de gravar.
 
-> Se aparecer **"Nada a trocar"**: nenhuma troca marcada encontrou ocorrência.
-> Quase sempre é diferença de formato — ex.: você buscou `M8` mas no programa
-> está `M08`. O sistema até sugere: *"achei 'M08'?"*.
-
-### Passo 6 — Confirmar e salvar
-Se estiver tudo certo, clique em **"Confirmar e salvar"**.
-(Se houver erro **vermelho/crítico**, o botão fica **desabilitado** — corrija antes.)
-
-### Passo 7 — Conferir o resultado
-- Os arquivos novos vão para uma pasta **`_processado_PERFIL_data_hora`**, criada
-  **ao lado dos originais** (ou na pasta fixa, se você escolheu uma em "Destino:").
-- **Os originais continuam intactos.**
-- Junto vem um arquivo **`..._log.txt`** com:
-  - quantas trocas em cada programa,
-  - a seção **`=== CONFERENCIA POS-SALVAMENTO ===`** que confere, por "impressão
-    digital" (SHA-256), que cada arquivo foi gravado sem corrupção.
+### Salvar / Abrir configuração
+No topo do painel "Editar Lote", **"Salvar configuração"** guarda a troca montada no
+compositor com um nome (sem os programas), e **"Abrir configuração"** carrega de volta
+nos campos para reutilizar.
 
 ---
 
-## 2. Aba "Verificações" (opcional, não altera nada)
+## 2. Tela EDITOR — ajuste fino em um arquivo
 
-Serve para checar regras nos programas **sem mexer neles**. Ex.:
-- **Deve existir** `M30` (fim de programa)
-- **Não pode existir** `M01`
-- **Mínimo / Máximo / Exato** de um código
+Para mexer num programa específico à mão. Abra pela tela Editor ou clique **"✎ Abrir"**
+num programa da lista. Tem:
+- **Localizar** um código, com **contagem automática** e navegação i/N (setas ↑ ↓);
+- **Substituir todos** ou **um a um**;
+- **➕ Inserir bloco** com prévia;
+- **Salvar** (grava direto na pasta de origem) e **"Salvar como…"** (escolhe extensão,
+  codificação e quebra de linha). O Salvar normal **preserva** o formato original.
 
-Marque as verificações e clique **"Executar verificações"**. O resultado aparece
-embaixo. Use antes de processar para pegar problemas cedo.
-
----
-
-## 3. Perguntas rápidas
-
-**O botão "Executar" não fazia nada — e agora?**
-Era um defeito (corrigido nesta versão). Agora, se acontecer qualquer erro, o
-programa **mostra uma caixa de erro** em vez de ficar mudo. Se aparecer uma,
-me mande o texto dela (tem um botão "Mostrar detalhes").
-
-**Posso usar arquivos sem extensão (`O2169`, `O2170`...)?**
-Sim. Agora o programa aceita qualquer arquivo de texto, com ou sem extensão.
-Arquivos que não são texto (imagem, etc.) são marcados em vermelho e ignorados.
-
-**E se eu errar?**
-Nada é perdido: o original nunca muda. É só apagar a pasta `_processado_...` e
-tentar de novo.
-
-**Onde ficam minhas trocas salvas?**
-Em **"Salvar perfil"** você grava o conjunto de trocas no perfil (arquivo JSON
-em `data/presets`), para reaproveitar na próxima vez.
+O editor salva **direto, sem cópia**, mas oferece **"Desfazer"** logo após salvar
+(1 clique restaura o conteúdo anterior). O item "Editor" no rail ganha uma **bolinha
+laranja** quando há alteração não salva.
 
 ---
 
-## 4. Em caso de problema
+## 3. Tela CÓDIGOS — a biblioteca
 
-Anote: o que você clicou, o que esperava, e o que apareceu (ou não apareceu).
-Se surgir caixa de erro, copie o texto dela. Isso ajuda a corrigir rápido.
+Página com a biblioteca de códigos (**código + descrição**, ex.: `M8 — Liga
+refrigeração`). Em **"+ Adicionar código"** você cadastra um código e, opcionalmente,
+um **bloco de linhas** — aí ele vira **modelo reutilizável** nos "Inserir bloco".
+A biblioteca alimenta **todos os dropdowns** do app.
+
+---
+
+## 4. Tela HISTÓRICO
+
+Uma linha por publicação: **quando**, o resumo (edições, trocas, programas,
+renomeações) e qual configuração estava ativa. É só **registro** — o app não guarda
+cópia dos originais nem oferece "restaurar".
+
+---
+
+## 5. Perguntas rápidas
+
+**O FlowNC altera meus arquivos originais?**
+Sim — ele grava **direto na pasta de origem** (in-place), sem backup. A segurança é a
+**Conferência antes de gravar** + **gravação atômica com dupla SHA-256** (o arquivo
+nunca fica corrompido/parcial). Mantenha sua própria cópia da pasta se quiser um
+seguro extra.
+
+**Posso usar arquivos sem extensão (`O2169`, `O2170`…)?**
+Sim. Aceita qualquer arquivo de texto, com ou sem extensão.
+
+**`M8` não vai casar dentro de `M80`?**
+Não. O FlowNC usa **borda CNC**: um código só casa quando está isolado — `M8` não
+pega em `M80`, nem `T1` em `T1.0`.
+
+**Renomear muda o conteúdo do programa?**
+Não. Renomear muda **só o nome do arquivo** no disco; o conteúdo fica intacto. Dois
+programas não podem ficar com o mesmo nome (o app bloqueia).
+
+---
+
+## 6. Em caso de problema
+
+Anote: o que você clicou, o que esperava e o que apareceu. Se surgir caixa de erro,
+copie o texto dela (há um botão "Mostrar detalhes"). Isso ajuda a corrigir rápido.

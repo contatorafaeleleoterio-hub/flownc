@@ -3,10 +3,10 @@
 > **Para que serve este documento:** entregue este arquivo a qualquer ferramenta/agente de IA
 > (pesquisa, análise de mercado, copywriting, ideação de funções, UX, aprimoramentos em geral)
 > como base única e suficiente sobre o produto. Ele reflete **exatamente o design aprovado**:
-> o mockup `mockups/painel-final.v4.html` (aprovado pelo dono do projeto em 2026-06-11).
-> Atualizado por último em: 2026-06-14.
+> o mockup `mockups/painel_final_aprovado.html` (o v4 aprovado pelo dono do projeto).
+> Atualizado por último em: 2026-06-15.
 >
-> **Processo — MOCKUP PRIMEIRO:** o mockup v4 é o contrato de design e decisões. Toda alteração
+> **Processo — MOCKUP PRIMEIRO:** o mockup é o contrato de design e decisões. Toda alteração
 > de interface nasce primeiro no mockup e só depois é portada para o app; o app reflete o mockup.
 
 ---
@@ -88,13 +88,14 @@ interação principal, por isso ganha mais espaço).
 - **Marcar/desmarcar:** clique em qualquer ponto da linha alterna a marcação; linha marcada fica
   com fundo verde-claro e filete verde; desmarcada fica esmaecida. Chip mostra "N de M marcados".
   Cabeçalho com 4 ações: **↻ Atualizar**, **Marcar todos**, **Desmarcar selecionados** e
-  **+ Adicionar programa(s)…**.
+  **+ Adicionar** (este botão e o CTA grande do estado vazio usam o **azul da marca**
+  `#2563EB` — exceção pontual à regra de cor, ver `docs/DECISOES.md` #13).
 - **Adicionar programas:** botão "+ Adicionar programa(s)…" ou **arrastar-e-soltar** arquivos
   na lista (a área ganha contorno tracejado ao arrastar por cima). Estado vazio tem ícone,
   texto-guia e botão grande de adicionar.
 
 ### 5.2 Compositor de edições (com abas — novidade do v4)
-Um único compositor com **duas abas** e **um único botão "+ Adicionar ao lote"**:
+Um único compositor com **três abas** e **um único botão "+ Adicionar ao lote"**:
 
 - **Aba "Trocar código":** dois dropdowns pesquisáveis — **Código de origem** e **Trocar por**.
   - Os dropdowns abrem com campo de busca, seção **"★ Frequentes"** e a lista completa da
@@ -115,6 +116,17 @@ Um único compositor com **duas abas** e **um único botão "+ Adicionar ao lote
   - **Modelos salvos:** chips com blocos reutilizáveis vindos da biblioteca de códigos;
   - **Prévia real:** mostra o trecho exato do primeiro programa marcado que receberia o bloco,
     com as linhas novas destacadas (`+ ▶`).
+- **Aba "✎ Renomear programa":** muda o **nome do arquivo no disco** (extensão preservada,
+  conteúdo intocado), **1 programa por vez**:
+  - Campos **Prefixo** (texto livre, opcional) + **Começar em Nº** (inteiro) + programa
+    selecionado + **Novo nome do arquivo** (pré-preenchido com `prefixo+número`, com a extensão
+    original exibida ao lado, fixa).
+  - **Dinâmica:** marca 1 programa → confirma o nome → "+ Adicionar ao lote"; o número
+    **incrementa sozinho** e o programa **sai da seleção** (auto-desmarcar). Se o nome digitado
+    terminar em dígitos, o próximo número continua a partir dele. O botão só habilita com
+    **exatamente 1** programa marcado e nome válido (sem `\ / : * ? " < > |`).
+  - **Trava de nome repetido:** dois cartões com o mesmo nome final = conflito âmbar que
+    **bloqueia a publicação**; colisão com arquivo já existente no disco também bloqueia.
 
 ### 5.3 Editar Lote (a lista de edições)
 - Cabeçalho com chip de estado + botões **"Abrir configuração"** e **"Salvar configuração"**.
@@ -123,13 +135,15 @@ Um único compositor com **duas abas** e **um único botão "+ Adicionar ao lote
   compositor** (não vira cartão — o operador então marca programas e adiciona).
 - Cada edição vira um **cartão numerado**. Troca: dropdowns **origem → destino editáveis inline**
   no próprio cartão. Bloco: fórmula `➕ bloco · 2 linhas após G54` + ✎ editar.
+  Renomear: fórmula `✎ atual.nc → novo.ext` + ✎ editar e ✕ excluir (**sem** duplicar nem
+  seletor de escopo — é 1 nome único).
 - Cada cartão tem **"N programas ▾"** — um **acordeão inline**: expande dentro do cartão a lista
   de programas daquela edição; cada item tem **✕** que risca (vira "desfazer"); ao recolher, os
   riscados são removidos da edição. Mais **⧉ duplicar** e **✕ excluir**.
 - **Sem programas:** se uma edição fica sem programas, o cartão avisa (âmbar) e o CTA bloqueia.
 - **Aplicar aos marcados:** botão que atribui os programas marcados às edições que estão sem programas.
-- **Conflito:** se duas edições alteram o mesmo código de origem, os cartões ficam âmbar com
-  aviso "▲ Conflito" e o chip do painel mostra "⚠ N conflitos".
+- **Conflito:** se duas edições alteram o mesmo código de origem, **ou** se duas renomeações
+  geram o mesmo nome final, os cartões ficam âmbar e o chip do painel mostra "⚠ N conflitos".
 - Rodapé: facts "N edições · M programas no total" + **CTA laranja grande "Conferir lote →"**
   ("varre os programas e mostra os números reais — nada é gravado"). Desabilitado se não houver
   edições ou se alguma edição estiver sem programas (tooltip explica o que falta).
@@ -141,7 +155,8 @@ Abre ao clicar em "Conferir lote". Conteúdo, de cima para baixo:
 
 1. **Resumo da decisão (v4):** faixa verde com **número grande** — total de alterações — e
    o texto "alterações em **X de Y** programas do lote · N trocas · bloco em M programas ·
-   nada foi gravado ainda". Se total = 0, a faixa fica âmbar ("nenhuma alteração encontrada").
+   **K programas serão renomeados** · nada foi gravado ainda". Se total = 0 e não há renomeações,
+   a faixa fica âmbar ("nenhuma alteração encontrada").
 2. **Avisos:** conflitos ("▲ Conflito: M8 é alterado por mais de uma edição") e edições sem
    efeito ("⚠ M5 não aparece em nenhum programa desta edição").
 3. **Um cartão por edição:** fórmula no cabeçalho + total ("11 trocas em 4 programas"),
@@ -152,9 +167,10 @@ Abre ao clicar em "Conferir lote". Conteúdo, de cima para baixo:
 4. **Linha de gravação:** "🛡 Ao publicar: gravação **atômica** na pasta original, com
    **conferência dupla SHA-256** — o arquivo nunca fica parcial. Sem cópia de backup no app."
 5. **Rodapé fixo (não rola — v4):** repete o veredito. Sem problemas → botão laranja
-   **"Publicar — 11 trocas · bloco em 4 programas"**. Com conflito → o aviso aparece no rodapé
-   e o botão vira âmbar **"Publicar mesmo assim — …"**. Total 0 → botão desabilitado
-   ("Nada a publicar").
+   **"Publicar — 11 trocas · bloco em 4 programas"** (inclui "· N renomeados" quando há
+   renomeações). Com conflito de troca → o aviso aparece no rodapé e o botão vira âmbar
+   **"Publicar mesmo assim — …"**. **Nome de renomeação repetido/colisão → botão bloqueado**
+   ("Corrija os nomes para publicar"). Total 0 e sem renomeações → "Nada a publicar".
 
 **Honestidade da contagem (v4):** a varredura simula **exatamente o mesmo encadeamento** da
 publicação (as edições rodam em sequência, por programa — uma troca anterior pode mudar a
@@ -237,8 +253,10 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 3. **Edições rodam em cadeia, na ordem do lote** — e a conferência conta nessa mesma ordem.
 4. **Remover = trocar por vazio**, sempre por escolha explícita; linhas que ficarem vazias após
    a remoção são apagadas.
-5. **Lote** = lista de edições (cada edição com seu próprio escopo de programas);
-   **Configuração** = uma troca (origem→destino) salva com nome para reutilizar no compositor.
+5. **Lote** = lista de edições (troca, bloco ou renomear; cada edição com seu próprio escopo de
+   programas); **Configuração** = uma troca (origem→destino) salva com nome para reutilizar.
+7. **Renomear** muda só o nome do arquivo no disco (extensão preservada, conteúdo intocado),
+   1 por vez; nomes finais repetidos bloqueiam a publicação.
 6. **Sem backup no app:** a segurança é a gravação atômica + SHA-256; a fonte de verdade dos
    originais é o PC dos programadores. No editor, "Desfazer" no toast logo após salvar.
 
@@ -249,7 +267,7 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 | Programa NC | Arquivo de texto com instruções para máquina CNC (`.NC`, `.tap`, `.iso`…) |
 | Código G/M | Instruções padrão CNC (`G54` origem de peça, `M8` liga refrigeração, `M30` fim) |
 | Lote | Conjunto de edições; cada edição carrega seu próprio escopo de programas |
-| Edição | Uma troca de código (origem → destino/remover) **ou** uma inserção de bloco |
+| Edição | Uma troca de código (origem → destino/remover), uma inserção de bloco **ou** uma renomeação de programa |
 | Bloco | Grupo de linhas de instrução inserido numa posição ancorada |
 | Conferir | Varredura real que mostra o que mudaria, sem gravar |
 | Publicar | Gravar as edições com gravação atômica + conferência dupla SHA-256 |
@@ -258,21 +276,20 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 
 ## 13. Estado do projeto e stack (resumo técnico honesto)
 
-- **Design:** mockup **v4 aprovado** (`mockups/painel-final.v4.html`) = **contrato visual**.
+- **Design:** mockup **v4 aprovado** (`mockups/painel_final_aprovado.html`) = **contrato visual**.
   É um HTML interativo autocontido (abre no navegador, offline) com anotações explicativas
-  embutidas: ✦ azuis = mudanças do v4 · 🛈 laranja = decisões herdadas do v3 (botão "🛈
-  Anotações" liga/desliga). A interatividade do mockup é real: a conferência varre arquivos
-  de exemplo de verdade.
+  embutidas. A interatividade do mockup é real: a conferência varre arquivos de exemplo de verdade.
 - **App:** Python 3.11+ / PySide6 (Qt), desktop Windows, com CLI auxiliar. O **núcleo está
   pronto e testado**: motor de substituição com borda CNC, contagem, publicação com gravação
-  atômica + SHA-256, gravação in-place preservando codificação/BOM/quebra de linha,
-  biblioteca de códigos.
-- **Interface v4:** **portada e aprovada pelo Mestre (Fase 2, 64/64 tarefas)** via change
-  OpenSpec `plano-execucao-mockup-v4` — rail + 4 telas, compositor com abas, conferência com
-  números reais, publicação com progresso, editor com contagem automática.
+  atômica + SHA-256 (in-place, sem backup), renomeação segura de arquivo (`core/rename_file.py`,
+  duas fases), gravação preservando codificação/BOM/quebra de linha, biblioteca de códigos.
+- **Interface v4:** **portada e aprovada pelo Mestre** — rail + 4 telas, compositor com **três
+  abas** (trocar/inserir/renomear), conferência com números reais, publicação com progresso,
+  editor com contagem automática.
+- **Renomear programa:** **implementado e aprovado (2026-06-15)** — change OpenSpec
+  `renomear-programa-lote` arquivada; 203 testes verdes, mypy/ruff limpos.
 - **Distribuição:** **EXE portátil para Windows já gerado** (PyInstaller, onedir); sem
-  instalador, sem internet. Próxima frente é a monetização/distribuição
-  (ver `docs/MONETIZACAO.md` e `docs/PAGINA-DE-VENDAS.md`).
+  instalador, sem internet.
 
 ## 14. O que o FlowNC NÃO é (limites de escopo)
 

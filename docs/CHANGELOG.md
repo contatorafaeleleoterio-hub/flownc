@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-06-15
+
+- **Renomear programa** implementado e aprovado — 3º tipo de edição do lote (muda o nome do
+  arquivo no disco, 1 por vez, prefixo+nº com auto-incremento e auto-desmarcar; nome repetido
+  bloqueia a publicação). Core novo `flownc/core/rename_file.py` (renomeação em duas fases,
+  tudo-ou-nada, suporta troca circular). Change OpenSpec `renomear-programa-lote` arquivada.
+- **Botão "+ Adicionar programa"** passou ao **azul da marca** (`#2563EB`) — exceção pontual à
+  Regra de Ouro de cor (ver `DECISOES.md` #13).
+- **Correção:** a tela do Editor ficava com o texto "preto" (área de código sem fundo explícito,
+  tornada transparente pela regra global `QWidget{color}`); o `CodeEditor` ganhou fundo branco.
+- **Documentação alinhada ao sistema real:** removidas as referências a "backup versionado /
+  restaurar originais" (o app grava **in-place, sem backup**); compositor 2→3 abas; troca de
+  `painel-final.v4.html` → `painel_final_aprovado.html`. (MONETIZACAO/PAGINA-DE-VENDAS pendentes
+  de decisão comercial.)
+- Baseline de testes em `203 passed` (venv `flownc/.venv`, PySide6 6.11.1); mypy/ruff limpos.
+
 ## 2026-06-13
 
 - Documentação alinhada ao **mockup v4**: `PRD.md`, `DECISOES.md`, `PRODUTO.md`, `README.md` e

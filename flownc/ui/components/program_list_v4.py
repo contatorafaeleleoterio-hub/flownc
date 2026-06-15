@@ -214,7 +214,9 @@ class ProgramListV4(QWidget):
         self._btn_clear.clicked.connect(self.desmarcar_todos)
         phead.addWidget(self._btn_clear)
         btn_add = QPushButton("+ Adicionar")
-        btn_add.setObjectName("GhostBtnV4")
+        # Exceção pontual: o azul da marca destaca a entrada de programas (ver
+        # COLOR_BRAND_ACTION em theme.py / DECISOES). Demais botões seguem slate.
+        btn_add.setObjectName("AddProgBtn")
         btn_add.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_add.setToolTip("Adicionar programa(s) à lista")
         btn_add.clicked.connect(self._abrir_dialogo)
@@ -275,7 +277,7 @@ class ProgramListV4(QWidget):
         t2.setAlignment(Qt.AlignmentFlag.AlignCenter)
         t2.setWordWrap(True)
         cta = QPushButton("+ Adicionar programas")
-        cta.setObjectName("EmptyCTA")
+        cta.setObjectName("AddProgCTA")
         cta.setCursor(Qt.CursorShape.PointingHandCursor)
         cta.clicked.connect(self._abrir_dialogo)
         lay.addWidget(ic)

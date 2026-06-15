@@ -4,14 +4,14 @@ Entrada única da documentação do projeto.
 
 ## O que é
 
-FlowNC é o app desktop Windows para edição em lote de programas CNC: substituições controladas por regras, inserção de blocos, editor por arquivo, conferência com números reais e preservação rastreável do material original. Design de referência: `mockups/painel-final.v4.html` (aprovado em 2026-06-11).
+FlowNC é o app desktop Windows para edição em lote de programas CNC: substituições controladas por regras, inserção de blocos, **renomeação de programas**, editor por arquivo, conferência com números reais e gravação **in-place segura (sem backup): atômica + dupla SHA-256**. Design de referência: `mockups/painel_final_aprovado.html` (o v4 aprovado).
 
 ## Onde estamos
 
 - O código vive na pasta `flownc/`.
 - A pasta-raiz do projeto continua `Sistema_verificador_codigos_cnc/` por decisão consciente, para não quebrar referências externas e memória operacional já existente.
-- **Interface v4 portada e aprovada (Fase 2, 64/64)**; EXE portátil gerado. Próxima frente: monetização/distribuição.
-- Baseline técnica: testes `pytest` no venv `flownc/.venv` (PySide6 6.11.1), congelado em `requirements.lock`.
+- **Interface v4 portada e aprovada**; **Renomear programa implementado e aprovado (2026-06-15)**; EXE portátil gerado.
+- Baseline técnica: `203 passed` no venv `flownc/.venv` (PySide6 6.11.1), congelado em `requirements.lock`; mypy/ruff limpos.
 
 ## Para cada assunto, leia
 
