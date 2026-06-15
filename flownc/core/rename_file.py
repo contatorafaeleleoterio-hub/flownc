@@ -189,10 +189,18 @@ def renomear_em_duas_fases(
         try:
             os.rename(temp, final)
         except OSError as exc:
+            # Falha na 2a fase: devolve o arquivo ao nome original para nao deixar
+            # um '.tmp' orfao visivel na pasta do operador.
+            origem = renomeacoes[idx][0]
+            try:
+                os.rename(temp, origem)
+                detalhe = f" O arquivo voltou a '{origem.name}'."
+            except OSError:
+                detalhe = f" ATENCAO: o arquivo ficou como '{temp.name}'."
             resultados[idx] = ResultadoRename(
                 ok=False,
                 novo_path=None,
-                mensagem=f"Falha ao concluir renomeacao para '{final.name}': {exc}",
+                mensagem=f"Falha ao concluir renomeacao para '{final.name}': {exc}.{detalhe}",
             )
             continue
         resultados[idx] = ResultadoRename(

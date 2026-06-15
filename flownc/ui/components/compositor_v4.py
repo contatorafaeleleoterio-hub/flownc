@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from core.file_handler import read_file
 from core.matcher import find_spans
 from core.rename_file import nome_invalido
 from ui.icons import icon_pixmap
@@ -293,6 +294,7 @@ class CompositorV4(QWidget):
         self._marcados: list[Path] = []
         self._modelos: list[tuple[str, str, str]] = []  # (nome, descrição, texto)
         self._rn_counter = 1  # próximo número sugerido para renomear
+        self._rn_width = 0    # largura de zeros à esquerda a preservar (0 = nenhuma)
         self._build()
         self._refresh_add()
 
@@ -602,6 +604,7 @@ class CompositorV4(QWidget):
 
     def _rn_reset(self) -> None:
         self._rn_counter = self.rn_inicio.value()
+        self._rn_width = 0  # número vindo do spinbox não tem zeros à esquerda
         self._rn_sync()
 
     def _rn_sync(self) -> None:
@@ -622,7 +625,8 @@ class CompositorV4(QWidget):
             self.rn_sel.setProperty("warn", True)
             self.rn_ext.setText("")
         _repolish(self.rn_sel)
-        self.rn_nome.setText((self.rn_prefixo.text() or "") + str(self._rn_counter))
+        numero = str(self._rn_counter).zfill(self._rn_width)
+        self.rn_nome.setText((self.rn_prefixo.text() or "") + numero)
         self._refresh_add()
 
     def _ajustar_altura_aba(self) -> None:
@@ -760,6 +764,8 @@ class CompositorV4(QWidget):
                 m = re.match(r"^(.*?)(\d+)$", ed.novo_nome)
                 if m is not None:
                     self.rn_prefixo.setText(m.group(1))
+                    # Preserva os zeros à esquerda do nome usado (ex.: 010 → 011).
+                    self._rn_width = len(m.group(2))
                 self._rn_counter = prox
             else:
                 self._rn_counter += 1
@@ -816,23 +822,30 @@ class CompositorV4(QWidget):
         if not self._marcados:
             self.previa.setText("(marque programas à esquerda para ver a prévia)")
             return
+        def _ler(p: Path) -> str | None:
+            # Lê detectando encoding/BOM (igual à gravação), não chuta utf-8.
+            try:
+                return read_file(p)[0].replace("\r\n", "\n").replace("\r", "\n")
+            except Exception:  # noqa: BLE001 — prévia não deve quebrar a UI
+                return None
+
         alvo: Path | None = None
+        alvo_txt = ""
         at = -1
         for path in self._marcados:
-            try:
-                conteudo = path.read_text(encoding="utf-8", errors="replace")
-            except OSError:
+            conteudo = _ler(path)
+            if conteudo is None:
                 continue
             ponto = self._ponto_insercao(conteudo, ed)
             if ponto >= 0:
-                alvo, at = path, ponto
+                alvo, alvo_txt, at = path, conteudo, ponto
                 break
         if alvo is None:
             self.previa.setText(
                 f"Nenhum programa marcado tem {ed.codigo} — nada seria inserido.")
             return
         self.previa_head.setText(f"Prévia real — {alvo.name}")
-        linhas = alvo.read_text(encoding="utf-8", errors="replace").split("\n")
+        linhas = alvo_txt.split("\n")
         saida: list[str] = []
         for i in range(max(0, at - 2), at):
             saida.append(f"   {i + 1}  {linhas[i]}")

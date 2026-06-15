@@ -301,6 +301,14 @@ class _InserirBlocoDialog(QDialog):
         lay.setContentsMargins(20, 20, 20, 20)
         lay.setSpacing(12)
 
+        # Criado antes dos chips porque os botões de modelo o referenciam no
+        # clique (evita o forward-ref que o mypy acusa como has-type).
+        self.ed_block = QPlainTextEdit()
+        self.ed_block.setObjectName("InsText")
+        self.ed_block.setPlaceholderText("ex.:\nG68 R90.\nG54")
+        self.ed_block.setFixedHeight(96)
+        self.ed_block.textChanged.connect(self._atualizar_previa)
+
         if self._modelos:
             chips = QHBoxLayout()
             chips.setSpacing(8)
@@ -313,11 +321,6 @@ class _InserirBlocoDialog(QDialog):
             chips.addStretch(1)
             lay.addLayout(chips)
 
-        self.ed_block = QPlainTextEdit()
-        self.ed_block.setObjectName("InsText")
-        self.ed_block.setPlaceholderText("ex.:\nG68 R90.\nG54")
-        self.ed_block.setFixedHeight(96)
-        self.ed_block.textChanged.connect(self._atualizar_previa)
         lay.addWidget(self.ed_block)
 
         self._grupo = QButtonGroup(self)
