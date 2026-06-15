@@ -312,6 +312,14 @@ class ProgramListV4(QWidget):
         self._update_chip()
         self.selecao_alterada.emit()
 
+    def marcar_apenas(self, path: Path) -> None:
+        """Deixa marcado somente o `path` indicado (usado ao editar renomeação)."""
+        alvo = str(path)
+        for row in self._rows:
+            row.set_marcado(str(row.path) == alvo)
+        self._update_chip()
+        self.selecao_alterada.emit()
+
     def atualizar_lista(self) -> None:
         """Relê os arquivos do disco (data/tamanho) e descarta os apagados.
 

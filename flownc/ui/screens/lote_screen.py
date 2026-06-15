@@ -111,7 +111,9 @@ class _EdicaoCard(QFrame):
         self.setObjectName("RCard")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._ed = ed
-        sem_prog = len(ed.programas) == 0
+        is_rename = ed.tipo == "rename"
+        # Renomear sempre carrega 1 programa (o alvo); não usa o estado "sem programas".
+        sem_prog = len(ed.programas) == 0 and not is_rename
         self.setProperty("warn", conflito or sem_prog)
         self._riscados: set[int] = set()
         self._prog_labels: list[QLabel] = []
@@ -164,23 +166,26 @@ class _EdicaoCard(QFrame):
             linha.addWidget(btn_ed)
 
         # "N programas ▾" — expande/recolhe a lista de programas dentro do cartão.
-        self._btn_prog = QPushButton()
-        self._btn_prog.setObjectName("RcProg")
-        self._btn_prog.setProperty("warn", sem_prog)
-        self._btn_prog.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_prog.setToolTip("Ver/editar os programas desta edição")
-        self._btn_prog.clicked.connect(self._toggle_prog)
-        linha.addWidget(self._btn_prog)
+        # Renomear é 1 programa fixo (sem escopo) e não oferece esse seletor.
+        if not is_rename:
+            self._btn_prog = QPushButton()
+            self._btn_prog.setObjectName("RcProg")
+            self._btn_prog.setProperty("warn", sem_prog)
+            self._btn_prog.setCursor(Qt.CursorShape.PointingHandCursor)
+            self._btn_prog.setToolTip("Ver/editar os programas desta edição")
+            self._btn_prog.clicked.connect(self._toggle_prog)
+            linha.addWidget(self._btn_prog)
 
-        # Duplicar (ícone) + excluir ("×" latin-1, presente em qualquer fonte).
-        btn_dup = QPushButton()
-        btn_dup.setObjectName("RcAct")
-        btn_dup.setIcon(QIcon(icon_pixmap("copy", 16, theme.COLOR_TEXT_SECONDARY)))
-        btn_dup.setFixedSize(32, 32)
-        btn_dup.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn_dup.setToolTip("Duplicar")
-        btn_dup.clicked.connect(self.duplicar.emit)
-        linha.addWidget(btn_dup)
+            # Duplicar (ícone) — renomear não duplica (geraria nome igual).
+            btn_dup = QPushButton()
+            btn_dup.setObjectName("RcAct")
+            btn_dup.setIcon(QIcon(icon_pixmap("copy", 16, theme.COLOR_TEXT_SECONDARY)))
+            btn_dup.setFixedSize(32, 32)
+            btn_dup.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn_dup.setToolTip("Duplicar")
+            btn_dup.clicked.connect(self.duplicar.emit)
+            linha.addWidget(btn_dup)
+        # excluir ("×" latin-1, presente em qualquer fonte).
         btn_x = QPushButton("×")
         btn_x.setObjectName("RcActDel")
         btn_x.setFixedSize(32, 32)
@@ -195,6 +200,10 @@ class _EdicaoCard(QFrame):
                 "Sem programas — adicione programas (em “+ programas”) ou remova esta edição.")
             aviso.setObjectName("RcConflict")
             lay.addWidget(aviso)
+        elif conflito and is_rename:
+            aviso = QLabel("Nome repetido — dois programas ficariam com o mesmo nome.")
+            aviso.setObjectName("RcConflict")
+            lay.addWidget(aviso)
         elif conflito:
             aviso = QLabel(
                 f"Conflito: <b>{ed.origem}</b> é alterado por mais de uma edição.")
@@ -203,12 +212,12 @@ class _EdicaoCard(QFrame):
             lay.addWidget(aviso)
 
         # Área expansível (acordeão): a lista de programas desta edição, em
-        # largura total, oculta por padrão. Expandir aumenta a altura do cartão.
-        self._prog_expand = self._build_prog_expand()
-        self._prog_expand.setVisible(False)
-        lay.addWidget(self._prog_expand)
-
-        self._sync_btn_prog()
+        # largura total, oculta por padrão. Renomear não tem escopo (1 programa).
+        if not is_rename:
+            self._prog_expand = self._build_prog_expand()
+            self._prog_expand.setVisible(False)
+            lay.addWidget(self._prog_expand)
+            self._sync_btn_prog()
 
     def _build_prog_expand(self) -> QWidget:
         host = QFrame()
@@ -292,6 +301,10 @@ class _EdicaoCard(QFrame):
 
     @staticmethod
     def _formula(ed: Edicao) -> str:
+        if ed.tipo == "rename":
+            atual = Path(ed.programas[0]).name if ed.programas else "?"
+            ext = Path(ed.programas[0]).suffix if ed.programas else ""
+            return f"✎ {atual} → {ed.novo_nome}{ext}"
         if ed.tipo == "ins":
             n = len(ed.texto.split("\n")) if ed.texto else 0
             plural = "s" if n > 1 else ""
@@ -574,8 +587,26 @@ class LoteScreen(QWidget):
                 contagem[ed.origem] = contagem.get(ed.origem, 0) + 1
         return contagem
 
+    @staticmethod
+    def _nome_final(ed: Edicao) -> str | None:
+        """Nome final (com extensão) de uma renomeação, minúsculo; None se N/A."""
+        if ed.tipo != "rename" or not ed.programas:
+            return None
+        return (ed.novo_nome + Path(ed.programas[0]).suffix).lower()
+
+    def _conflitos_por_nome(self) -> dict[str, int]:
+        contagem: dict[str, int] = {}
+        for ed in self._edicoes:
+            final = self._nome_final(ed)
+            if final is not None:
+                contagem[final] = contagem.get(final, 0) + 1
+        return contagem
+
     def _on_adicionar(self, ed: Edicao) -> None:
         self._edicoes.append(ed)
+        # Renomear é 1 por vez: limpa a seleção única para preparar a próxima.
+        if ed.tipo == "rename":
+            self.program_list.desmarcar_todos()
         self._render_lote(flash=True)
 
     def _on_excluir(self, i: int) -> None:
@@ -589,6 +620,10 @@ class LoteScreen(QWidget):
     def _on_editar(self, i: int) -> None:
         ed = self._edicoes.pop(i)
         self._render_lote()
+        # Renomear: remarca o programa alvo ANTES de carregar o nome (o
+        # set_marcados dispara _rn_sync, que sobrescreveria o campo de nome).
+        if ed.tipo == "rename" and ed.programas:
+            self.program_list.marcar_apenas(Path(ed.programas[0]))
         self.compositor.carregar_edicao(ed)
 
     def _on_origem(self, i: int, code: str) -> None:
@@ -618,8 +653,13 @@ class LoteScreen(QWidget):
         self._cards = []
 
         origem = self._conflitos_por_origem()
+        nomes = self._conflitos_por_nome()
         for i, ed in enumerate(self._edicoes):
-            conflito = ed.tipo == "swap" and origem.get(ed.origem, 0) > 1
+            if ed.tipo == "rename":
+                final = self._nome_final(ed)
+                conflito = final is not None and nomes.get(final, 0) > 1
+            else:
+                conflito = ed.tipo == "swap" and origem.get(ed.origem, 0) > 1
             card = _EdicaoCard(
                 i, ed, conflito, self._biblioteca, self._frequentes)
             card.editar.connect(lambda i=i: self._on_editar(i))
@@ -656,7 +696,11 @@ class LoteScreen(QWidget):
             texto, estado = "vazio", "mut"
         else:
             origem = self._conflitos_por_origem()
-            n_conf = sum(1 for n in origem.values() if n > 1)
+            nomes = self._conflitos_por_nome()
+            n_conf = (
+                sum(1 for n in origem.values() if n > 1)
+                + sum(1 for n in nomes.values() if n > 1)
+            )
             if n_conf:
                 plural = "s" if n_conf > 1 else ""
                 texto, estado = f"! {n_conf} conflito{plural}", "warn"

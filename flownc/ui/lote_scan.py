@@ -48,16 +48,41 @@ class EdicaoResultado:
 
 
 @dataclass
+class Renomeacao:
+    """Uma renomeação rastreada para a Conferência/Publicação.
+
+    `colide_disco` = o destino já existe no disco e não faz parte da própria
+    leva de renomeações (troca circular não é colisão). `duplicado` = dois
+    cartões geram o mesmo nome final.
+    """
+
+    path: str          # caminho de origem (str)
+    atual: str         # nome atual (com extensão)
+    novo: str          # nome final (com extensão)
+    duplicado: bool = False
+    colide_disco: bool = False
+
+
+@dataclass
 class ScanLote:
     """Resultado completo da varredura — pronto para a Conferência e a Publicação."""
 
     resultados: list[EdicaoResultado]
     finais: dict[str, str]      # nome do programa -> texto final (encadeado)
     originais: dict[str, str]   # nome do programa -> texto original
+    renomeacoes: list[Renomeacao] = field(default_factory=list)
 
     @property
     def total_trocas(self) -> int:
         return sum(r.total for r in self.resultados if r.edicao.tipo == "swap")
+
+    @property
+    def total_renomeacoes(self) -> int:
+        return len(self.renomeacoes)
+
+    @property
+    def tem_conflito_rename(self) -> bool:
+        return any(r.duplicado or r.colide_disco for r in self.renomeacoes)
 
     @property
     def total_geral(self) -> int:
@@ -134,6 +159,8 @@ def aplicar_edicoes(texto: str, edicoes: list[Edicao]) -> tuple[str, int, int]:
         if ed.tipo == "ins":
             texto, n = _aplicar_ins(texto, ed)
             n_ins += n
+        elif ed.tipo == "rename":
+            continue  # renomear não altera o texto
         else:
             texto, n = _aplicar_swap(texto, ed.origem, ed.destino)
             n_swap += n
@@ -167,6 +194,39 @@ def aplicar_edicoes_no_programa(
     return aplicar_edicoes(texto, sel)
 
 
+def track_renomeacoes(edicoes: list[Edicao]) -> list[Renomeacao]:
+    """Rastreia as renomeações do lote, marcando duplicados e colisão com disco.
+
+    Duplicado: dois cartões com o mesmo nome final (case-insensitive). Colisão:
+    o destino já existe no disco e NÃO é fonte de outra renomeação da mesma leva
+    (uma troca circular `1<->2` não é colisão; é resolvida em duas fases).
+    """
+    rens: list[Renomeacao] = []
+    for ed in edicoes:
+        if ed.tipo != "rename" or not ed.programas:
+            continue
+        origem = Path(ed.programas[0])
+        rens.append(
+            Renomeacao(path=str(origem), atual=origem.name, novo=ed.novo_nome + origem.suffix)
+        )
+
+    cont: dict[str, int] = {}
+    for r in rens:
+        cont[r.novo.lower()] = cont.get(r.novo.lower(), 0) + 1
+    fontes = {r.atual.lower() for r in rens}
+    for r in rens:
+        if cont[r.novo.lower()] > 1:
+            r.duplicado = True
+        destino = Path(r.path).parent / r.novo
+        if (
+            r.novo.lower() != r.atual.lower()
+            and destino.exists()
+            and r.novo.lower() not in fontes
+        ):
+            r.colide_disco = True
+    return rens
+
+
 def scan_lote(edicoes: list[Edicao], programas: dict[str, str]) -> ScanLote:
     """Aplica as edições em cadeia, por programa, e devolve os números reais.
 
@@ -189,6 +249,8 @@ def scan_lote(edicoes: list[Edicao], programas: dict[str, str]) -> ScanLote:
                 continue  # fora do escopo desta edição: não aplica nem conta
             if ed.tipo == "ins":
                 texto, n = _aplicar_ins(texto, ed)
+            elif ed.tipo == "rename":
+                n = 0  # renomear não mexe no texto
             else:
                 if resultados[i].exemplo is None:
                     ex = _exemplo_swap(texto, ed, nome)
@@ -201,4 +263,9 @@ def scan_lote(edicoes: list[Edicao], programas: dict[str, str]) -> ScanLote:
     for r in resultados:
         r.total = sum(p.n for p in r.por_programa)
 
-    return ScanLote(resultados=resultados, finais=finais, originais=originais)
+    return ScanLote(
+        resultados=resultados,
+        finais=finais,
+        originais=originais,
+        renomeacoes=track_renomeacoes(edicoes),
+    )

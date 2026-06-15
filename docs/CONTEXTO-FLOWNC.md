@@ -52,7 +52,7 @@ O mockup é o **contrato**. Divergência = dívida de sincronia a quitar. Itens 
 ## 8. Aprendizados e erros corrigidos
 - Colunas com `auto` **amontoam** o conteúdo → usar **larguras fixas** estilo Explorer.
 - Logo nova aplicada no **topo** (`logo_flownc.png`) e no **ícone** (`flownc.ico` via `main.py` + `FlowNC.spec`), mas **não** no rail (que usa o `flowmark` desenhado) — pendente alinhar.
-- Renomear arquivo no disco é **operação nova** no core (antes só reescrevia conteúdo) — exige função própria com testes.
+- Renomear arquivo no disco é **operação nova** no core (antes só reescrevia conteúdo) — exige função própria com testes. **IMPLEMENTADO 2026-06-15** (`core/rename_file.py`, change `renomear-programa-lote` arquivada). Lição do smoke: renomeação em lote deve ser **tudo-ou-nada** — validar o lote inteiro (nome inválido/repetido/colisão) ANTES de mover qualquer arquivo, senão um lote com conflito deixa `.tmp` órfão. Conferência já bloqueia conflito, mas o core é seguro sozinho.
 
 ## 9. Como iniciar uma sessão
 1. Ler este doc + `HANDOFF.md`. 2. Resumir em ≤3 linhas (onde parou + próximo passo). 3. Executar.

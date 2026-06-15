@@ -14,6 +14,7 @@ liga `set_biblioteca()` aos dados reais de `core/library_store.py`.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -37,6 +38,7 @@ from PySide6.QtWidgets import (
 )
 
 from core.matcher import find_spans
+from core.rename_file import nome_invalido
 from ui.icons import icon_pixmap
 from core.models import Mode
 
@@ -58,9 +60,9 @@ _TXT_REMOVER = "× Remover (sem código)"
 
 @dataclass(frozen=True)
 class Edicao:
-    """Uma edição do lote: troca de código (`swap`) ou bloco a inserir (`ins`)."""
+    """Uma edição do lote: troca (`swap`), bloco (`ins`) ou renomear (`rename`)."""
 
-    tipo: str  # "swap" | "ins"
+    tipo: str  # "swap" | "ins" | "rename"
     # swap
     origem: str = ""
     destino: str = ""
@@ -70,6 +72,8 @@ class Edicao:
     modo: str = "code"  # "code" | "line"
     codigo: str = ""
     linha: int = 1
+    # rename: novo nome-base do arquivo (sem extensão; a extensão vem de `programas`)
+    novo_nome: str = ""
     # escopo: programas que recebem esta edição (caminhos, snapshot ao adicionar).
     # Tupla (não lista) para manter o dataclass frozen/hashável; vazio = compat
     # com o comportamento antigo (aplica a todos os programas da varredura).
@@ -288,6 +292,7 @@ class CompositorV4(QWidget):
         self.setObjectName("CompositorV4")
         self._marcados: list[Path] = []
         self._modelos: list[tuple[str, str, str]] = []  # (nome, descrição, texto)
+        self._rn_counter = 1  # próximo número sugerido para renomear
         self._build()
         self._refresh_add()
 
@@ -301,6 +306,7 @@ class CompositorV4(QWidget):
         self.tabs.setObjectName("CompTabs")
         self.tabs.addTab(self._build_swap(), "Trocar código")
         self.tabs.addTab(self._build_ins(), "+ Inserir bloco")
+        self.tabs.addTab(self._build_rename(), "✎ Renomear programa")
         self.tabs.currentChanged.connect(self._on_tab_changed)
         # Cada aba tem altura natural diferente; sem isto o QTabWidget assume a
         # altura da MAIOR (Inserir bloco) e a aba de troca fica com um vão enorme.
@@ -448,6 +454,67 @@ class CompositorV4(QWidget):
         lay.addWidget(previa_box)
         return page
 
+    def _build_rename(self) -> QWidget:
+        page = QWidget()
+        lay = QVBoxLayout(page)
+        lay.setContentsMargins(16, 12, 16, 12)
+        lay.setSpacing(10)
+
+        linha = QHBoxLayout()
+        linha.setSpacing(12)
+
+        campo_pre = QVBoxLayout()
+        campo_pre.setSpacing(8)
+        campo_pre.addWidget(self._label_caps("PREFIXO (OPCIONAL)"))
+        self.rn_prefixo = QLineEdit()
+        self.rn_prefixo.setObjectName("RnPrefix")
+        self.rn_prefixo.setPlaceholderText("(opcional)")
+        self.rn_prefixo.textEdited.connect(self._rn_sync)
+        campo_pre.addWidget(self.rn_prefixo)
+        campo_pre.addStretch(1)
+        linha.addLayout(campo_pre, stretch=1)
+
+        campo_num = QVBoxLayout()
+        campo_num.setSpacing(8)
+        campo_num.addWidget(self._label_caps("COMEÇAR EM Nº"))
+        self.rn_inicio = QSpinBox()
+        self.rn_inicio.setObjectName("RnStart")
+        self.rn_inicio.setRange(0, 999999)
+        self.rn_inicio.setValue(1)
+        self.rn_inicio.setFixedWidth(96)
+        self.rn_inicio.valueChanged.connect(self._rn_reset)
+        campo_num.addWidget(self.rn_inicio)
+        campo_num.addStretch(1)
+        linha.addLayout(campo_num, stretch=1)
+        lay.addLayout(linha)
+
+        campo_sel = QVBoxLayout()
+        campo_sel.setSpacing(8)
+        campo_sel.addWidget(self._label_caps("PROGRAMA SELECIONADO"))
+        self.rn_sel = QLabel("Marque 1 programa à esquerda")
+        self.rn_sel.setObjectName("RnSel")
+        self.rn_sel.setProperty("warn", True)
+        campo_sel.addWidget(self.rn_sel)
+        lay.addLayout(campo_sel)
+
+        campo_nome = QVBoxLayout()
+        campo_nome.setSpacing(8)
+        campo_nome.addWidget(self._label_caps("NOVO NOME DO ARQUIVO"))
+        nome_wrap = QHBoxLayout()
+        nome_wrap.setSpacing(6)
+        self.rn_nome = QLineEdit()
+        self.rn_nome.setObjectName("RnName")
+        self.rn_nome.setPlaceholderText("novo nome")
+        self.rn_nome.textEdited.connect(self._refresh_add)
+        nome_wrap.addWidget(self.rn_nome, stretch=1)
+        self.rn_ext = QLabel("")
+        self.rn_ext.setObjectName("RnExt")
+        nome_wrap.addWidget(self.rn_ext)
+        campo_nome.addLayout(nome_wrap)
+        lay.addLayout(campo_nome)
+        lay.addStretch(1)
+        return page
+
     # ============ API pública ============
     def set_biblioteca(
         self, biblioteca: list[tuple[str, str]], frequentes: list[str] | None = None
@@ -459,6 +526,7 @@ class CompositorV4(QWidget):
     def set_marcados(self, paths: list[Path]) -> None:
         """Programas marcados (a prévia usa o primeiro que recebe o bloco)."""
         self._marcados = list(paths)
+        self._rn_sync()
         self._refresh_add()
         self._atualizar_previa()
 
@@ -489,6 +557,14 @@ class CompositorV4(QWidget):
         pois a troca foi só carregada nos campos — o operador ainda vai marcar
         programas e adicionar.
         """
+        if ed.tipo == "rename":
+            self.tabs.setCurrentIndex(2)
+            # O programa será remarcado pela LoteScreen; aqui carregamos o nome
+            # após o set_marcados (via _rn_sync) ser refeito — por isso só ao fim.
+            self.rn_nome.setText(ed.novo_nome)
+            self.btn_add.setText("Atualizar" if como_edicao else "+ Adicionar ao lote")
+            self._refresh_add()
+            return
         if ed.tipo == "ins":
             self.tabs.setCurrentIndex(1)
             self.ins_texto.setPlainText(ed.texto)
@@ -509,8 +585,45 @@ class CompositorV4(QWidget):
     # ============ interno ============
     def _on_tab_changed(self, _idx: int) -> None:
         self._ajustar_altura_aba()
+        self._rn_sync()
         self._refresh_add()
         self._atualizar_previa()
+
+    # ============ renomear: contador e sincronização ============
+    @staticmethod
+    def _rn_ext_of(name: str) -> str:
+        return Path(name).suffix
+
+    @staticmethod
+    def _rn_next_from(name: str) -> int | None:
+        """Próximo número derivado do nome usado (ex.: "abc5" → 6); None se não."""
+        m = re.match(r"^.*?(\d+)$", name)
+        return int(m.group(1)) + 1 if m else None
+
+    def _rn_reset(self) -> None:
+        self._rn_counter = self.rn_inicio.value()
+        self._rn_sync()
+
+    def _rn_sync(self) -> None:
+        """Espelha rnSync do mockup: atualiza programa selecionado, extensão e
+        nome sugerido (prefixo + contador). No-op fora da aba de renomear."""
+        if self.tabs.currentIndex() != 2:
+            return
+        if len(self._marcados) == 1:
+            nome = self._marcados[0].name
+            self.rn_sel.setText(nome)
+            self.rn_sel.setProperty("warn", False)
+            self.rn_ext.setText(self._rn_ext_of(nome))
+        else:
+            self.rn_sel.setText(
+                "Marque 1 programa à esquerda" if not self._marcados
+                else "Marque apenas 1 programa"
+            )
+            self.rn_sel.setProperty("warn", True)
+            self.rn_ext.setText("")
+        _repolish(self.rn_sel)
+        self.rn_nome.setText((self.rn_prefixo.text() or "") + str(self._rn_counter))
+        self._refresh_add()
 
     def _ajustar_altura_aba(self) -> None:
         """Fixa a altura do QTabWidget na da aba ativa (tab bar + conteúdo).
@@ -555,9 +668,27 @@ class CompositorV4(QWidget):
             return False
         return self.rad_line.isChecked() or bool(self.drop_ancora.value())
 
+    def _rename_nome(self) -> str:
+        return (self.rn_nome.text() or "").strip()
+
     def _refresh_add(self) -> None:
         tem_prog = len(self._marcados) >= 1
-        if self.tabs.currentIndex() == 0:
+        idx = self.tabs.currentIndex()
+        if idx == 2:
+            # Renomear: exige exatamente 1 programa marcado + nome válido.
+            nome = self._rename_nome()
+            erro_nome = nome_invalido(nome)
+            ok = len(self._marcados) == 1 and erro_nome is None
+            if len(self._marcados) != 1:
+                dica = "Marque exatamente 1 programa para renomear"
+            elif erro_nome is not None:
+                dica = erro_nome
+            else:
+                dica = "Adicionar esta renomeação ao lote"
+            self.btn_add.setEnabled(ok)
+            self.btn_add.setToolTip(dica)
+            return
+        if idx == 0:
             campos = self._swap_ok()
             if not campos and not self.drop_origem.value():
                 dica = "Escolha o código de origem"
@@ -583,6 +714,15 @@ class CompositorV4(QWidget):
 
     def _montar_edicao(self) -> Edicao | None:
         programas = tuple(str(p) for p in self._marcados)
+        if self.tabs.currentIndex() == 2:
+            nome = self._rename_nome()
+            if len(self._marcados) != 1 or nome_invalido(nome) is not None:
+                return None
+            return Edicao(
+                tipo="rename",
+                novo_nome=nome,
+                programas=(str(self._marcados[0]),),
+            )
         if self.tabs.currentIndex() == 0:
             if not self._swap_ok():
                 return None
@@ -611,6 +751,18 @@ class CompositorV4(QWidget):
         if ed.tipo == "swap":
             self.drop_origem.clear()
             self.drop_destino.clear()
+        elif ed.tipo == "rename":
+            # Auto-incremento: se o nome usado terminar em dígitos, segue dele;
+            # senão apenas soma 1. O programa é desmarcado pela LoteScreen, que
+            # então chama set_marcados([]) → _rn_sync refaz o nome sugerido.
+            prox = self._rn_next_from(ed.novo_nome)
+            if prox is not None:
+                m = re.match(r"^(.*?)(\d+)$", ed.novo_nome)
+                if m is not None:
+                    self.rn_prefixo.setText(m.group(1))
+                self._rn_counter = prox
+            else:
+                self._rn_counter += 1
         else:
             self.ins_texto.clear()
             self._atualizar_previa()

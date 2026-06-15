@@ -37,6 +37,10 @@ def _facts(trocas: int, programas_bloco: int) -> str:
 
 
 def _formula(ed: Edicao) -> str:
+    if ed.tipo == "rename":
+        atual = Path(ed.programas[0]).name if ed.programas else "?"
+        ext = Path(ed.programas[0]).suffix if ed.programas else ""
+        return f"✎ {atual} → {ed.novo_nome}{ext}"
     if ed.tipo == "ins":
         n = len(ed.texto.split("\n")) if ed.texto else 0
         plural = "s" if n > 1 else ""
@@ -124,32 +128,43 @@ class ConferenciaModal(QDialog):
     def _preencher(self) -> None:
         scan = self._scan
         total = scan.total_geral
+        n_ren = scan.total_renomeacoes
         n_sel = len(self._programas)
         n_hit = scan.programas_afetados()
         conflitos = self._conflitos()
+        nada = total == 0 and n_ren == 0
 
         # Faixa de resumo
         faixa = QFrame()
         faixa.setObjectName("ConfSum")
-        faixa.setProperty("zero", total == 0)
+        faixa.setProperty("zero", nada)
         faixa.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         fx = QHBoxLayout(faixa)
         fx.setContentsMargins(16, 16, 16, 16)
         fx.setSpacing(16)
-        num = QLabel(str(total))
+        num = QLabel(str(total if total else n_ren))
         num.setObjectName("ConfSumN")
         fx.addWidget(num)
         col = QVBoxLayout()
-        if total == 0:
+        if nada:
             t1 = QLabel("nenhuma alteração encontrada nos programas do lote")
+        elif total == 0:
+            t1 = QLabel(
+                f"{n_ren} programa{'s' if n_ren != 1 else ''} "
+                f"{'serão' if n_ren != 1 else 'será'} renomeado{'s' if n_ren != 1 else ''}")
         else:
             plural = "ão" if total == 1 else "ões"
             t1 = QLabel(f"alteraç{plural} em {n_hit} de {n_sel} programas do lote")
         t1.setObjectName("ConfSumT")
         t1.setWordWrap(True)
         col.addWidget(t1)
-        sub = QLabel(
-            f"{_facts(scan.total_trocas, scan.programas_com_bloco)} · nada foi gravado ainda")
+        partes_sub = [_facts(scan.total_trocas, scan.programas_com_bloco)]
+        if scan.total_renomeacoes:
+            n_ren = scan.total_renomeacoes
+            partes_sub.append(
+                f"{n_ren} programa{'s' if n_ren != 1 else ''} "
+                f"{'serão' if n_ren != 1 else 'será'} renomeado{'s' if n_ren != 1 else ''}")
+        sub = QLabel(" · ".join(partes_sub) + " · nada foi gravado ainda")
         sub.setObjectName("ConfSumSub")
         col.addWidget(sub)
         fx.addLayout(col, stretch=1)
@@ -160,6 +175,8 @@ class ConferenciaModal(QDialog):
             self._body.addWidget(self._aviso(
                 f"Conflito: {c} é alterado por mais de uma edição — revise antes de publicar."))
         for ed in scan.sem_efeito():
+            if ed.tipo == "rename":
+                continue  # renomear não mexe no texto; tratado abaixo
             if ed.tipo == "ins":
                 if ed.modo == "code":
                     msg = (f"Bloco sem destino: o código {ed.codigo} não aparece em "
@@ -170,6 +187,16 @@ class ConferenciaModal(QDialog):
                 msg = (f"{ed.origem} não aparece em nenhum programa marcado — "
                        "esta edição não vai trocar nada.")
             self._body.addWidget(self._aviso(msg))
+
+        # Conflitos de renomeação (nome repetido ou destino já no disco) — bloqueiam.
+        for r in scan.renomeacoes:
+            if r.duplicado:
+                self._body.addWidget(self._aviso(
+                    f"Nome repetido: “{r.novo}” é o destino de mais de uma renomeação "
+                    "— corrija antes de publicar."))
+            elif r.colide_disco:
+                self._body.addWidget(self._aviso(
+                    f"Já existe “{r.novo}” na pasta de {r.atual} — escolha outro nome."))
 
         # Cartão por edição
         for i, res in enumerate(scan.resultados):
@@ -192,7 +219,15 @@ class ConferenciaModal(QDialog):
 
         # Rodapé conforme estado
         n_conf = len(conflitos)
-        if total == 0:
+        rename_bloqueia = scan.tem_conflito_rename
+        if rename_bloqueia:
+            # Nome repetido / colisão de disco impede publicar (decisão de produto).
+            self._facts_lbl.setText(
+                "Corrija os nomes repetidos/colisões de renomeação antes de publicar")
+            self._btn_pub.setText("Corrija os nomes para publicar")
+            self._btn_pub.setEnabled(False)
+            self._btn_pub.setProperty("estado", "ghost")
+        elif nada:
             self._facts_lbl.setText("nada a publicar")
             self._btn_pub.setText("Nada a publicar")
             self._btn_pub.setEnabled(False)
@@ -204,6 +239,9 @@ class ConferenciaModal(QDialog):
                 prefixo
                 + "nada foi gravado — “Publicar” aplica com conferência dupla (SHA-256)")
             facts = _facts(scan.total_trocas, scan.programas_com_bloco)
+            if scan.total_renomeacoes:
+                facts += f" · {scan.total_renomeacoes} renomeado"
+                facts += "s" if scan.total_renomeacoes != 1 else ""
             verbo = "Publicar mesmo assim — " if n_conf else "Publicar — "
             self._btn_pub.setText(verbo + facts)
             self._btn_pub.setEnabled(True)
@@ -234,6 +272,12 @@ class ConferenciaModal(QDialog):
         f = QLabel(_formula(ed))
         f.setObjectName("ConfFormula")
         h.addWidget(f, stretch=1)
+        if ed.tipo == "rename":
+            tot = QLabel("renomeia 1 programa")
+            tot.setObjectName("ConfTot")
+            h.addWidget(tot)
+            lay.addLayout(h)
+            return card
         hits = [p for p in res.por_programa if p.n]
         if ed.tipo == "ins":
             tot_txt = ("não insere" if res.total == 0

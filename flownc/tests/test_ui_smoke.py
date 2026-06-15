@@ -186,13 +186,14 @@ def test_lote_screen_integra_program_list(win: MainWindow) -> None:
 # ============ tela Lote · compositor com abas (Bloco 4) ============
 
 
-def test_compositor_tem_duas_abas_e_botao_unico(app: QApplication) -> None:
-    """Compositor: 2 abas + 1 botão "Adicionar ao lote" desabilitado de início."""
+def test_compositor_tem_tres_abas_e_botao_unico(app: QApplication) -> None:
+    """Compositor: 3 abas + 1 botão "Adicionar ao lote" desabilitado de início."""
     from ui.components.compositor_v4 import CompositorV4
 
     c = CompositorV4()
-    assert c.tabs.count() == 2
+    assert c.tabs.count() == 3
     assert c.tabs.tabText(0) == "Trocar código"
+    assert c.tabs.tabText(2) == "✎ Renomear programa"
     assert not c.btn_add.isEnabled()  # sem campos preenchidos
 
 
@@ -259,6 +260,58 @@ def test_compositor_aba_inserir_exige_texto(app: QApplication) -> None:
     assert c.btn_add.isEnabled()  # texto + âncora G54 (padrão)
 
 
+def test_compositor_rename_exige_exatamente_um_marcado(app: QApplication) -> None:
+    from ui.components.compositor_v4 import CompositorV4
+
+    c = CompositorV4()
+    c.tabs.setCurrentIndex(2)  # aba Renomear
+    assert not c.btn_add.isEnabled()  # 0 marcados
+    c.set_marcados([Path("1234.nc"), Path("5678.nc")])
+    assert not c.btn_add.isEnabled()  # 2 marcados
+    c.set_marcados([Path("1234.nc")])
+    assert c.btn_add.isEnabled()  # exatamente 1 + nome sugerido válido
+
+
+def test_compositor_rename_nome_invalido_bloqueia(app: QApplication) -> None:
+    from ui.components.compositor_v4 import CompositorV4
+
+    c = CompositorV4()
+    c.tabs.setCurrentIndex(2)
+    c.set_marcados([Path("1234.nc")])
+    c.rn_nome.setText("a/b")
+    c._refresh_add()
+    assert not c.btn_add.isEnabled()
+
+
+def test_compositor_rename_monta_edicao_e_auto_incrementa(app: QApplication) -> None:
+    from ui.components.compositor_v4 import CompositorV4, Edicao
+
+    c = CompositorV4()
+    c.tabs.setCurrentIndex(2)
+    c.set_marcados([Path("1234.nc")])
+    assert c.rn_nome.text() == "1"          # prefixo vazio + contador inicial 1
+    recebidas: list[Edicao] = []
+    c.adicionar.connect(recebidas.append)
+    c._emit_add()
+    assert len(recebidas) == 1
+    ed = recebidas[0]
+    assert ed.tipo == "rename"
+    assert ed.novo_nome == "1"
+    assert {Path(p).name for p in ed.programas} == {"1234.nc"}
+    assert c._rn_counter == 2               # auto-incremento
+
+
+def test_compositor_rename_continua_de_numero_customizado(app: QApplication) -> None:
+    from ui.components.compositor_v4 import CompositorV4
+
+    c = CompositorV4()
+    c.tabs.setCurrentIndex(2)
+    c.set_marcados([Path("X.nc")])
+    c.rn_nome.setText("100")
+    c._emit_add()
+    assert c._rn_counter == 101             # deriva do nome usado (termina em dígitos)
+
+
 def test_lote_screen_adicionar_cria_cartao(app: QApplication) -> None:
     from ui.components.compositor_v4 import Edicao
 
@@ -276,6 +329,17 @@ def test_lote_screen_conflito_mesma_origem(app: QApplication) -> None:
     lote._on_adicionar(Edicao(tipo="swap", origem="M8", destino="M08"))
     lote._on_adicionar(Edicao(tipo="swap", origem="M8", destino="M09"))
     assert lote._chip.text() == "! 1 conflito"
+    assert lote._chip.property("estado") == "warn"
+    assert lote._cards[0].property("warn") is True
+    assert lote._cards[1].property("warn") is True
+
+
+def test_lote_screen_rename_conflito_nome_repetido(app: QApplication) -> None:
+    from ui.components.compositor_v4 import Edicao
+
+    lote = LoteScreen()
+    lote._on_adicionar(Edicao(tipo="rename", novo_nome="1", programas=("a/1234.nc",)))
+    lote._on_adicionar(Edicao(tipo="rename", novo_nome="1", programas=("a/5678.nc",)))
     assert lote._chip.property("estado") == "warn"
     assert lote._cards[0].property("warn") is True
     assert lote._cards[1].property("warn") is True

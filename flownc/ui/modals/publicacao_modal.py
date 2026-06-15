@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from core.file_handler import read_file
 from core.inplace_save import salvar_no_lugar
+from core.rename_file import renomear_em_duas_fases
 from ui.lote_scan import ScanLote, aplicar_edicoes_no_programa
 from ui.components.compositor_v4 import Edicao
 
@@ -44,6 +45,7 @@ class PublicacaoEntrada:
     programas: int
     trocas: int
     blocos: int
+    renomeados: int = 0
 
 
 class PublicacaoModal(QDialog):
@@ -154,6 +156,10 @@ class PublicacaoModal(QDialog):
             else:
                 erros.append(f"{path.name}: {res.mensagem}")
 
+        # Passo de renomeação (após gravar o conteúdo): duas fases para suportar
+        # trocas circulares. O conteúdo já foi gravado na origem acima.
+        renomeados = self._renomear(erros)
+
         quando = datetime.now().strftime("%d/%m %H:%M")
         entrada = PublicacaoEntrada(
             quando=quando,
@@ -162,8 +168,26 @@ class PublicacaoModal(QDialog):
             programas=gravados,
             trocas=tot_swap,
             blocos=self._scan.programas_com_bloco,
+            renomeados=renomeados,
         )
         return entrada, erros
+
+    def _renomear(self, erros: list[str]) -> int:
+        """Renomeia no disco em duas fases; conta os efetivamente renomeados."""
+        rens = [
+            (Path(ed.programas[0]), ed.novo_nome)
+            for ed in self._edicoes
+            if ed.tipo == "rename" and ed.programas
+        ]
+        if not rens:
+            return 0
+        renomeados = 0
+        for (origem, _), res in zip(rens, renomear_em_duas_fases(rens)):
+            if not res.ok:
+                erros.append(f"{origem.name}: {res.mensagem}")
+            elif res.novo_path is not None and res.novo_path.name != origem.name:
+                renomeados += 1
+        return renomeados
 
     # ============ telas de resultado ============
     def _limpar_corpo(self) -> None:
@@ -190,10 +214,14 @@ class PublicacaoModal(QDialog):
         ic.setObjectName("SavedIcon")
         ic.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._blay.addWidget(ic)
+        extra_ren = (
+            f" · {entrada.renomeados} renomeado{'s' if entrada.renomeados != 1 else ''}"
+            if entrada.renomeados else ""
+        )
         resumo = QLabel(
             f"{self._facts(entrada.trocas, entrada.blocos)} — gravado em "
-            f"{entrada.programas} programa{'s' if entrada.programas != 1 else ''} · "
-            "conferência dupla OK")
+            f"{entrada.programas} programa{'s' if entrada.programas != 1 else ''}"
+            f"{extra_ren} · conferência dupla OK")
         resumo.setObjectName("PubStep")
         resumo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         resumo.setWordWrap(True)

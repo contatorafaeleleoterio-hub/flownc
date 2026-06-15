@@ -119,9 +119,11 @@ class HistoricoScreen(QWidget):
 
         plural = "ões" if entrada.edicoes > 1 else ""
         prog_pl = "s" if entrada.programas != 1 else ""
+        ren = getattr(entrada, "renomeados", 0)
+        extra_ren = f" · {ren} renomeado{'s' if ren != 1 else ''}" if ren else ""
         facts = QLabel(
             f"{entrada.edicoes} edição{plural} · {_facts(entrada.trocas, entrada.blocos)} "
-            f"em {entrada.programas} programa{prog_pl}")
+            f"em {entrada.programas} programa{prog_pl}{extra_ren}")
         facts.setObjectName("HistFacts")
         facts.setWordWrap(True)
         lay.addWidget(facts, stretch=1)
