@@ -1,19 +1,17 @@
-# Handoff — FlowNC — 2026-06-15 (sessão monetização/landing)
+# Handoff — FlowNC — 2026-06-15 (sessão planos)
 
-Status: Documentos de monetização revisados e plano da landing definido e salvo. App inalterado.
+Status: Dois planos salvos no repo, prontos para execução. Nada implementado ainda.
 
 Feito nesta sessão:
-- **PEPMLS v2.0** criado (`docs/PEPMLS.md`) — protocolo de monetização/lançamento revisado e completado (12 etapas, técnicas validadas: Merchant of Record, value metric, GBB, MoR×gateway, GTM).
-- **`docs/PAGINA-DE-VENDAS.md` reescrita (v2):** corrigida a segurança falsa (tira "backup/restaurar" → prevenção: atômico + dupla SHA-256 + conferência); adiciona "Renomear em lote"; copy/oferta melhoradas. Commit `4f4a55e`.
-- **`docs/MONETIZACAO.md`** alinhada (backup → "atômico + dupla SHA-256, sem backup").
-- **Plano da landing salvo:** `docs/PLANO-PAGINA-VENDAS.md` (supersede o `PLANO-LANDING-PAGE.md`). Decisões do Mestre: trial→demo navegável + botão "Começar agora" (pagamento→download); Cloudflare Pages grátis (`flownc.pages.dev`); remover formulários.
+- **Plano do Editor** salvo em `docs/planos/PLANO-EDITOR-offset-naosalvo-desfazer.md`: corrigir bug de offset do gutter na 1ª abertura (`showEvent` + reset de scroll em `abrir()`), indicador "● alterações não salvas" no cabeçalho, e botões Desfazer/Refazer (↶/↷) no cabeçalho ao lado de Salvar. Decisões do Mestre: botões no cabeçalho; atualizar mockup + app.
+- **Plano da Página de Vendas** salvo em `docs/planos/PLANO-PAGINA-VENDAS-demo-deploy.md`: copy v2 (sem backup/restaurar), CTAs demo + "Começar agora", demo navegável (mockup), /obrigado, imagens, deploy Cloudflare Pages. (Mesmo conteúdo do `docs/PLANO-PAGINA-VENDAS.md`.)
 
-Onde parou: plano completo escrito e aprovado para salvar; **nada implementado no `site/` ainda**.
+Onde parou: ambos os planos escritos e salvos; **nenhuma alteração em `flownc/` nem em `site/`**.
 
-Próximo passo: executar o `docs/PLANO-PAGINA-VENDAS.md` (Fases 1–6: corrigir copy do `site/`, demo em `site/demo/`, `/obrigado`, imagens, deploy Cloudflare). Atenção: o `site/` atual ainda tem os erros de "backup/restaurar".
+Próximo passo (à escolha do Mestre): executar o plano do Editor (`flownc/ui/editor_panel.py` + `style.qss` + mockup) OU o plano da landing (`site/`).
 
-Blockers: nenhum. Decisões futuras: criar Payment Links no Stripe; hospedar instalador (GitHub Releases/R2).
+Blockers: nenhum.
 
-Arquivos tocados: docs/PEPMLS.md, docs/PAGINA-DE-VENDAS.md, docs/MONETIZACAO.md, docs/PLANO-PAGINA-VENDAS.md, HANDOFF.md, LESSONS.md.
+Arquivos tocados: docs/planos/PLANO-EDITOR-offset-naosalvo-desfazer.md, docs/planos/PLANO-PAGINA-VENDAS-demo-deploy.md, HANDOFF.md.
 
 Retomar com: "continuar"
