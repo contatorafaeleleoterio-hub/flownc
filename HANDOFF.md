@@ -1,17 +1,20 @@
-# Handoff — FlowNC — 2026-06-15 (sessão planos)
+# Handoff — FlowNC — 2026-06-15 (sessão auditoria)
 
-Status: Dois planos salvos no repo, prontos para execução. Nada implementado ainda.
+Status: Laudo técnico de auditoria gerado (13 itens do Mestre + 5 melhorias preventivas). Aguardando refinamento.
 
 Feito nesta sessão:
-- **Plano do Editor** salvo em `docs/planos/PLANO-EDITOR-offset-naosalvo-desfazer.md`: corrigir bug de offset do gutter na 1ª abertura (`showEvent` + reset de scroll em `abrir()`), indicador "● alterações não salvas" no cabeçalho, e botões Desfazer/Refazer (↶/↷) no cabeçalho ao lado de Salvar. Decisões do Mestre: botões no cabeçalho; atualizar mockup + app.
-- **Plano da Página de Vendas** salvo em `docs/planos/PLANO-PAGINA-VENDAS-demo-deploy.md`: copy v2 (sem backup/restaurar), CTAs demo + "Começar agora", demo navegável (mockup), /obrigado, imagens, deploy Cloudflare Pages. (Mesmo conteúdo do `docs/PLANO-PAGINA-VENDAS.md`.)
+- **Auditoria completa** dos itens reportados (bugs, UI/UX e nova feature) contra o código real (`ui/` + `core/`). Cada item com validação, causa, localização, solução, riscos e referências.
+- **Laudo salvo no projeto:** `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (cópia do plano aprovado).
+- Achados-chave: I6 "Aplicar aos marcados" é redundante (confirmar remoção); I9 Verificação de código tem motor pronto no core (`verifier.MUST_NOT_EXIST` + `scan`); I1 (estouro de aviso) e I11 (localizar do editor) precisam de reprodução no app rodando — não corrigir às cegas.
 
-Onde parou: ambos os planos escritos e salvos; **nenhuma alteração em `flownc/` nem em `site/`**.
+Onde parou: Laudo é rascunho. Prioridades definidas (Crítica: I11; Alta: I1/I6/I9/I10/I4/P1).
 
-Próximo passo (à escolha do Mestre): executar o plano do Editor (`flownc/ui/editor_panel.py` + `style.qss` + mockup) OU o plano da landing (`site/`).
+Próximo passo (PRIORIDADE):
+1. **Refinar este laudo** — reproduzir I1 e I11 no app, confirmar causas, e quebrar as prioridades Alta em mudanças OpenSpec (uma por item).
+2. Validar com o Mestre escopo de I5 (biblioteca 2 seções) e I9 (tela Verificação).
 
-Blockers: nenhum.
+Blockers: I1/I11 dependem de reprodução manual do app.
 
-Arquivos tocados: docs/planos/PLANO-EDITOR-offset-naosalvo-desfazer.md, docs/planos/PLANO-PAGINA-VENDAS-demo-deploy.md, HANDOFF.md.
+Arquivos tocados: `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (novo), `HANDOFF.md`.
 
 Retomar com: "continuar"
