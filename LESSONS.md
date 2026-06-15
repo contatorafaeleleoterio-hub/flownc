@@ -90,3 +90,8 @@ esmagava o texto em botões de 32px — botão "vazio".
 Regra daqui pra frente: ícone na UI = desenhado via QPainter (`ui/icons.py`) ou caractere
 latin-1 comprovado (× ✓ → ↻ ↺). Nunca confiar em dingbat/emoji em texto de widget.
 Diagnóstico rápido: QRawFont.supportsCharacter(ord(ch)) com a fonte real carregada.
+
+## 2026-06-15 — Commitar "só estes arquivos": o índice pode já ter coisa staged
+Pedi pra commitar 3 docs; o commit saiu com **20 arquivos**. Causa: o índice do git **já tinha ~17 arquivos staged de antes** da sessão; meu `git add <3>` só somou ao que já estava lá, e `git commit` levou tudo. Não foi hook (não há hooks ativos). Correção que funcionou: `git reset --soft HEAD~1` (desfaz o commit sem perder nada) → `git reset` (limpa o stage) → `git add <só os 3>` → `git commit`. Os outros 17 voltaram intactos ao working tree.
+- **Regra prática:** antes de "commitar só X", rodar `git status` e conferir o que já está staged; ou usar **commit com escopo de caminho** `git commit -- <arquivos>` (ignora o resto do índice), ou `git reset` antes de adicionar. Nunca assumir índice limpo.
+- **PowerShell + git commit multilinha:** `git commit -m @'...'@` (here-string) **quebra** — o git recebe as linhas como pathspecs e falha. Usar **`git commit -F <arquivo>`** com a mensagem escrita num arquivo (ou `-m` de uma linha só, sem aspas internas).
