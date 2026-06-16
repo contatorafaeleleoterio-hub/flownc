@@ -1,6 +1,6 @@
 # Laudo Técnico de Auditoria — FlowNC (UI v4 / Editor / Lote / Biblioteca)
 
-> **STATUS: RASCUNHO — refinar na próxima sessão (PRIORIDADE).** Este laudo foi gerado em 2026-06-15. Falta: reproduzir I1 e I11 no app rodando para confirmar causa; transformar prioridades em mudanças OpenSpec (uma por item); validar com o Mestre o escopo de I5 (biblioteca 2 seções) e I9 (tela de Verificação). Cópia salva em `docs/` do projeto.
+> **STATUS: CONSOLIDADO em `PLAN.md` (plano único) — 2026-06-15.** Este arquivo permanece **apenas como laudo técnico detalhado por item** (análise, causa, localização, riscos). O **plano de execução é o `PLAN.md`** (raiz): revisado, com decisões fechadas (I9 = 5ª tela; I2 = bloco→biblioteca + config multi-tipo), correções, melhorias e roadmap mockup-primeiro (8 changes C1–C8). Para executar, siga o `PLAN.md`, não este laudo.
 
 ## Contexto
 O Mestre listou ~13 itens entre bugs, ajustes de UI/UX e uma nova funcionalidade. O objetivo é validar cada ponto contra o código real, apontar causa provável, localização, riscos e a melhor solução, e fechar com prioridades. Esta auditoria foi feita lendo os módulos `flownc/ui/` (editor_panel, compositor_v4, program_list_v4, lote_screen, codigos_screen, action_button, rail, main_window) e `flownc/core/` (matcher, scan, verifier, file_handler, library_store). Nada foi alterado — este é um laudo + roadmap para aprovação.

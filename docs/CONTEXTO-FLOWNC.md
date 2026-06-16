@@ -2,10 +2,10 @@
 
 > **Para a IA/agente:** ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa específica exigir. Este documento concentra tudo que foi decidido — mantê-lo enxuto e atualizado a cada "fim de sessão".
 >
-> Última consolidação: 2026-06-14.
+> Última consolidação: 2026-06-15.
 
 ## 1. Objetivo e estado atual
-FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** de programas CNC (G-code), com gravação segura. O app já é **funcional** (4 telas, fluxo Conferir→Publicar real, gravação atômica). Falta para o lançamento: implementar a função **Renomear programa**, **padronizar** os cartões/ações da interface, acertar a **logo no rail**, sincronizar **mockup↔app** e **atualizar a documentação**. O passo-a-passo está em `PLAN.md` (raiz).
+FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** de programas CNC (G-code), com gravação segura. O app já é **funcional** (4 telas, fluxo Conferir→Publicar real, gravação atômica). As fases de finalização **Renomear programa**, **padronizar cartões/ações** e **logo/identidade** já estão **concluídas e arquivadas**. O ciclo atual é a **auditoria revisada** (13 itens do Mestre + 5 melhorias) — plano único e canônico em **`PLAN.md` (raiz)**; o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` é só referência detalhada. Regra do ciclo: **mockup primeiro + aprovação antes de qualquer código** (FASE 1 = atualizar o mockup; depois 8 changes OpenSpec C1–C8).
 
 ## 2. Arquitetura mínima (onde fica o quê)
 - `flownc/core/` — lógica estável: `inplace_save.py` (gravação atômica + SHA-256, sem backup), `matcher.py` (borda CNC: `M8` ≠ `M80`), `library_store.py`, `settings_store.py`, `file_handler.py`.
@@ -25,6 +25,8 @@ FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** d
 - **Editor**: **manter** a vigia de alteração externa (banner "alterado fora do FlowNC" + recarregar) — e refleti-la no mockup.
 - **Logo**: wordmark novo (Flow azul + NC laranja). Símbolo do **rail** deve ser alinhado à marca (motivo "linhas flow"). Mockup deve mostrar a logo real.
 - **MOCKUP PRIMEIRO**: toda mudança de UI nasce no mockup `painel_final_aprovado.html` e só depois vai ao app.
+- **Verificação de código (I9) = 5ª tela no rail** ("Verificar"): seção independente que varre os programas marcados conferindo se um/vários códigos saíram (relatório código×programa). Reusa o motor que **já existe** no core (`verifier.MUST_NOT_EXIST` + `scan` + `matcher`); só falta UI. Quebra o "4 lugares fixos" → atualizar a spec `rail-navegacao-4-telas` (vira 5 telas).
+- **Salvar edição (I2) = bloco→biblioteca + config multi-tipo**: blocos/renomear viram itens reutilizáveis da biblioteca (tela Códigos) **e** a configuração salva passa a serializar troca + bloco + renomear (hoje `config_store` só salva troca/swap).
 
 ## 4. Padrões de interface
 - Paleta: **azul = marca**, **laranja `#E85D04` = ação** (CTA/acento). Tokens em `flownc/ui/theme.py`.
@@ -53,6 +55,7 @@ O mockup é o **contrato**. Divergência = dívida de sincronia a quitar. Itens 
 - Colunas com `auto` **amontoam** o conteúdo → usar **larguras fixas** estilo Explorer.
 - Logo nova aplicada no **topo** (`logo_flownc.png`) e no **ícone** (`flownc.ico` via `main.py` + `FlowNC.spec`), mas **não** no rail (que usa o `flowmark` desenhado) — pendente alinhar.
 - Renomear arquivo no disco é **operação nova** no core (antes só reescrevia conteúdo) — exige função própria com testes. **IMPLEMENTADO 2026-06-15** (`core/rename_file.py`, change `renomear-programa-lote` arquivada). Lição do smoke: renomeação em lote deve ser **tudo-ou-nada** — validar o lote inteiro (nome inválido/repetido/colisão) ANTES de mover qualquer arquivo, senão um lote com conflito deixa `.tmp` órfão. Conferência já bloqueia conflito, mas o core é seguro sozinho.
+- **Achados da auditoria 2026-06-15 já verificados no código** (não re-verificar): I9 tem motor pronto (`verifier.MUST_NOT_EXIST`); I4 só exclui (sem editar) e `_AddCodeDialog` é reutilizável; I6 "Aplicar aos marcados" é redundante; I7/I10 acordeão é cru (sem divisória/tamanho/data, edição órfã em limbo); `config_store` só salva swap (I2/P2); **histórico só vive em memória → some ao fechar (P1)**. Detalhe por item no laudo; plano em `PLAN.md`.
 
 ## 9. Como iniciar uma sessão
 1. Ler este doc + `HANDOFF.md`. 2. Resumir em ≤3 linhas (onde parou + próximo passo). 3. Executar.

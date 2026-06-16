@@ -1,50 +1,95 @@
-# PLAN — Finalização do FlowNC (lançamento)
+# PLAN — FlowNC (PLANO ÚNICO E CANÔNICO)
 
-status: pronto para execução
+status: pronto para execução · última revisão: 2026-06-15
 
-> **Contexto completo:** `docs/CONTEXTO-FLOWNC.md` (fonte de verdade única). Contrato visual: `mockups/painel_final_aprovado.html`. Estado entre sessões: `HANDOFF.md`.
+> **ESTE É O ÚNICO PLANO.** Substitui e unifica o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (que fica só como laudo técnico detalhado por item) e qualquer versão anterior deste `PLAN.md`. Para executar, siga **somente este arquivo**.
 >
-> **Histórico:** Fase 1 (protótipo v4) e Fase 2 (porte visual ao app) **concluídas** — o app já é funcional (4 telas, Conferir→Publicar real). O detalhe daquelas fases está nas changes OpenSpec **arquivadas**. Este plano cobre a **finalização** para lançar.
+> **Contexto completo:** `docs/CONTEXTO-FLOWNC.md` (fonte de verdade). Contrato visual: `mockups/painel_final_aprovado.html`. Estado entre sessões: `HANDOFF.md`.
 
-## Regra de ouro
-Nenhuma UI no app sem estar antes no mockup aprovado (`painel_final_aprovado.html`). Divergência mockup↔app = dívida a quitar. Verificação sempre no venv `flownc/.venv` (PySide6 6.11.1): pytest + mypy + ruff verdes, zero regressões.
+## Regra de ouro (inegociável)
+Nenhuma UI nasce no app sem estar **antes no mockup aprovado** (`painel_final_aprovado.html`). Divergência mockup↔app = dívida a quitar. Verificação sempre no venv `flownc/.venv` (PySide6 6.11.1): `pytest` + `mypy` + `ruff` verdes, zero regressões.
 
-## Fase 0 — Continuidade ✅ (feita nesta sessão)
-- Plano salvo em `PLAN.md`; contexto consolidado em `docs/CONTEXTO-FLOWNC.md`; protocolos de início/fim de sessão no `CLAUDE.md`; `HANDOFF.md` apontando o próximo passo.
+---
 
-## Fase 1 — Renomear programa ✅ (concluída e aprovada — 2026-06-15)
-Implementada via `/opsx:apply` (change `renomear-programa-lote` **arquivada**, 20/20 tasks):
-- Core novo `flownc/core/rename_file.py` (renomeação segura no disco; duas fases p/ troca circular; tudo-ou-nada) + testes.
-- `Edicao` ganha `tipo="rename"` + `novo_nome` (`compositor_v4.py`); 3ª aba (auto-incremento, auto-desmarcar, validação 1-marcado).
-- `lote_screen.py` (desmarcar após adicionar; cartão de rename), `lote_scan.py` (rename não mexe no texto + tracking/conflito), `conferencia_modal.py` (resumo + trava de nome repetido), `publicacao_modal.py` (renomeação em 2 fases + contagem; Histórico com renomeações).
-- Extra aprovado: botão "+ Adicionar programa" em azul da marca (#2563EB); correção do fundo do Editor. 203 testes verdes.
+## Parte A — Histórico concluído (não reabrir)
+- **Fase 0 — Continuidade** ✅ — plano + `CONTEXTO-FLOWNC.md` + protocolos de sessão.
+- **Fase 1 — Renomear programa** ✅ (2026-06-15) — change `renomear-programa-lote` **arquivada** (core `rename_file.py`, 3ª aba, conferência/publicação em 2 fases). 203 testes verdes.
+- **Fase 2 — Padronizar cartões e ações** ✅ — change `padronizar-cartoes-e-acoes` **arquivada** (botão de ação único Editar/Duplicar/Excluir; cartões read-only; lista estilo Explorer).
+- **Fase 3 — Logo e identidade** ✅ — change `sincronizar-logo-identidade` **arquivada** (símbolo do rail alinhado à marca; logo no topo/rail/janela).
 
-## Fase 2 — Padronizar cartões e ações (nova change `padronizar-cartoes-e-acoes`)
-Portar do mockup para o app:
-- Componente único de botão de ação (ícone+texto) **Editar / Duplicar / Excluir** + QSS — reusado em cartões, lista de Programas e biblioteca.
-- `_EdicaoCard`: resumo read-only nos 3 tipos; fim da edição inline do swap; escopo sempre visível; feedback "editando" (banner + destaque + "Atualizar").
-- `ProgramListV4`: "Abrir"→"Editar", **remover o "Excluir"**, colunas estilo Explorer.
-- `codigos_screen.py`: remover com 🗑 "Excluir" padrão. Histórico: contar renomeações.
+> O app está **funcional**: 4 telas (Lote · Editor · Códigos · Histórico), fluxo Conferir→Publicar real, gravação atômica + SHA-256 sem backup, renomear no disco, EXE portátil.
 
-## Fase 3 — Logo e identidade (nova change `sincronizar-logo-identidade`)
-- Símbolo de rail alinhado à logo nova em `ui/icons.py` (usado por `rail.py`).
-- Mockup: logo real no topo + símbolo no rail + refletir o banner de alteração externa do Editor.
-- Conferir/regerar assets (`tools/gera_logo_assets.py`); `FlowNC.spec` já aponta o `.ico`.
+---
 
-## Fase 4 — Verificação
-- pytest + mypy + ruff verdes (venv). Smoke manual: lote misto (troca+bloco+rename), Conferir, Publicar em pasta de teste; logo no topo/rail/janela; banner de alteração externa.
+## Parte B — Ciclo atual: auditoria revisada (13 itens do Mestre + 5 melhorias)
+Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código real** nesta sessão. Cada afirmação foi conferida em `flownc/ui/` + `flownc/core/`.
 
-## Fase 5 (ÚLTIMA) — Atualização geral de TODA a documentação
-**Só após Fases 1–4 concluídas e verificadas.** Refletir o estado final em todos os docs vivos e trocar referências `painel-final.v4.html` → `painel_final_aprovado.html`.
+### B.0 — Decisões desta revisão (confirmadas com o Mestre)
+- **I9 — Verificação = 5ª tela no rail** ("Verificar"). Quebra o princípio "4 lugares fixos" → atualizar mockup (rail + nova view) **e** a spec `openspec/specs/rail-navegacao-4-telas/spec.md` (passa a 5 telas).
+- **I2 — bloco→biblioteca + config multi-tipo**: blocos/renomear viram itens reutilizáveis da biblioteca (tela Códigos) **e** a configuração salva passa a serializar troca + bloco + renomear (hoje só troca).
 
-> **Adiantamento parcial (2026-06-15):** os docs técnicos/produto já foram sincronizados ao estado pós-Fase 1 (sem backup, 3 abas, renomear, novo path do mockup): `GUIA-DE-USO`, `README`, `CONTEXTO-IA`, `DECISOES`, `PRD`, `PRODUTO`, `CHANGELOG`, `PALETA`, `flownc-estado`, `docs/README`, `PLAN`. **Pendente:** revisão final após Fases 2–4 e decisão comercial em `MONETIZACAO`/`PAGINA-DE-VENDAS` (ainda citam backup/restaurar).
-- **Raiz:** `CLAUDE.md`, `PLAN.md`, `HANDOFF.md`, `README.md`, `GUIA-DE-USO.md`, `MEMORY.md`.
-- **docs/ produto:** `CONTEXTO-FLOWNC.md`, `CONTEXTO-IA.md`, `PRD.md`, `PRODUTO.md`, `DECISOES.md`, `CHANGELOG.md`, `README.md`.
-- **docs/ visual:** `RESPONSIVIDADE.md`, `PALETA_PRECISAO_LARANJA.md`.
-- **docs/ marketing (revisar, mexer só se citar UI):** `MONETIZACAO.md`, `PAGINA-DE-VENDAS.md`, `BENCHMARK-MERCADO.md`, `UTILITARIOS-CNC.md`, `UTILITARIOS-CNC-DETALHADO.md`, `PLANO-LANDING-PAGE.md`. `Manual_Programacao_Fanuc_CNC.md` = referência, sem mudança.
-- **OpenSpec:** arquivar as changes concluídas (`/opsx:archive`) e atualizar specs vivas afetadas.
-- **Não** mexer em changes arquivadas nem em `_descarte/`.
-- **Fecho:** busca confirmando que não restou referência ao nome antigo do mockup.
+### B.1 — O que foi verificado no código (laudo confere)
+- **I4** — `codigos_screen.py:212`: só `ActionButton("del")`; sem editar. `_AddCodeDialog` é reutilizável.
+- **I6** — `lote_screen.py:426`: `_btn_aplicar`/`_on_aplicar_marcados`/`_refresh_aplicar`; só habilita quando alguma edição está sem programas → redundante no fluxo normal.
+- **I7/I10** — `_build_prog_expand` (`lote_screen.py:198`): linha do acordeão é só `nome + "×"/"desfazer"`, sem divisória/tamanho/data, fora do padrão `ActionButton`. Edição órfã fica em limbo (cartão âmbar bloqueia o CTA, sem ação inline).
+- **I9** — motor pronto: `core/verifier.py:39` `MUST_NOT_EXIST` + `scan.count_occurrences` + `matcher.find_spans` (borda CNC). Falta só UI + orquestrador fino.
+- **I2/P2** — `config_store.save_config` (`config_store.py:119`) levanta erro se `tipo != "swap"`.
+- **P1** — `main_window.py:53` `_historico_entries` vive só em memória; perde tudo ao fechar.
 
-## Ordem
-Fase 1 → 2 → 3 (cada uma é uma change OpenSpec própria, "uma por vez") → 4 (verificação) → 5 (docs + arquivamento).
+### B.2 — Correções ao laudo (erros/inconsistências resolvidas)
+1. **I9 ignorava o conflito com "4 telas"** → resolvido (vira 5ª tela, com spec + mockup atualizados).
+2. **Prioridade contraditória I11 (Crítica) dentro de I12/I13 (Baixa)** → separado: corrigir o bug do Localizar (pequeno, após reprodução) não fica refém do redesenho do editor (grande, mockup-pesado).
+3. **I2 estava "decidir com o Mestre"** → decidido (B.0).
+4. **Sequência invertida** → o laudo sugeria começar pelos itens sem mockup; a regra atual é **mockup-primeiro + aprovação antes de qualquer execução**. Roadmap reescrito com esse gate.
+
+### B.3 — Melhorias propostas (incorporadas)
+- Agrupar itens acoplados em mudanças OpenSpec coerentes (I6↔I10, I3↔I4↔I5, I2↔P2, I7↔P4, I11↔I12↔I13). Cada grupo segue "uma change por vez".
+- **Reproduzir I1 e I11 com o app rodando ANTES de codar** (não corrigir às cegas).
+- Extrair componente único "linha de programa" (nome + data + tamanho + ação) reusado na lista, no acordeão (I7) e na Verificação (I9) — mata P4.
+- Autocomplete (`QCompleter`) + "salvar novo código" unificado entre Editor (`CodeCombo`) e Compositor (`LibDropdown`) — mata I3/P3, com validação de formato (P5).
+
+---
+
+## Parte C — Fluxo de execução (a ordem pedida pelo Mestre)
+- **FASE 0 — Refino do documento** ✅ (este plano).
+- **FASE 1 — Atualizar o mockup** `painel_final_aprovado.html` com TODAS as mudanças de UI (lista em C.1).
+- **🚦 GATE — aprovação do mockup pelo Mestre** (pausa obrigatória; nenhum código antes disto).
+- **FASE 2 — Execução por change OpenSpec**, uma por vez, ordem C1→C8 (propose → apply → archive cada uma).
+- **FASE 3 — Verificação** (pytest/ruff/mypy + smoke) e sincronização final dos docs.
+
+### C.1 — FASE 1: o que atualizar no mockup
+- **Rail:** 5º item "Verificar" + nova view de Verificação.
+- **Códigos:** duas seções (Códigos simples × Blocos, por `tem_bloco`); botão **Editar** por linha (diálogo pré-preenchido); input de código **editável com autocomplete** + ação "Salvar 'XXX' na biblioteca?".
+- **Lote:** remover "Aplicar aos marcados"; acordeão com **nome + Modificado + Tamanho + lixeira (`del`) + divisória 1px**; aviso de edição órfã com **2 botões inline**: "Atribuir marcados" e "Remover edição".
+- **Editor:** **barra única de busca/substituição compacta** (campo + contador `n/N` + setas + "Substituir"/"Substituir todos"); remover "Um a um" (vira modo da barra); "Inserir bloco" em **área separada**; **reservar a área de aviso** (altura estável + wordWrap) → mata I1.
+- **Verificação (nova view):** escopo = programas marcados; **chips de códigos a checar** (multi); **relatório código × programa** (presente/ausente/quantidade); export adiado.
+
+### C.2 — FASE 2: changes OpenSpec (ordem e escopo)
+| # | Change | Itens | Mockup? | Núcleo |
+|---|--------|-------|---------|--------|
+| C1 | `limpeza-rodape-lote` | I6 + I10 | sim | remover `_btn_aplicar`/`_on_aplicar_marcados`/`_refresh_aplicar`; aviso órfão com 2 ações inline em `_EdicaoCard`/`_refresh_cta` |
+| C2 | `biblioteca-codigos-e-blocos` | I5 + I4 + I3 (+P3,P5) | sim | 2 seções por `tem_bloco`; `ActionButton("edit")` reusando `_AddCodeDialog`; combo editável + `QCompleter` + "salvar novo" via `library_store.save_library`; mesmo `library.json` (sem migração) |
+| C3 | `config-edicao-multitipo` | I2 + P2 | sim | `config_store` serializa swap/ins/rename + `schema_version`/migração leve; "salvar este modelo" por aba; bloco → biblioteca |
+| C4 | `linha-de-programa-unica` | I7 + P4 | sim | extrair componente único de linha (base `program_list_v4._FileRow`) usado na lista, no acordeão e na Verificação; `stat()` por arquivo |
+| C5 | `tela-verificacao` | I9 | sim | nova `ui/screens/verificacao_screen.py` reusando `scan`/`verifier`/`matcher`/`file_handler`; registrar `VERIFICACAO=4` em `rail.py` + `main_window` + spec rail |
+| C6 | `persistir-historico` | P1 | **não** | persistir `_historico_entries` em JSON (padrão `json_store`); carregar no início; **único item sem mockup** |
+| C7 | `editor-busca-substituir` | I11 + I12 + I13 + I1 (+parte I8) | sim (pesado) | redesenho do editor conforme mockup; reproduzir I11/I1 antes; revisar `_MAX_LINES_HIGHLIGHT` e contraste do `OccurrenceHighlighter` |
+| C8 | `conformidade-visual` | I8 | leve | varrer `QPushButton`/`QLabel` divergentes → tokens/`ActionButton`; **depois de C7** |
+
+Ordem: C1 → C2 → C3 → C4 → C5 → C6 → C7 → C8. C6 (sem mockup) pode entrar em qualquer ponto, mas só **após o GATE**.
+
+---
+
+## Parte D — Verificação e fecho
+- `pytest` (venv) verde, zero regressões; `ruff` + `mypy` limpos.
+- Smoke: sumiço do "Aplicar aos marcados" (C1); biblioteca em 2 seções + editar código (C2); Verificação procurando "M09" num lote real (C5); persistência do histórico abrir/fechar (C6); reproduzir I1/I11 antes/depois (C7).
+- **Fecho de cada change:** `/opsx:archive` + atualizar specs vivas afetadas + sincronizar `docs/CONTEXTO-FLOWNC.md` e `HANDOFF.md`.
+
+## Arquivos críticos
+- Contrato: `mockups/painel_final_aprovado.html`.
+- UI: `flownc/ui/screens/{lote_screen,codigos_screen,editor_panel,historico_screen}.py`, `flownc/ui/components/{compositor_v4,program_list_v4,code_combo,rail}.py`, `flownc/ui/{main_window.py,style.qss}`.
+- Núcleo (reuso, não duplicar): `flownc/core/{verifier,scan,matcher,file_handler,config_store,library_store,json_store}.py`.
+- Specs: `openspec/specs/{rail-navegacao-4-telas,tela-codigos-biblioteca,tela-lote-layout,editor-de-arquivo}/spec.md`.
+
+## Próximo passo (retomar a sessão por aqui)
+Iniciar a **FASE 1** — atualizar o mockup com a lista em C.1 — e **pausar no GATE** para o Mestre aprovar o mockup antes de criar/executar a primeira change OpenSpec (C1).

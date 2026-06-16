@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-06-15 — Um plano só: laudo/auditoria não é plano de execução
+Tinha dois artefatos de plano vivos ao mesmo tempo — o `PLAN.md` (raiz, da finalização) e o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (auditoria) — e o Mestre cobrou "seguir apenas um plano para não usar o errado". Decisão: **`PLAN.md` é o único plano canônico**; o laudo vira **só referência detalhada por item** (com banner apontando pro PLAN). Ao revisar uma auditoria, **fechar as decisões em aberto** (não deixar "decidir com o Mestre" no doc executável) e **consolidar tudo num arquivo só** antes de chamar de "pronto para execução".
+- **Regra prática:** auditoria/laudo = diagnóstico (causa, localização, risco). Plano = o que fazer, em que ordem, com gate. Não deixar os dois competindo como "o plano"; um aponta para o outro.
+- **Antes de "pronto pra executar":** resolver ambiguidades com 1–2 perguntas (recomendação em 1º lugar), agrupar itens acoplados em changes coerentes, e fixar a ordem/gate (aqui: mockup-primeiro + aprovação antes de qualquer código).
+
 ## 2026-06-14 — `stretch` em QHBoxLayout só vale com SizePolicy Expanding
 Mudei o `stretch` dos painéis da tela Lote (8/13) e visualmente nada mudou — continuavam quase iguais. Causa: QWidget/QFrame têm política horizontal **Preferred** por padrão, então o `stretch` divide só a *sobra* depois dos `sizeHint`, e o sizeHint da tabela de Programas dominava. Correção: `setSizePolicy(Expanding, Expanding)` nos **dois** painéis — aí a proporção do `stretch` passa a valer de fato (ficou 12/13 ≈ 48%/52%). Regra: quando ajustar proporção via `stretch` e não surtir efeito, conferir a SizePolicy antes de mexer nos números.
 

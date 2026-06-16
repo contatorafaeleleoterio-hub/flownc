@@ -2,10 +2,10 @@
 
 ## Indice
 
-- Estado atual do rebrand e proximos passos: [[flownc-estado]]
-- Entrada unica da documentacao ativa: `docs/README.md`
+- **Plano único e canônico: `PLAN.md` (raiz)** — segue só ele. Laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` = só referência detalhada.
+- Estado atual e próximos passos: `HANDOFF.md` + `docs/CONTEXTO-FLOWNC.md`
 - Decisoes travadas: `docs/DECISOES.md`
-- OpenSpec ativo: `openspec/changes/motor-retirar-contagem-e-publicacao/`
+- OpenSpec: nenhuma change ativa. Próximo = FASE 1 (mockup) → depois changes C1–C8 do PLAN, uma por vez.
 
 ## Nota
 
