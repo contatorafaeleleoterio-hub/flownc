@@ -1,5 +1,13 @@
 # Lessons — FlowNC
 
+## 2026-06-16 — Redesign de UI: caminhar o painel parte-a-parte e registrar o vocabulário do Mestre
+Refino do redesign da tela Lote. Aprendizados:
+- **Processo que funciona com o Mestre:** descrever o painel **de cima para baixo, parte por parte**, esperando aprovação de cada uma. Ele ajusta **nome e comportamento na hora** — não adianta fechar tudo de uma vez.
+- **Nome é decisão do Mestre e muda:** "Trocar código"→**"Substituir código"**; "Adicionar ao lote"→**"Adicionar alteração"**; "Conferir lote"→**"Executar alteração"**; aba **"Remover código"** reintroduzida (a "Retirar" tinha sido removida do plano em 2026-06-05). Não gravar rótulos sem confirmar; usar o vocabulário já conhecido no app.
+- **Escopo cresce no refino:** o Mestre adicionou funções **novas além de C1–C8** — gaveta retrátil estilo chat (fechada some por completo), **espelho ao vivo da pasta** (file watcher) com busca/navegação-por-digitação/destaque-de-foco/voltar-ao-topo, e **divisória móvel** entre colunas (esquerda maior/foco). Registrar como "escopo novo a acrescentar ao PLAN.md **depois do GATE**", não como já planejado.
+- **Salvar a análise no projeto, não só no temp do workflow:** o resultado do painel multi-agente vive em arquivo temporário; o Mestre cobrou "salve **tudo nos documentos**". Consolidar em `docs/PROPOSTA-REDESIGN-LOTE.md` (canônico) antes de descrever/avançar.
+- **Seleção = caixinha, verdade única:** escopo por marcação (checkbox); "lote ativo" é só contador. Descartado o "carrinho/duas listas" (dois jeitos de dizer o que entra = erro num app que grava sem backup).
+
 ## 2026-06-15 — Um plano só: laudo/auditoria não é plano de execução
 Tinha dois artefatos de plano vivos ao mesmo tempo — o `PLAN.md` (raiz, da finalização) e o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (auditoria) — e o Mestre cobrou "seguir apenas um plano para não usar o errado". Decisão: **`PLAN.md` é o único plano canônico**; o laudo vira **só referência detalhada por item** (com banner apontando pro PLAN). Ao revisar uma auditoria, **fechar as decisões em aberto** (não deixar "decidir com o Mestre" no doc executável) e **consolidar tudo num arquivo só** antes de chamar de "pronto para execução".
 - **Regra prática:** auditoria/laudo = diagnóstico (causa, localização, risco). Plano = o que fazer, em que ordem, com gate. Não deixar os dois competindo como "o plano"; um aponta para o outro.

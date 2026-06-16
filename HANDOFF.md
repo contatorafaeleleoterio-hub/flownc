@@ -1,19 +1,16 @@
-# Handoff — FlowNC — 2026-06-16 (sessão: ajuste botão Salvar no Editor)
+# Handoff — FlowNC — 2026-06-16 (Sessão: Redesign do Lote — painel aprovado parte-a-parte)
 
-Status: Plano único (`PLAN.md`) pronto. Aguardando início da FASE 1 (mockup). Nada de código ainda.
+Status: Painel da tela Lote DESCRITO e APROVADO parte a parte com o Mestre. Pronto para construir o mockup. Código Python e mockup aprovado intocados (GATE / mockup primeiro). Mudanças desta sessão = só documentação.
 
 Feito nesta sessão:
-- **Novo ajuste incorporado ao plano** (não é change isolada): mover o botão **Salvar** do cabeçalho do Editor para uma **barra própria colada acima da caixa de edição, alinhado à esquerda** — resolve "Salvar longe no canto".
-- **Decisão do Mestre:** por ora desce **só o Salvar**; `Salvar como…`/↶/↷ ficam no cabeçalho (área será refinada depois). Revisa em parte a "Mudança v4/2" do mockup.
-- **Registrado no `PLAN.md`** em 2 pontos: C.1/Editor (vai ao mockup na FASE 1) e tabela C7 (codar na FASE 2).
-- Detalhamento de etapas/arquivos salvo no plano: `C:\Users\USUARIO\.claude\plans\preciso-adicionar-um-novo-agile-salamander.md`.
+- Refino do redesign via painel de 4 olhares de UX (análise/decisões/melhorias/riscos/checklist de fidelidade) salvo em `docs/PROPOSTA-REDESIGN-LOTE.md` (canônico) + resumo em `FlowNC_Proposta_Redesign_Lote.md` (área de trabalho).
+- Walkthrough do painel em 7 partes, aprovado uma a uma. Decisões: topo só logo; menu = **gaveta estilo chat** (some por completo, seta abre/fecha) com 5 telas (entra **Verificar**); stepper cinza de 3 passos na view; layout 2 colunas com **divisória móvel** (esquerda maior/foco); compositor **4 abas** (Substituir/Inserir bloco/Renomear/**Remover código**) + campo aceita código fora da biblioteca + botão **"Adicionar alteração"**; receita com cartões read-only + acordeão + alteração órfã (2 botões, bloqueia executar); programas = **espelho ao vivo da pasta** + caixinha + busca/digitação/foco/voltar-ao-topo; rodapé com botão **"Executar alteração"** (abre revisão, depois grava).
+- Funções NOVAS além de C1–C8 registradas (gaveta, espelho ao vivo, busca/nav, divisória móvel) → acrescentar ao PLAN.md após o GATE.
 
-Onde parou: ajuste só planejado/registrado. Mockup-primeiro: nada no mockup nem no app ainda.
+Onde parou: tudo documentado; sessão encerrada a pedido do Mestre.
 
-Próximo passo: **FASE 1** — atualizar `mockups/painel_final_aprovado.html` com a lista C.1 (incl. Salvar colado acima da caixa: tirar `#edSaveBtn` de `.ed-head-actions`, criar `.ed-savebar` antes de `.ed-wrap`, ajustar nota `nv4` ~820) → pausar no GATE. App (C7) só na FASE 2: `editor_panel.py` (Salvar sai do `head` ~504-508, novo `save_row` antes do `editor` ~575) + `style.qss`.
+Próximo passo: construir o MOCKUP do painel (5 telas; Lote em alta fidelidade) dentro do shell de `painel_final_aprovado.html`, como painel real/clicável, SEM textos/numéricos explicativos; depois GATE de aprovação → atualizar PLAN.md FASE 1/2.
 
-Blockers: nenhum.
-
-Arquivos tocados: `PLAN.md`, `HANDOFF.md`, plano em `~/.claude/plans/`.
+Blockers: Nenhum.
 
 Retomar com: "continuar"

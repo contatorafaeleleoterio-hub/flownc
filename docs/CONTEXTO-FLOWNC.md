@@ -28,6 +28,19 @@ FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** d
 - **Verificação de código (I9) = 5ª tela no rail** ("Verificar"): seção independente que varre os programas marcados conferindo se um/vários códigos saíram (relatório código×programa). Reusa o motor que **já existe** no core (`verifier.MUST_NOT_EXIST` + `scan` + `matcher`); só falta UI. Quebra o "4 lugares fixos" → atualizar a spec `rail-navegacao-4-telas` (vira 5 telas).
 - **Salvar edição (I2) = bloco→biblioteca + config multi-tipo**: blocos/renomear viram itens reutilizáveis da biblioteca (tela Códigos) **e** a configuração salva passa a serializar troca + bloco + renomear (hoje `config_store` só salva troca/swap).
 
+## 3.1 Redesign da tela Lote (2026-06-16) — painel APROVADO parte-a-parte; próximo = construir o mockup
+Ciclo novo de UX (operador se perde). Análise completa, decisões, melhorias, riscos e checklist de fidelidade em **`docs/PROPOSTA-REDESIGN-LOTE.md`** (canônico). O painel da tela Lote foi descrito e **aprovado parte a parte** com o Mestre (7 partes, de cima para baixo). Decisões firmes:
+- **Topo:** faixa escura **só com a logo** (sem botão "i"). Os botões **Abrir/Salvar configuração** ficam no cabeçalho da própria seção "Editar Lote".
+- **Menu = GAVETA estilo chat:** fechada **some por completo** (nem ícones); só uma **seta** no topo abre/fecha; aberta mostra as **5 telas** ícone+nome (Lote · Editor · Códigos · Histórico · **Verificar**); fechada, o conteúdo ocupa a largura toda. (Supersede o "PUSH/84px" antes proposto; gaveta retrátil é função nova fora do PLAN.md.)
+- **Stepper:** guia cinza de 3 passos (Configurar → Selecionar → Executar), só na tela Lote, **nunca laranja**, não trava a ordem.
+- **Layout:** duas colunas com **divisória móvel (splitter)**; esquerda (Compositor+Receita) **maior e em foco**; direita (Programas) **dinâmica/ajustável**; posição lembrada. Substitui a proporção fixa.
+- **Compositor (esq.):** **4 abas** — Substituir código · Inserir bloco · Renomear programa · **Remover código** (aba nova; a "Retirar" tinha sido removida do plano, o Mestre reintroduziu como "Remover código"); campos de código **aceitam valor digitado fora da biblioteca** (autocomplete só sugere); botão **"Adicionar alteração"** (renomeado de "Adicionar ao lote").
+- **Receita (esq.):** cartões read-only (Editar/Duplicar/Excluir) + acordeão de programas; alteração **órfã** em amarelo com 2 botões inline (Atribuir marcados / Remover alteração) e que **bloqueia** o executar.
+- **Programas (dir.):** seleção por **CAIXINHA** (marcado = escopo; "lote ativo" = só contador). Painel = **espelho ao vivo da pasta configurada** (abre direto, atualiza sozinho via file watcher); **busca no cabeçalho**, **navegação por digitação** (estilo Explorer), **destaque do painel em foco**, **atalhos rápidos**, **"voltar ao topo"**.
+- **Rodapé:** contador de escopo + botão **"Executar alteração"** (laranja; renomeado de "Conferir lote") que abre a **janela de revisão** (contagem real) e só então grava; mostra o motivo quando desabilitado.
+
+**Escopo NOVO além de C1–C8** (acrescentar ao PLAN.md depois do GATE): gaveta retrátil, espelho ao vivo + busca/digitação/foco/voltar-ao-topo, divisória móvel. **Mockup primeiro:** nasce no shell do `painel_final_aprovado.html` (5 telas; descartar 100% do visual de `novo_lote_UX.html`, aproveitar só o fluxo); o redesign **absorve** C1–C8, não os substitui. **Próximo passo:** construir o mockup.
+
 ## 4. Padrões de interface
 - Paleta: **azul = marca**, **laranja `#E85D04` = ação** (CTA/acento). Tokens em `flownc/ui/theme.py`.
 - Cartão de edição: `[NN] resumo … [escopo "N programas ▾"] [Editar][Duplicar][Excluir]`.
@@ -62,4 +75,4 @@ O mockup é o **contrato**. Divergência = dívida de sincronia a quitar. Itens 
 Testes (PowerShell, da raiz): `flownc\.venv\Scripts\python.exe -m pytest flownc/tests/` · `... -m mypy flownc/ --ignore-missing-imports` · `... -m ruff check flownc/`.
 
 ## 10. Índice de docs (detalhe sob demanda — não ler tudo)
-`PLAN.md` (plano vivo) · `docs/CONTEXTO-IA.md` (telas/fluxos v4 detalhados) · `docs/PRD.md` · `docs/DECISOES.md` · `docs/RESPONSIVIDADE.md` · `docs/PALETA_PRECISAO_LARANJA.md` · `openspec/changes/renomear-programa-lote/` (spec da função nova). Marketing/negócio: `docs/MONETIZACAO.md`, `docs/PAGINA-DE-VENDAS.md`.
+`PLAN.md` (plano vivo) · `docs/PROPOSTA-REDESIGN-LOTE.md` (redesign do Lote: análise/decisões/riscos/fidelidade/plano do painel) · `docs/CONTEXTO-IA.md` (telas/fluxos v4 detalhados) · `docs/PRD.md` · `docs/DECISOES.md` · `docs/RESPONSIVIDADE.md` · `docs/PALETA_PRECISAO_LARANJA.md` · `openspec/changes/renomear-programa-lote/` (spec da função nova). Marketing/negócio: `docs/MONETIZACAO.md`, `docs/PAGINA-DE-VENDAS.md`.
