@@ -61,7 +61,7 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 - **Rail:** 5º item "Verificar" + nova view de Verificação.
 - **Códigos:** duas seções (Códigos simples × Blocos, por `tem_bloco`); botão **Editar** por linha (diálogo pré-preenchido); input de código **editável com autocomplete** + ação "Salvar 'XXX' na biblioteca?".
 - **Lote:** remover "Aplicar aos marcados"; acordeão com **nome + Modificado + Tamanho + lixeira (`del`) + divisória 1px**; aviso de edição órfã com **2 botões inline**: "Atribuir marcados" e "Remover edição".
-- **Editor:** **barra única de busca/substituição compacta** (campo + contador `n/N` + setas + "Substituir"/"Substituir todos"); remover "Um a um" (vira modo da barra); "Inserir bloco" em **área separada**; **reservar a área de aviso** (altura estável + wordWrap) → mata I1.
+- **Editor:** **barra única de busca/substituição compacta** (campo + contador `n/N` + setas + "Substituir"/"Substituir todos"); remover "Um a um" (vira modo da barra); "Inserir bloco" em **área separada**; **reservar a área de aviso** (altura estável + wordWrap) → mata I1. **Mover o botão `Salvar` para uma barra própria colada acima da caixa de edição, alinhado à esquerda** (revisa a "Mudança v4/2" do mockup só para o Salvar; `Salvar como…`/↶/↷ seguem no cabeçalho — refino do resto adiado).
 - **Verificação (nova view):** escopo = programas marcados; **chips de códigos a checar** (multi); **relatório código × programa** (presente/ausente/quantidade); export adiado.
 
 ### C.2 — FASE 2: changes OpenSpec (ordem e escopo)
@@ -73,7 +73,7 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 | C4 | `linha-de-programa-unica` | I7 + P4 | sim | extrair componente único de linha (base `program_list_v4._FileRow`) usado na lista, no acordeão e na Verificação; `stat()` por arquivo |
 | C5 | `tela-verificacao` | I9 | sim | nova `ui/screens/verificacao_screen.py` reusando `scan`/`verifier`/`matcher`/`file_handler`; registrar `VERIFICACAO=4` em `rail.py` + `main_window` + spec rail |
 | C6 | `persistir-historico` | P1 | **não** | persistir `_historico_entries` em JSON (padrão `json_store`); carregar no início; **único item sem mockup** |
-| C7 | `editor-busca-substituir` | I11 + I12 + I13 + I1 (+parte I8) | sim (pesado) | redesenho do editor conforme mockup; reproduzir I11/I1 antes; revisar `_MAX_LINES_HIGHLIGHT` e contraste do `OccurrenceHighlighter` |
+| C7 | `editor-busca-substituir` | I11 + I12 + I13 + I1 (+parte I8) | sim (pesado) | redesenho do editor conforme mockup; reproduzir I11/I1 antes; revisar `_MAX_LINES_HIGHLIGHT` e contraste do `OccurrenceHighlighter`; **reposicionar `EdSave` (Salvar) do `head` para barra própria colada acima do `editor`, alinhado à esquerda** |
 | C8 | `conformidade-visual` | I8 | leve | varrer `QPushButton`/`QLabel` divergentes → tokens/`ActionButton`; **depois de C7** |
 
 Ordem: C1 → C2 → C3 → C4 → C5 → C6 → C7 → C8. C6 (sem mockup) pode entrar em qualquer ponto, mas só **após o GATE**.

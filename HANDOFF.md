@@ -1,19 +1,19 @@
-# Handoff — FlowNC — 2026-06-15 (sessão revisão+unificação do plano)
+# Handoff — FlowNC — 2026-06-16 (sessão: ajuste botão Salvar no Editor)
 
-Status: Plano revisado, melhorado e **unificado num único arquivo (`PLAN.md`)**. Pronto para execução. Aguardando início da FASE 1 (mockup).
+Status: Plano único (`PLAN.md`) pronto. Aguardando início da FASE 1 (mockup). Nada de código ainda.
 
 Feito nesta sessão:
-- **Revisei o laudo de auditoria** (13 itens + 5 melhorias) validando cada afirmação contra o código real (`ui/` + `core/`) — confere.
-- **Decisões fechadas com o Mestre:** I9 = 5ª tela no rail ("Verificar"); I2 = bloco→biblioteca + config multi-tipo.
-- **Corrigi inconsistências do laudo** (conflito I9×"4 telas"; prioridade I11 dentro de I12/I13; sequência mockup-primeiro) e adicionei melhorias (agrupar em 8 changes C1–C8; reproduzir I1/I11 antes; componente único de linha; autocomplete+salvar-novo).
-- **Unifiquei tudo no `PLAN.md`** (plano único e canônico). O laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` virou só referência detalhada (banner aponta para o PLAN).
+- **Novo ajuste incorporado ao plano** (não é change isolada): mover o botão **Salvar** do cabeçalho do Editor para uma **barra própria colada acima da caixa de edição, alinhado à esquerda** — resolve "Salvar longe no canto".
+- **Decisão do Mestre:** por ora desce **só o Salvar**; `Salvar como…`/↶/↷ ficam no cabeçalho (área será refinada depois). Revisa em parte a "Mudança v4/2" do mockup.
+- **Registrado no `PLAN.md`** em 2 pontos: C.1/Editor (vai ao mockup na FASE 1) e tabela C7 (codar na FASE 2).
+- Detalhamento de etapas/arquivos salvo no plano: `C:\Users\USUARIO\.claude\plans\preciso-adicionar-um-novo-agile-salamander.md`.
 
-Onde parou: PLAN.md fechado; ainda **nada de código** (regra: mockup primeiro + aprovação antes de executar).
+Onde parou: ajuste só planejado/registrado. Mockup-primeiro: nada no mockup nem no app ainda.
 
-Próximo passo: **FASE 1** — atualizar `mockups/painel_final_aprovado.html` com a lista C.1 do PLAN (rail 5º item, Códigos 2 seções+editar+autocomplete, Lote sem "Aplicar aos marcados"+acordeão completo+aviso órfão com 2 botões, Editor barra única de busca/substituição) → **pausar no GATE** para o Mestre aprovar o mockup.
+Próximo passo: **FASE 1** — atualizar `mockups/painel_final_aprovado.html` com a lista C.1 (incl. Salvar colado acima da caixa: tirar `#edSaveBtn` de `.ed-head-actions`, criar `.ed-savebar` antes de `.ed-wrap`, ajustar nota `nv4` ~820) → pausar no GATE. App (C7) só na FASE 2: `editor_panel.py` (Salvar sai do `head` ~504-508, novo `save_row` antes do `editor` ~575) + `style.qss`.
 
-Blockers: nenhum. I1/I11 só serão reproduzidos no app na FASE 2 (change C7).
+Blockers: nenhum.
 
-Arquivos tocados: `PLAN.md`, `HANDOFF.md`, `docs/CONTEXTO-FLOWNC.md`, `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md`, `LESSONS.md`.
+Arquivos tocados: `PLAN.md`, `HANDOFF.md`, plano em `~/.claude/plans/`.
 
 Retomar com: "continuar"
