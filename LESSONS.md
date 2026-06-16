@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-06-16 (refino/propose) — Proposta vira contrato: passada de consistência + completar lacunas ANTES do mockup
+Ao transformar o doc de proposta do redesign (`PROPOSTA-REDESIGN-LOTE.md`) em contrato, uma revisão dedicada achou contradições internas que passavam batido: **terminologia misturada** ("edição"×"alteração" entre stepper, botões e cartões), um **botão que sobrou** de decisão anterior ("+ Adicionar programa" mantido na regra de cor mesmo após o espelho ao vivo eliminá-lo — confirmado no mockup real, linhas 673/1175), e o **3º passo do stepper divergente** entre o doc ("Conferir") e o CONTEXTO ("Executar").
+- **Regra prática:** antes de um doc virar contrato (mockup/spec), cruzar os rótulos de UI entre todas as seções e contra o CONTEXTO; validar afirmações factuais sobre o mockup no **arquivo real** (grep), não confiar no texto da proposta.
+- **Completar lacunas de UX antes do pixel:** estados de erro (pasta sumiu/sem acesso), efeito do file watcher sobre a seleção já feita (programa marcado que sai = desmarca + avisa), acessibilidade (cor nunca é único sinal) e o gesto exato da barreira de gravação — definir no doc/spec evita retrabalho no contrato. Decisões de **produto** (vocabulário, gesto crítico, escopo de botão) = perguntar ao Mestre com recomendação (4 perguntas, recomendada em 1º); o resto = boas práticas, decidir direto.
+- **Formalizar com OpenSpec:** a FASE 1 (mockup) virou a change `mockup-redesign-lote` cuja **spec é o critério de aceitação do GATE** (16 requisitos testáveis). As specs de comportamento do app ficam para a FASE 2 (C1–C8) — o mockup não muda código, então a change não traz "Modified Capabilities".
+
 ## 2026-06-16 — Redesign de UI: caminhar o painel parte-a-parte e registrar o vocabulário do Mestre
 Refino do redesign da tela Lote. Aprendizados:
 - **Processo que funciona com o Mestre:** descrever o painel **de cima para baixo, parte por parte**, esperando aprovação de cada uma. Ele ajusta **nome e comportamento na hora** — não adianta fechar tudo de uma vez.

@@ -1,8 +1,10 @@
 # Proposta de Redesign — Tela de Lote (FlowNC)
 
-status: análise concluída · aguardando aprovação parte-a-parte do painel · 2026-06-16
+status: análise concluída · refino UX aplicado (4 decisões fechadas) · pronto para virar mockup · 2026-06-16
 documento canônico (fonte única deste ciclo de redesign). O arquivo da área de trabalho
 `FlowNC_Proposta_Redesign_Lote.md` é só o resumo executivo e aponta para cá.
+**Revisão UX 2026-06-16:** terminologia, contradições e lacunas resolvidas — ver **seção 11**
+(camada canônica mais recente; onde conflitar com o texto acima, vale a seção 11).
 
 > Regra do ciclo (inegociável): **MOCKUP PRIMEIRO**. Nenhuma UI vai ao app antes de estar
 > no mockup aprovado `mockups/painel_final_aprovado.html`. Este redesign é a FASE 1 (mockup);
@@ -13,8 +15,8 @@ documento canônico (fonte única deste ciclo de redesign). O arquivo da área d
 ## 1. Diagnóstico — por que redesenhar
 Os operadores se perdem durante o uso: a tela não comunica **o que fazer nem em que ordem**.
 O trabalho real do operador é um fluxo de 7 passos: (1) recebe a demanda, (2) analisa o que mudar,
-(3) configura as edições (trocar código / inserir bloco / renomear), (4) seleciona os programas,
-(5) revisa, (6) executa/publica, (7) repete para outro tipo de edição. A interface precisa
+(3) configura as alterações (trocar código / inserir bloco / renomear / remover código), (4) seleciona os
+programas, (5) revisa, (6) executa/publica, (7) repete para outro tipo de alteração. A interface precisa
 **guiar visualmente** esse fluxo sem travar o operador experiente.
 
 ## 2. Material de origem (o que aproveitar e o que descartar)
@@ -58,8 +60,8 @@ auditor de fidelidade ao PLAN.md). Resumo + o porquê:
 Prioridade ALTA:
 1. **Modelo de seleção único — checkbox OU carrinho, nunca os dois** (ver seção 9). Ter os dois cria duas
    verdades de "o que vai ser editado" — a pior fonte de erro num app que grava sem backup.
-2. **Dizer POR QUE o "Executar alteração" está desabilitado** (sub-texto: "falta marcar 1 programa", "edição 2 sem
-   programas", "nome repetido na edição 3") em vez de botão cinza mudo.
+2. **Dizer POR QUE o "Executar alteração" está desabilitado** (sub-texto: "falta marcar 1 programa", "alteração 2 sem
+   programas", "nome repetido na alteração 3") em vez de botão cinza mudo.
 3. **Barreira consciente antes de gravar**, não só o toast "Desfazer" (que some em segundos): o modal de
    Conferir deve exigir um gesto deliberado antes de Publicar.
 
@@ -70,13 +72,13 @@ Prioridade MÉDIA:
    redimensiona; posição **lembrada** (saveState/restoreState em QSettings). **Substitui** a proporção fixa —
    é a única divisão da tela.
 6. **Lembrar o layout em QSettings** (janela, menu recolhido/expandido, divisor, última aba).
-7. **Atalhos de teclado** (Espaço marca/desmarca, Ctrl+1..5 nas telas, Del remove edição) + equivalente por botão ao duplo-clique.
+7. **Atalhos de teclado** (Espaço marca/desmarca, Ctrl+1..5 nas telas, Del remove alteração) + equivalente por botão ao duplo-clique.
 8. **Plano responsivo explícito para 1280px** antes do GATE (stepper vira faixa fina, densidade compacta, rodapé fixo).
 
 Prioridade BAIXA:
 9. **Affordance visível do duplo-clique** — manter botão "Incluir" e lixeira como caminhos primários; duplo-clique é só atalho.
 10. **Ícones via QPainter (`ui/icons.py`)**, nunca emoji/fonte de ícone (vira quadradinho no Windows sem o glifo).
-11. **Microcopy contextual inline** em vez de tutoriais grandes ("Monte a 1ª edição para liberar o Conferir").
+11. **Microcopy contextual inline** em vez de tutoriais grandes ("Monte a 1ª alteração para liberar o Conferir").
 
 ## 5. Riscos e mitigações
 Severidade ALTA:
@@ -90,7 +92,7 @@ Severidade ALTA:
 
 Severidade MÉDIA:
 - "Aplicar aos marcados" ainda no mockup (linha 783) e pode ser portado por inércia → **remover explicitamente** (C1/I6).
-- Aviso de edição órfã pode regredir para só cor do cartão → exigir **2 botões inline** + bloqueio do CTA (C1/I10).
+- Aviso de alteração órfã pode regredir para só cor do cartão → exigir **2 botões inline** + bloqueio do CTA (C1/I10).
 - Stepper confundido com o menu → diferenciar forte (menu vertical/slate/navegação; stepper horizontal/cinza/progresso).
 - Aba Renomear e suas regras de conflito esquecidas (1 por vez, auto-incremento, nomes repetidos bloqueiam publicação) → mostrar os estados no mockup.
 - 56px só-ícone reduz descoberta com 5 itens → padrão 84px com rótulo.
@@ -117,7 +119,7 @@ Status: **ok** = já contemplado · **ajustar** = precisa de ajuste · **conflit
 | Lista estilo Explorer (Nome/Modificado/Tamanho); "Abrir"→"Editar"; sem Excluir na linha | ok |
 | Remover "Aplicar aos marcados" (C1/I6) | ajustar |
 | Acordeão (nome+Modificado+Tamanho+lixeira+divisória 1px) (C4/I7) | ajustar |
-| Aviso de edição órfã com 2 botões inline + bloqueio do CTA (C1/I10) | ajustar |
+| Aviso de alteração órfã com 2 botões inline + bloqueio do CTA (C1/I10) | ajustar |
 | Conferir = números honestos; CTA "Executar alteração"; modal de publicação + toast desfazer | ok |
 | Escopo = programas MARCADOS (checkbox) — herdado pela tela Verificar | conflito |
 | Códigos: 2 seções (simples×blocos) + Editar por linha + input editável com autocomplete (C2) | ajustar |
@@ -155,18 +157,19 @@ separadas por uma **divisória móvel (splitter)** que o operador **arrasta** pa
    só uma **seta** que abre; aberta, a seta vira e fecha. Aberta mostra as 5 telas (ícone + nome) — Lote ·
    Editor · Códigos · Histórico · **Verificar** — com o item ativo destacado (barra laranja). *Comportamento:*
    clicar numa tela navega; fechada, o conteúdo ocupa a largura toda.
-3. **Stepper (dentro do Lote, abaixo do título, faixa cinza):** 3 passos — Configurar edições →
-   Selecionar programas → Conferir. Reflete o estado, não trava a ordem; nunca laranja.
+3. **Stepper (dentro do Lote, abaixo do título, faixa cinza):** 3 passos — Configurar alterações →
+   Selecionar programas → **Revisar e executar**. Reflete o estado, não trava a ordem; nunca laranja.
 4. **Coluna esquerda — Compositor + Receita do Lote:** cabeçalho da seção "EDITAR LOTE" com os botões
    **"Abrir configuração"** e **"Salvar configuração"** no canto direito (permanecem aqui, junto da seção);
    compositor com **4 abas** (Substituir código / Inserir bloco / Renomear programa / **Remover código** —
-   aba nova, refino do Mestre 2026-06-16; nomes alinhados ao vocabulário já conhecido) + campos da aba +
+   aba nova, refino do Mestre 2026-06-16; nomes alinhados ao vocabulário já conhecido — **Remover código**
+   remove só o código informado, preservando o resto da linha, mesma mecânica do Substituir) + campos da aba +
    botão **"Adicionar alteração"** (renomeado de "Adicionar ao lote"). Os campos de código **aceitam um
    valor digitado fora da biblioteca** (a biblioteca só sugere via autocomplete; não exige cadastro prévio);
    abaixo, a Receita: cartões read-only
    `[NN] resumo · escopo "N programas" · Editar/Duplicar/Excluir`, com acordeão de programas
    (nome/data/tamanho/lixeira). Cartão órfão em âmbar com 2 botões inline (Atribuir marcados / Remover
-   edição) que **bloqueia o "Executar alteração"**.
+   alteração) que **bloqueia o "Executar alteração"**.
 5. **Coluna direita — Programas (espelho ao vivo da pasta configurada):** abre **direto** na pasta já
    configurada (sem "abrir pasta + adicionar"); funciona como **espelho em tempo real** — incluir/remover/
    alterar arquivos na pasta reflete na hora na lista (file watcher). Seleção por **caixinha** (decisão do
@@ -208,8 +211,58 @@ remoções e modificações de arquivos refletem **automaticamente**, mantendo a
 
 ## 10. Regras invioláveis
 - Design system: tema CLARO "Precisão Laranja", IBM Plex Sans/Mono, **azul = marca, laranja #E85D04 = ação**
-  (só no botão "Executar alteração"; exceção azul #2563EB no "+ Adicionar programa").
+  (laranja **exclusivo** do botão "Executar alteração"). O painel de Programas é espelho ao vivo, **sem botão
+  "+ Adicionar"** — removida a antiga exceção azul. Ações secundárias (ex.: "Adicionar alteração") usam estilo
+  neutro/ghost, **nunca laranja**.
 - MOCKUP PRIMEIRO: nada vai ao app sem estar no mockup aprovado.
 - Não regredir os comportamentos globais (gravação atômica sem backup, números honestos só no Conferir,
   borda CNC no matcher, vigia de alteração externa no Editor).
 - O mockup é um **painel real**: sem textos informativos nem números explicativos — só os elementos e o que dá para clicar.
+
+## 11. Refino UX (revisão 2026-06-16) — decisões fechadas e completudes
+Camada canônica mais recente. Onde conflitar com as seções 1–10, **vale esta seção**. Fechou 4 decisões de
+produto (aval do Mestre), completou as lacunas que faltavam e incorporou melhorias de boas práticas de UI/UX.
+
+### 11.1 Decisões fechadas (aval do Mestre)
+1. **Vocabulário único: "alteração"** em toda a UI visível ao operador — *Adicionar alteração*, *Executar
+   alteração*, *Remover alteração*, *alteração órfã*, stepper *Configurar alterações*. "Edição" fica reservado
+   à **tela Editor** e ao termo técnico "edição inline" (que segue **abolido** nos cartões do Lote).
+2. **Painel de Programas sem "+ Adicionar":** o **espelho ao vivo** da pasta é a única fonte de programas.
+   Removido o botão "+ Adicionar" e a antiga exceção de cor azul. Incluir/remover programa é feito **na pasta**
+   (reflete na hora). Não há entrada manual de arquivos avulsos fora da pasta configurada.
+3. **Barreira consciente antes de gravar:** na janela de revisão, o botão de **gravar** fica **separado e
+   destacado**, exigindo um **clique deliberado** depois de o operador ver o impacto real. Sem digitação e sem
+   checkbox — segurança suficiente para um app sem backup, sem travar o uso diário.
+4. **Aba "Remover código":** remove **apenas o código informado** (mecânica de troca-por-vazio), **preservando
+   o resto da linha** (não apaga a linha inteira). Mesma mecânica e mesmos campos do *Substituir código*, só
+   que o "para" é vazio.
+
+### 11.2 Lacunas completadas (boas práticas)
+- **Seleção × espelho ao vivo (crítico — grava sem backup):** se um programa **marcado** for removido/renomeado
+  fora do app, ele é **desmarcado e some** da lista; o contador de escopo cai e um aviso discreto informa
+  ("1 programa marcado saiu da pasta"). Se uma alteração ficar **sem nenhum programa**, vira **órfã** (âmbar) e
+  **bloqueia o Executar**. Arquivo novo na pasta entra **desmarcado**.
+- **Estados do painel de Programas:** (a) pasta **não configurada** → CTA "Escolher pasta"; (b) pasta **vazia**
+  → "Nenhum programa nesta pasta"; (c) pasta **inacessível/removida** (rede caiu) → faixa de erro "Pasta
+  indisponível — verifique a conexão" + botão "Tentar de novo", **sem apagar** a seleção; (d) **muitos
+  arquivos** → "Voltar ao topo" + densidade compacta.
+- **Divisória móvel:** **largura mínima** de cada coluna (nenhuma colapsa a zero); **duplo-clique na divisória
+  reseta** à proporção padrão (esquerda maior). Posição lembrada entre sessões.
+- **Seleção compartilhada Lote↔Verificar:** a marcação é **um único estado compartilhado** — o que está marcado
+  no Lote é o escopo em Verificar; mudar num lugar reflete no outro.
+- **Busca × digitação são distintas:** a **Busca** (campo no cabeçalho) **filtra** a lista; a **digitação**
+  (type-ahead estilo Explorer) **pula** para o arquivo **sem filtrar**. Coexistem.
+- **Critérios de aprovação do mockup (GATE):** as 5 telas navegáveis; Lote com 4 abas, espelho ao vivo
+  simulado, stepper, divisória, cartões + alteração órfã, rodapé com motivo do desabilitado; janela de revisão
+  com a barreira; tudo no design system (tema claro, IBM Plex, laranja só no "Executar alteração"). **Alvo de
+  tela: 1280–1920px** (em 1280 o stepper vira faixa fina, densidade compacta, rodapé fixo).
+
+### 11.3 Melhorias UX incorporadas
+- **Cor nunca é o único sinal (daltônicos):** seleção = **caixinha marcada** (+ barra verde de apoio);
+  alteração órfã = **ícone ⚠ + texto + 2 botões**, não só o âmbar.
+- **Botão desabilitado explica o porquê** em **texto visível ao lado** (não só tooltip): "falta marcar 1
+  programa", "alteração 2 sem programas", "nome repetido na alteração 3".
+- **Gaveta:** a seta usa **ícone reconhecível (menu)** + **tooltip** + atalho **Ctrl+B**; **na 1ª execução
+  abre expandida** (o operador descobre as 5 telas) e depois lembra o último estado.
+- **Teclado:** **foco visível** em todos os controles, **ordem de tabulação** lógica (gaveta → stepper →
+  compositor → programas → rodapé), além dos atalhos já previstos (Espaço, Ctrl+1..5, Del).
