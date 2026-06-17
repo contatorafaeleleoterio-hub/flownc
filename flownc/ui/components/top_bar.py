@@ -36,18 +36,23 @@ class TopBar(QWidget):
 
         # Marca (logo + subtítulo); se o PNG faltar, cai no texto "FlowNC".
         brand = QVBoxLayout()
+        brand.setContentsMargins(0, 0, 0, 0)
         brand.setSpacing(0)
         nome = QLabel("FlowNC")
         nome.setObjectName("TopBrandName")
+        nome.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         logo = QPixmap(str(resource_dir() / "assets" / "logo" / "logo_flownc.png"))
         if not logo.isNull():
             nome.setPixmap(
                 logo.scaledToHeight(22, Qt.TransformationMode.SmoothTransformation)
             )
-        brand.addWidget(nome)
+        brand.addWidget(nome, 0, Qt.AlignmentFlag.AlignLeft)
         sub = QLabel("Editor de Lotes")
         sub.setObjectName("TopBrandSub")
-        brand.addWidget(sub)
+        sub.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        brand.addWidget(sub, 0, Qt.AlignmentFlag.AlignLeft)
+        # Bloco da marca centralizado na vertical do topo, encostado à esquerda.
         lay.addLayout(brand)
+        lay.setAlignment(brand, Qt.AlignmentFlag.AlignVCenter)
 
         lay.addStretch(1)

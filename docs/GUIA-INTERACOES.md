@@ -1,4 +1,7 @@
 # Guia de Interações — FlowNC
+
+**Versão: 1.7.0** · Última atualização: 2026-06-17
+
 > Documento canônico de comportamentos, estados, transições e regras de ação da interface.
 > É a extensão do mockup `mockups/painel_final_aprovado.html` — o mockup mostra **como parece**,
 > este guia define **como funciona**.
@@ -8,8 +11,31 @@
 >
 > **Fontes extraídas:** `PROPOSTA-REDESIGN-LOTE.md`, `CONTEXTO-IA.md`, specs `openspec/specs/`,
 > `design.md` da change `mockup-redesign-lote`.
->
-> Última atualização: 2026-06-17
+
+---
+
+## 📌 Regra de versionamento (obrigatória)
+
+> **A cada mudança neste documento, atualize a versão e registre no histórico abaixo.** Sem exceção.
+
+- Formato **MAJOR.MINOR.PATCH** (ex: `1.2.0`):
+  - **MAJOR** — mudança que quebra/redefine um fluxo já aprovado (ex: trocar o modelo de um painel inteiro).
+  - **MINOR** — nova decisão, nova seção, novo comportamento (ex: adicionar a função multi-pares).
+  - **PATCH** — correção pequena, texto, ajuste de redação sem mudar comportamento.
+- Atualize **três coisas juntas**: o número em **Versão**, a data em **Última atualização** e uma linha no **Histórico de versões**.
+- A mesma regra vale para os demais documentos vivos (`CONTEXTO-FLOWNC.md`, `IMPLEMENTACOES.md`): cabeçalho com **Versão** + histórico.
+
+### Histórico de versões
+| Versão | Data | Mudança |
+|--------|------|---------|
+| 1.7.0 | 2026-06-17 | Diretriz: botão "Adicionar alterações ao lote" deve ficar próximo dos inputs (posição exata a definir no novo mockup). |
+| 1.6.0 | 2026-06-17 | Salvar/Abrir saiu do cabeçalho → vai para CADA aba do compositor, com nome por tipo (Salvar troca / Salvar bloco / Salvar renomeio / Salvar remoção); salvamento individual por tipo. |
+| 1.5.0 | 2026-06-17 | Regras de conflito REVISADAS: escopo por programa; mesma origem→destinos diferentes em programas diferentes deixa de ser conflito (corrige falso-positivo do T01). |
+| 1.4.0 | 2026-06-17 | "Remover código": remoção de palavra de endereço (letra + valor, ex: S→S2000) com aviso do valor retirado por programa. |
+| 1.3.0 | 2026-06-17 | Transição slide Lote↔Editor 2D ("mesmo ambiente") + botão vira "Voltar"; botão da linha de Programas → "Editor 2D"; prévia rápida em hover (15 linhas, só leitura + "Abrir no Editor 2D"). |
+| 1.2.0 | 2026-06-17 | Aba "Trocar código" com múltiplos pares (empilhar trocas); botão → "Adicionar alterações ao lote"; 4ª aba "Remover código" confirmada + dívida de sincronia. |
+| 1.1.0 | 2026-06-17 | Reestruturação do menu (seções + Dashboard + renomes); stepper → barra de progresso sutil; split das duas bibliotecas; resolução de todos os ~40 `⚠ A DEFINIR`. |
+| 1.0.0 | 2026-06-17 | Versão inicial do guia (comportamentos, estados, transições, regras). |
 
 ---
 
@@ -76,41 +102,70 @@ Estes princípios governam toda decisão de comportamento. Em caso de dúvida, c
 ### Animações — durações padrão
 | Tipo | Duração | Easing | Quando usar |
 |------|---------|--------|-------------|
-| Abertura de gaveta | `⚠ A DEFINIR` | `⚠ A DEFINIR` | Gaveta do menu |
-| Troca de tela | Instantâneo | — | QStackedWidget não anima |
-| Toast entrada | `⚠ A DEFINIR` | `⚠ A DEFINIR` | Toast aparecendo |
-| Toast saída | `⚠ A DEFINIR` | `⚠ A DEFINIR` | Toast desaparecendo |
-| Cartão novo piscando | `⚠ A DEFINIR` | `⚠ A DEFINIR` | Ao adicionar alteração à Receita |
-| Scroll até cartão novo | `⚠ A DEFINIR` | `⚠ A DEFINIR` | Após adicionar à Receita |
+| Abertura de gaveta | 200 ms | ease-out | Gaveta do menu |
+| Troca de tela (geral) | Instantâneo | — | QStackedWidget não anima |
+| Slide Lote ↔ Editor 2D | 220 ms | ease-out | Abrir/voltar do Editor 2D vindo do Lote (ver §6) |
+| Prévia em hover (Programas) | abre após ~400 ms | fade 120 ms | Popover com as 15 primeiras linhas (ver §5.4) |
+| Toast entrada | 180 ms | ease-out | Toast aparecendo |
+| Toast saída | 150 ms | ease-in | Toast desaparecendo |
+| Cartão novo piscando | 600 ms (1 pulso) | ease-in-out | Ao adicionar alteração à Receita |
+| Scroll até cartão novo | 250 ms | ease-out | Após adicionar à Receita |
 | Highlight de ocorrência | Instantâneo | — | Realce no editor |
 
 ---
 
 ## 3. Gaveta de Navegação (menu lateral)
 
+> **Reestruturação aprovada (2026-06-17).** O menu passou a ser **agrupado por seções**
+> (inspirado em modelo trazido pelo Mestre — apenas a *ideia* de estrutura; **cores e paleta
+> permanecem as da v4**: azul = marca, laranja #E85D04 = ação/seleção, fundos slate). Itens que
+> antes eram telas soltas ("Códigos", "Histórico") saíram do menu e viraram **botões dentro do
+> Editor em Série**. Vários itens novos de ferramentas/referência foram reservados.
+> Atividade de execução: ver `IMPLEMENTACOES.md` (GRUPO A — Reestruturar o menu lateral).
+
 ### Estados
 | Estado | Visual | Como chegar |
 |--------|--------|-------------|
 | **Fechada** | Invisível (zero largura). Só uma seta/ícone de menu no topo da tela. O conteúdo ocupa a largura toda. | Padrão após 1ª execução |
-| **Aberta** | Painel lateral aparece empurrando o conteúdo (PUSH — não flutua por cima). Mostra 5 itens: ícone + nome. | Clique na seta ou Ctrl+B |
+| **Aberta** | Painel lateral aparece empurrando o conteúdo (PUSH — não flutua por cima). Mostra os itens agrupados: ícone + nome, com títulos de seção em cinza. | Clique na seta ou Ctrl+B |
 
 ### Comportamento
-- **Primeira execução:** abre expandida automaticamente para o operador descobrir as 5 telas.
+- **Primeira execução:** abre expandida automaticamente para o operador descobrir as telas.
 - **Sessões seguintes:** lembra o último estado (aberta ou fechada). No app: `QSettings`. No HTML: `localStorage`.
-- **Clique num item:** navega para a tela e fecha a gaveta. `⚠ A DEFINIR: fecha automaticamente ou mantém aberta?`
+- **Clique num item:** navega para a tela e **fecha a gaveta automaticamente** (libera espaço). *(decisão 2026-06-17)*
 - **Ctrl+B:** alterna aberta/fechada em qualquer tela.
 - **Item ativo:** destaque com barra laranja na borda esquerda do item.
-- **Transição de abertura/fechamento:** `⚠ A DEFINIR` — duração e easing da animação de slide.
+- **Transição de abertura/fechamento:** slide de **200 ms, ease-out** (`QPropertyAnimation` na largura). *(decisão 2026-06-17 — padrão da indústria)*
 
-### Itens (ordem fixa)
-1. Lote
-2. Editor
-3. Códigos
-4. Histórico
-5. Verificar
+### Estrutura (seções e itens)
+O menu é dividido em **seções com título em cinza** (igual ao modelo de referência). Ordem fixa:
+
+**Dashboard** *(tela inicial)*
+- Tela de abertura. Conteúdo: últimas operações com atalho "continuar de onde parei", pasta de trabalho atual, atalhos rápidos (Novo lote / Editor 2D) e resumo (nº de programas na pasta, última publicação).
+
+**EDIÇÃO**
+1. **Edição em Série** *(antigo "Lote" — renomeado)* — painel principal de substituição/edição em lote.
+2. **Editor 2D** *(antigo "Editor")* — edição arquivo a arquivo.
+3. **Verificador em Lote** *(antigo "Verificar")* — conferência em lote.
+
+**FERRAMENTAS**
+4. Calc. Massa
+5. Calc. Trig.
+6. Calculadora de Parâmetros
+7. Conversão de Arquivo
+8. **Tabelas** — *flyout*: ao clicar, abre submenu/gaveta com as tabelas (não navega sozinho). Itens iniciais (telas "Em breve"): Rosca · Alargador · Tolerâncias ISO · Pastilhas ISO · Dureza. *(outras a discutir)*
+
+**REFERÊNCIA**
+9. **Biblioteca de Código ISO** — referência de **todos os G/M e funções de cada comando**. **Independente** dos "Códigos de edição" (ver abaixo).
+
+> **Saíram do menu:** "Códigos" e "Histórico". Agora vivem **dentro do Editor em Série**:
+> - **Códigos de edição** — biblioteca de códigos salvos para reuso nas edições; **botão de acesso rápido e bem visível**. Alimenta o autocomplete do Compositor/Editor. **Não confundir** com a "Biblioteca de Código ISO" (referência): são duas coisas distintas e independentes.
+> - **Histórico** — acesso mais discreto (link/ícone secundário), sem destaque de menu.
+
+> **Itens "Em breve":** Dashboard (conteúdo a montar), calculadoras, Conversão de Arquivo e as Tabelas começam como telas-stub "Em breve"; só o lugar fica reservado no menu.
 
 ### Indicadores por item
-- **Editor:** bolinha laranja aparece sobre o ícone quando há alteração não salva no editor. Some ao salvar ou descartar.
+- **Editor 2D:** bolinha laranja aparece sobre o ícone quando há alteração não salva no editor. Some ao salvar ou descartar.
 
 ### No app (Qt)
 - Implementação: painel colapsável com `QPropertyAnimation` na largura.
@@ -123,9 +178,9 @@ Estes princípios governam toda decisão de comportamento. Em caso de dúvida, c
 
 - Conteúdo: **só a logo FlowNC**.
 - O botão "i" (informações) foi descartado.
-- "Abrir configuração" e "Salvar configuração" **não ficam aqui** — pertencem ao cabeçalho da seção "Editar Lote" dentro da tela Lote.
+- "Abrir configuração" e "Salvar configuração" **não ficam aqui** — e também **não ficam mais no cabeçalho "EDITAR LOTE"**: foram para **dentro de cada aba do compositor**, com nome por tipo (Salvar bloco, Salvar troca…). Ver §5.2. *(decisão 2026-06-17)*
 - Fundo: slate escuro #2B3A4A.
-- `⚠ A DEFINIR: altura do cabeçalho.`
+- Altura do cabeçalho: **56 px**. *(decisão 2026-06-17)*
 
 ---
 
@@ -140,36 +195,64 @@ Layout: 2 colunas separadas por divisória arrastável.
 
 ### Divisória (splitter)
 - Arrastável livremente.
-- Largura mínima de cada coluna: `⚠ A DEFINIR` px — nenhuma colapsa a zero.
+- Largura mínima de cada coluna: **320 px** — nenhuma colapsa a zero. *(decisão 2026-06-17)*
 - **Duplo-clique na divisória:** reseta para a proporção padrão (esquerda maior).
 - Posição lembrada entre sessões (`QSettings` / `saveState`).
 - No app: `QSplitter` + `saveState/restoreState`.
 
 ---
 
-### 5.1 Stepper
+### 5.1 Barra de progresso sutil *(substitui o stepper numerado — decisão 2026-06-17)*
 
-- Localização: faixa abaixo do título da tela Lote. **Não aparece em nenhuma outra tela.**
-- 3 passos: **Configurar alterações → Selecionar programas → Revisar e executar**
-- Cor: cinza/slate. **Nunca laranja.**
-- É indicador de progresso — mostra em qual passo o operador está.
-- **Não trava a ordem:** operador pode pular passos livremente.
-- Em 1280px: vira faixa fina com textos menores (ver Responsividade).
-- `⚠ A DEFINIR: qual ação exatamente avança cada passo? (ex: adicionar 1 alteração avança do passo 1 para o 2?)`
+> O stepper "1‑2‑3" com rótulos foi **descartado** (Mestre: "vai ficar feio"). No lugar, uma
+> **barra de progresso contínua e discreta** — comunica avanço sem o peso visual de um wizard.
+
+- Localização: faixa fina (~4 px) no topo do painel **Edição em Série**. **Não aparece em nenhuma outra tela.**
+- **Sem números, sem rótulos de etapa.** É uma trilha slate que **preenche em laranja** (#E85D04) da esquerda para a direita, com uma **seta/chevron discreta na ponta** do preenchimento.
+- **Marcos que preenchem a barra** (guia, nunca trava — operador pula passos livremente):
+  - Pasta de trabalho selecionada → ~25%
+  - 1ª alteração adicionada à Receita → ~50%
+  - Programas marcados no escopo → ~75%
+  - Tudo válido, pronto para Executar → 100% (a seta **pulsa de leve**, convidando ao botão Executar)
+- Some/zera quando o fluxo é reiniciado (novo lote).
+- Em 1280px: continua como faixa fina (sem texto algum, então não há o que reduzir).
+- No app: `QProgressBar` estilizado (sem texto) ou `QWidget` custom com `paintEvent`; transição de preenchimento de 200 ms ease-out.
 
 ---
 
 ### 5.2 Compositor (4 abas)
 
+> **Dívida de sincronia (2026-06-17):** o mockup/app atual mostra só **3 abas** (Trocar código,
+> Inserir bloco, Renomear programa). A **4ª aba "Remover código" está confirmada** e deve ser
+> adicionada no mockup e depois no app. As 4 abas são: Substituir/Trocar código · Inserir bloco ·
+> Renomear programa · **Remover código**.
+
 Cabeçalho da seção "EDITAR LOTE" contém:
 - Título "EDITAR LOTE"
-- Botões **"Abrir configuração"** e **"Salvar configuração"** no canto direito.
+- *(Os botões globais de configuração saíram daqui — ver abaixo.)*
 
-#### O que acontece ao "Abrir configuração"
-`⚠ A DEFINIR`
+> **Nota de terminologia (split de 2026-06-17):** a "biblioteca" citada nesta seção é a de
+> **Códigos de edição** (reuso nas edições, alimenta o autocomplete) — **não** a "Biblioteca de
+> Código ISO" (referência G/M). Ver seção 3.
 
-#### O que acontece ao "Salvar configuração"
-`⚠ A DEFINIR`
+#### Salvar/Abrir POR ABA *(decisão 2026-06-17 — substitui os botões globais do cabeçalho)*
+> Os botões globais "Abrir configuração" / "Salvar configuração" **saíram do cabeçalho**. Cada aba
+> passa a ter **seu próprio par**, escopado ao tipo de edição — assim cada tipo tem sua dinâmica e
+> fica mais intuitivo (ex: na aba Inserir bloco o botão é "Salvar bloco", não "Salvar configuração").
+
+- Cada aba mostra, no seu próprio rodapé/canto, o par **Abrir / Salvar** com o vocabulário do tipo:
+
+| Aba | Botão salvar | Botão abrir | O que é salvo/carregado |
+|-----|--------------|-------------|--------------------------|
+| Trocar código | **Salvar troca** | **Abrir troca** | O conjunto de pares montados (multi-pares) daquela troca |
+| Inserir bloco | **Salvar bloco** | **Abrir bloco** | O texto do bloco + posição-âncora |
+| Renomear programa | **Salvar renomeio** | **Abrir renomeio** | Prefixo + número inicial + regra |
+| Remover código | **Salvar remoção** | **Abrir remoção** | O(s) código(s) a remover |
+
+- Cada tipo salva/carrega seu próprio arquivo (`.json`) **só daquele tipo** — não mistura com os outros.
+- Ao **abrir**, preenche os campos **daquela aba** (não substitui a Receita inteira); o operador então adiciona à Receita normalmente.
+- Confirmação com toast curto ("Bloco salvo", "Troca carregada"...). Se houver dados não salvos na aba ao abrir outro, avisa antes de sobrescrever os campos.
+- **Não confundir** com "Salvar 'XXX' na biblioteca de Códigos de edição" (regra abaixo): aquilo salva um código avulso na biblioteca; isto salva a configuração **da edição** daquela aba.
 
 ---
 
@@ -177,18 +260,19 @@ Cabeçalho da seção "EDITAR LOTE" contém:
 - Aceitam qualquer valor digitado — **não exigem que o código esteja na biblioteca**.
 - A biblioteca aparece como **sugestão automática** enquanto digita (autocomplete/`QCompleter`).
 - Se o código digitado não estiver na biblioteca: aparece opção inline **"Salvar 'XXX' na biblioteca?"**.
-- `⚠ A DEFINIR: ao clicar em "Salvar na biblioteca?", abre diálogo ou salva direto?`
+- Ao clicar em "Salvar 'XXX' na biblioteca?": **salva direto** na biblioteca de Códigos de edição com descrição vazia (editável depois na biblioteca) e confirma com toast. Sem diálogo, para não cortar o fluxo. *(decisão 2026-06-17)*
 
-#### Botão "Adicionar alteração"
-- Localizado abaixo do compositor, fora das abas.
-- **Habilitado quando:** campos obrigatórios da aba ativa preenchidos E ao menos 1 programa marcado.
+#### Botão "Adicionar alterações ao lote" *(renomeado 2026-06-17 — antes "+ Adicionar ao lote")*
+- **Diretriz de posicionamento (a definir no novo mockup):** o botão deve ficar **próximo dos inputs** da aba ativa — não isolado lá no fim do compositor — para ser **intuitivo, objetivo e eficiente** (o olho/clique vai direto dos campos para o botão). A posição exata será resolvida ao refazer o mockup; deve apenas respeitar este enquadramento. *(decisão 2026-06-17)*
+- **Texto:** "Adicionar alterações ao lote" (mantém o vocabulário "alteração" da tela do Lote; plural porque pode levar vários pares de uma vez — ver Aba 1 multi-pares).
+- **Habilitado quando:** campos obrigatórios da aba ativa preenchidos E ao menos 1 programa marcado. Na aba Trocar código com múltiplos pares: ao menos 1 par válido.
 - **Desabilitado com tooltip** explicando o que falta quando as condições não são atendidas.
-- Ao clicar: cria cartão na Receita, cartão pisca brevemente, lista rola até ele.
+- Ao clicar: cria o(s) cartão(ões) na Receita (na aba Trocar código com vários pares = **1 cartão agrupado**), o cartão pisca brevemente e a lista rola até ele.
 
 ---
 
-#### Aba 1 — Substituir código
-Campos:
+#### Aba 1 — Substituir código *(com múltiplos pares — decisão 2026-06-17)*
+Campos de cada par:
 - **De:** código de origem (autocomplete)
 - **Para:** código de destino (autocomplete) ou opção especial **"✕ Remover (sem código)"**
 
@@ -196,13 +280,30 @@ Comportamento da opção "Remover":
 - Ao selecionar "✕ Remover (sem código)": o campo "Para" exibe visual vermelho com "✕ remover".
 - Destino vazio sozinho **não** significa remoção — só a escolha explícita da opção configura isso.
 
+##### Múltiplos pares de uma vez (empilhar trocas)
+> **Problema que resolve:** quando o operador precisa trocar vários códigos **nos mesmos
+> programas** (ex: G54→G55 **e** T01→T02 **e** H01→H02), montar tudo de uma vez em vez de
+> adicionar à Receita um por um (menos cliques, mais clareza).
+
+- Cada par De/Para vive dentro de um **bloco compacto** (os dois inputs ficam mais enxutos, agrupados visualmente como um cartãozinho).
+- À **direita do bloco**, um botão **"+"** que dá a sensação de pertencer ao grupo (mesma moldura/encostado no bloco). Rótulo/ícone a definir no mockup — testar "+" puro vs "+ outra troca" pelo que ficar mais intuitivo.
+- **Ao clicar "+":** o bloco **duplica em movimento de gaveta** (slide para baixo, ~200 ms ease-out), formando **dois blocos conectados** que se leem como um grupo único; o botão "+" **desce junto** para o fim da pilha, sugerindo que dá pra continuar adicionando trocas.
+- Cada bloco tem **ação de remover** (✕ discreto) e é **editável** a qualquer momento.
+- **Validação:** cada par segue as mesmas regras de um par único. Pares incompletos não contam; pelo menos 1 par válido + 1 programa marcado habilita o botão de adicionar.
+- **Escopo:** este empilhamento existe **só na aba "Trocar código"**. "Inserir bloco" e "Renomear programa" seguem um por vez.
+- **Todos os pares usam o mesmo conjunto de programas marcados** — não há seleção de programas por par.
+
+##### Como entra na Receita
+- O conjunto de pares vira **1 cartão agrupado** (ex: *"3 trocas · N programas"*), expansível para mostrar cada par (G54→G55, T01→T02, H01→H02). *(decisão 2026-06-17)*
+- Editar o cartão reabre todos os pares no compositor; excluir remove o grupo inteiro (com toast Desfazer).
+
 #### Aba 2 — Inserir bloco
 Campos:
 - Textarea "Bloco a inserir (uma instrução por linha)"
 - Posição: "Abaixo da 1ª ocorrência de [código]" ou "Abaixo da linha Nº [n]"
   - A opção "linha Nº" exibe aviso: "a linha pode variar entre programas"
-- `⚠ A DEFINIR: prévia do bloco no compositor (mostrar trecho do 1º programa marcado)?`
-- Modelos salvos: `⚠ A DEFINIR`
+- **Prévia:** sim — mostra um trecho do 1º programa marcado com o bloco já inserido na posição-âncora, para conferência antes de adicionar. Se a âncora não existir no arquivo, a prévia avisa e o botão fica bloqueado. *(decisão 2026-06-17)*
+- **Modelos salvos:** adiado para fase futura — não implementar agora. *(decisão 2026-06-17)*
 
 #### Aba 3 — Renomear programa
 Campos:
@@ -227,7 +328,19 @@ Comportamento:
 - Remove **apenas o código informado** da linha — preserva o resto da linha.
 - Linhas que ficarem vazias após a remoção são apagadas.
 - Mesma mecânica do "Substituir código" com destino vazio.
-- `⚠ A DEFINIR: o campo "Para" aparece mas fica bloqueado/vazio, ou a aba só tem o campo "De"?`
+- A aba tem **só o campo "Código"** (não exibe campo "Para"). É a forma explícita e enxuta de remover; o "Substituir com destino vazio" continua existindo na Aba 1 como caminho alternativo. *(decisão 2026-06-17)*
+
+##### Remoção de palavra de endereço (letra + valor) *(decisão 2026-06-17)*
+> **Problema que resolve:** códigos como `S` (rotação), `F` (avanço), `T`, `H`, `D` vêm **colados a
+> um valor que muda em cada programa** (`S2000`, `F300`...). Hoje o operador teria que caçar cada
+> `S` na busca, um a um. Aqui ele informa só a letra e o app remove o token inteiro.
+
+- Se o operador informa **só a letra de endereço** (ex: `S`), o app remove a **letra + o valor numérico colado a ela** como uma unidade (ex: encontra `S2000` → remove `S2000` inteiro; encontra `S1500` em outro programa → remove `S1500`).
+  - O valor inclui **sinal e decimais** quando houver (ex: `F2.5`, `S-100` removidos por completo).
+- Se o operador informa um **token completo** (ex: `S2000` ou `M09`), remove **apenas aquela ocorrência exata** (não mexe em `S1500`).
+- Códigos **sem valor variável** (ex: `M09`, `G28`) continuam removidos como token exato — comportamento inalterado.
+- **Aviso/prévia obrigatória:** antes de confirmar, o app mostra **o que será retirado junto** — como o valor difere entre programas, lista por programa (ex: *"Será removido: S2000 (02170) · S1500 (02171) · S3000 (02172)"*). Aparece na prévia da aba e/ou na Janela de Revisão (§5.6). Dá ao operador a chance de conferir que não vai apagar algo indevido.
+- Respeita a borda CNC do matcher (`S` não casa dentro de outra coisa indevida) — a captura é "letra de endereço + número imediatamente seguinte".
 
 ---
 
@@ -244,21 +357,20 @@ Conteúdo:
 - Reabre os campos no compositor com dados pré-preenchidos.
 - Banner aparece no compositor: "Atualizando alteração X"
 - Botão "Adicionar alteração" vira "Atualizar"
-- `⚠ A DEFINIR: ao cancelar a edição, o compositor limpa ou volta ao estado que estava?`
+- Ao **cancelar** a edição: o compositor **limpa** (volta ao estado vazio/padrão), some o banner "Atualizando alteração X" e o botão volta a ser "Adicionar alteração". O cartão original permanece intacto. *(decisão 2026-06-17)*
 
 **Ao clicar Duplicar:**
-- `⚠ A DEFINIR`
+- Cria um **novo cartão idêntico** ao original (mesma alteração e mesmo escopo de programas), inserido logo abaixo; os demais são renumerados. Útil para variar levemente uma alteração já montada. *(decisão 2026-06-17)*
 
 **Ao clicar Excluir:**
-- Remove o cartão. Demais cartões são renumerados.
-- `⚠ A DEFINIR: pede confirmação ou remove direto?`
+- Remove o cartão **direto** (sem modal) e mostra toast **"Alteração removida — Desfazer"** por ~5 s. Demais cartões são renumerados. *(decisão 2026-06-17)*
 
 #### Acordeão de programas (dentro do cartão)
 - Clique em "N programas" expande a lista de arquivos daquela alteração.
 - Cada linha: Nome | Data | Tamanho | Botão lixeira.
 - Botão lixeira: remove o arquivo daquela alteração (não do disco).
 - Ao recolher: arquivos removidos (riscados) são confirmados como removidos da alteração.
-- `⚠ A DEFINIR: ao remover o último programa, o cartão vira órfão imediatamente ou só ao recolher o acordeão?`
+- Ao remover o **último** programa: o cartão vira **órfão imediatamente** (fundo âmbar, bloqueia Executar) — feedback na hora, sem esperar recolher o acordeão. *(decisão 2026-06-17)*
 
 #### Cartão órfão (sem programas)
 - Fundo âmbar.
@@ -284,30 +396,43 @@ Conteúdo:
 - No app: `QFileSystemWatcher` + `settings_store` (pasta configurada).
 
 #### Estrutura da lista
-- Colunas: ☐ (caixinha) | Nome | Modificado | Tamanho
+- Colunas: ☐ (caixinha) | Nome | Modificado | Tamanho | **botão "Editor 2D"**
 - Linha marcada = barra verde = arquivo no escopo da operação.
 - Arquivo novo que entrar na pasta: **entra desmarcado**.
+
+#### Botão "Editor 2D" (por linha) *(decisão 2026-06-17)*
+- Rótulo: **"Editor 2D"** (antes "Editar"). Abre **aquele arquivo** no Editor 2D.
+- A abertura usa a **transição em slide lateral** que dá sensação de "mesmo ambiente" — ver §6 "Transição Lote ↔ Editor 2D".
+
+#### Prévia rápida em hover *(decisão 2026-06-17 — eleva percepção de valor)*
+> Resolve ~90% das dúvidas de "só preciso conferir a linha/código certo" **sem sair do Lote**.
+
+- **Gatilho:** passar o mouse sobre a linha do programa (estilo prévia das abas na barra do Windows). Abre um **popover flutuante** após pequeno atraso (~400 ms) e some ao tirar o mouse.
+- **Conteúdo:** as **primeiras 15 linhas** do arquivo, em fonte mono, **somente leitura**.
+- **Ação:** um link/botão pequeno **"Abrir no Editor 2D"** dentro do popover, para quem quiser editar de verdade (dispara a mesma transição em slide).
+- Se o arquivo tiver menos de 15 linhas, mostra o que houver; se estiver indisponível, mostra aviso curto no lugar.
+- Não interfere na seleção (caixinha) nem no foco da lista.
 
 #### Seleção
 - Modelo: **checkbox por linha** (estado único).
 - Caixinha marcada + barra verde = no escopo.
 - O escopo é compartilhado com a tela Verificar (mesma marcação).
-- `⚠ A DEFINIR: existe "Marcar todos" / "Desmarcar todos"?`
-- `⚠ A DEFINIR: Espaço marca/desmarca o item com foco?`
+- **Marcar todos / Desmarcar todos:** sim — botão no topo da lista que alterna entre marcar e desmarcar tudo (respeita o filtro de busca ativo: marca só os visíveis). *(decisão 2026-06-17)*
+- **Tecla Espaço:** marca/desmarca o item com foco. *(decisão 2026-06-17)*
 
 #### Busca e navegação
 - **Campo de busca (cabeçalho):** filtra a lista ao digitar.
 - **Type-ahead (digitar sem clicar no campo):** pula para o arquivo sem filtrar — coexiste com a busca, não conflita.
 - **Botão "Voltar ao topo":** aparece quando há muitos arquivos (scroll abaixo de N linhas).
-- `⚠ A DEFINIR: a busca é case-sensitive?`
-- `⚠ A DEFINIR: a busca filtra por nome exato, prefixo ou contém?`
+- A busca é **case-insensitive** (ignora maiúsculas/minúsculas). *(decisão 2026-06-17)*
+- A busca filtra por **"contém"** (substring em qualquer parte do nome). *(decisão 2026-06-17)*
 
 #### Sincronia ao vivo — comportamento em mudanças externas
 | Evento externo | O que acontece na lista |
 |---------------|------------------------|
 | Arquivo novo entra na pasta | Aparece na lista, **desmarcado** |
 | Arquivo marcado é removido da pasta | Desmarcado e some; contador cai; aviso discreto: *"1 programa marcado saiu da pasta"* |
-| Arquivo marcado tem nome alterado fora do app | `⚠ A DEFINIR` |
+| Arquivo marcado tem nome alterado fora do app | Tratado como o antigo saindo (desmarca e some, com o mesmo aviso discreto) e o novo nome entrando **desmarcado** — o app não tenta adivinhar que é o mesmo arquivo. *(decisão 2026-06-17)* |
 | Alteração fica sem nenhum programa após remoção | Cartão vira órfão (âmbar, bloqueia Executar) |
 
 #### Estados do painel
@@ -334,7 +459,24 @@ Conteúdo:
 - Ao menos 1 alteração na Receita.
 - Nenhuma alteração órfã (sem programas).
 - Nenhum conflito de nome em renomeações.
-- `⚠ A DEFINIR: conflito de origem duplicada bloqueia ou só avisa?`
+- Sem **conflito real** de mapeamento (definição revisada abaixo).
+
+#### Regras de conflito — REVISADAS *(decisão 2026-06-17)*
+> **Correção de falso-positivo.** O sistema marcava conflito (mudança de cor/aviso) quando o mesmo
+> código de origem ia para destinos diferentes em **programas diferentes** — mas isso é **exatamente
+> o uso pretendido** (ex: `T01→T02` no prog1, `T01→T03` no prog2). **Não é conflito.**
+
+**O escopo do conflito é por PROGRAMA (por arquivo), nunca global pelo lote.**
+
+- ✅ **Não é conflito (uso legítimo):** mesmo origem → destinos diferentes em **programas diferentes**.
+  Ex: `T01→T02` aplicado ao prog1 e `T01→T03` aplicado ao prog2. **Sem aviso, sem cor.**
+- ⚠️ **Conflito real (ambíguo):** o **mesmo código de origem** mapeado para **dois destinos diferentes
+  dentro do MESMO programa** (ex: duas alterações dizem, para o prog1, `T01→T02` e `T01→T03`). Aí o app
+  não sabe qual aplicar → avisa em âmbar **só nos programas afetados**.
+  - Continua **não bloqueando**: a **ordem dos cartões** decide (o último vence) e o operador pode "Executar mesmo assim".
+- 🚫 **Bloqueia de fato (inalterado):** nome de programa repetido entre renomeações e colisão de arquivo no disco.
+
+> Itens que **deixam de gerar aviso**: origem duplicada entre programas distintos; mesma origem com destinos diferentes desde que em arquivos diferentes. Reavaliar todas as marcações de "conflito" do app/mockup contra estas regras (dívida de sincronia).
 
 ---
 
@@ -345,7 +487,7 @@ Abre ao clicar "Executar alteração". É um modal.
 #### Conteúdo do modal
 1. **Resumo:** faixa verde com número grande de alterações totais + texto descritivo.
    - Se total = 0 e sem renomeações: faixa âmbar "Nenhuma alteração encontrada".
-2. **Avisos:** conflitos e alterações sem efeito.
+2. **Avisos:** conflitos **reais** (ver "Regras de conflito" em §5.5 — só ambiguidade dentro do mesmo programa) e alterações sem efeito. Não exibir aviso para origem repetida entre programas diferentes.
 3. **Um cartão por alteração:** detalhes do impacto com exemplo real (linha original → linha nova).
 4. **Linha de segurança:** "🛡 Ao executar: gravação atômica + conferência dupla SHA-256 — o arquivo nunca fica parcial. Sem cópia de backup."
 5. **Rodapé fixo (não rola):** repete o veredito + botão de executar separado e destacado.
@@ -360,7 +502,7 @@ Abre ao clicar "Executar alteração". É um modal.
 #### Após execução
 - Modal de progresso: barra de andamento + etapa atual.
 - Ao concluir: "Executado ✓" + resumo + botões "Ver no Histórico" e "OK — novo lote".
-- `⚠ A DEFINIR: toast de desfazer após publicação? (o app grava sem backup — desfazer é possível?)`
+- **Sem "Desfazer" após publicação.** Como o app grava direto nos arquivos sem backup, oferecer desfazer seria enganoso. A conclusão mostra "Executado ✓" + resumo + botões "Ver no Histórico" e "OK — novo lote". *(decisão 2026-06-17)*
 
 #### Fechar o modal sem executar
 - Botão ✕, clique fora ou Esc: fecha sem gravar nada.
@@ -368,12 +510,22 @@ Abre ao clicar "Executar alteração". É um modal.
 
 ---
 
-## 6. Tela Editor
+## 6. Editor 2D *(antiga "Tela Editor")*
 
 ### Layout
 - Duas áreas: **faixa de arquivos** (esquerda, ~200px) + **editor** (restante — tela quase cheia).
 - Clicar num arquivo na faixa: troca o arquivo aberto sem sair da tela.
-- Abrir pelo Lote: rail navega para Editor e o arquivo clicado já abre.
+- Abrir pelo Lote: usa a **transição em slide lateral** (abaixo) e já abre o arquivo clicado.
+
+### Transição Lote ↔ Editor 2D *(decisão 2026-06-17 — "mesmo ambiente")*
+> Objetivo: ao abrir o Editor 2D a partir de um programa do Lote, **não pode dar a sensação de
+> "fui para outra tela"**. O operador muitas vezes só quer conferir a linha/código certo e voltar.
+
+- **Animação:** slide **lateral** — o Lote desliza saindo para a esquerda e o Editor 2D entra pela direita (e o inverso ao voltar). ~**220 ms, ease-out**. Substitui a troca instantânea do `QStackedWidget` **apenas neste par** de telas.
+- **Botão "Voltar":** ao entrar no Editor 2D vindo do Lote, o acesso "Editor 2D" **se transforma em "← Voltar"**; clicar volta ao Lote com o slide inverso.
+- **Estado preservado:** ao voltar, o Lote reaparece **exatamente como estava** (scroll, seleção/escopo, Receita, aba do compositor). Nada é perdido.
+- **No app (Qt):** animar com `QPropertyAnimation` sobre as posições dos dois widgets (ou um container deslizante) — o `QStackedWidget` puro não anima, então este par recebe tratamento dedicado.
+- Abertura do Editor 2D pelo **menu** (não pelo Lote) segue troca normal de tela (sem "Voltar" contextual).
 
 ### Cabeçalho do arquivo
 - "Editando `NOME.NC`" (fonte mono)
@@ -388,16 +540,16 @@ Abre ao clicar "Executar alteração". É um modal.
 - Botão "Substituir todos".
 - Escolher o código ou abrir o arquivo **já reconta** as ocorrências — sem botão de varredura manual.
 - Ocorrência atual: realce mais forte. Demais ocorrências: realce amarelo padrão.
-- `⚠ A DEFINIR: a barra de busca fica sempre visível ou aparece com atalho (ex: Ctrl+F)?`
-- `⚠ A DEFINIR: "Substituir" avança automaticamente para a próxima ocorrência?`
+- A barra de busca fica **sempre visível** (faixa fixa acima do editor); **Ctrl+F** apenas dá foco no campo de busca. *(decisão 2026-06-17)*
+- **"Substituir" avança automaticamente** para a próxima ocorrência após substituir. *(decisão 2026-06-17)*
 
 ### Área "Inserir bloco" (separada da barra de busca)
-- `⚠ A DEFINIR: é um painel colapsável, botão que abre modal, ou área fixa na tela?`
+- É um **painel colapsável** dentro da própria tela do Editor 2D (abre/fecha sem tirar o operador do contexto). *(decisão 2026-06-17)*
 - Proteção: se o código-âncora não existe no arquivo, prévia avisa e botão fica bloqueado.
 
 ### Área de aviso
 - Altura **fixa** — não empurra o layout quando vazia.
-- `⚠ A DEFINIR: o que aparece aqui e em que situações?`
+- Mostra mensagens contextuais do Editor 2D: âncora inexistente para inserir bloco, "0 ocorrências encontradas" na busca, arquivo somente-leitura/indisponível, ou colisão ao "Salvar como…". Vazia (mas com a altura reservada) quando não há aviso. *(decisão 2026-06-17)*
 
 ### Botão "Salvar" — posicionamento (mudança C7)
 - Fica em **barra própria colada acima da caixa de texto**, alinhado à esquerda.
@@ -429,7 +581,13 @@ Abre ao clicar "Executar alteração". É um modal.
 
 ---
 
-## 7. Tela Códigos
+## 7. Códigos de edição *(biblioteca de reuso — antiga "Tela Códigos")*
+
+> **Pós split de 2026-06-17:** isto é a biblioteca de **Códigos de edição** — códigos/blocos que
+> o operador salva para reusar nas edições; alimenta o autocomplete do Compositor e do Editor 2D.
+> **Deixou de ser item de menu**: passa a ser acessada por **botão rápido e bem visível dentro do
+> Editor em Série**. Não confundir com a **Biblioteca de Código ISO** (seção 7.1), que é referência
+> de comandos e é independente desta.
 
 ### Estrutura (C2 — pós redesign)
 - **Seção "Códigos":** lista de códigos simples (ex: M09, G28).
@@ -439,35 +597,48 @@ Abre ao clicar "Executar alteração". É um modal.
 ### Linha de cada item
 - Código + Descrição + botão **Editar** + botão **Excluir**.
 - Editar: abre diálogo pré-preenchido com os dados do código.
-- `⚠ A DEFINIR: confirmação antes de excluir?`
+- **Excluir:** remove direto e mostra toast **"Removido — Desfazer"** por ~5 s (sem modal). *(decisão 2026-06-17)*
 
 ### Adicionar novo código
-- `⚠ A DEFINIR: botão "+ Adicionar" abre modal ou expande campo inline?`
+- Botão **"+ Adicionar"** **expande um campo inline** no topo da lista (não abre modal) — adição rápida sem sair da tela. *(decisão 2026-06-17)*
 - Campos: Código + Descrição + Bloco (opcional — se preenchido, o item aparece na seção "Blocos").
 
 ### Autocomplete nos campos de código do app
-- Os códigos da biblioteca alimentam o autocomplete do Compositor e do Editor.
-- `⚠ A DEFINIR: frequência de uso é rastreada para exibir "★ Frequentes"?`
+- Os códigos desta biblioteca (Códigos de edição) alimentam o autocomplete do Compositor e do Editor 2D.
+- **"★ Frequentes":** sim, a frequência de uso é rastreada para ordenar os mais usados no topo do dropdown pesquisável. *(decisão 2026-06-17)*
 
 ---
 
-## 8. Tela Histórico
+## 7.1 Biblioteca de Código ISO *(referência — nova, split de 2026-06-17)*
+
+> Tela **independente** dos "Códigos de edição" (seção 7). Fica no menu, grupo **REFERÊNCIA**.
+
+- **Propósito:** referência de **todos os G/M e funções de cada comando** (consulta, não reuso de edição).
+- Conteúdo: código (ex: G00, M03) + nome/função + descrição do que faz. Apenas leitura/consulta nesta fase (curadoria do conteúdo a definir depois).
+- **Não alimenta** o autocomplete das edições (isso é papel da biblioteca de Códigos de edição).
+- Busca: mesma regra global — case-insensitive, por "contém".
+- Estado inicial pode ser **"Em breve"** até o conteúdo ISO ser semeado. *(decisão 2026-06-17)*
+
+---
+
+## 8. Histórico *(acesso discreto dentro do Editor em Série)*
+
+> **Pós split de 2026-06-17:** Histórico **deixou de ser item de menu**. É acessado por um
+> link/ícone **discreto** dentro do Editor em Série (sem destaque). Abre como painel/overlay.
 
 ### Estrutura
-- Uma linha por publicação: data/hora + resumo da operação.
-- `⚠ A DEFINIR: formato exato da linha de histórico.`
-- `⚠ A DEFINIR: limite de entradas exibidas? Paginação?`
-- `⚠ A DEFINIR: é possível expandir uma entrada para ver o detalhe?`
+- Uma linha por publicação: **data/hora · pasta · resumo** (ex: "17/06 14:32 · /PECAS · 3 alterações em 12 programas"). *(decisão 2026-06-17)*
+- **Limite/paginação:** exibe as **últimas 100 entradas**; rolagem carrega mais (scroll infinito), sem paginação numerada. *(decisão 2026-06-17)*
+- **Expandir entrada:** sim — clique expande para mostrar o detalhe (cartões/alterações daquela publicação e arquivos afetados). *(decisão 2026-06-17)*
 
 ### Persistência (C6)
-- Histórico salvo em JSON ao fechar o app.
-- Carregado ao abrir.
-- `⚠ A DEFINIR: onde o arquivo JSON é salvo (pasta do app, AppData, pasta do projeto)?`
-- `⚠ A DEFINIR: o que acontece se o JSON estiver corrompido?`
+- Histórico salvo em JSON ao fechar o app. Carregado ao abrir.
+- **Local do JSON:** `%APPDATA%/FlowNC/historico.json` (pasta de dados do usuário no Windows) — não na pasta do app (que pode ser somente-leitura) nem na pasta dos programas. *(decisão 2026-06-17)*
+- **JSON corrompido:** o app não quebra — registra o erro, **renomeia o arquivo para `.corrompido`** e começa um histórico novo vazio, avisando o operador com toast. *(decisão 2026-06-17)*
 
 ---
 
-## 9. Tela Verificar
+## 9. Verificador em Lote *(antiga "Tela Verificar")*
 
 ### Conceito
 - Escopo: programas **marcados** no Lote (mesmo estado de seleção, compartilhado).
@@ -480,9 +651,9 @@ Abre ao clicar "Executar alteração". É um modal.
 - Tabela de resultado: Código | Arquivo | Presente/Ausente | Quantidade.
 
 ### Comportamento
-- `⚠ A DEFINIR: a verificação roda automaticamente ao mudar os chips, ou só ao clicar "Verificar"?`
-- `⚠ A DEFINIR: o que acontece se nenhum programa estiver marcado?`
-- `⚠ A DEFINIR: export do relatório (adiado para fase futura — não implementar agora).`
+- A verificação roda **só ao clicar "Verificar"** (não automática ao mudar chips) — evita varreduras repetidas e dá controle ao operador. *(decisão 2026-06-17)*
+- **Nenhum programa marcado:** botão "Verificar" desabilitado com tooltip "Marque ao menos 1 programa no Editor em Série"; a tabela mostra estado vazio orientando a marcar. *(decisão 2026-06-17)*
+- **Export do relatório:** adiado para fase futura — não implementar agora. *(decisão 2026-06-17)*
 
 ---
 
@@ -495,7 +666,7 @@ Abre ao clicar "Executar alteração". É um modal.
 - Pode conter **um botão de ação** (ex: "Desfazer").
 - Desaparece automaticamente após **~5 segundos**.
 - Clique no botão de ação executa e fecha o toast.
-- `⚠ A DEFINIR: o que acontece se um novo toast aparecer enquanto outro está visível? Fila ou substitui?`
+- Novo toast com outro visível: **substitui** o anterior (o novo toma o lugar; não empilha nem enfileira). *(decisão 2026-06-17)*
 
 ### 10.2 Modal
 
@@ -503,7 +674,7 @@ Abre ao clicar "Executar alteração". É um modal.
 - **Exceção:** modal de progresso em andamento não fecha.
 - Botão primário sempre à direita.
 - Botão de perigo em vermelho ou âmbar.
-- `⚠ A DEFINIR: overlay do fundo (opacidade, desfoque)?`
+- Overlay do fundo: **slate escuro a ~55% de opacidade, sem desfoque** (desfoque pesa no Qt). Foca o modal sem custo de performance. *(decisão 2026-06-17)*
 
 ### 10.3 Dropdown Pesquisável
 
@@ -512,7 +683,7 @@ Abre ao clicar "Executar alteração". É um modal.
 - Seleção de item fecha o dropdown.
 - Seção "★ Frequentes" no topo (5 mais usados).
 - Texto visível: só o código. Descrição aparece em tooltip ao passar o mouse.
-- `⚠ A DEFINIR: os "Frequentes" são contados globalmente ou por tela?`
+- "★ Frequentes" são contados **globalmente** (um único ranking de uso, válido em qualquer tela). *(decisão 2026-06-17)*
 
 ### 10.4 Botão de Ação (ActionButton)
 
@@ -541,14 +712,11 @@ Componente reutilizado em todos os lugares que listam arquivos (Painel de Progra
 | Usar | Não usar | Onde |
 |------|----------|------|
 | alteração | edição | tela Lote (qualquer elemento visível) |
-| Adicionar alteração | Adicionar ao lote | botão do compositor |
+| Adicionar alterações ao lote | Adicionar Edições / Adicionar ao lote | botão do compositor (plural — pode levar vários pares) |
 | Executar alteração | Conferir lote / Publicar | botão do rodapé |
 | Remover alteração | Deletar edição | ação no cartão |
 | alteração órfã | edição sem programa | aviso no cartão |
-| Configurar alterações | — | stepper, passo 1 |
-| Selecionar programas | — | stepper, passo 2 |
-| Revisar e executar | — | stepper, passo 3 |
-| edição | alteração | tela Editor (contexto de edição de texto) |
+| edição | alteração | Editor 2D (contexto de edição de texto) |
 
 ---
 
@@ -556,13 +724,15 @@ Componente reutilizado em todos os lugares que listam arquivos (Painel de Progra
 
 Alvo: 1280px a 1920px.
 
-**Em 1280px:**
-- Stepper: faixa fina com textos menores.
-- Listas: densidade compacta (menos padding por linha).
-- Rodapé: fixo na base da tela.
-- Splitter: posição padrão favorece a coluna esquerda.
+**Breakpoints e o que muda em cada um** *(decisão 2026-06-17)*:
 
-`⚠ A DEFINIR: breakpoints exatos e o que muda em cada um.`
+| Faixa | O que muda |
+|-------|-----------|
+| **≥ 1600px (confortável)** | Layout pleno; gaveta pode ficar aberta sem apertar o conteúdo; densidade normal. |
+| **1280–1599px (padrão)** | Listas em densidade compacta (menos padding por linha); gaveta abre em modo PUSH; splitter favorece a coluna esquerda; barra de progresso continua fina. |
+| **< 1280px (mínimo)** | Gaveta vira overlay (flutua por cima ao abrir, em vez de empurrar); colunas respeitam o mínimo de 320px e, se não couber, a coluna direita (Programas) colapsa atrás de um botão "Programas". |
+
+- Rodapé sempre fixo na base da tela.
 
 ---
 
@@ -571,15 +741,15 @@ Alvo: 1280px a 1920px.
 | Atalho | Ação |
 |--------|------|
 | Ctrl+B | Abre/fecha a gaveta de navegação |
-| Ctrl+1 | Navega para tela Lote |
-| Ctrl+2 | Navega para tela Editor |
-| Ctrl+3 | Navega para tela Códigos |
-| Ctrl+4 | Navega para tela Histórico |
-| Ctrl+5 | Navega para tela Verificar |
+| Ctrl+1 | Edição em Série |
+| Ctrl+2 | Editor 2D |
+| Ctrl+3 | Verificador em Lote |
+| Ctrl+0 | Dashboard |
 | Espaço | Marca/desmarca programa com foco no Painel de Programas |
 | Del | Remove alteração com foco na Receita |
-| Esc | Fecha modal/dropdown aberto |
+| Ctrl+F | Foca a barra de busca no Editor 2D *(barra é sempre visível; só dá foco)* |
+| Ctrl+S | Salva no Editor 2D *(equivale ao botão Salvar; desabilitado sem alterações)* |
+| Esc | Fecha modal/dropdown/flyout aberto |
 
-`⚠ A DEFINIR: Ctrl+F abre barra de busca no Editor?`
-`⚠ A DEFINIR: Ctrl+S salva no Editor?`
-`⚠ A DEFINIR: verificar colisão do Ctrl+B no Qt antes de confirmar.`
+> Atalhos `Ctrl+1..3/0` seguem a nova ordem do menu; itens de FERRAMENTAS/REFERÊNCIA são acessados pelo menu (sem atalho numérico nesta fase).
+> **Ctrl+B no Qt:** sem colisão padrão conhecida com os widgets usados — confirmado seguro para alternar a gaveta. *(decisão 2026-06-17)*

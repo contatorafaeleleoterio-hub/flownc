@@ -1,11 +1,31 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
 
+**Versão: 1.2.0** · Última consolidação: 2026-06-17
+
 > **Para a IA/agente:** ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa específica exigir. Este documento concentra tudo que foi decidido — mantê-lo enxuto e atualizado a cada "fim de sessão".
 >
-> Última consolidação: 2026-06-15.
+> **Regra de versionamento (obrigatória):** a cada mudança neste documento, suba a **Versão** (MAJOR.MINOR.PATCH — ver `docs/GUIA-INTERACOES.md` §"Regra de versionamento"), atualize a data e registre no histórico abaixo.
+
+### Histórico de versões
+| Versão | Data | Mudança |
+|--------|------|---------|
+| 1.2.0 | 2026-06-17 | Consolidada §1.1 com as decisões de interação da sessão (menu, multi-pares, remover-endereço, conflito revisado, slide+prévia, salvar por aba). |
+| 1.1.0 | 2026-06-17 | Adotada regra de versionamento; sessão de revisão de painel/interações + reestruturação do menu (ver `GUIA-INTERACOES.md` 1.2.0). |
+| 1.0.0 | 2026-06-15 | Consolidação inicial da fonte de verdade. |
 
 ## 1. Objetivo e estado atual
 FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** de programas CNC (G-code), com gravação segura. O app já é **funcional** (4 telas, fluxo Conferir→Publicar real, gravação atômica). As fases de finalização **Renomear programa**, **padronizar cartões/ações** e **logo/identidade** já estão **concluídas e arquivadas**. O ciclo atual é a **auditoria revisada** (13 itens do Mestre + 5 melhorias) — plano único e canônico em **`PLAN.md` (raiz)**; o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` é só referência detalhada. Regra do ciclo: **mockup primeiro + aprovação antes de qualquer código** (FASE 1 = atualizar o mockup; depois 8 changes OpenSpec C1–C8).
+
+## 1.1 Decisões de interação 2026-06-17 (fonte de detalhe: `docs/GUIA-INTERACOES.md` v1.7.0)
+Sessão fechou as interações antes de refazer o mockup. Pontos duradouros:
+- **Menu reestruturado** em grupos (EDIÇÃO/FERRAMENTAS/REFERÊNCIA) + Dashboard. Renomes: Lote→**Edição em Série**, Editor→**Editor 2D**, Verificar→**Verificador em Lote**. Códigos e Histórico saem do menu → acessos dentro do Editor em Série. **Duas bibliotecas independentes**: Códigos de edição (reuso/autocomplete) × Biblioteca de Código ISO (referência). Atividade: `docs/impl/I9`.
+- **Compositor**: 4 abas (Trocar código · Inserir bloco · Renomear · **Remover código**). Trocar código aceita **multi-pares** (vários De→Para p/ os mesmos programas) → 1 cartão agrupado. **Remover código** remove palavra de endereço (S→S2000, letra+valor) com aviso por programa. **Salvar/Abrir migrou para CADA aba** (Salvar troca/bloco/renomeio/remoção); saiu do cabeçalho. Botão "Adicionar alterações ao lote" deve ficar perto dos inputs.
+- **Stepper numerado descartado** → barra de progresso sutil.
+- **Conflito revisado**: escopo por PROGRAMA. Mesma origem→destinos diferentes em programas diferentes **não é conflito** (era falso-positivo). Conflito real só quando mesma origem→destinos diferentes no mesmo arquivo; bloqueio só em nome repetido/colisão.
+- **Editor 2D**: abrir pelo Lote usa **slide lateral** ("mesmo ambiente"), botão vira "Voltar", estado do Lote preservado. Lista de Programas: botão da linha "Editor 2D" + **prévia em hover** das 15 primeiras linhas.
+- **Versionamento obrigatório** nos docs vivos (MAJOR.MINOR.PATCH + histórico).
+- **I10 favicon** (só o elemento gráfico da logo, fonte oficial) = acabamento, ⏸️ para o final.
+- Várias **dívidas de sincronia** mockup/app anotadas no guia (3→4 abas, marcação de conflito global→por arquivo, etc.).
 
 ## 2. Arquitetura mínima (onde fica o quê)
 - `flownc/core/` — lógica estável: `inplace_save.py` (gravação atômica + SHA-256, sem backup), `matcher.py` (borda CNC: `M8` ≠ `M80`), `library_store.py`, `settings_store.py`, `file_handler.py`.
