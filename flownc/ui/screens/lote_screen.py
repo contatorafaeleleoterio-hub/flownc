@@ -11,7 +11,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QIcon
+
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -29,8 +29,9 @@ from PySide6.QtWidgets import (
 from core import config_store
 from ui import theme
 from ui.icons import icon_pixmap
-from ui.components.compositor_v4 import CompositorV4, Edicao, LibDropdown
+from ui.components.compositor_v4 import CompositorV4, Edicao
 from ui.components.program_list_v4 import ProgramListV4
+from ui.components import ActionButton
 
 
 def _repolish(w: QWidget) -> None:
@@ -84,17 +85,14 @@ class _CtaButton(QFrame):
 class _EdicaoCard(QFrame):
     """Cartão numerado de uma edição do lote.
 
-    Troca (`swap`): origem e destino são dropdowns editáveis inline; emite
-    `origem_alterada`/`destino_alterada`. Bloco (`ins`): resumo textual + ✎ que
-    volta ao compositor. Os dois mostram **"N programas"** (abre o popup com
-    desfazer, emite `programas_alterados`), ⧉ duplicar e ✕ excluir.
+    Resumo textual read-only para todos os tipos (Swap, Block, Rename).
+    Mostra **"N programas"** (abre o popup com desfazer, emite `programas_alterados`),
+    botões de ação padronizados ActionButton (Editar, Duplicar, Excluir).
     """
 
     editar = Signal()
     duplicar = Signal()
     excluir = Signal()
-    origem_alterada = Signal(str)
-    destino_alterada = Signal(str, bool)  # (codigo, remover)
     programas_alterados = Signal(tuple)   # programas restantes
     expandido_alterado = Signal(bool)     # acordeão abriu/fechou
 
@@ -112,9 +110,9 @@ class _EdicaoCard(QFrame):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._ed = ed
         is_rename = ed.tipo == "rename"
-        # Renomear sempre carrega 1 programa (o alvo); não usa o estado "sem programas".
         sem_prog = len(ed.programas) == 0 and not is_rename
         self.setProperty("warn", conflito or sem_prog)
+        self.setProperty("editing", False)
         self._riscados: set[int] = set()
         self._prog_labels: list[QLabel] = []
         self._expanded = False
@@ -125,48 +123,26 @@ class _EdicaoCard(QFrame):
 
         linha = QHBoxLayout()
         linha.setSpacing(8)
+        
         idx = QLabel(f"{indice + 1:02d}")
         idx.setObjectName("RIdx")
         linha.addWidget(idx)
 
-        if ed.tipo == "swap":
-            self.drop_o = LibDropdown(big=False)
-            self.drop_o.setFixedWidth(128)
-            if biblioteca is not None:
-                self.drop_o.set_biblioteca(biblioteca, frequentes)
-            self.drop_o.set_value(ed.origem)
-            self.drop_o.alterado.connect(
-                lambda: self.origem_alterada.emit(self.drop_o.value()))
-            linha.addWidget(self.drop_o)
-            seta = QLabel("→")
-            seta.setObjectName("RArrow")
-            linha.addWidget(seta)
-            self.drop_d = LibDropdown(big=False, com_remover=True)
-            self.drop_d.setFixedWidth(128)
-            if biblioteca is not None:
-                self.drop_d.set_biblioteca(biblioteca, frequentes)
-            self.drop_d.set_value(ed.destino, remover=ed.remover)
-            self.drop_d.alterado.connect(
-                lambda: self.destino_alterada.emit(
-                    self.drop_d.value(), self.drop_d.is_remove()))
-            linha.addWidget(self.drop_d)
-            linha.addStretch(1)
-        else:
-            formula = QLabel(self._formula(ed))
-            formula.setObjectName("RFormula")
-            formula.setTextFormat(Qt.TextFormat.RichText)
-            linha.addWidget(formula, stretch=1)
-            btn_ed = QPushButton()
-            btn_ed.setObjectName("RcAct")
-            btn_ed.setIcon(QIcon(icon_pixmap("pencil", 16, theme.COLOR_TEXT_SECONDARY)))
-            btn_ed.setFixedSize(32, 32)
-            btn_ed.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn_ed.setToolTip("Editar (volta ao compositor)")
-            btn_ed.clicked.connect(self.editar.emit)
-            linha.addWidget(btn_ed)
+        # Fórmula read-only
+        formula = QLabel(self._formula(ed))
+        formula.setObjectName("RFormula")
+        formula.setTextFormat(Qt.TextFormat.RichText)
+        linha.addWidget(formula)
 
-        # "N programas ▾" — expande/recolhe a lista de programas dentro do cartão.
-        # Renomear é 1 programa fixo (sem escopo) e não oferece esse seletor.
+        # Tag "editando..."
+        self._lbl_editing = QLabel("editando…")
+        self._lbl_editing.setObjectName("RcEditing")
+        self._lbl_editing.setVisible(False)
+        linha.addWidget(self._lbl_editing)
+
+        linha.addStretch(1)
+
+        # "N programas ▾"
         if not is_rename:
             self._btn_prog = QPushButton()
             self._btn_prog.setObjectName("RcProg")
@@ -176,23 +152,20 @@ class _EdicaoCard(QFrame):
             self._btn_prog.clicked.connect(self._toggle_prog)
             linha.addWidget(self._btn_prog)
 
-            # Duplicar (ícone) — renomear não duplica (geraria nome igual).
-            btn_dup = QPushButton()
-            btn_dup.setObjectName("RcAct")
-            btn_dup.setIcon(QIcon(icon_pixmap("copy", 16, theme.COLOR_TEXT_SECONDARY)))
-            btn_dup.setFixedSize(32, 32)
-            btn_dup.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn_dup.setToolTip("Duplicar")
-            btn_dup.clicked.connect(self.duplicar.emit)
-            linha.addWidget(btn_dup)
-        # excluir ("×" latin-1, presente em qualquer fonte).
-        btn_x = QPushButton("×")
-        btn_x.setObjectName("RcActDel")
-        btn_x.setFixedSize(32, 32)
-        btn_x.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn_x.setToolTip("Remover do lote")
-        btn_x.clicked.connect(self.excluir.emit)
-        linha.addWidget(btn_x)
+        # Grupo de ações padronizado (ActionButton)
+        self.btn_edit = ActionButton("edit", "Editar")
+        self.btn_edit.clicked.connect(self.editar.emit)
+        linha.addWidget(self.btn_edit)
+
+        if not is_rename:
+            self.btn_dup = ActionButton("dup", "Duplicar")
+            self.btn_dup.clicked.connect(self.duplicar.emit)
+            linha.addWidget(self.btn_dup)
+
+        self.btn_del = ActionButton("del", "Excluir")
+        self.btn_del.clicked.connect(self.excluir.emit)
+        linha.addWidget(self.btn_del)
+
         lay.addLayout(linha)
 
         if sem_prog:
@@ -211,13 +184,16 @@ class _EdicaoCard(QFrame):
             aviso.setTextFormat(Qt.TextFormat.RichText)
             lay.addWidget(aviso)
 
-        # Área expansível (acordeão): a lista de programas desta edição, em
-        # largura total, oculta por padrão. Renomear não tem escopo (1 programa).
         if not is_rename:
             self._prog_expand = self._build_prog_expand()
             self._prog_expand.setVisible(False)
             lay.addWidget(self._prog_expand)
             self._sync_btn_prog()
+
+    def set_editing(self, active: bool) -> None:
+        self.setProperty("editing", active)
+        self._lbl_editing.setVisible(active)
+        _repolish(self)
 
     def _build_prog_expand(self) -> QWidget:
         host = QFrame()
@@ -349,6 +325,7 @@ class LoteScreen(QWidget):
         self._frequentes: list[str] | None = None
         self._config_nome: str = "sem configuração"
         self._expandido_idx: int | None = None  # cartão com acordeão aberto
+        self._editing_idx: int | None = None  # cartão sob edição ativa
 
         lay = QHBoxLayout(self)
         lay.setContentsMargins(16, 16, 16, 16)
@@ -407,6 +384,23 @@ class LoteScreen(QWidget):
         self._btn_salvar.clicked.connect(self._on_salvar_config)
         phead.addWidget(self._btn_salvar)
         rlay.addLayout(phead)
+
+        # Banner de edição
+        self.edit_banner = QFrame()
+        self.edit_banner.setObjectName("CompEditBanner")
+        self.edit_banner.setVisible(False)
+        eb_lay = QHBoxLayout(self.edit_banner)
+        eb_lay.setContentsMargins(12, 8, 12, 8)
+        self.edit_banner_label = QLabel("Editando edição 01")
+        self.edit_banner_label.setObjectName("CebTxt")
+        eb_lay.addWidget(self.edit_banner_label)
+        eb_lay.addStretch(1)
+        self.btn_cancel_edit = QPushButton("Cancelar")
+        self.btn_cancel_edit.setObjectName("GhostBtnV4")
+        self.btn_cancel_edit.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_cancel_edit.clicked.connect(self._on_cancelar_edicao)
+        eb_lay.addWidget(self.btn_cancel_edit)
+        rlay.addWidget(self.edit_banner)
 
         # Compositor com abas
         self.compositor = CompositorV4()
@@ -603,28 +597,53 @@ class LoteScreen(QWidget):
         return contagem
 
     def _on_adicionar(self, ed: Edicao) -> None:
-        self._edicoes.append(ed)
-        # Renomear é 1 por vez: limpa a seleção única para preparar a próxima.
-        if ed.tipo == "rename":
+        if self._editing_idx is not None:
+            self._edicoes[self._editing_idx] = ed
+            self._editing_idx = None
+            self.edit_banner.setVisible(False)
             self.program_list.desmarcar_todos()
-        self._render_lote(flash=True)
+            self._render_lote()
+        else:
+            self._edicoes.append(ed)
+            # Renomear é 1 por vez: limpa a seleção única para preparar a próxima.
+            if ed.tipo == "rename":
+                self.program_list.desmarcar_todos()
+            self._render_lote(flash=True)
 
     def _on_excluir(self, i: int) -> None:
         del self._edicoes[i]
+        if self._editing_idx is not None:
+            if i == self._editing_idx:
+                self._on_cancelar_edicao()
+            elif i < self._editing_idx:
+                self._editing_idx -= 1
         self._render_lote()
 
     def _on_duplicar(self, i: int) -> None:
         self._edicoes.insert(i + 1, self._edicoes[i].duplicada())
+        if self._editing_idx is not None:
+            if i <= self._editing_idx:
+                self._editing_idx += 1
         self._render_lote()
 
     def _on_editar(self, i: int) -> None:
-        ed = self._edicoes.pop(i)
-        self._render_lote()
-        # Renomear: remarca o programa alvo ANTES de carregar o nome (o
-        # set_marcados dispara _rn_sync, que sobrescreveria o campo de nome).
+        self._editing_idx = i
+        ed = self._edicoes[i]
+        self.compositor.carregar_edicao(ed, como_edicao=True)
         if ed.tipo == "rename" and ed.programas:
             self.program_list.marcar_apenas(Path(ed.programas[0]))
-        self.compositor.carregar_edicao(ed)
+        else:
+            self.program_list.set_marcados(ed.programas)
+        self.edit_banner_label.setText(f"Editando edição {i + 1:02d}")
+        self.edit_banner.setVisible(True)
+        self._render_lote()
+
+    def _on_cancelar_edicao(self) -> None:
+        self._editing_idx = None
+        self.compositor.clear()
+        self.edit_banner.setVisible(False)
+        self.program_list.desmarcar_todos()
+        self._render_lote()
 
     def _on_origem(self, i: int, code: str) -> None:
         if 0 <= i < len(self._edicoes) and self._edicoes[i].origem != code:
@@ -662,12 +681,10 @@ class LoteScreen(QWidget):
                 conflito = ed.tipo == "swap" and origem.get(ed.origem, 0) > 1
             card = _EdicaoCard(
                 i, ed, conflito, self._biblioteca, self._frequentes)
+            card.set_editing(i == self._editing_idx)
             card.editar.connect(lambda i=i: self._on_editar(i))
             card.duplicar.connect(lambda i=i: self._on_duplicar(i))
             card.excluir.connect(lambda i=i: self._on_excluir(i))
-            card.origem_alterada.connect(lambda code, i=i: self._on_origem(i, code))
-            card.destino_alterada.connect(
-                lambda code, rem, i=i: self._on_destino(i, code, rem))
             card.programas_alterados.connect(
                 lambda progs, i=i: self._on_programas(i, progs))
             card.expandido_alterado.connect(

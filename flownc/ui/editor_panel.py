@@ -208,6 +208,12 @@ class CodeEditor(QPlainTextEdit):
         cr = self.contentsRect()
         self._lna.setGeometry(QRect(cr.left(), cr.top(), self.line_number_area_width(), cr.height()))
 
+    def showEvent(self, event) -> None:  # noqa: N802 (override Qt)
+        super().showEvent(event)
+        self._update_width()
+        cr = self.contentsRect()
+        self._lna.setGeometry(QRect(cr.left(), cr.top(), self.line_number_area_width(), cr.height()))
+
     def line_number_area_paint_event(self, event) -> None:
         painter = QPainter(self._lna)
         painter.fillRect(event.rect(), QColor("#EEF1F4"))
@@ -427,6 +433,8 @@ class EditorPanel(QWidget):
     closeRequested = Signal()
     saved = Signal(str)  # emite o conteúdo ANTERIOR ao save (para o toast "Desfazer")
 
+    editor: "CodeEditor"  # criado em __init__; anotado aqui p/ os lambdas que o referenciam antes
+
     def __init__(
         self,
         library: list[CodeEntry],
@@ -464,18 +472,39 @@ class EditorPanel(QWidget):
 
         self.lbl_file = QLabel("(nenhum arquivo)")
         self.lbl_file.setObjectName("EdFileName")
-        head.addWidget(self.lbl_file, stretch=1)
+        head.addWidget(self.lbl_file)
+
+        self.lbl_dirty = QLabel("● alterações não salvas")
+        self.lbl_dirty.setObjectName("EdDirtyTag")
+        self.lbl_dirty.setVisible(False)
+        head.addWidget(self.lbl_dirty)
 
         warn = QLabel("salva direto, sem cópia — sobrescreve o original")
         warn.setObjectName("EdNoBackup")
-        head.addWidget(warn)
+        head.addWidget(warn, stretch=1)
+
+        self.btn_undo = QPushButton("↶")
+        self.btn_undo.setToolTip("Desfazer (Ctrl+Z)")
+        self.btn_undo.setObjectName("EdUndo")
+        self.btn_undo.setEnabled(False)
+        self.btn_undo.clicked.connect(lambda: self.editor.undo())
+        head.addWidget(self.btn_undo)
+
+        self.btn_redo = QPushButton("↷")
+        self.btn_redo.setToolTip("Refazer (Ctrl+Y)")
+        self.btn_redo.setObjectName("EdRedo")
+        self.btn_redo.setEnabled(False)
+        self.btn_redo.clicked.connect(lambda: self.editor.redo())
+        head.addWidget(self.btn_redo)
 
         self.btn_save_as = QPushButton("Salvar como…")
+        self.btn_save_as.setObjectName("EdSaveAs")
         self.btn_save_as.setEnabled(False)
         self.btn_save_as.clicked.connect(self._on_save_as)
         head.addWidget(self.btn_save_as)
 
         self.btn_save = QPushButton("Salvar")
+        self.btn_save.setObjectName("EdSave")
         self.btn_save.setEnabled(False)
         self.btn_save.clicked.connect(self._on_save)
         head.addWidget(self.btn_save)
@@ -543,6 +572,8 @@ class EditorPanel(QWidget):
 
         self.editor = CodeEditor()
         self.editor.textChanged.connect(self._on_text_changed)
+        self.editor.undoAvailable.connect(self.btn_undo.setEnabled)
+        self.editor.redoAvailable.connect(self.btn_redo.setEnabled)
         root.addWidget(self.editor, stretch=1)
 
         # highlighter de ocorrencias
@@ -593,6 +624,9 @@ class EditorPanel(QWidget):
         self.editor.blockSignals(True)
         self.editor.setPlainText(self._baseline)
         self.editor.blockSignals(False)
+        self.editor.moveCursor(QTextCursor.MoveOperation.Start)
+        self.editor.horizontalScrollBar().setValue(0)
+        self.editor.verticalScrollBar().setValue(0)
         self.btn_save_as.setEnabled(True)
         self._reset_scan()
         self._update_dirty()
@@ -603,6 +637,7 @@ class EditorPanel(QWidget):
     def _update_dirty(self) -> None:
         dirty = self.tem_alteracao()
         self.btn_save.setEnabled(dirty)
+        self.lbl_dirty.setVisible(dirty)
         self.dirtyChanged.emit(dirty)
 
     def _on_text_changed(self) -> None:

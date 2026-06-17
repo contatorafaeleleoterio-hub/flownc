@@ -72,7 +72,6 @@ class _FileRow(QFrame):
 
     toggled = Signal()
     abrir = Signal()
-    remover = Signal()
 
     def __init__(self, path: Path, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -109,27 +108,17 @@ class _FileRow(QFrame):
         for lbl in (self._chk, self._name, self._mod, self._size):
             lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
 
-        self._btn_abrir = QPushButton("Abrir")
+        self._btn_abrir = QPushButton("Editar")
         self._btn_abrir.setObjectName("RowEditBtn")
         self._btn_abrir.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_abrir.setToolTip("Abrir este programa no Editor")
+        self._btn_abrir.setToolTip("Editar este programa no Editor")
         self._btn_abrir.clicked.connect(self.abrir.emit)
-
-        # "×" (sinal de multiplicação latin-1): existe em qualquer fonte — o
-        # "✕" (U+2715) vira quadradinho quando a fonte empacotada não o tem.
-        self._btn_x = QPushButton("×")
-        self._btn_x.setObjectName("RowFileX")
-        self._btn_x.setFixedSize(32, 32)
-        self._btn_x.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_x.setToolTip("Remover da lista (não apaga o arquivo)")
-        self._btn_x.clicked.connect(self.remover.emit)
 
         lay.addWidget(self._chk)
         lay.addWidget(self._name, stretch=1)
         lay.addWidget(self._mod)
         lay.addWidget(self._size)
         lay.addWidget(self._btn_abrir)
-        lay.addWidget(self._btn_x)
 
     @property
     def path(self) -> Path:
@@ -322,6 +311,14 @@ class ProgramListV4(QWidget):
         self._update_chip()
         self.selecao_alterada.emit()
 
+    def set_marcados(self, paths: list[str] | tuple[str, ...]) -> None:
+        """Marca somente os programas que constam na lista dada."""
+        alvos = {str(Path(p).resolve()) for p in paths}
+        for row in self._rows:
+            row.set_marcado(str(row.path.resolve()) in alvos)
+        self._update_chip()
+        self.selecao_alterada.emit()
+
     def atualizar_lista(self) -> None:
         """Relê os arquivos do disco (data/tamanho) e descarta os apagados.
 
@@ -347,20 +344,12 @@ class ProgramListV4(QWidget):
             row = _FileRow(path)
             row.toggled.connect(lambda r=row: self._on_row_toggled(r))
             row.abrir.connect(lambda r=row: self.abrir_arquivo.emit(str(r.path)))
-            row.remover.connect(lambda r=row: self._on_row_removida(r))
             self._list_lay.insertWidget(self._list_lay.count() - 1, row)
             self._rows.append(row)
 
     def _on_row_toggled(self, row: _FileRow) -> None:
         row.set_marcado(not row.marcado)
         self._update_chip()
-        self.selecao_alterada.emit()
-
-    def _on_row_removida(self, row: _FileRow) -> None:
-        self._paths = [p for p in self._paths if p is not row.path]
-        self._rebuild_rows()
-        self._refresh()
-        self.programas_alterados.emit()
         self.selecao_alterada.emit()
 
     def _toggle_all(self) -> None:

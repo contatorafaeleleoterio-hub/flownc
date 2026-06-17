@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 
 import app_paths
 from core.library_store import CodeEntry, LibraryError, save_library
+from ui.components import ActionButton
 
 TAG_BLOCO = "bloco"
 
@@ -208,11 +209,7 @@ class CodigosScreen(QWidget):
             tag.setObjectName("LibBlk")
             tag.setToolTip(entry.replace)
             lay.addWidget(tag)
-        btn = QPushButton("×")
-        btn.setObjectName("RowFileX")
-        btn.setFixedSize(28, 28)
-        btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn.setToolTip("Remover da biblioteca")
+        btn = ActionButton("del", "Excluir")
         btn.clicked.connect(lambda _=False, e=entry: self._on_remover(e))
         lay.addWidget(btn)
         return row

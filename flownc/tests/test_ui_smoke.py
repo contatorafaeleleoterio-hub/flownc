@@ -405,14 +405,24 @@ def test_lote_card_remover_programa_via_popup(app: QApplication) -> None:
     assert lote._cards[0]._btn_prog.text() == "1 programa  ▾"
 
 
-def test_lote_card_origem_inline_atualiza_edicao(app: QApplication) -> None:
+def test_lote_card_edicao_compositor_atualiza(app: QApplication, tmp_path) -> None:
     from ui.components.compositor_v4 import Edicao
 
     lote = LoteScreen()
+    paths = _criar_programas(tmp_path, 1)
+    lote.program_list.set_programs(paths)
     lote._on_adicionar(
-        Edicao(tipo="swap", origem="M8", destino="M08", programas=("O1.nc",)))
-    lote._cards[0].drop_o.set_value("G54")  # edição inline da origem
+        Edicao(tipo="swap", origem="M8", destino="M08", programas=(str(paths[0]),)))
+    # Clica em editar no cartão 0
+    lote._cards[0].btn_edit.click()
+    assert lote._editing_idx == 0
+    assert lote.compositor.btn_add.text() == "Atualizar"
+    # Altera no compositor
+    lote.compositor.drop_origem.set_value("G54")
+    # Clica em atualizar (simula clique)
+    lote.compositor.btn_add.click()
     assert lote.get_edicoes()[0].origem == "G54"
+    assert lote._editing_idx is None
 
 
 def test_program_list_botao_desmarcar_habilitacao(app: QApplication, tmp_path) -> None:
@@ -644,6 +654,43 @@ def test_editor_screen_toast_desfazer_restaura(app: QApplication, tmp_path) -> N
     assert ed.panel.editor.toPlainText() == "N10 M8\n"
 
 
+def test_editor_screen_scroll_dirty_undo_redo(app: QApplication, tmp_path) -> None:
+    p = tmp_path / "O1.NC"
+    p.write_text("N10 G54\nN20 M8\n", encoding="utf-8")
+    ed = EditorScreen()
+    ed.abrir(p)
+
+    # Reset do scroll e cursor ao abrir
+    assert ed.panel.editor.textCursor().position() == 0
+    assert ed.panel.editor.horizontalScrollBar().value() == 0
+    assert ed.panel.editor.verticalScrollBar().value() == 0
+
+    # Selo de dirty e botões de desfazer/refazer começam desabilitados/ocultos
+    assert ed.panel.lbl_dirty.isHidden()
+    assert not ed.panel.btn_undo.isEnabled()
+    assert not ed.panel.btn_redo.isEnabled()
+
+    # Editando o texto deve habilitar undo e mostrar o selo de alterações não salvas
+    ed.panel.editor.insertPlainText("N30 M9\n")
+    assert not ed.panel.lbl_dirty.isHidden()
+    assert ed.panel.btn_undo.isEnabled()
+    assert not ed.panel.btn_redo.isEnabled()
+
+    # Clicar no botão undo deve reverter o texto e desabilitar undo, habilitando redo
+    ed.panel.btn_undo.click()
+    assert ed.panel.editor.toPlainText() == "N10 G54\nN20 M8\n"
+    assert ed.panel.lbl_dirty.isHidden()
+    assert not ed.panel.btn_undo.isEnabled()
+    assert ed.panel.btn_redo.isEnabled()
+
+    # Clicar no botão redo deve aplicar de novo a alteração
+    ed.panel.btn_redo.click()
+    assert ed.panel.editor.toPlainText() == "N30 M9\nN10 G54\nN20 M8\n"
+    assert not ed.panel.lbl_dirty.isHidden()
+    assert ed.panel.btn_undo.isEnabled()
+    assert not ed.panel.btn_redo.isEnabled()
+
+
 # ============ tela Códigos (Bloco 9) ============
 
 
@@ -842,3 +889,29 @@ def test_editor_inserir_bloco_dialog_bloqueia_ancora_ausente(app: QApplication) 
     novo, at = dlg.resultado()
     assert at == 1
     assert novo.split("\n")[1] == "G68 R90."
+
+
+# ============ tema · QSS real aplica (regressão: app sem estilo) ============
+
+
+def test_style_qss_real_renderiza_sem_erro() -> None:
+    """O style.qss empacotado renderiza com os tokens do theme sem KeyError.
+
+    Regressão: um token numérico (RADIUS_SM, H_GHOST) usado como ``${...}`` no
+    QSS fazia ``render_qss`` lançar ``KeyError``; o main_window engole essa
+    exceção e o app inteiro cai no tema nativo do Qt (fundo escuro no Windows).
+    Este teste torna a falha barulhenta antes de chegar ao usuário.
+    """
+    import app_paths
+
+    from ui import theme
+
+    template = app_paths.qss_path().read_text(encoding="utf-8")
+    qss = theme.render_qss(template)  # não pode lançar
+    assert len(qss) > 1000
+
+
+def test_main_window_realmente_aplica_qss(app: QApplication) -> None:
+    """A janela principal aplica a folha de estilo — não fica sem tema."""
+    win = MainWindow()
+    assert len(win.styleSheet()) > 1000  # QSS aplicado, não vazio/descartado

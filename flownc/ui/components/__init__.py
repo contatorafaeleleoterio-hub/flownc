@@ -7,5 +7,6 @@ from __future__ import annotations
 
 from ui.components.rail import RailWidget
 from ui.components.top_bar import TopBar
+from ui.components.action_button import ActionButton
 
-__all__ = ["RailWidget", "TopBar"]
+__all__ = ["RailWidget", "TopBar", "ActionButton"]

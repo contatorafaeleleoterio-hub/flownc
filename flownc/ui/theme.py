@@ -159,7 +159,7 @@ COLOR_TOP = "#2B3A4A"
 COLOR_RAIL_TEXT = "#B9C6D6"
 COLOR_RAIL_FOOT = "#5E748B"
 # Azul da marca FlowNC (símbolo "flow" no topo do rail) — lê bem no fundo escuro.
-COLOR_BRAND = "#5AA9E6"
+COLOR_BRAND = "#3b82f6"
 # Azul do wordmark da marca, usado como AÇÃO em painel claro (exceção pontual à
 # Regra de Ouro: só o botão "+ Adicionar programa" leva o azul da marca; o resto
 # do painel mantém laranja=ação principal / slate=ação secundária). Ver DECISOES.
@@ -217,8 +217,18 @@ SHADOW_MODAL = "0 16px 40px rgba(0,0,0,.30)"
 # Interpolação de tokens no QSS
 # ---------------------------------------------------------------------------
 def _token_map() -> dict[str, str]:
-    """Mapa nome→valor de todos os tokens string deste módulo (placeholders QSS)."""
-    return {k: v for k, v in globals().items() if k.isupper() and isinstance(v, str)}
+    """Mapa nome→valor de todos os tokens deste módulo (placeholders QSS).
+
+    Inclui tokens de texto (cores, fontes) **e** numéricos (espaçamentos, raios,
+    alturas), estes convertidos para string — assim ``${RADIUS_SM}`` vira ``"4"``.
+    Sem isso, usar um token numérico no QSS lançaria ``KeyError`` e descartaria
+    todo o estilo, caindo no tema nativo do Qt (fundo escuro no Windows).
+    """
+    return {
+        k: str(v)
+        for k, v in globals().items()
+        if k.isupper() and isinstance(v, (str, int, float))
+    }
 
 
 def render_qss(template: str) -> str:

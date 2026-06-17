@@ -298,6 +298,16 @@ class CompositorV4(QWidget):
         self._build()
         self._refresh_add()
 
+    def clear(self) -> None:
+        """Limpa todos os campos das abas e restaura o estado padrão."""
+        self.drop_origem.clear()
+        self.drop_destino.clear()
+        self.ins_texto.clear()
+        self.rn_nome.clear()
+        self.rn_prefixo.clear()
+        self.btn_add.setText("+ Adicionar ao lote")
+        self._refresh_add()
+
     # ============ construção ============
     def _build(self) -> None:
         root = QVBoxLayout(self)

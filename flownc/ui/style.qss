@@ -610,6 +610,76 @@ QProgressBar#PubProgress::chunk {
     font-weight: 600;
 }
 
+#EdDirtyTag {
+    color: ${COLOR_ACCENT};
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QPushButton#EdUndo,
+QPushButton#EdRedo,
+QPushButton#EdSaveAs {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+    border: none;
+    border-radius: ${RADIUS_SM}px;
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 32px;
+    max-height: 32px;
+}
+
+QPushButton#EdUndo,
+QPushButton#EdRedo {
+    min-width: 32px;
+    max-width: 32px;
+    width: 32px;
+    padding: 0px;
+    font-size: 13px;
+}
+
+QPushButton#EdSaveAs {
+    padding: 0px 12px;
+}
+
+QPushButton#EdUndo:hover,
+QPushButton#EdRedo:hover,
+QPushButton#EdSaveAs:hover {
+    background-color: ${COLOR_BORDER};
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+QPushButton#EdUndo:disabled,
+QPushButton#EdRedo:disabled,
+QPushButton#EdSaveAs:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+QPushButton#EdSave {
+    background-color: ${COLOR_CTA};
+    color: ${COLOR_CTA_TEXT};
+    border: none;
+    border-radius: ${RADIUS_SM}px;
+    padding: 0px 16px;
+    min-height: 32px;
+    max-height: 32px;
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton#EdSave:hover {
+    background-color: ${COLOR_ACCENT_HV};
+}
+
+QPushButton#EdSave:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
 QPushButton#EdToastBtn {
     background-color: transparent;
     color: ${COLOR_CTA_TEXT};
@@ -727,10 +797,8 @@ QPushButton#EdInsertBtn:hover {
 }
 
 #RailLogo {
-    color: ${COLOR_WHITE};
-    font-size: 18px;
-    background-color: ${COLOR_SLATE_2};
-    border-radius: 20px;
+    background-color: transparent;
+    border: none;
     min-width: 40px;
     max-width: 40px;
     min-height: 40px;
@@ -1465,3 +1533,60 @@ QMenu::separator {
 #CtaSmall[off="true"] {
     color: ${COLOR_BTN_DISABLED_TEXT};
 }
+
+/* ====== BOTÃO DE AÇÃO PADRÃO (ícone + texto) ====== */
+QPushButton#ActBtn {
+    padding: 0px 12px;
+    height: ${H_GHOST}px;
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: ${RADIUS_SM}px;
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_SECONDARY};
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#ActBtn:hover {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+}
+
+QPushButton#ActBtn[kind="del"] {
+    color: ${COLOR_DANGER};
+}
+
+QPushButton#ActBtn[kind="del"]:hover {
+    background-color: ${COLOR_DANGER_BG};
+    color: ${COLOR_DANGER};
+}
+
+/* ====== DESTAQUES DO CARTÃO EM EDIÇÃO ====== */
+#RCard[editing="true"] {
+    border: 1px solid ${COLOR_ACCENT};
+}
+
+QLabel#RcEditing {
+    font-family: ${FONT_SANS};
+    font-size: 11px;
+    font-weight: 600;
+    color: ${COLOR_ACCENT};
+    background-color: ${COLOR_ACCENT_BG};
+    border-radius: 9px;
+    padding: 2px 8px;
+}
+
+/* ====== BANNER DE EDIÇÃO EM CURSO ====== */
+QWidget#CompEditBanner {
+    background-color: ${COLOR_ACCENT_BG};
+    border: 1px solid ${COLOR_ACCENT};
+    border-radius: ${RADIUS_SM}px;
+}
+
+QLabel#CebTxt {
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+

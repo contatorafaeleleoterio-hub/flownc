@@ -82,7 +82,7 @@ def icon_pixmap(kind: str, size: int, color: str) -> QPixmap:
     elif kind == "flowmark":  # marca FlowNC: 3 linhas decrescentes (ideia de "flow")
         # Traço mais grosso e cantos redondos; larguras 100/70/45% da faixa útil,
         # alinhadas à direita, espaçamento vertical uniforme.
-        fpen = QPen(c, max(2.0, size / 7))
+        fpen = QPen(c, max(2.5, size / 5.5))
         fpen.setCapStyle(Qt.PenCapStyle.RoundCap)
         p.setPen(fpen)
         x_dir = s * 0.84
@@ -98,6 +98,20 @@ def icon_pixmap(kind: str, size: int, color: str) -> QPixmap:
         p.drawPolygon(poly)
         p.drawLine(QPointF(s * 0.50, s * 0.38), QPointF(s * 0.50, s * 0.60))
         p.drawLine(QPointF(s * 0.50, s * 0.70), QPointF(s * 0.50, s * 0.72))
+    elif kind == "trash":  # lixeira
+        # Tampa da lixeira
+        p.drawLine(QPointF(s * 0.22, s * 0.28), QPointF(s * 0.78, s * 0.28))
+        p.drawLine(QPointF(s * 0.38, s * 0.28), QPointF(s * 0.38, s * 0.20))
+        p.drawLine(QPointF(s * 0.38, s * 0.20), QPointF(s * 0.62, s * 0.20))
+        p.drawLine(QPointF(s * 0.62, s * 0.20), QPointF(s * 0.62, s * 0.28))
+        # Corpo da lixeira
+        p.drawLine(QPointF(s * 0.28, s * 0.28), QPointF(s * 0.32, s * 0.84))
+        p.drawLine(QPointF(s * 0.72, s * 0.28), QPointF(s * 0.68, s * 0.84))
+        p.drawLine(QPointF(s * 0.32, s * 0.84), QPointF(s * 0.68, s * 0.84))
+        # Linhas verticais
+        p.drawLine(QPointF(s * 0.44, s * 0.38), QPointF(s * 0.44, s * 0.74))
+        p.drawLine(QPointF(s * 0.56, s * 0.38), QPointF(s * 0.56, s * 0.74))
 
     p.end()
     return pm
+
