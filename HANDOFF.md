@@ -1,8 +1,8 @@
 # Handoff
 
-etapa_concluida: 3-atomize
-proximo_comando: /plan-resilience
+etapa_concluida: 4-resilience
+proximo_comando: /plan-validate
 status: em_andamento
 
 ## Resumo da sessão
-Atomizada a Parte C (fluxo de execução) e a Parte D do PLAN.md: cada passo agora tem um verbo único e um critério de conclusão mensurável (ex.: "tasks marcadas [x]", "grep retorna 0", "pytest código 0"). FASE 1 quebrada em C1.1–C1.9, GATE em G.1, FASE 2 com padrão atômico propose→apply→verificar→archive por change (C1–C8), FASE 3 com smokes F3.1–F3.9. Partes A/B (histórico/legenda) preservadas como referência.
+Adicionada resiliência ao PLAN.md: cada passo das FASES 0–3 ganhou "✔ Verificar" (como confirmar sucesso antes de avançar) e "✖ Se falhar" (fallback ou parada segura). Passos críticos marcados [CRÍTICO]: G.1 (GATE), todos os Cn.c (pytest/ruff/mypy), C3 (migração de config), C5 (nova tela+navegação), C7 (redesenho editor) e F3.1. Incluída regra de segurança transversal (repo limpo + git restore em falha) como D.4/D.5.
