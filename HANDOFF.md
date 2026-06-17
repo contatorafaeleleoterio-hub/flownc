@@ -1,18 +1,18 @@
-# Handoff — FlowNC — 2026-06-16 (Sessão: refino da proposta + change OpenSpec do mockup do Lote)
+# Handoff — FlowNC — 2026-06-17 (Sessão: registro do plano Conversor CAD)
 
-Status: FASE 1 (mockup) — proposta OpenSpec `mockup-redesign-lote` criada e validada (strict OK, 4/4). Aguarda "pode seguir" para `/opsx:apply`. Código Python e mockup intocados (GATE).
+Status: FASE 1 (mockup) inalterada — change OpenSpec `mockup-redesign-lote` segue criada e validada (4/4), aguardando "pode seguir" para `/opsx:apply`. Código Python e mockup intocados (GATE). Esta sessão foi só documentação de planejamento futuro.
 
 Feito nesta sessão:
-- Revisei/refinei `docs/PROPOSTA-REDESIGN-LOTE.md`: vocabulário único **"alteração"**; stepper "Configurar alterações → Selecionar programas → Revisar e executar"; removida a contradição do "+ Adicionar programa"; definida a regra da aba "Remover código". Nova **seção 11** consolidando 4 decisões + lacunas completadas (seleção×espelho ao vivo, estados da pasta, divisória, seleção Lote↔Verificar, busca×digitação, critérios do GATE) + melhorias UX (cor nunca é único sinal, motivo do botão visível, gaveta Ctrl+B/1ª vez aberta, foco/teclado).
-- 4 decisões aprovadas pelo Mestre (AskUserQuestion): termo **"alteração"**; **sem "+ Adicionar"** (espelho cobre); **barreira** = botão destacado + clique; **"Remover código"** = troca-por-vazio mantendo a linha.
-- Criei a change OpenSpec `mockup-redesign-lote` (proposal/design/specs/tasks; spec = 16 requisitos = contrato/critério do GATE).
+- Criado `docs/planos/PLANO-CONVERSOR-CAD.md`: plano do módulo Conversor CAD (§1–§9 como recebido) + análise de viabilidade no contexto FlowNC (§10) + tabela de decisões D1–D6 (§10.7).
+- Decisões fechadas pelo Mestre: **D2** = conversor resolve sozinho, sem depender do time de projeto (produto comercializado); **D3** = escopo v1 mínimo = `.x_t` → `.igs`/`.stp` (compatível Machining Strategist), sem STL/DXF/lote.
+- Em aberto p/ planejamento futuro: D1 (distribuição definitiva — EXE portátil é provisório, migrará p/ instalador c/ ambiente embarcado), D4/D5 (motor: FreeCAD grátis vs robusto/pago), D6 (navegação "Ferramentas" — nasce no mockup).
 
-Onde parou: change pronta e reportada; perguntei se sigo para `/opsx:apply` ou se o Mestre revisa a proposta antes.
+Onde parou: plano registrado e finalizado; nada decidido/implementado além das 2 decisões acima.
 
-Próximo passo: `/opsx:apply` da `mockup-redesign-lote` → construir o mockup das 5 telas (Lote alta fidelidade) no shell de `mockups/painel_final_aprovado.html`, parte a parte, até o GATE.
+Próximo passo: retomar a FASE 1 do Lote — `/opsx:apply` da `mockup-redesign-lote` (construir mockup das 5 telas). O Conversor CAD só quando o Mestre abrir o planejamento dele.
 
 Blockers: nenhum.
 
-Arquivos tocados: `docs/PROPOSTA-REDESIGN-LOTE.md`; `openspec/changes/mockup-redesign-lote/{proposal,design,tasks}.md` + `specs/mockup-redesign-lote/spec.md`; CONTEXTO/LESSONS/MEMORY.
+Arquivos tocados: `docs/planos/PLANO-CONVERSOR-CAD.md` (novo); `HANDOFF.md`.
 
 Retomar com: "continuar"
