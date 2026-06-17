@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-06-17 — Working tree não pode acumular sessões inteiras sem commit
+O working tree tinha ~50 arquivos não commitados de várias sessões anteriores (código v4 do Editor + ActionButton, 4 changes OpenSpec já "arquivadas" mas só no disco, logos, páginas de venda, site, mockups). Trabalho concluído ficou invisível ao git e misturado com WIP.
+- **Regra prática:** cumprir o passo 5 do "encerrar sessão" (git add+commit) de verdade ao fim de CADA sessão — não deixar para depois. OpenSpec: o `archive` move a pasta no disco, mas só o commit registra; arquivar sem commitar = trabalho perdido na prática.
+- **Limpeza retroativa:** quando já acumulou, agrupar por **frente coerente** (commits atômicos por concern: código / openspec / assets / docs-venda / mockups), nunca um blob único. Verificar saúde (pytest+ruff+mypy no venv) ANTES de commitar; o `git status --short` separa tracked×untracked pra mapear as frentes.
+
 ## 2026-06-17 — Decisão nova no GUIA precisa propagar para PLAN/CONTEXTO/openspec na mesma hora
 Um relatório UX externo apontou 7 dívidas de sincronia (D-01..D-07) — todas confirmadas no código/docs. Causa raiz única: o `GUIA-INTERACOES.md` evoluiu até a v1.7.0 (stepper→barra de progresso, menu reestruturado em grupos+Dashboard, config movida pra dentro das abas) **sem propagar** para `PLAN.md`, `CONTEXTO-FLOWNC.md` e a change `mockup-redesign-lote` (tasks/specs). O `CONTEXTO` chegou a **se contradizer sozinho** (uma linha com o menu novo, outra com o antigo).
 - **Regra prática:** ao fechar uma decisão de UI no guia, atualizar na mesma sessão TODOS os docs dependentes (PLAN, CONTEXTO, tasks/specs da change ativa). O guia é o canônico, mas canônico que não propaga vira armadilha.
