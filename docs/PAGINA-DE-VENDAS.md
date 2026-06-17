@@ -1,104 +1,220 @@
-# Roteiro Otimizado da Página de Vendas (Copy de Alta Conversão)
+# Roteiro da Página de Vendas — FlowNC (Copy de Alta Conversão)
 
-> **Público-Alvo Principal:** Proprietários, gerentes de produção e chefes de ferramentaria de oficinas de usinagem CNC (B2B, tomadores de decisão financeira).
-> **Objetivo de Conversão:** 10%+ (Downloads de teste grátis / captação de leads e assinaturas Pro/Shop).
-> **Linguagem:** Jargão técnico real do chão de fábrica (setup de máquina, refugo, colisão, quebra de ferramenta, cabeçalhos de segurança, dialeto Fanuc/Romi/Siemens).
+> **Atualizado:** 2026-06-15 (v2 — corrige a história de segurança para o modelo real
+> "gravação atômica + dupla SHA-256, sem backup"; adiciona "Renomear programa em lote";
+> melhora copys e oferta).
+> **Público-Alvo (quem paga):** dono/gestor de oficina, ferramentaria, moldes & matrizes e
+> job shop CNC. **Quem usa:** programador/operador CNC. Venda B2B — fala de tempo de máquina e
+> prejuízo evitado.
+> **Objetivo de Conversão:** download do teste grátis → ativação → assinatura Pro/Shop.
+> **Tom:** chão de fábrica, direto, sem enrolação. Jargão real (setup, refugo, colisão, quebra
+> de ferramenta, cabeçalho de segurança, Fanuc/Romi/Siemens/Haas).
+> **Tese de posicionamento:** *"O editor em lote que o seu CAM não tem."*
 
 ---
 
-## 1. Hero Section (Acima da Dobra — Impacto Imediato)
+## 1. Hero (acima da dobra — impacto imediato)
 
-*   **Superheadline (Contexto):** SOFTWARE DE PRODUTIVIDADE PARA CHÃO DE FÁBRICA
-*   **Headline (Máximo de 45 caracteres):**
-    > **Máquina parada por erro de G-code?**
+*   **Superheadline (contexto):** SOFTWARE DE PRODUTIVIDADE PARA O CHÃO DE FÁBRICA
+*   **Headline (≤45 caracteres):**
+    > **Edite 50 programas CNC numa tacada só.**
+    > *(alternativa A/B, ângulo de dor: "Máquina parada por erro de G-code?")*
 *   **Subheadline:**
-    > Pare de editar programas NC um por um no Bloco de Notas. Com o **FlowNC**, sua equipe padroniza cabeçalhos, altera ferramentas e adapta parâmetros de dezenas de arquivos de uma só vez, com **backup versionado automático** e **risco zero de colisão por erro de digitação**.
-*   **Elementos de Confiança rápidos (abaixo do botão):**
-    *   ✓ Download Grátis (Teste de 14 dias)
-    *   ✓ Funciona 100% Offline (Direto do Pendrive)
-    *   ✓ Sem Cartão de Crédito
-*   **CTA Primário (Botão Laranja):** `[ Baixar Versão de Teste Seguro ]`
-*   **CTA Secundário (Link sutil):** `Ver demonstração prática (60 segundos)`
+    > Pare de abrir programa por programa no Bloco de Notas. Com o **FlowNC**, sua equipe
+    > padroniza cabeçalhos, troca ferramentas e ajusta parâmetros em **dezenas de arquivos de
+    > uma vez** — com **conferência exata antes de gravar** e **gravação à prova de corrupção**.
+    > O que levava horas, agora leva segundos.
+*   **Selos de confiança (logo abaixo do botão):**
+    *   ✓ Teste grátis 14 dias — sem cartão
+    *   ✓ Roda 100% offline (direto do pendrive)
+    *   ✓ Não substitui seu CAM — complementa
+*   **CTA primário (botão laranja):** `[ Baixar teste grátis ]`
+*   **CTA secundário (link discreto):** `Ver demonstração de 60 segundos →`
+
+> *Nota de copy:* um único CTA primário (laranja `#E85D04`) repetido na página inteira.
+> Sem botões concorrentes na dobra.
 
 ---
 
-## 2. A Dor Financeira vs A Solução (Cálculo do Prejuízo)
+## 2. Barra de prova social (faixa fina abaixo do hero)
 
-A usinagem de alta precisão não aceita improviso. Apresentamos as dores reais do gestor com o contraste imediato do FlowNC:
-
-### Dor 1: O Gargalo do Setup Manual e Máquina Parada
-*   **O Problema:** Seu programador perde horas abrindo dezenas de arquivos `.NC` ou `.TAP` no Bloco de Notas para alterar um refrigerante (`M08`), adaptar um avanço (`F`) ou inserir um bloco de rotação (`G68`) após o zero-peça (`G54`). Máquina esperando código é dinheiro indo para o ralo.
-*   **A Solução FlowNC:** Aplique substituições complexas em lote para todos os arquivos selecionados de uma só vez. Horas de trabalho repetitivo viram segundos de processamento automático.
-
-### Dor 2: O Medo da Colisão e Peça Refugada
-*   **O Problema:** Um simples erro de digitação (substituir um `M8` que acaba alterando um `M80` por engano, ou esquecer um ponto decimal em um avanço) pode custar uma batida de cabeçote de R$ 15.000,00 ou quebrar uma fresa de metal duro importada, atrasando a entrega do molde.
-*   **A Solução FlowNC:** Segurança em primeiro lugar. A tecnologia **Borda CNC** impede substituições parciais ou acidentais de códigos. Antes de gravar qualquer linha no metal, o app executa uma varredura real nos arquivos e gera uma **Conferência em Tela** com números exatos. Além disso, os originais são salvos em um backup versionado de segurança.
-
-### Dor 3: Dependência da Memória do Programador
-*   **O Problema:** Se o programador principal faltar, o padrão de cabeçalho de segurança de cada centro de usinagem (Fanuc, Siemens, Haas, Romi) fica perdido. Os arquivos são editados de forma inconsistente, gerando retrabalho no setup da máquina.
-*   **A Solução FlowNC:** Crie uma **Biblioteca de Códigos** da oficina e salve **Receitas de Lote** (presets) para cada máquina. Qualquer operador consegue carregar o perfil da máquina e aplicar as correções corretas instantaneamente.
+*   **Texto:** Em uso por ferramentarias e job shops no Brasil • Compatível com Fanuc, Romi,
+    Siemens, Haas, Heidenhain, Mach3/4, Fagor e Mitsubishi • Padrão ISO 6983.
+*   *(Quando houver: nº de oficinas no beta, nº de programas já editados com segurança,
+    logotipos de clientes — manter honesto à fase atual.)*
 
 ---
 
-## 3. Benefícios Técnicos e Diferenciais do FlowNC
+## 3. A dor financeira × a solução (Problema → Agitação → Solução)
 
-*   **Substituição Segura (Borda CNC):** O sistema entende a gramática do G-code. Ele sabe diferenciar `T1` de `T1.0` ou `M8` de `M80`, eliminando edições incorretas.
-*   **Gravação Atômica e SHA-256:** O FlowNC grava os arquivos temporariamente (`.tmp`), verifica o hash de integridade SHA-256 e apenas substitui o original após ter 100% de certeza que o arquivo não foi corrompido.
-*   **Toda Gravação Tem Volta:** Se algo não funcionar como esperado na máquina, vá até a tela de **Histórico** e clique em **"Restaurar Originais"** para reverter a publicação instantaneamente.
-*   **100% Portátil e Offline:** O chão de fábrica costuma ter sinal de internet ruim. O FlowNC roda direto de um pendrive, sem precisar de instalação complexa ou conexão ativa.
-*   **Compatível com Qualquer CAM:** Não substitui o seu Mastercam, PowerMill, NX ou WorkNC. Ele é o complemento perfeito para fazer o trabalho em lote que o CAM não faz.
+A usinagem de precisão não perdoa improviso. Cada dor abaixo é seguida do contraste imediato
+com o FlowNC.
+
+### Dor 1 — Setup manual e máquina parada
+*   **O problema:** seu programador perde horas abrindo dezenas de `.NC`/`.TAP` no Bloco de
+    Notas para trocar um refrigerante (`M08`), ajustar um avanço (`F`) ou inserir uma rotação
+    (`G68`) depois do zero-peça (`G54`). Máquina esperando código é dinheiro indo pro ralo.
+*   **FlowNC:** aplique a mesma alteração em todos os arquivos selecionados de uma vez.
+    Horas de trabalho repetitivo viram segundos de processamento.
+
+### Dor 2 — Medo da colisão e da peça refugada
+*   **O problema:** um erro bobo de digitação — trocar um `M8` e acertar um `M80` por engano,
+    ou esquecer o ponto decimal num avanço — pode custar uma batida de cabeçote de R$ 15.000,
+    quebrar uma fresa de metal duro importada e atrasar a entrega do molde.
+*   **FlowNC:** segurança por **prevenção, não por remendo**. A tecnologia **Borda CNC** entende
+    a gramática do G-code e impede substituições parciais ou acidentais (`M8` nunca vira `M80`).
+    Antes de gravar qualquer linha, o app faz uma **varredura real** e mostra uma **Conferência
+    em tela com os números exatos** do que vai mudar. Você só publica depois de ver — sem
+    surpresa no metal.
+
+### Dor 3 — Dependência da memória do programador
+*   **O problema:** se o programador principal falta, o padrão de cabeçalho de segurança de cada
+    centro (Fanuc, Siemens, Haas, Romi) some junto. Os arquivos saem inconsistentes e geram
+    retrabalho no setup.
+*   **FlowNC:** monte a **Biblioteca de Códigos** da oficina e salve **Receitas de Lote**
+    (presets) por máquina. Qualquer operador carrega o perfil certo e aplica as correções
+    padronizadas na hora — o conhecimento fica na empresa, não na cabeça de uma pessoa.
 
 ---
 
-## 4. Demonstração Visual e Mockup Interativo
+## 4. Como funciona (3 passos)
 
-*   **Interface Premium:** Apresentação limpa baseada no mockup **v4 (Precisão Laranja)**.
-*   **Mini-simulador Interativo:** Na página de vendas, o usuário pode ver uma demonstração ao vivo:
-    1. Lado Esquerdo: Código CNC original desordenado (ex: falta de `G21 G90` no cabeçalho).
-    2. Centro: Ação de lote aplicada (ex: "Inserir cabeçalho padrão após G54").
-    3. Lado Direito: Código CNC final padronizado e seguro.
+1.  **Selecione** a pasta com os programas e monte as edições (trocar, inserir, padronizar,
+    renomear) — uma ou várias de uma vez.
+2.  **Confira** na tela os números exatos: quantos arquivos, quantas ocorrências, o que muda em
+    cada um. Nada é gravado ainda.
+3.  **Publique.** O FlowNC grava de forma atômica e verificada — em segundos, com a barra de
+    progresso mostrando cada arquivo.
 
 ---
 
-## 5. Depoimentos e Estudo de Caso (Fase Beta)
+## 5. Benefícios e diferenciais
 
-> **Caso de Estudo: Ferramentaria Joinville**
-> *"Estávamos adaptando cabeçalhos de 45 programas de uma peça de molde automotivo para um novo centro de usinagem Romi. No processo manual, levaríamos cerca de 2 horas e meia e sempre havia o risco de esquecer de ligar o refrigerante M08 em alguma linha. Com o FlowNC, fizemos o lote inteiro em 40 segundos e rodamos na máquina com total segurança."*
+*   **Substituição segura (Borda CNC):** o sistema entende a gramática do G-code e diferencia
+    `T1` de `T1.0`, `M8` de `M80` — fim das edições que pegam o código errado.
+*   **Gravação à prova de corrupção (atômica + dupla SHA-256):** o FlowNC escreve o arquivo
+    novo num temporário, confere o hash de integridade **duas vezes** e só então substitui o
+    original. Ou o arquivo sai 100% íntegro, ou o original nem é tocado — **nunca existe arquivo
+    pela metade**, mesmo se faltar energia no meio.
+*   **Confira antes de gravar:** a tela de Conferência mostra os números reais da varredura
+    antes de qualquer escrita. Você decide com o dado na frente.
+*   **Renomear programas em lote:** troque o número do programa com **auto-incremento**
+    (`O0001`, `O0002`, `O0003`…) e o FlowNC renomeia o **arquivo no disco** junto — tudo-ou-nada
+    (ou renomeia todos, ou nenhum) e **sem sobrescrever** arquivo existente.
+*   **Histórico de publicações:** registro do que foi publicado, quando e em quais arquivos —
+    rastreabilidade para auditar o que a equipe fez.
+*   **100% portátil e offline:** o chão de fábrica vive sem internet boa. O FlowNC roda direto
+    do pendrive ou do PC do programador, sem instalação complexa e sem conexão.
+*   **Complementa qualquer CAM:** não substitui Mastercam, PowerMill, NX, Fusion 360 ou WorkNC —
+    faz o trabalho em lote que o CAM não faz, sem você ter que recalcular e reexportar tudo.
+
+---
+
+## 6. Demonstração visual (mockup interativo)
+
+*   **Interface premium:** apresentação limpa baseada no visual aprovado **v4 (Precisão Laranja)**.
+*   **Mini-simulador ao vivo na página:**
+    1.  **Esquerda:** G-code original fora do padrão (ex.: cabeçalho sem `G21 G90`).
+    2.  **Centro:** a ação de lote aplicada (ex.: "Inserir cabeçalho padrão após `G54`").
+    3.  **Direita:** G-code final padronizado e seguro.
+
+---
+
+## 7. Prova social (fase beta)
+
+> **Caso de uso — Ferramentaria em Joinville (beta):**
+> *"Estávamos adaptando o cabeçalho de 45 programas de um molde automotivo para um novo centro
+> Romi. No manual levaríamos umas 2h30 e sempre tinha o risco de esquecer de ligar o
+> refrigerante `M08` em alguma linha. Com o FlowNC fizemos o lote inteiro em 40 segundos e
+> rodamos na máquina com total segurança."*
 > — **Ricardo A., Supervisor de Usinagem**
 
+*   *(Acrescentar novos depoimentos reais conforme o beta avança. Não inventar clientes —
+    credibilidade no nicho CNC se perde rápido.)*
+
 ---
 
-## 6. Planos e Preços Transparentes (Sem pegadinhas)
+## 8. Planos e preços (sem pegadinha)
 
-| Plano Free | Plano Pro (Individual) | Plano Shop (Oficinas) |
+> **Preços de lançamento.** Mensal ou anual (anual = ~2 meses grátis).
+
+| **Free** | **Pro** (programador) | **Shop** (oficina) — *o mais vendido* |
 | :--- | :--- | :--- |
-| **R$ 0** | **R$ 59** /mês | **R$ 149** /mês |
-| Para testes rápidos e pequenos lotes. | Para programadores autônomos de alta produtividade. | **O mais vendido.** Ideal para a equipe do chão de fábrica. |
-| • Substituições simples em lote<br>• Limite de até 5 arquivos por lote<br>• Backup de segurança básico | • Lote de edições **ilimitado**<br>• Biblioteca de códigos personalizada<br>• Receitas persistidas (Presets)<br>• Histórico completo com 1 clique para restaurar | • Tudo do Pro para **até 3 computadores**<br>• Suporte prioritário via WhatsApp/E-mail<br>• Licença flutuante flexível para equipe |
-| `[ Baixar Grátis ]` | `[ Assinar Pro ]` | `[ Assinar para minha Oficina ]` |
+| **R$ 0** | **R$ 59/mês** · ou R$ 590/ano | **R$ 149/mês** · ou R$ 1.490/ano |
+| Para testar e lotes pequenos. | Para o programador de alta produtividade. | Para a equipe do chão de fábrica. |
+| • Substituições simples em lote<br>• Até 5 arquivos por lote<br>• Conferência antes de gravar | • Lote de edições **ilimitado**<br>• Renomear em lote (auto-incremento)<br>• Biblioteca de códigos<br>• Receitas/Presets por máquina<br>• Histórico de publicações | • Tudo do Pro para **até 3 PCs**<br>• Suporte prioritário (WhatsApp/e-mail)<br>• Licença flutuante para a equipe |
+| `[ Baixar grátis ]` | `[ Assinar Pro ]` | `[ Assinar para a oficina ]` |
 
-> *Também disponível:* **Licença Perpétua (Vitalícia)** para instalação local única por R$ 1.190,00 (sem mensalidades, com 1 ano de atualizações gratuitas).
-> **Garantia Incondicional de 30 Dias:** Se o FlowNC não economizar horas de setup na primeira semana, devolvemos todo o seu dinheiro.
+> **Licença Perpétua (vitalícia):** instalação local única por **R$ 1.190** — sem mensalidade,
+> com **1 ano de atualizações** incluso. Para quem prefere pagar uma vez.
+>
+> **Garantia incondicional de 30 dias:** se o FlowNC não economizar horas de setup já na
+> primeira semana, devolvemos 100% do valor. Risco zero.
+>
+> 🔒 Pagamento seguro via **Stripe** — **Pix**, cartão ou boleto. **Nota fiscal** emitida em
+> toda compra.
 
----
-
-## 7. Perguntas Frequentes (FAQ do Chão de Fábrica)
-
-*   **O FlowNC precisa de internet para funcionar?**
-    Não. Ele foi desenvolvido especificamente para o chão de fábrica. Uma vez ativado, ele funciona de forma 100% offline, rodando direto da máquina do programador ou de um pendrive.
-*   **Quais controles e comandos são suportados?**
-    Todos os controles baseados no padrão ISO 6983 (Fanuc, Haas, Romi, Siemens, Heidenhain, Mach3/4, Fagor, Mitsubishi). O sistema interpreta a sintaxe do arquivo de texto puro.
-*   **O app pode corromper meus arquivos originais?**
-    Não. Toda vez que você confirma uma publicação em lote, o FlowNC faz uma cópia idêntica do arquivo original para uma pasta de backup versionada (com data e hora). Além disso, a gravação é atômica (só substitui o arquivo original quando a escrita do novo arquivo é concluída com sucesso e validada por SHA-256).
-*   **Ele substitui o meu software de CAM (Mastercam, Fusion 360, etc)?**
-    Não. O FlowNC é um utilitário complementar. O software de CAM gera os programas, mas quando você precisa realizar edições idênticas em dezenas de programas de uma vez (como trocar o número de uma ferramenta de T1 para T5 ou ajustar avanços de corte de última hora), o FlowNC faz isso em segundos, enquanto no CAM você teria que recalcular e exportar todos os programas novamente.
+> *Nota de copy:* destacar a coluna **Shop** ("o mais vendido") com borda/realce. A perpétua de
+> R$ 1.190 ancora o valor e faz a assinatura parecer barata.
 
 ---
 
-## 8. Rodapé e Captura de Leads (Newsletter Técnica)
+## 9. FAQ (objeções do chão de fábrica)
 
-*   **Chamada Final:** "Chega de perder tempo de máquina e arriscar batidas com edição manual."
-*   **Formulário de Newsletter:**
-    *   **Chamada:** "Quer dicas práticas de programação G-code e macros CNC?"
-    *   **Campos:** Nome | E-mail corporativo.
-    *   **Botão:** `[ Inscrever-se ]`
+*   **Precisa de internet pra funcionar?**
+    Não. Depois de ativado, o FlowNC roda 100% offline — direto do PC do programador ou de um
+    pendrive. A ativação tem período de carência offline, porque sabemos que o chão de fábrica
+    nem sempre tem sinal.
+
+*   **O app pode corromper meus arquivos?**
+    Não. A gravação é **atômica**: o FlowNC escreve o arquivo novo num temporário, valida a
+    integridade com **SHA-256 (duas vezes)** e só então substitui o original. Se faltar energia
+    ou der qualquer erro no meio, o original fica intacto — nunca existe arquivo gravado pela
+    metade.
+
+*   **Tem como desfazer uma edição?**
+    A segurança do FlowNC é por **prevenção**: você vê a **Conferência exata antes de gravar** e
+    só publica depois de aprovar — então não há surpresa pra desfazer. Seus arquivos originais
+    continuam sendo sua fonte de verdade no PC/rede da empresa; se precisar reverter uma troca,
+    basta rodar o lote inverso. *(O FlowNC não mantém uma cópia de backup própria — a decisão é
+    consciente, pra não bagunçar a sua organização de arquivos.)*
+
+*   **Quais controles/comandos são suportados?**
+    Todos os baseados no padrão **ISO 6983** — Fanuc, Haas, Romi, Siemens, Heidenhain, Mach3/4,
+    Fagor, Mitsubishi. O FlowNC trabalha sobre o arquivo de texto do programa.
+
+*   **Ele substitui meu CAM (Mastercam, Fusion 360, PowerMill…)?**
+    Não. É um utilitário **complementar**. O CAM gera os programas; quando você precisa fazer a
+    mesma edição em dezenas deles (trocar `T1` por `T5`, ajustar avanços de última hora,
+    padronizar cabeçalho), o FlowNC resolve em segundos — sem recalcular e reexportar tudo.
+
+*   **Como funciona o pagamento e a nota fiscal?**
+    Pix, cartão ou boleto via Stripe. Emitimos **nota fiscal** em toda compra. Planos mensais ou
+    anuais, cancela quando quiser.
+
+*   **E se eu não gostar?**
+    Garantia de **30 dias**: devolvemos 100% do valor, sem perguntas.
+
+---
+
+## 10. Rodapé e captura de leads
+
+*   **Chamada final (CTA de fechamento):** "Chega de perder tempo de máquina e arriscar batida
+    com edição manual. Baixe o teste grátis e edite seu primeiro lote hoje."
+*   **CTA:** `[ Baixar teste grátis ]`
+*   **Newsletter técnica:**
+    *   **Chamada:** "Dicas práticas de programação G-code e macros CNC, direto no seu e-mail."
+    *   **Campos:** Nome · E-mail corporativo.
+    *   **Botão:** `[ Quero as dicas ]`
+
+---
+
+## Princípios de copy aplicados (referência)
+- **Clareza > esperteza:** headline diz o resultado; subhead diz o mecanismo + o ganho.
+- **PAS** (Problema → Agitação → Solução) nas dores; cada feature vira benefício ("pra que serve").
+- **Especificidade vende:** números reais (50 programas, 40 segundos, R$ 15.000 de batida).
+- **Reversão de risco** perto do preço (garantia 30 dias) e atrito baixo no topo (sem cartão).
+- **Um CTA primário** repetido; cor de ação exclusiva (laranja).
+- **Ancoragem de preço** (perpétua alta torna a assinatura "barata"); destaque do plano-âncora.
+- **Honestidade factual:** só prometer o que o produto faz hoje (sem backup; segurança por
+  conferência + gravação atômica). Promessa falsa em página de vendas destrói confiança no nicho.

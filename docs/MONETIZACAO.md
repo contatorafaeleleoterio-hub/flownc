@@ -12,7 +12,7 @@
 3. **Pagamento: Stripe** (Pix + cartão + recorrência). Nota fiscal emitida à parte
    (ex.: eNotas). Hotmart/Eduzz descartados (atrito com software desktop, taxas ~10%).
 4. **Argumento central:** otimização de tempo + redução de erro para o **gestor de
-   usinagem** — edição em lote segura (backup automático), interface moderna, execução
+   usinagem** — edição em lote segura (gravação atômica + dupla SHA-256, sem backup), interface moderna, execução
    rápida. Na prática a oficina não cria solução interna (scripts/macros), então
    "concorrência grátis" não é objeção relevante. Pesquisa com gestores ainda pode refinar
    a mensagem exata.
@@ -55,7 +55,7 @@ Geografia: BR primeiro (Pix/boleto, comunidades em PT-BR). Depois LATAM e global
 | Plano | Para quem | O que inclui | Preço (faixa BR — hipótese) |
 |---|---|---|---|
 | **Free** | Atrair / experimentar | Find/replace básico, lote pequeno (ex.: até N arquivos), sem biblioteca/perfis | R$ 0 |
-| **Pro (1 posto)** | Programador individual | Lote ilimitado, salvamento in-place seguro c/ backup, biblioteca de códigos, perfis de controle, histórico | **R$ 39–79/mês** ou **R$ 390–790/ano** |
+| **Pro (1 posto)** | Programador individual | Lote ilimitado, salvamento in-place seguro (atômico + dupla SHA-256), biblioteca de códigos, perfis de controle, histórico | **R$ 39–79/mês** ou **R$ 390–790/ano** |
 | **Shop (multi-posto)** | Oficina (foco da venda) | Licença flutuante/rede, vários postos, suporte prioritário | **preço público por posto** (definir baixo p/ teste de demanda) |
 | **Perpétua + Manutenção** | Quem rejeita assinatura | Pro vitalício + ~20%/ano de manutenção (atualizações/suporte) | **R$ 1.200–1.900** + manutenção |
 
