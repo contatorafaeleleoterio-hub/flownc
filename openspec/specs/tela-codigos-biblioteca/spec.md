@@ -40,3 +40,10 @@ Os dropdowns de origem, destino, localizar, substituir e âncoras de bloco em **
 - **WHEN** o usuário adiciona um código na tela Códigos e volta para a tela Lote
 - **THEN** o novo código aparece no dropdown de origem do compositor
 
+### Requirement: Exclusão com botão de ação padronizado (lixeira)
+Na tela de biblioteca de códigos, a ação de excluir um código cadastrado SHALL utilizar o botão de ação padronizado do tipo "del" (lixeira vermelha).
+
+#### Scenario: Botão de excluir na linha do código
+- **WHEN** a biblioteca de códigos é exibida
+- **THEN** cada linha de código apresenta o botão de lixeira vermelho padronizado para exclusão
+

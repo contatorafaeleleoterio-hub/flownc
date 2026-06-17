@@ -72,20 +72,11 @@ não desfeitos SHALL sair do conjunto. A contagem do cartão SHALL refletir o no
 
 ### Requirement: Edição inline de origem e destino no cartão
 
-Em cartões de **troca de código**, o sistema SHALL permitir editar **origem** e **destino**
-diretamente no cartão: clicar no código (ou no indicador de seta/lápis) SHALL abrir o dropdown
-pesquisável da biblioteca ali mesmo, e a escolha SHALL atualizar a edição imediatamente, sem
-round-trip pelo compositor. O dropdown de destino SHALL manter a opção "✕ Remover (sem código)".
+O sistema SHALL NOT permitir a edição inline de origem e destino nos cartões de troca de código. Os cartões de todos os tipos (Swap, Block, Rename) SHALL ser puramente informativos (read-only) em seu corpo principal, e clicar no botão "Editar" de qualquer cartão SHALL carregar seus dados de volta para o compositor correspondente para alteração.
 
-#### Scenario: Clicar na origem abre o dropdown no cartão
-
-- **WHEN** o operador clica no código de origem (ex.: G54) de um cartão de troca
-- **THEN** o dropdown pesquisável abre no próprio cartão e permite escolher outro código
-
-#### Scenario: Trocar o destino inline atualiza o cartão
-
-- **WHEN** o operador escolhe um novo destino no dropdown inline do cartão
-- **THEN** a fórmula do cartão passa a refletir o novo destino imediatamente
+#### Scenario: Clicar em editar carrega a edição no compositor
+- **WHEN** o operador clica no botão "Editar" de um cartão do lote
+- **THEN** os dados da edição correspondente são carregados de volta para o painel compositor e o estado visual muda para "editando"
 
 ### Requirement: Habilitação por escopo de programas
 
@@ -139,4 +130,11 @@ disponível como opção, mas NOT SHALL ser o padrão inicial.
 
 - **WHEN** o operador abre a lista de filtros do diálogo
 - **THEN** "Programas CNC" aparece como opção para restringir a seleção
+
+### Requirement: Feedback visual de edição ativa no lote
+O sistema SHALL exibir um banner superior acima das abas indicando que uma edição está sendo alterada, exibir um destaque visual (borda e cor diferenciadas) no cartão que está sendo editado, e alterar o rótulo do botão de confirmação do compositor para "Atualizar". O escopo dos programas (contagem e botão de expansão) SHALL permanecer visível no cartão durante a edição.
+
+#### Scenario: Exibição do feedback de edição
+- **WHEN** uma edição entra em modo de edição
+- **THEN** o banner "Editando edição N" fica visível, o cartão ganha borda destaque, e o botão do compositor muda para "Atualizar"
 
