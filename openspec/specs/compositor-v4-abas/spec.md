@@ -1,5 +1,9 @@
 # compositor-v4-abas Specification
 
+> ⚠ **DESATUALIZADO** — Esta spec descreve o compositor com 2 abas (estado implementado até 2026-06-15).
+> O redesign (change `mockup-redesign-lote`) eleva para **4 abas**: Substituir código · Inserir bloco · Renomear programa · Remover código.
+> Esta spec será atualizada pela change **C3** na FASE 2. Não usar como referência de design — consultar `docs/GUIA-INTERACOES.md`.
+
 ## Purpose
 TBD - created by archiving change plano-execucao-mockup-v4. Update Purpose after archive.
 ## Requirements

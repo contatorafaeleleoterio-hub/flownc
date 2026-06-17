@@ -1,26 +1,20 @@
 # rail-navegacao-4-telas Specification
 
+> ⚠ **DESATUALIZADO** — Esta spec descreve o rail com 4 telas e rail fixo lateral.
+> O redesign (change `mockup-redesign-lote`) substitui o rail fixo por **gaveta retrátil** e adiciona a **5ª tela "Verificar"**.
+> Esta spec será atualizada pela change **C5** na FASE 2. Não usar como referência de design — consultar `docs/GUIA-INTERACOES.md`.
+
 ## Purpose
 TBD - created by archiving change plano-execucao-mockup-v4. Update Purpose after archive.
 ## Requirements
 ### Requirement: Rail lateral com 4 botões-lugar
 
-O sistema SHALL exibir um rail lateral escuro (cor de fundo `COLOR_RAIL`) fixo à esquerda da janela principal, com 4 botões verticais: **Lote**, **Editor**, **Códigos**, **Histórico**. O botão ativo SHALL ter um filete laranja (`COLOR_CTA`) na borda esquerda. O rail SHALL ter largura fixa (~56px). No topo do rail, acima dos botões, o sistema SHALL exibir a **marca FlowNC** — o símbolo de linhas de "flow" (três linhas horizontais decrescentes), **desenhado via QPainter** (não bitmap), na cor azul da identidade.
+O sistema SHALL exibir um rail lateral escuro (cor de fundo `COLOR_RAIL`) fixo à esquerda da janela principal, com 4 botões verticais: **Lote**, **Editor**, **Códigos**, **Histórico**. O botão ativo SHALL ter um filete laranja (`COLOR_CTA`) na borda esquerda. O rail SHALL ter largura fixa (~56px). No topo do rail, acima dos botões, o sistema SHALL exibir a **marca FlowNC** — o símbolo de linhas de "flow" (três linhas horizontais decrescentes de espessura aumentada e extremidades arredondadas, alinhadas à direita em formato uniforme de acordo com a nova identidade de marca), **desenhado via QPainter** (não bitmap), na cor azul da identidade (`COLOR_BRAND`).
 
-#### Scenario: Botão ativo com filete laranja
+#### Scenario: Desenho vetorial refinado no topo do rail
 
-- **WHEN** a tela Lote está ativa
-- **THEN** o botão "Lote" no rail exibe o filete laranja e os demais botões não têm filete
-
-#### Scenario: Clicar em botão muda tela ativa
-
-- **WHEN** o usuário clica em "Histórico" no rail
-- **THEN** a área principal exibe a tela Histórico e o filete laranja move para o botão "Histórico"
-
-#### Scenario: Marca FlowNC no topo do rail
-
-- **WHEN** o rail é exibido
-- **THEN** o topo mostra a marca de linhas de "flow" (desenhada via QPainter), não um ponto genérico
+- **WHEN** o rail lateral é instanciado
+- **THEN** o topo exibe o símbolo de linhas de "flow" redesenhado via QPainter com espessura de traço refinada (flowmark) na cor azul da marca
 
 ### Requirement: Bolinha de status no botão Editor
 

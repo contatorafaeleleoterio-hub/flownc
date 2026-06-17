@@ -1,5 +1,10 @@
 # FlowNC — Documento Central de Contexto (para qualquer agente de IA)
 
+> ⚠ **ATENÇÃO — seções parcialmente desatualizadas:**
+> As **seções 5 (Tela Lote) e 4 (estrutura geral)** descrevem o estado anterior ao redesign de 2026-06-16.
+> Para interações e comportamentos corretos do redesign, consultar **`docs/GUIA-INTERACOES.md`** (fonte canônica).
+> As seções 1–3, 6–15 seguem válidas.
+
 > **Para que serve este documento:** entregue este arquivo a qualquer ferramenta/agente de IA
 > (pesquisa, análise de mercado, copywriting, ideação de funções, UX, aprimoramentos em geral)
 > como base única e suficiente sobre o produto. Ele reflete **exatamente o design aprovado**:
