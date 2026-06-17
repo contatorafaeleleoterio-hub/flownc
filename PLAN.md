@@ -1,6 +1,6 @@
 # PLAN — FlowNC (PLANO ÚNICO E CANÔNICO)
 
-status: em refino (etapa 4/5 — resiliência) · última revisão: 2026-06-17
+status: pronto · última revisão: 2026-06-17
 
 > **ESTE É O ÚNICO PLANO.** Substitui e unifica o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (que fica só como laudo técnico detalhado por item) e qualquer versão anterior deste `PLAN.md`. Para executar, siga **somente este arquivo**.
 >
@@ -196,7 +196,11 @@ Passos específicos a executar **dentro** do `apply` de cada change (critério e
 ---
 
 ## Parte D — Critérios transversais (valem para todo passo)
-- **D.1** Toda verificação roda no venv `flownc/.venv` (PySide6 6.11.1) → `pytest` + `ruff` + `mypy` verdes, zero regressões.
+- **D.1** Toda verificação roda no venv `flownc/.venv` (PySide6 6.11.1) → `pytest` + `ruff` + `mypy` verdes, zero regressões. **Comandos exatos (rodar a partir da pasta `flownc/`, onde está o `pyproject.toml`):**
+  - testes: `.venv\Scripts\python.exe -m pytest`
+  - lint: `.venv\Scripts\python.exe -m ruff check .`
+  - tipos: `.venv\Scripts\python.exe -m mypy` (o alvo já vem do `pyproject.toml` → `[tool.mypy] files = ["core"]`; não passar caminho à mão)
+  - "código 0" = o comando termina sem erro (no PowerShell, `$LASTEXITCODE` igual a 0 logo após rodar).
 - **D.2** Toda change termina com `/opsx:archive` → pasta em `openspec/changes/archive/` e specs vivas afetadas atualizadas.
 - **D.3** Todo fecho de change sincroniza `docs/CONTEXTO-FLOWNC.md` + `HANDOFF.md` → os dois citam a change recém-arquivada.
 - **D.4 (resiliência)** Antes de todo passo que escreve arquivos, repo deve estar limpo; fallback padrão em qualquer falha que suje o working tree = **reverter (`git restore .`) e reportar**, nunca seguir por cima de estado quebrado.

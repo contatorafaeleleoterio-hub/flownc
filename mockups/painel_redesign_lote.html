@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC — Redesign (Edições em Lote) · mockup</title>
+<!--
+  Mockup do REDESIGN — change `mockup-redesign-lote`, sincronizado com docs/GUIA-INTERACOES.md v1.8.0.
+  Reaproveita o design system "Precisão Laranja" + IBM Plex do contrato painel_final_aprovado.html.
+  Tela "Edições em Lote" em alta fidelidade; Editor 2D / Verificador em Lote em fidelidade média;
+  demais itens como stubs "Em breve". Nada é gravado — é mockup navegável.
+-->
+<style>
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;src:url("assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:600;src:url("assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:700;src:url("assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:500;src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:600;src:url("assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
+
+  :root{
+    --sans:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    --bg:#FFFFFF; --surface:#F7F9FC; --panel-left:#EDF0F5; --panel-right:#E5EAF2;
+    --text:#1A2533; --text-2:#4E6278; --text-3:#8FA5C2;
+    --border:#CCD4E0; --border-strong:#B8C6D6;
+    --slate:#2B3A4A; --slate-2:#3A4F63; --slate-hv:#1F2C39;
+    --success:#2D6B2D; --success-bg:#EAF5EA; --success-border:#8FC98F;
+    --warning:#A16207; --warning-bg:#FFF8E1; --warning-border:#D4A840;
+    --danger:#D93025; --danger-bg:#FEECEB; --danger-border:#F0948D;
+    --accent:#E85D04; --accent-hv:#C94E00; --accent-bg:#FFF3ED; --accent-border:#F0A87A;
+    --disabled-bg:#EEF1F5; --disabled-text:#B0BFD0;
+    --code-bg:#EDF0F5; --overlay:rgba(15,20,25,.55);
+    --radius-sm:4px; --radius-md:6px; --radius-pill:20px;
+    --h-top:56px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{font:400 14px/1.5 var(--sans);color:var(--text);background:var(--surface);overflow:hidden;}
+  button{font-family:inherit;cursor:pointer;}
+  .mono{font-family:var(--mono);}
+
+  /* ===== App shell ===== */
+  .app{display:flex;flex-direction:column;height:100vh;min-width:1180px;}
+  /* Cabeçalho global — só a logo */
+  .topbar{height:var(--h-top);min-height:var(--h-top);background:var(--slate);border-bottom:1px solid var(--slate-hv);
+    display:flex;align-items:center;padding:0 20px;color:#fff;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .nm-logo{height:22px;width:auto;display:block;}
+  .brand .nm-fallback{font:700 15px/1.2 var(--sans);color:#fff;display:none;}
+  .brand .sub{font:700 10px/1.4 var(--sans);letter-spacing:2px;color:#8FA5C2;text-transform:uppercase;}
+
+  .body{flex:1;display:flex;min-height:0;}
+
+  /* ===== Gaveta de navegação ===== */
+  .drawer{width:0;background:var(--slate);border-right:1px solid var(--slate-hv);overflow:hidden;
+    display:flex;flex-direction:column;transition:width 160ms ease-out;flex-shrink:0;}
+  .drawer.open{width:248px;}
+  @media (prefers-reduced-motion: reduce){ .drawer{transition:none;} }
+  .drawer-scroll{flex:1;overflow-y:auto;padding:12px 8px;}
+  .nav-group-title{font:700 10px/1.4 var(--sans);letter-spacing:.8px;color:var(--text-3);
+    text-transform:uppercase;padding:14px 12px 6px;white-space:nowrap;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);
+    color:#B9C6D6;white-space:nowrap;border:none;background:none;width:100%;text-align:left;font:600 13px/1 var(--sans);
+    position:relative;}
+  .nav-item .ico{width:18px;text-align:center;flex-shrink:0;}
+  .nav-item:hover{background:var(--slate-2);color:#fff;}
+  .nav-item.active{background:var(--slate-2);color:#fff;box-shadow:inset 3px 0 0 var(--accent);}
+  .nav-item.soon{color:#5E748B;}
+  .nav-item .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent);}
+  /* Toggle no RODAPÉ da gaveta */
+  .drawer-footer{border-top:1px solid var(--slate-hv);padding:8px;}
+  .drawer-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:var(--radius-sm);
+    border:none;background:none;color:#B9C6D6;font:600 13px/1 var(--sans);white-space:nowrap;}
+  .drawer-toggle:hover{background:var(--slate-2);color:#fff;}
+  /* Botão de abrir quando fechada (fixo na borda esquerda, no rodapé) */
+  .rail-mini{width:44px;flex-shrink:0;background:var(--slate);border-right:1px solid var(--slate-hv);
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10px;}
+  .rail-mini.hidden{display:none;}
+  .rail-toggle{width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--slate-hv);
+    background:var(--slate-2);color:#fff;font-size:16px;}
+  .rail-toggle:hover{background:var(--slate-hv);}
+
+  /* ===== Conteúdo / telas ===== */
+  .content{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;}
+  .screen{display:none;flex:1;min-height:0;flex-direction:column;}
+  .screen.active{display:flex;}
+
+  /* ===== Barra de progresso (só Edições em Lote) ===== */
+  .progress{height:4px;background:#DDE3EE;flex-shrink:0;position:relative;}
+  .progress .fill{height:100%;width:0;background:var(--accent);transition:width 220ms ease-out;position:relative;}
+  .progress .fill::after{content:"›";position:absolute;right:-3px;top:-7px;color:var(--accent);font-weight:700;font-size:16px;}
+  .progress .fill.full::after{animation:pulse 1.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  /* ===== Layout 2 colunas + splitter ===== */
+  .work{flex:1;display:flex;min-height:0;}
+  .col{display:flex;flex-direction:column;min-width:320px;min-height:0;overflow:hidden;}
+  .col-left{flex:1.6 1 0;background:var(--panel-left);}
+  .col-right{flex:1 1 0;background:var(--panel-right);}
+  .splitter{width:6px;background:var(--border);cursor:col-resize;flex-shrink:0;}
+  .splitter:hover{background:var(--accent-border);}
+
+  .section-head{padding:14px 18px 8px;font:700 11px/1.4 var(--sans);letter-spacing:.6px;
+    text-transform:uppercase;color:var(--text-2);}
+  .col-scroll{flex:1;overflow-y:auto;padding:0 18px 18px;}
+
+  /* ===== Compositor ===== */
+  .composer{background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;}
+  .tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface);}
+  .tab{flex:1;padding:11px 8px;border:none;background:none;font:600 12px/1 var(--sans);color:var(--text-2);
+    border-bottom:2px solid transparent;}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent);background:#fff;}
+  .tab-body{padding:16px;}
+  .pane{display:none;}
+  .pane.active{display:block;}
+  .field-label{font:700 10px/1.4 var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--text-2);margin:0 0 5px;}
+  .pair{display:flex;gap:10px;align-items:flex-end;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius-md);padding:10px;margin-bottom:8px;position:relative;}
+  .pair .f{flex:1;}
+  input,textarea,select{font-family:var(--sans);font-size:13px;width:100%;padding:9px 10px;border:1px solid var(--border-strong);
+    border-radius:var(--radius-sm);background:#fff;color:var(--text);}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-border);outline-offset:0;border-color:var(--accent);}
+  textarea{resize:vertical;min-height:64px;font-family:var(--mono);}
+  .btn-plus{width:38px;height:38px;flex-shrink:0;border:1px solid var(--border-strong);background:#fff;border-radius:var(--radius-sm);
+    color:var(--accent);font-size:20px;font-weight:700;}
+  .btn-plus:hover{background:var(--accent-bg);}
+  .pair .rm{position:absolute;top:6px;right:8px;border:none;background:none;color:var(--text-3);font-size:14px;padding:2px;}
+  .pair .rm:hover{color:var(--danger);}
+  .hint-save{font:600 12px/1.4 var(--sans);color:var(--accent);margin-top:4px;cursor:pointer;display:none;}
+  .hint-save.show{display:block;}
+  .ex-rename{margin-top:10px;background:var(--code-bg);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);
+    padding:10px;font-family:var(--mono);font-size:13px;color:var(--text);}
+  .ex-rename small{display:block;font-family:var(--sans);color:var(--text-2);margin-top:6px;}
+
+  .aba-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;}
+  .btn{height:40px;padding:0 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:#fff;
+    color:var(--slate);font:600 13px/1 var(--sans);display:inline-flex;align-items:center;gap:6px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(20,28,38,.08);}
+  .btn:hover{background:var(--panel-right);}
+  .btn.ghost{background:none;box-shadow:none;}
+  .btn.primary-add{background:var(--slate);color:#fff;border-color:var(--slate);}
+  .btn.primary-add:hover{background:var(--slate-hv);}
+  .btn.save-green{background:var(--success);color:#fff;border:none;}
+  .btn.save-green:hover{background:#255a25;}
+  .btn.save-green:disabled{background:#DDE3EE;color:var(--text-3);cursor:not-allowed;}
+  .btn.sm{height:32px;padding:0 10px;font-size:12px;}
+  .btn-cfg{margin-left:auto;}
+
+  /* ===== Receita ===== */
+  .recipe{margin-top:18px;}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:10px;overflow:hidden;}
+  .card.flash{animation:flashcard .6s ease-in-out;}
+  @keyframes flashcard{0%,100%{box-shadow:none;}50%{box-shadow:0 0 0 3px var(--accent-border);}}
+  .card-row{display:flex;align-items:center;gap:10px;padding:11px 12px;}
+  .card-num{font-family:var(--mono);font-weight:700;color:var(--text-2);}
+  .card-summary{flex:1;font-weight:600;}
+  .card-scope{font-size:12px;color:var(--text-2);cursor:pointer;text-decoration:underline dotted;}
+  .act{border:1px solid var(--border-strong);background:#fff;border-radius:var(--radius-sm);padding:5px 9px;font:600 12px/1 var(--sans);
+    color:var(--text-2);display:inline-flex;gap:4px;}
+  .act:hover{background:var(--surface);}
+  .act.danger{color:var(--danger);border-color:var(--danger-border);}
+  .act.danger:hover{background:var(--danger-bg);}
+  .accordion{border-top:1px solid var(--border);background:var(--surface);display:none;}
+  .accordion.open{display:block;}
+  .file-row{display:grid;grid-template-columns:1fr 110px 70px 32px;gap:10px;align-items:center;
+    padding:8px 14px;border-bottom:1px solid var(--border);font-size:13px;}
+  .file-row:last-child{border-bottom:none;}
+  .file-row .fdate,.file-row .fsize{font-family:var(--mono);font-size:12px;color:var(--text-2);}
+  .file-row .trash{border:none;background:none;color:var(--text-3);font-size:14px;}
+  .file-row .trash:hover{color:var(--danger);}
+  .card.orphan{background:var(--warning-bg);border-color:var(--warning-border);}
+  .orphan-msg{display:flex;align-items:center;gap:8px;padding:11px 12px;color:var(--warning);font-weight:600;}
+  .orphan-actions{display:flex;gap:8px;padding:0 12px 12px;}
+
+  .empty{padding:30px;text-align:center;color:var(--text-3);border:1px dashed var(--border-strong);border-radius:var(--radius-md);}
+
+  /* ===== Painel de Programas ===== */
+  .prog-head{padding:12px 16px 8px;display:flex;gap:8px;align-items:center;}
+  .search{flex:1;position:relative;}
+  .prog-list{flex:1;overflow-y:auto;padding:0 8px 8px;position:relative;}
+  .plr{display:grid;grid-template-columns:26px 1fr 120px 70px auto;gap:8px;align-items:center;
+    padding:9px 10px;border-bottom:1px solid var(--border);font-size:13px;position:relative;}
+  .plr:hover{background:var(--panel-right);}
+  .plr.sel{background:var(--success-bg);}
+  .plr.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--success);}
+  .plr.flash-off{animation:flashoff .5s ease-out;}
+  @keyframes flashoff{0%{background:var(--success-bg);}100%{background:transparent;}}
+  .plr input[type=checkbox]{width:16px;height:16px;}
+  .plr .pname{font-weight:600;}
+  .plr .pdate,.plr .psize{font-family:var(--mono);font-size:12px;color:var(--text-2);}
+  .plr .ed2d{border:1px solid var(--border-strong);background:#fff;border-radius:var(--radius-sm);
+    padding:4px 8px;font:600 11px/1 var(--sans);color:var(--text-2);}
+  .plr .ed2d:hover{background:var(--surface);}
+  .back-top{position:absolute;right:14px;bottom:14px;background:var(--slate);color:#fff;border:none;
+    border-radius:var(--radius-pill);padding:8px 14px;font:600 12px/1 var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.2);display:none;}
+
+  /* ===== Rodapé / CTA ===== */
+  .footer{flex-shrink:0;border-top:1px solid var(--border);background:var(--surface);
+    display:flex;align-items:center;gap:16px;padding:12px 18px;}
+  .counter{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--text);}
+  .why{color:var(--warning);font-size:12px;font-weight:600;}
+  .cta{margin-left:auto;height:48px;padding:0 28px;border:none;border-radius:var(--radius-md);
+    background:var(--accent);color:#fff;font:700 15px/1 var(--sans);}
+  .cta:hover{background:var(--accent-hv);}
+  .cta:disabled{background:var(--disabled-bg);color:var(--disabled-text);cursor:not-allowed;}
+
+  /* ===== Modal revisão ===== */
+  .overlay{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;z-index:50;}
+  .overlay.open{display:flex;}
+  .modal{background:#fff;border-radius:8px;width:560px;max-width:92vw;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;}
+  .modal-head{background:var(--success-bg);border-bottom:1px solid var(--success-border);padding:18px;}
+  .modal-head .big{font-family:var(--mono);font-weight:700;font-size:30px;color:var(--success);}
+  .modal-body{padding:16px 18px;overflow-y:auto;}
+  .rev-card{border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:8px;}
+  .rev-card .diff{font-family:var(--mono);font-size:12px;margin-top:4px;}
+  .rev-card .old{color:var(--danger);}
+  .rev-card .new{color:var(--success);}
+  .safety{background:var(--code-bg);border-radius:var(--radius-sm);padding:10px;font-size:12px;color:var(--text-2);margin-top:6px;}
+  .modal-foot{border-top:1px solid var(--border);background:#E5EAF2;padding:14px 18px;display:flex;align-items:center;gap:12px;}
+  .modal-foot .verdict{font-weight:600;color:var(--text-2);font-size:13px;}
+  .btn-write{margin-left:auto;height:48px;padding:0 24px;border:none;border-radius:var(--radius-md);
+    background:var(--accent);color:#fff;font:700 15px/1 var(--sans);}
+  .btn-write:hover{background:var(--accent-hv);}
+  .btn-cancel{height:48px;padding:0 18px;border:1px solid var(--border-strong);background:#fff;border-radius:var(--radius-md);font:600 14px/1 var(--sans);}
+
+  /* ===== Toast ===== */
+  .toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;}
+  .toast{background:var(--slate);color:#fff;padding:11px 18px;border-radius:var(--radius-pill);font:600 13px/1 var(--sans);
+    box-shadow:0 3px 10px rgba(0,0,0,.25);animation:tin .15s ease-out;}
+  @keyframes tin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  /* ===== Stubs / fidelidade média ===== */
+  .stub{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-3);gap:10px;}
+  .stub .big{font-size:40px;}
+  .mid{flex:1;overflow:auto;padding:20px;}
+  .mid h2{font-size:16px;margin:0 0 14px;}
+  /* Editor 2D: faixa de arquivos + editor */
+  .ed2d-wrap{flex:1;display:flex;min-height:0;}
+  .ed-strip{width:216px;flex-shrink:0;background:var(--panel-left);border-right:1px solid var(--border);display:flex;flex-direction:column;}
+  .ed-strip .strip-head{padding:12px 14px 8px;font:700 10px/1.4 var(--sans);letter-spacing:.5px;text-transform:uppercase;color:var(--text-2);}
+  .strip-list{flex:1;overflow-y:auto;}
+  .striprow{display:flex;align-items:center;gap:8px;padding:9px 14px;border:none;background:none;width:100%;text-align:left;
+    font:600 13px/1 var(--sans);color:var(--text);font-family:var(--mono);}
+  .striprow:hover{background:var(--panel-right);}
+  .striprow.cur{background:var(--slate);color:#fff;box-shadow:inset 3px 0 0 var(--accent);}
+  .striprow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .striprow .dirty{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .ed-main{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px;overflow:hidden;}
+  .ed-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .ed-fname{font-family:var(--mono);font-weight:600;color:var(--slate);}
+  .ed-selo{font:600 11px/1 var(--sans);color:var(--accent);}
+  .ed-nobackup{display:flex;align-items:center;gap:4px;font:600 12px/1 var(--sans);color:var(--warning);background:var(--warning-bg);padding:4px 8px;border-radius:var(--radius-sm);}
+  .ed-toolbar{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);padding:8px 10px;flex-wrap:wrap;}
+  .ed-sep{width:1px;height:22px;background:var(--border);}
+  .ed-save-bar{display:flex;gap:8px;margin:8px 0 0;align-items:center;}
+  .ed-warn{height:22px;color:var(--warning);font-size:12px;font-weight:600;display:flex;align-items:center;}
+  .ed-area{flex:1;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);font-family:var(--mono);font-size:13px;padding:12px;color:var(--text);white-space:pre;overflow:auto;}
+  .ed-block{margin-top:8px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);}
+  .ed-block summary{padding:9px 12px;font:600 13px/1 var(--sans);cursor:pointer;color:var(--slate);}
+  .ed-block .inner{padding:0 12px 12px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-bg);border:1px solid var(--accent-border);
+    color:var(--accent-hv);border-radius:var(--radius-pill);padding:5px 12px;font:600 12px/1 var(--sans);margin:0 6px 6px 0;}
+  table.report{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;}
+  table.report th,table.report td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:13px;}
+  table.report th{background:var(--surface);font:700 11px/1.4 var(--sans);text-transform:uppercase;color:var(--text-2);}
+  .yes{color:var(--success);font-weight:700;} .no{color:var(--text-3);}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 1. Cabeçalho global -->
+  <div class="topbar">
+    <div class="brand">
+      <img src="../flownc/assets/logo/logo_flownc.png" alt="FlowNC" class="nm-logo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="nm-fallback">FlowNC</span>
+      <span class="sub">Editor de Lotes</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- mini-rail com botão de abrir (some quando a gaveta está aberta) -->
+    <div class="rail-mini" id="railMini">
+      <button class="rail-toggle" id="railOpen" title="Abrir menu (Ctrl+B)">☰</button>
+    </div>
+
+    <!-- 2. Gaveta de navegação agrupada -->
+    <nav class="drawer" id="drawer">
+      <div class="drawer-scroll">
+        <button class="nav-item" data-screen="soon" data-name="Dashboard">Dashboard</button>
+        <div class="nav-group-title">Edição</div>
+        <button class="nav-item active" data-screen="lote">Edições em Lote</button>
+        <button class="nav-item" data-screen="editor">Editor 2D <span class="dot" title="alteração não salva"></span></button>
+        <button class="nav-item" data-screen="verificar">Verificador em Lote</button>
+        <div class="nav-group-title">Ferramentas</div>
+        <button class="nav-item soon" data-screen="soon" data-name="Calc. Massa">Calc. Massa</button>
+        <button class="nav-item soon" data-screen="soon" data-name="Calc. Trig.">Calc. Trig.</button>
+        <button class="nav-item soon" data-screen="soon" data-name="Calc. de Parâmetros">Calc. de Parâmetros</button>
+        <button class="nav-item soon" data-screen="soon" data-name="Conversão de Arquivo">Conversão de Arquivo</button>
+        <button class="nav-item soon" data-screen="soon" data-name="Tabelas">Tabelas ▸</button>
+        <div class="nav-group-title">Referência</div>
+        <button class="nav-item soon" data-screen="soon" data-name="Biblioteca de Código ISO">Biblioteca de Código ISO</button>
+      </div>
+      <!-- Toggle no RODAPÉ -->
+      <div class="drawer-footer">
+        <button class="drawer-toggle" id="drawerClose" title="Fechar menu (Ctrl+B)"><span class="ico">«</span>Recolher menu</button>
+      </div>
+    </nav>
+
+    <!-- Conteúdo -->
+    <div class="content">
+
+      <!-- ===== TELA: Edições em Lote (alta fidelidade) ===== -->
+      <section class="screen active" id="screen-lote">
+        <!-- 3. Barra de progresso -->
+        <div class="progress"><div class="fill" id="progFill"></div></div>
+
+        <div class="work" id="work">
+          <!-- Coluna esquerda: Compositor + Receita -->
+          <div class="col col-left">
+            <div class="section-head">Editar lote</div>
+            <div class="col-scroll">
+              <!-- Compositor -->
+              <div class="composer">
+                <div class="tabs">
+                  <button class="tab active" data-tab="sub">Substituir código</button>
+                  <button class="tab" data-tab="blk">Inserir bloco</button>
+                  <button class="tab" data-tab="ren">Renomear programa</button>
+                  <button class="tab" data-tab="rem">Remover código</button>
+                </div>
+                <div class="tab-body">
+                  <!-- Aba Substituir (empilha pares) -->
+                  <div class="pane active" id="pane-sub">
+                    <div id="subStack">
+                      <div class="pair">
+                        <div class="f"><div class="field-label">De</div><input placeholder="ex: G54" oninput="codeHint(this)"></div>
+                        <div class="f"><div class="field-label">Para</div><input placeholder="ex: G55 (ou ✕ remover)"></div>
+                        <button class="btn-plus" title="Empilhar outra troca" onclick="addStack('subStack','sub')">+</button>
+                      </div>
+                    </div>
+                    <div class="hint-save" id="hint-sub">Salvar “<span></span>” na biblioteca?</div>
+                    <div class="aba-actions">
+                      <button class="btn primary-add" onclick="addToLote('3 trocas')">+ Adicionar alterações ao lote</button>
+                      <button class="btn sm btn-cfg">Salvar troca</button>
+                      <button class="btn sm">Abrir troca</button>
+                    </div>
+                  </div>
+                  <!-- Aba Inserir bloco (empilha blocos) -->
+                  <div class="pane" id="pane-blk">
+                    <div id="blkStack">
+                      <div class="pair" style="flex-direction:column;align-items:stretch;">
+                        <button class="rm" title="remover" onclick="rmPair(this)" style="display:none;">✕</button>
+                        <div class="f"><div class="field-label">Bloco a inserir (uma instrução por linha)</div><textarea placeholder="G43 H01&#10;M08"></textarea></div>
+                        <div class="f"><div class="field-label">Posição</div>
+                          <select><option>Abaixo da 1ª ocorrência de…</option><option>Abaixo da linha Nº…</option></select>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="btn sm" style="margin-top:8px;" onclick="addStack('blkStack','blk')">+ Empilhar outro bloco</button>
+                    <div class="aba-actions">
+                      <button class="btn primary-add" onclick="addToLote('2 blocos')">+ Adicionar alterações ao lote</button>
+                      <button class="btn sm btn-cfg">Salvar bloco</button>
+                      <button class="btn sm">Abrir bloco</button>
+                    </div>
+                  </div>
+                  <!-- Aba Renomear (NÃO empilha) + exemplo de prefixo -->
+                  <div class="pane" id="pane-ren">
+                    <div style="display:flex;gap:10px;">
+                      <div class="f" style="flex:1;"><div class="field-label">Prefixo (texto fixo)</div><input id="renPre" value="PECA_" oninput="renEx()"></div>
+                      <div class="f" style="width:130px;"><div class="field-label">Começar em Nº</div><input id="renNum" value="10" oninput="renEx()"></div>
+                    </div>
+                    <div class="ex-rename" id="renExample">
+                      PECA_10.nc · PECA_11.nc · PECA_12.nc …
+                      <small><b>Prefixo</b> é o texto fixo no começo do nome; o <b>número</b> muda a cada programa.</small>
+                    </div>
+                    <div class="aba-actions">
+                      <button class="btn primary-add" onclick="addToLote('renomear')">+ Adicionar alterações ao lote</button>
+                      <button class="btn sm btn-cfg">Salvar renomeio</button>
+                      <button class="btn sm">Abrir renomeio</button>
+                    </div>
+                  </div>
+                  <!-- Aba Remover código (empilha) -->
+                  <div class="pane" id="pane-rem">
+                    <div id="remStack">
+                      <div class="pair">
+                        <div class="f"><div class="field-label">Código a remover</div><input placeholder="ex: M09  (ou só S → remove S2000…)"></div>
+                        <button class="btn-plus" title="Empilhar outra remoção" onclick="addStack('remStack','rem')">+</button>
+                      </div>
+                    </div>
+                    <div class="aba-actions">
+                      <button class="btn primary-add" onclick="addToLote('remover')">+ Adicionar alterações ao lote</button>
+                      <button class="btn sm btn-cfg">Salvar remoção</button>
+                      <button class="btn sm">Abrir remoção</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Receita -->
+              <div class="recipe">
+                <div class="section-head" style="padding-left:0;">Receita do lote</div>
+                <div id="recipeList">
+                  <!-- cartão exemplo -->
+                  <div class="card">
+                    <div class="card-row">
+                      <span class="card-num">[01]</span>
+                      <span class="card-summary">Substituir G54→G55 (+2 trocas)</span>
+                      <span class="card-scope" onclick="this.closest('.card').querySelector('.accordion').classList.toggle('open')">4 programas ▾</span>
+                      <button class="act">✎ Editar</button>
+                      <button class="act">⧉ Duplicar</button>
+                      <button class="act danger">✕ Excluir</button>
+                    </div>
+                    <div class="accordion">
+                      <div class="file-row"><span>O2170.nc</span><span class="fdate">12/06 14:30</span><span class="fsize">3 KB</span><button class="trash">✕</button></div>
+                      <div class="file-row"><span>O2171.nc</span><span class="fdate">12/06 14:31</span><span class="fsize">2 KB</span><button class="trash">✕</button></div>
+                      <div class="file-row"><span>O2172.nc</span><span class="fdate">11/06 09:12</span><span class="fsize">4 KB</span><button class="trash">✕</button></div>
+                      <div class="file-row"><span>O2173.nc</span><span class="fdate">11/06 09:15</span><span class="fsize">3 KB</span><button class="trash">✕</button></div>
+                    </div>
+                  </div>
+                  <!-- cartão órfão exemplo -->
+                  <div class="card orphan">
+                    <div class="orphan-msg">⚠ [02] Inserir bloco — sem nenhum programa</div>
+                    <div class="orphan-actions">
+                      <button class="btn sm">Atribuir marcados</button>
+                      <button class="btn sm danger" style="color:var(--danger);border-color:var(--danger-border);">Remover alteração</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Splitter -->
+          <div class="splitter" id="splitter"></div>
+
+          <!-- Coluna direita: Programas -->
+          <div class="col col-right">
+            <div class="section-head">Programas · espelho ao vivo da pasta</div>
+            <div class="prog-head">
+              <div class="search"><input placeholder="buscar..." oninput="filterProg(this.value)"></div>
+              <button class="btn sm" onclick="toggleAll()">Marcar todos</button>
+            </div>
+            <div class="prog-list" id="progList"></div>
+            <button class="back-top" id="backTop" onclick="document.getElementById('progList').scrollTo({top:0,behavior:'smooth'})">↑ Voltar ao topo</button>
+          </div>
+        </div>
+
+        <!-- Rodapé / CTA -->
+        <div class="footer">
+          <span class="counter" id="counter">0 marcados · 2 alterações</span>
+          <span class="why" id="why">Alteração 2 sem programas</span>
+          <button class="cta" id="cta" disabled onclick="openReview()">Executar alteração</button>
+        </div>
+      </section>
+
+      <!-- ===== TELA: Editor 2D (faixa de arquivos + editor) ===== -->
+      <section class="screen" id="screen-editor">
+        <div class="ed2d-wrap">
+          <!-- Faixa de arquivos (lista lateral — navega sem sair da tela) -->
+          <div class="ed-strip">
+            <div class="strip-head">Programas da pasta</div>
+            <div class="strip-list" id="stripList"></div>
+          </div>
+          <!-- Editor -->
+          <div class="ed-main">
+            <div class="ed-head">
+              <span style="font-weight:600;">Editando</span>
+              <span class="ed-fname" id="edFname">O2171.nc</span>
+              <span class="ed-selo" id="edSelo">● alterações não salvas</span>
+              <span class="ed-nobackup">⚠ salva direto, sem cópia</span>
+              <span style="margin-left:auto;display:flex;gap:8px;">
+                <button class="btn sm">↶</button><button class="btn sm">↷</button><button class="btn sm">Salvar como…</button>
+              </span>
+            </div>
+            <!-- Barra localizar/substituir (sempre visível) -->
+            <div class="ed-toolbar">
+              <input style="width:150px;" placeholder="localizar (Ctrl+F)">
+              <span class="mono" style="font-size:12px;color:var(--text-2);">3/12</span>
+              <button class="btn sm" title="anterior">‹</button><button class="btn sm" title="próxima">›</button>
+              <span class="ed-sep"></span>
+              <input style="width:150px;" placeholder="substituir por">
+              <button class="btn sm">Substituir</button>
+              <button class="btn sm">Substituir todos</button>
+            </div>
+            <!-- Salvar VERDE em barra própria, à esquerda, acima do editor -->
+            <div class="ed-save-bar">
+              <button class="btn sm save-green">Salvar</button>
+              <button class="btn sm" onclick="document.querySelector('.nav-item[data-screen=lote]').click()">← Voltar ao Lote</button>
+            </div>
+            <div class="ed-warn">&nbsp;</div>
+            <div class="ed-area">%
+O2171 (PEÇA EIXO)
+N10 G54 G90
+N20 <span style="background:var(--warning-bg);box-shadow:0 0 0 1px var(--warning-border);">G54</span> reposiciona
+N30 G43 H01 Z100.
+N40 M08
+…</div>
+            <!-- Inserir bloco = painel colapsável -->
+            <details class="ed-block">
+              <summary>+ Inserir bloco</summary>
+              <div class="inner">
+                <textarea placeholder="G43 H01&#10;M08"></textarea>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <select style="flex:1;"><option>Abaixo da 1ª ocorrência de…</option><option>Abaixo da linha Nº…</option></select>
+                  <button class="btn sm primary-add">Inserir</button>
+                </div>
+              </div>
+            </details>
+            <div style="margin-top:10px;display:flex;gap:10px;align-items:center;">
+              <button class="btn sm">Códigos de edição</button>
+              <button class="btn sm ghost">Histórico</button>
+              <span style="font-size:12px;color:var(--text-3);">(saíram do menu — agora vivem aqui)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TELA: Verificador em Lote (fidelidade média) ===== -->
+      <section class="screen" id="screen-verificar">
+        <div class="mid">
+          <h2>Verificador em Lote</h2>
+          <p style="color:var(--text-2);font-size:13px;">Escopo: os mesmos programas marcados em Edições em Lote (estado compartilhado).</p>
+          <div style="margin:10px 0;">
+            <span style="font:700 10px/1 var(--sans);color:var(--text-2);">CÓDIGOS A CHECAR:</span><br><br>
+            <span class="chip">M09 ✕</span><span class="chip">G28 ✕</span><span class="chip">+ adicionar código</span>
+          </div>
+          <table class="report">
+            <thead><tr><th>Programa</th><th>M09</th><th>G28</th></tr></thead>
+            <tbody>
+              <tr><td>O2170.nc</td><td class="no">ausente</td><td class="yes">2×</td></tr>
+              <tr><td>O2171.nc</td><td class="yes">1×</td><td class="no">ausente</td></tr>
+              <tr><td>O2172.nc</td><td class="no">ausente</td><td class="no">ausente</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== STUB ===== -->
+      <section class="screen" id="screen-soon">
+        <div class="stub"><div class="big">🚧</div><div id="soonName" style="font-weight:600;color:var(--text-2);">Em breve</div></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal de revisão -->
+<div class="overlay" id="reviewOverlay">
+  <div class="modal">
+    <div class="modal-head"><div class="big">12 alterações</div><div style="color:var(--success);font-weight:600;">em 4 programas</div></div>
+    <div class="modal-body">
+      <div class="rev-card"><b>[01] Substituir G54→G55 (+2 trocas)</b>
+        <div class="diff"><span class="old">N10 G54 G90</span> → <span class="new">N10 G55 G90</span></div>
+      </div>
+      <div class="safety">Ao executar: gravação atômica + conferência dupla SHA-256 — o arquivo nunca fica parcial. <b>Sem cópia de backup.</b></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeReview()">Cancelar</button>
+      <span class="verdict">Revise antes de gravar</span>
+      <button class="btn-write" onclick="doPublish()">Gravar alterações</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+  // ===== Gaveta =====
+  const drawer=document.getElementById('drawer'), railMini=document.getElementById('railMini');
+  function setDrawer(open){
+    drawer.classList.toggle('open',open);
+    railMini.classList.toggle('hidden',open);
+    localStorage.setItem('flownc_drawer',open?'1':'0');
+  }
+  document.getElementById('railOpen').onclick=()=>setDrawer(true);
+  document.getElementById('drawerClose').onclick=()=>setDrawer(false);
+  document.addEventListener('keydown',e=>{ if(e.ctrlKey&&e.key.toLowerCase()==='b'){e.preventDefault();setDrawer(!drawer.classList.contains('open'));} });
+  // 1ª visita abre; senão lembra
+  (function(){ const s=localStorage.getItem('flownc_drawer'); setDrawer(s===null?true:s==='1'); })();
+
+  // ===== Navegação (NÃO fecha a gaveta ao navegar) =====
+  document.querySelectorAll('.nav-item').forEach(it=>{
+    it.onclick=()=>{
+      const scr=it.dataset.screen;
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      it.classList.add('active');
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById('screen-'+scr).classList.add('active');
+      if(scr==='soon') document.getElementById('soonName').textContent=it.dataset.name+' — em breve';
+    };
+  });
+
+  // ===== Abas do compositor =====
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById('pane-'+t.dataset.tab).classList.add('active');
+    };
+  });
+
+  // ===== Empilhar (+) =====
+  function addStack(stackId,kind){
+    const stack=document.getElementById(stackId);
+    const first=stack.firstElementChild;
+    const clone=first.cloneNode(true);
+    clone.querySelectorAll('input,textarea').forEach(i=>i.value='');
+    let rm=clone.querySelector('.rm');
+    if(!rm){ rm=document.createElement('button'); rm.className='rm'; rm.textContent='✕'; rm.title='remover'; rm.onclick=function(){rmPair(this)}; clone.appendChild(rm); }
+    rm.style.display='block'; rm.onclick=function(){rmPair(this)};
+    // tira o botão "+" do clone (o + vive no último/primeiro)
+    const plus=clone.querySelector('.btn-plus'); if(plus) plus.remove();
+    stack.appendChild(clone);
+  }
+  function rmPair(btn){ btn.closest('.pair').remove(); }
+
+  // ===== Autocomplete hint "salvar na biblioteca" =====
+  const LIB=['G54','G55','M08','M09','G28','T01','T02'];
+  function codeHint(inp){
+    const v=inp.value.trim().toUpperCase();
+    const h=document.getElementById('hint-sub');
+    if(v && !LIB.includes(v)){ h.querySelector('span').textContent=v; h.classList.add('show'); }
+    else h.classList.remove('show');
+  }
+
+  // ===== Exemplo de renomear =====
+  function renEx(){
+    const p=document.getElementById('renPre').value;
+    let n=parseInt(document.getElementById('renNum').value)||0;
+    document.getElementById('renExample').firstChild.textContent=
+      `${p}${n}.nc · ${p}${n+1}.nc · ${p}${n+2}.nc …`;
+  }
+
+  // ===== Programas (lista demo) =====
+  const PROGS=[];
+  for(let i=1;i<=24;i++){ PROGS.push({n:'O'+(2170+i)+'.nc',d:'1'+(i%3)+'/06 0'+(i%9)+':'+(10+i%40),s:(1+i%6)+' KB',sel:false}); }
+  const progList=document.getElementById('progList');
+  function renderProgs(){
+    progList.innerHTML='';
+    PROGS.forEach((p,idx)=>{
+      const row=document.createElement('div');
+      row.className='plr'+(p.sel?' sel':'');
+      row.dataset.idx=idx;
+      row.innerHTML=`<input type="checkbox" ${p.sel?'checked':''} onchange="toggleSel(${idx})">
+        <span class="pname">${p.n}</span><span class="pdate">${p.d}</span><span class="psize">${p.s}</span>
+        <button class="ed2d">Editor 2D</button>`;
+      progList.appendChild(row);
+    });
+    updateCounter();
+  }
+  function toggleSel(i){ PROGS[i].sel=!PROGS[i].sel; renderProgs(); }
+  function toggleAll(){ const any=PROGS.some(p=>!p.sel); PROGS.forEach(p=>p.sel=any); renderProgs(); }
+  function filterProg(q){ q=q.toLowerCase();
+    [...progList.children].forEach(r=>{ r.style.display=r.querySelector('.pname').textContent.toLowerCase().includes(q)?'':'none'; });
+  }
+  progList.addEventListener('scroll',()=>{ document.getElementById('backTop').style.display=progList.scrollTop>120?'block':'none'; });
+
+  // ===== Contador + barra de progresso + CTA =====
+  function updateCounter(){
+    const n=PROGS.filter(p=>p.sel).length;
+    document.getElementById('counter').textContent=`${n} marcados · 2 alterações`;
+    // barra: 33% (tem alteração) / 66% (marcados) / 100% (válido)
+    let pct=33; if(n>0)pct=66;
+    const orphan=document.querySelector('.card.orphan');
+    const valid=n>0 && !orphan;
+    if(valid)pct=100;
+    const fill=document.getElementById('progFill');
+    fill.style.width=pct+'%'; fill.classList.toggle('full',pct===100);
+    const cta=document.getElementById('cta'), why=document.getElementById('why');
+    if(orphan){ cta.disabled=true; why.textContent='Alteração 2 sem programas'; why.style.display=''; }
+    else if(n===0){ cta.disabled=true; why.textContent='Falta marcar 1 programa'; why.style.display=''; }
+    else { cta.disabled=false; why.style.display='none'; }
+  }
+
+  // ===== Adicionar ao lote: desmarca SEM rolar + feedback =====
+  function addToLote(label){
+    const keepScroll=progList.scrollTop;
+    const marked=[...progList.children].filter(r=>{const i=+r.dataset.idx;return PROGS[i].sel;});
+    marked.forEach(r=>r.classList.add('flash-off'));
+    setTimeout(()=>{ PROGS.forEach(p=>p.sel=false); renderProgs(); progList.scrollTop=keepScroll; },480);
+    toast('Alteração adicionada ao lote');
+  }
+
+  // ===== Toast =====
+  function toast(msg){
+    const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(()=>t.remove(),2600);
+  }
+
+  // ===== Modal revisão =====
+  function openReview(){ document.getElementById('reviewOverlay').classList.add('open'); }
+  function closeReview(){ document.getElementById('reviewOverlay').classList.remove('open'); }
+  function doPublish(){ closeReview(); toast('Executado ✓ — ver no Histórico'); }
+
+  // ===== Splitter =====
+  (function(){
+    const sp=document.getElementById('splitter'), left=document.querySelector('.col-left'), work=document.getElementById('work');
+    let drag=false;
+    sp.addEventListener('mousedown',()=>{drag=true;document.body.style.cursor='col-resize';});
+    window.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';});
+    window.addEventListener('mousemove',e=>{ if(!drag)return;
+      const rect=work.getBoundingClientRect(); const x=e.clientX-rect.left;
+      const min=320, max=rect.width-320; const w=Math.max(min,Math.min(max,x));
+      left.style.flex='0 0 '+w+'px';
+    });
+    sp.addEventListener('dblclick',()=>{ left.style.flex='1.6 1 0'; });
+  })();
+
+  // ===== Faixa de arquivos do Editor 2D =====
+  const stripList=document.getElementById('stripList');
+  function renderStrip(){
+    stripList.innerHTML='';
+    PROGS.slice(0,12).forEach((p,idx)=>{
+      const b=document.createElement('button');
+      b.className='striprow'+(idx===1?' cur':'');
+      b.innerHTML=`<span class="nm">${p.n}</span>${idx===1?'<span class="dirty" title="alteração não salva"></span>':''}`;
+      b.onclick=()=>{
+        [...stripList.children].forEach(c=>c.classList.remove('cur'));
+        b.classList.add('cur');
+        document.getElementById('edFname').textContent=p.n;
+      };
+      stripList.appendChild(b);
+    });
+  }
+
+  renderProgs();
+  renderStrip();
+</script>
+</body>
+</html>

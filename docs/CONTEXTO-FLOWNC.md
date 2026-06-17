@@ -1,6 +1,6 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
 
-**Versão: 1.2.0** · Última consolidação: 2026-06-17
+**Versão: 1.3.0** · Última consolidação: 2026-06-17
 
 > **Para a IA/agente:** ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa específica exigir. Este documento concentra tudo que foi decidido — mantê-lo enxuto e atualizado a cada "fim de sessão".
 >
@@ -9,6 +9,7 @@
 ### Histórico de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 1.3.0 | 2026-06-17 | Sessão de revisão do painel + construção do mockup novo `mockups/painel_redesign_lote.html`. GUIA→v1.8.0: renome "Edições em Lote", gaveta (toggle no rodapé, sem hover, não fecha ao navegar, 160ms+reduced-motion), barra 33/66/100, empilhar "+" em 3 abas, exemplo de prefixo, desmarcar sem rolar+feedback. |
 | 1.2.0 | 2026-06-17 | Consolidada §1.1 com as decisões de interação da sessão (menu, multi-pares, remover-endereço, conflito revisado, slide+prévia, salvar por aba). |
 | 1.1.0 | 2026-06-17 | Adotada regra de versionamento; sessão de revisão de painel/interações + reestruturação do menu (ver `GUIA-INTERACOES.md` 1.2.0). |
 | 1.0.0 | 2026-06-15 | Consolidação inicial da fonte de verdade. |
@@ -16,9 +17,11 @@
 ## 1. Objetivo e estado atual
 FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** de programas CNC (G-code), com gravação segura. O app já é **funcional** (4 telas, fluxo Conferir→Publicar real, gravação atômica). As fases de finalização **Renomear programa**, **padronizar cartões/ações** e **logo/identidade** já estão **concluídas e arquivadas**. O ciclo atual é a **auditoria revisada** (13 itens do Mestre + 5 melhorias) — plano único e canônico em **`PLAN.md` (raiz)**; o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` é só referência detalhada. Regra do ciclo: **mockup primeiro + aprovação antes de qualquer código** (FASE 1 = atualizar o mockup; depois 8 changes OpenSpec C1–C8).
 
-## 1.1 Decisões de interação 2026-06-17 (fonte de detalhe: `docs/GUIA-INTERACOES.md` v1.7.0)
+## 1.1 Decisões de interação 2026-06-17 (fonte de detalhe: `docs/GUIA-INTERACOES.md` v1.8.0)
 Sessão fechou as interações antes de refazer o mockup. Pontos duradouros:
-- **Menu reestruturado** em grupos (EDIÇÃO/FERRAMENTAS/REFERÊNCIA) + Dashboard. Renomes: Lote→**Edição em Série**, Editor→**Editor 2D**, Verificar→**Verificador em Lote**. Códigos e Histórico saem do menu → acessos dentro do Editor em Série. **Duas bibliotecas independentes**: Códigos de edição (reuso/autocomplete) × Biblioteca de Código ISO (referência). Atividade: `docs/impl/I9`.
+- **Menu reestruturado** em grupos (EDIÇÃO/FERRAMENTAS/REFERÊNCIA) + Dashboard. Renomes: Lote→**Edições em Lote**, Editor→**Editor 2D**, Verificar→**Verificador em Lote**. Códigos e Histórico saem do menu → acessos dentro de Edições em Lote.
+- **Gaveta (v1.8.0):** toggle no **rodapé** (não topo), **sem hover**, **não fecha ao navegar** (sidebar persistente, padrão desktop), animação **160ms** + `prefers-reduced-motion`. **Barra de progresso 33/66/100** (sem marco "selecionar pasta" — pasta vem pré-configurada). **Empilhar "+"** também em Inserir bloco e Remover código (Renomear não). **Renomear** com exemplo ao vivo do prefixo. **Adicionar ao lote** desmarca os programas **sem rolar a lista** + feedback (toast + flash).
+- **Mockup novo:** `mockups/painel_redesign_lote.html` (Edições em Lote alta fidelidade + Editor 2D c/ faixa de arquivos + Verificador + stubs). Construído puxando logo/cores/ícones do CONTRATO `painel_final_aprovado.html` — sem emoji colorido (só glifos monocromáticos ✎ ⧉ ✕ ↶ ↷ + ⚠). Aguardando GATE (G.1). **Duas bibliotecas independentes**: Códigos de edição (reuso/autocomplete) × Biblioteca de Código ISO (referência). Atividade: `docs/impl/I9`.
 - **Compositor**: 4 abas (Trocar código · Inserir bloco · Renomear · **Remover código**). Trocar código aceita **multi-pares** (vários De→Para p/ os mesmos programas) → 1 cartão agrupado. **Remover código** remove palavra de endereço (S→S2000, letra+valor) com aviso por programa. **Salvar/Abrir migrou para CADA aba** (Salvar troca/bloco/renomeio/remoção); saiu do cabeçalho. Botão "Adicionar alterações ao lote" deve ficar perto dos inputs.
 - **Stepper numerado descartado** → barra de progresso sutil.
 - **Conflito revisado**: escopo por PROGRAMA. Mesma origem→destinos diferentes em programas diferentes **não é conflito** (era falso-positivo). Conflito real só quando mesma origem→destinos diferentes no mesmo arquivo; bloqueio só em nome repetido/colisão.

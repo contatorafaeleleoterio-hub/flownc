@@ -1,6 +1,6 @@
 # Guia de Interações — FlowNC
 
-**Versão: 1.7.0** · Última atualização: 2026-06-17
+**Versão: 1.8.0** · Última atualização: 2026-06-17
 
 > Documento canônico de comportamentos, estados, transições e regras de ação da interface.
 > É a extensão do mockup `mockups/painel_final_aprovado.html` — o mockup mostra **como parece**,
@@ -28,6 +28,7 @@
 ### Histórico de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 1.8.0 | 2026-06-17 | Revisão do painel com o Mestre: renome "Lote"→"Edições em Lote"; gaveta com toggle no **rodapé**, **sem hover**, **não fecha ao navegar** (sidebar persistente), animação **160ms** + `prefers-reduced-motion`; barra de progresso **33/66/100** (sem marco "selecionar pasta"); empilhar "+" também em **Inserir bloco** e **Remover código** (Renomear não); **exemplo ao vivo do prefixo** no Renomear; Adicionar ao lote **desmarca sem rolar a lista** + feedback (toast + flash). |
 | 1.7.0 | 2026-06-17 | Diretriz: botão "Adicionar alterações ao lote" deve ficar próximo dos inputs (posição exata a definir no novo mockup). |
 | 1.6.0 | 2026-06-17 | Salvar/Abrir saiu do cabeçalho → vai para CADA aba do compositor, com nome por tipo (Salvar troca / Salvar bloco / Salvar renomeio / Salvar remoção); salvamento individual por tipo. |
 | 1.5.0 | 2026-06-17 | Regras de conflito REVISADAS: escopo por programa; mesma origem→destinos diferentes em programas diferentes deixa de ser conflito (corrige falso-positivo do T01). |
@@ -102,7 +103,7 @@ Estes princípios governam toda decisão de comportamento. Em caso de dúvida, c
 ### Animações — durações padrão
 | Tipo | Duração | Easing | Quando usar |
 |------|---------|--------|-------------|
-| Abertura de gaveta | 200 ms | ease-out | Gaveta do menu |
+| Abertura de gaveta | 160 ms | ease-out | Gaveta do menu (corta sob prefers-reduced-motion) |
 | Troca de tela (geral) | Instantâneo | — | QStackedWidget não anima |
 | Slide Lote ↔ Editor 2D | 220 ms | ease-out | Abrir/voltar do Editor 2D vindo do Lote (ver §6) |
 | Prévia em hover (Programas) | abre após ~400 ms | fade 120 ms | Popover com as 15 primeiras linhas (ver §5.4) |
@@ -119,23 +120,25 @@ Estes princípios governam toda decisão de comportamento. Em caso de dúvida, c
 > **Reestruturação aprovada (2026-06-17).** O menu passou a ser **agrupado por seções**
 > (inspirado em modelo trazido pelo Mestre — apenas a *ideia* de estrutura; **cores e paleta
 > permanecem as da v4**: azul = marca, laranja #E85D04 = ação/seleção, fundos slate). Itens que
-> antes eram telas soltas ("Códigos", "Histórico") saíram do menu e viraram **botões dentro do
-> Editor em Série**. Vários itens novos de ferramentas/referência foram reservados.
+> antes eram telas soltas ("Códigos", "Histórico") saíram do menu e viraram **botões dentro de
+> Edições em Lote**. Vários itens novos de ferramentas/referência foram reservados.
 > Atividade de execução: ver `IMPLEMENTACOES.md` (GRUPO A — Reestruturar o menu lateral).
 
 ### Estados
 | Estado | Visual | Como chegar |
 |--------|--------|-------------|
-| **Fechada** | Invisível (zero largura). Só uma seta/ícone de menu no topo da tela. O conteúdo ocupa a largura toda. | Padrão após 1ª execução |
-| **Aberta** | Painel lateral aparece empurrando o conteúdo (PUSH — não flutua por cima). Mostra os itens agrupados: ícone + nome, com títulos de seção em cinza. | Clique na seta ou Ctrl+B |
+| **Fechada** | Invisível (zero largura). Só o botão de toggle no **rodapé** da faixa lateral. O conteúdo ocupa a largura toda. | Padrão após 1ª execução |
+| **Aberta** | Painel lateral aparece empurrando o conteúdo (PUSH — não flutua por cima). Mostra os itens agrupados: ícone + nome, com títulos de seção em cinza. | Clique no botão de toggle ou Ctrl+B |
 
-### Comportamento
+### Comportamento *(revisado 2026-06-17 — alinhado às boas práticas atuais de desktop)*
 - **Primeira execução:** abre expandida automaticamente para o operador descobrir as telas.
 - **Sessões seguintes:** lembra o último estado (aberta ou fechada). No app: `QSettings`. No HTML: `localStorage`.
-- **Clique num item:** navega para a tela e **fecha a gaveta automaticamente** (libera espaço). *(decisão 2026-06-17)*
+- **Abrir/fechar:** **somente** por clique no botão de toggle ou Ctrl+B. **Nunca** abre/fecha por *hover* (passar o mouse) — evita aberturas e fechamentos acidentais.
+- **Clique num item:** navega para a tela e a gaveta **permanece aberta** (padrão **desktop = sidebar persistente**; auto-fechar ao navegar é comportamento de mobile e foi descartado). Só fecha quando o operador clica no toggle / Ctrl+B.
 - **Ctrl+B:** alterna aberta/fechada em qualquer tela.
+- **Botão de toggle:** fica **fixo no rodapé** da faixa lateral (não no topo) — permanece visível mesmo com a lista rolando, libera a 1ª linha para conteúdo e é mais rápido de alcançar. Ícone reconhecível (menu/chevron) + tooltip. Mantido no mesmo canto em todas as telas (consistência).
 - **Item ativo:** destaque com barra laranja na borda esquerda do item.
-- **Transição de abertura/fechamento:** slide de **200 ms, ease-out** (`QPropertyAnimation` na largura). *(decisão 2026-06-17 — padrão da indústria)*
+- **Transição de abertura/fechamento:** slide de **160 ms, ease-out** (`QPropertyAnimation` na largura). Sob **`prefers-reduced-motion`** (ou equivalente do SO): sem slide — troca instantânea / fade ≤100 ms. *(revisado 2026-06-17 — curto > 200 ms p/ sensação instantânea + acessibilidade)*
 
 ### Estrutura (seções e itens)
 O menu é dividido em **seções com título em cinza** (igual ao modelo de referência). Ordem fixa:
@@ -144,7 +147,7 @@ O menu é dividido em **seções com título em cinza** (igual ao modelo de refe
 - Tela de abertura. Conteúdo: últimas operações com atalho "continuar de onde parei", pasta de trabalho atual, atalhos rápidos (Novo lote / Editor 2D) e resumo (nº de programas na pasta, última publicação).
 
 **EDIÇÃO**
-1. **Edição em Série** *(antigo "Lote" — renomeado)* — painel principal de substituição/edição em lote.
+1. **Edições em Lote** *(antigo "Lote" — renomeado)* — painel principal de substituição/edição em lote.
 2. **Editor 2D** *(antigo "Editor")* — edição arquivo a arquivo.
 3. **Verificador em Lote** *(antigo "Verificar")* — conferência em lote.
 
@@ -158,7 +161,7 @@ O menu é dividido em **seções com título em cinza** (igual ao modelo de refe
 **REFERÊNCIA**
 9. **Biblioteca de Código ISO** — referência de **todos os G/M e funções de cada comando**. **Independente** dos "Códigos de edição" (ver abaixo).
 
-> **Saíram do menu:** "Códigos" e "Histórico". Agora vivem **dentro do Editor em Série**:
+> **Saíram do menu:** "Códigos" e "Histórico". Agora vivem **dentro de Edições em Lote**:
 > - **Códigos de edição** — biblioteca de códigos salvos para reuso nas edições; **botão de acesso rápido e bem visível**. Alimenta o autocomplete do Compositor/Editor. **Não confundir** com a "Biblioteca de Código ISO" (referência): são duas coisas distintas e independentes.
 > - **Histórico** — acesso mais discreto (link/ícone secundário), sem destaque de menu.
 
@@ -207,12 +210,11 @@ Layout: 2 colunas separadas por divisória arrastável.
 > O stepper "1‑2‑3" com rótulos foi **descartado** (Mestre: "vai ficar feio"). No lugar, uma
 > **barra de progresso contínua e discreta** — comunica avanço sem o peso visual de um wizard.
 
-- Localização: faixa fina (~4 px) no topo do painel **Edição em Série**. **Não aparece em nenhuma outra tela.**
+- Localização: faixa fina (~4 px) no topo do painel **Edições em Lote**. **Não aparece em nenhuma outra tela.**
 - **Sem números, sem rótulos de etapa.** É uma trilha slate que **preenche em laranja** (#E85D04) da esquerda para a direita, com uma **seta/chevron discreta na ponta** do preenchimento.
-- **Marcos que preenchem a barra** (guia, nunca trava — operador pula passos livremente):
-  - Pasta de trabalho selecionada → ~25%
-  - 1ª alteração adicionada à Receita → ~50%
-  - Programas marcados no escopo → ~75%
+- **Marcos que preenchem a barra** (guia, nunca trava — operador pula passos livremente). *(revisado 2026-06-17: o marco "selecionar pasta" foi **removido** — a pasta já vem pré-configurada e o painel abre direto nela como espelho ao vivo (§5.4); selecionar pasta deixou de ser passo do fluxo diário. A barra começa **zerada** e reflete só o trabalho do lote.)*
+  - 1ª alteração adicionada à Receita → ~33%
+  - Programas marcados no escopo → ~66%
   - Tudo válido, pronto para Executar → 100% (a seta **pulsa de leve**, convidando ao botão Executar)
 - Some/zera quando o fluxo é reiniciado (novo lote).
 - Em 1280px: continua como faixa fina (sem texto algum, então não há o que reduzir).
@@ -267,7 +269,9 @@ Cabeçalho da seção "EDITAR LOTE" contém:
 - **Texto:** "Adicionar alterações ao lote" (mantém o vocabulário "alteração" da tela do Lote; plural porque pode levar vários pares de uma vez — ver Aba 1 multi-pares).
 - **Habilitado quando:** campos obrigatórios da aba ativa preenchidos E ao menos 1 programa marcado. Na aba Trocar código com múltiplos pares: ao menos 1 par válido.
 - **Desabilitado com tooltip** explicando o que falta quando as condições não são atendidas.
-- Ao clicar: cria o(s) cartão(ões) na Receita (na aba Trocar código com vários pares = **1 cartão agrupado**), o cartão pisca brevemente e a lista rola até ele.
+- Ao clicar: cria o(s) cartão(ões) na Receita (na aba Trocar código com vários pares = **1 cartão agrupado**), o cartão pisca brevemente e a lista **da Receita** rola até ele.
+- **Limpar seleção dos programas SEM mover a lista *(decisão 2026-06-17)*:** logo após adicionar, todos os programas marcados são **desmarcados** (saem do escopo, somem as barras verdes), mas a **posição de rolagem do painel de Programas permanece exatamente onde estava** — a lista **não** volta ao topo. Assim o operador continua de onde parou e seleciona os próximos programas sem ter que rolar de novo. (No app: limpar o modelo de seleção sem `scrollTo`/`scrollToTop`; preservar o `verticalScrollBar().value()`.)
+- **Feedback visual da adição *(decisão 2026-06-17)*:** ao adicionar, dar um sinal claro de que aconteceu — além do pulso do cartão novo na Receita, mostrar um **toast curto** ("Alteração adicionada ao lote") e/ou um **flash rápido nas linhas que foram desmarcadas** (as 4 que estavam selecionadas piscam de verde→neutro ao perderem a seleção), para o operador perceber a transição em vez de a seleção sumir "do nada".
 
 ---
 
@@ -290,7 +294,7 @@ Comportamento da opção "Remover":
 - **Ao clicar "+":** o bloco **duplica em movimento de gaveta** (slide para baixo, ~200 ms ease-out), formando **dois blocos conectados** que se leem como um grupo único; o botão "+" **desce junto** para o fim da pilha, sugerindo que dá pra continuar adicionando trocas.
 - Cada bloco tem **ação de remover** (✕ discreto) e é **editável** a qualquer momento.
 - **Validação:** cada par segue as mesmas regras de um par único. Pares incompletos não contam; pelo menos 1 par válido + 1 programa marcado habilita o botão de adicionar.
-- **Escopo:** este empilhamento existe **só na aba "Trocar código"**. "Inserir bloco" e "Renomear programa" seguem um por vez.
+- **Escopo:** este empilhamento existe nas abas **"Substituir código", "Inserir bloco" e "Remover código"** (mesmo botão "+", mesmo movimento de gaveta). **"Renomear programa" NÃO empilha** — segue um por vez (regra de 1 programa marcado por renomeio). *(revisado 2026-06-17)*
 - **Todos os pares usam o mesmo conjunto de programas marcados** — não há seleção de programas por par.
 
 ##### Como entra na Receita
@@ -304,6 +308,7 @@ Campos:
   - A opção "linha Nº" exibe aviso: "a linha pode variar entre programas"
 - **Prévia:** sim — mostra um trecho do 1º programa marcado com o bloco já inserido na posição-âncora, para conferência antes de adicionar. Se a âncora não existir no arquivo, a prévia avisa e o botão fica bloqueado. *(decisão 2026-06-17)*
 - **Modelos salvos:** adiado para fase futura — não implementar agora. *(decisão 2026-06-17)*
+- **Empilhar blocos (botão "+") *(decisão 2026-06-17)*:** a aba aceita **vários blocos de uma vez** — cada bloco (textarea + posição-âncora) num cartãozinho, com botão **"+"** à direita que duplica o bloco no mesmo movimento de gaveta da Aba 1. Cada bloco tem ✕ para remover e é editável. Validação por bloco (bloco incompleto/sem âncora válida não conta); 1 bloco válido + 1 programa marcado habilita. Todos usam o mesmo conjunto de programas marcados e viram **1 cartão agrupado** na Receita.
 
 #### Aba 3 — Renomear programa
 Campos:
@@ -311,6 +316,20 @@ Campos:
 - **Começar em Nº** (inteiro)
 - Programa selecionado (automaticamente o único marcado)
 - **Novo nome:** pré-preenchido com `prefixo+número`; extensão original exibida ao lado, fixa e não editável
+
+> **Ajuda visual do prefixo (decisão 2026-06-17 — o termo confundia o operador):** abaixo dos campos,
+> mostrar um **exemplo ao vivo** que reage ao que está sendo digitado, deixando claro que prefixo é o
+> "texto fixo na frente" e o número é a parte que muda:
+>
+> ```
+>   Prefixo: PECA_     Começar em Nº: 10
+>   Exemplo:  PECA_10.nc · PECA_11.nc · PECA_12.nc …
+>             └──┬──┘└┬┘
+>            prefixo número (incrementa)
+> ```
+>
+> O exemplo se atualiza conforme o operador digita o prefixo/número; sem prefixo, mostra `10.nc · 11.nc …`.
+> Texto curto de apoio: *"O prefixo é o texto fixo no começo do nome; o número muda a cada programa."*
 
 Regras:
 - Só habilita com **exatamente 1** programa marcado.
@@ -329,6 +348,7 @@ Comportamento:
 - Linhas que ficarem vazias após a remoção são apagadas.
 - Mesma mecânica do "Substituir código" com destino vazio.
 - A aba tem **só o campo "Código"** (não exibe campo "Para"). É a forma explícita e enxuta de remover; o "Substituir com destino vazio" continua existindo na Aba 1 como caminho alternativo. *(decisão 2026-06-17)*
+- **Empilhar remoções (botão "+") *(decisão 2026-06-17)*:** a aba aceita **vários códigos de uma vez** — cada código a remover num cartãozinho com botão **"+"** à direita (mesmo movimento de gaveta da Aba 1), ✕ para remover, editável. Validação por item; 1 código válido + 1 programa marcado habilita. Todos usam o mesmo conjunto de programas marcados e viram **1 cartão agrupado** na Receita. A prévia/aviso do "que será retirado" (abaixo) lista por código empilhado.
 
 ##### Remoção de palavra de endereço (letra + valor) *(decisão 2026-06-17)*
 > **Problema que resolve:** códigos como `S` (rotação), `F` (avanço), `T`, `H`, `D` vêm **colados a
@@ -742,7 +762,7 @@ Alvo: 1280px a 1920px.
 | Atalho | Ação |
 |--------|------|
 | Ctrl+B | Abre/fecha a gaveta de navegação |
-| Ctrl+1 | Edição em Série |
+| Ctrl+1 | Edições em Lote |
 | Ctrl+2 | Editor 2D |
 | Ctrl+3 | Verificador em Lote |
 | Ctrl+0 | Dashboard |
