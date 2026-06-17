@@ -37,10 +37,10 @@ auditor de fidelidade ao PLAN.md). Resumo + o porquê:
   some por completo** (nem os ícones aparecem). No topo fica **só uma seta**: seta para um lado abre a
   gaveta; aberta, a seta vira e fecha. Aberta, mostra as 5 telas (ícone + nome). Quando fechada, o conteúdo
   usa a largura toda.
-- **Q2 — Stepper dentro da tela Lote (B), não no cabeçalho global.** Unânime. Os 3 passos só existem
-  no Lote; nas outras telas confundiriam. Em cinza/slate, **nunca laranja** (laranja é só do botão "Executar alteração").
-  É indicador de progresso (read-only), não assistente que trava a ordem. (O laranja fica reservado só ao
-  botão "Executar alteração".)
+- **Q2 — SUPERSEDA: o stepper 1-2-3 foi descartado** (Mestre: "vai ficar feio" — GUIA §5.1). No lugar,
+  uma **barra de progresso sutil** (~4 px) no topo do painel Lote: trilha slate que preenche em laranja da
+  esquerda p/ direita, com seta/chevron na ponta, **sem números nem rótulos**. Read-only, só na tela Lote.
+  (Texto original: "stepper dentro do Lote, em cinza/slate, nunca laranja, read-only".)
 - **Q3 — SUPERSEDA pelo refino do Mestre (gaveta).** Não há estado "só-ícone". A gaveta tem só dois
   estados: **aberta** (ícone + nome, 5 telas) ou **fechada** (some por completo, só a seta de abrir no
   topo). Mantém-se o rótulo de texto quando aberta — operador reconhece pelo nome, ainda mais com a 5ª tela
@@ -151,16 +151,17 @@ separadas por uma **divisória móvel (splitter)** que o operador **arrasta** pa
 
 1. **Cabeçalho global (topo, faixa escura slate #2B3A4A):** **APENAS a logo FlowNC** (decisão do Mestre,
    2026-06-16). O botão de informação ("i") é descartado. A configuração salva **NÃO** vai para o topo:
-   os botões **"Abrir configuração"** e **"Salvar configuração"** permanecem no **cabeçalho da própria seção
-   EDITAR LOTE** (Compositor), onde já estão hoje no app — junto da seção, como definido (ver Parte 4).
+   os botões **"Abrir/Salvar configuração"** foram para **dentro de cada aba do compositor** (nome por tipo:
+   "Salvar bloco", "Salvar troca"…) — **não** no cabeçalho da seção (decisão posterior, GUIA §5.2; ver Parte 4).
 2. **Menu lateral = GAVETA estilo chat (esquerda):** por padrão **fechada e oculta** (nem ícones); no topo
    só uma **seta** que abre; aberta, a seta vira e fecha. Aberta mostra as 5 telas (ícone + nome) — Lote ·
    Editor · Códigos · Histórico · **Verificar** — com o item ativo destacado (barra laranja). *Comportamento:*
    clicar numa tela navega; fechada, o conteúdo ocupa a largura toda.
-3. **Stepper (dentro do Lote, abaixo do título, faixa cinza):** 3 passos — Configurar alterações →
-   Selecionar programas → **Revisar e executar**. Reflete o estado, não trava a ordem; nunca laranja.
-4. **Coluna esquerda — Compositor + Receita do Lote:** cabeçalho da seção "EDITAR LOTE" com os botões
-   **"Abrir configuração"** e **"Salvar configuração"** no canto direito (permanecem aqui, junto da seção);
+3. **Barra de progresso sutil (dentro do Lote, topo do painel, ~4 px):** trilha slate que preenche em laranja
+   da esquerda p/ direita com seta/chevron na ponta; **sem números nem rótulos**. Reflete o estado, read-only;
+   substitui o stepper 1-2-3 (GUIA §5.1).
+4. **Coluna esquerda — Compositor + Receita do Lote:** os botões **"Abrir/Salvar configuração"** ficam **dentro
+   de cada aba** do compositor (nome por tipo — GUIA §5.2), não no cabeçalho da seção;
    compositor com **4 abas** (Substituir código / Inserir bloco / Renomear programa / **Remover código** —
    aba nova, refino do Mestre 2026-06-16; nomes alinhados ao vocabulário já conhecido — **Remover código**
    remove só o código informado, preservando o resto da linha, mesma mecânica do Substituir) + campos da aba +

@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-06-17 — Decisão nova no GUIA precisa propagar para PLAN/CONTEXTO/openspec na mesma hora
+Um relatório UX externo apontou 7 dívidas de sincronia (D-01..D-07) — todas confirmadas no código/docs. Causa raiz única: o `GUIA-INTERACOES.md` evoluiu até a v1.7.0 (stepper→barra de progresso, menu reestruturado em grupos+Dashboard, config movida pra dentro das abas) **sem propagar** para `PLAN.md`, `CONTEXTO-FLOWNC.md` e a change `mockup-redesign-lote` (tasks/specs). O `CONTEXTO` chegou a **se contradizer sozinho** (uma linha com o menu novo, outra com o antigo).
+- **Regra prática:** ao fechar uma decisão de UI no guia, atualizar na mesma sessão TODOS os docs dependentes (PLAN, CONTEXTO, tasks/specs da change ativa). O guia é o canônico, mas canônico que não propaga vira armadilha.
+- **Desambiguar plano = pensar no agente externo:** códigos de item (I1–I13/P1–P5) e IDs internos de mockup (`EdSave`/`head`/`editor`, "Mudança v4/2") eram opacos sem o laudo aberto. Adicionada legenda no PLAN e glosa em cada termo. Quem executa pode não ter o histórico — o plano tem que se bastar.
+
 ## 2026-06-16 (refino/propose) — Proposta vira contrato: passada de consistência + completar lacunas ANTES do mockup
 Ao transformar o doc de proposta do redesign (`PROPOSTA-REDESIGN-LOTE.md`) em contrato, uma revisão dedicada achou contradições internas que passavam batido: **terminologia misturada** ("edição"×"alteração" entre stepper, botões e cartões), um **botão que sobrou** de decisão anterior ("+ Adicionar programa" mantido na regra de cor mesmo após o espelho ao vivo eliminá-lo — confirmado no mockup real, linhas 673/1175), e o **3º passo do stepper divergente** entre o doc ("Conferir") e o CONTEXTO ("Executar").
 - **Regra prática:** antes de um doc virar contrato (mockup/spec), cruzar os rótulos de UI entre todas as seções e contra o CONTEXTO; validar afirmações factuais sobre o mockup no **arquivo real** (grep), não confiar no texto da proposta.

@@ -503,6 +503,7 @@ Abre ao clicar "Executar alteração". É um modal.
 - Modal de progresso: barra de andamento + etapa atual.
 - Ao concluir: "Executado ✓" + resumo + botões "Ver no Histórico" e "OK — novo lote".
 - **Sem "Desfazer" após publicação.** Como o app grava direto nos arquivos sem backup, oferecer desfazer seria enganoso. A conclusão mostra "Executado ✓" + resumo + botões "Ver no Histórico" e "OK — novo lote". *(decisão 2026-06-17)*
+  - **Exceção explícita:** o toast de "Desfazer" descrito em §10.1 (ações reversíveis como excluir alteração) **não se aplica** aqui — a conclusão da publicação usa o modal de resultado acima, nunca um toast de desfazer.
 
 #### Fechar o modal sem executar
 - Botão ✕, clique fora ou Esc: fecha sem gravar nada.

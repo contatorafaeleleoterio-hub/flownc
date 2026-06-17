@@ -13,13 +13,13 @@
 
 ## 3. Tela Lote — estrutura
 
-- [ ] 3.1 Stepper de 3 passos em faixa cinza: "Configurar alterações → Selecionar programas → Revisar e executar"; read-only, nunca laranja, só na tela Lote
+- [ ] 3.1 Barra de progresso sutil (~4 px) no topo do painel, slate preenchendo em laranja da esquerda p/ direita com seta/chevron discreta na ponta; sem números nem rótulos; read-only, só na tela Lote (substitui o stepper 1-2-3 — GUIA §5.1)
 - [ ] 3.2 Área de trabalho em 2 colunas (esquerda Compositor+Receita maior/foco; direita Programas)
 - [ ] 3.3 Divisória móvel arrastável entre as colunas com `min-width` em cada uma; duplo-clique reseta à proporção padrão; posição "lembrada"
 
 ## 4. Tela Lote — compositor (4 abas)
 
-- [ ] 4.1 Cabeçalho da seção "Editar Lote" com "Abrir configuração" e "Salvar configuração" no canto direito
+- [ ] 4.1 Botões "Abrir/Salvar configuração" **dentro de cada aba** do compositor (nome por tipo: "Salvar bloco", "Salvar troca"…), não no cabeçalho da seção (GUIA §5.2)
 - [ ] 4.2 Compositor com 4 abas: Substituir código · Inserir bloco · Renomear programa · **Remover código**
 - [ ] 4.3 Aba "Remover código": campos iguais ao Substituir com destino vazio (remove só o código, preserva a linha)
 - [ ] 4.4 Campos de código aceitam valor digitado fora da biblioteca; autocomplete só sugere; botão **"Adicionar alteração"**
@@ -50,8 +50,8 @@
 ## 8. Transversais (toda a UI)
 
 - [ ] 8.1 Vocabulário único "alteração" em todos os rótulos; "edição" só na tela Editor
-- [ ] 8.2 Acessibilidade: sinal não-cromático para seleção (caixinha) e órfã (ícone ⚠ + texto); foco visível; ordem de tabulação gaveta → stepper → compositor → programas → rodapé
-- [ ] 8.3 Responsividade: media query 1280 px (stepper em faixa fina, densidade compacta, rodapé fixo); validar até 1920 px
+- [ ] 8.2 Acessibilidade: sinal não-cromático para seleção (caixinha) e órfã (ícone ⚠ + texto); foco visível; ordem de tabulação gaveta → compositor → programas → rodapé
+- [ ] 8.3 Responsividade: media query 1280 px (barra de progresso continua fina, densidade compacta, rodapé fixo); validar até 1920 px
 
 ## 9. Esqueleto das outras 4 telas
 
