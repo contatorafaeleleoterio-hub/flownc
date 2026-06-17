@@ -163,8 +163,7 @@
   /* ====== RAIL (lugares fixos) ====== */
   .rail{width:var(--dim-rail);flex-shrink:0;background:var(--color-head);border-right:var(--border-width) solid var(--color-head-border);
     display:flex;flex-direction:column;align-items:stretch;padding:var(--sp-12) var(--sp-8);gap:var(--sp-8)}
-  .rlogo{width:40px;height:40px;margin:0 auto var(--sp-12);border-radius:var(--radius-pill);display:grid;place-items:center;
-    color:var(--color-white);font-size:18px;background:radial-gradient(circle at 35% 30%,#2f78bd,#143f63);box-shadow:var(--metal)}
+  .rlogo{width:40px;height:40px;margin:0 auto var(--sp-12);display:grid;place-items:center;}
   .ritem{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);
     padding:var(--sp-12) var(--sp-4);border:none;border-radius:var(--radius-sm);cursor:pointer;
     background:transparent;color:#B9C6D6;font:var(--t-label);letter-spacing:.6px;text-transform:uppercase}
@@ -623,7 +622,13 @@
 <div class="screen">
   <!-- ===== RAIL: lugares fixos ===== -->
   <nav class="rail">
-    <div class="rlogo">◉</div>
+    <div class="rlogo" title="FlowNC">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="6" x2="20" y2="6" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+        <line x1="9" y1="12" x2="20" y2="12" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+        <line x1="14" y1="18" x2="20" y2="18" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
     <button class="ritem active" id="nav-lote" onclick="go('lote')"><span class="ric">▦</span>Lote</button>
     <button class="ritem" id="nav-editor" onclick="go('editor')"><span class="ric">✎</span>Editor</button>
     <button class="ritem" id="nav-biblioteca" onclick="go('biblioteca')"><span class="ric">🏷</span>Códigos</button>
@@ -634,7 +639,11 @@
   <div class="main">
     <!-- ===== TOPO: verdades globais ===== -->
     <div class="top">
-      <div class="brand"><div class="nm">FlowNC</div><div class="sub">Editor de Lotes</div></div>
+      <div class="brand">
+        <img src="../flownc/assets/logo/logo_flownc.png" alt="FlowNC" class="nm-logo" style="height:22px; width:auto; display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="nm" style="display:none;">FlowNC</div>
+        <div class="sub">Editor de Lotes</div>
+      </div>
       <!-- v4 (sincronia com o app): a configuração deixou de ser um seletor global no topo.
            Agora "Abrir/Salvar configuração" moram no painel "Lote de edições", e uma
            configuração é UMA TROCA de código (origem→destino) que carrega nos campos do
@@ -799,15 +808,17 @@
         <!-- editor -->
         <div class="gone" id="edWork">
           <div class="ed-head">
-            <span class="ed-title">Editando <span class="ed-fname" id="edFname">—</span></span>
+            <span class="ed-title">Editando <span class="ed-fname" id="edFname">—</span><span class="ed-dirty-tag" id="edDirtyTag" style="display:none; color:var(--color-accent); font-size:12px; font-weight:600; margin-left:8px;">● alterações não salvas</span></span>
             <span class="ed-nobackup" title="Salvar sobrescreve o original na pasta de origem, sem criar cópia.">⚠ salva direto, sem cópia</span>
             <span class="ed-head-actions">
+              <button class="btn-soft" id="edUndoBtn" title="Desfazer (Ctrl+Z)" disabled style="min-width:32px; max-width:32px; width:32px; padding:0;">↶</button>
+              <button class="btn-soft" id="edRedoBtn" title="Refazer (Ctrl+Y)" disabled style="min-width:32px; max-width:32px; width:32px; padding:0;">↷</button>
               <button class="btn-soft" id="edSaveAsBtn" onclick="saveAsOpen()" disabled>Salvar como…</button>
               <button class="ed-save" id="edSaveBtn" onclick="edSave()" disabled>Salvar</button>
             </span>
           </div>
-          <div class="note nv4">✦ <b>Mudança v4:</b> <b>Salvar</b> e <b>Salvar como…</b> subiram para o cabeçalho do arquivo,
-            ao lado do nome e do aviso "salva direto" — salvar é decisão sobre o <b>arquivo</b>, não parte do
+          <div class="note nv4">✦ <b>Mudança v4:</b> <b>Salvar</b>, <b>Salvar como…</b>, <b>Desfazer (↶)</b> e <b>Refazer (↷)</b> subiram para o cabeçalho do arquivo,
+            ao lado do nome, do indicador "alterações não salvas" e do aviso "salva direto" — salvar e histórico são decisões sobre o <b>arquivo</b>, não parte do
             localizar/substituir. A toolbar abaixo ficou só com as ferramentas de edição, em 3 grupos
             (localizar · substituir · inserir).</div>
           <div class="note">🛈 <b>Intenção (tela própria + rede de segurança):</b> linhas de NC são longas — o editor em tela
