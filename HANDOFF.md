@@ -1,19 +1,15 @@
 # Handoff — FlowNC — 2026-06-19
 
-Status: Design System refinado · plano de refino do painel AINDA NÃO escrito (não autorizado)
+Status: Design System — auditoria feita + Etapa 1/4 (paleta) implementada · aguardando "pode seguir" p/ Etapa 2
 
 Feito nesta sessão:
-- Refinei `mockups/design-system.html` (aba App, claro/escuro) de "mostruário" para sistema de fato:
-  - Cores com HEX visível + clique-para-copiar; valores se atualizam ao trocar de tema (lê valor computado).
-  - Nova seção **Fundações**: escala de espaçamento, raios e elevação/sombra (antes só nos tokens).
-  - Componentes que faltavam e o painel usa: campos com estados (foco/erro/sucesso/desabilitado/unidade),
-    liga-desliga (clicável), segmentado (4 abas do compositor), seletor, badges, barra de progresso, toast.
-- Vendas (3) e Marca/Favícon (4) intactos — já aprovados.
+- Auditoria multi-lente de `mockups/design-system.html` (6 lentes, ~50 achados): bugs, tokens órfãos/inconsistentes, paridade claro/escuro, acessibilidade/contraste, completude vs app, estados faltantes (pop-up/carregando/salvando).
+- Decisões do Mestre: (1) revisar a PALETA INTEIRA com harmonia de cores alinhada à logo + acessível; (2) escopo TOTAL (incluir componentes reais do app).
+- Etapa 1 IMPLEMENTADA: nova paleta claro/escuro — laranja da marca = ação com TEXTO ESCURO `--on-accent #21130A` (passa AA); neutros frios harmônicos com o azul; foco em azul; semânticos distintos; tokens novos (scrim, shadow-2, on-accent/on-sec/on-err, info, motion --t*, brand-bg-dark). Bugs corrigidos: copiar-HEX com fallback (não finge sucesso), `.swatch` duplicado unificado, mapeamento das abas (data-v=app), contorno no knob do toggle, raios/sombras→token, 2 pretos (#0A0E14/#0A0E1A) unificados.
+- Backup do original: `C:\Users\USUARIO\Desktop\FlowNC_design-system_ORIGINAL_2026-06-19.html`.
 
-Onde parou: catálogo refinado e commitado; aguardando validação visual do Mestre.
-Próximo passo: validação visual → depois **REFINAR O CONTEXTO/DOCUMENTOS** antes de escrever o plano de refino.
-  Base do futuro plano: `docs/CONTEXTO-FLOWNC.md`, `mockups/painel_final_aprovado.html`,
-  `mockups/painel_redesign_lote.html`, `docs/PROPOSTA-REDESIGN-LOTE.md`, `PLAN.md`, `mockups/design-system.html`.
-Blockers: plano de refino NÃO deve ser criado até o contexto ser refinado e autorizado.
+Onde parou: Etapa 1 commitada; aguardando validação visual + "pode seguir".
+Próximo passo: Etapa 2 — ACESSIBILIDADE (`:focus-visible` real em tudo, áreas de clique ≥24px, papéis/aria, sistema de ÍCONES no lugar dos glifos ✓⌄▶). Depois Etapa 3 (feedback: modal+scrim, spinner, barra indeterminada, skeleton, botão "carregando", overlay do lote, ciclo salvando/salvo/erro, toast c/ variantes, banner, estado vazio) e Etapa 4 (componentes do app: modal estruturado, dropdown pesquisável aberto, abas unificadas, cartão de alteração, editor de código, drop zone, tabela, scrollbar, tooltip, chip removível).
+Blockers: paleta do app (`flownc/ui/theme.py`) ainda na cor antiga = dívida de sincronia a quitar DEPOIS que o DS fechar (regra MOCKUP PRIMEIRO).
 Arquivos tocados: `mockups/design-system.html`.
-Retomar com: "continuar"
+Retomar com: "continuar" (ou "pode seguir" p/ Etapa 2)

@@ -130,3 +130,12 @@ Ao reconstruir o mockup, supus logo (texto "FlowNC" + símbolo azul), cores ad-h
 - **Regra prática:** todo elemento visual (logo, cores, ícones, layout de tela) deve ser **extraído do contrato** antes de escrever, não suposto. Logo = `flownc/assets/logo/logo_flownc.png` (não recriar). Azul de marca = `#3b82f6` (só na logo). Botões = azul-ardósia `#2B3A4A`. Salvar = verde `#2D6B2D`.
 - **Sem emoji colorido no sistema.** O contrato usa só glifos monocromáticos: ✎ editar · ⧉ duplicar · ✕ excluir/remover · ↶ ↷ · ▾ · ⚠ (aviso). Ícones reais do app = QPainter (não dá pra reproduzir em HTML — usar texto no mockup, nunca emoji).
 - **Antes de aplicar uma change antiga, sincronizar os artefatos (tasks/spec) com a fonte de verdade mais recente** (`docs/GUIA-INTERACOES.md`): a change `mockup-redesign-lote` (2026-06-16) estava defasada da GUIA v1.8.0 (2026-06-17) e teria gerado o mockup errado.
+
+## 2026-06-19 — Cor de ação laranja: branco NÃO passa no contraste; usar texto escuro
+Ao auditar o design system, a cor de ação (laranja) com **texto branco** reprovava no contraste (≈3.3:1; mínimo AA = 4.5:1) em botão, item ativo e check — afetava CTA "Publicar", abas e seleção. Tentar escurecer o laranja o descaracterizaria (afastaria da logo).
+- **Regra:** manter o laranja **vibrante da marca** como ação e inverter o texto/ícone para **quase-preto quente** (`--on-accent #21130A`), que dá ≥4.9:1. Branco sobre laranja saturado quase nunca passa AA — é padrão ruim. Vale também p/ vermelho/erro em tema escuro (fill claro → texto escuro `--on-err`).
+- **Token de "texto sobre cor" é obrigatório** (`--on-accent/--on-sec/--on-err`): nunca espalhar `color:#fff` literal sobre fundo de estado/ação — quebra a paridade entre temas quando a cor muda.
+
+## 2026-06-19 — Design system "de fato" não tem token órfão nem valor "no olho"
+A auditoria achou tokens declarados e nunca usados (`--sp-2`, `--surface-2`, `--code-bg`), raios/sombras escritos à mão (`999px`, `0 12px 32px…`) apesar de existir `--radius-pill`/`--shadow`, e `surface = surface-2` no tema claro (camada sem efeito). Um catálogo que prega "tudo nasce de token" mas se contradiz perde autoridade.
+- **Regra:** todo token declarado deve aparecer no catálogo E ser consumido por `var()`; nenhum literal onde há token equivalente; elevação/camada precisa funcionar **igual nos dois temas** (se `surface-2` = `surface` num tema, não é camada). Glifos unicode (✓ ⌄ ▶) como "ícone" contradizem a própria regra "sem glifos decorativos" → precisa de um sistema de ícones de verdade (Etapa 2).

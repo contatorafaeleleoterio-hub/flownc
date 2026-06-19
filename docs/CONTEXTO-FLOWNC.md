@@ -1,6 +1,6 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
 
-**Versão: 1.3.0** · Última consolidação: 2026-06-17
+**Versão: 1.4.0** · Última consolidação: 2026-06-19
 
 > **Para a IA/agente:** ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa específica exigir. Este documento concentra tudo que foi decidido — mantê-lo enxuto e atualizado a cada "fim de sessão".
 >
@@ -9,6 +9,7 @@
 ### Histórico de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 1.4.0 | 2026-06-19 | Auditoria multi-lente do `mockups/design-system.html` (~50 achados). Mestre decidiu: revisar a PALETA INTEIRA (harmonia de cores + acessibilidade, alinhada à logo) e escopo TOTAL (catalogar componentes reais do app). Etapa 1/4 implementada: nova paleta claro/escuro + correção de bugs/tokens. Ver §1.2. |
 | 1.3.0 | 2026-06-17 | Sessão de revisão do painel + construção do mockup novo `mockups/painel_redesign_lote.html`. GUIA→v1.8.0: renome "Edições em Lote", gaveta (toggle no rodapé, sem hover, não fecha ao navegar, 160ms+reduced-motion), barra 33/66/100, empilhar "+" em 3 abas, exemplo de prefixo, desmarcar sem rolar+feedback. |
 | 1.2.0 | 2026-06-17 | Consolidada §1.1 com as decisões de interação da sessão (menu, multi-pares, remover-endereço, conflito revisado, slide+prévia, salvar por aba). |
 | 1.1.0 | 2026-06-17 | Adotada regra de versionamento; sessão de revisão de painel/interações + reestruturação do menu (ver `GUIA-INTERACOES.md` 1.2.0). |
@@ -28,6 +29,13 @@ Sessão fechou as interações antes de refazer o mockup. Pontos duradouros:
 - **Editor 2D**: abrir pelo Lote usa **slide lateral** ("mesmo ambiente"), botão vira "Voltar", estado do Lote preservado. Lista de Programas: botão da linha "Editor 2D" + **prévia em hover** das 15 primeiras linhas.
 - **Versionamento obrigatório** nos docs vivos (MAJOR.MINOR.PATCH + histórico).
 - **I10 favicon** (só o elemento gráfico da logo, fonte oficial) = acabamento, ⏸️ para o final.
+
+## 1.2 Design System — auditoria + refino da paleta (2026-06-19)
+Contrato de design do produto = `mockups/design-system.html` (catálogo com 4 áreas: App claro/escuro, Vendas, Marca). Auditoria multi-lente (6 lentes, ~50 achados) encontrou: bugs (copiar-HEX fingindo sucesso em `file://`, `.swatch` 2×, mapeamento das abas frágil), tokens declarados-e-órfãos (`--sp-2`, `--surface-2`, `--code-bg`), contraste reprovando AA (texto `--tx-3` e **branco sobre laranja**), zero foco de teclado, e ausência de toda a camada de feedback (modal/scrim, carregando, salvando, toast só de sucesso).
+- **Decisões do Mestre:** (1) **revisar a paleta inteira** com teoria de cores/harmonia, alinhada à logo + acessível; (2) **escopo total** — catalogar e unificar os componentes reais do app.
+- **Nova paleta (Etapa 1 já aplicada):** par complementar **azul=estrutura ↔ laranja=ação** mantido. **Ação = laranja da marca** (`#E85D04` claro / `#F26511` escuro) MAS com **texto/ícone escuro `--on-accent #21130A`** (quase-preto quente) — vibrante E legível (≥4.9:1); **branco sobre laranja foi descartado** (reprovava ~3.3:1). Neutros = cinza-ardósia frio (mesmo matiz do azul). **Foco = anel azul** (estado de sistema, separa da ação laranja). Semânticos com 4 matizes distintos: verde, **dourado** (atenção, afastado do laranja), **vermelho puro** (erro), azul (info). Tokens novos: `--on-accent/--on-sec/--on-err`, `--info(+bg/bd)`, `--scrim`, `--shadow-2` (elevação modal por tema), `--code-bg` ligado, `--surface-2` real, movimento `--t-fast/--t/--t-slow`, `--brand-bg-dark #0A0E1A`.
+- **Plano do refino do DS = 4 etapas, com pausa em cada:** 1) paleta+bugs (FEITO) · 2) acessibilidade (foco real, hit-area, aria, sistema de ícones no lugar dos glifos) · 3) camada de feedback (pop-up/carregando/salvando/toast-variantes/banner/vazio/skeleton) · 4) componentes do app (modal, dropdown pesquisável aberto, abas unificadas, cartão de alteração, editor, drop zone, tabela, scrollbar, tooltip, chip removível).
+- **Dívida de sincronia:** a paleta do app (`flownc/ui/theme.py` + `style.qss`) ainda usa a cor antiga (`#EC5A12` etc.); só portar DEPOIS que o DS fechar (regra MOCKUP PRIMEIRO). Backup do catálogo pré-refino: `Desktop\FlowNC_design-system_ORIGINAL_2026-06-19.html`.
 - Várias **dívidas de sincronia** mockup/app anotadas no guia (3→4 abas, marcação de conflito global→por arquivo, etc.).
 
 ## 2. Arquitetura mínima (onde fica o quê)
