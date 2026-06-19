@@ -1,21 +1,22 @@
-# Handoff — FlowNC — 2026-06-17
+# Handoff — FlowNC — 2026-06-19
 
-Status: FASE 1 (mockup) em construção · aguardando GATE (G.1) — NÃO aprovado ainda
+Status: Refino de DESIGN SYSTEM em curso · plano de refino do painel AINDA NÃO escrito (não autorizado)
 
 Feito nesta sessão:
-- Revisão do painel Lote parte a parte (7 partes) → 6 decisões novas na `docs/GUIA-INTERACOES.md` (v1.8.0):
-  menu "Lote"→"Edições em Lote"; gaveta com toggle no RODAPÉ, sem hover, NÃO fecha ao navegar, 160ms+`prefers-reduced-motion`;
-  barra de progresso 33/66/100 (sem marco "selecionar pasta"); empilhar "+" também em Inserir bloco e Remover código (Renomear não);
-  exemplo ao vivo do prefixo no Renomear; Adicionar ao lote desmarca SEM rolar a lista + feedback (toast + flash).
-- Sincronizei a change `mockup-redesign-lote` (tasks.md + spec.md) com a GUIA v1.8.0 → `openspec validate --strict` OK.
-- Construí o mockup novo `mockups/painel_redesign_lote.html` (Edições em Lote alta fidelidade + Editor 2D + Verificador + stubs).
-- Correções pedidas pelo Mestre: Editor 2D com faixa de arquivos lateral (navega sem sair); cores puxadas do CONTRATO
-  (azul-ardósia #2B3A4A nos botões, azul de marca #3b82f6 só na logo); LOGO real `logo_flownc.png` (removido símbolo duplicado);
-  gaveta slate escuro; Salvar verde #2D6B2D igual `.ed-save`; "← Voltar ao Lote" ao lado do Salvar; REMOVIDOS todos os emojis coloridos
-  (só ⚠ do contrato + glifos monocromáticos ✎ ⧉ ✕ ↶ ↷). Tasks 1–9 marcadas [x]; 10 (GATE) e 11 (pós-GATE) pendentes.
+- A partir da transcrição de uma live ("harness de design") + imagem de marketing + LOGO real enviada pelo Mestre,
+  extraí a linguagem visual e montei um catálogo navegável: `mockups/design-system.html`.
+- Catálogo tem 4 áreas: (1) App Claro, (2) App Escuro [cores extraídas da imagem], (3) Vendas & Criativos
+  [linguagem comercial: glow/gradiente PERMITIDOS só aqui], (4) Marca & Favícon [wordmark Flow azul + NC laranja,
+  itálico, marca de linhas de velocidade].
+- Tema 1 Claro = padrão do app (exigência do Mestre); Tema 2 Escuro = alternativo, baseado na imagem.
+- Favícon corrigido p/ bater com a imagem: fundo escuro, linhas AZUIS (gradiente), alinhadas à ESQUERDA, decrescentes.
+- Discutido (não escrito) um plano de refino: 6 etapas + gaveta 2D (edição = extensão fluida do Lote) + camada de
+  interações + regras globais (tema claro, laranja=ação, tokens=fonte única).
 
-Onde parou: mockup `painel_redesign_lote.html` aberto para revisão visual do Mestre.
-Próximo passo: aguardar feedback/ajustes finais → quando o Mestre disser "aprovado" = GATE (G.1) → então tarefas 11 (sincronizar PLAN/CONTEXTO/HANDOFF) e seguir para C1.
-Blockers: nenhum. Contrato `painel_final_aprovado.html` permanece INTACTO (mockup novo é arquivo separado até aprovação).
-Arquivos tocados: `docs/GUIA-INTERACOES.md`, `openspec/changes/mockup-redesign-lote/{tasks.md,specs/.../spec.md}`, `mockups/painel_redesign_lote.html`.
+Onde parou: catálogo `design-system.html` salvo e commitado; aguardando validação visual das 4 abas.
+Próximo passo: **REFINAR O CONTEXTO/DOCUMENTOS antes de escrever o plano.** Na próxima sessão o Mestre vai refinar
+  o contexto. Base obrigatória do futuro plano: `docs/CONTEXTO-FLOWNC.md`, `mockups/painel_final_aprovado.html`,
+  `mockups/painel_redesign_lote.html`, `docs/PROPOSTA-REDESIGN-LOTE.md`, `PLAN.md`, `mockups/design-system.html`.
+Blockers: plano de refino NÃO deve ser criado até o contexto ser refinado e autorizado.
+Arquivos tocados: `mockups/design-system.html` (novo, commitado).
 Retomar com: "continuar"
