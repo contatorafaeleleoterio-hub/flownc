@@ -176,6 +176,71 @@
     font:600 13px/1.4 var(--sans);color:var(--tx-1);}
   .dont .x b{color:var(--err);}
 
+  /* swatch clicavel */
+  .swatch{cursor:pointer;transition:.12s;position:relative;}
+  .swatch:hover{border-color:var(--border-strong);transform:translateY(-1px);}
+  .swatch.copied::after{content:"copiado ✓";position:absolute;top:6px;right:6px;background:var(--accent);
+    color:#fff;font:600 10px/1 var(--sans);padding:4px 6px;border-radius:var(--radius-sm);}
+
+  /* fundacoes */
+  .foundlabel{font:700 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--tx-3);
+    margin:18px 0 10px;}
+  .scalerow,.radrow,.elevrow{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;}
+  .scaleitem,.raditem,.elevitem{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .scaleitem .box{background:var(--accent);border-radius:2px;}
+  .scaleitem .t,.raditem .t,.elevitem .t{font:600 11px/1 var(--mono);color:var(--tx-2);}
+  .raditem .rad{width:48px;height:48px;background:var(--sec-tint);border:1px solid var(--border-strong);}
+  .elevitem .elev{width:90px;height:54px;background:var(--surface);border-radius:var(--radius-md);}
+
+  /* campos */
+  .formgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+  .fld{display:flex;flex-direction:column;gap:6px;}
+  .flbl{font:600 11px/1 var(--sans);color:var(--tx-3);text-transform:uppercase;letter-spacing:.04em;}
+  .fin{height:40px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);
+    color:var(--tx-1);padding:0 12px;font:600 13px/1 var(--mono);display:flex;align-items:center;}
+  .fin.foc{border-color:var(--sec);box-shadow:var(--ring);}
+  .fin.err{border-color:var(--err);}
+  .fin.ok{border-color:var(--ok);}
+  .fin.dis{background:var(--sec-tint);color:var(--tx-3);}
+  .fin .unit{font:600 12px/1 var(--sans);color:var(--tx-3);}
+  .fnote{font:600 11px/1.3 var(--sans);}
+  .fnote.err{color:var(--err);} .fnote.ok{color:var(--ok);}
+
+  /* controles */
+  .ctrlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .ctlcap{font:600 13px/1 var(--sans);color:var(--tx-2);margin-right:16px;}
+  .toggle{width:42px;height:24px;border-radius:999px;background:var(--border-strong);position:relative;
+    display:inline-block;transition:.15s;cursor:pointer;}
+  .toggle .knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+    transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.3);}
+  .toggle.on{background:var(--accent);}
+  .toggle.on .knob{left:21px;}
+  .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-md);overflow:hidden;}
+  .segb{font:600 13px/1 var(--sans);background:var(--surface);color:var(--tx-2);border:0;
+    border-right:1px solid var(--border);padding:10px 16px;cursor:pointer;transition:.12s;}
+  .segb:last-child{border-right:0;}
+  .segb:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .segb.on{background:var(--accent);color:var(--on-accent);}
+  .select{display:inline-flex;align-items:center;gap:10px;height:40px;border:1px solid var(--border-strong);
+    border-radius:var(--radius-sm);background:var(--surface);color:var(--tx-1);padding:0 14px;
+    font:600 13px/1 var(--sans);cursor:pointer;}
+  .select .chev{color:var(--tx-3);margin-left:6px;}
+
+  /* badges / progresso / toast */
+  .badge{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:5px 12px;
+    font:600 12px/1 var(--sans);background:var(--sec-tint);color:var(--tx-2);border:1px solid var(--border);}
+  .badge.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);}
+  .badge.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
+  .badge.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}
+  .prog{height:10px;border-radius:999px;background:var(--sec-tint);overflow:hidden;}
+  .prog span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s;}
+  .toast{display:inline-flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);
+    border-left:3px solid var(--ok);border-radius:var(--radius-md);padding:14px 18px;box-shadow:var(--shadow);}
+  .toast .ic{width:26px;height:26px;border-radius:50%;background:var(--ok-bg);color:var(--ok);
+    display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;}
+  .toast .tt1{font:700 13px/1.2 var(--sans);color:var(--tx-1);}
+  .toast .tt2{font:400 12px/1.3 var(--sans);color:var(--tx-2);margin-top:3px;}
+
   /* ====== VENDAS / CRIATIVOS ====== */
   .vbg{background:#0A0E1A;color:#fff;padding:var(--sp-48) var(--sp-32);}
   .vhero{max-width:1120px;margin:0 auto;}
@@ -252,14 +317,16 @@
 
       <section>
         <h2>Cores</h2>
-        <p class="hint">Estrutura neutra + uma só cor de ação. Mudam por tema; o significado não muda.</p>
-        <div class="grid cols">
-          <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="meta"><div class="name">Fundo</div></div></div>
-          <div class="swatch"><div class="chip" style="background:var(--surface);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície</div></div></div>
-          <div class="swatch"><div class="chip" style="background:var(--rail)"></div><div class="meta"><div class="name">Rail / menu</div></div></div>
-          <div class="swatch"><div class="chip" style="background:var(--accent)"></div><div class="meta"><div class="name">Ação</div></div></div>
-          <div class="swatch"><div class="chip" style="background:var(--sec)"></div><div class="meta"><div class="name">Secundário</div></div></div>
-          <div class="swatch"><div class="chip" style="background:var(--border)"></div><div class="meta"><div class="name">Borda</div></div></div>
+        <p class="hint">Estrutura neutra + uma só cor de ação. Mudam por tema; o significado não muda. <b>Clique em qualquer cor para copiar o HEX.</b></p>
+        <div class="grid cols" id="swatches">
+          <div class="swatch" data-token="--bg"><div class="chip" style="background:var(--bg)"></div><div class="meta"><div class="name">Fundo</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--surface"><div class="chip" style="background:var(--surface);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--rail"><div class="chip" style="background:var(--rail)"></div><div class="meta"><div class="name">Rail / menu</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--accent"><div class="chip" style="background:var(--accent)"></div><div class="meta"><div class="name">Ação</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--sec"><div class="chip" style="background:var(--sec)"></div><div class="meta"><div class="name">Secundário</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--tx-1"><div class="chip" style="background:var(--tx-1)"></div><div class="meta"><div class="name">Texto forte</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--tx-2"><div class="chip" style="background:var(--tx-2)"></div><div class="meta"><div class="name">Texto médio</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--border"><div class="chip" style="background:var(--border)"></div><div class="meta"><div class="name">Borda</div><div class="hex"></div></div></div>
         </div>
         <div style="height:16px"></div>
         <div class="feedback">
@@ -267,6 +334,36 @@
           <span class="pill warn">⚠ Atenção</span>
           <span class="pill err">✕ Perigo</span>
           <span class="pill acc">● Ação</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Fundações · espaçamento, raio e elevação</h2>
+        <p class="hint">Tudo no app usa estes degraus. Sem valores "no olho": só os tokens abaixo.</p>
+        <div class="foundlabel">Espaçamento (px)</div>
+        <div class="scalerow">
+          <div class="scaleitem"><span class="box" style="width:4px;height:4px"></span><span class="t">4</span></div>
+          <div class="scaleitem"><span class="box" style="width:8px;height:8px"></span><span class="t">8</span></div>
+          <div class="scaleitem"><span class="box" style="width:12px;height:12px"></span><span class="t">12</span></div>
+          <div class="scaleitem"><span class="box" style="width:16px;height:16px"></span><span class="t">16</span></div>
+          <div class="scaleitem"><span class="box" style="width:24px;height:24px"></span><span class="t">24</span></div>
+          <div class="scaleitem"><span class="box" style="width:32px;height:32px"></span><span class="t">32</span></div>
+          <div class="scaleitem"><span class="box" style="width:48px;height:48px"></span><span class="t">48</span></div>
+          <div class="scaleitem"><span class="box" style="width:64px;height:64px"></span><span class="t">64</span></div>
+        </div>
+        <div class="foundlabel">Raio de canto</div>
+        <div class="radrow">
+          <div class="raditem"><span class="rad" style="border-radius:2px"></span><span class="t">2 · xs</span></div>
+          <div class="raditem"><span class="rad" style="border-radius:4px"></span><span class="t">4 · sm</span></div>
+          <div class="raditem"><span class="rad" style="border-radius:8px"></span><span class="t">8 · md</span></div>
+          <div class="raditem"><span class="rad" style="border-radius:14px"></span><span class="t">14 · lg</span></div>
+          <div class="raditem"><span class="rad" style="border-radius:999px"></span><span class="t">pill</span></div>
+        </div>
+        <div class="foundlabel">Elevação</div>
+        <div class="elevrow">
+          <div class="elevitem"><span class="elev" style="box-shadow:none;border:1px solid var(--border)"></span><span class="t">0 · plano</span></div>
+          <div class="elevitem"><span class="elev" style="box-shadow:var(--shadow)"></span><span class="t">1 · cartão flutuante</span></div>
+          <div class="elevitem"><span class="elev" style="box-shadow:0 12px 32px rgba(20,28,38,.18)"></span><span class="t">2 · modal/menu</span></div>
         </div>
       </section>
 
@@ -338,6 +435,52 @@
           <div class="acc-h">Seção <span class="chev">⌄</span></div>
           <div class="field"><span class="inp">valor atual</span><span class="arrow">→</span><span class="inp">novo valor</span></div>
         </div>
+      </section>
+
+      <section>
+        <h2>Campos de formulário · estados</h2>
+        <p class="hint">Mesma altura (40px), mesma borda. O estado se lê pela cor da borda + nota, nunca por cor de fundo gritante.</p>
+        <div class="formgrid">
+          <label class="fld"><span class="flbl">Padrão</span><span class="fin">N1234</span></label>
+          <label class="fld"><span class="flbl">Foco</span><span class="fin foc">N1234</span></label>
+          <label class="fld"><span class="flbl">Erro</span><span class="fin err">G0X</span><span class="fnote err">Código inválido</span></label>
+          <label class="fld"><span class="flbl">Sucesso</span><span class="fin ok">N1234</span><span class="fnote ok">Encontrado</span></label>
+          <label class="fld"><span class="flbl">Desabilitado</span><span class="fin dis">—</span></label>
+          <label class="fld"><span class="flbl">Com unidade</span><span class="fin"><span style="flex:1">2.45</span><span class="unit">mm</span></span></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Controles · liga/desliga, segmentado, seletor</h2>
+        <p class="hint">Estado ligado = laranja. Um controle por decisão.</p>
+        <div class="ctrlrow">
+          <span class="toggle on"><span class="knob"></span></span><span class="ctlcap">Ligado</span>
+          <span class="toggle"><span class="knob"></span></span><span class="ctlcap">Desligado</span>
+        </div>
+        <div style="height:14px"></div>
+        <div class="seg">
+          <button class="segb on">Substituir</button>
+          <button class="segb">Inserir</button>
+          <button class="segb">Renomear</button>
+          <button class="segb">Remover</button>
+        </div>
+        <div style="height:14px"></div>
+        <div class="select">Selecionar código <span class="chev">⌄</span></div>
+      </section>
+
+      <section>
+        <h2>Etiquetas, progresso e avisos</h2>
+        <p class="hint">Estados de execução do lote: pendente → rodando → concluído.</p>
+        <div class="btnrow" style="margin-bottom:16px">
+          <span class="badge">12 arquivos</span>
+          <span class="badge ok">8 ok</span>
+          <span class="badge warn">3 atenção</span>
+          <span class="badge err">1 erro</span>
+        </div>
+        <div class="prog"><span style="width:64%"></span></div>
+        <div class="hint" style="margin:8px 0 0">64% · 8 de 12 processados</div>
+        <div style="height:18px"></div>
+        <div class="toast"><span class="ic">✓</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
       </section>
 
       <section>
@@ -451,7 +594,25 @@
     if(v==='claro'){views.app.classList.add('on');stage.setAttribute('data-theme',b.dataset.th);}
     else{views[v].classList.add('on');}
     window.scrollTo({top:0,behavior:'instant'});
+    refreshHex();
   }));
+
+  // HEX visivel + copiar (le o valor computado, atualiza ao trocar de tema)
+  function refreshHex(){
+    const cs=getComputedStyle(stage);
+    document.querySelectorAll('#swatches .swatch').forEach(s=>{
+      const v=cs.getPropertyValue(s.dataset.token).trim();
+      const el=s.querySelector('.hex'); if(el) el.textContent=v.toUpperCase();
+    });
+  }
+  document.getElementById('swatches').addEventListener('click',e=>{
+    const s=e.target.closest('.swatch'); if(!s) return;
+    const v=s.querySelector('.hex').textContent;
+    navigator.clipboard?.writeText(v);
+    s.classList.add('copied'); setTimeout(()=>s.classList.remove('copied'),900);
+  });
+  refreshHex();
+  document.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
 </script>
 </body>
 </html>
