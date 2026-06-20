@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-06-20 — Catálogo grande: classe nova pode colidir com uma existente
+Ao adicionar o botão "limpar" (✕) do campo de busca, reusei a classe `.clear` — que JÁ existia no mesmo `design-system.html` como a moldura tracejada da "área de proteção" do logo (`border:1px dashed; padding:40px; display:inline-block`). O ✕ herdou a moldura + o padding gigante e virou uma caixa solta, quebrando 2 lugares (campo com foco + barra do editor). O Mestre pegou na revisão visual.
+- **Regra prática:** num CSS grande e monolítico, antes de criar uma classe, **grep o nome no arquivo**; na dúvida usar nome específico (`.clr`, `.rmchip`, `.cbox`) em vez de genérico (`.clear/.tag/.val/.num`). Especificidade não salva: `.search .clear` vence nas props que ele define, mas o `.clear` global ainda injeta border/padding/display que só ele tem.
+- **Podar escopo contra o código ANTES de codar:** o mapa previa ~45 componentes; cruzando com o app real (grep `QRadioButton/QSpinBox/QMenu/QTabWidget/QCheckBox/setAcceptDrops` + `QSplitter/QDateEdit/QSlider` ausentes) só **28 têm uso** — os outros 17 foram para "Avaliado e descartado". Catalogar o que o produto não usa é dívida, não completude. Validar no código, não supor.
+- **Fiel ao app x coerente com o contrato:** o app pinta checkbox=verde e radio=slate (`theme.py` legado); no DS unifiquei em laranja (regra "laranja=seleção") e registrei a divergência como dívida a decidir — não silenciei nem inventei.
+
 ## 2026-06-17 — Working tree não pode acumular sessões inteiras sem commit
 O working tree tinha ~50 arquivos não commitados de várias sessões anteriores (código v4 do Editor + ActionButton, 4 changes OpenSpec já "arquivadas" mas só no disco, logos, páginas de venda, site, mockups). Trabalho concluído ficou invisível ao git e misturado com WIP.
 - **Regra prática:** cumprir o passo 5 do "encerrar sessão" (git add+commit) de verdade ao fim de CADA sessão — não deixar para depois. OpenSpec: o `archive` move a pasta no disco, mas só o commit registra; arquivar sem commitar = trabalho perdido na prática.

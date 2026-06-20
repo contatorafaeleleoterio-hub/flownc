@@ -39,7 +39,15 @@ Ordem = a mesma do `design-system.html`.
 ✅ `.btn.danger` — destrutivo (sólido `--err`, `--on-err`).
 ✅ `.btn.disabled` — desabilitado (`--sec-tint`, `--tx-3`, cursor bloqueado).
 ✅ `.btn.focusring` — estado **foco de teclado** (anel azul `--ring`).
-> Todos com ícone (`.ic`) + rótulo, raio 8px, peso único.
+> No contrato, só **CTA** (▶) e **Fantasma** (+) levam ícone (`.ic`); secundário/destrutivo/desabilitado/foco usam a altura padrão 44px (`--h-btn`), CTA = 56px (`--h-cta`), fantasma = 34px (`--h-ghost`). Raio 8px, peso único.
+
+### 7B. Botões — variantes adicionais
+✅ `.btn.danger-text` — perigo leve (transparente, texto/borda `--err`); **hover** preenche `--err-bg`.
+✅ `.btn.iconly` — botão-ícone isolado (quadrado 44px, só `.ic`, sem rótulo); **hover** `--sec-tint`, **foco** `.foc` (anel `--ring` + borda `--sec`).
+✅ `.btn.tgl` — alternável (toggle button): repouso (superfície) / **ligado** `.on` (laranja + `--on-accent`).
+✅ `.split` — botão dividido: ação `.btn.sec` + caret `.btn.sec` (com `.ic` ⌄); divisória `--sec-hv`, cantos só nas pontas.
+✅ `.fab` — botão flutuante circular (56px, `--accent`, `--shadow-2`); **hover** `--accent-hv`.
+✅ `.cta.two` — CTA de 2 linhas: ícone + `.col` (`.t1` título 15 / `.t2` subtítulo 12), altura automática.
 
 ### 8. Menu (rail) — `.rail` / `.navitem`
 ✅ Trilho lateral: grupo `.grp` (rótulo uppercase), item `.navitem` com `.dot`; estados **repouso**, **hover** (`--sec-tint`), **ativo** `.active` (preenchido laranja + `--on-accent`), **"em breve"** `.soon` (opacidade .5). Rodapé `.railfoot` (avatar `.avatar` + `.l1`/`.l2`).
@@ -56,10 +64,22 @@ Ordem = a mesma do `design-system.html`.
 ### 12. Campos de formulário — `.fld` / `.fin`
 ✅ Campo (altura 40px). Estados: **padrão**, **foco** `.foc` (borda `--sec` + anel), **erro** `.err` (borda `--err` + nota `.fnote.err`), **sucesso** `.ok` (borda `--ok` + nota `.fnote.ok`), **desabilitado** `.dis`, **com unidade** (sufixo `.unit`).
 
+### 12B. Campos — busca, número e seleção pesquisável
+✅ `.search` — campo de busca (lupa `.mag` + `.ph` placeholder / `.val` valor + `.clr` ✕); **foco** `.foc` (anel `--ring`).
+✅ `.findbar` — barra de busca/substituição do Editor: `.search` + contador `.count` (n/N mono) + setas `.btn.iconly` (‹ ›) + `.findsep` + "Substituir"/"Substituir todos".
+✅ `.spin` — campo numérico: valor `.num` (mono) + `.steps` (▲/▼ empilhados).
+✅ `.combo` — dropdown pesquisável/combo editável (aberto): `.combo-search` + `.combo-list` (`.combo-opt`, selecionado `.on` em `--accent-bg`) + `.combo-empty` ("nada encontrado" + salvar na biblioteca).
+
 ### 13. Controles — seção "Controles"
 ✅ `.toggle` — liga/desliga: **desligado** / **ligado** `.on` (laranja, knob desliza). Knob `.knob` com contorno.
 ✅ `.seg` — segmentado: botões `.segb`, um **ativo** `.on` (laranja); **hover** nos inativos (`--sec-tint`).
 ✅ `.select` — seletor: caixa com rótulo + seta `.chev` (⌄).
+
+### 13B. Seleção — radio, checkbox, chip removível
+✅ `.radio` — escolha única: `.rdot` (círculo); **selecionado** `.on` (ponto `--accent`), **hover** (borda `--sec`), **foco** `.foc`, **desabilitado** `.dis`.
+✅ `.cbox` — checkbox de formulário (com rótulo): `.cmk` (caixa); **marcado** `.on` (laranja + ✓ `--on-accent`), **foco** `.foc`, **desabilitado** `.dis`. Distinto da caixinha `.chk` de linha pelo rótulo ao lado.
+✅ `.rmchip` — chip removível (tag): código em mono + `.rx` (✕, fica `--err` no hover). Usado p/ códigos a verificar (C5).
+> **Divergência app↔DS (dívida):** no app o radio marcado é slate (`COLOR_INTERACTIVE`) e o checkbox marcado é verde (`COLOR_SUCCESS`); no DS ambos foram unificados em laranja (regra "laranja = seleção/ação"). A decidir: alinhar o app ao DS ou vice-versa.
 
 ### 14. Etiquetas / progresso / avisos
 ✅ `.badge` — etiqueta-pílula: neutro + `.ok` / `.warn` / `.err`.
@@ -76,7 +96,7 @@ Ordem = a mesma do `design-system.html`.
 ✅ `.vcta` — botão de campanha (laranja, sombra forte, seta →).
 ✅ `.vfeat` — cartão de benefício: ícone `.fi` (em caixa) + `h3` + `p`; fundo translúcido.
 ✅ `.vscale` — escala tipográfica display (64 / 40 / 22).
-✅ `.vrules` — regras: `.allow` (permitido só em criativos) e `.deny` (evitar mesmo aqui).
+✅ `.vrules` — regras (grid 2 colunas): cartão `.vrule.allow` (permitido só em criativos) e `.vrule.deny` (evitar mesmo aqui).
 
 ## Área "Marca & Favícon"
 ✅ `.logo` — wordmark: `Flow` (azul) + `NC` (laranja), itálico, + marca de velocidade `.speed` (3 linhas em gradiente). Versões: fundo escuro (preferencial), fundo claro, mono 1 cor.
@@ -87,75 +107,59 @@ Ordem = a mesma do `design-system.html`.
 ---
 
 # PARTE 2 — FALTA ADICIONAR AO HTML (⛔ referência, ainda não no contrato)
-Itens úteis previstos no mapa que o contrato **ainda não tem**. Só entram no HTML por ordem do Mestre.
-
-## Botões
-⛔ Botão de perigo variante **texto-vermelho** (hoje só o sólido `.danger`).
-⛔ **Botão-ícone** isolado (sem texto) + estados.
-⛔ **CTA de 2 linhas** (título + subtítulo) — existe no app, não no contrato.
-⛔ **Botão alternável** (toggle button) isolado.
-⛔ **Botão dividido** (split: ação + caret).
-⛔ **FAB / botão flutuante**.
-
-## Campos e entrada
-⛔ **Campo de busca** (lupa + limpar ✕).
-⛔ **Área de texto multilinha** (textarea), inclusive mono.
-⛔ **Campo numérico** (spinner +/−).
-⛔ **Dropdown pesquisável** aberto (busca + lista filtrada + "nada encontrado") — existe no app, não no contrato.
-⛔ **Combo editável** (digita ou escolhe; autocomplete).
-⛔ **Date/time picker**.
-⛔ **Slider / range**.
-
-## Seleção e controles
-⛔ **Radio** (opção única).
-⛔ **Checkbox** isolado de formulário (hoje só a caixinha `.chk` de linha; falta o estado **indeterminado**).
-⛔ **Chip removível** (tag com ✕).
-⛔ **Chip selecionável** (filtro).
+Itens **validados contra o app real** (`flownc/ui/` + `flownc/core/` + `PLAN.md`, em 2026-06-20): ficam aqui só os que o FlowNC realmente usa ou vai usar (changes C1–C8). O que o sistema não usa foi movido para **"Avaliado e descartado"** no fim. Só entram no HTML por ordem do Mestre.
 
 ## Navegação e estrutura
-⛔ **Gaveta retrátil** (drawer aberta/fechada + animação).
-⛔ **Barra superior do app** (top bar do produto, com marca + ações).
-⛔ **Abas** estilo aba com sublinhado (hoje só o segmentado `.seg`).
-⛔ **Breadcrumb** (trilha).
-⛔ **Paginação**.
-⛔ **Menu de contexto / dropdown de menu** (item/hover/separador/perigo/atalho/submenu).
-⛔ **Stepper sutil** (barra fina de etapas sem números — distinto da `.prog`).
+⛔ **Gaveta retrátil** (drawer aberta/fechada) — o rail vira gaveta por grupos (C5 / GUIA §3).
+⛔ **Barra superior do app** (top bar com marca + ações) — `top_bar.py`.
+⛔ **Abas com sublinhado** — `QTabWidget` do compositor ("Trocar código" / "Inserir bloco"); estilizado no QSS.
+⛔ **Menu de contexto / dropdown de menu** (item / hover / separador) — `QMenu` de configurações salvas (`lote_screen.py`).
 
 ## Listas, tabelas e cartões
-⛔ **Tabela estilo Explorer** com larguras fixas + ordenação (seta no cabeçalho).
-⛔ **Cartão genérico** com estados (selecionado / destacado "editando" / atenção / perigo).
-⛔ **Cartão de resumo/registro** (índice + read-only + barra de ações + escopo).
-⛔ **Avatar** com iniciais/imagem (hoje só a forma `.avatar` no rodapé do rail).
+⛔ **Tabela estilo Explorer** (larguras fixas; nome + data + tamanho) — `program_list_v4.py` + relatório código × programa.
+⛔ **Cartão genérico** com estados (normal / "editando" âmbar / atenção / perigo) — cartões de edição do Lote.
+⛔ **Cartão de resumo/registro** (índice + read-only + barra de ações + escopo) — resumo das edições montadas.
 
 ## Feedback e estados de tela
-⛔ Barra de progresso **indeterminada**.
-⛔ **Spinner / carregando** (pequeno e grande).
-⛔ **Skeleton** (fora do escopo atual do DS — registrado).
 ⛔ **Toast** variantes atenção / erro / info (hoje só sucesso).
-⛔ **Banner inline** (aviso fixo com ação).
-⛔ **Tooltip** (ajuda curta + prévia multilinha).
-⛔ **Modal / diálogo** (overlay + cabeçalho + corpo + rodapé) — fora do escopo atual do DS.
-⛔ **Popover**.
-⛔ **Estado vazio** (ícone + título + apoio + CTA).
-⛔ **Estado de erro de tela**.
-⛔ **Drop zone** (arrastar e soltar: repouso/arrasto/soltando).
+⛔ **Banner inline** (aviso fixo com ação) — aviso de edição órfã com 2 botões (C1).
+⛔ **Tooltip** (ajuda curta + prévia multilinha) — 25+ usos no app.
+⛔ **Modal / diálogo** (overlay + cabeçalho + corpo + rodapé) — Conferência, Publicação, Inserir bloco, Adicionar código.
+⛔ **Estado vazio** (ícone + título + apoio + CTA) — lista/biblioteca sem itens.
+⛔ **Drop zone** (arrastar e soltar: repouso / arrasto / soltando) — `setAcceptDrops` na lista de programas.
 
 ## Editor / código
-⛔ **Editor monoespaçado** com numeração (gutter) + linha atual.
-⛔ **Realce de ocorrência** (comum / atual).
-⛔ **Faixa de arquivos** lateral (item repouso/hover/ativo).
-⛔ **Bloco de código inline** demonstrado (token `--code-bg` já existe).
+⛔ **Editor monoespaçado** com numeração (gutter) + linha atual — `editor_panel.py`.
+⛔ **Realce de ocorrência** (comum / atual) — `OccurrenceHighlighter` (C7).
+⛔ **Faixa de arquivos** lateral (item repouso / hover / ativo) — navegação entre programas no Editor.
 
 ## Utilitários visuais
-⛔ **Scrollbar** estilizada (claro/escuro).
-⛔ **Divisória / splitter** móvel (alça arrastável + foco).
-⛔ **Separador** (régua fina) como componente.
-⛔ **Overlay / scrim** demonstrado (token `--scrim` já existe).
+⛔ **Separador** (régua fina) como componente — divisória 1px do acordeão (C1.5).
+⛔ **Overlay / scrim** demonstrado (token `--scrim` já existe) — fundo dos modais bloqueantes.
 
 ## Sistema de ícones
-⛔ **Sistema de ícones unificado** — o HTML hoje usa glifos soltos (▶ + ✓ ⌄ ⚠ ▤ ◎ ⚡). Falta catalogar um conjunto único (tamanhos 16/20/24, cor por contexto) e o mapa ícone→significado. (No app já existem desenhados via QPainter: grade, lápis, etiqueta, relógio, duas-folhas, pasta, caret, ponto, marca-flow, atenção, lixeira.)
+⛔ **Sistema de ícones unificado** — catalogar o conjunto do `icons.py` (grade, lápis, etiqueta, relógio, duas-folhas, pasta, caret, ponto, marca-flow, atenção, lixeira) com tamanhos 16/20/24 e o mapa ícone→significado. Hoje o HTML usa glifos soltos (▶ ✓ ⌄ ⚠ ▤ ◎ ⚡).
 
 ## Acessibilidade (regra transversal)
-⛔ **Foco de teclado visível** em TODOS os interativos (hoje só demonstrado no `.focusring` dos botões; falta em campos, abas, caixinhas, chips, linhas, itens de menu).
+⛔ **Foco de teclado visível** em TODOS os interativos (hoje só no `.focusring` / `.iconly.foc`; falta em campos, abas, caixinhas, chips, linhas, itens de menu).
 ⛔ **Área de clique mínima ≥ 24px** em botões-ícone, caixinhas e chips.
 ⛔ Confirmar **estado nunca só por cor** em todos os itens (erro/sucesso com ícone ou nota).
+
+---
+
+## Avaliado e descartado (NÃO entra no HTML)
+Itens que o mapa previa mas o FlowNC **não usa** nem estão no `PLAN.md`. Ficam registrados só para não serem readicionados sem necessidade (validado contra o código em 2026-06-20):
+- **Área de texto multilinha (textarea)** — coberta pelo *Editor monoespaçado*.
+- **Date/time picker** · **Slider / range** — zero uso no código.
+- **Checkbox indeterminado** — o app não usa tristate (`setTristate`).
+- **Chip selecionável (filtro)** — só o removível é usado (Verificação).
+- **Breadcrumb** · **Paginação** — navegação é por telas fixas + scroll; sem hierarquia nem páginas.
+- **Stepper sutil** — o fluxo Conferir→Publicar é por modais, sem etapas numeradas.
+- **Avatar com iniciais/imagem** — a forma simples `.avatar` do rail basta.
+- **Barra de progresso indeterminada** · **Spinner / carregando** — a publicação usa `QProgressBar` determinada (%).
+- **Skeleton** — sem carregamento assíncrono que justifique (havia sido pedido incluir; removido por não ter uso real — reponho como referência se quiser).
+- **Popover** — coberto por *Tooltip* + *Menu de contexto*.
+- **Estado de erro de tela** — erros aparecem via *Toast/Modal*, não em tela dedicada.
+- **Bloco de código inline** — já demonstrado na seção *Tipografia* (mono em `--code-bg`).
+- **Scrollbar estilizada** — o QSS não customiza scrollbar hoje.
+- **Divisória / splitter móvel** — não está no `PLAN.md` (vem da proposta de redesign do Lote, ainda não incorporada); o *Separador* fixo cobre o uso atual.

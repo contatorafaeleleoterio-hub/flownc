@@ -114,6 +114,29 @@
   .danger{background:var(--err);color:var(--on-err);}
   .disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;}
   .focusring{background:var(--sec);color:var(--on-sec);box-shadow:var(--ring);}
+  /* botoes — variantes adicionais (bloco 1) */
+  .btn.danger-text{background:transparent;border-color:var(--err-bd);color:var(--err);}
+  .btn.danger-text:hover{background:var(--err-bg);}
+  .btn.iconly{width:var(--h-btn);padding:0;justify-content:center;background:transparent;
+    border-color:var(--border-strong);color:var(--tx-1);}
+  .btn.iconly:hover{background:var(--sec-tint);}
+  .btn.iconly.foc{border-color:var(--sec);box-shadow:var(--ring);}
+  .cta.two{height:auto;padding:12px 22px;gap:12px;}
+  .cta.two .col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+  .cta.two .t1{font:700 15px/1.1 var(--sans);}
+  .cta.two .t2{font:600 12px/1 var(--sans);opacity:.85;}
+  .btn.tgl{background:var(--surface);border-color:var(--border-strong);color:var(--tx-1);}
+  .btn.tgl:hover{background:var(--sec-tint);}
+  .btn.tgl.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .split{display:inline-flex;}
+  .split .btn{border-radius:0;}
+  .split .btn:first-child{border-top-left-radius:var(--radius-md);border-bottom-left-radius:var(--radius-md);}
+  .split .btn:last-child{border-top-right-radius:var(--radius-md);border-bottom-right-radius:var(--radius-md);
+    width:auto;padding:0 12px;border-left:1px solid var(--sec-hv);}
+  .fab{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-2);
+    font-size:24px;line-height:1;}
+  .fab:hover{background:var(--accent-hv);}
 
   /* layout exemplo: rail + lista */
   .demo{display:grid;grid-template-columns:200px 1fr;gap:var(--sp-16);}
@@ -214,6 +237,40 @@
   .fnote{font:600 11px/1.3 var(--sans);}
   .fnote.err{color:var(--err);} .fnote.ok{color:var(--ok);}
 
+  /* campos — busca, numerico, combo pesquisavel (bloco 2) */
+  .search{display:inline-flex;align-items:center;gap:8px;height:40px;border:1px solid var(--border);
+    border-radius:var(--radius-sm);background:var(--surface);color:var(--tx-1);padding:0 10px;min-width:200px;}
+  .search .mag{color:var(--tx-3);font-size:14px;flex:none;}
+  .search .ph{color:var(--tx-3);font:600 13px/1 var(--sans);flex:1;}
+  .search .val{color:var(--tx-1);font:600 13px/1 var(--mono);flex:1;}
+  .search .clr{color:var(--tx-3);cursor:pointer;flex:none;font-size:12px;}
+  .search .clr:hover{color:var(--tx-1);}
+  .search.foc{border-color:var(--sec);box-shadow:var(--ring);}
+  .findbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:var(--radius-md);padding:8px 10px;}
+  .findbar .count{font:600 12px/1 var(--mono);color:var(--tx-2);min-width:32px;text-align:center;}
+  .findbar .findsep{width:1px;align-self:stretch;background:var(--border);margin:0 2px;}
+  .findbar .btn.iconly{width:34px;height:34px;}
+  .spin{display:inline-flex;align-items:stretch;height:40px;border:1px solid var(--border);
+    border-radius:var(--radius-sm);background:var(--surface);overflow:hidden;width:fit-content;}
+  .spin .num{display:flex;align-items:center;padding:0 12px;font:600 13px/1 var(--mono);color:var(--tx-1);min-width:44px;}
+  .spin .steps{display:flex;flex-direction:column;border-left:1px solid var(--border);}
+  .spin .steps button{flex:1;border:0;background:var(--surface);color:var(--tx-2);cursor:pointer;
+    font-size:8px;padding:0 8px;line-height:1;}
+  .spin .steps button:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .spin .steps button:first-child{border-bottom:1px solid var(--border);}
+  .combo{width:280px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);
+    box-shadow:var(--shadow);overflow:hidden;}
+  .combo-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);
+    font:600 13px/1 var(--mono);color:var(--tx-1);}
+  .combo-search .mag{color:var(--tx-3);}
+  .combo-list{max-height:180px;overflow:auto;}
+  .combo-opt{padding:10px 12px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
+  .combo-opt:hover{background:var(--sec-tint);}
+  .combo-opt.on{background:var(--accent-bg);color:var(--accent);}
+  .combo-empty{padding:14px 12px;font:600 12px/1.4 var(--sans);color:var(--tx-3);}
+  .combo-empty a{color:var(--accent);cursor:pointer;text-decoration:underline;}
+
   /* controles */
   .ctrlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .ctlcap{font:600 13px/1 var(--sans);color:var(--tx-2);margin-right:16px;}
@@ -233,6 +290,30 @@
     border-radius:var(--radius-sm);background:var(--surface);color:var(--tx-1);padding:0 14px;
     font:600 13px/1 var(--sans);cursor:pointer;}
   .select .chev{color:var(--tx-3);margin-left:6px;}
+
+  /* selecao — radio, checkbox, chip removivel (bloco 3) */
+  .radio{display:inline-flex;align-items:center;gap:9px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
+  .radio .rdot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border-strong);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;transition:var(--t-fast);}
+  .radio:hover .rdot{border-color:var(--sec);}
+  .radio.on .rdot{border-color:var(--accent);}
+  .radio.on .rdot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);}
+  .radio.foc .rdot{box-shadow:var(--ring);}
+  .radio.dis{color:var(--tx-3);cursor:not-allowed;}
+  .radio.dis .rdot{border-color:var(--border);background:var(--sec-tint);}
+  .cbox{display:inline-flex;align-items:center;gap:9px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
+  .cbox .cmk{width:18px;height:18px;border-radius:var(--radius-sm);border:1.5px solid var(--border-strong);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:11px;transition:var(--t-fast);}
+  .cbox:hover .cmk{border-color:var(--sec);}
+  .cbox.on .cmk{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .cbox.foc .cmk{box-shadow:var(--ring);}
+  .cbox.dis{color:var(--tx-3);cursor:not-allowed;}
+  .cbox.dis .cmk{border-color:var(--border);background:var(--sec-tint);}
+  .rmchip{display:inline-flex;align-items:center;gap:8px;background:var(--sec-tint);border:1px solid var(--border);
+    border-radius:var(--radius-pill);padding:5px 8px 5px 12px;font:600 12px/1 var(--mono);color:var(--tx-1);}
+  .rmchip .rx{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--border);color:var(--tx-2);font-size:10px;cursor:pointer;font-family:var(--sans);transition:var(--t-fast);}
+  .rmchip .rx:hover{background:var(--err);color:var(--on-err);}
 
   /* badges / progresso / toast */
   .badge{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:5px 12px;
@@ -407,6 +488,28 @@
       </section>
 
       <section>
+        <h2>Botões · variantes adicionais</h2>
+        <p class="hint">Mesma régua dos botões base (raio 8px, laranja só na ação). Cada variante resolve um caso específico — área de clique sempre ≥ 40px.</p>
+        <div class="btnrow">
+          <button class="btn danger-text"><span class="ic">✕</span> Excluir</button>
+          <button class="btn iconly" title="Editar"><span class="ic">✎</span></button>
+          <button class="btn iconly foc" title="Mesmo botão-ícone com foco de teclado"><span class="ic">✎</span></button>
+          <button class="btn tgl on">Quebra de linha</button>
+          <button class="btn tgl">Quebra de linha</button>
+          <div class="split">
+            <button class="btn sec">Exportar</button>
+            <button class="btn sec"><span class="ic">⌄</span></button>
+          </div>
+          <button class="fab" title="Adicionar">+</button>
+        </div>
+        <div style="height:14px"></div>
+        <div class="btnrow">
+          <button class="btn cta two"><span class="ic">▶</span><span class="col"><span class="t1">Publicar lote</span><span class="t2">12 arquivos prontos</span></span></button>
+        </div>
+        <p class="hint" style="margin:12px 0 0">Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · CTA de 2 linhas e FAB vêm do produto.</p>
+      </section>
+
+      <section>
         <h2>Menu (rail) + Lista (estrutura e seleção)</h2>
         <p class="hint">Item selecionado = preenchido laranja · linha selecionada = caixinha laranja com check · hover ilumina. (Sem conteúdo real — só forma.)</p>
         <div class="demo">
@@ -461,6 +564,49 @@
       </section>
 
       <section>
+        <h2>Campos · busca, número e seleção pesquisável</h2>
+        <p class="hint">Mesma altura (40px) e borda dos campos de formulário. Busca com lupa + limpar; número com passo ▲▼; lista que filtra enquanto digita.</p>
+        <div class="formgrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+          <div class="fld"><span class="flbl">Busca (vazio)</span><div class="search"><span class="mag">⌕</span><span class="ph">Localizar código…</span></div></div>
+          <div class="fld"><span class="flbl">Busca (texto + foco)</span><div class="search foc"><span class="mag">⌕</span><span class="val">M09</span><span class="clr">✕</span></div></div>
+          <div class="fld"><span class="flbl">Campo numérico</span><div class="spin"><span class="num">12</span><span class="steps"><button class="up">▲</button><button class="dn">▼</button></span></div></div>
+        </div>
+        <div class="foundlabel">Barra de busca / substituição (Editor)</div>
+        <div class="findbar">
+          <div class="search" style="min-width:140px"><span class="mag">⌕</span><span class="val">M09</span><span class="clr">✕</span></div>
+          <span class="count">2/7</span>
+          <button class="btn iconly" title="Anterior"><span class="ic">‹</span></button>
+          <button class="btn iconly" title="Próxima"><span class="ic">›</span></button>
+          <span class="findsep"></span>
+          <div class="search" style="min-width:140px"><span class="ph">Substituir por…</span></div>
+          <button class="btn sec">Substituir</button>
+          <button class="btn ghost">Substituir todos</button>
+        </div>
+        <div class="foundlabel">Dropdown pesquisável / combo editável (aberto)</div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+          <div>
+            <div class="select" style="margin-bottom:10px">M08 — Refrigeração ligada <span class="chev">⌄</span></div>
+            <div class="combo">
+              <div class="combo-search"><span class="mag">⌕</span>M0</div>
+              <div class="combo-list">
+                <div class="combo-opt on">M08 — Refrigeração ligada</div>
+                <div class="combo-opt">M09 — Refrigeração desligada</div>
+                <div class="combo-opt">M00 — Parada programada</div>
+                <div class="combo-opt">M03 — Liga eixo-árvore</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="flbl" style="margin-bottom:10px">Nada encontrado</div>
+            <div class="combo">
+              <div class="combo-search"><span class="mag">⌕</span>XYZ</div>
+              <div class="combo-empty">Nada encontrado · <a>salvar "XYZ" na biblioteca?</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <h2>Controles · liga/desliga, segmentado, seletor</h2>
         <p class="hint">Estado ligado = laranja. Um controle por decisão.</p>
         <div class="ctrlrow">
@@ -476,6 +622,31 @@
         </div>
         <div style="height:14px"></div>
         <div class="select">Selecionar código <span class="chev">⌄</span></div>
+      </section>
+
+      <section>
+        <h2>Seleção · radio, checkbox e chip</h2>
+        <p class="hint">Escolha única (radio), marcação (checkbox) e itens removíveis (chip). Caixa de 18px; o rótulo inteiro é clicável. Selecionado/marcado = laranja.</p>
+        <div class="ctrlrow" style="gap:20px">
+          <label class="radio on"><span class="rdot"></span> Abaixo da 1ª ocorrência</label>
+          <label class="radio"><span class="rdot"></span> Abaixo da linha Nº</label>
+          <label class="radio foc"><span class="rdot"></span> Foco (teclado)</label>
+          <label class="radio dis"><span class="rdot"></span> Desabilitado</label>
+        </div>
+        <div style="height:14px"></div>
+        <div class="ctrlrow" style="gap:20px">
+          <label class="cbox on"><span class="cmk">✓</span> Marcado</label>
+          <label class="cbox"><span class="cmk"></span> Desmarcado</label>
+          <label class="cbox foc"><span class="cmk"></span> Foco (teclado)</label>
+          <label class="cbox dis"><span class="cmk"></span> Desabilitado</label>
+        </div>
+        <div class="foundlabel">Chips removíveis (códigos a verificar)</div>
+        <div class="ctrlrow" style="gap:8px">
+          <span class="rmchip">M08 <span class="rx">✕</span></span>
+          <span class="rmchip">M09 <span class="rx">✕</span></span>
+          <span class="rmchip">G54 <span class="rx">✕</span></span>
+          <span class="rmchip">T01 <span class="rx">✕</span></span>
+        </div>
       </section>
 
       <section>

@@ -1,15 +1,15 @@
 # Handoff — FlowNC — 2026-06-20
 
-Status: Design System — documentação consolidada (DS + mapa de elementos espelhando o HTML) · próxima sessão = adicionar os faltantes ao HTML
+Status: Design System / Etapa 4 (componentes) em execução — adicionando os faltantes ao `design-system.html` **por blocos com gate**. **3 de 10 blocos** feitos.
 
 Feito nesta sessão:
-- Criado `docs/DESIGN-SYSTEM.md` (v1.1.0) — referência escrita extraída do contrato `mockups/design-system.html`: princípio, todos os tokens dos 2 temas, fundações, tipografia, botões, componentes, "não usar", Vendas e regras de marca/favícon.
-- Adicionada **§3.1 Regra de proporção** (obrigatória): nunca dimensionar no olho/%; sempre usar medida já padronizada (campo = largura 190px / altura 40px; campos não esticam; painel = largura cheia, conteúdo é que tem tamanho próprio).
-- Ajuste no HTML: campos "de → para" da seção recolhível deixaram de esticar (`1fr`) → largura padrão **190px** alinhada à esquerda (`.field`).
-- Criado `docs/MAPA-ELEMENTOS.md` (v2.0.0) — **espelho fiel do HTML** (fonte da verdade): Parte 1 = itens presentes no HTML, na ordem, descritos exatamente (classe+estados reais); Parte 2 = itens que **faltam adicionar** ao HTML (referência).
+- Validei `docs/MAPA-ELEMENTOS.md` contra o HTML (Parte 1 fiel; 2 correções de precisão: botões "só CTA/Fantasma têm ícone"; Vendas `.vrule.allow/.deny`).
+- **Podei a Parte 2 contra o app real** (`flownc/ui`+`core`+`PLAN.md`): de ~45 itens → **28 que o FlowNC usa**; **17 descartados** (date/slider/breadcrumb/paginação/stepper/spinner/skeleton/popover/scrollbar/splitter/textarea/combo-dup/checkbox-indeterminado/chip-filtro/avatar-iniciais/estado-erro-tela/código-inline) numa seção "Avaliado e descartado" no mapa.
+- **3 blocos adicionados** (CSS + `<section>` + mapa reconciliado ✅): **B1 Botões** (`.danger-text/.iconly/.cta.two/.tgl/.split/.fab`); **B2 Campos** (`.search/.findbar` n/N/`.spin/.combo` pesquisável); **B3 Seleção** (`.radio/.cbox/.rmchip`).
+- Corrigi bug que o Mestre pegou: **colisão de classe `.clear`** (botão limpar herdava a moldura tracejada da área-de-proteção do logo) → renomeado `.clr`.
 
-Onde parou: mapa reconciliado com o HTML; Parte 2 lista todos os faltantes.
-Próximo passo: **adicionar os elementos faltantes (Parte 2 do `MAPA-ELEMENTOS.md`) ao `mockups/design-system.html`** — o Mestre vai conduzir quais entram. Ao adicionar, reconciliar o mapa (mover de ⛔ para ✅).
-Blockers: nenhum. Dívida antiga mantida: paleta do app (`flownc/ui/theme.py`+`style.qss`) ainda na cor antiga — portar só depois do DS fechar.
-Arquivos tocados: `mockups/design-system.html`, `docs/DESIGN-SYSTEM.md` (novo), `docs/MAPA-ELEMENTOS.md` (novo).
+Onde parou: B3 concluído; aguardando "pode seguir".
+Próximo passo: **Bloco 4 · Navegação** (gaveta retrátil, top bar, abas com sublinhado, menu de contexto). Depois: 5 Listas/cartões · 6 Feedback · 7 Editor · 8 Utilitários · 9 Ícones · 10 Acessibilidade.
+Blockers: **decisão de cor pendente** — radio/checkbox marcados: o DS unificou em **laranja** (regra "laranja=seleção"); o app usa **verde** (checkbox) / **slate** (radio). Mestre decide manter laranja ou voltar o verde no checkbox.
+Arquivos tocados: `mockups/design-system.html`, `docs/MAPA-ELEMENTOS.md`.
 Retomar com: "continuar"
