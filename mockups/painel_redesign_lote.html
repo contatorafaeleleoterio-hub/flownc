@@ -122,10 +122,14 @@
     border-radius:var(--radius-sm);background:#fff;color:var(--text);}
   input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-border);outline-offset:0;border-color:var(--accent);}
   textarea{resize:vertical;min-height:64px;font-family:var(--mono);}
-  .btn-plus{width:38px;height:38px;flex-shrink:0;border:1px solid var(--border-strong);background:#fff;border-radius:var(--radius-sm);
-    color:var(--accent);font-size:20px;font-weight:700;}
-  .btn-plus:hover{background:var(--accent-bg);}
-  .pair .rm{position:absolute;top:6px;right:8px;border:none;background:none;color:var(--text-3);font-size:14px;padding:2px;}
+  .pair-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+  .pair-actions .btn-plus, .pair-actions .rm{width:38px;height:38px;flex-shrink:0;border:1px solid var(--border-strong);background:#fff;border-radius:var(--radius-sm);
+    display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-family:var(--sans);cursor:pointer;}
+  .pair-actions .btn-plus{color:var(--accent);font-size:20px;font-weight:700;}
+  .pair-actions .btn-plus:hover{background:var(--accent-bg);}
+  .pair-actions .rm{color:var(--text-2);font-size:16px;}
+  .pair-actions .rm:hover{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-border);}
+  .pair .rm{position:absolute;top:6px;right:8px;border:none;background:none;color:var(--text-3);font-size:14px;padding:2px;cursor:pointer;}
   .pair .rm:hover{color:var(--danger);}
   .hint-save{font:600 12px/1.4 var(--sans);color:var(--accent);margin-top:4px;cursor:pointer;display:none;}
   .hint-save.show{display:block;}
@@ -334,9 +338,12 @@
                   <div class="pane active" id="pane-sub">
                     <div id="subStack">
                       <div class="pair">
-                        <div class="f"><div class="field-label">De</div><input placeholder="ex: G54" oninput="codeHint(this)"></div>
-                        <div class="f"><div class="field-label">Para</div><input placeholder="ex: G55 (ou ✕ remover)"></div>
-                        <button class="btn-plus" title="Empilhar outra troca" onclick="addStack('subStack','sub')">+</button>
+                        <div class="f"><div class="field-label">Localizar código</div><input placeholder="ex: G54" oninput="codeHint(this)"></div>
+                        <div class="f"><div class="field-label">Substituir por</div><input placeholder="ex: G55 (ou deixe vazio para remover)"></div>
+                        <div class="pair-actions">
+                          <button class="rm" title="Remover" onclick="rmPair(this)" style="display:none;">✕</button>
+                          <button class="btn-plus" title="Empilhar outra troca" onclick="addStack('subStack','sub')">+</button>
+                        </div>
                       </div>
                     </div>
                     <div class="hint-save" id="hint-sub">Salvar “<span></span>” na biblioteca?</div>
@@ -385,7 +392,10 @@
                     <div id="remStack">
                       <div class="pair">
                         <div class="f"><div class="field-label">Código a remover</div><input placeholder="ex: M09  (ou só S → remove S2000…)"></div>
-                        <button class="btn-plus" title="Empilhar outra remoção" onclick="addStack('remStack','rem')">+</button>
+                        <div class="pair-actions">
+                          <button class="rm" title="Remover" onclick="rmPair(this)" style="display:none;">✕</button>
+                          <button class="btn-plus" title="Empilhar outra remoção" onclick="addStack('remStack','rem')">+</button>
+                        </div>
                       </div>
                     </div>
                     <div class="aba-actions">
@@ -602,19 +612,65 @@ N40 M08
   });
 
   // ===== Empilhar (+) =====
+  function updateStackControls(stackId){
+    const stack = document.getElementById(stackId);
+    if (!stack) return;
+    const pairs = stack.querySelectorAll('.pair');
+    const n = pairs.length;
+    
+    pairs.forEach((pair, idx) => {
+      const rm = pair.querySelector('.rm');
+      const plus = pair.querySelector('.btn-plus');
+      
+      if (n === 1) {
+        if (rm) rm.style.display = 'none';
+        if (plus) plus.style.display = '';
+      } else {
+        if (idx === n - 1) {
+          if (rm) rm.style.display = '';
+          if (plus) plus.style.display = '';
+        } else {
+          if (rm) rm.style.display = '';
+          if (plus) plus.style.display = 'none';
+        }
+      }
+    });
+  }
+
   function addStack(stackId,kind){
     const stack=document.getElementById(stackId);
+    if(!stack) return;
     const first=stack.firstElementChild;
     const clone=first.cloneNode(true);
     clone.querySelectorAll('input,textarea').forEach(i=>i.value='');
-    let rm=clone.querySelector('.rm');
-    if(!rm){ rm=document.createElement('button'); rm.className='rm'; rm.textContent='✕'; rm.title='remover'; rm.onclick=function(){rmPair(this)}; clone.appendChild(rm); }
-    rm.style.display='block'; rm.onclick=function(){rmPair(this)};
-    // tira o botão "+" do clone (o + vive no último/primeiro)
-    const plus=clone.querySelector('.btn-plus'); if(plus) plus.remove();
+    
+    // Configura os eventos de clique nos elementos do clone
+    const rm = clone.querySelector('.rm');
+    if(rm) {
+      rm.onclick = function() { rmPair(this); };
+    }
+    const plus = clone.querySelector('.btn-plus');
+    if(plus) {
+      plus.onclick = function() { addStack(stackId, kind); };
+    }
+    
     stack.appendChild(clone);
+    updateStackControls(stackId);
   }
-  function rmPair(btn){ btn.closest('.pair').remove(); }
+
+  function rmPair(btn){
+    const pair = btn.closest('.pair');
+    if (!pair) return;
+    const stack = pair.parentElement;
+    pair.remove();
+    if (stack) {
+      updateStackControls(stack.id);
+    }
+  }
+
+  // Inicializa o estado das pilhas
+  updateStackControls('subStack');
+  updateStackControls('remStack');
 
   // ===== Autocomplete hint "salvar na biblioteca" =====
   const LIB=['G54','G55','M08','M09','G28','T01','T02'];
