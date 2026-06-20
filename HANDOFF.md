@@ -1,15 +1,16 @@
 # Handoff — FlowNC — 2026-06-20
 
-Status: Design System / Etapa 4 (componentes) em execução — adicionando os faltantes ao `design-system.html` **por blocos com gate**. **4 de 10 blocos** feitos.
+Status: Design System / Etapa 4 consolidada no contrato `mockups/design-system.html`.
 
 Feito nesta sessão:
-- B1 Botões · B2 Campos · B3 Seleção · **B4 Navegação** (gaveta retrátil aberta/fechada, top bar, abas com sublinhado, menu de contexto).
-- Decisão de cor fechada: radio/checkbox marcados = **laranja** no DS; app = dívida de sincronia.
-- MAPA-ELEMENTOS.md: §13C adicionado (B4 ✅); "Navegação e estrutura" removida da Parte 2.
-- Bug `.clear`→`.clr` corrigido em sessão anterior.
+- `mockups/design-system.html`: adicionados os blocos **Listas/cartões**, **Feedback/estados de tela**, **Editor/utilitários visuais** e **Ícones/acessibilidade visual**.
+- Fundações corrigidas: régua de espaçamento agora inclui **40px**.
+- Refinos visuais após revisão manual: grupo de ações da `.topbar` ajustado; item destrutivo do `.ctx` estabilizado.
+- `docs/MAPA-ELEMENTOS.md` e `docs/DESIGN-SYSTEM.md` reconciliados para refletir o HTML atualizado.
+- Regra reforçada: no DS, **o HTML é a fonte única da verdade**; `.md` só espelha.
 
-Onde parou: B4 concluído; aguardando "pode seguir".
-Próximo passo: **Bloco 5 · Listas, tabelas e cartões** (tabela Explorer, cartão de edição com estados, cartão de resumo).
+Onde parou: contrato visual atualizado e salvo.
+Próximo passo: revisão visual manual do catálogo e, se o Mestre pedir, nova passada para limpar glifos legados nas áreas antigas do HTML.
 Blockers: nenhum.
-Arquivos tocados: `mockups/design-system.html`, `docs/MAPA-ELEMENTOS.md`, `HANDOFF.md`.
+Arquivos tocados: `mockups/design-system.html`, `docs/MAPA-ELEMENTOS.md`, `docs/DESIGN-SYSTEM.md`, `docs/CONTEXTO-FLOWNC.md`, `LESSONS.md`, `MEMORY.md`, `HANDOFF.md`.
 Retomar com: "continuar"

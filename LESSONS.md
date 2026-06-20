@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-06-20 — No Design System, o HTML manda sozinho
+Nesta sessão eu deixei os `.md` entrarem cedo demais na leitura do Design System, e o Mestre precisou reforçar a regra: **`mockups/design-system.html` é o contrato e a fonte única da verdade**. `docs/MAPA-ELEMENTOS.md` e `docs/DESIGN-SYSTEM.md` existem só para espelhar o HTML, nunca para pautar decisão de contrato.
+- **Regra prática:** ao auditar ou ampliar o DS, ler e decidir **direto no HTML**; só depois reconciliar os `.md`.
+- **Sinal de erro:** se um doc estiver sendo usado para dizer "o que o contrato deve ser", a ordem está invertida.
+
 ## 2026-06-20 — Catálogo grande: classe nova pode colidir com uma existente
 Ao adicionar o botão "limpar" (✕) do campo de busca, reusei a classe `.clear` — que JÁ existia no mesmo `design-system.html` como a moldura tracejada da "área de proteção" do logo (`border:1px dashed; padding:40px; display:inline-block`). O ✕ herdou a moldura + o padding gigante e virou uma caixa solta, quebrando 2 lugares (campo com foco + barra do editor). O Mestre pegou na revisão visual.
 - **Regra prática:** num CSS grande e monolítico, antes de criar uma classe, **grep o nome no arquivo**; na dúvida usar nome específico (`.clr`, `.rmchip`, `.cbox`) em vez de genérico (`.clear/.tag/.val/.num`). Especificidade não salva: `.search .clear` vence nas props que ele define, mas o `.clear` global ainda injeta border/padding/display que só ele tem.

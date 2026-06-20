@@ -411,9 +411,13 @@
   .tbrand{font:800 16px/1 var(--sans);font-style:italic;letter-spacing:-.02em;flex:none;}
   .tbrand b{color:var(--brand-blue-lt);font-style:italic;}
   .tbrand i{color:var(--brand-orange);}
-  .tfile{font:600 13px/1 var(--sans);color:var(--tx-2);display:flex;align-items:center;}
+  .tfile{font:600 13px/1 var(--sans);color:var(--tx-2);display:flex;align-items:center;flex:1;min-width:0;}
   .tfile .tsep{color:var(--border-strong);margin:0 6px;}
-  .tactions{display:flex;gap:var(--sp-8);margin-left:auto;flex:none;}
+  .tactions{display:inline-flex;align-items:center;gap:var(--sp-8);margin-left:auto;flex:none;
+    padding:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);}
+  .topbar .btn{height:36px;}
+  .topbar .btn.iconly{width:36px;}
+  .topbar .btn.ghost{padding:0 14px;}
   /* abas com sublinhado */
   .tabs{display:flex;border-bottom:2px solid var(--border);}
   .tab{font:600 13px/1 var(--sans);color:var(--tx-2);background:transparent;border:0;
@@ -428,16 +432,116 @@
   .ctx{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
     box-shadow:var(--shadow-2);min-width:210px;padding:4px 0;display:inline-block;}
   .ctx-item{display:flex;align-items:center;gap:10px;padding:10px 14px;
-    font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;transition:.1s;}
+    min-height:40px;font:600 13px/1.2 var(--sans);color:var(--tx-1);cursor:pointer;transition:.1s;}
   .ctx-ic{width:14px;text-align:center;color:var(--tx-3);flex:none;font-size:12px;}
   .ctx-short{margin-left:auto;font:600 11px/1 var(--mono);color:var(--tx-3);}
   .ctx-item:hover{background:var(--sec-tint);}
-  .ctx-item.danger{color:var(--err);}
+  .ctx-item.danger{color:var(--err);background:var(--err-bg);}
   .ctx-item.danger .ctx-ic{color:var(--err);}
-  .ctx-item.danger:hover{background:var(--err-bg);}
+  .ctx-item.danger:hover{background:#f7d8d4;}
   .ctx-item.dis{color:var(--tx-3);cursor:not-allowed;}
   .ctx-item.dis:hover{background:transparent;}
   .ctx-sep{height:1px;background:var(--border);margin:4px 0;}
+
+  /* ====== B5 · LISTAS, CARTOES, FEEDBACK, EDITOR, ICONES ====== */
+  .focusdemo{box-shadow:var(--ring);}
+  .explorer{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);}
+  .exphead,.exprow{display:grid;grid-template-columns:24px minmax(280px,1fr) 144px 88px 92px;gap:12px;align-items:center;padding:12px 14px;}
+  .exphead{background:var(--surface-2);border-bottom:1px solid var(--border);font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);}
+  .exprow{border-bottom:1px solid var(--border);font:600 13px/1 var(--sans);color:var(--tx-1);transition:var(--t-fast);}
+  .exprow:last-child{border-bottom:0;}
+  .exprow:hover{background:var(--sec-tint);}
+  .exprow.foc{box-shadow:inset 0 0 0 2px rgba(46,107,230,.22);}
+  .exprow.sel{background:var(--accent-bg);}
+  .exprow .nm{display:flex;align-items:center;gap:10px;min-width:0;}
+  .exprow .nm .mono{font:600 13px/1 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);}
+  .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;}
+  .exprow .act{justify-self:end;}
+  .cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;box-shadow:var(--shadow);}
+  .card.editing{border-color:var(--accent-bd);background:var(--accent-bg);}
+  .card.warn{border-color:var(--warn-bd);background:var(--warn-bg);}
+  .card.danger{border-color:var(--err-bd);background:var(--err-bg);}
+  .card .eyebrow{font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);margin-bottom:10px;}
+  .card .title{font:700 14px/1.2 var(--sans);color:var(--tx-1);margin:0 0 8px;}
+  .card .copy{font:400 13px/1.5 var(--sans);color:var(--tx-2);margin:0;}
+  .sumcard{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);overflow:hidden;box-shadow:var(--shadow);}
+  .sumtop{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);}
+  .sumidx{width:34px;height:34px;border-radius:var(--radius-pill);background:var(--sec-tint);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--mono);color:var(--tx-2);flex:none;}
+  .sumtxt{min-width:0;display:flex;flex-direction:column;gap:4px;}
+  .sumtxt .t1{font:700 13px/1.2 var(--sans);color:var(--tx-1);}
+  .sumtxt .t2{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
+  .sumscope{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--radius-pill);background:var(--sec-tint);border:1px solid var(--border);font:600 12px/1 var(--sans);color:var(--tx-2);}
+  .sumbar{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap;}
+  .banner{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);}
+  .banner.warn{background:var(--warn-bg);border-color:var(--warn-bd);}
+  .banner.info{background:var(--info-bg);border-color:var(--info-bd);}
+  .banner .bic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid currentColor;color:inherit;flex:none;font:700 13px/1 var(--sans);}
+  .banner.warn{color:var(--warn);}
+  .banner.info{color:var(--info);}
+  .banner .bcopy{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .banner .btitle{font:700 13px/1.2 var(--sans);color:var(--tx-1);}
+  .banner .btext{font:400 12px/1.5 var(--sans);color:var(--tx-2);}
+  .banner .bactions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-self:center;}
+  .toaststack{display:flex;flex-wrap:wrap;gap:12px;}
+  .toast.warn{border-left-color:var(--warn);}
+  .toast.warn .ic{background:var(--warn-bg);color:var(--warn);}
+  .toast.err{border-left-color:var(--err);}
+  .toast.err .ic{background:var(--err-bg);color:var(--err);}
+  .toast.info{border-left-color:var(--info);}
+  .toast.info .ic{background:var(--info-bg);color:var(--info);}
+  .modaldemo{position:relative;min-height:300px;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);background:var(--surface-2);}
+  .modaldemo .underlay{position:absolute;inset:0;padding:20px;background:
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),
+    repeating-linear-gradient(180deg,transparent 0 38px,rgba(0,0,0,.03) 38px 39px);}
+  .scrim{position:absolute;inset:0;background:var(--scrim);}
+  .modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 40px));
+    background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-2);overflow:hidden;}
+  .modal-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border);}
+  .modal-h .mh{font:700 14px/1.2 var(--sans);color:var(--tx-1);}
+  .modal-b{padding:16px 18px;font:400 13px/1.6 var(--sans);color:var(--tx-2);}
+  .modal-f{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--border);background:var(--surface-2);}
+  .stategrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .empty{border:1px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--surface-2);padding:28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;}
+  .empty .eic{width:48px;height:48px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--tx-2);font:700 18px/1 var(--sans);}
+  .empty .et1{font:700 14px/1.2 var(--sans);color:var(--tx-1);}
+  .empty .et2{font:400 12px/1.5 var(--sans);color:var(--tx-2);max-width:220px;}
+  .dropzone{border:2px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--surface);padding:22px 18px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;}
+  .dropzone.drag{background:var(--info-bg);border-color:var(--info);}
+  .dropzone.drop{background:var(--accent-bg);border-color:var(--accent);}
+  .dropzone .dz1{font:700 13px/1.2 var(--sans);color:var(--tx-1);}
+  .dropzone .dz2{font:400 12px/1.5 var(--sans);color:var(--tx-2);}
+  .toolrow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;}
+  .tooltipdemo{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .tip{display:inline-flex;max-width:280px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--tx-1);color:var(--surface);box-shadow:var(--shadow);font:600 12px/1.4 var(--sans);}
+  .tip.multi{max-width:320px;font-weight:400;}
+  .editor-shell{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);}
+  .editor-main{display:grid;grid-template-columns:64px 1fr;min-height:220px;}
+  .gutter{background:var(--surface-2);border-right:1px solid var(--border);padding:14px 10px;font:600 12px/1.9 var(--mono);color:var(--tx-3);text-align:right;}
+  .ecode{padding:14px 16px;background:var(--code-bg);font:600 13px/1.9 var(--mono);color:var(--tx-1);}
+  .eline{display:block;padding:0 8px;border-radius:var(--radius-sm);}
+  .eline.hit{background:rgba(232,93,4,.12);}
+  .eline.current{background:rgba(46,107,230,.16);box-shadow:inset 2px 0 0 var(--accent);}
+  .stripdemo{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start;}
+  .strip{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:10px;}
+  .striprow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:var(--tx-2);cursor:pointer;transition:var(--t-fast);}
+  .striprow:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .striprow.active{background:var(--accent-bg);color:var(--tx-1);}
+  .striprow.foc{box-shadow:var(--ring);}
+  .striprow .sdot{width:8px;height:8px;border-radius:50%;background:transparent;flex:none;}
+  .striprow.dirty .sdot{background:var(--accent);}
+  .separator{height:1px;background:var(--border);width:100%;}
+  .iconwall{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;}
+  .iconcard{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+  .glyph{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--tx-1);font:700 13px/1 var(--mono);}
+  .glyph.brand{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
+  .glabel{font:600 11px/1.3 var(--sans);color:var(--tx-2);}
+  @media (max-width:900px){
+    .exphead,.exprow{grid-template-columns:24px minmax(180px,1fr) 120px 76px 84px;}
+    .stripdemo{grid-template-columns:1fr;}
+    .editor-main{grid-template-columns:52px 1fr;}
+  }
 </style>
 </head>
 <body>
@@ -494,6 +598,7 @@
           <div class="scaleitem"><span class="box" style="width:16px;height:16px"></span><span class="t">16</span></div>
           <div class="scaleitem"><span class="box" style="width:24px;height:24px"></span><span class="t">24</span></div>
           <div class="scaleitem"><span class="box" style="width:32px;height:32px"></span><span class="t">32</span></div>
+          <div class="scaleitem"><span class="box" style="width:40px;height:40px"></span><span class="t">40</span></div>
           <div class="scaleitem"><span class="box" style="width:48px;height:48px"></span><span class="t">48</span></div>
           <div class="scaleitem"><span class="box" style="width:64px;height:64px"></span><span class="t">64</span></div>
         </div>
@@ -760,6 +865,235 @@
           <div class="ctx-item"><span class="ctx-ic">⊟</span> Configurações salvas…</div>
           <div class="ctx-sep"></div>
           <div class="ctx-item danger"><span class="ctx-ic">✕</span> Excluir <span class="ctx-short">Del</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Listas e cartões · estrutura reaproveitável</h2>
+        <p class="hint">Bloco visual para a proposta nova: tabela Explorer com colunas fixas, cartão genérico com estados estáveis e cartão-resumo read-only com barra de ações. Sem regras de negócio.</p>
+
+        <div class="foundlabel">Tabela estilo Explorer</div>
+        <div class="explorer">
+          <div class="exphead"><span></span><span>Nome</span><span>Modificado</span><span style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
+          <div class="exprow">
+            <span class="chk"></span>
+            <span class="nm"><span class="mono">PROG_0008.NC</span></span>
+            <span class="dt">20/06/2026 09:41</span>
+            <span class="sz">18.4 KB</span>
+            <span class="act"><button class="btn ghost">Editar</button></span>
+          </div>
+          <div class="exprow sel">
+            <span class="chk on">✓</span>
+            <span class="nm"><span class="mono">PROG_0012.NC</span></span>
+            <span class="dt">20/06/2026 09:48</span>
+            <span class="sz">22.1 KB</span>
+            <span class="act"><button class="btn ghost">Editar</button></span>
+          </div>
+          <div class="exprow foc">
+            <span class="chk"></span>
+            <span class="nm"><span class="mono">PROG_0042.NC</span></span>
+            <span class="dt">20/06/2026 10:03</span>
+            <span class="sz">17.9 KB</span>
+            <span class="act"><button class="btn ghost focusdemo">Editar</button></span>
+          </div>
+          <div class="exprow">
+            <span class="chk on">✓</span>
+            <span class="nm"><span class="mono">PROG_0110.NC</span></span>
+            <span class="dt">20/06/2026 10:11</span>
+            <span class="sz">9.7 KB</span>
+            <span class="act"><button class="btn ghost">Editar</button></span>
+          </div>
+        </div>
+
+        <div class="foundlabel">Cartão genérico · estados visuais</div>
+        <div class="cardgrid">
+          <article class="card">
+            <div class="eyebrow">Normal</div>
+            <h3 class="title">Pronto para compor</h3>
+            <p class="copy">Usado para conteúdo estável, sem alerta e sem foco especial de ação.</p>
+          </article>
+          <article class="card editing">
+            <div class="eyebrow">Editando</div>
+            <h3 class="title">Alteração em edição</h3>
+            <p class="copy">Estado de atenção leve para o item que reabriu no compositor.</p>
+          </article>
+          <article class="card warn">
+            <div class="eyebrow">Atenção / órfão</div>
+            <h3 class="title">Escopo pendente</h3>
+            <p class="copy">Cartão precisa de intervenção antes de liberar a ação principal.</p>
+          </article>
+          <article class="card danger">
+            <div class="eyebrow">Perigo</div>
+            <h3 class="title">Conflito bloqueante</h3>
+            <p class="copy">Usado para colisão de nome, publicação inválida ou outra falha crítica.</p>
+          </article>
+        </div>
+
+        <div class="foundlabel">Cartão de resumo / registro</div>
+        <article class="sumcard">
+          <div class="sumtop">
+            <span class="sumidx">03</span>
+            <div class="sumtxt">
+              <span class="t1">Substituir M08 por M09</span>
+              <span class="t2">Resumo read-only da alteração, com linguagem curta e direta.</span>
+            </div>
+            <span class="sumscope">12 programas</span>
+          </div>
+          <div class="sumbar">
+            <button class="btn ghost">Editar</button>
+            <button class="btn ghost">Duplicar</button>
+            <button class="btn danger-text">Excluir</button>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2>Feedback e estados de tela</h2>
+        <p class="hint">Feedback persistente e estados de superfície que tendem a sobreviver ao redesign: toast em variantes, banner inline, modal com scrim, vazio, drop zone e tooltip.</p>
+
+        <div class="foundlabel">Toast · variantes</div>
+        <div class="toaststack">
+          <div class="toast"><span class="ic">✓</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
+          <div class="toast warn"><span class="ic">!</span><div><div class="tt1">Publicação parcial</div><div class="tt2">1 item precisa de revisão antes de seguir.</div></div></div>
+          <div class="toast err"><span class="ic">×</span><div><div class="tt1">Conflito detectado</div><div class="tt2">Existe um nome repetido no lote atual.</div></div></div>
+          <div class="toast info"><span class="ic">i</span><div><div class="tt1">Lista atualizada</div><div class="tt2">A pasta foi relida e os arquivos mudaram.</div></div></div>
+        </div>
+
+        <div class="foundlabel">Banner inline</div>
+        <div class="banner warn" style="margin-bottom:12px">
+          <span class="bic">!</span>
+          <div class="bcopy">
+            <span class="btitle">Alteração órfã bloqueia o executar</span>
+            <span class="btext">A alteração existe, mas ainda não recebeu escopo. Ela precisa ser atribuída ou removida antes de seguir.</span>
+          </div>
+          <div class="bactions">
+            <button class="btn ghost">Atribuir marcados</button>
+            <button class="btn danger-text">Remover</button>
+          </div>
+        </div>
+        <div class="banner info">
+          <span class="bic">i</span>
+          <div class="bcopy">
+            <span class="btitle">Arquivo alterado fora do FlowNC</span>
+            <span class="btext">Aviso persistente com ação explícita para recarregar do disco ou manter o buffer atual.</span>
+          </div>
+          <div class="bactions">
+            <button class="btn sec">Recarregar</button>
+            <button class="btn ghost">Ignorar</button>
+          </div>
+        </div>
+
+        <div class="foundlabel">Modal / diálogo com scrim</div>
+        <div class="modaldemo">
+          <div class="underlay"></div>
+          <div class="scrim"></div>
+          <div class="modal">
+            <div class="modal-h">
+              <span class="mh">Conferir alterações do lote</span>
+              <button class="btn iconly" title="Fechar"><span class="ic">×</span></button>
+            </div>
+            <div class="modal-b">Shell visual para conferência, publicação, adicionar código e outros diálogos bloqueantes. O scrim pertence ao contexto do modal, não existe como demo isolada.</div>
+            <div class="modal-f">
+              <button class="btn ghost">Cancelar</button>
+              <button class="btn cta">Publicar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="foundlabel">Estado vazio e drop zone</div>
+        <div class="stategrid">
+          <div class="empty">
+            <span class="eic">∅</span>
+            <span class="et1">Nenhum programa carregado</span>
+            <span class="et2">Use este estado para telas, listas ou bibliotecas vazias com uma CTA clara.</span>
+            <button class="btn sec">Adicionar programas</button>
+          </div>
+          <div style="display:grid;gap:12px">
+            <div class="dropzone">
+              <span class="dz1">Repouso</span>
+              <span class="dz2">Área pronta para receber arquivos arrastados.</span>
+            </div>
+            <div class="dropzone drag">
+              <span class="dz1">Arrasto ativo</span>
+              <span class="dz2">Realce azul informa que a área aceita a operação.</span>
+            </div>
+            <div class="dropzone drop">
+              <span class="dz1">Soltando</span>
+              <span class="dz2">Confirmação breve antes da atualização da lista.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="foundlabel">Tooltip</div>
+        <div class="toolrow">
+          <div class="tooltipdemo">
+            <button class="btn ghost">Ajuda curta</button>
+            <div class="tip">Duplicar esta alteração</div>
+          </div>
+          <div class="tooltipdemo">
+            <button class="btn ghost">Prévia multilinha</button>
+            <div class="tip multi">PROG_0042.NC<br>G54 G90 G17<br>M08 S2500<br>Prévia curta para lista, rail ou contexto do editor.</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Editor e utilitários visuais</h2>
+        <p class="hint">Estruturas do editor que valem como contrato visual: faixa lateral, gutter monoespaçado, linha atual, realce de ocorrência e separador reutilizável.</p>
+
+        <div class="foundlabel">Faixa lateral + editor monoespaçado</div>
+        <div class="stripdemo">
+          <div class="strip">
+            <div class="striprow active"><span class="sdot"></span><span>PROG_0008.NC</span></div>
+            <div class="striprow dirty"><span class="sdot"></span><span>PROG_0012.NC</span></div>
+            <div class="striprow foc"><span class="sdot"></span><span>PROG_0042.NC</span></div>
+            <div class="striprow"><span class="sdot"></span><span>PROG_0110.NC</span></div>
+          </div>
+          <div class="editor-shell">
+            <div class="editor-main">
+              <div class="gutter">101<br>102<br>103<br>104<br>105<br>106</div>
+              <div class="ecode">
+                <span class="eline">N101 G54 G90 G17</span>
+                <span class="eline hit">N102 T01 M06</span>
+                <span class="eline current">N103 M08 S2500</span>
+                <span class="eline">N104 G00 X0 Y0</span>
+                <span class="eline hit">N105 M08</span>
+                <span class="eline">N106 M30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foundlabel">Separador</div>
+        <div class="separator"></div>
+      </section>
+
+      <section>
+        <h2>Ícones e acessibilidade visual</h2>
+        <p class="hint">Catálogo mínimo para a proposta nova. Nesta rodada, os componentes adicionados usam um conjunto nomeado e monocromático; o resto do HTML antigo permanece como legado até a próxima limpeza.</p>
+
+        <div class="foundlabel">Sistema mínimo de ícones</div>
+        <div class="iconwall">
+          <div class="iconcard"><span class="glyph brand">FM</span><span class="glabel">flowmark</span></div>
+          <div class="iconcard"><span class="glyph">LT</span><span class="glabel">lote / grid</span></div>
+          <div class="iconcard"><span class="glyph">ED</span><span class="glabel">editor / lápis</span></div>
+          <div class="iconcard"><span class="glyph">CD</span><span class="glabel">códigos / tag</span></div>
+          <div class="iconcard"><span class="glyph">HS</span><span class="glabel">histórico / clock</span></div>
+          <div class="iconcard"><span class="glyph">PA</span><span class="glabel">pasta</span></div>
+          <div class="iconcard"><span class="glyph">CV</span><span class="glabel">caret</span></div>
+          <div class="iconcard"><span class="glyph">AV</span><span class="glabel">aviso</span></div>
+          <div class="iconcard"><span class="glyph">DP</span><span class="glabel">duplicar</span></div>
+          <div class="iconcard"><span class="glyph">EX</span><span class="glabel">excluir</span></div>
+          <div class="iconcard"><span class="glyph">FC</span><span class="glabel">fechar</span></div>
+        </div>
+
+        <div class="foundlabel">Foco e leitura além da cor</div>
+        <p class="hint" style="margin-bottom:10px">Interativos demonstrados nesta rodada já mostram foco visível por anel azul, e erro/atenção/sucesso são lidos por combinação de cor + rótulo/ícone/mensagem.</p>
+        <div class="btnrow">
+          <button class="btn ghost focusdemo">Botão com foco</button>
+          <label class="radio foc"><span class="rdot"></span> Radio com foco</label>
+          <label class="cbox foc"><span class="cmk"></span> Checkbox com foco</label>
+          <span class="rmchip">M08 <span class="rx">✕</span></span>
         </div>
       </section>
 
