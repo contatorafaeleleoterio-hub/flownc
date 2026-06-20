@@ -1,7 +1,7 @@
 # DESIGN SYSTEM — FlowNC
 
-**Versão: 1.2.0** · Criado: 2026-06-19 · Atualizado: 2026-06-20
-> **1.2.0 (2026-06-20):** contrato visual expandido com blocos estáveis para a proposta nova: tabela Explorer, cartões reutilizáveis, feedback persistente, modal com scrim aplicado, estado vazio, drop zone, editor visual, separador e sistema mínimo de ícones. Também foi corrigida a régua de fundações para incluir o degrau de **40px** já existente em token.
+**Versão: 1.2.1** · Criado: 2026-06-19 · Atualizado: 2026-06-20
+> **1.2.1 (2026-06-20):** demos legadas da área App foram alinhadas ao padrão aprovado de ícones funcionais **nomeados e monocromáticos**; o shell de navegação/contexto deixou de usar glifos antigos, a ação auxiliar do combo virou botão semântico (`.linkbtn`), a área de proteção da marca passou a usar classe específica (`.brand-clearspace`) e o `scrollTo` foi normalizado para `behavior: auto`.
 >
 > Documento derivado do contrato `mockups/design-system.html`. Em caso de divergência, o HTML vence.
 
@@ -85,6 +85,7 @@
 
 ### 4.4 Ícones e acessibilidade visual
 - **Sistema mínimo de ícones** com nomes estáveis para o redesign: flowmark, lote/grid, editor, códigos/tag, histórico/clock, pasta, caret, aviso, duplicar, excluir e fechar.
+- As demos antigas do App também passam a usar siglas funcionais nomeadas em mono (`GO`, `SR`, `CL`, `PV`, `NX`, `CF`, `SV`, `FC`, etc.) no lugar de glifos soltos.
 - Os blocos adicionados nesta rodada já exibem **foco visível** consistente com anel azul.
 - Componentes de erro/atenção/info/sucesso novos sempre carregam rótulo e/ou ícone junto do tom cromático.
 

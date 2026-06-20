@@ -240,10 +240,10 @@
   /* campos — busca, numerico, combo pesquisavel (bloco 2) */
   .search{display:inline-flex;align-items:center;gap:8px;height:40px;border:1px solid var(--border);
     border-radius:var(--radius-sm);background:var(--surface);color:var(--tx-1);padding:0 10px;min-width:200px;}
-  .search .mag{color:var(--tx-3);font-size:14px;flex:none;}
+  .search .mag{color:var(--tx-3);font:700 11px/1 var(--mono);letter-spacing:.04em;flex:none;}
   .search .ph{color:var(--tx-3);font:600 13px/1 var(--sans);flex:1;}
   .search .val{color:var(--tx-1);font:600 13px/1 var(--mono);flex:1;}
-  .search .clr{color:var(--tx-3);cursor:pointer;flex:none;font-size:12px;}
+  .search .clr{color:var(--tx-3);cursor:pointer;flex:none;font:700 10px/1 var(--mono);letter-spacing:.04em;}
   .search .clr:hover{color:var(--tx-1);}
   .search.foc{border-color:var(--sec);box-shadow:var(--ring);}
   .findbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);
@@ -269,7 +269,8 @@
   .combo-opt:hover{background:var(--sec-tint);}
   .combo-opt.on{background:var(--accent-bg);color:var(--accent);}
   .combo-empty{padding:14px 12px;font:600 12px/1.4 var(--sans);color:var(--tx-3);}
-  .combo-empty a{color:var(--accent);cursor:pointer;text-decoration:underline;}
+  .combo-empty .linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;
+    text-decoration:underline;font:inherit;}
 
   /* controles */
   .ctrlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -312,7 +313,7 @@
   .rmchip{display:inline-flex;align-items:center;gap:8px;background:var(--sec-tint);border:1px solid var(--border);
     border-radius:var(--radius-pill);padding:5px 8px 5px 12px;font:600 12px/1 var(--mono);color:var(--tx-1);}
   .rmchip .rx{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    background:var(--border);color:var(--tx-2);font-size:10px;cursor:pointer;font-family:var(--sans);transition:var(--t-fast);}
+    background:var(--border);color:var(--tx-2);font:700 9px/1 var(--mono);letter-spacing:.04em;cursor:pointer;transition:var(--t-fast);}
   .rmchip .rx:hover{background:var(--err);color:var(--on-err);}
 
   /* badges / progresso / toast */
@@ -380,7 +381,7 @@
   .mcolor .ball{width:70px;height:70px;border-radius:50%;border:1px solid #1d2735;}
   .mcolor .nm{font:600 12px/1.4 var(--sans);color:#cdd6e2;margin-top:8px;}
   .mcolor .hx{font:600 11px/1 var(--mono);color:#8A99AD;}
-  .clear{position:relative;border:1px dashed #34414f;border-radius:var(--radius-md);padding:40px;display:inline-block;}
+  .brand-clearspace{position:relative;border:1px dashed #34414f;border-radius:var(--radius-md);padding:40px;display:inline-block;}
   .mwrap h2{font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:#cdd6e2;margin:40px 0 14px;}
   .mwrap p.note{color:#8A99AD;font:400 14px/1.6 var(--sans);max-width:720px;}
 
@@ -396,7 +397,7 @@
   .drw-grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);padding:4px 8px 2px;}
   .drw-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-md);
     color:var(--tx-2);font:600 13px/1 var(--sans);cursor:pointer;transition:.12s;margin:1px 2px;}
-  .drw-item .dic{width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;}
+  .drw-item .dic{width:20px;height:16px;display:flex;align-items:center;justify-content:center;font:700 10px/1 var(--mono);letter-spacing:.04em;flex:none;}
   .drw-item .dlbl{white-space:nowrap;}
   .drw-item:hover{background:var(--sec-tint);color:var(--tx-1);}
   .drw-item.active{background:var(--accent);color:var(--on-accent);}
@@ -433,7 +434,7 @@
     box-shadow:var(--shadow-2);min-width:210px;padding:4px 0;display:inline-block;}
   .ctx-item{display:flex;align-items:center;gap:10px;padding:10px 14px;
     min-height:40px;font:600 13px/1.2 var(--sans);color:var(--tx-1);cursor:pointer;transition:.1s;}
-  .ctx-ic{width:14px;text-align:center;color:var(--tx-3);flex:none;font-size:12px;}
+  .ctx-ic{width:20px;text-align:center;color:var(--tx-3);flex:none;font:700 10px/1 var(--mono);letter-spacing:.04em;}
   .ctx-short{margin-left:auto;font:600 11px/1 var(--mono);color:var(--tx-3);}
   .ctx-item:hover{background:var(--sec-tint);}
   .ctx-item.danger{color:var(--err);background:var(--err-bg);}
@@ -580,10 +581,10 @@
         </div>
         <div style="height:16px"></div>
         <div class="feedback">
-          <span class="pill ok">✓ Sucesso</span>
-          <span class="pill warn">⚠ Atenção</span>
-          <span class="pill err">✕ Perigo</span>
-          <span class="pill acc">● Ação</span>
+          <span class="pill ok">OK Sucesso</span>
+          <span class="pill warn">AV Atenção</span>
+          <span class="pill err">EX Perigo</span>
+          <span class="pill acc">AC Ação</span>
         </div>
       </section>
 
@@ -634,7 +635,7 @@
         <h2>Botões · formas e estados</h2>
         <p class="hint">Cantos arredondados (8px), ícone + rótulo, peso único. Uma ação principal por contexto.</p>
         <div class="btnrow">
-          <button class="btn cta"><span class="ic">▶</span> Ação principal</button>
+          <button class="btn cta"><span class="ic">GO</span> Ação principal</button>
           <button class="btn sec">Secundário</button>
           <button class="btn ghost"><span class="ic">+</span> Fantasma</button>
           <button class="btn danger">Destrutivo</button>
@@ -651,20 +652,20 @@
         <h2>Botões · variantes adicionais</h2>
         <p class="hint">Mesma régua dos botões base (raio 8px, laranja só na ação). Cada variante resolve um caso específico — área de clique sempre ≥ 40px.</p>
         <div class="btnrow">
-          <button class="btn danger-text"><span class="ic">✕</span> Excluir</button>
-          <button class="btn iconly" title="Editar"><span class="ic">✎</span></button>
-          <button class="btn iconly foc" title="Mesmo botão-ícone com foco de teclado"><span class="ic">✎</span></button>
+          <button class="btn danger-text"><span class="ic">EX</span> Excluir</button>
+          <button class="btn iconly" title="Editar"><span class="ic">ED</span></button>
+          <button class="btn iconly foc" title="Mesmo botão-ícone com foco de teclado"><span class="ic">ED</span></button>
           <button class="btn tgl on">Quebra de linha</button>
           <button class="btn tgl">Quebra de linha</button>
           <div class="split">
             <button class="btn sec">Exportar</button>
-            <button class="btn sec"><span class="ic">⌄</span></button>
+            <button class="btn sec"><span class="ic">CV</span></button>
           </div>
           <button class="fab" title="Adicionar">+</button>
         </div>
         <div style="height:14px"></div>
         <div class="btnrow">
-          <button class="btn cta two"><span class="ic">▶</span><span class="col"><span class="t1">Publicar lote</span><span class="t2">12 arquivos prontos</span></span></button>
+          <button class="btn cta two"><span class="ic">GO</span><span class="col"><span class="t1">Publicar lote</span><span class="t2">12 arquivos prontos</span></span></button>
         </div>
         <p class="hint" style="margin:12px 0 0">Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · CTA de 2 linhas e FAB vêm do produto.</p>
       </section>
@@ -705,7 +706,7 @@
         <h2>Seção recolhível + campos</h2>
         <p class="hint">Cabeçalho com seta · campos com transição "de → para".</p>
         <div class="acc">
-          <div class="acc-h">Seção <span class="chev">⌄</span></div>
+          <div class="acc-h">Seção <span class="chev">CV</span></div>
           <div class="field"><span class="inp">valor atual</span><span class="arrow">→</span><span class="inp">novo valor</span></div>
         </div>
       </section>
@@ -727,16 +728,16 @@
         <h2>Campos · busca, número e seleção pesquisável</h2>
         <p class="hint">Mesma altura (40px) e borda dos campos de formulário. Busca com lupa + limpar; número com passo ▲▼; lista que filtra enquanto digita.</p>
         <div class="formgrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-          <div class="fld"><span class="flbl">Busca (vazio)</span><div class="search"><span class="mag">⌕</span><span class="ph">Localizar código…</span></div></div>
-          <div class="fld"><span class="flbl">Busca (texto + foco)</span><div class="search foc"><span class="mag">⌕</span><span class="val">M09</span><span class="clr">✕</span></div></div>
+          <div class="fld"><span class="flbl">Busca (vazio)</span><div class="search"><span class="mag">SR</span><span class="ph">Localizar código…</span></div></div>
+          <div class="fld"><span class="flbl">Busca (texto + foco)</span><div class="search foc"><span class="mag">SR</span><span class="val">M09</span><span class="clr">CL</span></div></div>
           <div class="fld"><span class="flbl">Campo numérico</span><div class="spin"><span class="num">12</span><span class="steps"><button class="up">▲</button><button class="dn">▼</button></span></div></div>
         </div>
         <div class="foundlabel">Barra de busca / substituição (Editor)</div>
         <div class="findbar">
-          <div class="search" style="min-width:140px"><span class="mag">⌕</span><span class="val">M09</span><span class="clr">✕</span></div>
+          <div class="search" style="min-width:140px"><span class="mag">SR</span><span class="val">M09</span><span class="clr">CL</span></div>
           <span class="count">2/7</span>
-          <button class="btn iconly" title="Anterior"><span class="ic">‹</span></button>
-          <button class="btn iconly" title="Próxima"><span class="ic">›</span></button>
+          <button class="btn iconly" title="Anterior"><span class="ic">PV</span></button>
+          <button class="btn iconly" title="Próxima"><span class="ic">NX</span></button>
           <span class="findsep"></span>
           <div class="search" style="min-width:140px"><span class="ph">Substituir por…</span></div>
           <button class="btn sec">Substituir</button>
@@ -745,9 +746,9 @@
         <div class="foundlabel">Dropdown pesquisável / combo editável (aberto)</div>
         <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
           <div>
-            <div class="select" style="margin-bottom:10px">M08 — Refrigeração ligada <span class="chev">⌄</span></div>
+            <div class="select" style="margin-bottom:10px">M08 — Refrigeração ligada <span class="chev">CV</span></div>
             <div class="combo">
-              <div class="combo-search"><span class="mag">⌕</span>M0</div>
+              <div class="combo-search"><span class="mag">SR</span>M0</div>
               <div class="combo-list">
                 <div class="combo-opt on">M08 — Refrigeração ligada</div>
                 <div class="combo-opt">M09 — Refrigeração desligada</div>
@@ -759,8 +760,8 @@
           <div>
             <div class="flbl" style="margin-bottom:10px">Nada encontrado</div>
             <div class="combo">
-              <div class="combo-search"><span class="mag">⌕</span>XYZ</div>
-              <div class="combo-empty">Nada encontrado · <a>salvar "XYZ" na biblioteca?</a></div>
+              <div class="combo-search"><span class="mag">SR</span>XYZ</div>
+              <div class="combo-empty">Nada encontrado · <button type="button" class="linkbtn">salvar "XYZ" na biblioteca?</button></div>
             </div>
           </div>
         </div>
@@ -781,7 +782,7 @@
           <button class="segb">Remover</button>
         </div>
         <div style="height:14px"></div>
-        <div class="select">Selecionar código <span class="chev">⌄</span></div>
+        <div class="select">Selecionar código <span class="chev">CV</span></div>
       </section>
 
       <section>
@@ -802,37 +803,37 @@
         </div>
         <div class="foundlabel">Chips removíveis (códigos a verificar)</div>
         <div class="ctrlrow" style="gap:8px">
-          <span class="rmchip">M08 <span class="rx">✕</span></span>
-          <span class="rmchip">M09 <span class="rx">✕</span></span>
-          <span class="rmchip">G54 <span class="rx">✕</span></span>
-          <span class="rmchip">T01 <span class="rx">✕</span></span>
+          <span class="rmchip">M08 <span class="rx">EX</span></span>
+          <span class="rmchip">M09 <span class="rx">EX</span></span>
+          <span class="rmchip">G54 <span class="rx">EX</span></span>
+          <span class="rmchip">T01 <span class="rx">EX</span></span>
         </div>
       </section>
 
       <section>
         <h2>Navegação · gaveta, barra superior, abas e menu</h2>
-        <p class="hint">Gaveta = rail que colapsa a ícones (rótulos somem, tooltips surgem); top bar ancora a marca + ações globais; abas distinguem-se do segmentado pelo sublinhado (não preenchimento); menu de contexto flutua sobre o conteúdo com sombra nível 2.</p>
+        <p class="hint">Gaveta = rail que colapsa a ícones (rótulos somem, tooltips surgem); top bar ancora a marca + ações globais; abas distinguem-se do segmentado pelo sublinhado (não preenchimento); menu de contexto flutua sobre o conteúdo com sombra nível 2. Nesta revisão, toda a área foi alinhada ao sistema nomeado e monocromático.</p>
 
         <div class="foundlabel">Gaveta retrátil (aberta · fechada)</div>
         <div class="drw-wrap">
           <div class="drw open">
-            <div class="drw-toggle" title="Fechar">‹</div>
+            <div class="drw-toggle" title="Fechar">CV</div>
             <div class="drw-grp">Ativo</div>
-            <div class="drw-item active"><span class="dic">▤</span><span class="dlbl">Lote</span></div>
-            <div class="drw-item"><span class="dic">✎</span><span class="dlbl">Editor</span></div>
-            <div class="drw-item"><span class="dic">⊞</span><span class="dlbl">Códigos</span></div>
-            <div class="drw-item"><span class="dic">⧖</span><span class="dlbl">Histórico</span></div>
+            <div class="drw-item active"><span class="dic">LT</span><span class="dlbl">Lote</span></div>
+            <div class="drw-item"><span class="dic">ED</span><span class="dlbl">Editor</span></div>
+            <div class="drw-item"><span class="dic">CD</span><span class="dlbl">Códigos</span></div>
+            <div class="drw-item"><span class="dic">HS</span><span class="dlbl">Histórico</span></div>
             <div class="drw-grp">Em breve</div>
-            <div class="drw-item soon"><span class="dic">⚙</span><span class="dlbl">Configurações</span></div>
+            <div class="drw-item soon"><span class="dic">CF</span><span class="dlbl">Configurações</span></div>
             <div class="drw-foot"><span class="avatar"></span><div><div class="l1">Com rótulos</div><div class="l2">gaveta aberta</div></div></div>
           </div>
           <div class="drw closed">
-            <div class="drw-toggle" title="Abrir">›</div>
-            <div class="drw-item active" title="Lote"><span class="dic">▤</span></div>
-            <div class="drw-item" title="Editor"><span class="dic">✎</span></div>
-            <div class="drw-item" title="Códigos"><span class="dic">⊞</span></div>
-            <div class="drw-item" title="Histórico"><span class="dic">⧖</span></div>
-            <div class="drw-item soon" title="Configurações"><span class="dic">⚙</span></div>
+            <div class="drw-toggle" title="Abrir">CV</div>
+            <div class="drw-item active" title="Lote"><span class="dic">LT</span></div>
+            <div class="drw-item" title="Editor"><span class="dic">ED</span></div>
+            <div class="drw-item" title="Códigos"><span class="dic">CD</span></div>
+            <div class="drw-item" title="Histórico"><span class="dic">HS</span></div>
+            <div class="drw-item soon" title="Configurações"><span class="dic">CF</span></div>
             <div class="drw-foot"><span class="avatar"></span></div>
           </div>
         </div>
@@ -842,8 +843,8 @@
           <span class="tbrand"><b>Flow</b><i>NC</i></span>
           <span class="tfile"><span class="tsep">/</span>PROG_0042.nc<span class="tsep">·</span>sem alterações</span>
           <div class="tactions">
-            <button class="btn iconly" title="Configurações"><span class="ic">⚙</span></button>
-            <button class="btn ghost">✕ Fechar</button>
+            <button class="btn iconly" title="Configurações"><span class="ic">CF</span></button>
+            <button class="btn ghost">FC Fechar</button>
           </div>
         </div>
 
@@ -858,13 +859,13 @@
 
         <div class="foundlabel" style="margin-top:24px">Menu de contexto (aberto)</div>
         <div class="ctx">
-          <div class="ctx-item"><span class="ctx-ic">✎</span> Editar alteração <span class="ctx-short">E</span></div>
-          <div class="ctx-item"><span class="ctx-ic">⎘</span> Duplicar <span class="ctx-short">D</span></div>
-          <div class="ctx-item dis"><span class="ctx-ic">↑</span> Mover acima</div>
+          <div class="ctx-item"><span class="ctx-ic">ED</span> Editar alteração <span class="ctx-short">E</span></div>
+          <div class="ctx-item"><span class="ctx-ic">DP</span> Duplicar <span class="ctx-short">D</span></div>
+          <div class="ctx-item dis"><span class="ctx-ic">UP</span> Mover acima</div>
           <div class="ctx-sep"></div>
-          <div class="ctx-item"><span class="ctx-ic">⊟</span> Configurações salvas…</div>
+          <div class="ctx-item"><span class="ctx-ic">SV</span> Configurações salvas…</div>
           <div class="ctx-sep"></div>
-          <div class="ctx-item danger"><span class="ctx-ic">✕</span> Excluir <span class="ctx-short">Del</span></div>
+          <div class="ctx-item danger"><span class="ctx-ic">EX</span> Excluir <span class="ctx-short">Del</span></div>
         </div>
       </section>
 
@@ -953,15 +954,15 @@
 
         <div class="foundlabel">Toast · variantes</div>
         <div class="toaststack">
-          <div class="toast"><span class="ic">✓</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
-          <div class="toast warn"><span class="ic">!</span><div><div class="tt1">Publicação parcial</div><div class="tt2">1 item precisa de revisão antes de seguir.</div></div></div>
-          <div class="toast err"><span class="ic">×</span><div><div class="tt1">Conflito detectado</div><div class="tt2">Existe um nome repetido no lote atual.</div></div></div>
-          <div class="toast info"><span class="ic">i</span><div><div class="tt1">Lista atualizada</div><div class="tt2">A pasta foi relida e os arquivos mudaram.</div></div></div>
+          <div class="toast"><span class="ic">OK</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
+          <div class="toast warn"><span class="ic">AV</span><div><div class="tt1">Publicação parcial</div><div class="tt2">1 item precisa de revisão antes de seguir.</div></div></div>
+          <div class="toast err"><span class="ic">ER</span><div><div class="tt1">Conflito detectado</div><div class="tt2">Existe um nome repetido no lote atual.</div></div></div>
+          <div class="toast info"><span class="ic">IN</span><div><div class="tt1">Lista atualizada</div><div class="tt2">A pasta foi relida e os arquivos mudaram.</div></div></div>
         </div>
 
         <div class="foundlabel">Banner inline</div>
         <div class="banner warn" style="margin-bottom:12px">
-          <span class="bic">!</span>
+          <span class="bic">AV</span>
           <div class="bcopy">
             <span class="btitle">Alteração órfã bloqueia o executar</span>
             <span class="btext">A alteração existe, mas ainda não recebeu escopo. Ela precisa ser atribuída ou removida antes de seguir.</span>
@@ -972,7 +973,7 @@
           </div>
         </div>
         <div class="banner info">
-          <span class="bic">i</span>
+          <span class="bic">IN</span>
           <div class="bcopy">
             <span class="btitle">Arquivo alterado fora do FlowNC</span>
             <span class="btext">Aviso persistente com ação explícita para recarregar do disco ou manter o buffer atual.</span>
@@ -990,7 +991,7 @@
           <div class="modal">
             <div class="modal-h">
               <span class="mh">Conferir alterações do lote</span>
-              <button class="btn iconly" title="Fechar"><span class="ic">×</span></button>
+              <button class="btn iconly" title="Fechar"><span class="ic">FC</span></button>
             </div>
             <div class="modal-b">Shell visual para conferência, publicação, adicionar código e outros diálogos bloqueantes. O scrim pertence ao contexto do modal, não existe como demo isolada.</div>
             <div class="modal-f">
@@ -1003,7 +1004,7 @@
         <div class="foundlabel">Estado vazio e drop zone</div>
         <div class="stategrid">
           <div class="empty">
-            <span class="eic">∅</span>
+            <span class="eic">EM</span>
             <span class="et1">Nenhum programa carregado</span>
             <span class="et2">Use este estado para telas, listas ou bibliotecas vazias com uma CTA clara.</span>
             <button class="btn sec">Adicionar programas</button>
@@ -1070,7 +1071,7 @@
 
       <section>
         <h2>Ícones e acessibilidade visual</h2>
-        <p class="hint">Catálogo mínimo para a proposta nova. Nesta rodada, os componentes adicionados usam um conjunto nomeado e monocromático; o resto do HTML antigo permanece como legado até a próxima limpeza.</p>
+        <p class="hint">Catálogo mínimo para a proposta nova. Nesta rodada, todo o contrato do app usa conjunto nomeado e monocromático para os ícones funcionais.</p>
 
         <div class="foundlabel">Sistema mínimo de ícones</div>
         <div class="iconwall">
@@ -1093,7 +1094,7 @@
           <button class="btn ghost focusdemo">Botão com foco</button>
           <label class="radio foc"><span class="rdot"></span> Radio com foco</label>
           <label class="cbox foc"><span class="cmk"></span> Checkbox com foco</label>
-          <span class="rmchip">M08 <span class="rx">✕</span></span>
+          <span class="rmchip">M08 <span class="rx">EX</span></span>
         </div>
       </section>
 
@@ -1109,7 +1110,7 @@
         <div class="prog"><span style="width:64%"></span></div>
         <div class="hint" style="margin:8px 0 0">64% · 8 de 12 processados</div>
         <div style="height:18px"></div>
-        <div class="toast"><span class="ic">✓</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
+        <div class="toast"><span class="ic">OK</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
       </section>
 
       <section>
@@ -1187,7 +1188,7 @@
     </div>
 
     <h2>Área de proteção e tamanho mínimo</h2>
-    <div class="clear">
+    <div class="brand-clearspace">
       <span class="logo" style="font-size:40px"><b>Flow</b><i>NC</i><span class="speed" style="width:26px"><span style="width:100%"></span><span style="width:78%"></span><span style="width:56%"></span></span></span>
     </div>
     <p class="note" style="margin-top:12px">Respiro mínimo ao redor = altura da letra. Tamanho mínimo de uso ≈ 110px de largura (digital).</p>
@@ -1221,7 +1222,7 @@
     Object.values(views).forEach(v=>v.classList.remove('on'));
     views[b.dataset.v].classList.add('on');
     if(b.dataset.th) stage.setAttribute('data-theme',b.dataset.th);
-    window.scrollTo({top:0,behavior:'instant'});
+    window.scrollTo({top:0,behavior:'auto'});
     refreshHex();
   }));
 

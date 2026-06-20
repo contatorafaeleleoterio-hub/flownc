@@ -1,6 +1,6 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
 
-**Versão: 1.4.2** · Última consolidação: 2026-06-20
+**Versão: 1.4.3** · Última consolidação: 2026-06-20
 
 > **Para a IA/agente:** ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa específica exigir. Este documento concentra tudo que foi decidido — mantê-lo enxuto e atualizado a cada "fim de sessão".
 >
@@ -9,6 +9,7 @@
 ### Histórico de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 1.4.3 | 2026-06-20 | DS aprovado: demos antigas da área App reconciliadas com ícones funcionais **nomeados e monocromáticos**; `scrollTo` normalizado (`auto`), ação `.linkbtn` no combo e `.clear` renomeada para `.brand-clearspace`. |
 | 1.4.2 | 2026-06-20 | DS componentes: `mockups/design-system.html` ampliado com listas/cartões, feedback/estados de tela, editor/utilitários e ícones/acessibilidade; régua corrigida com 40px; top bar/menu refinados. Regra reforçada: **HTML do DS = contrato absoluto; `.md` só espelha**. |
 | 1.4.1 | 2026-06-20 | DS componentes: B4 Navegação adicionado (gaveta retrátil, top bar, abas sublinhado, menu de contexto). Decisão fechada: radio/checkbox marcados = laranja no DS (app = dívida de sincronia). |
 | 1.4.0 | 2026-06-19 | Auditoria multi-lente do `mockups/design-system.html` (~50 achados). Mestre decidiu: revisar a PALETA INTEIRA (harmonia de cores + acessibilidade, alinhada à logo) e escopo TOTAL (catalogar componentes reais do app). Etapa 1/4 implementada: nova paleta claro/escuro + correção de bugs/tokens. Ver §1.2. |
@@ -39,6 +40,7 @@ Contrato de design do produto = `mockups/design-system.html` (catálogo com 4 á
 - **Plano do refino do DS = 4 etapas, com pausa em cada:** 1) paleta+bugs (FEITO) · 2) acessibilidade (foco real, hit-area, aria, sistema de ícones no lugar dos glifos) · 3) camada de feedback (pop-up/carregando/salvando/toast-variantes/banner/vazio/skeleton) · 4) componentes do app (modal, dropdown pesquisável aberto, abas unificadas, cartão de alteração, editor, drop zone, tabela, scrollbar, tooltip, chip removível).
 - **Docs do DS (2026-06-20):** `docs/DESIGN-SYSTEM.md` = referência escrita do contrato (tokens/fundações/botões/componentes/marca) + **§3.1 Regra de proporção** (nunca dimensionar no olho/%; usar medida já padronizada — campo 190px largura / 40px altura, não esticam; painel é largura cheia). `docs/MAPA-ELEMENTOS.md` = **espelho fiel do HTML** (Parte 1 = no HTML; Parte 2 = falta adicionar). Regra: **o HTML `design-system.html` é a fonte da verdade e não muda sem ordem do Mestre**; o mapa é reconciliado a partir dele.
 - **Execução da adição de componentes (2026-06-20):** o Mestre conduz **por blocos, com gate**. Antes de adicionar, o escopo da Parte 2 do mapa foi **podado contra o app real** (`flownc/ui`+`core`+`PLAN.md`): **28 componentes que o FlowNC usa** entram; **17 sem uso** foram para "Avaliado e descartado" no mapa. O contrato `mockups/design-system.html` foi ampliado com **B1 Botões**, **B2 Campos**, **B3 Seleção**, **B4 Navegação** e, nesta sessão, com os blocos visuais **Listas/cartões**, **Feedback/estados de tela**, **Editor/utilitários visuais** e **Ícones/acessibilidade visual**. A régua de fundações foi corrigida para incluir **40px**; a `.topbar` e o item destrutivo do `.ctx` receberam refino visual após revisão manual. **Decisão fechada:** radio/checkbox marcados = **laranja** no DS (regra laranja=seleção); app usa verde/slate → dívida de sincronia. **Regra reforçada:** no DS, **o HTML é o contrato absoluto** e `MAPA-ELEMENTOS.md`/`DESIGN-SYSTEM.md` são derivados. **Cuidado registrado:** classe nova em HTML monolítico pode colidir (ex.: `.clear`) → grep o nome antes; usar nomes específicos.
+- **Fechamento do contrato (2026-06-20):** a limpeza final da área App removeu os glifos legados das demos antigas e alinhou o catálogo inteiro ao sistema aprovado de **ícones funcionais nomeados e monocromáticos** (ex.: `ED`, `EX`, `LT`, `CD`, `HS`, `CF`, `SV`, `FC`, `SR`, `CL`). Também ficaram fechados: `scrollTo(..., behavior:'auto')`, ação semântica `.linkbtn` no combo vazio e renome de `.clear` para `.brand-clearspace`. O Mestre aprovou o DS final.
 - **Dívida de sincronia:** a paleta do app (`flownc/ui/theme.py` + `style.qss`) ainda usa a cor antiga (`#EC5A12` etc.); só portar DEPOIS que o DS fechar (regra MOCKUP PRIMEIRO). Backup do catálogo pré-refino: `Desktop\FlowNC_design-system_ORIGINAL_2026-06-19.html`.
 - Várias **dívidas de sincronia** mockup/app anotadas no guia (3→4 abas, marcação de conflito global→por arquivo, etc.).
 

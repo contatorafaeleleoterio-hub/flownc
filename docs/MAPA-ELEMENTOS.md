@@ -1,6 +1,6 @@
 # MAPA DE ELEMENTOS — FlowNC
 
-**Versão: 2.1.0** · Atualizado: 2026-06-20
+**Versão: 2.1.1** · Atualizado: 2026-06-20
 > **Fonte única da verdade = `mockups/design-system.html`.** Este mapa é o espelho do HTML: a Parte 1 lista, na ordem em que aparecem no contrato, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar.
 >
 > Regra: o HTML só muda quando o contrato realmente precisa mudar. Os docs seguem o HTML, nunca o contrário.
@@ -64,10 +64,10 @@ Ordem = a mesma do `design-system.html`.
 ✅ Campo 40px. Estados: padrão, foco `.foc`, erro `.err`, sucesso `.ok`, desabilitado `.dis`, com unidade `.unit`.
 
 ### 12B. Campos — busca, número e seleção pesquisável
-✅ `.search` — busca com lupa, placeholder/valor e limpar.
+✅ `.search` — busca com ícone nomeado de pesquisa (`SR`), placeholder/valor e limpar (`CL`).
 ✅ `.findbar` — barra de localizar/substituir do editor.
 ✅ `.spin` — campo numérico com passos.
-✅ `.combo` — dropdown pesquisável aberto, com opção selecionada `.on` e vazio `.combo-empty`.
+✅ `.combo` — dropdown pesquisável aberto, com opção selecionada `.on` e vazio `.combo-empty`; a ação interna agora usa botão semântico `.linkbtn`.
 
 ### 13. Controles — `.toggle`, `.seg`, `.select`
 ✅ Liga/desliga, segmentado e seletor simples.
@@ -78,10 +78,10 @@ Ordem = a mesma do `design-system.html`.
 ✅ Chip removível `.rmchip` com ação `.rx`.
 
 ### 13C. Navegação — `.drw`, `.topbar`, `.tabs`, `.ctx`
-✅ `.drw` — gaveta aberta e fechada, com `.drw-item`, `.drw-grp`, `.dlbl`, `.drw-foot`.
-✅ `.topbar` — marca `.tbrand`, caminho `.tfile` e ações `.tactions`.
+✅ `.drw` — gaveta aberta e fechada, com `.drw-item`, `.drw-grp`, `.dlbl`, `.drw-foot`; ícones antigos foram substituídos por siglas nomeadas (`LT`, `ED`, `CD`, `HS`, `CF`, `CV`).
+✅ `.topbar` — marca `.tbrand`, caminho `.tfile` e ações `.tactions`; ações usam rótulos funcionais nomeados (`CF`, `FC`).
 ✅ `.tabs` + `.tab` — abas com sublinhado, ativa `.on` e desabilitada `.dis`.
-✅ `.ctx` + `.ctx-item` — menu de contexto com destrutivo `.danger`, desabilitado `.dis` e separador `.ctx-sep`.
+✅ `.ctx` + `.ctx-item` — menu de contexto com destrutivo `.danger`, desabilitado `.dis` e separador `.ctx-sep`; ícones antigos foram substituídos por siglas nomeadas (`ED`, `DP`, `UP`, `SV`, `EX`).
 
 ### 14. Listas e cartões reaproveitáveis
 ✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; colunas fixas de nome/data/tamanho/ação.
@@ -89,10 +89,10 @@ Ordem = a mesma do `design-system.html`.
 ✅ **Cartão de resumo/registro** — `.sumcard` com topo `.sumtop`, índice `.sumidx`, texto `.sumtxt`, escopo `.sumscope` e barra de ações `.sumbar`.
 
 ### 15. Feedback e estados de tela
-✅ **Toast** — `.toast` com variantes **sucesso** (base), `.warn`, `.err`, `.info`.
+✅ **Toast** — `.toast` com variantes **sucesso** (base), `.warn`, `.err`, `.info`; o conteúdo visual usa siglas funcionais nomeadas (`OK`, `AV`, `ER`, `IN`).
 ✅ **Banner inline** — `.banner` com variantes `.warn` e `.info`, ícone `.bic`, conteúdo `.bcopy` e ações `.bactions`.
 ✅ **Modal / diálogo** — `.modaldemo` com `.scrim` aplicado no contexto real do modal, shell `.modal`, cabeçalho `.modal-h`, corpo `.modal-b` e rodapé `.modal-f`.
-✅ **Estado vazio** — `.empty` com ícone `.eic`, título `.et1`, apoio `.et2` e CTA.
+✅ **Estado vazio** — `.empty` com marcador nomeado `.eic`, título `.et1`, apoio `.et2` e CTA.
 ✅ **Drop zone** — `.dropzone`; estados **repouso**, `.drag` e `.drop`.
 ✅ **Tooltip** — `.tip` simples e `.tip.multi` multilinha.
 
@@ -104,6 +104,7 @@ Ordem = a mesma do `design-system.html`.
 
 ### 17. Ícones e acessibilidade visual
 ✅ **Sistema mínimo de ícones** — `.iconwall` com cartões `.iconcard`, glifo nomeado `.glyph` e rótulo `.glabel` para: flowmark, lote/grid, editor, códigos/tag, histórico/clock, pasta, caret, aviso, duplicar, excluir, fechar.
+✅ Áreas antigas do App também foram reconciliadas para o mesmo idioma visual por meio de siglas funcionais nomeadas.
 ✅ **Foco visível consistente** — `focusdemo` + foco explícito reaplicado em botões, radio, checkbox e componentes novos desta rodada.
 ✅ **Leitura além da cor** — erro/atenção/info dos componentes novos sempre vem com texto e/ou ícone junto.
 
@@ -126,7 +127,7 @@ Ordem = a mesma do `design-system.html`.
 
 ## Área "Marca & Favícon"
 ✅ `.logo` — wordmark com `.speed`.
-✅ `.clear` — área de proteção / tamanho mínimo.
+✅ `.brand-clearspace` — área de proteção / tamanho mínimo.
 ✅ `.mcolor` — cores da marca.
 ✅ `.fav` / `.fmark` — favícon da marca de velocidade.
 

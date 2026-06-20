@@ -11,6 +11,11 @@ Ao adicionar o botão "limpar" (✕) do campo de busca, reusei a classe `.clear`
 - **Podar escopo contra o código ANTES de codar:** o mapa previa ~45 componentes; cruzando com o app real (grep `QRadioButton/QSpinBox/QMenu/QTabWidget/QCheckBox/setAcceptDrops` + `QSplitter/QDateEdit/QSlider` ausentes) só **28 têm uso** — os outros 17 foram para "Avaliado e descartado". Catalogar o que o produto não usa é dívida, não completude. Validar no código, não supor.
 - **Fiel ao app x coerente com o contrato:** o app pinta checkbox=verde e radio=slate (`theme.py` legado); no DS unifiquei em laranja (regra "laranja=seleção") e registrei a divergência como dívida a decidir — não silenciei nem inventei.
 
+## 2026-06-20 — Limpeza de legado no contrato: corrigir primeiro, padronizar depois
+Na revisão final do DS, a vontade inicial era sair trocando glifos antigos de cara. O Mestre travou certo: **o HTML só pode mudar para corrigir erro ou alinhar com o aprovado**. O caminho que funcionou foi: auditar o contrato, separar **erro real** de **legado visual**, e só então aplicar a padronização autorizada.
+- **Regra prática:** antes de editar um mockup-contrato, listar o que é bug/risco concreto (ex.: `behavior:'instant'`, classe genérica colidindo, ação semântica ruim) e o que é apenas herança visual. Sem essa triagem, a limpeza vira redesign disfarçado.
+- **Quando a padronização for aprovada:** aplicar o idioma visual novo no conjunto inteiro, não pela metade. Aqui, as demos antigas da área App só ficaram coerentes quando todas migraram para ícones funcionais nomeados/monocromáticos.
+
 ## 2026-06-17 — Working tree não pode acumular sessões inteiras sem commit
 O working tree tinha ~50 arquivos não commitados de várias sessões anteriores (código v4 do Editor + ActionButton, 4 changes OpenSpec já "arquivadas" mas só no disco, logos, páginas de venda, site, mockups). Trabalho concluído ficou invisível ao git e misturado com WIP.
 - **Regra prática:** cumprir o passo 5 do "encerrar sessão" (git add+commit) de verdade ao fim de CADA sessão — não deixar para depois. OpenSpec: o `archive` move a pasta no disco, mas só o commit registra; arquivar sem commitar = trabalho perdido na prática.
