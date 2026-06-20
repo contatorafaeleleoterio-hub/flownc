@@ -79,7 +79,13 @@ Ordem = a mesma do `design-system.html`.
 ✅ `.radio` — escolha única: `.rdot` (círculo); **selecionado** `.on` (ponto `--accent`), **hover** (borda `--sec`), **foco** `.foc`, **desabilitado** `.dis`.
 ✅ `.cbox` — checkbox de formulário (com rótulo): `.cmk` (caixa); **marcado** `.on` (laranja + ✓ `--on-accent`), **foco** `.foc`, **desabilitado** `.dis`. Distinto da caixinha `.chk` de linha pelo rótulo ao lado.
 ✅ `.rmchip` — chip removível (tag): código em mono + `.rx` (✕, fica `--err` no hover). Usado p/ códigos a verificar (C5).
-> **Divergência app↔DS (dívida):** no app o radio marcado é slate (`COLOR_INTERACTIVE`) e o checkbox marcado é verde (`COLOR_SUCCESS`); no DS ambos foram unificados em laranja (regra "laranja = seleção/ação"). A decidir: alinhar o app ao DS ou vice-versa.
+> **Divergência app↔DS (dívida):** no app o radio marcado é slate (`COLOR_INTERACTIVE`) e o checkbox marcado é verde (`COLOR_SUCCESS`); no DS ambos foram unificados em laranja (regra "laranja = seleção/ação"). **Decisão (2026-06-20):** DS mantém laranja; app = dívida de sincronia a quitar futuramente.
+
+### 13C. Navegação (bloco 4)
+✅ `.drw` — gaveta retrátil: estado **aberto** (`.open`, 192px, itens com rótulo, toggle ‹) e **fechado** (`.closed`, 52px, ícones centrados com `title` tooltip, toggle ›). `.drw-item` (repouso / **hover** `--sec-tint` / **ativo** `.active` laranja / **em breve** `.soon` opac.5). `.drw-grp` (rótulo uppercase, oculto no fechado). `.dlbl` (texto do item, oculto no fechado). `.drw-foot` (avatar + nome/subtítulo; só avatar no fechado).
+✅ `.topbar` — barra superior do produto: marca `.tbrand` (`<b>Flow</b><i>NC</i>`, azul+laranja, itálico) + caminho de arquivo `.tfile` com separador `.tsep` + ações `.tactions` (flush à direita). Altura 48px, fundo `--surface`.
+✅ `.tabs` + `.tab` — abas com sublinhado: **ativa** `.on` (`border-bottom:2px --accent`, `margin-bottom:-2px` cobre trilho do container) / **hover** (`--sec-tint`) / **desabilitada** `.dis` (cor `--tx-3`, cursor bloqueado). Painel `.tabpanel` (fundo `--surface-2`, sem borda superior).
+✅ `.ctx` + `.ctx-item` — menu de contexto flutuante: ícone `.ctx-ic` + rótulo + atalho `.ctx-short` (flush à direita, mono); **hover** (`--sec-tint`); **destrutivo** `.danger` (texto + ícone `--err`, hover `--err-bg`); **desabilitado** `.dis`. Separador `.ctx-sep` (linha 1px `--border`). Sombra nível 2 (`--shadow-2`).
 
 ### 14. Etiquetas / progresso / avisos
 ✅ `.badge` — etiqueta-pílula: neutro + `.ok` / `.warn` / `.err`.
@@ -108,12 +114,6 @@ Ordem = a mesma do `design-system.html`.
 
 # PARTE 2 — FALTA ADICIONAR AO HTML (⛔ referência, ainda não no contrato)
 Itens **validados contra o app real** (`flownc/ui/` + `flownc/core/` + `PLAN.md`, em 2026-06-20): ficam aqui só os que o FlowNC realmente usa ou vai usar (changes C1–C8). O que o sistema não usa foi movido para **"Avaliado e descartado"** no fim. Só entram no HTML por ordem do Mestre.
-
-## Navegação e estrutura
-⛔ **Gaveta retrátil** (drawer aberta/fechada) — o rail vira gaveta por grupos (C5 / GUIA §3).
-⛔ **Barra superior do app** (top bar com marca + ações) — `top_bar.py`.
-⛔ **Abas com sublinhado** — `QTabWidget` do compositor ("Trocar código" / "Inserir bloco"); estilizado no QSS.
-⛔ **Menu de contexto / dropdown de menu** (item / hover / separador) — `QMenu` de configurações salvas (`lote_screen.py`).
 
 ## Listas, tabelas e cartões
 ⛔ **Tabela estilo Explorer** (larguras fixas; nome + data + tamanho) — `program_list_v4.py` + relatório código × programa.

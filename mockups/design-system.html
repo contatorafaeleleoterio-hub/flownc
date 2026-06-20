@@ -383,6 +383,61 @@
   .clear{position:relative;border:1px dashed #34414f;border-radius:var(--radius-md);padding:40px;display:inline-block;}
   .mwrap h2{font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:#cdd6e2;margin:40px 0 14px;}
   .mwrap p.note{color:#8A99AD;font:400 14px/1.6 var(--sans);max-width:720px;}
+
+  /* ====== B4 · NAVEGAÇÃO (bloco 4) ====== */
+  /* gaveta retratil */
+  .drw-wrap{display:flex;gap:var(--sp-16);align-items:flex-start;}
+  .drw{background:var(--rail);border:1px solid var(--border);border-radius:var(--radius-md);}
+  .drw.open{width:192px;padding:var(--sp-8);}
+  .drw.closed{width:52px;padding:var(--sp-8) 0;display:flex;flex-direction:column;align-items:center;}
+  .drw-toggle{display:flex;padding:2px 4px 8px;cursor:pointer;color:var(--tx-3);font-size:14px;}
+  .drw.open .drw-toggle{justify-content:flex-end;}
+  .drw.closed .drw-toggle{justify-content:center;}
+  .drw-grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);padding:4px 8px 2px;}
+  .drw-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-md);
+    color:var(--tx-2);font:600 13px/1 var(--sans);cursor:pointer;transition:.12s;margin:1px 2px;}
+  .drw-item .dic{width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;}
+  .drw-item .dlbl{white-space:nowrap;}
+  .drw-item:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .drw-item.active{background:var(--accent);color:var(--on-accent);}
+  .drw-item.soon{opacity:.5;}
+  .drw.closed .drw-grp,.drw.closed .dlbl{display:none;}
+  .drw.closed .drw-item{width:36px;height:36px;padding:0;justify-content:center;margin:2px auto;}
+  .drw-foot{display:flex;align-items:center;gap:10px;margin:var(--sp-8) 2px 0;padding-top:var(--sp-8);border-top:1px solid var(--border);}
+  .drw.closed .drw-foot{justify-content:center;margin:var(--sp-8) 0 0;padding:var(--sp-8) 0 0;width:100%;}
+  /* top bar do produto */
+  .topbar{display:flex;align-items:center;gap:var(--sp-12);height:48px;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 var(--sp-16);}
+  .tbrand{font:800 16px/1 var(--sans);font-style:italic;letter-spacing:-.02em;flex:none;}
+  .tbrand b{color:var(--brand-blue-lt);font-style:italic;}
+  .tbrand i{color:var(--brand-orange);}
+  .tfile{font:600 13px/1 var(--sans);color:var(--tx-2);display:flex;align-items:center;}
+  .tfile .tsep{color:var(--border-strong);margin:0 6px;}
+  .tactions{display:flex;gap:var(--sp-8);margin-left:auto;flex:none;}
+  /* abas com sublinhado */
+  .tabs{display:flex;border-bottom:2px solid var(--border);}
+  .tab{font:600 13px/1 var(--sans);color:var(--tx-2);background:transparent;border:0;
+    border-bottom:2px solid transparent;padding:10px 18px;cursor:pointer;transition:.15s;margin-bottom:-2px;}
+  .tab:hover{color:var(--tx-1);background:var(--sec-tint);}
+  .tab.on{color:var(--tx-1);border-bottom-color:var(--accent);}
+  .tab.dis{color:var(--tx-3);cursor:not-allowed;}
+  .tabpanel{background:var(--surface-2);border:1px solid var(--border);border-top:0;
+    border-radius:0 0 var(--radius-md) var(--radius-md);padding:var(--sp-16);}
+  .phtext{font:600 13px/1.4 var(--sans);color:var(--tx-3);}
+  /* menu de contexto */
+  .ctx{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
+    box-shadow:var(--shadow-2);min-width:210px;padding:4px 0;display:inline-block;}
+  .ctx-item{display:flex;align-items:center;gap:10px;padding:10px 14px;
+    font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;transition:.1s;}
+  .ctx-ic{width:14px;text-align:center;color:var(--tx-3);flex:none;font-size:12px;}
+  .ctx-short{margin-left:auto;font:600 11px/1 var(--mono);color:var(--tx-3);}
+  .ctx-item:hover{background:var(--sec-tint);}
+  .ctx-item.danger{color:var(--err);}
+  .ctx-item.danger .ctx-ic{color:var(--err);}
+  .ctx-item.danger:hover{background:var(--err-bg);}
+  .ctx-item.dis{color:var(--tx-3);cursor:not-allowed;}
+  .ctx-item.dis:hover{background:transparent;}
+  .ctx-sep{height:1px;background:var(--border);margin:4px 0;}
 </style>
 </head>
 <body>
@@ -646,6 +701,65 @@
           <span class="rmchip">M09 <span class="rx">✕</span></span>
           <span class="rmchip">G54 <span class="rx">✕</span></span>
           <span class="rmchip">T01 <span class="rx">✕</span></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Navegação · gaveta, barra superior, abas e menu</h2>
+        <p class="hint">Gaveta = rail que colapsa a ícones (rótulos somem, tooltips surgem); top bar ancora a marca + ações globais; abas distinguem-se do segmentado pelo sublinhado (não preenchimento); menu de contexto flutua sobre o conteúdo com sombra nível 2.</p>
+
+        <div class="foundlabel">Gaveta retrátil (aberta · fechada)</div>
+        <div class="drw-wrap">
+          <div class="drw open">
+            <div class="drw-toggle" title="Fechar">‹</div>
+            <div class="drw-grp">Ativo</div>
+            <div class="drw-item active"><span class="dic">▤</span><span class="dlbl">Lote</span></div>
+            <div class="drw-item"><span class="dic">✎</span><span class="dlbl">Editor</span></div>
+            <div class="drw-item"><span class="dic">⊞</span><span class="dlbl">Códigos</span></div>
+            <div class="drw-item"><span class="dic">⧖</span><span class="dlbl">Histórico</span></div>
+            <div class="drw-grp">Em breve</div>
+            <div class="drw-item soon"><span class="dic">⚙</span><span class="dlbl">Configurações</span></div>
+            <div class="drw-foot"><span class="avatar"></span><div><div class="l1">Com rótulos</div><div class="l2">gaveta aberta</div></div></div>
+          </div>
+          <div class="drw closed">
+            <div class="drw-toggle" title="Abrir">›</div>
+            <div class="drw-item active" title="Lote"><span class="dic">▤</span></div>
+            <div class="drw-item" title="Editor"><span class="dic">✎</span></div>
+            <div class="drw-item" title="Códigos"><span class="dic">⊞</span></div>
+            <div class="drw-item" title="Histórico"><span class="dic">⧖</span></div>
+            <div class="drw-item soon" title="Configurações"><span class="dic">⚙</span></div>
+            <div class="drw-foot"><span class="avatar"></span></div>
+          </div>
+        </div>
+
+        <div class="foundlabel" style="margin-top:24px">Barra superior do app</div>
+        <div class="topbar">
+          <span class="tbrand"><b>Flow</b><i>NC</i></span>
+          <span class="tfile"><span class="tsep">/</span>PROG_0042.nc<span class="tsep">·</span>sem alterações</span>
+          <div class="tactions">
+            <button class="btn iconly" title="Configurações"><span class="ic">⚙</span></button>
+            <button class="btn ghost">✕ Fechar</button>
+          </div>
+        </div>
+
+        <div class="foundlabel" style="margin-top:24px">Abas com sublinhado (compositor de edições)</div>
+        <div class="tabs">
+          <button class="tab on">Substituir</button>
+          <button class="tab">Inserir bloco</button>
+          <button class="tab">Renomear</button>
+          <button class="tab">Remover código</button>
+        </div>
+        <div class="tabpanel"><span class="phtext">Campos da aba ativa aparecem aqui</span></div>
+
+        <div class="foundlabel" style="margin-top:24px">Menu de contexto (aberto)</div>
+        <div class="ctx">
+          <div class="ctx-item"><span class="ctx-ic">✎</span> Editar alteração <span class="ctx-short">E</span></div>
+          <div class="ctx-item"><span class="ctx-ic">⎘</span> Duplicar <span class="ctx-short">D</span></div>
+          <div class="ctx-item dis"><span class="ctx-ic">↑</span> Mover acima</div>
+          <div class="ctx-sep"></div>
+          <div class="ctx-item"><span class="ctx-ic">⊟</span> Configurações salvas…</div>
+          <div class="ctx-sep"></div>
+          <div class="ctx-item danger"><span class="ctx-ic">✕</span> Excluir <span class="ctx-short">Del</span></div>
         </div>
       </section>
 
