@@ -1,15 +1,14 @@
 # Handoff — FlowNC — 2026-06-20
 
-Status: Design System consolidado e aprovado pelo Mestre.
+Status: Design System aprovado; plano da nova proposta de interação do painel salvo no projeto.
 
 Feito nesta sessão:
-- `mockups/design-system.html`: demos antigas da área App reconciliadas com o padrão aprovado de ícones funcionais **nomeados e monocromáticos**.
-- Correções técnicas no contrato: `scrollTo(... behavior:'auto')`, ação semântica `.linkbtn` no combo e renome da classe genérica `.clear` para `.brand-clearspace`.
-- `docs/DESIGN-SYSTEM.md` e `docs/MAPA-ELEMENTOS.md` atualizados para espelhar o contrato final (`1.2.1` / `2.1.1`).
-- Regra reforçada e aplicada: no DS, **o HTML é a fonte única da verdade**; os `.md` apenas espelham.
+- Criado `docs/PLANO-NOVA-PROPOSTA-PAINEL.md` com o plano de descoberta para redesenhar a interação do painel antes de um novo mockup.
+- `docs/CONTEXTO-FLOWNC.md` consolidado: essa nova frente é anterior ao mockup e reavalia a ordem `configurar→selecionar→executar` como hipótese, não regra fixa.
+- `MEMORY.md` atualizado para apontar o novo plano como próximo insumo de trabalho.
 
-Onde parou: contrato visual limpo, sincronizado e aprovado.
-Próximo passo: retomar o fluxo principal do projeto a partir do `PLAN.md`.
+Onde parou: existe um plano pronto para construir a nova proposta de interação; a proposta em si ainda não foi criada.
+Próximo passo: executar `docs/PLANO-NOVA-PROPOSTA-PAINEL.md` e produzir o diagnóstico + alternativas de arquitetura do painel.
 Blockers: nenhum.
-Arquivos tocados: `mockups/design-system.html`, `docs/DESIGN-SYSTEM.md`, `docs/MAPA-ELEMENTOS.md`, `docs/CONTEXTO-FLOWNC.md`, `LESSONS.md`, `MEMORY.md`, `HANDOFF.md`.
+Arquivos tocados: `docs/PLANO-NOVA-PROPOSTA-PAINEL.md`, `docs/CONTEXTO-FLOWNC.md`, `MEMORY.md`, `HANDOFF.md`.
 Retomar com: "continuar"

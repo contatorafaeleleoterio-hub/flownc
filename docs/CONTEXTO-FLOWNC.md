@@ -1,6 +1,6 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
 
-**Versão: 1.4.3** · Última consolidação: 2026-06-20
+**Versão: 1.4.4** · Última consolidação: 2026-06-20
 
 > **Para a IA/agente:** ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa específica exigir. Este documento concentra tudo que foi decidido — mantê-lo enxuto e atualizado a cada "fim de sessão".
 >
@@ -9,6 +9,7 @@
 ### Histórico de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 1.4.4 | 2026-06-20 | Criado `docs/PLANO-NOVA-PROPOSTA-PAINEL.md`: plano de descoberta para redesenhar a interação do painel antes de um novo mockup; a ordem `configurar→selecionar→executar` passa a ser hipótese reavaliável nesta frente. |
 | 1.4.3 | 2026-06-20 | DS aprovado: demos antigas da área App reconciliadas com ícones funcionais **nomeados e monocromáticos**; `scrollTo` normalizado (`auto`), ação `.linkbtn` no combo e `.clear` renomeada para `.brand-clearspace`. |
 | 1.4.2 | 2026-06-20 | DS componentes: `mockups/design-system.html` ampliado com listas/cartões, feedback/estados de tela, editor/utilitários e ícones/acessibilidade; régua corrigida com 40px; top bar/menu refinados. Regra reforçada: **HTML do DS = contrato absoluto; `.md` só espelha**. |
 | 1.4.1 | 2026-06-20 | DS componentes: B4 Navegação adicionado (gaveta retrátil, top bar, abas sublinhado, menu de contexto). Decisão fechada: radio/checkbox marcados = laranja no DS (app = dívida de sincronia). |
@@ -20,6 +21,8 @@
 
 ## 1. Objetivo e estado atual
 FlowNC: app desktop Windows (PySide6) para **substituição/edição em lote** de programas CNC (G-code), com gravação segura. O app já é **funcional** (4 telas, fluxo Conferir→Publicar real, gravação atômica). As fases de finalização **Renomear programa**, **padronizar cartões/ações** e **logo/identidade** já estão **concluídas e arquivadas**. O ciclo atual é a **auditoria revisada** (13 itens do Mestre + 5 melhorias) — plano único e canônico em **`PLAN.md` (raiz)**; o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` é só referência detalhada. Regra do ciclo: **mockup primeiro + aprovação antes de qualquer código** (FASE 1 = atualizar o mockup; depois 8 changes OpenSpec C1–C8).
+
+**Frente de descoberta paralela (2026-06-20):** antes de criar uma **nova proposta de interação do painel**, existe agora um plano dedicado em **`docs/PLANO-NOVA-PROPOSTA-PAINEL.md`**. Essa frente é **anterior ao mockup** e serve para reavaliar a arquitetura de interação com base em tarefa real, risco operacional e wireflow; nesta frente, a ordem `configurar→selecionar→executar` deve ser tratada como **hipótese redesenhável**, não como âncora fixa.
 
 ## 1.1 Decisões de interação 2026-06-17 (fonte de detalhe: `docs/GUIA-INTERACOES.md` v1.8.0)
 Sessão fechou as interações antes de refazer o mockup. Pontos duradouros:
