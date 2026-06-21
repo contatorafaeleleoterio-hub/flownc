@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-06-21 (sessão 4) — Varredura completa de referências a arquivos obsoletos
+Mesmo quando uma limpeza conceitual de mockups ou artefatos antigos é declarada como feita no HANDOFF, referências residuais ainda podem permanecer em seções periféricas (como metadados ou a lista de "Arquivos Críticos" no final do `PLAN.md`).
+- **Regra prática:** Fazer uma varredura de texto global (`grep`) para garantir a erradicação completa das referências aos arquivos antigos em todos os documentos ativos e de planejamento de execução (`PLAN.md`, etc.), não se limitando apenas às seções principais de fluxo de tarefas.
+
 ## 2026-06-21 (sessão 3) — Conformidade do Ruff em scripts locais (E731 - lambda)
 Ao executar verificações no repositório, o linter `ruff` checa inclusive as pastas auxiliares como `tools/` de acordo com a configuração de escopo. O uso de expressões lambda atribuídas a variáveis locais (ex: `lum = lambda c: ...`) dispara o erro `E731` (Do not assign a lambda expression, use a def).
 - **Regra prática:** Reescrever sempre qualquer atribuição local de lambda utilizando `def` para manter a base de código 100% ruff-clean, mesmo em ferramentas administrativas de apoio como `gera_brand.py`.
