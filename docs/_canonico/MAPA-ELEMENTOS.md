@@ -1,7 +1,7 @@
 # MAPA DE ELEMENTOS — FlowNC
 
 **Versão: 2.1.1** · Atualizado: 2026-06-20
-> **Fonte única da verdade = `mockups/design-system.html`.** Este mapa é o espelho do HTML: a Parte 1 lista, na ordem em que aparecem no contrato, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar.
+> **Fonte única da verdade = `docs/_canonico/design-system.html`.** Este mapa é o espelho do HTML: a Parte 1 lista, na ordem em que aparecem no contrato, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar.
 >
 > Regra: o HTML só muda quando o contrato realmente precisa mudar. Os docs seguem o HTML, nunca o contrário.
 

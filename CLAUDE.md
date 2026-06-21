@@ -6,7 +6,7 @@
 - Verificação: pytest (verde, zero regressões — usar o venv `flownc/.venv` com PySide6 6.11.1), mypy, ruff.
 
 ## Objetivo atual
-**Finalizar o FlowNC para lançamento.** O app já é funcional (4 telas, Conferir→Publicar real). Falta: Renomear programa, padronizar cartões/ações, logo no rail, sincronizar mockup↔app e atualizar a documentação. Plano: `PLAN.md` (raiz). **Contexto central (LER PRIMEIRO): `docs/CONTEXTO-FLOWNC.md`** — fonte de verdade única. Contrato visual: **`mockups/painel_final_aprovado.html`**. Estado entre sessões: `HANDOFF.md`. Detalhe de telas/fluxos: `docs/CONTEXTO-IA.md`.
+**Finalizar o FlowNC para lançamento.** O app já é funcional (4 telas, Conferir→Publicar real). Falta: Renomear programa, padronizar cartões/ações, logo no rail, sincronizar mockup↔app e atualizar a documentação. Plano: `PLAN.md` (raiz). **Contexto central (LER PRIMEIRO): `docs/_canonico/CONTEXTO-FLOWNC.md`** — fonte de verdade única. Contrato visual: **`mockups/painel_final_aprovado.html`**. Estado entre sessões: `HANDOFF.md`. Detalhe de telas/fluxos: `docs/CONTEXTO-IA.md`.
 
 > **Regra de versão:** o v4 é o único alvo. Material antigo está em `_descarte/` e não se menciona mais (ver memória `arquivar-obsoleto-versao-antiga`).
 
@@ -15,17 +15,19 @@
 ## Estrutura
 - `flownc/ui/` — interface v4: `main_window.py` (maestro: topo + rail + `QStackedWidget`), `components/` (`rail.py`, `top_bar.py`, `code_combo.py`), `screens/` (Lote/Editor/Códigos/Histórico), `editor_panel.py` (motor de edição, adaptado no Bloco 7).
 - `flownc/core/` — lógica estável (`inplace_save.py`, matcher, etc.).
-- `docs/` — **`CONTEXTO-FLOWNC.md` ★ fonte de verdade única**; `CONTEXTO-IA.md` (telas/fluxos), `PRD.md`, `DECISOES.md`. **Plano vivo: `PLAN.md` (raiz)**. Material antigo em `_descarte/`.
+- `docs/_canonico/` — **contratos protegidos** (não mudar sem autorização): **`CONTEXTO-FLOWNC.md` ★ fonte de verdade única**, `ARQUITETURA.md`, `design-system.html` + `DESIGN-SYSTEM.md` + `MAPA-ELEMENTOS.md`, `PRD.md`, `DECISOES.md`, `MONETIZACAO.md`, `PAGINA-DE-VENDAS.md`, `PLANO-NOVA-PROPOSTA-PAINEL.md`, `guia-design-painel-industrial.md`. Ver `docs/_canonico/LEIA-ME.md`.
+- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
+- `docs/` — apoio/referência (não-contrato): `CONTEXTO-IA.md` (telas/fluxos), etc. Material antigo em `_descarte/`.
 - `openspec/` — fluxo OpenSpec (propose → apply → archive).
 
 ## Continuidade — protocolos de sessão
 
 ### Início de sessão (gatilho: "continuar")
-Ler **apenas** este `CLAUDE.md` (automático) + **`docs/CONTEXTO-FLOWNC.md`** + `HANDOFF.md`. Resumir em ≤3 linhas (onde parou + próximo passo) e executar. **Não varrer o projeto**; só abrir outros arquivos se a tarefa exigir. (Objetivo: economizar tokens — todo o contexto está no doc consolidado.)
+Ler **apenas** este `CLAUDE.md` (automático) + **`docs/_canonico/CONTEXTO-FLOWNC.md`** + `HANDOFF.md`. Resumir em ≤3 linhas (onde parou + próximo passo) e executar. **Não varrer o projeto**; só abrir outros arquivos se a tarefa exigir. (Objetivo: economizar tokens — todo o contexto está no doc consolidado.)
 
 ### Fim de sessão (gatilho: "fim de sessão" ou "encerrar sessão")
 1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo passo).
-2. **Consolidar** em `docs/CONTEXTO-FLOWNC.md` o que mudou de duradouro (decisões, padrões, aprendizados, o-que-não-fazer) — enxuto, sem duplicar.
+2. **Consolidar** em `docs/_canonico/CONTEXTO-FLOWNC.md` o que mudou de duradouro (decisões, padrões, aprendizados, o-que-não-fazer) — enxuto, sem duplicar.
 3. Registrar lição em `LESSONS.md` se houver erro/correção relevante.
 4. Atualizar `MEMORY.md` se mudou o estado macro.
 5. `git add` + `commit` (sem push, salvo pedido).

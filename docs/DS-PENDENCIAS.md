@@ -6,7 +6,7 @@
 ## Definição do Mestre (escopo do DS)
 O Design System cobre **apenas**: regras de **cor**, regras de **botões**, e **como cada item se comporta**. Pop-up/carregando/skeleton/toast NÃO entram aqui — são camada de *tela*, vão no mockup.
 
-## Já existe no catálogo (`mockups/design-system.html`) — não refazer
+## Já existe no catálogo (`docs/_canonico/design-system.html`) — não refazer
 Cores · Fundações (espaçamento, raio, elevação) · Tipografia · Botões (formas e estados) · Menu/rail + Lista (estrutura e seleção) · Seção recolhível + campos · Campos de formulário (estados) · Controles (liga/desliga, segmentado, seletor) · Etiquetas, progresso e avisos · O que NÃO usar · (Vendas) · (Marca & Favícon).
 
 ---
@@ -54,7 +54,7 @@ Itens que o mockup do Lote vai reusar e que ainda NÃO estão no catálogo:
 ---
 
 ## Como conduzir na próxima sessão
-1. Abrir `mockups/design-system.html` lado a lado com este checklist.
+1. Abrir `docs/_canonico/design-system.html` lado a lado com este checklist.
 2. Percorrer Frente 1 → 2 → 3 → 4, o Mestre decide cada item, eu aplico no catálogo.
 3. Ao marcar tudo ✅: subir versão do CONTEXTO, marcar DS = **FECHADO**, então partir para refinar `docs/PROPOSTA-REDESIGN-LOTE.md` e só depois o mockup.
 

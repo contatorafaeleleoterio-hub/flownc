@@ -1,7 +1,13 @@
 # Lessons — FlowNC
 
+## 2026-06-20 — Reorganizar docs: mover quebra referências; medir o raio antes
+Ao consolidar a documentação numa pasta canônica, "mover tudo" parecia simples — mas um `grep` mostrou os docs referenciados em **30+ arquivos**, incluindo coisas intocáveis (`openspec/archive/`, `docs/impl/`, auditoria) e **tooling com caminho fixo**: as skills `plan-*` exigem `PLAN.md`/`HANDOFF.md` **na raiz** ("sempre leia/salve a partir de lá").
+- **Regra prática:** antes de mover docs, `grep -rl` o nome em todo o repo; separar refs **ativas** (corrigir) de **históricas/arquivadas** (deixar). Não mover arquivos presos a tooling/gatilho.
+- **Boas práticas de organização:** separar por **ciclo de vida** (canônico protegido × vivo), **fonte única sem cópia espelhada** (cópia+sync diverge; usar índice `README` em vez de duplicar).
+- **Lock de arquivo no Windows:** `CONTEXTO-FLOWNC.md` aberto em editor dá `Device or resource busy`/`EPERM` no `mv`/escrita — pedir para fechar antes; não insistir em retry.
+
 ## 2026-06-20 — No Design System, o HTML manda sozinho
-Nesta sessão eu deixei os `.md` entrarem cedo demais na leitura do Design System, e o Mestre precisou reforçar a regra: **`mockups/design-system.html` é o contrato e a fonte única da verdade**. `docs/MAPA-ELEMENTOS.md` e `docs/DESIGN-SYSTEM.md` existem só para espelhar o HTML, nunca para pautar decisão de contrato.
+Nesta sessão eu deixei os `.md` entrarem cedo demais na leitura do Design System, e o Mestre precisou reforçar a regra: **`docs/_canonico/design-system.html` é o contrato e a fonte única da verdade**. `docs/_canonico/MAPA-ELEMENTOS.md` e `docs/_canonico/DESIGN-SYSTEM.md` existem só para espelhar o HTML, nunca para pautar decisão de contrato.
 - **Regra prática:** ao auditar ou ampliar o DS, ler e decidir **direto no HTML**; só depois reconciliar os `.md`.
 - **Sinal de erro:** se um doc estiver sendo usado para dizer "o que o contrato deve ser", a ordem está invertida.
 

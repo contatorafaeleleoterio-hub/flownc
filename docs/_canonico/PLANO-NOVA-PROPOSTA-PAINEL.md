@@ -10,15 +10,15 @@ Neste ciclo, a ordem atual `configurar -> selecionar -> executar` **nao entra co
 ## Insumos confirmados
 Usar como base obrigatoria:
 
-- `C:\Users\USUARIO\Downloads\guia-design-painel-industrial.md`
-- `docs/CONTEXTO-FLOWNC.md`
+- `docs/_canonico/guia-design-painel-industrial.md`
+- `docs/_canonico/CONTEXTO-FLOWNC.md`
 - `PLAN.md`
 - `docs/PROPOSTA-REDESIGN-LOTE.md`
 - `docs/GUIA-INTERACOES.md`
 - `mockups/painel_final_aprovado.html`
-- `mockups/design-system.html`
-- `docs/DESIGN-SYSTEM.md`
-- `docs/MAPA-ELEMENTOS.md`
+- `docs/_canonico/design-system.html`
+- `docs/_canonico/DESIGN-SYSTEM.md`
+- `docs/_canonico/MAPA-ELEMENTOS.md`
 - `docs/CONTEXTO-IA.md`
 - `HANDOFF.md`
 

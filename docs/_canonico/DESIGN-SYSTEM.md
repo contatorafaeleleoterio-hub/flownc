@@ -3,7 +3,7 @@
 **Versão: 1.2.1** · Criado: 2026-06-19 · Atualizado: 2026-06-20
 > **1.2.1 (2026-06-20):** demos legadas da área App foram alinhadas ao padrão aprovado de ícones funcionais **nomeados e monocromáticos**; o shell de navegação/contexto deixou de usar glifos antigos, a ação auxiliar do combo virou botão semântico (`.linkbtn`), a área de proteção da marca passou a usar classe específica (`.brand-clearspace`) e o `scrollTo` foi normalizado para `behavior: auto`.
 >
-> Documento derivado do contrato `mockups/design-system.html`. Em caso de divergência, o HTML vence.
+> Documento derivado do contrato `docs/_canonico/design-system.html`. Em caso de divergência, o HTML vence.
 
 ---
 
