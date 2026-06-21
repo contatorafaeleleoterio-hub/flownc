@@ -2,7 +2,7 @@
 
 > ⚠ **DESATUALIZADO** — Esta spec descreve o rail com 4 telas e rail fixo lateral.
 > O redesign (change `mockup-redesign-lote`) substitui o rail fixo por **gaveta retrátil** e adiciona a **5ª tela "Verificar"**.
-> Esta spec será atualizada pela change **C5** na FASE 2. Não usar como referência de design — consultar `docs/GUIA-INTERACOES.md`.
+> Esta spec será atualizada pela change **C5** na FASE 2. Não usar como referência de design — o painel está em (re)definição na FASE 1 (ver `PLAN.md` + `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`).
 
 ## Purpose
 TBD - created by archiving change plano-execucao-mockup-v4. Update Purpose after archive.

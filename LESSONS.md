@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-06-21 (sessão 5) — Doc mestre por fase + redirecionar ponteiros de design obsoletos
+Para economizar tokens/contexto, consolidar os insumos de uma fase num **único doc mestre** (ex.: `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` para a FASE 1) — incluindo os **tokens reais do design system extraídos do HTML** — para o agente executar sem abrir 6 documentos. Ao fazer isso, dois cuidados:
+- **Ponteiros de design obsoletos:** quando o painel passa a ser "desenhado do zero", varrer (`grep`) e **redirecionar** todo ponteiro que mandava "consultar X como referência de design" (aqui: `GUIA-INTERACOES.md` em `CONTEXTO-IA.md` + 3 specs) para o novo rumo — senão um agente futuro segue material que não é mais base. Não mexer nas menções que são **regra de versionamento/histórico** (HISTORICO-VERSOES, IMPLEMENTACOES, LESSONS, README-índice).
+- **Plano da fase seguinte pode estar defasado:** changes escritas contra o app atual (C1–C8, com IDs como `EdSave`) precisam de **alerta explícito de re-derivação** após o redesenho — não tratar como contrato fechado.
+
 ## 2026-06-21 (sessão 4) — Varredura completa de referências a arquivos obsoletos
 Mesmo quando uma limpeza conceitual de mockups ou artefatos antigos é declarada como feita no HANDOFF, referências residuais ainda podem permanecer em seções periféricas (como metadados ou a lista de "Arquivos Críticos" no final do `PLAN.md`).
 - **Regra prática:** Fazer uma varredura de texto global (`grep`) para garantir a erradicação completa das referências aos arquivos antigos em todos os documentos ativos e de planejamento de execução (`PLAN.md`, etc.), não se limitando apenas às seções principais de fluxo de tarefas.

@@ -111,6 +111,8 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 
 ### FASE 2 — Execução por change OpenSpec (uma por vez, ordem C1→C8)
 > Padrão de cada change Cn (4 passos atômicos): **propose → apply → verificar → archive**. Itens e escopo de cada uma estão na tabela C.2. C6 não tem mockup e pode entrar em qualquer ponto **após o GATE**.
+>
+> **⚠ ALERTA — re-derivar C1–C8 após o painel novo (não tratar como fechado):** as changes **C1–C8** abaixo (e os itens **I1–I13 / P1–P5** da Parte B) foram escritas contra o **painel/app ATUAL** — citam estrutura e IDs de hoje (ex.: `EdSave`, editor atual, botão "Aplicar aos marcados"). A **FASE 1** redesenha o painel **do zero**. Quando o **mockup novo** for aprovado (**GATE 2**), **revisar o escopo de cada change contra o mockup aprovado antes de executar**: itens podem mudar, sumir ou se fundir. As tabelas **C.1** e **C.2** retratam o estado atual — **não são contrato pós-redesenho**.
 
 Para **cada** change `Cn` na ordem C1 → C2 → C3 → C4 → C5 → C6 → C7 → C8 (confirmar **repo limpo** antes de iniciar cada change):
 - **Cn.a** Rodar `/opsx:propose` descrevendo o escopo da linha Cn em C.2 → pasta `openspec/changes/<nome-da-change>/` criada com `proposal.md` + `tasks.md`.

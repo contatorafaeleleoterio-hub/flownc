@@ -2,7 +2,7 @@
 
 > ⚠ **ATENÇÃO — seções parcialmente desatualizadas:**
 > As **seções 5 (Tela Lote) e 4 (estrutura geral)** descrevem o estado anterior ao redesign de 2026-06-16.
-> Para interações e comportamentos corretos do redesign, consultar **`docs/GUIA-INTERACOES.md`** (fonte canônica).
+> O **painel está em (re)definição** na FASE 1 (desenho do zero) — ver `PLAN.md` + `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`. Use as seções desatualizadas só como **retrato do app atual a diagnosticar**, nunca como base de design.
 > As seções 1–3, 6–15 seguem válidas.
 
 > **Para que serve este documento:** entregue este arquivo a qualquer ferramenta/agente de IA

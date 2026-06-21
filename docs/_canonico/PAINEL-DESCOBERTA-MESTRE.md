@@ -337,6 +337,7 @@ Três padrões relevantes para "processos repetitivos + seleção de arquivos + 
 ### 10.2 Depois desta fase (contexto — não executar agora)
 - **FASE 1.5:** construir o mockup HTML/CSS de alta fidelidade (`mockups/painel_novo_mockup.html`) com os tokens do §7 → **🚦 GATE 2**.
 - **FASE 2:** só após GATE 2, implementar no app por changes OpenSpec (uma por vez), com `pytest`+`ruff`+`mypy` verdes no venv `flownc/.venv` (PySide6 6.11.1), zero regressões.
+- **⚠ As changes C1–C8 do `PLAN.md` assumem o painel ATUAL** (citam estrutura/IDs de hoje) e devem ser **re-derivadas do mockup novo aprovado** (GATE 2) antes de executar — não são contrato pós-redesenho.
 
 ### 10.3 Formato e convenção de trabalho
 - Linguagem **PT-BR, simples e direta** (o Mestre não é técnico); explicar termo técnico com analogia curta.
@@ -357,5 +358,3 @@ Este documento basta para a FASE 1. Abra um original **somente** se faltar um de
 - Estado entre sessões → `HANDOFF.md`
 
 > **Regra de precedência:** se algo aqui conflitar com `CONTEXTO-FLOWNC.md`, **aquele documento prevalece** (é a fonte da verdade) — e a divergência deve ser corrigida. O **design system** é o único contrato visual.
-</content>
-</invoke>

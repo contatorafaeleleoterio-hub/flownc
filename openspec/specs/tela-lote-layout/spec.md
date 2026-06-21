@@ -2,7 +2,7 @@
 
 > ⚠ **DESATUALIZADO** — Esta spec descreve a proporção fixa 50/50 entre os painéis.
 > O redesign (change `mockup-redesign-lote`) substitui por **divisória arrastável (splitter)** com coluna esquerda maior por padrão.
-> Esta spec será atualizada pela change **C1** na FASE 2. Não usar como referência de design — consultar `docs/GUIA-INTERACOES.md`.
+> Esta spec será atualizada pela change **C1** na FASE 2. Não usar como referência de design — o painel está em (re)definição na FASE 1 (ver `PLAN.md` + `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`).
 
 ## Purpose
 TBD - created by archiving change lote-corrigir-vao-paineis. Update Purpose after archive.

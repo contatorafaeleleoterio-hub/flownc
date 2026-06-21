@@ -1,16 +1,15 @@
-# Handoff - FlowNC - 2026-06-21 (sessao 6)
+# Handoff — FlowNC — 2026-06-21
 
-Status: change OpenSpec `nova-proposta-painel` aplicada e sincronizada.
+Status: pronto / FASE 1 (Descoberta do novo painel) — doc mestre criado, aguarda revisão do Mestre.
 
-Feito nesta sessao:
-- Apliquei a change `nova-proposta-painel` seguindo os tasks na ordem.
-- Consolidei o diagnostico, os criterios, as alternativas, a direcao principal e o blueprint em `openspec/changes/nova-proposta-painel/design.md`.
-- Marquei as tasks como concluidas e mantive `flownc/` fora desta frente.
-- Sincronizei a decisao duradoura no `docs/_canonico/CONTEXTO-FLOWNC.md`.
-- Atualizei este `HANDOFF.md` e o `PLAN.md` com o novo estado.
+Feito nesta sessão:
+- Criado o **documento mestre da FASE 1**: `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` — consolida os 6 insumos + tokens reais do design system num só arquivo, organizado na ordem da execução (otimizado para tokens). Registra os 3 conflitos (C1–C3) e as lacunas de dados.
+- Entregue (no chat) um **prompt de revisão/refino** do doc mestre, com régua de 7 itens e fontes para cruzar.
+- Gravado **alerta no `PLAN.md` (FASE 2)**: as changes C1–C8 assumem o painel atual e devem ser **re-derivadas do mockup novo** após o GATE 2 (eco em §10.2 do doc mestre).
+- **GUIA-INTERACOES removido como referência de design**: banner do `docs/CONTEXTO-IA.md` + 3 specs (`tela-lote-layout`, `rail-navegacao-4-telas`, `compositor-v4-abas`) agora apontam para a FASE 1 + doc mestre.
 
-Onde parou: a base conceitual da nova proposta do painel ficou fechada; o proximo passo e abrir a fase de mockup de baixa/alta fidelidade a partir deste blueprint.
-Proximo passo: criar a change de mockup baseada no cockpit hibrido com gate de verificacao, depois de aprovar os wireframes.
+Onde parou: doc mestre da FASE 1 pronto; o Mestre vai revisar/refinar com o prompt entregue.
+Próximo passo: ao "continuar" — revisar/refinar o doc mestre OU iniciar a Etapa 1 da FASE 1 a partir dele. Opcional: registrar o mestre nos índices (`CLAUDE.md` + já feito em `CONTEXTO-FLOWNC.md` §12/§18).
 Blockers: nenhum.
-Arquivos tocados: [openspec/changes/nova-proposta-painel/](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/openspec/changes/nova-proposta-painel/), [docs/_canonico/CONTEXTO-FLOWNC.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/CONTEXTO-FLOWNC.md), [PLAN.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/PLAN.md), [HANDOFF.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/HANDOFF.md).
+Arquivos tocados: `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`, `PLAN.md`, `docs/CONTEXTO-IA.md`, `docs/_canonico/CONTEXTO-FLOWNC.md`, `openspec/specs/{tela-lote-layout,rail-navegacao-4-telas,compositor-v4-abas}/spec.md`, `LESSONS.md`, `HANDOFF.md`.
 Retomar com: "continuar"

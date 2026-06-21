@@ -193,7 +193,7 @@ O **único contrato visual** do produto é o **`docs/_canonico/design-system.htm
 - **Regra:** o HTML `design-system.html` é a fonte da verdade e **não muda sem ordem do Mestre**; `DESIGN-SYSTEM.md` e `MAPA-ELEMENTOS.md` são derivados. Radio/checkbox marcados = laranja no DS (o app usa verde/slate → dívida de sincronia).
 - **Dívida de sincronia:** a paleta do app ainda usa a cor antiga; portar só **depois** que o DS fechar.
 
-**Nova proposta de interação do painel (em descoberta):** a arquitetura de interação do(s) painel(is) está sendo redefinida em `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` (apoiada por `docs/_canonico/guia-design-painel-industrial.md`). O caminho é aberto.
+**Nova proposta de interação do painel (em descoberta):** a arquitetura de interação do(s) painel(is) está sendo redefinida em `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` (apoiada por `docs/_canonico/guia-design-painel-industrial.md`). O caminho é aberto. **Para executar a FASE 1, ler o doc mestre consolidado `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`** (junta todos os insumos + tokens do DS num só arquivo). **`GUIA-INTERACOES.md` e qualquer painel/mockup antigo NÃO são base de design** (o desenho é do zero) — servem só como retrato a diagnosticar. As changes C1–C8 do `PLAN.md` assumem o painel atual e serão **re-derivadas do mockup novo** após o GATE 2.
 
 O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-proposta-painel/`, que agora está pronta para apply.
 
@@ -259,7 +259,7 @@ Abra **só** o que a tarefa exigir:
 - **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/ARQUITETURA.md`.
 - **Como rodar / comandos de teste:** `CONTRIBUTING.md` (raiz).
 - **Plano de execução vivo:** `PLAN.md` (raiz).
-- **Nova proposta de interação do painel:** `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` + base metodológica `docs/_canonico/guia-design-painel-industrial.md`.
+- **Nova proposta de interação do painel (FASE 1):** ler o **doc mestre `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`** (consolidado — basta este). Fontes: `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` + `docs/_canonico/guia-design-painel-industrial.md`.
 - **Contrato visual (ÚNICO):** `docs/_canonico/design-system.html` (HTML = verdade) + `docs/_canonico/DESIGN-SYSTEM.md` (+ `docs/_canonico/MAPA-ELEMENTOS.md`, derivado).
 - **Produto/negócio/venda:** `docs/_canonico/PRD.md`, `docs/_canonico/DECISOES.md`, `docs/_canonico/MONETIZACAO.md`, `docs/_canonico/PAGINA-DE-VENDAS.md`.
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
