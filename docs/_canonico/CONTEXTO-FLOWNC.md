@@ -208,6 +208,8 @@ O **único contrato visual** do produto é o **`docs/_canonico/design-system.htm
 ## 14. Marca e padrões gerais
 - Paleta: **azul = marca**, **laranja `#E85D04` = ação**. Tipografia: **IBM Plex Sans** (interface) + **IBM Plex Mono** (códigos/nomes/números), embutidas, offline.
 - Componentes, estados e padrões de interação (botões, campos, modais, toasts, estados vazios, dropdowns, etc.) **vêm do design system** (§12) — não duplicar nem prescrever layout aqui.
+- **Logomarca = ativo oficial fiel (NUNCA recriar):** a logo aprovada é a arte `docs/logo/logo FlowNC.jpeg`, derivada **pixel-a-pixel** para `flownc/assets/brand/` (`logo_flownc.png` master transparente · `.svg` · `.b64.txt` · `flownc.ico` · `marca_velocidade.png` = **3 barras**). **Antes de exibir a logo em qualquer tela/doc/landing, copie o ativo de `flownc/assets/brand/`** (arquivo ou o `data:` de `logo_flownc.b64.txt`). **Proibido recriar/redesenhar/vetorizar/aproximar a marca** por IA ou em HTML/CSS — toda reprodução deriva desse ativo. Regerar só via `flownc/tools/gera_brand.py`. Detalhe, tokens e proibições: `flownc/assets/brand/README.md`.
+- Cores **da logomarca** (medidas da arte, distintas da paleta de UI): "Flow" azul `#1B4DC0→#57B3FC`, "NC" laranja `#C15511→#FA943A`, barras `#194AB5→#56B4F9`.
 
 ---
 

@@ -384,6 +384,15 @@
   .brand-clearspace{position:relative;border:1px dashed #34414f;border-radius:var(--radius-md);padding:40px;display:inline-block;}
   .mwrap h2{font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:#cdd6e2;margin:40px 0 14px;}
   .mwrap p.note{color:#8A99AD;font:400 14px/1.6 var(--sans);max-width:720px;}
+  /* logo oficial (imagem fiel — ver flownc/assets/brand/) */
+  .brandimg{display:block;height:auto;max-width:100%;}
+  .canon{border:1px solid var(--brand-orange);background:rgba(232,93,4,.08);border-radius:var(--radius-md);padding:16px 18px;margin:8px 0 6px;color:#e7ecf3;font:400 13.5px/1.6 var(--sans);max-width:900px;}
+  .canon b{color:#fff;}
+  .canon code{font:600 12px/1 var(--mono);color:var(--brand-blue-lt);}
+  .gradrow{display:flex;gap:16px;flex-wrap:wrap;}
+  .grad{width:120px;height:54px;border-radius:10px;border:1px solid #1d2735;}
+  .gcap{font:600 12px/1.4 var(--sans);color:#cdd6e2;margin-top:8px;}
+  .gcap span{display:block;font:600 11px/1.5 var(--mono);color:#8A99AD;}
 
   /* ====== B4 · NAVEGAÇÃO (bloco 4) ====== */
   /* gaveta retratil */
@@ -548,7 +557,7 @@
 <body>
 
 <div class="topnav">
-  <span class="brandmini"><b>Flow</b><i>NC</i></span>
+  <span class="brandmini"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:20px;width:auto;display:block"></span>
   <div class="navbtns">
     <button type="button" class="navbtn on" data-v="app" data-th="claro">1 · App Claro</button>
     <button type="button" class="navbtn" data-v="app" data-th="escuro">2 · App Escuro</button>
@@ -840,7 +849,7 @@
 
         <div class="foundlabel" style="margin-top:24px">Barra superior do app</div>
         <div class="topbar">
-          <span class="tbrand"><b>Flow</b><i>NC</i></span>
+          <span class="tbrand"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:22px;width:auto;display:block"></span>
           <span class="tfile"><span class="tsep">/</span>PROG_0042.nc<span class="tsep">·</span>sem alterações</span>
           <div class="tactions">
             <button class="btn iconly" title="Configurações"><span class="ic">CF</span></button>
@@ -1163,52 +1172,65 @@
 <div class="view" id="v-marca">
   <div class="mwrap">
     <h1 style="color:#fff;font:800 22px/1.2 var(--sans);margin:0 0 6px">Marca & Favícon</h1>
-    <p class="note">Wordmark FlowNC: <b style="color:var(--brand-blue-lt)">Flow</b> azul + <b style="color:var(--brand-orange)">NC</b> laranja, itálico, com a marca de linhas de velocidade. Itálico = movimento/fluxo. (Recriação editável — quando tiver o SVG oficial, soltar em <code>assets/brand/</code>.)</p>
+    <p class="note">Wordmark FlowNC: <b style="color:var(--brand-blue-lt)">Flow</b> azul + <b style="color:var(--brand-orange)">NC</b> laranja, itálico, com a marca de velocidade. Itálico = movimento/fluxo.</p>
+
+    <div class="canon">
+      <b>ATIVO OFICIAL DA MARCA.</b> Esta logo é a única representação válida, derivada pixel-a-pixel da arte aprovada. <b>Antes de exibir a logo em qualquer tela, componente, landing ou documento, copie o ativo de</b> <code>flownc/assets/brand/</code> (o arquivo, ou o <code>data:</code> de <code>logo_flownc.b64.txt</code>). É <b>proibido recriar, redesenhar, vetorizar ou aproximar</b> a marca por IA ou em HTML/CSS — toda reprodução deriva deste ativo. Detalhe, tokens e proibições: <code>flownc/assets/brand/README.md</code>.
+    </div>
 
     <h2>Logo principal</h2>
     <div class="mgrid">
       <div>
         <div class="logobox" style="background:#0A0E1A">
-          <span class="logo" style="font-size:52px"><b>Flow</b><i>NC</i><span class="speed" style="width:34px"><span style="width:100%"></span><span style="width:78%"></span><span style="width:56%"></span></span></span>
+          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:52px">
         </div>
         <div class="mcap">Fundo escuro (preferencial)</div>
       </div>
       <div>
         <div class="logobox" style="background:#FFFFFF">
-          <span class="logo" style="font-size:52px"><b style="color:#2E6BE6">Flow</b><i>NC</i><span class="speed" style="width:34px"><span style="width:100%"></span><span style="width:78%"></span><span style="width:56%"></span></span></span>
+          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:52px">
         </div>
         <div class="mcap">Fundo claro</div>
       </div>
       <div>
         <div class="logobox" style="background:#0A0E1A">
-          <span class="logo" style="font-size:52px;color:#fff"><b style="color:#fff">Flow</b><i style="color:#fff">NC</i><span class="speed" style="width:34px"><span style="width:100%;background:#fff"></span><span style="width:78%;background:#fff"></span><span style="width:56%;background:#fff"></span></span></span>
+          <img class="brandimg" src="../../flownc/assets/brand/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="height:48px">
         </div>
-        <div class="mcap">Mono claro (1 cor)</div>
+        <div class="mcap">Marca de velocidade (símbolo)</div>
       </div>
     </div>
 
     <h2>Área de proteção e tamanho mínimo</h2>
-    <div class="brand-clearspace">
-      <span class="logo" style="font-size:40px"><b>Flow</b><i>NC</i><span class="speed" style="width:26px"><span style="width:100%"></span><span style="width:78%"></span><span style="width:56%"></span></span></span>
+    <div class="brand-clearspace" style="background:#0A0E1A">
+      <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:40px">
     </div>
-    <p class="note" style="margin-top:12px">Respiro mínimo ao redor = altura da letra. Tamanho mínimo de uso ≈ 110px de largura (digital).</p>
+    <p class="note" style="margin-top:12px">Respiro mínimo ao redor = altura de uma letra. Largura mínima de uso ≈ 110px (digital). Proporção da arte ≈ 6,45 : 1 (1200 × 186 px).</p>
 
-    <h2>Cores da marca</h2>
+    <h2>Cores da logomarca (medidas da arte)</h2>
+    <div class="gradrow">
+      <div><div class="grad" style="background:linear-gradient(90deg,#1B4DC0,#57B3FC)"></div><div class="gcap">“Flow” — azul<span>#1B4DC0 → #57B3FC</span></div></div>
+      <div><div class="grad" style="background:linear-gradient(90deg,#C15511,#FA943A)"></div><div class="gcap">“NC” — laranja<span>#C15511 → #FA943A</span></div></div>
+      <div><div class="grad" style="background:linear-gradient(90deg,#194AB5,#56B4F9)"></div><div class="gcap">Barras (velocidade)<span>#194AB5 → #56B4F9</span></div></div>
+      <div><div class="grad" style="background:#090911"></div><div class="gcap">Fundo da arte<span>#090911</span></div></div>
+    </div>
+    <p class="note" style="margin-top:10px">Estas são as cores <b>da logomarca</b> (gradientes da própria arte). A paleta de <b>interface</b> do produto (ação = laranja <code>#E85D04</code>) é outra coisa — não confundir.</p>
+
+    <h2>Paleta do produto (interface)</h2>
     <div class="mcolors">
       <div class="mcolor"><div class="ball" style="background:#2E6BE6"></div><div class="nm">Azul marca</div><div class="hx">#2E6BE6</div></div>
       <div class="mcolor"><div class="ball" style="background:#5AA0FF"></div><div class="nm">Azul claro</div><div class="hx">#5AA0FF</div></div>
-      <div class="mcolor"><div class="ball" style="background:#E85D04"></div><div class="nm">Laranja</div><div class="hx">#E85D04</div></div>
+      <div class="mcolor"><div class="ball" style="background:#E85D04"></div><div class="nm">Laranja (ação)</div><div class="hx">#E85D04</div></div>
       <div class="mcolor"><div class="ball" style="background:#FF7A1E"></div><div class="nm">Laranja claro</div><div class="hx">#FF7A1E</div></div>
       <div class="mcolor"><div class="ball" style="background:#0A0E1A"></div><div class="nm">Fundo escuro</div><div class="hx">#0A0E1A</div></div>
     </div>
 
     <h2>Favícon (marca de velocidade)</h2>
-    <p class="note">Em tamanhos pequenos a wordmark some — o favícon usa só a <b>marca de linhas</b> azul sobre o fundo escuro, alinhada à esquerda (igual à logo).</p>
+    <p class="note">Em tamanhos pequenos a wordmark some — o favícon usa só a <b>marca de velocidade</b> (<code>marca_velocidade.png</code> / <code>flownc.ico</code>) sobre o fundo escuro.</p>
     <div class="favrow" style="margin-top:16px">
-      <div><div class="fav" style="width:64px;height:64px"><span class="fmark" style="width:32px"><span style="width:100%"></span><span style="width:72%"></span><span style="width:44%"></span></span></div><div class="mcap">64</div></div>
-      <div><div class="fav" style="width:48px;height:48px"><span class="fmark" style="width:24px"><span style="width:100%"></span><span style="width:72%"></span><span style="width:44%"></span></span></div><div class="mcap">48</div></div>
-      <div><div class="fav" style="width:32px;height:32px"><span class="fmark" style="width:16px"><span style="width:100%"></span><span style="width:72%"></span><span style="width:44%"></span></span></div><div class="mcap">32</div></div>
-      <div><div class="fav" style="width:16px;height:16px"><span class="fmark" style="width:9px"><span style="width:100%"></span><span style="width:72%"></span><span style="width:44%"></span></span></div><div class="mcap">16</div></div>
+      <div><div class="fav" style="width:64px;height:64px;padding:12px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">64</div></div>
+      <div><div class="fav" style="width:48px;height:48px;padding:9px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">48</div></div>
+      <div><div class="fav" style="width:32px;height:32px;padding:6px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">32</div></div>
+      <div><div class="fav" style="width:16px;height:16px;padding:3px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">16</div></div>
     </div>
   </div>
 </div>

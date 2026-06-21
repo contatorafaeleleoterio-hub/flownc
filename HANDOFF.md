@@ -1,17 +1,16 @@
-# Handoff — FlowNC — 2026-06-20
+# Handoff — FlowNC — 2026-06-21
 
-Status: Documentação reorganizada por ciclo de vida; contexto consolidado e protegido.
+Status: pronto · logomarca canonizada como ativo oficial + design system sincronizado.
 
-Feito nesta sessão (foco 100% em documentação, sem tocar no app):
-- `guia-design-painel-industrial.md` refinado (hipótese ≠ regra fixa) e salvo no projeto.
-- `CONTEXTO-FLOWNC.md` reescrito como contexto completo único: fluxo do operador (G54/G55), 4 desafios, prioridade, métricas, público-alvo, 2 bibliotecas, diretrizes em 5 pilares, funções futuras (menu "em breve").
-- Removidas menções a painel/mockup anterior e "design aprovado"; **único contrato visual = design system** (`design-system.html` + `DESIGN-SYSTEM.md`).
-- §9 Bibliotecas: Operacional tem **bases separadas por função** (substituir × inserir bloco; bloco salvo é reutilizável).
-- Histórico tirado do contexto → `HISTORICO-VERSOES.md`; técnico → `ARQUITETURA.md`; testes → `CONTRIBUTING.md`.
-- **Reorganização em pastas:** `docs/_canonico/` (contratos protegidos + `LEIA-ME.md`), `docs/operacional/` (vivos), `docs/README.md` (índice). `PLAN.md`/`HANDOFF.md`/`CONTRIBUTING.md` na raiz. Refs ativas reescritas (CLAUDE, AGENTS, MEMORY, LESSONS).
+Feito nesta sessão:
+- Plano do Mestre (vetorizar a logo) refinado/corrigido: fidelidade exata = **preservar os pixels da arte**, NÃO redesenhar/vetorizar (causa das falhas dos agentes anteriores). A arte só existe como raster (`docs/logo/logo FlowNC.jpeg`), sem vetor original.
+- Novo gerador `flownc/tools/gera_brand.py` (Pillow puro, ImageMath): remove fundo por **distância de cor** + desfaz halo (**spill removal**), recorta, alta-res.
+- Ativo oficial em `flownc/assets/brand/`: `logo_flownc.png` (1200×186), `.svg` (embute a imagem), `.b64.txt`, `marca_velocidade.png` (3 barras), `flownc.ico`, `tokens.json`, `README.md`. Validado por diff (≈0,1/255) + sobreposição — **aprovado pelo Mestre**.
+- `CONTEXTO-FLOWNC.md` §14: regra "ativo oficial / proibido recriar" + cores medidas da logo.
+- Fase B: `design-system.html` (aba Marca + header + demo top bar) agora usa a logo real; aviso "ATIVO OFICIAL"; cores da logo × paleta de UI separadas. Nenhuma recriação CSS restante.
 
-Onde parou: documentação canônica organizada e estável (HISTORICO em v1.9.1).
-Próximo passo: pendente da sessão anterior — executar `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` (diagnóstico + alternativas do novo painel). Também pedido: criar 2 docs de marca (manual completo + Contexto Resumido) — não iniciados.
-Blockers: nenhum. (Obs.: editores abrindo `CONTEXTO-FLOWNC.md` travam gravação — fechar antes de editar.)
-Arquivos tocados: `docs/_canonico/*`, `docs/operacional/*`, `docs/README.md`, `CLAUDE.md`, `AGENTS.md`, `MEMORY.md`, `LESSONS.md`, `CONTRIBUTING.md`, `HANDOFF.md`.
+Onde parou: logo 100% canonizada e dentro do design system. Correção honesta: a logo tem **3 barras** (eu havia dito 4).
+Próximo passo: pendências anteriores — executar `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` e criar os 2 docs de marca (manual + resumido).
+Blockers: nenhum. App **não** unificado ao novo ativo (decisão do Mestre: deixar para atualizações futuras; segue usando `assets/logo/`).
+Arquivos tocados: `flownc/tools/gera_brand.py`, `flownc/assets/brand/*`, `docs/_canonico/design-system.html`, `docs/_canonico/CONTEXTO-FLOWNC.md`.
 Retomar com: "continuar"

@@ -1,5 +1,12 @@
 # Lessons — FlowNC
 
+## 2026-06-21 — Logo fiel = preservar pixels, nunca redesenhar/vetorizar
+Vários agentes falharam em "passar a logo para o design system" porque tentavam **recriar** a marca (texto em fonte genérica + barras em CSS, ou vetorização automática) — e todo redesenho diverge (tipografia, gradientes, halo). A arte só existe como raster (`docs/logo/logo FlowNC.jpeg`), sem vetor original.
+- **Regra prática:** fidelidade exata só sai **preservando os pixels da arte**. O ativo oficial (`flownc/assets/brand/`) é derivado pixel-a-pixel por `flownc/tools/gera_brand.py`: remoção de fundo por **distância de cor** (não luminância) + **spill removal** (recupera a cor pura da letra na borda → mata o halo que sujava a logo no fundo claro). O `.svg` **envelopa a imagem** (`<image href="data:…">`), não é vetor refeito.
+- **Validar com número, não no olho:** recompor o PNG sobre o fundo e fazer **diff de pixels** contra o original (deu ≈0,1/255) + painel de sobreposição. Aí "diferença perceptível = reprovado" vira medível.
+- **Conferir o que se afirma da própria arte:** eu disse "4 barras"; ampliando o recorte, são **3** (longa/média/curta). Contar no pixel antes de cravar.
+- **Pillow sem numpy:** keying/spill dá com `ImageMath.unsafe_eval`; armadilha: `**0.5` em imagem modo "I" quebra (`color must be int`) — converter a banda com `float(...)` antes da raiz.
+
 ## 2026-06-20 — Reorganizar docs: mover quebra referências; medir o raio antes
 Ao consolidar a documentação numa pasta canônica, "mover tudo" parecia simples — mas um `grep` mostrou os docs referenciados em **30+ arquivos**, incluindo coisas intocáveis (`openspec/archive/`, `docs/impl/`, auditoria) e **tooling com caminho fixo**: as skills `plan-*` exigem `PLAN.md`/`HANDOFF.md` **na raiz** ("sempre leia/salve a partir de lá").
 - **Regra prática:** antes de mover docs, `grep -rl` o nome em todo o repo; separar refs **ativas** (corrigir) de **históricas/arquivadas** (deixar). Não mover arquivos presos a tooling/gatilho.
