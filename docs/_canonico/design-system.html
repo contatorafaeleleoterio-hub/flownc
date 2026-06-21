@@ -385,7 +385,7 @@
   .mwrap h2{font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:#cdd6e2;margin:40px 0 14px;}
   .mwrap p.note{color:#8A99AD;font:400 14px/1.6 var(--sans);max-width:720px;}
   /* logo oficial (imagem fiel — ver flownc/assets/brand/) */
-  .brandimg{display:block;height:auto;max-width:100%;}
+  .brandimg{display:block;height:auto;width:auto;max-width:100%;}
   .canon{border:1px solid var(--brand-orange);background:rgba(232,93,4,.08);border-radius:var(--radius-md);padding:16px 18px;margin:8px 0 6px;color:#e7ecf3;font:400 13.5px/1.6 var(--sans);max-width:900px;}
   .canon b{color:#fff;}
   .canon code{font:600 12px/1 var(--mono);color:var(--brand-blue-lt);}
@@ -393,6 +393,22 @@
   .grad{width:120px;height:54px;border-radius:10px;border:1px solid #1d2735;}
   .gcap{font:600 12px/1.4 var(--sans);color:#cdd6e2;margin-top:8px;}
   .gcap span{display:block;font:600 11px/1.5 var(--mono);color:#8A99AD;}
+  .manual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px;}
+  .manual-card{border:1px solid #1d2735;border-radius:var(--radius-md);background:#101826;padding:16px;}
+  .manual-card h3{margin:0 0 10px;color:#fff;font:700 13px/1.3 var(--sans);}
+  .manual-card p{margin:0;color:#aeb9cc;font:400 13px/1.6 var(--sans);}
+  .manual-list{display:grid;gap:12px;margin-top:14px;}
+  .manual-item{display:flex;gap:12px;align-items:flex-start;border:1px solid #1d2735;border-radius:var(--radius-md);background:#101826;padding:14px 16px;}
+  .manual-item .mark{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+    font:700 12px/1 var(--mono);border:1px solid currentColor;}
+  .manual-item.ok{color:#79d49a;}
+  .manual-item.no{color:#ff9a8e;}
+  .manual-item b{display:block;color:#fff;font:700 13px/1.3 var(--sans);margin-bottom:4px;}
+  .manual-item span{display:block;color:#aeb9cc;font:400 13px/1.55 var(--sans);}
+  .split-note{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px;}
+  .rulebox{border:1px solid #1d2735;border-radius:var(--radius-md);padding:16px;background:#101826;}
+  .rulebox b{display:block;color:#fff;font:700 13px/1.3 var(--sans);margin-bottom:8px;}
+  .rulebox p{margin:0;color:#aeb9cc;font:400 13px/1.6 var(--sans);}
 
   /* ====== B4 · NAVEGAÇÃO (bloco 4) ====== */
   /* gaveta retratil */
@@ -562,7 +578,7 @@
     <button type="button" class="navbtn on" data-v="app" data-th="claro">1 · App Claro</button>
     <button type="button" class="navbtn" data-v="app" data-th="escuro">2 · App Escuro</button>
     <button type="button" class="navbtn" data-v="vendas">3 · Vendas & Criativos</button>
-    <button type="button" class="navbtn" data-v="marca">4 · Marca & Favícon</button>
+    <button type="button" class="navbtn" data-v="marca">4 · Manual identidade visual</button>
   </div>
 </div>
 
@@ -1168,43 +1184,80 @@
   </div>
 </div>
 
-<!-- ===================== MARCA / FAVICON (4) ===================== -->
+<!-- ===================== MANUAL IDENTIDADE VISUAL (4) ===================== -->
 <div class="view" id="v-marca">
   <div class="mwrap">
-    <h1 style="color:#fff;font:800 22px/1.2 var(--sans);margin:0 0 6px">Marca & Favícon</h1>
-    <p class="note">Wordmark FlowNC: <b style="color:var(--brand-blue-lt)">Flow</b> azul + <b style="color:var(--brand-orange)">NC</b> laranja, itálico, com a marca de velocidade. Itálico = movimento/fluxo.</p>
+    <h1 style="color:#fff;font:800 22px/1.2 var(--sans);margin:0 0 6px">Manual identidade visual</h1>
+    <p class="note">Esta aba consolida o manual oficial da marca dentro do design system. A base visual é a seção já aprovada deste HTML: wordmark FlowNC com <b style="color:var(--brand-blue-lt)">Flow</b> em azul, <b style="color:var(--brand-orange)">NC</b> em laranja, inclinação itálica e marca de velocidade com 3 barras.</p>
 
     <div class="canon">
-      <b>ATIVO OFICIAL DA MARCA.</b> Esta logo é a única representação válida, derivada pixel-a-pixel da arte aprovada. <b>Antes de exibir a logo em qualquer tela, componente, landing ou documento, copie o ativo de</b> <code>flownc/assets/brand/</code> (o arquivo, ou o <code>data:</code> de <code>logo_flownc.b64.txt</code>). É <b>proibido recriar, redesenhar, vetorizar ou aproximar</b> a marca por IA ou em HTML/CSS — toda reprodução deriva deste ativo. Detalhe, tokens e proibições: <code>flownc/assets/brand/README.md</code>.
+      <b>ATIVO OFICIAL DA MARCA.</b> Toda aplicação da marca deve partir exclusivamente dos arquivos em <code>flownc/assets/brand/</code>. As imagens exibidas nesta seção são as únicas referências visuais válidas para a marca no projeto. É <b>proibido recriar, redesenhar, vetorizar, aproximar ou reinterpretar</b> a logo por IA, HTML/CSS, vetor alternativo ou qualquer outro processo paralelo. Antes de usar a marca em tela, documento, landing ou material interno, copie o ativo oficial (arquivo ou <code>data:</code> de <code>logo_flownc.b64.txt</code>). Regras, tokens e proibições detalhadas: <code>flownc/assets/brand/README.md</code>.
+    </div>
+
+    <h2>Composição da marca</h2>
+    <p class="note">A assinatura visual do FlowNC combina tipografia inclinada, contraste cromático e um símbolo de velocidade simples. O conjunto comunica fluxo contínuo, ação técnica e ritmo operacional sem depender de ornamentos extras.</p>
+    <div class="manual-grid">
+      <div class="manual-card">
+        <h3>Wordmark oficial</h3>
+        <p>A marca principal é sempre a wordmark completa. O itálico reforça movimento, continuidade e senso de processo em curso, sem perder leitura em contexto industrial.</p>
+      </div>
+      <div class="manual-card">
+        <h3>Flow em azul</h3>
+        <p>O bloco “Flow” ancora a ideia de fluxo, estabilidade e estrutura do sistema. O azul expressa confiança e organização visual dentro do universo da marca.</p>
+      </div>
+      <div class="manual-card">
+        <h3>NC em laranja</h3>
+        <p>O bloco “NC” concentra energia e a conexão com ação técnica. O laranja reforça presença, decisão e destaque sem competir com a leitura geral da assinatura.</p>
+      </div>
+      <div class="manual-card">
+        <h3>3 barras de velocidade</h3>
+        <p>As três barras à direita são parte da identidade aprovada e não um detalhe opcional. Elas sintetizam velocidade, avanço e resposta rápida, inclusive no uso reduzido do favicon.</p>
+      </div>
+    </div>
+
+    <h2>Ativo oficial e origem</h2>
+    <div class="split-note">
+      <div class="rulebox">
+        <b>Origem obrigatória</b>
+        <p>A marca exibida aqui deriva pixel-a-pixel da arte aprovada. Não existe permissão para redesenho manual, vetor “equivalente”, logo HTML/CSS, monograma alternativo ou interpretação livre.</p>
+      </div>
+      <div class="rulebox">
+        <b>Fluxo correto de uso</b>
+        <p>Sempre puxar a marca de <code>flownc/assets/brand/</code>, preservando arquivo, proporção, recorte e aparência. Se for necessário regenerar formatos, isso só acontece pelos artefatos e scripts canônicos já definidos no projeto.</p>
+      </div>
     </div>
 
     <h2>Logo principal</h2>
+    <p class="note">A apresentação preferencial da marca usa a wordmark completa. Fundo escuro é o cenário prioritário; fundo claro é aceito quando a legibilidade da arte oficial permanece preservada; a marca de velocidade aparece como símbolo derivado para reduções e usos compactos.</p>
     <div class="mgrid">
       <div>
         <div class="logobox" style="background:#0A0E1A">
-          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:52px">
+          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="max-height:52px">
         </div>
         <div class="mcap">Fundo escuro (preferencial)</div>
       </div>
       <div>
         <div class="logobox" style="background:#FFFFFF">
-          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:52px">
+          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="max-height:52px">
         </div>
         <div class="mcap">Fundo claro</div>
       </div>
       <div>
         <div class="logobox" style="background:#0A0E1A">
-          <img class="brandimg" src="../../flownc/assets/brand/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="height:48px">
+          <img class="brandimg" src="../../flownc/assets/brand/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="max-height:48px">
         </div>
         <div class="mcap">Marca de velocidade (símbolo)</div>
       </div>
     </div>
 
-    <h2>Área de proteção e tamanho mínimo</h2>
+    <h2>Área de proteção</h2>
     <div class="brand-clearspace" style="background:#0A0E1A">
-      <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:40px">
+      <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="max-height:40px">
     </div>
-    <p class="note" style="margin-top:12px">Respiro mínimo ao redor = altura de uma letra. Largura mínima de uso ≈ 110px (digital). Proporção da arte ≈ 6,45 : 1 (1200 × 186 px).</p>
+    <p class="note" style="margin-top:12px">O respiro mínimo ao redor da marca equivale à altura de uma letra da própria assinatura. Nenhum texto, borda, ilustração, ícone ou limite visual deve invadir essa zona. A função desse espaço é proteger a leitura da wordmark e manter a presença da marca mesmo em composições densas.</p>
+
+    <h2>Tamanho mínimo</h2>
+    <p class="note">Para uso digital, a largura mínima recomendada da wordmark é de aproximadamente <b>110 px</b>. Abaixo disso, a leitura da composição completa perde consistência, especialmente nas barras de velocidade. A proporção da arte deve permanecer intacta em qualquer escala: aproximadamente <b>6,45 : 1</b> (1200 × 186 px).</p>
 
     <h2>Cores da logomarca (medidas da arte)</h2>
     <div class="gradrow">
@@ -1213,9 +1266,10 @@
       <div><div class="grad" style="background:linear-gradient(90deg,#194AB5,#56B4F9)"></div><div class="gcap">Barras (velocidade)<span>#194AB5 → #56B4F9</span></div></div>
       <div><div class="grad" style="background:#090911"></div><div class="gcap">Fundo da arte<span>#090911</span></div></div>
     </div>
-    <p class="note" style="margin-top:10px">Estas são as cores <b>da logomarca</b> (gradientes da própria arte). A paleta de <b>interface</b> do produto (ação = laranja <code>#E85D04</code>) é outra coisa — não confundir.</p>
+    <p class="note" style="margin-top:10px">Estas são as cores <b>da logomarca</b>, medidas a partir da própria arte oficial. Elas descrevem o ativo visual da marca e não substituem a paleta funcional da interface do produto.</p>
 
-    <h2>Paleta do produto (interface)</h2>
+    <h2>Cores da logomarca x cores da interface</h2>
+    <p class="note">A marca e a interface compartilham famílias cromáticas, mas cumprem papéis diferentes. A logomarca preserva seus gradientes originais; a interface usa tokens próprios para navegação, destaque e estados. O laranja de ação do produto continua sendo <code>#E85D04</code>, que não deve ser confundido com os gradientes internos da wordmark.</p>
     <div class="mcolors">
       <div class="mcolor"><div class="ball" style="background:#2E6BE6"></div><div class="nm">Azul marca</div><div class="hx">#2E6BE6</div></div>
       <div class="mcolor"><div class="ball" style="background:#5AA0FF"></div><div class="nm">Azul claro</div><div class="hx">#5AA0FF</div></div>
@@ -1224,14 +1278,51 @@
       <div class="mcolor"><div class="ball" style="background:#0A0E1A"></div><div class="nm">Fundo escuro</div><div class="hx">#0A0E1A</div></div>
     </div>
 
-    <h2>Favícon (marca de velocidade)</h2>
-    <p class="note">Em tamanhos pequenos a wordmark some — o favícon usa só a <b>marca de velocidade</b> (<code>marca_velocidade.png</code> / <code>flownc.ico</code>) sobre o fundo escuro.</p>
+    <h2>Usos permitidos</h2>
+    <div class="manual-list">
+      <div class="manual-item ok">
+        <div class="mark">OK</div>
+        <div><b>Usar o arquivo oficial sem alteração</b><span>A aplicação correta da marca parte do bitmap oficial ou de seus derivados canônicos, preservando enquadramento, cores e proporção.</span></div>
+      </div>
+      <div class="manual-item ok">
+        <div class="mark">OK</div>
+        <div><b>Priorizar fundo escuro</b><span>O fundo escuro é o ambiente preferencial da marca porque valoriza os gradientes originais e entrega o melhor contraste visual.</span></div>
+      </div>
+      <div class="manual-item ok">
+        <div class="mark">OK</div>
+        <div><b>Usar a marca de velocidade em redução</b><span>Quando a wordmark completa perde leitura, a redução oficial deve usar apenas a marca de velocidade já aprovada.</span></div>
+      </div>
+    </div>
+
+    <h2>Usos proibidos</h2>
+    <div class="manual-list">
+      <div class="manual-item no">
+        <div class="mark">NO</div>
+        <div><b>Não recriar a logo</b><span>Fica proibida qualquer versão desenhada em CSS, HTML, vetor alternativo, IA, tipografia aproximada ou reconstrução manual da marca.</span></div>
+      </div>
+      <div class="manual-item no">
+        <div class="mark">NO</div>
+        <div><b>Não inverter, recolorir ou estilizar</b><span>Não trocar azul por laranja, não adicionar sombra, contorno, glow, textura, relevo ou efeitos que alterem a aparência do ativo oficial.</span></div>
+      </div>
+      <div class="manual-item no">
+        <div class="mark">NO</div>
+        <div><b>Não distorcer proporção nem espaçamento</b><span>A wordmark não pode ser achatada, esticada, rotacionada, recortada de forma arbitrária ou ter as barras removidas/adaptadas.</span></div>
+      </div>
+      <div class="manual-item no">
+        <div class="mark">NO</div>
+        <div><b>Não criar símbolos alternativos</b><span>Nesta etapa não existe versão monocromática nova, monograma “NC”, app icon alternativo ou qualquer outro símbolo fora dos assets já aprovados.</span></div>
+      </div>
+    </div>
+
+    <h2>Favícon e redução</h2>
+    <p class="note">Em tamanhos pequenos a wordmark perde leitura. O favícon oficial usa somente a <b>marca de velocidade</b>, a partir dos arquivos <code>marca_velocidade.png</code> e <code>flownc.ico</code>. O uso reduzido deve preservar o mesmo símbolo aprovado, sem redesenhos, monogramas ou composições novas.</p>
     <div class="favrow" style="margin-top:16px">
       <div><div class="fav" style="width:64px;height:64px;padding:12px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">64</div></div>
       <div><div class="fav" style="width:48px;height:48px;padding:9px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">48</div></div>
       <div><div class="fav" style="width:32px;height:32px;padding:6px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">32</div></div>
       <div><div class="fav" style="width:16px;height:16px;padding:3px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">16</div></div>
     </div>
+    <p class="note" style="margin-top:12px">As miniaturas acima ilustram a redução oficial em 64, 48, 32 e 16 px. Elas existem para mostrar legibilidade e comportamento do mesmo ativo aprovado, não para abrir espaço a novas variações.</p>
   </div>
 </div>
 

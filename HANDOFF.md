@@ -1,16 +1,15 @@
-# Handoff — FlowNC — 2026-06-21
+# Handoff — FlowNC — 2026-06-21 (sessão 2)
 
-Status: pronto · logomarca canonizada como ativo oficial + design system sincronizado.
+Status: pronto · logomarca canônica verificada/intacta + manual de marca no design system + bug de proporção corrigido.
 
 Feito nesta sessão:
-- Plano do Mestre (vetorizar a logo) refinado/corrigido: fidelidade exata = **preservar os pixels da arte**, NÃO redesenhar/vetorizar (causa das falhas dos agentes anteriores). A arte só existe como raster (`docs/logo/logo FlowNC.jpeg`), sem vetor original.
-- Novo gerador `flownc/tools/gera_brand.py` (Pillow puro, ImageMath): remove fundo por **distância de cor** + desfaz halo (**spill removal**), recorta, alta-res.
-- Ativo oficial em `flownc/assets/brand/`: `logo_flownc.png` (1200×186), `.svg` (embute a imagem), `.b64.txt`, `marca_velocidade.png` (3 barras), `flownc.ico`, `tokens.json`, `README.md`. Validado por diff (≈0,1/255) + sobreposição — **aprovado pelo Mestre**.
-- `CONTEXTO-FLOWNC.md` §14: regra "ativo oficial / proibido recriar" + cores medidas da logo.
-- Fase B: `design-system.html` (aba Marca + header + demo top bar) agora usa a logo real; aviso "ATIVO OFICIAL"; cores da logo × paleta de UI separadas. Nenhuma recriação CSS restante.
+- Revisão após outra sessão: a arte-fonte `docs/logo/logo FlowNC.jpeg` tinha sido **DELETADA** → restaurada do git (intacta).
+- **Provado por hash:** os bitmaps da logo (`logo_flownc.png`, `marca_velocidade.png`, `flownc.ico`, `.b64`) estão byte-a-byte idênticos ao commit validado — **NÃO foram violados**. `.svg`/`tokens.json` só diferiam em quebra de linha (CRLF×LF). Regerado da arte oficial (diff ≈ 0,1/255).
+- A outra sessão expandiu a aba Marca → **"Manual identidade visual"** (composição, usos permitidos/proibidos, favícon). Mantido (aprovado pelo Mestre).
+- Corrigido bug de CSS (meu, da Fase B): as logos do "Logo principal" apareciam **achatadas/espremidas** por `height` fixo + `max-width`. Trocado por `max-height` + proporção automática nas 4 exibições → todas na proporção larga/correta da "Área de proteção" (fonte da verdade visual escolhida pelo Mestre).
 
-Onde parou: logo 100% canonizada e dentro do design system. Correção honesta: a logo tem **3 barras** (eu havia dito 4).
-Próximo passo: pendências anteriores — executar `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` e criar os 2 docs de marca (manual + resumido).
-Blockers: nenhum. App **não** unificado ao novo ativo (decisão do Mestre: deixar para atualizações futuras; segue usando `assets/logo/`).
-Arquivos tocados: `flownc/tools/gera_brand.py`, `flownc/assets/brand/*`, `docs/_canonico/design-system.html`, `docs/_canonico/CONTEXTO-FLOWNC.md`.
+Onde parou: design system com a logo correta e proporcional em toda a aba Marca; ativos da marca confirmados fiéis à arte.
+Próximo passo: pendências anteriores — `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` e os 2 docs de marca (manual completo + resumido).
+Blockers: nenhum. App segue usando `assets/logo/` (não unificado, por decisão do Mestre).
+Arquivos tocados: `docs/_canonico/design-system.html` (commit); arte-fonte restaurada; ativos regerados (idênticos ao commit).
 Retomar com: "continuar"

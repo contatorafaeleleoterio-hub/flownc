@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-06-21 (sessão 2) — "Imagem violada": confirmar por hash; logo distorce com height fixo + max-width
+Outra sessão mexeu nos assets da marca e o Mestre suspeitou que as **imagens** tinham sido alteradas. A verificação por hash (`git show HEAD:… | md5`) provou que os bitmaps (`logo_flownc.png`, `marca_velocidade.png`, `flownc.ico`, `.b64`) estavam **idênticos** ao commit; o `.svg`/`tokens.json` só diferiam em **quebra de linha** (CRLF×LF) — por isso o `git status` os mostrava limpos (normaliza EOL) mas o md5 divergia. O dano real foi outro: a **arte-fonte** `docs/logo/logo FlowNC.jpeg` tinha sido **deletada** (restaurada do git).
+- **Regra prática:** antes de aceitar "a imagem foi alterada", comparar **hash do disco × `git show HEAD:`** e checar `git diff` ignorando EOL. Texto (svg/json) com quebra de linha trocada dá md5 diferente mas conteúdo igual.
+- **Bug de exibição (CSS):** `<img style="height:NNpx">` (altura fixa) + `max-width:100%` dentro de coluna estreita **achata** a logo — o `max-width` corta a largura e a altura não acompanha, quebrando a proporção. Correção: `max-height` + `max-width:100%` + `width/height:auto` (escala mantendo proporção). Nunca fixar uma dimensão e limitar a outra na mesma imagem.
+- **Vocabulário do Mestre:** "achatado" = a logo na proporção **real larga** (6,45:1), que é a CORRETA; a versão "espremida/condensada" é o defeito. Confirmar o termo antes de agir.
+
 ## 2026-06-21 — Logo fiel = preservar pixels, nunca redesenhar/vetorizar
 Vários agentes falharam em "passar a logo para o design system" porque tentavam **recriar** a marca (texto em fonte genérica + barras em CSS, ou vetorização automática) — e todo redesenho diverge (tipografia, gradientes, halo). A arte só existe como raster (`docs/logo/logo FlowNC.jpeg`), sem vetor original.
 - **Regra prática:** fidelidade exata só sai **preservando os pixels da arte**. O ativo oficial (`flownc/assets/brand/`) é derivado pixel-a-pixel por `flownc/tools/gera_brand.py`: remoção de fundo por **distância de cor** (não luminância) + **spill removal** (recupera a cor pura da letra na borda → mata o halo que sujava a logo no fundo claro). O `.svg` **envelopa a imagem** (`<image href="data:…">`), não é vetor refeito.
