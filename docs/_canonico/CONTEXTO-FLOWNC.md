@@ -5,6 +5,7 @@
 > - **Comandos de teste / como rodar:** `CONTRIBUTING.md` (raiz).
 > - **Histórico de versões / changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só abrir em tarefa de versionamento).
 > - **Contrato visual:** apenas o **design system** — `docs/_canonico/design-system.html` (HTML = fonte da verdade) e `docs/_canonico/DESIGN-SYSTEM.md`. **Não há painel/tela/protótipo anterior a usar como base.**
+> - **Descoberta consolidada da Fase 1:** `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` (usar como doc mestre quando a tarefa for executar/revisar a descoberta sem abrir os insumos separados).
 > - **Organização da documentação:** contratos protegidos em `docs/_canonico/` (não mudar sem autorização do Mestre — ver `docs/_canonico/LEIA-ME.md`); vivos em `docs/operacional/` e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`.
 
 ---
