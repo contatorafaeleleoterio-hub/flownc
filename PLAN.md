@@ -195,7 +195,7 @@ Passos específicos a executar **dentro** do `apply` de cada change (critério e
 - **D.5 (resiliência)** Passos **`[CRÍTICO]`** (G.1, todos os `Cn.c`, C3, C5, C7, F3.1) são paradas obrigatórias: se falharem, **parar e reportar ao Mestre** — proibido pular ou improvisar.
 
 ## Arquivos críticos
-- Contrato: `mockups/painel_final_aprovado.html`.
+- Contrato visual: A definir após aprovação da nova proposta (FASE 1).
 - UI: `flownc/ui/screens/{lote_screen,codigos_screen,editor_panel,historico_screen}.py`, `flownc/ui/components/{compositor_v4,program_list_v4,code_combo,rail}.py`, `flownc/ui/{main_window.py,style.qss}`.
 - Núcleo (reuso, não duplicar): `flownc/core/{verifier,scan,matcher,file_handler,config_store,library_store,json_store}.py`.
 - Specs: `openspec/specs/{rail-navegacao-4-telas,tela-codigos-biblioteca,tela-lote-layout,editor-de-arquivo}/spec.md`.
