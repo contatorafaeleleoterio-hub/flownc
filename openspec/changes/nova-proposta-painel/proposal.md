@@ -2,6 +2,8 @@
 
 O FlowNC ja tem um app funcional e um plano canonico para a proxima fronteira, mas a arquitetura do novo painel ainda precisa ser descoberta e validada antes de virar mockup ou codigo. Esta change formaliza essa fase para reduzir retrabalho, evitar herdar uma ordem de interacao fraca e garantir que o desenho nasca da tarefa real do operador.
 
+O foco desta etapa e conceitual: sintetizar o problema, explicitar lacunas, comparar alternativas e fechar um blueprint textual que possa virar wireframe de baixa fidelidade sem improviso.
+
 ## What Changes
 
 - Executar a fase de descoberta e proposicao do novo painel como uma change rastreavel do OpenSpec.
@@ -26,5 +28,5 @@ O FlowNC ja tem um app funcional e um plano canonico para a proxima fronteira, m
 
 - `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` passa a ser o guia operacional da change.
 - `docs/_canonico/CONTEXTO-FLOWNC.md`, `PLAN.md`, `HANDOFF.md` e docs relacionados podem receber sincronizacoes de estado e decisoes consolidadas.
-- `mockups/` pode receber wireframes ou prototipos de descoberta, mas ainda sem implementacao final no app.
+- `mockups/` continua fora da implementacao final; os wireframes desta change servem de gate conceitual para a proxima fase.
 - Nenhum modulo de producao em `flownc/` deve ser alterado nesta change.

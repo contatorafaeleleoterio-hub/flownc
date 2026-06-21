@@ -2,6 +2,8 @@
 
 status: pronto · última revisão: 2026-06-17
 
+> Atualização 2026-06-21: a change `nova-proposta-painel` fechou a fase de descoberta da nova arquitetura de painel. A direção principal ficou como cockpit híbrido com gate de verificação; o próximo passo agora é transformar este blueprint em wireframes aprovados e, depois, em mockup de alta fidelidade.
+
 > **ESTE É O ÚNICO PLANO.** Substitui e unifica o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (que fica só como laudo técnico detalhado por item) e qualquer versão anterior deste `PLAN.md`. Para executar, siga **somente este arquivo**.
 >
 > Contexto completo: `docs/_canonico/CONTEXTO-FLOWNC.md` (fonte de verdade). Contrato visual: A definir após aprovação da nova proposta de painel. Estado entre sessões: `HANDOFF.md`.
@@ -201,4 +203,4 @@ Passos específicos a executar **dentro** do `apply` de cada change (critério e
 - Specs: `openspec/specs/{rail-navegacao-4-telas,tela-codigos-biblioteca,tela-lote-layout,editor-de-arquivo}/spec.md`.
 
 ## Próximo passo (retomar a sessão por aqui)
-Executar a **FASE 1** a partir do passo **C1.1** (`/opsx:apply` na change `mockup-redesign-lote`) e seguir C1.2→C1.9 — construir o mockup das telas com a lista em C.1 — e **pausar no GATE (G.1)** para o Mestre aprovar o mockup antes de criar/executar a primeira change de app (C1).
+Executar a próxima change de mockup de alta fidelidade a partir do blueprint fechado em `nova-proposta-painel`, mantendo o gate de aprovação dos wireframes antes de desenhar o HTML/CSS final e sem encostar no app até a aprovação visual.

@@ -205,6 +205,8 @@ O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-propost
 - **Verificação = capacidade dedicada:** varrer os programas marcados conferindo se códigos saíram/não existem (relatório código × programa); reusa o motor do core.
 - **Salvar edição = reutilizável + multi-tipo:** blocos/renomear viram itens reutilizáveis e a configuração salva serializa troca + bloco + renomear.
 - **Design-primeiro:** toda mudança de interface nasce **no design** (design system / proposta de design) **antes** de ir ao app.
+- **Nova proposta de painel:** a change `nova-proposta-painel` fechou a direção principal como **cockpit híbrido com gate de verificação**; o lote segue no centro, a faixa contextual cuida de detalhe e revisão, e a verificação entra como gate antes da publicação.
+- **Wireframe antes do hi-fi:** a fase seguinte do painel só começa depois de aprovar wireframes de baixa fidelidade; mockup final e app continuam separados por gate.
 
 ---
 
