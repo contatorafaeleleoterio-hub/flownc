@@ -10,7 +10,7 @@
 - **Logomarca = ativo oficial (2026-06-21):** `flownc/assets/brand/` (`logo_flownc.png` 1200×186 · `.svg` · `.b64.txt` · `marca_velocidade.png` 3 barras · `flownc.ico` · `tokens.json` · `README.md`), derivado **pixel-a-pixel** da arte `docs/logo/logo FlowNC.jpeg` por `flownc/tools/gera_brand.py`. **Proibido recriar/redesenhar — copiar o ativo** (regra em CONTEXTO §14). App segue usando o antigo `assets/logo/` (não unificado). **A arte-fonte `docs/logo/logo FlowNC.jpeg` é insumo crítico — não deletar** (já foi deletada por engano e restaurada do git). No design system a aba virou **"Manual identidade visual"**; exibir a logo sempre com `max-height` (proporção real larga 6,45:1), **nunca `height` fixo** (achata).
 - Decisoes travadas: `docs/_canonico/DECISOES.md`
 - **Documentação organizada por ciclo de vida (2026-06-20):** contratos protegidos em `docs/_canonico/` (não mudar sem autorização — `LEIA-ME.md`); vivos em `docs/operacional/` (HISTORICO-VERSOES) e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`. **Contrato visual = só o design system.**
-- OpenSpec: nenhuma change ativa. Próximo = FASE 1 (Descoberta e wireframes conceituais de baixa fidelidade) → FASE 1.5 (Mockup de alta fidelidade HTML/CSS) → depois changes de implementação do PLAN.
+- OpenSpec: change `nova-proposta-painel` criada e pronta para apply. Próximo = FASE 1 (Descoberta e wireframes conceituais de baixa fidelidade) → FASE 1.5 (Mockup de alta fidelidade HTML/CSS) → depois changes de implementação do PLAN.
 
 ## Nota
 

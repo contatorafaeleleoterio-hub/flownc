@@ -1,15 +1,14 @@
-# Handoff — FlowNC — 2026-06-21 (sessão 5)
+# Handoff - FlowNC - 2026-06-21 (sessao 6)
 
-Status: revisão do mestre da Fase 1 concluída e fechada.
+Status: change OpenSpec da nova proposta do painel criada e pronta para aplicacao.
 
-Feito nesta sessão:
-- Revisado e refinado [docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md).
-- Corrigida referência quebrada de seção (`§5.5` → `§5.7`).
-- Corrigida a fonte da matriz de "Renomear programa" (`§5.6` → `§5.3`).
-- Ajustada a redação do resumo do app para "conferência dupla SHA-256".
+Feito nesta sessao:
+- Criei a change OpenSpec `nova-proposta-painel`.
+- Gerei `proposal.md`, `design.md`, `tasks.md` e a spec `specs/nova-proposta-painel/spec.md`.
+- Consolidei a change sem tocar em `flownc/`.
 
-Onde parou: documento mestre da Fase 1 revisado, coerente e pronto para uso.
-Próximo passo: seguir a Fase 1 a partir da Etapa 1 do mestre, se a sessão continuar.
+Onde parou: a change `nova-proposta-painel` ficou completa e pronta para `opsx:apply`.
+Proximo passo: aplicar a change com `opsx:apply`.
 Blockers: nenhum.
-Arquivos tocados: [docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md), [HANDOFF.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/HANDOFF.md).
+Arquivos tocados: [openspec/changes/nova-proposta-painel/](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/openspec/changes/nova-proposta-painel/), [HANDOFF.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/HANDOFF.md).
 Retomar com: "continuar"

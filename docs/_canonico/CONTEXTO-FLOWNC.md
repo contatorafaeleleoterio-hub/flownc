@@ -195,6 +195,8 @@ O **único contrato visual** do produto é o **`docs/_canonico/design-system.htm
 
 **Nova proposta de interação do painel (em descoberta):** a arquitetura de interação do(s) painel(is) está sendo redefinida em `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` (apoiada por `docs/_canonico/guia-design-painel-industrial.md`). O caminho é aberto.
 
+O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-proposta-painel/`, que agora está pronta para apply.
+
 ---
 
 ## 13. Decisões de produto (firmes — independem do desenho)
