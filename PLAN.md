@@ -4,10 +4,10 @@ status: pronto · última revisão: 2026-06-17
 
 > **ESTE É O ÚNICO PLANO.** Substitui e unifica o laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` (que fica só como laudo técnico detalhado por item) e qualquer versão anterior deste `PLAN.md`. Para executar, siga **somente este arquivo**.
 >
-> **Contexto completo:** `docs/CONTEXTO-FLOWNC.md` (fonte de verdade). Contrato visual: `mockups/painel_final_aprovado.html`. Estado entre sessões: `HANDOFF.md`.
+> Contexto completo: `docs/_canonico/CONTEXTO-FLOWNC.md` (fonte de verdade). Contrato visual: A definir após aprovação da nova proposta de painel. Estado entre sessões: `HANDOFF.md`.
 
 ## Regra de ouro (inegociável)
-Nenhuma UI nasce no app sem estar **antes no mockup aprovado** (`painel_final_aprovado.html`). Divergência mockup↔app = dívida a quitar. Verificação sempre no venv `flownc/.venv` (PySide6 6.11.1): `pytest` + `mypy` + `ruff` verdes, zero regressões.
+Nenhuma UI nasce no app sem estar **antes no mockup aprovado** (derivado da nova proposta de painel). Divergência mockup↔app = dívida a quitar. Verificação sempre no venv `flownc/.venv` (PySide6 6.11.1): `pytest` + `mypy` + `ruff` verdes, zero regressões.
 
 ---
 
@@ -77,47 +77,35 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 >
 > **Regra de segurança transversal:** antes de qualquer passo que altere arquivos (`apply`, edição de código, migração de config, persistência), o repositório deve estar **limpo** (`git status` sem mudanças pendentes não commitadas) — assim qualquer falha se desfaz com `git restore`/`git checkout`. Se o passo falhar e deixar o working tree sujo, o fallback padrão é **reverter (`git restore .`) e reportar**, em vez de seguir por cima de um estado quebrado.
 
-### FASE 0 — Refino do documento ✅
-- **C0.1** ✅ Escrever este `PLAN.md` consolidado → arquivo `PLAN.md` existe na raiz com Partes A–D.
-  - ✔ Verificar: arquivo presente na raiz e abre com Partes A–D.
-  - ✖ Se falhar: passo já concluído; nada a fazer.
+### FASE 1 — Descoberta e Proposição do Novo Painel (Conforme PLANO-NOVA-PROPOSTA-PAINEL.md)
+> Esta fase foca na definição estrutural conceitual de interação e zonagem, partindo do zero (informações limpas), antes de codificar ou desenhar em alta fidelidade.
 
-### FASE 1 — Construir o mockup (change `mockup-redesign-lote`)
-> Reconstrói o painel usando `mockups/painel_final_aprovado.html` como shell base e adiciona o conteúdo da lista C.1. Contrato visual canônico continua sendo `painel_final_aprovado.html`.
-> **Antes de começar a FASE 1:** copiar `painel_final_aprovado.html` para um backup (`painel_final_aprovado.bak.html`) ou confirmar repo limpo — o contrato visual aprovado não pode ser perdido se o mockup novo der errado.
+- **C1.1** Executar as Etapas 1 a 6 de [PLANO-NOVA-PROPOSTA-PAINEL.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md) (Consolidação do problema, arquitetura e blueprint conceitual) → Blueprint textual da nova proposta gerado.
+  - ✔ Verificar: documento de blueprint textual criado e revisado.
+  - ✖ Se falhar: revisar os insumos em [guia-design-painel-industrial.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/guia-design-painel-industrial.md) e consolidar os dados operacionais antes de seguir.
+- **C1.2** Desenhar os **Wireframes Estáticos de Baixa Fidelidade** (Etapa 7 do plano) detalhando zonas e fluxos conceituais sem polimento de estilo → imagens ou esboços estruturais de baixa fidelidade gerados.
+  - ✔ Verificar: wireframes conceituais criados.
+  - ✖ Se falhar: reverter para o blueprint e simplificar o mapeamento de zonas.
 
-- **C1.1** Rodar `/opsx:apply` na change `mockup-redesign-lote` → todas as tasks de `openspec/changes/mockup-redesign-lote/tasks.md` marcadas `[x]`.
-  - ✔ Verificar: nenhuma task `[ ]` restante em `tasks.md`; o HTML do mockup abre sem erro no navegador.
-  - ✖ Se falhar: se a change não existir/estiver inválida, voltar ao `/opsx:propose` da `mockup-redesign-lote` antes de aplicar. Se uma task travar, parar nela e reportar — não pular tasks.
-- **C1.2** Adicionar ao mockup o item de menu "Verificador em Lote" e a view de Verificação (C.1 §Menu) → os dois aparecem ao abrir o HTML no navegador.
-  - ✔ Verificar: abrir o HTML, ver o item no menu e clicar nele abre a view.
-  - ✖ Se falhar: reverter a edição do HTML (`git restore`) e refazer a partir do shell base.
-- **C1.3** Adicionar à tela Códigos as 2 seções (Códigos simples × Blocos), o botão Editar por linha e o input com autocomplete (C.1 §Códigos) → os 3 elementos visíveis no HTML.
-  - ✔ Verificar: os 3 elementos aparecem ao abrir a tela Códigos no HTML.
-  - ✖ Se falhar: reverter a edição do HTML e refazer só esta seção.
-- **C1.4** Remover do mockup da tela Lote o botão "Aplicar aos marcados" (C.1 §Lote) → o botão não existe mais no HTML.
-  - ✔ Verificar: busca por "Aplicar aos marcados" no HTML retorna 0 ocorrências.
-  - ✖ Se falhar: reverter a edição e remover de novo conferindo todos os pontos onde o botão aparece.
-- **C1.5** Adicionar ao acordeão do Lote os campos nome + Modificado + Tamanho + lixeira `del` + divisória 1px (C.1 §Lote) → os 5 elementos visíveis numa linha do acordeão.
-  - ✔ Verificar: abrir o acordeão e contar os 5 elementos numa linha.
-  - ✖ Se falhar: reverter a edição do HTML e refazer só a linha do acordeão.
-- **C1.6** Adicionar ao aviso de edição órfã os 2 botões inline "Atribuir marcados" e "Remover edição" (C.1 §Lote) → os 2 botões visíveis no HTML.
-  - ✔ Verificar: simular edição órfã no mockup mostra os 2 botões.
-  - ✖ Se falhar: reverter a edição e refazer só o bloco do aviso.
-- **C1.7** Adicionar ao Editor a barra única de busca/substituição (campo + contador `n/N` + setas + "Substituir"/"Substituir todos"), remover o botão "Um a um", separar "Inserir bloco" e reservar a área de aviso (C.1 §Editor) → barra única presente, "Um a um" ausente, aviso com altura fixa.
-  - ✔ Verificar: barra única visível; busca por "Um a um" = 0; o aviso mantém altura mesmo vazio.
-  - ✖ Se falhar: reverter a edição e refazer só o bloco do Editor.
-- **C1.8** Mover no mockup do Editor o botão `Salvar` para uma barra própria colada acima da caixa de edição, alinhado à esquerda (C.1 §Editor) → `Salvar` renderiza acima do editor, à esquerda; `Salvar como…`/↶/↷ seguem no cabeçalho.
-  - ✔ Verificar: `Salvar` aparece acima do editor à esquerda; `Salvar como…`/↶/↷ continuam no cabeçalho.
-  - ✖ Se falhar: reverter a edição e refazer só o reposicionamento do `Salvar`.
-- **C1.9** Construir a view Verificação com chips multi-código + relatório código × programa (C.1 §Verificação) → tabela código×programa visível no HTML.
-  - ✔ Verificar: a view mostra chips e a tabela código×programa.
-  - ✖ Se falhar: reverter a edição e refazer só a view de Verificação.
+### 🚦 GATE 1 — Aprovação Conceitual (Wireframes) pelo Mestre **`[CRÍTICO]`**
+- **G.1 `[CRÍTICO]`** Apresentar os wireframes estáticos (baixa fidelidade) de zonas e fluxos ao Mestre e obter aprovação ("aprovado") → Mestre aprova a estrutura conceitual.
+  - ✔ Verificar: resposta explícita do Mestre aprovando os wireframes.
+  - ✖ Se falhar: ajustar a distribuição de zonas e fluxos conforme o feedback do Mestre e reapresentar. **NÃO iniciar o mockup de alta fidelidade sem este gate.**
 
-### 🚦 GATE — aprovação do mockup pelo Mestre **`[CRÍTICO]`**
-- **G.1 `[CRÍTICO]`** Apresentar o mockup completo ao Mestre e aguardar "aprovado" → Mestre responde aprovando; **nenhum código de app antes disto**.
-  - ✔ Verificar: existe uma resposta explícita do Mestre dizendo "aprovado" (ou equivalente).
-  - ✖ Se falhar: se o Mestre pedir ajustes, voltar aos passos C1.x correspondentes e reapresentar. **Enquanto não houver aprovação, NÃO iniciar a FASE 2** — parada obrigatória.
+### FASE 1.5 — Mockup de Alta Fidelidade (HTML/CSS)
+> Criação da casca interativa em HTML/CSS baseada nos wireframes aprovados, aplicando as regras estéticas do Design System.
+
+- **C1.3** Elaborar o plano operacional de mockup de alta fidelidade (Etapa 8 do plano) → plano estruturado e integrado.
+  - ✔ Verificar: plano detalhado presente.
+  - ✖ Se falhar: reavaliar os tokens do [design-system.html](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/design-system.html).
+- **C1.4** Construir o Mockup de Alta Fidelidade interativo (HTML/CSS) com base nas zonas e fluxos aprovados no Gate 1 → arquivo `mockups/painel_novo_mockup.html` criado e navegável.
+  - ✔ Verificar: o HTML abre sem erros no navegador e demonstra as principais transições interativas.
+  - ✖ Se falhar: reverter para a versão dos wireframes e refazer a integração estética passo a passo.
+
+### 🚦 GATE 2 — Aprovação Visual e de Fluxo (Mockup) pelo Mestre **`[CRÍTICO]`**
+- **G.2 `[CRÍTICO]`** Apresentar o mockup de alta fidelidade interativo ao Mestre e aguardar "aprovado" → Mestre responde aprovando o mockup final; **nenhuma implementação no código do app (FASE 2) antes disto**.
+  - ✔ Verificar: resposta explícita do Mestre aprovando o mockup.
+  - ✖ Se falhar: se o Mestre pedir ajustes visuais ou de transição, ajustar o mockup e reapresentar. **Enquanto não houver aprovação, NÃO iniciar a FASE 2.**
 
 ### FASE 2 — Execução por change OpenSpec (uma por vez, ordem C1→C8)
 > Padrão de cada change Cn (4 passos atômicos): **propose → apply → verificar → archive**. Itens e escopo de cada uma estão na tabela C.2. C6 não tem mockup e pode entrar em qualquer ponto **após o GATE**.

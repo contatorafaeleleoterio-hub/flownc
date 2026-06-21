@@ -50,7 +50,8 @@ def detectar_fundo(img: Image.Image) -> tuple[int, int, int]:
         img.crop((w - s, h - s, w, h)),
     ]
     meds = [tuple(int(m) for m in ImageStat.Stat(c).median) for c in cantos]
-    pick = lambda i: sorted(m[i] for m in meds)[1:3]  # mediana dos 4
+    def pick(i):
+        return sorted(m[i] for m in meds)[1:3]  # mediana dos 4
     r = sum(pick(0)) // 2
     g = sum(pick(1)) // 2
     b = sum(pick(2)) // 2
@@ -178,7 +179,8 @@ def amostrar_tokens(logo: Image.Image, fundo) -> dict:
     def extremos(lst):
         if not lst:
             return None
-        lum = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        def lum(c):
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
         ordenado = sorted(lst, key=lum)
         medio = tuple(sum(c[i] for c in lst) // len(lst) for i in range(3))
         return {"claro": _hex(ordenado[-1]), "escuro": _hex(ordenado[0]), "medio": _hex(medio)}

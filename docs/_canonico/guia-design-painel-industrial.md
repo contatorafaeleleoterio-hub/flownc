@@ -95,7 +95,7 @@ Considerando que seu sistema lida com **processos repetitivos, seleção de arqu
 Bom para: tarefas pouco frequentes, onde o operador precisa de orientação explícita.
 Ruim para: tarefas de alta frequência — o wizard se torna fricção repetitiva depois da primeira vez.
 
-### Painel persistente com zonas fixas (próximo do que existe hoje)
+### Painel persistente com zonas fixas (área de trabalho em tela única)
 Configurar → Selecionar → Executar, sempre visíveis, sem navegação entre telas.
 Bom para: operadores experientes que repetem a tarefa dezenas de vezes por dia. Reduz cliques e mantém contexto visível o tempo todo — alinhado ao princípio "overview antes do detalhe" da ISA-101.
 É um **forte candidato** para o seu caso de uso. A hipótese de **configurar antes de selecionar** tem um argumento de prevenção de erro a seu favor (reduz a chance de o operador aplicar a regra errada a um arquivo já escolhido), mas deve ser confirmada contra a tarefa real do operador na Etapa 1 — pode ser que selecionar primeiro, ou um híbrido, encaixe melhor no fluxo mental dele.

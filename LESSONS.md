@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-06-21 (sessão 3) — Conformidade do Ruff em scripts locais (E731 - lambda)
+Ao executar verificações no repositório, o linter `ruff` checa inclusive as pastas auxiliares como `tools/` de acordo com a configuração de escopo. O uso de expressões lambda atribuídas a variáveis locais (ex: `lum = lambda c: ...`) dispara o erro `E731` (Do not assign a lambda expression, use a def).
+- **Regra prática:** Reescrever sempre qualquer atribuição local de lambda utilizando `def` para manter a base de código 100% ruff-clean, mesmo em ferramentas administrativas de apoio como `gera_brand.py`.
+
 ## 2026-06-21 (sessão 2) — "Imagem violada": confirmar por hash; logo distorce com height fixo + max-width
 Outra sessão mexeu nos assets da marca e o Mestre suspeitou que as **imagens** tinham sido alteradas. A verificação por hash (`git show HEAD:… | md5`) provou que os bitmaps (`logo_flownc.png`, `marca_velocidade.png`, `flownc.ico`, `.b64`) estavam **idênticos** ao commit; o `.svg`/`tokens.json` só diferiam em **quebra de linha** (CRLF×LF) — por isso o `git status` os mostrava limpos (normaliza EOL) mas o md5 divergia. O dano real foi outro: a **arte-fonte** `docs/logo/logo FlowNC.jpeg` tinha sido **deletada** (restaurada do git).
 - **Regra prática:** antes de aceitar "a imagem foi alterada", comparar **hash do disco × `git show HEAD:`** e checar `git diff` ignorando EOL. Texto (svg/json) com quebra de linha trocada dá md5 diferente mas conteúdo igual.
