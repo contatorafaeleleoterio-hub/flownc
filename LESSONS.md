@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-06-21 (sessão 5b) — Faxina de assets: conferir quem ainda referencia antes de apagar
+Num pivô de mockup, o working tree tinha as 6 fontes `mockups/assets/fonts/*.ttf` **apagadas** — mas o mockup **novo** (`painel_nova_proposta.html`) usa 5 delas via `@font-face` → commitar assim quebraria o "offline" (cai pra fonte do sistema). E o `painel_final_aprovado.html` apagado seguia citado como "contrato visual" em `CLAUDE.md`/`AGENTS.md`/`ARQUITETURA.md`/`DECISOES.md`/`PRD.md`.
+- **Regra prática:** antes de deletar asset compartilhado (fonte, imagem) ou mockup, rodar `grep` por quem ainda o referencia (inclusive o artefato NOVO que está entrando). Deleção sem essa varredura = link morto + render quebrado.
+
 ## 2026-06-21 (sessão 5) — Doc mestre por fase + redirecionar ponteiros de design obsoletos
 Para economizar tokens/contexto, consolidar os insumos de uma fase num **único doc mestre** (ex.: `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` para a FASE 1) — incluindo os **tokens reais do design system extraídos do HTML** — para o agente executar sem abrir 6 documentos. Ao fazer isso, dois cuidados:
 - **Ponteiros de design obsoletos:** quando o painel passa a ser "desenhado do zero", varrer (`grep`) e **redirecionar** todo ponteiro que mandava "consultar X como referência de design" (aqui: `GUIA-INTERACOES.md` em `CONTEXTO-IA.md` + 3 specs) para o novo rumo — senão um agente futuro segue material que não é mais base. Não mexer nas menções que são **regra de versionamento/histórico** (HISTORICO-VERSOES, IMPLEMENTACOES, LESSONS, README-índice).

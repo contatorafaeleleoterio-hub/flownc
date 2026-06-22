@@ -1,15 +1,14 @@
 # Handoff — FlowNC — 2026-06-21
 
-Status: pronto / FASE 1 (Descoberta do novo painel) — doc mestre criado, aguarda revisão do Mestre.
+Status: pronto / FASE 1 — doc mestre criado e commitado (`8491568`). **Pendência aberta:** pivô do mockup ainda não commitado (working tree).
 
 Feito nesta sessão:
-- Criado o **documento mestre da FASE 1**: `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` — consolida os 6 insumos + tokens reais do design system num só arquivo, organizado na ordem da execução (otimizado para tokens). Registra os 3 conflitos (C1–C3) e as lacunas de dados.
-- Entregue (no chat) um **prompt de revisão/refino** do doc mestre, com régua de 7 itens e fontes para cruzar.
-- Gravado **alerta no `PLAN.md` (FASE 2)**: as changes C1–C8 assumem o painel atual e devem ser **re-derivadas do mockup novo** após o GATE 2 (eco em §10.2 do doc mestre).
-- **GUIA-INTERACOES removido como referência de design**: banner do `docs/CONTEXTO-IA.md` + 3 specs (`tela-lote-layout`, `rail-navegacao-4-telas`, `compositor-v4-abas`) agora apontam para a FASE 1 + doc mestre.
+- Criado o **doc mestre da FASE 1** `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` (consolida os 6 insumos + tokens do design system num só arquivo); alerta no `PLAN.md` de re-derivar C1–C8 após o mockup novo; `GUIA-INTERACOES` removido como referência de design (banner `CONTEXTO-IA` + 3 specs). Tudo no commit `8491568`.
+- Investiguei os itens **não commitados** do working tree: é **um pivô só** — a base de prototipagem troca de `painel_final_aprovado.html` para `mockups/painel_nova_proposta.html` (a change `mockup-redesign-lote` foi reapontada). Achei **2 problemas:** (a) as 6 fontes `.ttf` foram apagadas, mas o mockup novo usa 5 delas (@font-face) → quebra offline; (b) `painel_final_aprovado.html` apagado ainda é citado como contrato em `CLAUDE.md`/`AGENTS.md`/`ARQUITETURA.md`/`DECISOES.md`/`PRD.md`.
+- **Relatório entregue** em `C:\Users\USUARIO\Desktop\RELATORIO-itens-nao-commitados-painel.md` (fora do repo).
 
-Onde parou: doc mestre da FASE 1 pronto; o Mestre vai revisar/refinar com o prompt entregue.
-Próximo passo: ao "continuar" — revisar/refinar o doc mestre OU iniciar a Etapa 1 da FASE 1 a partir dele. Opcional: registrar o mestre nos índices (`CLAUDE.md` + já feito em `CONTEXTO-FLOWNC.md` §12/§18).
-Blockers: nenhum.
-Arquivos tocados: `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`, `PLAN.md`, `docs/CONTEXTO-IA.md`, `docs/_canonico/CONTEXTO-FLOWNC.md`, `openspec/specs/{tela-lote-layout,rail-navegacao-4-telas,compositor-v4-abas}/spec.md`, `LESSONS.md`, `HANDOFF.md`.
+Onde parou: relatório entregue; o plano de 3 passos (1. `git checkout -- mockups/assets/fonts/` · 2. corrigir as ~5 refs a `painel_final_aprovado.html` · 3. commitar o pivô junto) **aguarda aprovação** — nada executado.
+Próximo passo: ao "continuar", se o Mestre aprovar, executar os 3 passos do relatório.
+Blockers: decisão do Mestre sobre o pivô (não é técnico).
+Arquivos tocados (commitados em `8491568`): doc mestre, PLAN, CONTEXTO-IA, CONTEXTO-FLOWNC, 3 specs, LESSONS, HANDOFF. Não commitado: o pivô (mockups + change `mockup-redesign-lote` + `GUIA-INTERACOES.md` + `I0`).
 Retomar com: "continuar"
