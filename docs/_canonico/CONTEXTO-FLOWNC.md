@@ -142,7 +142,7 @@ O sistema tem **duas bibliotecas separadas**, com propósitos diferentes:
 1. **Uma verdade por número** — nenhum contador estimado; números só após varredura real (a conferência simula o mesmo encadeamento da publicação: número conferido = número gravado).
 2. **Um caminho, uma lista** — a edição montada cai direto no lote; sem estágios intermediários nem botões duplicados.
 3. **Nome do botão = efeito do botão** — "Conferir" só confere; "Publicar" grava.
-4. **Lugares, não modos** — navegação por telas fixas numa barra lateral, em vez de janelas que se sobrepõem.
+4. **Lugares, não modos** — funcionalidades em áreas claras e previsíveis, em vez de modos/janelas que se sobrepõem. (A forma visual — telas, quantidade, layout — é decisão do design; ver §12.)
 5. **Gravação segura, sem backup no app** — atômica + SHA-256; no editor, "Desfazer" imediato após salvar.
 
 ---
@@ -256,12 +256,12 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
 Abra **só** o que a tarefa exigir:
-- **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/ARQUITETURA.md`.
+- **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/ARQUITETURA.md` — inclui o **contrato de domínio CNC** (tokenização/borda, encoding/EOL/BOM, estados do lote/alteração, edge cases).
 - **Como rodar / comandos de teste:** `CONTRIBUTING.md` (raiz).
 - **Plano de execução vivo:** `PLAN.md` (raiz).
 - **Nova proposta de interação do painel (FASE 1):** ler o **doc mestre `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`** (consolidado — basta este). Fontes: `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` + `docs/_canonico/guia-design-painel-industrial.md`.
 - **Contrato visual (ÚNICO):** `docs/_canonico/design-system.html` (HTML = verdade) + `docs/_canonico/DESIGN-SYSTEM.md` (+ `docs/_canonico/MAPA-ELEMENTOS.md`, derivado).
-- **Produto/negócio/venda:** `docs/_canonico/PRD.md`, `docs/_canonico/DECISOES.md`, `docs/_canonico/MONETIZACAO.md`, `docs/_canonico/PAGINA-DE-VENDAS.md`.
+- **Produto/negócio/venda:** `docs/_canonico/PRD.md` (inclui não-objetivos, personas, riscos e métricas), `docs/_canonico/DECISOES.md`, `docs/_canonico/MONETIZACAO.md`, `docs/_canonico/PAGINA-DE-VENDAS.md`.
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.
 

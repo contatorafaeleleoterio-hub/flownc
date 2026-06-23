@@ -2,7 +2,7 @@
 
 ## Resumo
 
-FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O design de referência é o mockup aprovado `mockups/painel_final_aprovado.html`; qualquer layout anterior (incluindo o v2) está descartado. A descrição completa de telas, fluxos e regras está em `docs/CONTEXTO-IA.md` (fonte central).
+FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o design system (`docs/_canonico/design-system.html`). Este PRD trata de **o quê** o produto faz; **não prescreve telas, quantidade de telas nem layout** — a arquitetura de interação é decidida no design (design system + change `nova-proposta-painel`).
 
 ## Escopo atual validado
 
@@ -21,21 +21,46 @@ FlowNC é um app desktop Windows para edição em lote de programas CNC: substit
 - Validação forte antes de salvar/publicar.
 - Comportamento previsível para zero ocorrências, conflitos e batchs mistos.
 
-## Dinâmica de UI (mockup v4)
+## Interface
 
-- **Navegação por 4 telas fixas** numa barra lateral (rail): **Lote · Editor · Códigos · Histórico**. O item ativo tem filete laranja; o Editor ganha bolinha laranja quando há alteração não salva.
-- **Topo global** enxuto (visível em todas as telas): marca **FlowNC · Editor de Lotes** + botão **🛈 Anotações**. A configuração ("receita") mora no painel "Editar Lote"; não há chip de backup (o app não usa backup).
-- **Tela Lote (principal):** duas colunas — **Programas** (lista com checkbox, `✎ Abrir`, `✕`, arrastar-e-soltar; botão "+ Adicionar" em azul da marca) e **Lote de edições** (compositor com **três abas: "Trocar código" / "➕ Inserir bloco" / "✎ Renomear programa"** e um único `+ Adicionar ao lote`; cartões numerados com editar/duplicar/excluir; CTA laranja **"Conferir lote →"**).
-- **Conferência → Publicação:** o modal "Conferência do lote — números reais" varre os arquivos e mostra o que mudaria, inclui o resumo de renomeações e **bloqueia a publicação em caso de nome repetido** (nada grava); a publicação grava **in-place (sem backup)** + dupla conferência SHA-256 e renomeia em duas fases, com barra de progresso.
-- **Tela Editor:** ajustes finos por arquivo; localizador com **contagem automática** (sem botão de varredura), substituir todos / um a um, inserir bloco, salvar direto (com Desfazer) e "Salvar como…".
-- **Tela Códigos:** biblioteca código + descrição (com bloco opcional = modelo reutilizável), que alimenta todos os dropdowns.
-- **Tela Histórico:** uma linha por publicação (quando, edições, programas, renomeações). É só **registro** — sem backup nem "restaurar".
+O **contrato visual** é o **design system** (`docs/_canonico/design-system.html`). Telas, quantidade de telas e layout **não são prescritos aqui** — o desenho é feito do zero a partir do design system e da change `nova-proposta-painel`. As capacidades de cada área (edição em lote, editor por arquivo, biblioteca/códigos, histórico, verificação) estão descritas pelos requisitos e decisões funcionais deste documento; **como** elas se distribuem na interface é decisão do design.
 
 ## Decisões funcionais consolidadas
 
 - A ação separada `Retirar` foi **descartada**: remoção de código é feita por substituição-por-vazio dentro do mesmo fluxo de regras.
 - Remoção que esvazia a linha apaga a linha; espaços remanescentes são normalizados.
 
+## Não-objetivos (escopo negativo)
+
+No escopo atual o FlowNC **NÃO**: transmite/executa programa na máquina (sem DNC) · calcula parâmetros de corte (futuro) · faz backplot 2D/3D · converte entre dialetos · valida geometria/colisão real (a verificação é **textual/estrutural**, não cinemática) · opera em nuvem ou multiusuário · interpreta macros/variáveis (`#100`, `R1`) como lógica (trata como texto).
+
+## Personas
+
+- **P1 — Operador/Preparador (primário):** chão de fábrica, pouca afinidade com software; quer padronizar lote rápido sem errar; precisa enxergar "o que vai acontecer antes de acontecer".
+- **P2 — Programador (avançado):** padroniza saída de CAM; quer **reusar** configurações entre jobs e auditar em lote.
+- **P3 — Gestor/Proprietário (decisor):** mede produtividade e refugo; quer rastreabilidade e ganho mensurável.
+
+## Riscos e mitigações
+
+| Risco | Impacto | Mitigação |
+|-------|---------|-----------|
+| Corrupção de arquivo na gravação | 🔴 Crítico | gravação atômica + dupla conferência SHA-256 (sem backup) |
+| Match incorreto por borda CNC (`M09`/`M091`) | 🔴 Crítico | `matcher.py` com bateria de testes dedicada |
+| Perda de fidelidade (encoding/EOL trocados) | Alto | preservação + testes de round-trip byte a byte |
+| UI trava em lote grande | Médio | processamento fora da thread de UI + progresso |
+| Diversidade de dialetos subestimada | Médio | MVP só Fanuc/ISO; engine parametrizável |
+| Publicar sem conferir (erro humano) | Alto | máquina de estado invalida a conferência ao editar |
+| Ausência de backup deixa erro irreversível | Médio | "Desfazer" no editor + Histórico + verificação SHA-256 (decisão de produto) |
+
+## Métricas de sucesso (mensuráveis)
+
+- **M-01** tempo de preparo de um lote ≥ **80%** menor que o manual (baseline em ≥ 3 jobs reais).
+- **M-02** zero edição manual arquivo-a-arquivo nas tarefas em lote suportadas.
+- **M-03** zero corrupção; 100% das falhas isoladas reportadas.
+- **M-04** retrabalho pós-publicação reduzido por job (registrar no Histórico).
+- **M-05** 100% dos arquivos do escopo passam na verificação após o preparo.
+- **M-06** toda publicação confirma integridade por SHA-256.
+
 ## Estado
 
-Interface v4 portada para o app e **aprovada pelo Mestre**; EXE portátil gerado. **Renomear programa implementado e aprovado (2026-06-15)** — change OpenSpec `renomear-programa-lote` arquivada; 203 testes verdes, mypy/ruff limpos. Estado vivo em `PLAN.md` (raiz) e `HANDOFF.md`.
+App funcional **aprovado pelo Mestre**; EXE portátil gerado. **Renomear programa implementado e aprovado (2026-06-15)** — change OpenSpec `renomear-programa-lote` arquivada; 203 testes verdes, mypy/ruff limpos. Estado vivo em `PLAN.md` (raiz) e `HANDOFF.md`.
