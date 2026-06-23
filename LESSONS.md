@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-06-23 (sessão revisão doc canônico) — Doc de produto não prescreve telas/design; absorver, não duplicar; commitar só os paths da tarefa
+Revisão de um "documento canônico" externo (em Downloads) trouxe 3 aprendizados:
+- **Separar produto de design:** docs canônicos de produto/spec **não devem afirmar como devem ser as telas, quantas telas ou layout** — isso vive só no design system (`design-system.html`) + change `nova-proposta-painel`. Removidas "4 telas fixas/rail/colunas" do `PRD.md`, "barra lateral" do princípio "Lugares, não modos" em `CONTEXTO-FLOWNC.md`, e a citação a `painel_final_aprovado.html` como "contrato" em `ARQUITETURA.md`.
+- **Validar contra a decisão firme, não contra o texto recebido:** o doc externo prescrevia **backup** e stack **Electron/React** — ambos contradizem o decidido (sem backup → atômica + dupla SHA-256; stack real Python/PySide6). Espelho corrigido. Conteúdo bom (contrato de domínio CNC §12, estados, edge cases) foi **absorvido** nos docs do repo (ARQUITETURA/PRD), sem criar um 2º "fonte da verdade".
+- **Commit com pivô pendente no working tree:** havia o pivô de mockups/fontes **não aprovado** no working tree; commitar com `git add -A` arrastaria essas deleções. Regra: commitar **só os paths da tarefa** (`git add <arquivos>`), nunca `-A`, quando há trabalho de terceiros/pendente não relacionado.
+
 ## 2026-06-23 — Alinhamento e Sincronia Estrita no Design System antes do Mockup
 Ao preparar o mockup final, identificamos inconsistências estruturais no Design System (`design-system.html`) e no WSD v2.0 que foram corrigidas antes de codificar:
 - **Logo oficial na navegação:** A marca estilizada em texto na gaveta lateral `.sbnav` foi substituída pelo ativo de imagem oficial (`logo_flownc.png`), conforme a regra estrita de que toda aplicação de marca deriva pixel-a-pixel do ativo original.
