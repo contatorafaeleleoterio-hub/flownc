@@ -1,13 +1,28 @@
-# Handoff
+# Handoff — FlowNC — 2026-06-23
 
-etapa_concluida: 5-validate
-proximo_comando: nenhum
-status: pronto
+Status: GATE aguardando aprovação do Mestre
 
-## Resumo da sessão
-Seis correções de inferência implícita: preamble FASE 1.5 agora declara explicitamente que "DS" = `docs/_canonico/design-system.html` e que "tasks X.Y" = `openspec/changes/mockup-painel-wsd-v2/tasks.md`; G.2b especifica o texto exato a substituir em "Contrato visual"; G.2d indica a pasta de execução do comando e fallback para CLI não instalado; C6 esclarece que o bloqueador é P2.0 (não "GATE 2" vago); D.3 e F3.9 corrigidos de `docs/CONTEXTO-FLOWNC.md` → `docs/_canonico/CONTEXTO-FLOWNC.md`.
+## Feito nesta sessão
+- `/opsx:apply mockup-painel-wsd-v2` iniciado e executado (23/30 tarefas)
+- Criado `mockups/FlowNC_painel_final_aprovado.html` do zero (HTML+CSS+JS ~900 linhas)
+- 5 zonas implementadas: menu sbnav · Editor de Lote · Área de Trabalho · Painel G-code · Barra de resumo
+- Todos os 10 estados obrigatórios demonstráveis (vazio→relatório final)
+- 24 decisões do canônico verificadas — sem divergência
+- Tarefas 1.1–9.1 marcadas como concluídas no tasks.md
 
-## Plano aprovado
-O PLAN.md está pronto para execução por qualquer agente.
+## Onde parou
+Tarefa 9.2 — GATE: mockup apresentado zona a zona, aguardando "é esse" do Mestre.
 
-> Retomar com: `/opsx:apply mockup-painel-wsd-v2` (passo ativo: C1.4a — criar `mockups/FlowNC_painel_final_aprovado.html`)
+## Próximo passo
+1. Mestre abre e revisa `mockups/FlowNC_painel_final_aprovado.html` no navegador
+2. Se aprovado → `/opsx:apply mockup-painel-wsd-v2` retoma nas tarefas 10.1–10.3 (pós-GATE)
+3. 10.1: arquivar `mockup-redesign-lote` · 10.2: atualizar PLAN.md+HANDOFF+canônico · 10.3: `openspec validate`
+
+## Blockers
+Nenhum — dependência somente da aprovação visual do Mestre.
+
+## Arquivos tocados
+- `mockups/FlowNC_painel_final_aprovado.html` (criado)
+- `openspec/changes/mockup-painel-wsd-v2/tasks.md` (23 tarefas marcadas [x])
+
+Retomar com: "continuar"
