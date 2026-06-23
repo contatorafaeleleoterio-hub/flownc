@@ -1,14 +1,15 @@
-# Handoff — FlowNC — 2026-06-23 (Sessão de Refino de Design System)
+# Handoff — FlowNC — 2026-06-23 (Sessão: proposta OpenSpec do mockup WSD v2.0)
 
-> ★ PRIORIDADE PRÓXIMA SESSÃO: Construir o mockup do painel de lote final aprovado em `mockups/FlowNC_painel_final_aprovado.html`. Usar o canônico descritivo atualizado `docs/_canonico/PAINEL-LOTE-WSD-v2.md` e o Design System com foco aprimorado, fontes corrigidas e novas classes utilitárias semânticas.
+> ★ PRIORIDADE PRÓXIMA SESSÃO: `/opsx:apply` da change `mockup-painel-wsd-v2` → construir `mockups/FlowNC_painel_final_aprovado.html` seguindo o canônico `docs/_canonico/PAINEL-LOTE-WSD-v2.md` e o design system.
 
-Status: Design System refinado, bugs de responsividade do grid e caminhos de fontes corrigidos, marcas CSS legadas expurgadas e acessibilidade por teclado (:focus-visible) estabelecida nativamente.
+Status: Plano da v2 pronto para execução. Change OpenSpec `mockup-painel-wsd-v2` criada e validada (--strict ✓, 4/4 artefatos).
 
 Feito nesta sessão:
-- **Correção de Fontes e Marca:** Fontes locais configuradas com caminhos físicos corretos (`../../flownc/assets/fonts/`). CSS legado de marca em HTML/CSS removido para focar na logo em imagem oficial.
-- **Acessibilidade (:focus-visible):** Adicionado suporte nativo a foco de teclado em botões, abas, selects e inputs. Inseridas marcações WAI-ARIA no modal.
-- **Responsividade e Limpeza:** Ocultada a coluna Modificado (`.dt`) na tabela Explorer para telas menores de 900px, resolvendo quebra de grid. Substituídos estilos inline de chips e botões por novas classes semânticas (`.rmchip` e `.btn.iconly.sm`).
-- **Sincronização:** Atualizados os contratos canônicos `MAPA-ELEMENTOS.md` (v2.1.2) e `DESIGN-SYSTEM.md` (v1.2.2).
+- Diagnóstico: a change `mockup-redesign-lote` é da direção ANTIGA (gaveta/stepper/Compositor+Receita/espelho ao vivo, arquivo `painel_nova_proposta.html`) — superada pela WSD v2.0. Não havia change para a v2.
+- Criada change nova `mockup-painel-wsd-v2` com proposal + design + specs (8 requisitos c/ cenários) + tasks (10 grupos), derivada das 24 decisões do canônico. `openspec validate --strict` ok.
 
-Próximo passo: Propor e construir o mockup HTML/CSS de alta fidelidade em `mockups/FlowNC_painel_final_aprovado.html`.
+Onde parou: artefatos prontos; aguardando ok do Mestre para iniciar a construção do HTML.
+Próximo passo: `/opsx:apply mockup-painel-wsd-v2` (tarefa 1.1 — shell base a partir do design-system.html).
+Blockers: nenhum. Pendência a decidir no GATE: arquivar/descartar a change obsoleta `mockup-redesign-lote`.
+Arquivos tocados: openspec/changes/mockup-painel-wsd-v2/{proposal,design,specs/.../spec,tasks}.md ; HANDOFF.md
 Retomar com: "continuar"
