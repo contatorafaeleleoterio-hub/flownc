@@ -138,23 +138,8 @@
     font-size:24px;line-height:1;}
   .fab:hover{background:var(--accent-hv);}
 
-  /* layout exemplo: rail + lista */
-  .demo{display:grid;grid-template-columns:200px 1fr;gap:var(--sp-16);}
-  .rail{background:var(--rail);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-12);}
-  .rail .grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
-    padding:var(--sp-8) var(--sp-8) var(--sp-4);}
-  .navitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-md);
-    color:var(--tx-2);font:600 13px/1 var(--sans);cursor:pointer;transition:.12s;margin-bottom:2px;}
-  .navitem .dot{width:14px;height:14px;border-radius:var(--radius-sm);background:currentColor;opacity:.55;flex:none;}
-  .navitem:hover{background:var(--sec-tint);color:var(--tx-1);}
-  .navitem.active{background:var(--accent);color:var(--on-accent);}
-  .navitem.active .dot{opacity:1;}
-  .navitem.soon{opacity:.5;}
-  .railfoot{display:flex;align-items:center;gap:10px;margin-top:var(--sp-12);padding-top:var(--sp-12);
-    border-top:1px solid var(--border);}
+  /* layout exemplo: lista */
   .avatar{width:32px;height:32px;border-radius:50%;background:var(--sec);flex:none;}
-  .railfoot .l1{font:600 13px/1.2 var(--sans);}
-  .railfoot .l2{font:600 11px/1.2 var(--sans);color:var(--tx-3);}
 
   /* lista de itens */
   .list{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;}
@@ -411,26 +396,92 @@
   .rulebox p{margin:0;color:#aeb9cc;font:400 13px/1.6 var(--sans);}
 
   /* ====== B4 · NAVEGAÇÃO (bloco 4) ====== */
-  /* gaveta retratil */
-  .drw-wrap{display:flex;gap:var(--sp-16);align-items:flex-start;}
-  .drw{background:var(--rail);border:1px solid var(--border);border-radius:var(--radius-md);}
-  .drw.open{width:192px;padding:var(--sp-8);}
-  .drw.closed{width:52px;padding:var(--sp-8) 0;display:flex;flex-direction:column;align-items:center;}
-  .drw-toggle{display:flex;padding:2px 4px 8px;cursor:pointer;color:var(--tx-3);font-size:14px;}
-  .drw.open .drw-toggle{justify-content:flex-end;}
-  .drw.closed .drw-toggle{justify-content:center;}
-  .drw-grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);padding:4px 8px 2px;}
-  .drw-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius-md);
-    color:var(--tx-2);font:600 13px/1 var(--sans);cursor:pointer;transition:.12s;margin:1px 2px;}
-  .drw-item .dic{width:20px;height:16px;display:flex;align-items:center;justify-content:center;font:700 10px/1 var(--mono);letter-spacing:.04em;flex:none;}
-  .drw-item .dlbl{white-space:nowrap;}
-  .drw-item:hover{background:var(--sec-tint);color:var(--tx-1);}
-  .drw-item.active{background:var(--accent);color:var(--on-accent);}
-  .drw-item.soon{opacity:.5;}
-  .drw.closed .drw-grp,.drw.closed .dlbl{display:none;}
-  .drw.closed .drw-item{width:36px;height:36px;padding:0;justify-content:center;margin:2px auto;}
-  .drw-foot{display:flex;align-items:center;gap:10px;margin:var(--sp-8) 2px 0;padding-top:var(--sp-8);border-top:1px solid var(--border);}
-  .drw.closed .drw-foot{justify-content:center;margin:var(--sp-8) 0 0;padding:var(--sp-8) 0 0;width:100%;}
+  /* gaveta retrátil canônica — handle no meio da divisão, colapsa a ícones */
+  .sbnav-demo{position:relative;height:480px;border:1px solid var(--border);border-radius:var(--radius-md);
+    overflow:hidden;background:var(--bg);}
+  .sbnav{position:absolute;top:0;left:0;bottom:0;width:220px;z-index:2;background:var(--rail);
+    border-right:1px solid var(--border);display:flex;flex-direction:column;padding:8px 6px;
+    overflow-y:auto;overflow-x:hidden;transition:width var(--t-slow) cubic-bezier(.4,0,.2,1);}
+  .sbnav::-webkit-scrollbar{width:4px;}
+  .sbnav::-webkit-scrollbar-track{background:transparent;}
+  .sbnav::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+  .sbnav-demo.is-collapsed .sbnav{width:56px;}
+  /* brand */
+  .sbnav__brand{padding:10px 6px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;}
+  .sbnav__logo{font:700 13px/1 var(--mono);color:var(--accent);letter-spacing:.06em;flex:none;}
+  .sbnav__tag{font:600 11px/1 var(--sans);color:var(--tx-3);transition:opacity var(--t),visibility var(--t);}
+  .sbnav-demo.is-collapsed .sbnav__tag{opacity:0;visibility:hidden;width:0;}
+  /* lista */
+  .sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;margin:0;padding:0;}
+  .sbnav__list ul{list-style:none;margin:0;padding:0;}
+  .sbnav__grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
+    padding:8px 10px 4px;display:block;user-select:none;white-space:nowrap;}
+  .sbnav-demo.is-collapsed .sbnav__grp{display:none;}
+  .sbnav__sep{height:1px;background:var(--border);margin:6px 0;border:none;}
+  .sbnav-demo.is-collapsed .sbnav__sep{margin:6px 8px;}
+  /* item */
+  .sbnav__item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-md);
+    min-height:40px;cursor:pointer;color:var(--tx-2);text-decoration:none;position:relative;
+    transition:background var(--t),color var(--t);margin-bottom:2px;width:100%;border:none;
+    background:transparent;text-align:left;font:600 13px/1 var(--sans);}
+  .sbnav__item:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .sbnav__item:focus-visible{outline:none;box-shadow:var(--ring);}
+  .sbnav-demo.is-collapsed .sbnav__item{padding:0;width:40px;height:40px;margin:0 auto 2px;justify-content:center;}
+  .sbnav__item.active{background:var(--accent);color:var(--on-accent);}
+  .sbnav__item.active:hover{background:var(--accent-hv);}
+  .sbnav__item.soon{opacity:.45;cursor:not-allowed;pointer-events:none;}
+  /* ícone */
+  .sbnav__ic{font:700 10px/1 var(--mono);color:var(--tx-3);width:20px;height:16px;display:flex;
+    align-items:center;justify-content:center;flex:none;letter-spacing:.04em;text-transform:uppercase;
+    transition:color var(--t);}
+  .sbnav__ic svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .sbnav__item:hover .sbnav__ic{color:var(--tx-1);}
+  .sbnav__item.active .sbnav__ic{color:var(--on-accent);}
+  /* rótulo */
+  .sbnav__lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;
+    transition:opacity var(--t),visibility var(--t);}
+  .sbnav-demo.is-collapsed .sbnav__lbl{opacity:0;visibility:hidden;width:0;pointer-events:none;}
+  .sbnav__item.active .sbnav__lbl{font-weight:700;}
+  /* dot de status */
+  .sbnav__dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-left:auto;}
+  .sbnav-demo.is-collapsed .sbnav__dot{position:absolute;top:6px;right:6px;margin-left:0;}
+  /* seta de submenu */
+  .sbnav__arrow{font:700 9px/1 var(--mono);color:var(--tx-3);margin-left:auto;transition:transform var(--t);flex:none;}
+  .sbnav__item[aria-expanded="true"] .sbnav__arrow{transform:rotate(90deg);}
+  .sbnav-demo.is-collapsed .sbnav__arrow{display:none;}
+  .sbnav__sub{overflow:hidden;}
+  .sbnav__sub[hidden]{display:none;}
+  .sbnav__sub .sbnav__item{padding-left:32px;font-weight:400;}
+  .sbnav-demo.is-collapsed .sbnav__sub{display:none;}
+  /* rodapé / perfil */
+  .sbnav__foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid var(--border);}
+  .sbnav__avatar{width:32px;height:32px;border-radius:50%;background:var(--sec);flex:none;display:flex;
+    align-items:center;justify-content:center;font:700 10px/1 var(--mono);color:var(--tx-3);}
+  .sbnav__finfo{display:flex;flex-direction:column;gap:2px;overflow:hidden;transition:opacity var(--t),visibility var(--t);}
+  .sbnav__fname{font:600 12px/1 var(--sans);color:var(--tx-1);white-space:nowrap;}
+  .sbnav__frole{font:400 11px/1 var(--sans);color:var(--tx-3);white-space:nowrap;}
+  .sbnav-demo.is-collapsed .sbnav__foot{justify-content:center;padding:12px 0;}
+  .sbnav-demo.is-collapsed .sbnav__finfo{opacity:0;visibility:hidden;width:0;pointer-events:none;}
+  /* conteúdo demo (anima junto) */
+  .sbnav-main{margin-left:220px;height:100%;overflow:auto;padding:24px;
+    transition:margin-left var(--t-slow) cubic-bezier(.4,0,.2,1);}
+  .sbnav-demo.is-collapsed .sbnav-main{margin-left:56px;}
+  .sbnav-main h3{font:700 16px/1.2 var(--sans);color:var(--tx-1);margin:0 0 8px;}
+  .sbnav-main p{font:400 13px/1.6 var(--sans);color:var(--tx-3);margin:0;}
+  /* handle de toggle — no meio da divisão */
+  .sbnav-toggle{position:absolute;top:50%;transform:translateY(-50%);left:220px;z-index:3;
+    width:16px;height:48px;background:var(--surface);border:1px solid var(--border-strong);border-left:none;
+    border-radius:0 var(--radius-md) var(--radius-md) 0;box-shadow:var(--shadow);display:flex;
+    align-items:center;justify-content:center;cursor:pointer;padding:0;
+    transition:left var(--t-slow) cubic-bezier(.4,0,.2,1),background var(--t);}
+  .sbnav-toggle:hover{background:var(--sec-tint);}
+  .sbnav-toggle:focus-visible{outline:none;box-shadow:var(--ring),var(--shadow);}
+  .sbnav-toggle:active{background:var(--border);}
+  .sbnav-toggle::before{content:"◄";font:700 8px/1 var(--mono);color:var(--tx-3);transition:color var(--t);}
+  .sbnav-toggle:hover::before{color:var(--tx-1);}
+  .sbnav-demo.is-collapsed .sbnav-toggle{left:56px;}
+  .sbnav-demo.is-collapsed .sbnav-toggle::before{content:"►";}
   /* top bar do produto */
   .topbar{display:flex;align-items:center;gap:var(--sp-12);height:48px;
     background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 var(--sp-16);}
@@ -444,7 +495,9 @@
   .topbar .btn{height:36px;}
   .topbar .btn.iconly{width:36px;}
   .topbar .btn.ghost{padding:0 14px;}
-  /* abas com sublinhado */
+  /* abas com sublinhado — agnóstico de largura: o contêiner encolhe ao conteúdo;
+     quem usa decide a largura (auto, fixa ou 100%) no contexto do painel */
+  .tabset{display:inline-block;max-width:100%;vertical-align:top;}
   .tabs{display:flex;border-bottom:2px solid var(--border);}
   .tab{font:600 13px/1 var(--sans);color:var(--tx-2);background:transparent;border:0;
     border-bottom:2px solid transparent;padding:10px 18px;cursor:pointer;transition:.15s;margin-bottom:-2px;}
@@ -563,6 +616,11 @@
   .glyph{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--tx-1);font:700 13px/1 var(--mono);}
   .glyph.brand{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
   .glabel{font:600 11px/1.3 var(--sans);color:var(--tx-2);}
+  /* ícones recomendados (pictogramas SVG monocromáticos) */
+  .glyph svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .gcode{font:600 10px/1 var(--mono);color:var(--tx-3);letter-spacing:.04em;
+    border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px 5px;}
   @media (max-width:900px){
     .exphead,.exprow{grid-template-columns:24px minmax(180px,1fr) 120px 76px 84px;}
     .stripdemo{grid-template-columns:1fr;}
@@ -696,20 +754,9 @@
       </section>
 
       <section>
-        <h2>Menu (rail) + Lista (estrutura e seleção)</h2>
-        <p class="hint">Item selecionado = preenchido laranja · linha selecionada = caixinha laranja com check · hover ilumina. (Sem conteúdo real — só forma.)</p>
-        <div class="demo">
-          <div class="rail">
-            <div class="grp">Ativo</div>
-            <div class="navitem active"><span class="dot"></span> Item ativo</div>
-            <div class="navitem"><span class="dot"></span> Item</div>
-            <div class="navitem"><span class="dot"></span> Item</div>
-            <div class="grp">Em breve</div>
-            <div class="navitem soon"><span class="dot"></span> Item</div>
-            <div class="navitem soon"><span class="dot"></span> Item</div>
-            <div class="railfoot"><span class="avatar"></span><div><div class="l1">Identidade</div><div class="l2">subtítulo</div></div></div>
-          </div>
-          <div>
+        <h2>Lista (estrutura e seleção)</h2>
+        <p class="hint">Linha selecionada = caixinha laranja com check · hover ilumina. (O menu de navegação canônico fica na seção "Navegação". Sem conteúdo real — só forma.)</p>
+        <div>
             <div class="tiles" style="margin-bottom:16px">
               <div class="tile"><div class="lbl">Indicador</div><div class="val">50</div></div>
               <div class="tile"><div class="lbl">Indicador</div><div class="val">125.430</div></div>
@@ -723,7 +770,6 @@
               <div class="lrow"><span class="chk"></span><span class="id">N1030</span><span class="m">2.41</span><span class="m">ok</span></div>
               <div class="lrow"><span class="chk on">✓</span><span class="id">N1040</span><span class="m">2.38</span><span class="m">ok</span></div>
             </div>
-          </div>
         </div>
       </section>
 
@@ -837,50 +883,154 @@
 
       <section>
         <h2>Navegação · gaveta, barra superior, abas e menu</h2>
-        <p class="hint">Gaveta = rail que colapsa a ícones (rótulos somem, tooltips surgem); top bar ancora a marca + ações globais; abas distinguem-se do segmentado pelo sublinhado (não preenchimento); menu de contexto flutua sobre o conteúdo com sombra nível 2. Nesta revisão, toda a área foi alinhada ao sistema nomeado e monocromático.</p>
+        <p class="hint">Gaveta retrátil interativa: clique no handle (◄) no meio da divisão para colapsar a ícones (rótulos somem, tooltips surgem) — o estado persiste via localStorage. Top bar ancora a marca + ações globais; abas distinguem-se do segmentado pelo sublinhado (não preenchimento); menu de contexto flutua sobre o conteúdo com sombra nível 2.</p>
 
-        <div class="foundlabel">Gaveta retrátil (aberta · fechada)</div>
-        <div class="drw-wrap">
-          <div class="drw open">
-            <div class="drw-toggle" title="Fechar">CV</div>
-            <div class="drw-grp">Ativo</div>
-            <div class="drw-item active"><span class="dic">LT</span><span class="dlbl">Lote</span></div>
-            <div class="drw-item"><span class="dic">ED</span><span class="dlbl">Editor</span></div>
-            <div class="drw-item"><span class="dic">CD</span><span class="dlbl">Códigos</span></div>
-            <div class="drw-item"><span class="dic">HS</span><span class="dlbl">Histórico</span></div>
-            <div class="drw-grp">Em breve</div>
-            <div class="drw-item soon"><span class="dic">CF</span><span class="dlbl">Configurações</span></div>
-            <div class="drw-foot"><span class="avatar"></span><div><div class="l1">Com rótulos</div><div class="l2">gaveta aberta</div></div></div>
-          </div>
-          <div class="drw closed">
-            <div class="drw-toggle" title="Abrir">CV</div>
-            <div class="drw-item active" title="Lote"><span class="dic">LT</span></div>
-            <div class="drw-item" title="Editor"><span class="dic">ED</span></div>
-            <div class="drw-item" title="Códigos"><span class="dic">CD</span></div>
-            <div class="drw-item" title="Histórico"><span class="dic">HS</span></div>
-            <div class="drw-item soon" title="Configurações"><span class="dic">CF</span></div>
-            <div class="drw-foot"><span class="avatar"></span></div>
+        <div class="foundlabel">Gaveta retrátil canônica (clique no handle para recolher)</div>
+        <div class="sbnav-demo" id="sbnav-demo">
+
+          <aside class="sbnav" role="navigation" aria-label="Navegação principal">
+            <div class="sbnav__brand">
+              <span class="sbnav__logo">FlowNC</span>
+              <span class="sbnav__tag">v1.0</span>
+            </div>
+
+            <ul class="sbnav__list" role="list">
+
+              <li role="none">
+                <a href="#" class="sbnav__item" title="Dashboard">
+                  <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="sbnav__lbl">Dashboard</span>
+                </a>
+              </li>
+
+              <hr class="sbnav__sep" aria-hidden="true" />
+
+              <li role="none">
+                <span class="sbnav__grp" aria-hidden="true">Edição</span>
+                <ul role="list">
+                  <li role="none">
+                    <a href="#" class="sbnav__item active" aria-current="page" title="Edições em Lote">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/></svg></span>
+                      <span class="sbnav__lbl">Edições em Lote</span>
+                    </a>
+                  </li>
+                  <li role="none">
+                    <a href="#" class="sbnav__item" title="Editor 2D">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></span>
+                      <span class="sbnav__lbl">Editor 2D</span>
+                      <span class="sbnav__dot" role="status" aria-label="Editor 2D — atividade em andamento"></span>
+                    </a>
+                  </li>
+                  <li role="none">
+                    <a href="#" class="sbnav__item" title="Verificador em Lote">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 11l3 3 5-6"/></svg></span>
+                      <span class="sbnav__lbl">Verificador em Lote</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <hr class="sbnav__sep" aria-hidden="true" />
+
+              <li role="none">
+                <span class="sbnav__grp" aria-hidden="true">Ferramentas</span>
+                <ul role="list">
+                  <li role="none">
+                    <span class="sbnav__item soon" aria-disabled="true" tabindex="-1" title="Calc. Massa — Disponível em breve">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v3"/><path d="M5 8h14l-3 7H8L5 8Z"/><path d="M9 20h6"/><path d="M12 15v5"/></svg></span>
+                      <span class="sbnav__lbl">Calc. Massa</span>
+                    </span>
+                  </li>
+                  <li role="none">
+                    <span class="sbnav__item soon" aria-disabled="true" tabindex="-1" title="Calc. Trig. — Disponível em breve">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19h14L5 5v14Z"/><path d="M9 19a4 4 0 0 0-4-4"/></svg></span>
+                      <span class="sbnav__lbl">Calc. Trig.</span>
+                    </span>
+                  </li>
+                  <li role="none">
+                    <span class="sbnav__item soon" aria-disabled="true" tabindex="-1" title="Calc. de Parâmetros — Disponível em breve">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg></span>
+                      <span class="sbnav__lbl">Calc. de Parâmetros</span>
+                    </span>
+                  </li>
+                  <li role="none">
+                    <span class="sbnav__item soon" aria-disabled="true" tabindex="-1" title="Conversão de Arquivo — Disponível em breve">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M9 13h6"/><path d="M13 11l2 2-2 2"/></svg></span>
+                      <span class="sbnav__lbl">Conversão de Arquivo</span>
+                    </span>
+                  </li>
+                </ul>
+              </li>
+
+              <hr class="sbnav__sep" aria-hidden="true" />
+
+              <li role="none">
+                <span class="sbnav__grp" aria-hidden="true">Referência</span>
+                <ul role="list">
+                  <li role="none">
+                    <span class="sbnav__item soon" aria-disabled="true" tabindex="-1" title="Biblioteca de Código ISO — Disponível em breve">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
+                      <span class="sbnav__lbl">Biblioteca de Código ISO</span>
+                    </span>
+                  </li>
+                  <li role="none">
+                    <button class="sbnav__item" type="button" aria-expanded="false" aria-controls="sbnav-sub-tabelas" title="Tabelas">
+                      <span class="sbnav__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M3 14.5h18"/></svg></span>
+                      <span class="sbnav__lbl">Tabelas</span>
+                      <span class="sbnav__arrow" aria-hidden="true">►</span>
+                    </button>
+                    <ul id="sbnav-sub-tabelas" class="sbnav__sub" role="list" hidden>
+                      <li role="none">
+                        <a href="#" class="sbnav__item" title="Materiais">
+                          <span class="sbnav__lbl">Materiais</span>
+                        </a>
+                      </li>
+                      <li role="none">
+                        <a href="#" class="sbnav__item" title="Roscas">
+                          <span class="sbnav__lbl">Roscas</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+            </ul>
+
+            <footer class="sbnav__foot">
+              <span class="sbnav__avatar" role="img" aria-label="Avatar do usuário">PF</span>
+              <span class="sbnav__finfo">
+                <span class="sbnav__fname">Operador CNC</span>
+                <span class="sbnav__frole">Conta gratuita</span>
+              </span>
+            </footer>
+          </aside>
+
+          <button class="sbnav-toggle" id="sbnav-toggle" type="button"
+                  aria-expanded="true" aria-controls="sbnav-demo"
+                  aria-label="Recolher menu de navegação" title="Recolher menu"></button>
+
+          <div class="sbnav-main">
+            <h3>Edições em Lote</h3>
+            <p>Área de conteúdo. O menu lateral recolhe/expande pelo handle (◄) na borda direita da gaveta; o conteúdo acompanha a animação.</p>
           </div>
         </div>
 
         <div class="foundlabel" style="margin-top:24px">Barra superior do app</div>
         <div class="topbar">
           <span class="tbrand"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:22px;width:auto;display:block"></span>
-          <span class="tfile"><span class="tsep">/</span>PROG_0042.nc<span class="tsep">·</span>sem alterações</span>
-          <div class="tactions">
-            <button class="btn iconly" title="Configurações"><span class="ic">CF</span></button>
-            <button class="btn ghost">FC Fechar</button>
-          </div>
         </div>
 
-        <div class="foundlabel" style="margin-top:24px">Abas com sublinhado (compositor de edições)</div>
-        <div class="tabs">
-          <button class="tab on">Substituir</button>
-          <button class="tab">Inserir bloco</button>
-          <button class="tab">Renomear</button>
-          <button class="tab">Remover código</button>
+        <div class="foundlabel" style="margin-top:24px">Abas com sublinhado (padrão — largura livre)</div>
+        <p class="hint">Padrão visual, não layout. O contêiner abaixo encolhe ao conteúdo; aplique a largura que o painel pedir (automática, fixa ou 100%). As abas de exemplo são ilustrativas — use os rótulos e a quantidade que o contexto exigir.</p>
+        <div class="tabset">
+          <div class="tabs">
+            <button class="tab on">Aba ativa</button>
+            <button class="tab">Aba</button>
+            <button class="tab">Aba</button>
+          </div>
+          <div class="tabpanel"><span class="phtext">Conteúdo da aba ativa</span></div>
         </div>
-        <div class="tabpanel"><span class="phtext">Campos da aba ativa aparecem aqui</span></div>
 
         <div class="foundlabel" style="margin-top:24px">Menu de contexto (aberto)</div>
         <div class="ctx">
@@ -1092,6 +1242,55 @@
 
         <div class="foundlabel">Separador</div>
         <div class="separator"></div>
+      </section>
+
+      <section>
+        <h2>Ícones recomendados</h2>
+        <p class="hint">Pictogramas sugeridos para substituir os códigos de 2 letras. Traço único monocromático (<code>currentColor</code>), 24×24, herdam a cor do contexto (ativo = laranja, hover, etc.). Recomendação, não obrigação — o agente troca/ajusta conforme o painel pedir.</p>
+
+        <div class="foundlabel">Menu de navegação</div>
+        <div class="iconwall">
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <span class="glabel">Dashboard</span><span class="gcode">DB</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/></svg></span>
+            <span class="glabel">Edições em Lote</span><span class="gcode">LT</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></span>
+            <span class="glabel">Editor 2D</span><span class="gcode">ED</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 11l3 3 5-6"/></svg></span>
+            <span class="glabel">Verificador em Lote</span><span class="gcode">VL</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v3"/><path d="M5 8h14l-3 7H8L5 8Z"/><path d="M9 20h6"/><path d="M12 15v5"/></svg></span>
+            <span class="glabel">Calc. Massa</span><span class="gcode">CM</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14L5 5v14Z"/><path d="M9 19a4 4 0 0 0-4-4"/></svg></span>
+            <span class="glabel">Calc. Trig.</span><span class="gcode">CT</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg></span>
+            <span class="glabel">Calc. de Parâmetros</span><span class="gcode">CP</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M9 13h6"/><path d="M13 11l2 2-2 2"/></svg></span>
+            <span class="glabel">Conversão de Arquivo</span><span class="gcode">CA</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
+            <span class="glabel">Biblioteca de Código ISO</span><span class="gcode">BI</span>
+          </div>
+          <div class="iconcard">
+            <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M3 14.5h18"/></svg></span>
+            <span class="glabel">Tabelas</span><span class="gcode">TB</span>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -1366,6 +1565,40 @@
   });
   refreshHex();
   document.querySelectorAll('.toggle').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
+
+  // ===== Gaveta retrátil canônica (.sbnav) =====
+  (function(){
+    const demo=document.getElementById('sbnav-demo');
+    const tgl=document.getElementById('sbnav-toggle');
+    if(!demo||!tgl) return;
+    const KEY='flownc-sbnav-collapsed';
+
+    function setCollapsed(collapsed){
+      demo.classList.toggle('is-collapsed',collapsed);
+      tgl.setAttribute('aria-expanded',String(!collapsed));
+      tgl.setAttribute('aria-label',collapsed?'Expandir menu de navegação':'Recolher menu de navegação');
+      tgl.title=collapsed?'Expandir menu':'Recolher menu';
+      try{localStorage.setItem(KEY,String(collapsed));}catch(e){}
+    }
+    let saved=false; try{saved=localStorage.getItem(KEY)==='true';}catch(e){}
+    setCollapsed(saved);
+
+    tgl.addEventListener('click',()=>setCollapsed(!demo.classList.contains('is-collapsed')));
+
+    // Itens ativos: clique sem navegar
+    demo.querySelectorAll('.sbnav__item.active').forEach(el=>el.addEventListener('click',e=>e.preventDefault()));
+
+    // Submenu expansível
+    demo.querySelectorAll('.sbnav__item[aria-controls]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const sub=document.getElementById(btn.getAttribute('aria-controls'));
+        if(!sub) return;
+        const open=btn.getAttribute('aria-expanded')==='true';
+        btn.setAttribute('aria-expanded',String(!open));
+        sub.hidden=open;
+      });
+    });
+  })();
 </script>
 </body>
 </html>
