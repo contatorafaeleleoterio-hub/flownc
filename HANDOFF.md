@@ -1,15 +1,17 @@
 # Handoff — FlowNC — 2026-06-23
 
-Status: design-system.html refinado e commitado nesta sessão. **Plano grande PENDENTE** (catálogo de alto nível) aguardando "pode seguir".
+> ★ PRIORIDADE PRÓXIMA SESSÃO: construir o mockup do novo painel (WSD v2.0). **Canônico descritivo (espelho do mockup, ler primeiro): `docs/_canonico/PAINEL-LOTE-WSD-v2.md`** (12 decisões + guia de interações + design system). Operacional: `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md`. Ponteiro também em `CONTEXTO-FLOWNC.md`. Próximo: `/opsx:propose` + construir o mockup HTML (gate MOCKUP PRIMEIRO). Foco = o programa, não a alteração; edições viram chips na linha. **Regra: mockup e canônico são espelhos — alterou um, atualiza o outro.**
 
-Feito nesta sessão (contrato visual `docs/_canonico/design-system.html`):
-- **Menu de navegação canônico** novo: importei a gaveta retrátil do Mestre (`~/Downloads/sidebar-nav-flownc.html`), isolei o componente, adaptei às variáveis do DS (claro+escuro), tornei demo embutido interativo (handle no meio da divisão, colapsa a ícones, localStorage, submenu). Removi os 2 menus redundantes antigos (`.rail`/`.navitem` e `.drw`). Itens com a terminologia do Mestre; "Tabelas" movido p/ REFERÊNCIA. Classes `sbnav__*`.
-- **Barra superior:** deixei só o logo (removi caminho do arquivo + botões CF/Fechar).
-- **Abas com sublinhado:** tornadas agnósticas (wrapper `.tabset` que encolhe ao conteúdo, rótulos neutros, nota "largura livre") pra não enviesar o futuro painel.
-- **Ícones recomendados:** nova seção com 10 pictogramas SVG (currentColor) p/ o menu; troquei os códigos de 2 letras do menu pelos SVGs.
+Status: direção do painel principal (WSD v2.0) refinada e aprovada; documentação canônica criada e alinhada. Pronto para construir o mockup na próxima sessão.
 
-Onde parou: tudo acima commitado. Criei o **plano pendente** `PLANO-CATALOGO-DESIGN-SYSTEM.md` (raiz) — reformular o DS em catálogo de alto nível: códigos copiáveis `PREFIXO-NN` (clica → copia "CÓDIGO · Nome"), menu lateral por categorias (home=Marca), blocos com cópia de HTML, registro greppable em MAPA-ELEMENTOS.md, arquivo único sem build. 4 fases com gate.
-Próximo passo: ao "continuar", se o Mestre aprovar, executar Fase 1 do `PLANO-CATALOGO-DESIGN-SYSTEM.md`.
-Blockers: aprovação do Mestre p/ iniciar o plano. (Separado: o pivô do mockup do handoff anterior segue não commitado, aguardando decisão.)
-Arquivos tocados: `docs/_canonico/design-system.html` (commit desta sessão) + `PLANO-CATALOGO-DESIGN-SYSTEM.md` (novo). MAPA-ELEMENTOS.md está defasado de propósito (será reescrito na Fase 3).
+Feito nesta sessão (refino do painel WSD v2.0):
+- **Sessão de refino** pergunta-a-pergunta (zona por zona) sobre `~/Downloads/FlowNC_claude_Lote_v2.md` → **12 decisões fechadas** (chips ícone+palavra, seleção por checkbox, fila importada manual, edições pending até Executar, painel direito = G-code estado atual, abas segmented, Executar = confirma→grava→relatório, Verificação = tela própria, menu do DS, animações sutis, conflito = ícone âmbar).
+- **Doc canônico criado:** `docs/_canonico/PAINEL-LOTE-WSD-v2.md` — descritivo/explicativo, espelho do mockup, com guia de interações + design system + regra de manutenção (mockup↔doc são espelhos).
+- **Doc operacional:** `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md` (derivado, aponta para o canônico).
+- **Alinhamento:** ponteiros em `CONTEXTO-FLOWNC.md` (§12) e `_canonico/LEIA-ME.md`.
+
+Onde parou: documentação pronta e commitada; mockup ainda NÃO construído.
+Próximo passo: `/opsx:propose` usando `PAINEL-LOTE-WSD-v2.md` como entrada + construir o mockup HTML pelo design system (gate MOCKUP PRIMEIRO, revisão zona por zona).
+Blockers: nenhum. (Pendências antigas paradas: plano `PLANO-CATALOGO-DESIGN-SYSTEM.md` aguardando "pode seguir"; pivô de mockup do handoff anterior não commitado.)
+Arquivos tocados: `docs/_canonico/PAINEL-LOTE-WSD-v2.md` (novo), `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md` (novo), `docs/_canonico/CONTEXTO-FLOWNC.md`, `docs/_canonico/LEIA-ME.md`, `HANDOFF.md`.
 Retomar com: "continuar"

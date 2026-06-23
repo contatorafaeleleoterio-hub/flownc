@@ -197,6 +197,8 @@ O **único contrato visual** do produto é o **`docs/_canonico/design-system.htm
 
 O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-proposta-painel/`, que agora está pronta para apply.
 
+**Direção APROVADA do painel principal (WSD v2.0 — 23/06/2026):** o painel de Edições em Lote foi redefinido e aprovado pelo Mestre em sessão de refino. Princípio: **foco no programa, não na alteração** — edições viram **chips na linha de cada programa** (não há lista separada); editor de lote no **topo central** (abas Substituir/Inserir/Renomear/Remover); direita = **editor individual** do G-code; edições são **planejadas até "Executar"**; verificação = **tela própria**. Documento canônico descritivo (espelho do mockup, com guia de interações + design system): **`docs/_canonico/PAINEL-LOTE-WSD-v2.md`** (operacional: `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md`). **Próximo:** `/opsx:propose` + construir o mockup (gate MOCKUP PRIMEIRO). Esta direção concretiza/substitui a descoberta aberta acima para a tela de Lote.
+
 ---
 
 ## 13. Decisões de produto (firmes — independem do desenho)
