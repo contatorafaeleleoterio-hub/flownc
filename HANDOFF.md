@@ -1,15 +1,13 @@
-# Handoff — FlowNC — 2026-06-23 (Sessão: proposta OpenSpec do mockup WSD v2.0)
+# Handoff
 
-> ★ PRIORIDADE PRÓXIMA SESSÃO: `/opsx:apply` da change `mockup-painel-wsd-v2` → construir `mockups/FlowNC_painel_final_aprovado.html` seguindo o canônico `docs/_canonico/PAINEL-LOTE-WSD-v2.md` e o design system.
+etapa_concluida: 5-validate
+proximo_comando: nenhum
+status: pronto
 
-Status: Plano da v2 pronto para execução. Change OpenSpec `mockup-painel-wsd-v2` criada e validada (--strict ✓, 4/4 artefatos).
+## Resumo da sessão
+Seis correções de inferência implícita: preamble FASE 1.5 agora declara explicitamente que "DS" = `docs/_canonico/design-system.html` e que "tasks X.Y" = `openspec/changes/mockup-painel-wsd-v2/tasks.md`; G.2b especifica o texto exato a substituir em "Contrato visual"; G.2d indica a pasta de execução do comando e fallback para CLI não instalado; C6 esclarece que o bloqueador é P2.0 (não "GATE 2" vago); D.3 e F3.9 corrigidos de `docs/CONTEXTO-FLOWNC.md` → `docs/_canonico/CONTEXTO-FLOWNC.md`.
 
-Feito nesta sessão:
-- Diagnóstico: a change `mockup-redesign-lote` é da direção ANTIGA (gaveta/stepper/Compositor+Receita/espelho ao vivo, arquivo `painel_nova_proposta.html`) — superada pela WSD v2.0. Não havia change para a v2.
-- Criada change nova `mockup-painel-wsd-v2` com proposal + design + specs (8 requisitos c/ cenários) + tasks (10 grupos), derivada das 24 decisões do canônico. `openspec validate --strict` ok.
+## Plano aprovado
+O PLAN.md está pronto para execução por qualquer agente.
 
-Onde parou: artefatos prontos; aguardando ok do Mestre para iniciar a construção do HTML.
-Próximo passo: `/opsx:apply mockup-painel-wsd-v2` (tarefa 1.1 — shell base a partir do design-system.html).
-Blockers: nenhum. Pendência a decidir no GATE: arquivar/descartar a change obsoleta `mockup-redesign-lote`.
-Arquivos tocados: openspec/changes/mockup-painel-wsd-v2/{proposal,design,specs/.../spec,tasks}.md ; HANDOFF.md
-Retomar com: "continuar"
+> Retomar com: `/opsx:apply mockup-painel-wsd-v2` (passo ativo: C1.4a — criar `mockups/FlowNC_painel_final_aprovado.html`)
