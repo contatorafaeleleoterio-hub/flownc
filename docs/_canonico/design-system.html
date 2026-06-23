@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FlowNC — Design System</title>
 <style>
-  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
-  @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
-  @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url("assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
-  @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
-  @font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
-  @font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url("assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
 
   :root{
     --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px;
@@ -69,9 +69,7 @@
   /* topo de navegação do catálogo */
   .topnav{position:sticky;top:0;z-index:10;background:var(--brand-bg-dark);border-bottom:1px solid #1c2531;
     display:flex;align-items:center;gap:var(--sp-16);padding:var(--sp-12) var(--sp-24);flex-wrap:wrap;}
-  .topnav .brandmini{font-weight:800;font-style:italic;font-size:18px;color:#fff;letter-spacing:-.02em;}
-  .topnav .brandmini b{color:var(--brand-blue-lt);font-style:italic;}
-  .topnav .brandmini i{color:var(--brand-orange-lt);font-style:italic;}
+  .topnav .brandmini{font-weight:800;font-style:italic;font-size:18px;color:#fff;letter-spacing:-.02em;display:flex;align-items:center;}
   .navbtns{display:flex;gap:var(--sp-8);flex-wrap:wrap;margin-left:auto;}
   .navbtn{font:600 13px/1 var(--sans);color:#9DAABC;background:#141b25;border:1px solid #232d3a;
     border-radius:var(--radius-pill);padding:9px 16px;cursor:pointer;transition:.15s;}
@@ -114,6 +112,7 @@
   .danger{background:var(--err);color:var(--on-err);}
   .disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;}
   .focusring{background:var(--sec);color:var(--on-sec);box-shadow:var(--ring);}
+  .btn:focus-visible{outline:none;border-color:var(--sec);box-shadow:var(--ring);}
   /* botoes — variantes adicionais (bloco 1) */
   .btn.danger-text{background:transparent;border-color:var(--err-bd);color:var(--err);}
   .btn.danger-text:hover{background:var(--err-bg);}
@@ -121,6 +120,7 @@
     border-color:var(--border-strong);color:var(--tx-1);}
   .btn.iconly:hover{background:var(--sec-tint);}
   .btn.iconly.foc{border-color:var(--sec);box-shadow:var(--ring);}
+  .btn.iconly.sm{width:32px;height:32px;padding:0;justify-content:center;}
   .cta.two{height:auto;padding:12px 22px;gap:12px;}
   .cta.two .col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
   .cta.two .t1{font:700 15px/1.1 var(--sans);}
@@ -243,11 +243,12 @@
   .spin .steps button{flex:1;border:0;background:var(--surface);color:var(--tx-2);cursor:pointer;
     font-size:8px;padding:0 8px;line-height:1;}
   .spin .steps button:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .spin .steps button:focus-visible{outline:none;background:var(--sec-tint);color:var(--tx-1);}
   .spin .steps button:first-child{border-bottom:1px solid var(--border);}
   .combo{width:280px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);
     box-shadow:var(--shadow);overflow:hidden;}
   .combo-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);
-    font:600 13px/1 var(--mono);color:var(--tx-1);}
+     font:600 13px/1 var(--mono);color:var(--tx-1);}
   .combo-search .mag{color:var(--tx-3);}
   .combo-list{max-height:180px;overflow:auto;}
   .combo-opt{padding:10px 12px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
@@ -256,6 +257,7 @@
   .combo-empty{padding:14px 12px;font:600 12px/1.4 var(--sans);color:var(--tx-3);}
   .combo-empty .linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;
     text-decoration:underline;font:inherit;}
+  .combo-empty .linkbtn:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-xs);}
 
   /* controles */
   .ctrlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -272,10 +274,12 @@
   .segb:last-child{border-right:0;}
   .segb:hover{background:var(--sec-tint);color:var(--tx-1);}
   .segb.on{background:var(--accent);color:var(--on-accent);}
+  .segb:focus-visible{outline:none;box-shadow:var(--ring);position:relative;z-index:1;}
   .select{display:inline-flex;align-items:center;gap:10px;height:40px;border:1px solid var(--border-strong);
     border-radius:var(--radius-sm);background:var(--surface);color:var(--tx-1);padding:0 14px;
     font:600 13px/1 var(--sans);cursor:pointer;}
   .select .chev{color:var(--tx-3);margin-left:6px;}
+  .select:focus-visible{outline:none;border-color:var(--sec);box-shadow:var(--ring);}
 
   /* selecao — radio, checkbox, chip removivel (bloco 3) */
   .radio{display:inline-flex;align-items:center;gap:9px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
@@ -297,9 +301,15 @@
   .cbox.dis .cmk{border-color:var(--border);background:var(--sec-tint);}
   .rmchip{display:inline-flex;align-items:center;gap:8px;background:var(--sec-tint);border:1px solid var(--border);
     border-radius:var(--radius-pill);padding:5px 8px 5px 12px;font:600 12px/1 var(--mono);color:var(--tx-1);}
+  .rmchip:focus-visible{outline:none;box-shadow:var(--ring);}
   .rmchip .rx{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
     background:var(--border);color:var(--tx-2);font:700 9px/1 var(--mono);letter-spacing:.04em;cursor:pointer;transition:var(--t-fast);}
   .rmchip .rx:hover{background:var(--err);color:var(--on-err);}
+  .rmchip.sub{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);}
+  .rmchip.ins{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);}
+  .rmchip.ren{background:var(--info-bg);border-color:var(--info-bd);color:var(--info);}
+  .rmchip.rem{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}
+  .rmchip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
 
   /* badges / progresso / toast */
   .badge{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:5px 12px;
@@ -346,11 +356,6 @@
 
   /* ====== MARCA / FAVICON ====== */
   .mwrap{max-width:1120px;margin:0 auto;padding:var(--sp-32);background:var(--brand-bg-dark);}
-  .logo{font-style:italic;font-weight:800;letter-spacing:-.03em;display:inline-flex;align-items:center;gap:.12em;}
-  .logo b{color:var(--brand-blue-lt);font-style:italic;}
-  .logo i{color:var(--brand-orange);font-style:italic;}
-  .speed{display:inline-flex;flex-direction:column;gap:.14em;margin-left:.18em;}
-  .speed span{height:.13em;border-radius:999px;background:linear-gradient(90deg,var(--brand-blue),var(--brand-blue-lt));display:block;}
   .logobox{border:1px solid #1d2735;border-radius:var(--radius-md);padding:40px;display:flex;
     align-items:center;justify-content:center;}
   .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
@@ -358,9 +363,6 @@
   .favrow{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;}
   .fav{background:#0A0E1A;border-radius:22%;display:flex;align-items:center;justify-content:center;
     color:#fff;font-style:italic;font-weight:800;}
-  .fav .fmark{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.22em;}
-  .fav .fmark span{height:.18em;border-radius:999px;display:block;
-    background:linear-gradient(90deg,var(--brand-blue),var(--brand-blue-lt));}
   .mcolors{display:flex;gap:16px;flex-wrap:wrap;}
   .mcolor{text-align:center;}
   .mcolor .ball{width:70px;height:70px;border-radius:50%;border:1px solid #1d2735;}
@@ -408,7 +410,7 @@
   .sbnav-demo.is-collapsed .sbnav{width:56px;}
   /* brand */
   .sbnav__brand{padding:10px 6px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;}
-  .sbnav__logo{font:700 13px/1 var(--mono);color:var(--accent);letter-spacing:.06em;flex:none;}
+  .sbnav__logo{flex:none;display:flex;align-items:center;}
   .sbnav__tag{font:600 11px/1 var(--sans);color:var(--tx-3);transition:opacity var(--t),visibility var(--t);}
   .sbnav-demo.is-collapsed .sbnav__tag{opacity:0;visibility:hidden;width:0;}
   /* lista */
@@ -485,9 +487,7 @@
   /* top bar do produto */
   .topbar{display:flex;align-items:center;gap:var(--sp-12);height:48px;
     background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:0 var(--sp-16);}
-  .tbrand{font:800 16px/1 var(--sans);font-style:italic;letter-spacing:-.02em;flex:none;}
-  .tbrand b{color:var(--brand-blue-lt);font-style:italic;}
-  .tbrand i{color:var(--brand-orange);}
+  .tbrand{font:800 16px/1 var(--sans);font-style:italic;letter-spacing:-.02em;flex:none;display:flex;align-items:center;}
   .tfile{font:600 13px/1 var(--sans);color:var(--tx-2);display:flex;align-items:center;flex:1;min-width:0;}
   .tfile .tsep{color:var(--border-strong);margin:0 6px;}
   .tactions{display:inline-flex;align-items:center;gap:var(--sp-8);margin-left:auto;flex:none;
@@ -504,6 +504,7 @@
   .tab:hover{color:var(--tx-1);background:var(--sec-tint);}
   .tab.on{color:var(--tx-1);border-bottom-color:var(--accent);}
   .tab.dis{color:var(--tx-3);cursor:not-allowed;}
+  .tab:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-sm);}
   .tabpanel{background:var(--surface-2);border:1px solid var(--border);border-top:0;
     border-radius:0 0 var(--radius-md) var(--radius-md);padding:var(--sp-16);}
   .phtext{font:600 13px/1.4 var(--sans);color:var(--tx-3);}
@@ -665,7 +666,8 @@
   .gcode{font:600 10px/1 var(--mono);color:var(--tx-3);letter-spacing:.04em;
     border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px 5px;}
   @media (max-width:900px){
-    .exphead,.exprow{grid-template-columns:24px minmax(180px,1fr) 120px 76px 84px;}
+    .exphead,.exprow{grid-template-columns:24px minmax(150px,1.2fr) 120px 70px 50px; gap:8px;}
+    .exphead .dt, .exprow .dt{display:none;}
     .stripdemo{grid-template-columns:1fr;}
     .editor-main{grid-template-columns:52px 1fr;}
   }
@@ -1093,14 +1095,14 @@
 
         <div class="foundlabel">Tabela estilo Explorer</div>
         <div class="explorer">
-          <div class="exphead"><span></span><span>Nome</span><span>Alterações</span><span>Modificado</span><span style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
+          <div class="exphead"><span></span><span>Nome</span><span>Alterações</span><span class="dt">Modificado</span><span class="sz" style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
           <div class="exprow">
             <span class="chk"></span>
             <span class="nm"><span class="mono">PROG_0008.NC</span></span>
             <span class="chips-col"><span class="chip-action sub">Substituir</span></span>
             <span class="dt">20/06/2026 09:41</span>
             <span class="sz">18.4 KB</span>
-            <span class="act"><button class="btn iconly" style="height:32px; width:32px">✎</button></span>
+            <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
@@ -1111,14 +1113,14 @@
             </span>
             <span class="dt">20/06/2026 09:48</span>
             <span class="sz">22.1 KB</span>
-            <span class="act"><button class="btn iconly" style="height:32px; width:32px">✎</button></span>
+            <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
           </div>
           <!-- EXEMPLO DE EXPANSÃO INLINE PADRONIZADO -->
           <div class="exprow-expand">
-            <span class="rmchip" style="background:var(--accent-bg); border-color:var(--accent-bd); color:var(--accent);">
+            <span class="rmchip sub">
               Substituir G54 ➔ G55 <span class="rx">✕</span>
             </span>
-            <span class="rmchip" style="background:var(--ok-bg); border-color:var(--ok-bd); color:var(--ok);">
+            <span class="rmchip ins">
               Inserir M08 <span class="rx">✕</span>
             </span>
           </div>
@@ -1128,7 +1130,7 @@
             <span class="chips-col"><span class="chip-action warn">Aviso G54</span></span>
             <span class="dt">20/06/2026 10:03</span>
             <span class="sz">17.9 KB</span>
-            <span class="act"><button class="btn iconly foc focusdemo" style="height:32px; width:32px">✎</button></span>
+            <span class="act"><button class="btn iconly sm foc focusdemo" title="Editar">✎</button></span>
           </div>
           <div class="exprow">
             <span class="chk on">✓</span>
@@ -1136,7 +1138,7 @@
             <span class="chips-col"><span class="chip-action rem">Remover</span></span>
             <span class="dt">20/06/2026 10:11</span>
             <span class="sz">9.7 KB</span>
-            <span class="act"><button class="btn iconly" style="height:32px; width:32px">✎</button></span>
+            <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
           </div>
         </div>
 
@@ -1222,10 +1224,10 @@
         <div class="modaldemo">
           <div class="underlay"></div>
           <div class="scrim"></div>
-          <div class="modal">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-h">
-              <span class="mh">Conferir alterações do lote</span>
-              <button class="btn iconly" title="Fechar"><span class="ic">FC</span></button>
+              <span class="mh" id="modal-title">Conferir alterações do lote</span>
+              <button class="btn iconly sm" title="Fechar"><span class="ic">FC</span></button>
             </div>
             <div class="modal-b">Shell visual para conferência, publicação, adicionar código e outros diálogos bloqueantes. O scrim pertence ao contexto do modal, não existe como demo isolada.</div>
             <div class="modal-f">

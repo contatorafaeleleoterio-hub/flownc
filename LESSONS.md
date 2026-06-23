@@ -1,5 +1,12 @@
 # Lessons — FlowNC
 
+## 2026-06-23 — Refinos de Responsividade, Acessibilidade (:focus-visible) e Estilos no Design System
+Nesta sessão de refinamento do Design System canônico (`design-system.html`), identificamos e corrigimos três problemas estruturais importantes de UI/UX:
+- **Grid responsivo no CSS Grid:** O media query para telas menores reduzia as colunas de 6 para 5, mas o HTML mantinha os 6 elementos. Isso causava a quebra do layout responsivo (jogando a coluna "Ação" para fora). A solução correta foi ocultar a coluna secundária "Modificado" (`.dt`) de forma limpa, garantindo que o grid permanecesse com as 5 colunas funcionais sem quebras.
+- **Acessibilidade nativa de foco (:focus-visible):** Vários componentes interativos (como abas `.tab`, botões segmentados `.segb` e `.select`) não possuíam indicador de foco visível nativo pelo teclado (outline/ring), dependendo apenas de classes estáticas. A criação de regras globais de `:focus-visible` no CSS resolveu a acessibilidade visual de teclado de forma robusta e automática para o app.
+- **Classes semânticas contra estilo inline:** A presença de atributos `style="..."` inline (para chips `.rmchip` e botões de tamanho customizado na tabela) violava a diretriz de design system. A criação de classes específicas de cores de status para `.rmchip` e do utilitário compacto `.btn.iconly.sm` limpou o HTML mantendo o código semântico e baseado 100% em tokens.
+- **Acessibilidade WAI-ARIA no Modal:** Elementos estáticos de diálogo devem carregar marcações como `role="dialog"` e `aria-modal="true"` para garantir a acessibilidade de leitores de tela.
+
 ## 2026-06-23 (sessão revisão doc canônico) — Doc de produto não prescreve telas/design; absorver, não duplicar; commitar só os paths da tarefa
 Revisão de um "documento canônico" externo (em Downloads) trouxe 3 aprendizados:
 - **Separar produto de design:** docs canônicos de produto/spec **não devem afirmar como devem ser as telas, quantas telas ou layout** — isso vive só no design system (`design-system.html`) + change `nova-proposta-painel`. Removidas "4 telas fixas/rail/colunas" do `PRD.md`, "barra lateral" do princípio "Lugares, não modos" em `CONTEXTO-FLOWNC.md`, e a citação a `painel_final_aprovado.html` como "contrato" em `ARQUITETURA.md`.

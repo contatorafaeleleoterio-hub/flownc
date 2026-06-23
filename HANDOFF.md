@@ -1,17 +1,14 @@
-# Handoff — FlowNC — 2026-06-23
+# Handoff — FlowNC — 2026-06-23 (Sessão de Refino de Design System)
 
-> ★ PRIORIDADE PRÓXIMA SESSÃO: Construir o mockup do painel de lote final aprovado em `mockups/FlowNC_painel_final_aprovado.html`. Usar o canônico descritivo `docs/_canonico/PAINEL-LOTE-WSD-v2.md`. O Design System `docs/_canonico/design-system.html` está pronto (colunas, chips, realce de sintaxe).
+> ★ PRIORIDADE PRÓXIMA SESSÃO: Construir o mockup do painel de lote final aprovado em `mockups/FlowNC_painel_final_aprovado.html`. Usar o canônico descritivo atualizado `docs/_canonico/PAINEL-LOTE-WSD-v2.md` e o Design System com foco aprimorado, fontes corrigidas e novas classes utilitárias semânticas.
 
-Status: revisão + absorção de documento canônico externo; prescrições de telas/design removidas dos canônicos.
+Status: Design System refinado, bugs de responsividade do grid e caminhos de fontes corrigidos, marcas CSS legadas expurgadas e acessibilidade por teclado (:focus-visible) estabelecida nativamente.
 
 Feito nesta sessão:
-- Revisei o doc externo `C:\Users\USUARIO\Downloads\FLOWNC_DOCUMENTO_CANONICO.md`; corrigi conflitos com o decidido (backup→atômica+dupla SHA-256; stack Electron/React→Python/PySide6; "Biblioteca ISO"→"de Consulta").
-- **Absorvi (opção b)** as peças de alto valor nos docs do repo: contrato de domínio CNC + estados + edge cases + rastreabilidade → `ARQUITETURA.md`; não-objetivos/personas/riscos/métricas → `PRD.md`; ponteiros de índice → `CONTEXTO-FLOWNC.md`. Sem criar 2ª "fonte da verdade".
-- **Removi prescrições de telas/quantidade/layout** dos canônicos (PRD "Dinâmica de UI"; "barra lateral" no princípio do CONTEXTO; `painel_final_aprovado.html` como "contrato" no ARQUITETURA). Interface = decidida só no design.
-- Doc de Downloads virou **espelho** (v2.3.0): stack real, status por RF, sem prescrição de telas; CONTEXTO/ARQUITETURA/PRD prevalecem.
+- **Correção de Fontes e Marca:** Fontes locais configuradas com caminhos físicos corretos (`../../flownc/assets/fonts/`). CSS legado de marca em HTML/CSS removido para focar na logo em imagem oficial.
+- **Acessibilidade (:focus-visible):** Adicionado suporte nativo a foco de teclado em botões, abas, selects e inputs. Inseridas marcações WAI-ARIA no modal.
+- **Responsividade e Limpeza:** Ocultada a coluna Modificado (`.dt`) na tabela Explorer para telas menores de 900px, resolvendo quebra de grid. Substituídos estilos inline de chips e botões por novas classes semânticas (`.rmchip` e `.btn.iconly.sm`).
+- **Sincronização:** Atualizados os contratos canônicos `MAPA-ELEMENTOS.md` (v2.1.2) e `DESIGN-SYSTEM.md` (v1.2.2).
 
-Onde parou: commit `7016ebc` (3 docs canônicos, sem push); LESSONS atualizado.
-Próximo passo: a prioridade ★ (mockup do painel) OU decidir o pivô de mockups/fontes ainda pendente no working tree.
-Blockers: decisão do Mestre sobre o pivô (não técnico).
-Arquivos tocados: `docs/_canonico/{PRD,CONTEXTO-FLOWNC,ARQUITETURA}.md`, `LESSONS.md`, `HANDOFF.md` + espelho em Downloads (fora do repo).
+Próximo passo: Propor e construir o mockup HTML/CSS de alta fidelidade em `mockups/FlowNC_painel_final_aprovado.html`.
 Retomar com: "continuar"

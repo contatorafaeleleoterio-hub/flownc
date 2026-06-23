@@ -1,6 +1,6 @@
 # MAPA DE ELEMENTOS — FlowNC
 
-**Versão: 2.1.1** · Atualizado: 2026-06-20
+**Versão: 2.1.2** · Atualizado: 2026-06-23
 > **Fonte única da verdade = `docs/_canonico/design-system.html`.** Este mapa é o espelho do HTML: a Parte 1 lista, na ordem em que aparecem no contrato, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar.
 >
 > Regra: o HTML só muda quando o contrato realmente precisa mudar. Os docs seguem o HTML, nunca o contrário.
@@ -43,13 +43,14 @@ Ordem = a mesma do `design-system.html`.
 ### 7B. Botões — variantes adicionais
 ✅ `.btn.danger-text` — perigo leve.
 ✅ `.btn.iconly` — botão-ícone.
+✅ `.btn.iconly.sm` — botão-ícone compacto (32px, usado em tabelas).
 ✅ `.btn.tgl` — botão alternável.
 ✅ `.split` — ação + caret.
 ✅ `.fab` — botão circular flutuante.
 ✅ `.cta.two` — CTA em 2 linhas.
 
-### 8. Menu (rail) — `.rail` / `.navitem`
-✅ Trilho simples com `.grp`, `.navitem`, estado `.active`, estado `.soon` e rodapé `.railfoot`.
+### 8. Gaveta retrátil canônica — `.sbnav` / `.sbnav-demo`
+✅ Gaveta interativa retrátil colapsável com `.sbnav__brand` (logo em imagem e `.sbnav__tag`), lista `.sbnav__list` (com separador `.sbnav__sep`, cabeçalhos `.sbnav__grp` e itens `.sbnav__item` que mudam de estado via classes `.active`, `.soon` e submenu `.sbnav__sub`), e rodapé `.sbnav__foot` (com avatar `.sbnav__avatar` e dados de perfil `.sbnav__finfo`).
 
 ### 9. Indicadores — `.tile`
 ✅ Cartão-indicador com `.lbl` + `.val`.
@@ -75,11 +76,11 @@ Ordem = a mesma do `design-system.html`.
 ### 13B. Seleção — `.radio`, `.cbox`, `.rmchip`
 ✅ Radio com estados repouso, `.on`, hover, `.foc`, `.dis`.
 ✅ Checkbox com estados repouso, `.on`, `.foc`, `.dis`.
-✅ Chip removível `.rmchip` com ação `.rx`.
+✅ Chip removível `.rmchip` com ação `.rx` e variantes de cores semânticas (`.rmchip.sub`, `.rmchip.ins`, `.rmchip.ren`, `.rmchip.rem`, `.rmchip.warn`).
 
-### 13C. Navegação — `.drw`, `.topbar`, `.tabs`, `.ctx`
-✅ `.drw` — gaveta aberta e fechada, com `.drw-item`, `.drw-grp`, `.dlbl`, `.drw-foot`; ícones antigos foram substituídos por siglas nomeadas (`LT`, `ED`, `CD`, `HS`, `CF`, `CV`).
-✅ `.topbar` — marca `.tbrand`, caminho `.tfile` e ações `.tactions`; ações usam rótulos funcionais nomeados (`CF`, `FC`).
+### 13C. Navegação — `.sbnav-demo`, `.topbar`, `.tabs`, `.ctx`
+✅ `.sbnav-demo` / `.sbnav` — gaveta interativa retrátil colapsável demonstrada em contexto funcional (ver item 8).
+✅ `.topbar` — marca `.tbrand` (logo em imagem), caminho `.tfile` e ações `.tactions`; ações usam rótulos funcionais nomeados (`CF`, `FC`).
 ✅ `.tabs` + `.tab` — abas com sublinhado, ativa `.on` e desabilitada `.dis`.
 ✅ `.ctx` + `.ctx-item` — menu de contexto com destrutivo `.danger`, desabilitado `.dis` e separador `.ctx-sep`; ícones antigos foram substituídos por siglas nomeadas (`ED`, `DP`, `UP`, `SV`, `EX`).
 
