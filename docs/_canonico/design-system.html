@@ -637,6 +637,14 @@
   .eline{display:block;padding:0 8px;border-radius:var(--radius-sm);}
   .eline.hit{background:rgba(232,93,4,.12);}
   .eline.current{background:rgba(46,107,230,.16);box-shadow:inset 2px 0 0 var(--accent);}
+  
+  /* Realce de sintaxe (Syntax Highlighting) para G-code */
+  .nc-g { color: var(--info); font-weight: 600; }        /* G (Preparatórios) - Azul */
+  .nc-m { color: var(--accent); font-weight: 600; }      /* M (Auxiliares) - Laranja */
+  .nc-coord { color: var(--ok); }                        /* Coordenadas (X, Y, Z, A, B, C) - Verde */
+  .nc-param { color: var(--warn); }                      /* Parâmetros (F, S, T, D, H) - Dourado/Âmbar */
+  .nc-comment { color: var(--tx-3); font-style: italic; } /* Comentários - Cinza */
+
   .stripdemo{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start;}
   .strip{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:10px;}
   .striprow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:var(--tx-2);cursor:pointer;transition:var(--t-fast);}
@@ -1280,12 +1288,12 @@
             <div class="editor-main">
               <div class="gutter">101<br>102<br>103<br>104<br>105<br>106</div>
               <div class="ecode">
-                <span class="eline">N101 G54 G90 G17</span>
-                <span class="eline hit">N102 T01 M06</span>
-                <span class="eline current">N103 M08 S2500</span>
-                <span class="eline">N104 G00 X0 Y0</span>
-                <span class="eline hit">N105 M08</span>
-                <span class="eline">N106 M30</span>
+                <span class="eline">N101 <span class="nc-g">G54</span> <span class="nc-g">G90</span> <span class="nc-g">G17</span></span>
+                <span class="eline hit">N102 <span class="nc-param">T01</span> <span class="nc-m">M06</span> <span class="nc-comment">(TROCA DE FERRAMENTA)</span></span>
+                <span class="eline current">N103 <span class="nc-m">M08</span> <span class="nc-param">S2500</span></span>
+                <span class="eline">N104 <span class="nc-g">G00</span> <span class="nc-coord">X0</span> <span class="nc-coord">Y0</span></span>
+                <span class="eline hit">N105 <span class="nc-m">M08</span></span>
+                <span class="eline">N106 <span class="nc-m">M30</span></span>
               </div>
             </div>
           </div>

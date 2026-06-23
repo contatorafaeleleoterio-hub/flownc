@@ -4,6 +4,7 @@
 Ao preparar o mockup final, identificamos inconsistências estruturais no Design System (`design-system.html`) e no WSD v2.0 que foram corrigidas antes de codificar:
 - **Logo oficial na navegação:** A marca estilizada em texto na gaveta lateral `.sbnav` foi substituída pelo ativo de imagem oficial (`logo_flownc.png`), conforme a regra estrita de que toda aplicação de marca deriva pixel-a-pixel do ativo original.
 - **Tabela Explorer de 6 colunas:** O grid da listagem Explorer foi expandido para 6 colunas para incluir a coluna "Alterações" com os chips de lote compactos (`.chip-action`), garantindo que o design system possua todos os componentes necessários do painel antes da sua implementação de fidelidade no mockup.
+- **Mapeamento lógico de cores (Syntax Highlighting):** Em vez de injetar cores hexadecimais avulsas para colorir a sintaxe G-code, a melhor prática é mapear as famílias CNC (G, M, Coordenadas, Parâmetros) para os tokens semânticos adaptativos existentes (`var(--info)`, `var(--accent)`, `var(--ok)`, `var(--warn)`). Isso preserva a harmonia do Design System e garante suporte nativo a múltiplos temas (claro/escuro).
 - **Cuidado com caminhos relativos em subdiretórios:** Ao editar os arquivos de planejamento/artefatos, atentar para o caminho absoluto de `task.md` e `implementation_plan.md` no sandbox (`.gemini`) para evitar erros de escrita e leitura de arquivo inexistente.
 
 ## 2026-06-21 (sessão 5b) — Faxina de assets: conferir quem ainda referencia antes de apagar

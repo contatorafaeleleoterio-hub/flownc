@@ -203,7 +203,7 @@ O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-propost
 
 ## 13. Decisões de produto (firmes — independem do desenho)
 - **Renomear programa:** muda o **nome do arquivo no disco** (extensão preservada; conteúdo intocado); 1 por vez; prefixo + nº que **incrementa sozinho**; nomes repetidos **bloqueiam** a publicação.
-- **Editor:** manter a vigia de alteração externa (avisar quando o arquivo muda fora do app + recarregar).
+- **Editor:** manter a vigia de alteração externa (avisar quando o arquivo muda fora do app + recarregar); implementar **realce de sintaxe (Syntax Highlighting)** de G-code por famílias de código baseadas nas cores semânticas do design system para facilitar a leitura operacional.
 - **Verificação = capacidade dedicada:** varrer os programas marcados conferindo se códigos saíram/não existem (relatório código × programa); reusa o motor do core.
 - **Salvar edição = reutilizável + multi-tipo:** blocos/renomear viram itens reutilizáveis e a configuração salva serializa troca + bloco + renomear.
 - **Design-primeiro:** toda mudança de interface nasce **no design** (design system / proposta de design) **antes** de ir ao app.
