@@ -525,7 +525,7 @@
   /* ====== B5 · LISTAS, CARTOES, FEEDBACK, EDITOR, ICONES ====== */
   .focusdemo{box-shadow:var(--ring);}
   .explorer{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);}
-  .exphead,.exprow{display:grid;grid-template-columns:24px minmax(280px,1fr) 144px 88px 92px;gap:12px;align-items:center;padding:12px 14px;}
+  .exphead,.exprow{display:grid;grid-template-columns:24px minmax(200px,1.5fr) 160px 130px 70px 60px;gap:12px;align-items:center;padding:12px 14px;}
   .exphead{background:var(--surface-2);border-bottom:1px solid var(--border);font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);}
   .exprow{border-bottom:1px solid var(--border);font:600 13px/1 var(--sans);color:var(--tx-1);transition:var(--t-fast);}
   .exprow:last-child{border-bottom:0;}
@@ -537,6 +537,41 @@
   .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);}
   .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;}
   .exprow .act{justify-self:end;}
+  
+  /* Chips compactos de ação para o loteamento */
+  .chip-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: 3px var(--sp-8);
+    border-radius: var(--radius-sm);
+    font: 600 11px/1 var(--sans);
+    border: 1px solid transparent;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .chip-action.sub { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); }
+  .chip-action.ins { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
+  .chip-action.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
+  .chip-action.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
+  .chip-action.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
+
+  /* Detalhe inline expansível para linhas do explorer */
+  .exprow-expand {
+    grid-column: 1 / -1;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-12) var(--sp-16) var(--sp-12) 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+    align-items: center;
+    animation: expSlideDown var(--t) ease-out;
+  }
+  @keyframes expSlideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;box-shadow:var(--shadow);}
   .card.editing{border-color:var(--accent-bd);background:var(--accent-bg);}
@@ -890,7 +925,7 @@
 
           <aside class="sbnav" role="navigation" aria-label="Navegação principal">
             <div class="sbnav__brand">
-              <span class="sbnav__logo">FlowNC</span>
+              <span class="sbnav__logo"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:18px;width:auto;display:block"></span>
               <span class="sbnav__tag">v1.0</span>
             </div>
 
@@ -1050,34 +1085,50 @@
 
         <div class="foundlabel">Tabela estilo Explorer</div>
         <div class="explorer">
-          <div class="exphead"><span></span><span>Nome</span><span>Modificado</span><span style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
+          <div class="exphead"><span></span><span>Nome</span><span>Alterações</span><span>Modificado</span><span style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
           <div class="exprow">
             <span class="chk"></span>
             <span class="nm"><span class="mono">PROG_0008.NC</span></span>
+            <span class="chips-col"><span class="chip-action sub">Substituir</span></span>
             <span class="dt">20/06/2026 09:41</span>
             <span class="sz">18.4 KB</span>
-            <span class="act"><button class="btn ghost">Editar</button></span>
+            <span class="act"><button class="btn iconly" style="height:32px; width:32px">✎</button></span>
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
             <span class="nm"><span class="mono">PROG_0012.NC</span></span>
+            <span class="chips-col">
+              <span class="chip-action sub">Substituir</span>
+              <span class="chip-action ins">Inserir</span>
+            </span>
             <span class="dt">20/06/2026 09:48</span>
             <span class="sz">22.1 KB</span>
-            <span class="act"><button class="btn ghost">Editar</button></span>
+            <span class="act"><button class="btn iconly" style="height:32px; width:32px">✎</button></span>
+          </div>
+          <!-- EXEMPLO DE EXPANSÃO INLINE PADRONIZADO -->
+          <div class="exprow-expand">
+            <span class="rmchip" style="background:var(--accent-bg); border-color:var(--accent-bd); color:var(--accent);">
+              Substituir G54 ➔ G55 <span class="rx">✕</span>
+            </span>
+            <span class="rmchip" style="background:var(--ok-bg); border-color:var(--ok-bd); color:var(--ok);">
+              Inserir M08 <span class="rx">✕</span>
+            </span>
           </div>
           <div class="exprow foc">
             <span class="chk"></span>
             <span class="nm"><span class="mono">PROG_0042.NC</span></span>
+            <span class="chips-col"><span class="chip-action warn">Aviso G54</span></span>
             <span class="dt">20/06/2026 10:03</span>
             <span class="sz">17.9 KB</span>
-            <span class="act"><button class="btn ghost focusdemo">Editar</button></span>
+            <span class="act"><button class="btn iconly foc focusdemo" style="height:32px; width:32px">✎</button></span>
           </div>
           <div class="exprow">
             <span class="chk on">✓</span>
             <span class="nm"><span class="mono">PROG_0110.NC</span></span>
+            <span class="chips-col"><span class="chip-action rem">Remover</span></span>
             <span class="dt">20/06/2026 10:11</span>
             <span class="sz">9.7 KB</span>
-            <span class="act"><button class="btn ghost">Editar</button></span>
+            <span class="act"><button class="btn iconly" style="height:32px; width:32px">✎</button></span>
           </div>
         </div>
 

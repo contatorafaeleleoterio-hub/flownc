@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-06-23 — Alinhamento e Sincronia Estrita no Design System antes do Mockup
+Ao preparar o mockup final, identificamos inconsistências estruturais no Design System (`design-system.html`) e no WSD v2.0 que foram corrigidas antes de codificar:
+- **Logo oficial na navegação:** A marca estilizada em texto na gaveta lateral `.sbnav` foi substituída pelo ativo de imagem oficial (`logo_flownc.png`), conforme a regra estrita de que toda aplicação de marca deriva pixel-a-pixel do ativo original.
+- **Tabela Explorer de 6 colunas:** O grid da listagem Explorer foi expandido para 6 colunas para incluir a coluna "Alterações" com os chips de lote compactos (`.chip-action`), garantindo que o design system possua todos os componentes necessários do painel antes da sua implementação de fidelidade no mockup.
+- **Cuidado com caminhos relativos em subdiretórios:** Ao editar os arquivos de planejamento/artefatos, atentar para o caminho absoluto de `task.md` e `implementation_plan.md` no sandbox (`.gemini`) para evitar erros de escrita e leitura de arquivo inexistente.
+
 ## 2026-06-21 (sessão 5b) — Faxina de assets: conferir quem ainda referencia antes de apagar
 Num pivô de mockup, o working tree tinha as 6 fontes `mockups/assets/fonts/*.ttf` **apagadas** — mas o mockup **novo** (`painel_nova_proposta.html`) usa 5 delas via `@font-face` → commitar assim quebraria o "offline" (cai pra fonte do sistema). E o `painel_final_aprovado.html` apagado seguia citado como "contrato visual" em `CLAUDE.md`/`AGENTS.md`/`ARQUITETURA.md`/`DECISOES.md`/`PRD.md`.
 - **Regra prática:** antes de deletar asset compartilhado (fonte, imagem) ou mockup, rodar `grep` por quem ainda o referencia (inclusive o artefato NOVO que está entrando). Deleção sem essa varredura = link morto + render quebrado.

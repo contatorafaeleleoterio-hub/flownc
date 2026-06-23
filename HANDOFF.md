@@ -1,17 +1,15 @@
 # Handoff — FlowNC — 2026-06-23
 
-> ★ PRIORIDADE PRÓXIMA SESSÃO: construir o mockup do novo painel (WSD v2.0). **Canônico descritivo (espelho do mockup, ler primeiro): `docs/_canonico/PAINEL-LOTE-WSD-v2.md`** (12 decisões + guia de interações + design system). Operacional: `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md`. Ponteiro também em `CONTEXTO-FLOWNC.md`. Próximo: `/opsx:propose` + construir o mockup HTML (gate MOCKUP PRIMEIRO). Foco = o programa, não a alteração; edições viram chips na linha. **Regra: mockup e canônico são espelhos — alterou um, atualiza o outro.**
+> ★ PRIORIDADE PRÓXIMA SESSÃO: Construir o mockup do painel de lote final aprovado em `mockups/FlowNC_painel_final_aprovado.html`. Usar o canônico descritivo atualizado `docs/_canonico/PAINEL-LOTE-WSD-v2.md`. O Design System `docs/_canonico/design-system.html` está pronto e atualizado com as novas colunas e chips.
 
-Status: direção do painel principal (WSD v2.0) refinada e aprovada; documentação canônica criada e alinhada. Pronto para construir o mockup na próxima sessão.
+Status: Alinhamento, correções de marca e expansão inline aplicadas ao Design System e aos documentos canônicos.
 
-Feito nesta sessão (refino do painel WSD v2.0):
-- **Sessão de refino** pergunta-a-pergunta (zona por zona) sobre `~/Downloads/FlowNC_claude_Lote_v2.md` → **12 decisões fechadas** (chips ícone+palavra, seleção por checkbox, fila importada manual, edições pending até Executar, painel direito = G-code estado atual, abas segmented, Executar = confirma→grava→relatório, Verificação = tela própria, menu do DS, animações sutis, conflito = ícone âmbar).
-- **Doc canônico criado:** `docs/_canonico/PAINEL-LOTE-WSD-v2.md` — descritivo/explicativo, espelho do mockup, com guia de interações + design system + regra de manutenção (mockup↔doc são espelhos).
-- **Doc operacional:** `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md` (derivado, aponta para o canônico).
-- **Alinhamento:** ponteiros em `CONTEXTO-FLOWNC.md` (§12) e `_canonico/LEIA-ME.md`.
+Feito nesta sessão:
+- **Mapeamento e Revisão:** Analisadas as decisões do painel Lote (WSD v2.0) e sua conformidade visual com o Design System.
+- **Implementação do Componente Expansivo:** Criada a classe `.exprow-expand` e adicionado o HTML demonstrativo na tabela Explorer.
+- **Refinamento do DS:** Inserido o logo oficial transparente na gaveta `.sbnav`, criados os chips compactos de lote `.chip-action` e adaptada a tabela Explorer para 6 colunas de forma a comportar "Alterações".
+- **Atualização Canônica:** Ajustados `PAINEL-LOTE-WSD-v2.md` (decisão 2), `CONTEXTO-FLOWNC.md` (§12), `MEMORY.md` e registradas as lições aprendidas em `LESSONS.md`.
 
-Onde parou: documentação pronta e commitada; mockup ainda NÃO construído.
-Próximo passo: `/opsx:propose` usando `PAINEL-LOTE-WSD-v2.md` como entrada + construir o mockup HTML pelo design system (gate MOCKUP PRIMEIRO, revisão zona por zona).
-Blockers: nenhum. (Pendências antigas paradas: plano `PLANO-CATALOGO-DESIGN-SYSTEM.md` aguardando "pode seguir"; pivô de mockup do handoff anterior não commitado.)
-Arquivos tocados: `docs/_canonico/PAINEL-LOTE-WSD-v2.md` (novo), `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md` (novo), `docs/_canonico/CONTEXTO-FLOWNC.md`, `docs/_canonico/LEIA-ME.md`, `HANDOFF.md`.
+Onde parou: DS e documentação alinhados e consolidados. Mockup de lote final interativo ainda não criado.
+Próximo passo: Propor e construir o mockup HTML/CSS de alta fidelidade em `mockups/FlowNC_painel_final_aprovado.html`.
 Retomar com: "continuar"
