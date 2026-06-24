@@ -10,7 +10,15 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import (
+    QEasingCurve,
+    QEvent,
+    QPropertyAnimation,
+    QRect,
+    Qt,
+    QTimer,
+    Signal,
+)
 
 from PySide6.QtWidgets import (
     QFrame,
@@ -22,6 +30,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSizePolicy,
+    QStackedWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -29,6 +38,7 @@ from PySide6.QtWidgets import (
 from core import config_store
 from ui import theme
 from ui.icons import icon_pixmap
+from ui.editor_panel import EditorPanel
 from ui.components.compositor_v4 import CompositorV4, Edicao
 from ui.components.program_list_v4 import ProgramListV4
 from ui.components import ActionButton
@@ -54,10 +64,10 @@ class _CtaButton(QFrame):
         self.setObjectName("CtaConf")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setMinimumHeight(64)
+        self.setMinimumHeight(56)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(16, 10, 16, 10)
-        lay.setSpacing(4)
+        lay.setContentsMargins(16, 6, 16, 6)
+        lay.setSpacing(2)
         lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.big = QLabel(titulo)
         self.big.setObjectName("CtaBig")
@@ -327,42 +337,43 @@ class LoteScreen(QWidget):
         self._expandido_idx: int | None = None  # cartão com acordeão aberto
         self._editing_idx: int | None = None  # cartão sob edição ativa
 
-        lay = QHBoxLayout(self)
-        lay.setContentsMargins(16, 16, 16, 16)
-        lay.setSpacing(16)
+        # Layout raiz — conteúdo centralizado, largura máx ~1240px (zonas WSD v2.0).
+        outer = QHBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+        outer.addStretch(1)
 
-        # Coluna esquerda — Programas
-        self.program_list = ProgramListV4()
-        self.program_list.abrir_arquivo.connect(self.abrir_arquivo.emit)
-        self.program_list.selecao_alterada.connect(self._on_selecao_alterada)
-        self.program_list.programas_alterados.connect(self._on_selecao_alterada)
-        # Programas é praticamente estático (só seleção): fica um pouco menor. O
-        # painel direito (edição/conferência/ações) recebe a prioridade de largura.
-        # Expanding nos dois é o que faz o `stretch` valer — sem isso o sizeHint
-        # da tabela de programas dominaria e os painéis ficariam quase iguais.
-        self.program_list.setSizePolicy(
-            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        lay.addWidget(self.program_list, stretch=2)
+        content = QWidget()
+        content.setObjectName("LoteContent")
+        content.setMaximumWidth(theme.DIM_CONTENT_MAX)
+        content.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        col = QVBoxLayout(content)
+        col.setContentsMargins(theme.SP_24, theme.SP_16, theme.SP_24, theme.SP_16)
+        col.setSpacing(theme.SP_12)
+        col.addWidget(self._build_editor_zone())       # zona 1: Editor de Lote (topo)
+        col.addWidget(self._build_work_zone(), stretch=1)  # zona 2: Área de Trabalho
+        col.addWidget(self._build_footer_zone())       # zona 3: rodapé de resumo
 
-        # Coluna direita — Editar Lote (área de interação principal, ganha ~60%)
-        painel_dir = self._build_right()
-        painel_dir.setSizePolicy(
-            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        lay.addWidget(painel_dir, stretch=3)
+        outer.addWidget(content, stretch=20)
+        outer.addStretch(1)
+
+        # Painel direito deslizante (esqueleto) — overlay sobre a tela.
+        self._build_slide_panel()
+        self._update_work_count()
         self._render_lote()
 
-    # ============ construção (painel direito) ============
-    def _build_right(self) -> QWidget:
-        painel = QFrame()
-        painel.setObjectName("LotePanelRight")
-        painel.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        rlay = QVBoxLayout(painel)
-        rlay.setContentsMargins(16, 16, 16, 16)
-        rlay.setSpacing(12)
+    # ============ construção (zonas WSD v2.0) ============
+    def _build_editor_zone(self) -> QWidget:
+        zona = QFrame()
+        zona.setObjectName("LoteEditorZone")
+        zona.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        rlay = QVBoxLayout(zona)
+        rlay.setContentsMargins(theme.SP_16, theme.SP_16, theme.SP_16, theme.SP_16)
+        rlay.setSpacing(theme.SP_12)
 
-        # Cabeçalho: título + chip de estado
+        # Cabeçalho: título + chip de estado + abrir/salvar configuração
         phead = QHBoxLayout()
-        phead.setSpacing(12)
+        phead.setSpacing(theme.SP_12)
         titulo = QLabel("Editar Lote")
         titulo.setObjectName("PTitle")
         phead.addWidget(titulo)
@@ -385,7 +396,7 @@ class LoteScreen(QWidget):
         phead.addWidget(self._btn_salvar)
         rlay.addLayout(phead)
 
-        # Banner de edição
+        # Banner de edição ativa
         self.edit_banner = QFrame()
         self.edit_banner.setObjectName("CompEditBanner")
         self.edit_banner.setVisible(False)
@@ -402,43 +413,213 @@ class LoteScreen(QWidget):
         eb_lay.addWidget(self.btn_cancel_edit)
         rlay.addWidget(self.edit_banner)
 
-        # Compositor com abas
+        # Compositor com abas (monta a edição ativa)
         self.compositor = CompositorV4()
         self.compositor.adicionar.connect(self._on_adicionar)
         rlay.addWidget(self.compositor)
+        return zona
 
-        # Lista de edições (cartões) + estado vazio
+    def _build_work_zone(self) -> QWidget:
+        zona = QFrame()
+        zona.setObjectName("LoteWorkZone")
+        zona.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        wlay = QVBoxLayout(zona)
+        wlay.setContentsMargins(0, 0, 0, 0)
+        wlay.setSpacing(0)
+
+        # Toolbar do cartão: contador de programas + ação auxiliar.
+        tb = QFrame()
+        tb.setObjectName("LoteWorkToolbar")
+        tb.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        tlay = QHBoxLayout(tb)
+        tlay.setContentsMargins(theme.SP_16, theme.SP_12, theme.SP_16, theme.SP_12)
+        tlay.setSpacing(theme.SP_12)
+        self._work_count = QLabel("0 programas na área de trabalho")
+        self._work_count.setObjectName("WorkCount")
+        tlay.addWidget(self._work_count)
+        tlay.addStretch(1)
+        self._btn_addprog = QPushButton("+ Adicionar programas")
+        self._btn_addprog.setObjectName("BtnAddProg")
+        self._btn_addprog.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_addprog.setToolTip("Importar programas da pasta para a área de trabalho")
+        self._btn_addprog.clicked.connect(self.open_slide_import)
+        tlay.addWidget(self._btn_addprog)
+        self._btn_aplicar = QPushButton("Aplicar aos marcados")
+        self._btn_aplicar.setObjectName("GhostBtnV4")
+        self._btn_aplicar.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_aplicar.clicked.connect(self._on_aplicar_marcados)
+        tlay.addWidget(self._btn_aplicar)
+        wlay.addWidget(tb)
+
+        # Programas (área de trabalho — linha por programa).
+        self.program_list = ProgramListV4()
+        # Lápis na linha = Editar rápido no painel deslizante (Editor completo = menu).
+        self.program_list.abrir_arquivo.connect(self.open_slide_editor)
+        self.program_list.selecao_alterada.connect(self._on_selecao_alterada)
+        self.program_list.programas_alterados.connect(self._on_selecao_alterada)
+        self.program_list.programas_alterados.connect(self._update_work_count)
+        self.program_list.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        wlay.addWidget(self.program_list, stretch=2)
+
+        # Lote de edições (cartões) — transitório; vira chips por linha na Seção 4.
         self._scroll = QScrollArea()
         self._scroll.setWidgetResizable(True)
         self._scroll.setFrameShape(QFrame.Shape.NoFrame)
         host = QWidget()
         self._lista_lay = QVBoxLayout(host)
-        self._lista_lay.setContentsMargins(0, 0, 0, 0)
+        self._lista_lay.setContentsMargins(theme.SP_8, theme.SP_8, theme.SP_8, theme.SP_8)
         self._lista_lay.setSpacing(8)
         self._lista_lay.addStretch(1)
         self._scroll.setWidget(host)
-        rlay.addWidget(self._scroll, stretch=1)
+        wlay.addWidget(self._scroll, stretch=1)
 
         self._empty = self._build_empty()
-        rlay.addWidget(self._empty, stretch=1)
+        wlay.addWidget(self._empty, stretch=1)
+        return zona
 
-        # Rodapé: "Aplicar aos marcados" + facts + CTA
-        self._btn_aplicar = QPushButton("Aplicar aos marcados")
-        self._btn_aplicar.setObjectName("GhostBtnV4")
-        self._btn_aplicar.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_aplicar.clicked.connect(self._on_aplicar_marcados)
-        rlay.addWidget(self._btn_aplicar)
-
+    def _build_footer_zone(self) -> QWidget:
+        zona = QFrame()
+        zona.setObjectName("LoteFooter")
+        zona.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        zona.setFixedHeight(theme.DIM_BOTTOM)
+        flay = QHBoxLayout(zona)
+        flay.setContentsMargins(theme.SP_24, theme.SP_8, theme.SP_16, theme.SP_8)
+        flay.setSpacing(theme.SP_16)
         self._facts = QLabel()
         self._facts.setObjectName("LoteFacts")
-        rlay.addWidget(self._facts)
-
+        flay.addWidget(self._facts)
+        flay.addStretch(1)
+        self._btn_verif = QPushButton("Abrir no Verificador")
+        self._btn_verif.setObjectName("BtnVerif")
+        self._btn_verif.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_verif.setToolTip("Verificação dedicada (tela própria — em breve)")
+        self._btn_verif.setEnabled(False)
+        flay.addWidget(self._btn_verif)
+        # Divisor: separa o risco do Verificador (não grava) do Executar (grava).
+        div = QLabel()
+        div.setObjectName("FooterDivider")
+        div.setFixedSize(1, 32)
+        flay.addWidget(div)
         self._cta = _CtaButton(
-            "CONFERIR LOTE →",
-            "varre os programas e mostra os números reais — nada é gravado")
+            "EXECUTAR →",
+            "confirma o lote, grava os programas e mostra o relatório")
         self._cta.clicado.connect(self.conferir_solicitado.emit)
-        rlay.addWidget(self._cta)
-        return painel
+        flay.addWidget(self._cta)
+        return zona
+
+    def _build_slide_panel(self) -> None:
+        """Painel direito deslizante: dois modos (Editar G-code · Importar pasta)."""
+        self._scrim = QWidget(self)
+        self._scrim.setObjectName("LoteScrim")
+        self._scrim.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self._scrim.installEventFilter(self)
+        self._scrim.hide()
+
+        self._slide = QFrame(self)
+        self._slide.setObjectName("LoteSlide")
+        self._slide.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        slay = QVBoxLayout(self._slide)
+        slay.setContentsMargins(0, 0, 0, 0)
+        slay.setSpacing(0)
+
+        self._slide_stack = QStackedWidget()
+        # Modo 0 — Editar G-code (motor compartilhado; tem cabeçalho/Salvar próprios).
+        self._slide_editor = EditorPanel(library=[])
+        self._slide_editor.closeRequested.connect(self.close_slide)
+        self._slide_stack.addWidget(self._slide_editor)
+        # Modo 1 — Importar pasta (placeholder; usa o seletor nativo por ora).
+        imp = QWidget()
+        imp_lay = QVBoxLayout(imp)
+        imp_lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        imp_lay.setSpacing(theme.SP_12)
+        imp_t = QLabel("Importar programas")
+        imp_t.setObjectName("EmptyT1")
+        imp_t.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        imp_btn = QPushButton("Escolher programas…")
+        imp_btn.setObjectName("CompAddBtn")
+        imp_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        imp_btn.clicked.connect(
+            lambda: (self.program_list.adicionar_dialogo(), self.close_slide()))
+        imp_lay.addWidget(imp_t)
+        imp_lay.addWidget(imp_btn, alignment=Qt.AlignmentFlag.AlignCenter)
+        self._slide_stack.addWidget(imp)
+        slay.addWidget(self._slide_stack)
+
+        self._slide.hide()
+        self._slide_anim = QPropertyAnimation(self._slide, b"geometry")
+        self._slide_anim.setDuration(180)
+        self._slide_anim.setEasingCurve(QEasingCurve.Type.OutCubic)
+
+    def _slide_geoms(self) -> tuple[QRect, QRect]:
+        """Retorna (fora-da-tela, na-tela) para a largura ~½ atual."""
+        largura = max(560, min(int(self.width() * 0.5), 980))
+        dentro = QRect(self.width() - largura, 0, largura, self.height())
+        fora = QRect(self.width(), 0, largura, self.height())
+        return fora, dentro
+
+    def _abrir_slide(self) -> None:
+        self._scrim.setGeometry(0, 0, self.width(), self.height())
+        self._scrim.show()
+        self._scrim.raise_()
+        fora, dentro = self._slide_geoms()
+        self._slide.setGeometry(fora)
+        self._slide.show()
+        self._slide.raise_()
+        self._slide_anim.stop()
+        self._slide_anim.setStartValue(fora)
+        self._slide_anim.setEndValue(dentro)
+        self._slide_anim.start()
+
+    def open_slide_editor(self, caminho: str) -> None:
+        """Abre o painel no modo Editar G-code com o arquivo carregado."""
+        self._slide_stack.setCurrentIndex(0)
+        self._slide_editor.abrir(Path(caminho))
+        self._abrir_slide()
+
+    def open_slide_import(self) -> None:
+        """Abre o painel no modo Importar pasta."""
+        self._slide_stack.setCurrentIndex(1)
+        self._abrir_slide()
+
+    def close_slide(self) -> None:
+        if not self._slide.isVisible():
+            return
+        fora, _ = self._slide_geoms()
+        self._slide_anim.stop()
+        self._slide_anim.setStartValue(self._slide.geometry())
+        self._slide_anim.setEndValue(fora)
+
+        def _fim() -> None:
+            self._slide.hide()
+            self._scrim.hide()
+            self._slide_anim.finished.disconnect(_fim)
+
+        self._slide_anim.finished.connect(_fim)
+        self._slide_anim.start()
+
+    def eventFilter(self, obj, event) -> bool:  # noqa: N802, ANN001 (Qt override)
+        if obj is self._scrim and event.type() == QEvent.Type.MouseButtonPress:
+            self.close_slide()
+            return True
+        return super().eventFilter(obj, event)
+
+    def _update_work_count(self) -> None:
+        n = len(self.program_list.get_paths())
+        plural = "" if n == 1 else "s"
+        self._work_count.setText(f"{n} programa{plural} na área de trabalho")
+        self.compositor.set_await_import(n == 0)
+
+    def _reposition_slide(self) -> None:
+        if not hasattr(self, "_slide"):
+            return
+        self._scrim.setGeometry(0, 0, self.width(), self.height())
+        largura = max(560, min(int(self.width() * 0.5), 980))
+        self._slide.setGeometry(self.width() - largura, 0, largura, self.height())
+
+    def resizeEvent(self, event) -> None:  # noqa: N802, ANN001 (Qt override)
+        super().resizeEvent(event)
+        self._reposition_slide()
 
     def _build_empty(self) -> QWidget:
         box = QFrame()
@@ -596,6 +777,26 @@ class LoteScreen(QWidget):
                 contagem[final] = contagem.get(final, 0) + 1
         return contagem
 
+    def _build_chips_map(self) -> dict[str, list[tuple[str, str, bool]]]:
+        """Mapa caminho-do-programa → lista de chips ``(op, rótulo, conflito)``."""
+        origem = self._conflitos_por_origem()
+        nomes = self._conflitos_por_nome()
+        mapa: dict[str, list[tuple[str, str, bool]]] = {}
+        for ed in self._edicoes:
+            if ed.tipo == "rename":
+                final = self._nome_final(ed)
+                conflito = final is not None and nomes.get(final, 0) > 1
+                op, rotulo = "ren", "Renomear"
+            elif ed.tipo == "ins":
+                conflito = False
+                op, rotulo = "ins", "Inserir"
+            else:  # swap (ou remover = troca por vazio)
+                conflito = origem.get(ed.origem, 0) > 1
+                op, rotulo = ("rem", "Remover") if ed.remover else ("sub", "Substituir")
+            for prog in ed.programas:
+                mapa.setdefault(prog, []).append((op, rotulo, conflito))
+        return mapa
+
     def _on_adicionar(self, ed: Edicao) -> None:
         if self._editing_idx is not None:
             self._edicoes[self._editing_idx] = ed
@@ -704,6 +905,7 @@ class LoteScreen(QWidget):
             ultimo.flash()
             QTimer.singleShot(0, lambda: self._scroll.ensureWidgetVisible(ultimo))
 
+        self.program_list.set_chips_por_programa(self._build_chips_map())
         self._update_chip()
         self._refresh_cta()
         self._refresh_aplicar()
@@ -738,11 +940,18 @@ class LoteScreen(QWidget):
     def _refresh_cta(self) -> None:
         n = len(self._edicoes)
         total = sum(len(ed.programas) for ed in self._edicoes)
+        origem = self._conflitos_por_origem()
+        nomes = self._conflitos_por_nome()
+        n_avisos = (
+            sum(1 for c in origem.values() if c > 1)
+            + sum(1 for c in nomes.values() if c > 1)
+        )
         ed_txt = "1 edição" if n == 1 else f"{n} edições"
         pr_txt = (
             "1 programa no total" if total == 1
             else f"{total} programas no total")
-        self._facts.setText(f"{ed_txt} · {pr_txt}")
+        av_txt = "1 aviso" if n_avisos == 1 else f"{n_avisos} avisos"
+        self._facts.setText(f"{ed_txt} · {pr_txt} · {av_txt}")
 
         sem_prog = [i for i, ed in enumerate(self._edicoes) if not ed.programas]
         habilita = n > 0 and not sem_prog

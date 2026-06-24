@@ -41,6 +41,16 @@ _COL_MOD = 116
 _COL_SIZE = 84
 
 
+def _make_chip(op: str, rotulo: str, conflito: bool) -> QLabel:
+    """Cria um chip de edição (cor por operação; âmbar + ⚠ se conflito)."""
+    texto = f"⚠ {rotulo}" if conflito else rotulo
+    chip = QLabel(texto)
+    chip.setObjectName("Chip")
+    chip.setProperty("op", "warn" if conflito else op)
+    chip.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+    return chip
+
+
 def _repolish(w: QWidget) -> None:
     style = w.style()
     style.unpolish(w)
@@ -108,6 +118,14 @@ class _FileRow(QFrame):
         for lbl in (self._chk, self._name, self._mod, self._size):
             lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
 
+        # Chips de edições anexadas (logo após o nome).
+        self._chips_host = QWidget()
+        self._chips_host.setAttribute(
+            Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self._chips_lay = QHBoxLayout(self._chips_host)
+        self._chips_lay.setContentsMargins(0, 0, 0, 0)
+        self._chips_lay.setSpacing(6)
+
         self._btn_abrir = QPushButton("Editar")
         self._btn_abrir.setObjectName("RowEditBtn")
         self._btn_abrir.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -115,10 +133,54 @@ class _FileRow(QFrame):
         self._btn_abrir.clicked.connect(self.abrir.emit)
 
         lay.addWidget(self._chk)
-        lay.addWidget(self._name, stretch=1)
+        lay.addWidget(self._name)
+        lay.addWidget(self._chips_host)
+        lay.addStretch(1)
         lay.addWidget(self._mod)
         lay.addWidget(self._size)
         lay.addWidget(self._btn_abrir)
+
+    def set_chips(self, chips: list[tuple[str, str, bool]]) -> None:
+        """Renderiza os chips de edição da linha.
+
+        ``chips`` = lista de ``(op, rótulo, conflito)``. Até 2 visíveis; demais
+        colapsam em "+N". Todo chip de conflito é **sempre** promovido a visível.
+        Sem chips → "(sem edições)".
+        """
+        while self._chips_lay.count():
+            item = self._chips_lay.takeAt(0)
+            w = item.widget()
+            if w is not None:
+                w.deleteLater()
+
+        if not chips:
+            none = QLabel("(sem edições)")
+            none.setObjectName("ChipNone")
+            none.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+            self._chips_lay.addWidget(none)
+            return
+
+        warn = [c for c in chips if c[2]]
+        normal = [c for c in chips if not c[2]]
+        visiveis: list[tuple[str, str, bool]] = list(warn)
+        ocultos: list[tuple[str, str, bool]] = []
+        for c in normal:
+            (visiveis if len(visiveis) < 2 else ocultos).append(c)
+
+        for op, rotulo, conflito in visiveis:
+            self._chips_lay.addWidget(_make_chip(op, rotulo, conflito))
+        if ocultos:
+            mais = QLabel(f"+{len(ocultos)}")
+            mais.setObjectName("ChipMore")
+            mais.setToolTip(
+                "  ·  ".join(f"{r}" for _, r, _ in ocultos))
+            mais.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+            self._chips_lay.addWidget(mais)
+
+    def set_cols_visible(self, on: bool) -> None:
+        """Mostra/esconde as colunas Modificado e Tamanho (responsividade)."""
+        self._mod.setVisible(on)
+        self._size.setVisible(on)
 
     @property
     def path(self) -> Path:
@@ -159,6 +221,7 @@ class ProgramListV4(QWidget):
         self.setAcceptDrops(True)
         self._paths: list[Path] = []
         self._rows: list[_FileRow] = []
+        self._chips_map: dict[str, list[tuple[str, str, bool]]] = {}
         self._build()
         self._refresh()
 
@@ -222,14 +285,14 @@ class ProgramListV4(QWidget):
         lbl_chk = QLabel("")
         lbl_chk.setFixedWidth(20)
         lbl_nome = QLabel("Nome")
-        lbl_mod = QLabel("Modificado")
-        lbl_mod.setFixedWidth(_COL_MOD)
-        lbl_size = QLabel("Tamanho")
-        lbl_size.setFixedWidth(_COL_SIZE)
+        self._head_mod = QLabel("Modificado")
+        self._head_mod.setFixedWidth(_COL_MOD)
+        self._head_size = QLabel("Tamanho")
+        self._head_size.setFixedWidth(_COL_SIZE)
         head_lay.addWidget(lbl_chk)
         head_lay.addWidget(lbl_nome, stretch=1)
-        head_lay.addWidget(lbl_mod)
-        head_lay.addWidget(lbl_size)
+        head_lay.addWidget(self._head_mod)
+        head_lay.addWidget(self._head_size)
         root.addWidget(self._head)
 
         # Lista (scroll) — uma linha por programa
@@ -280,6 +343,7 @@ class ProgramListV4(QWidget):
         self._paths = list(paths)
         self._rebuild_rows()
         self._refresh()
+        self.programas_alterados.emit()
 
     def add_programs(self, paths: list[Path]) -> None:
         existentes = {str(p.resolve()) for p in self._paths}
@@ -346,6 +410,26 @@ class ProgramListV4(QWidget):
             row.abrir.connect(lambda r=row: self.abrir_arquivo.emit(str(r.path)))
             self._list_lay.insertWidget(self._list_lay.count() - 1, row)
             self._rows.append(row)
+        self._aplicar_chips()
+
+    def set_chips_por_programa(
+        self, mapa: dict[str, list[tuple[str, str, bool]]]
+    ) -> None:
+        """Define os chips de edição por caminho de programa e re-renderiza."""
+        self._chips_map = dict(mapa)
+        self._aplicar_chips()
+
+    def _aplicar_chips(self) -> None:
+        for row in self._rows:
+            row.set_chips(self._chips_map.get(str(row.path), []))
+
+    def resizeEvent(self, event) -> None:  # noqa: N802, ANN001 (Qt override)
+        super().resizeEvent(event)
+        largo = self.width() >= 720
+        self._head_mod.setVisible(largo)
+        self._head_size.setVisible(largo)
+        for row in self._rows:
+            row.set_cols_visible(largo)
 
     def _on_row_toggled(self, row: _FileRow) -> None:
         row.set_marcado(not row.marcado)
@@ -374,6 +458,10 @@ class ProgramListV4(QWidget):
         self._btn_all.setText("Desmarcar todos" if todos else "Marcar todos")
         self._btn_all.setEnabled(total > 0)
         self._btn_clear.setEnabled(marcados > 0)
+
+    def adicionar_dialogo(self) -> None:
+        """Abre o diálogo de seleção de programas (uso externo: toolbar do Lote)."""
+        self._abrir_dialogo()
 
     def _abrir_dialogo(self) -> None:
         arquivos, _ = QFileDialog.getOpenFileNames(

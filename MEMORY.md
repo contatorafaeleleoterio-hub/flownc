@@ -11,6 +11,7 @@
 - Decisoes travadas: `docs/_canonico/DECISOES.md`
 - **Documentação organizada por ciclo de vida (2026-06-20):** contratos protegidos em `docs/_canonico/` (não mudar sem autorização — `LEIA-ME.md`); vivos em `docs/operacional/` (HISTORICO-VERSOES) e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`. **Contrato visual = só o design system.**
 - OpenSpec: change `nova-proposta-painel` criada e pronta para apply. **(Atualização 2026-06-23: Direção do painel lote WSD v2.0 aprovada e docs canônicos alinhados; pronto para propor e construir o mockup final painel_final_aprovado.html).**
+- **(2026-06-24) Mockup refinado aprovado + port APROXIMADO reprovado → refac fiel:** contrato visual final = `docs/operacional/refino-painel/mockup-refinado.html` + `HANDOFF-PAINEL-REFINADO.md`. Change `portar-painel-refinado-app` (propose) implementada Seções 0–8 (197 testes verdes), mas como **restyle dos widgets v4** → ficou divergente do mockup; Mestre reprovou. **Próxima sessão = refinamento: reconstruir shell + Lote do zero, aposentar widgets v4, componentes novos fiéis** — plano em `docs/operacional/refino-painel/PLANO-REFAC-DESIGN-FIEL.md`. Lição em `LESSONS.md` (2026-06-24).
 
 ## Nota
 

@@ -330,13 +330,23 @@ class CompositorV4(QWidget):
         root.addWidget(self.tabs)
         self._ajustar_altura_aba()
 
+        # Dica âmbar do estado "aguardando importação" (fila vazia).
+        self._await_hint = QLabel("⚠  Importe programas para começar")
+        self._await_hint.setObjectName("EditorHint")
+        self._await_hint.setVisible(False)
+        root.addWidget(self._await_hint, alignment=Qt.AlignmentFlag.AlignLeft)
+
+        # Linha própria à esquerda: botão + dica dinâmica (WSD v2.0).
         rodape = QHBoxLayout()
-        rodape.addStretch(1)
         self.btn_add = QPushButton("+ Adicionar ao lote")
         self.btn_add.setObjectName("CompAddBtn")
         self.btn_add.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_add.clicked.connect(self._emit_add)
         rodape.addWidget(self.btn_add)
+        self._add_hint = QLabel("")
+        self._add_hint.setObjectName("AddHint")
+        rodape.addWidget(self._add_hint)
+        rodape.addStretch(1)
         root.addLayout(rodape)
 
     @staticmethod
@@ -685,7 +695,21 @@ class CompositorV4(QWidget):
     def _rename_nome(self) -> str:
         return (self.rn_nome.text() or "").strip()
 
+    def set_await_import(self, await_import: bool) -> None:
+        """Estado 'aguardando importação': atenua o editor e mostra a dica âmbar."""
+        self.tabs.setEnabled(not await_import)
+        self._await_hint.setVisible(await_import)
+        if await_import:
+            self.btn_add.setEnabled(False)
+        else:
+            self._refresh_add()
+
     def _refresh_add(self) -> None:
+        n = len(self._marcados)
+        if hasattr(self, "_add_hint"):
+            self._add_hint.setText(
+                f"Será aplicada aos {n} programa(s) marcado(s)" if n
+                else "Marque programas na área de trabalho")
         tem_prog = len(self._marcados) >= 1
         idx = self.tabs.currentIndex()
         if idx == 2:

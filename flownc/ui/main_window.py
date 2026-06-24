@@ -108,11 +108,21 @@ class MainWindow(QMainWindow):
         root.addWidget(corpo, stretch=1)
         self._stack.setCurrentIndex(TELA_LOTE)
 
+    # Nomes de tela exibidos no topo (espelham os índices-lugar).
+    _SCREEN_NAMES = {
+        TELA_LOTE: "Edições em Lote",
+        TELA_EDITOR: "Editor",
+        TELA_CODIGOS: "Biblioteca de Códigos",
+        TELA_HISTORICO: "Histórico",
+    }
+
     def _connect_signals(self) -> None:
         self._rail.tela_mudou.connect(self._ir_para_tela)
+        self._top.menu_toggled.connect(self._rail.toggle)
         self._lote.conferir_solicitado.connect(self._on_conferir)
         self._lote.abrir_arquivo.connect(self._on_abrir_no_editor)
         self._lote.program_list.programas_alterados.connect(self._sync_editor_programs)
+        self._lote.program_list.programas_alterados.connect(self._sync_pasta)
         self._editor_screen.dirty_changed.connect(self._rail.set_editor_dirty)
         self._codigos.biblioteca_alterada.connect(self._on_biblioteca_alterada)
 
@@ -125,10 +135,16 @@ class MainWindow(QMainWindow):
                 return
         self._stack.setCurrentIndex(idx)
         self._rail.set_tela_ativa(idx)
+        self._top.set_screen_name(self._SCREEN_NAMES.get(idx, "FlowNC"))
 
     def _sync_editor_programs(self) -> None:
         """Mantém a faixa de arquivos do Editor em dia com os programas do Lote."""
         self._editor_screen.set_programs(self._lote.program_list.get_paths())
+
+    def _sync_pasta(self) -> None:
+        """Atualiza o chip da pasta-fonte no topo (uma vez, a partir dos programas)."""
+        paths = self._lote.program_list.get_paths()
+        self._top.set_pasta(str(Path(paths[0]).parent) if paths else "")
 
     def _aplicar_biblioteca(self) -> None:
         """Propaga a biblioteca às telas; mantém os exemplos do v4 quando vazia."""

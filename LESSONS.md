@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-06-24 — Restyle dos widgets antigos ≠ reprodução fiel do mockup (verificar lado a lado)
+Ao "portar" o mockup refinado (`mockup-refinado.html`) para o app, a 1ª abordagem foi **restilizar e reposicionar os widgets v4 existentes** (`CompositorV4` 3 abas, `ProgramListV4` com cabeçalho próprio, cartões `_EdicaoCard`). Resultado: passou nos 197 testes e "parecia coerente", mas ficou **divergente do contrato** — 3 abas em vez de 4 segmentadas, work-card errado, cartões antigos sobrando, sem "Modelos salvos", sem gaveta inline `exprow-expand`, sem tela Verificação, slide/rodapé/modais fora do padrão. O Mestre reprovou.
+- **Quando o contrato é um mockup pixel-a-pixel e a estrutura de componentes do app é diferente, NÃO restilizar o que existe — reconstruir componentes dedicados que espelham o mockup 1:1**, transcrevendo o CSS dele para QSS (`${TOKEN}`) e **aposentando** os widgets antigos. Reusar só o núcleo/lógica, nunca a casca.
+- **"Testes verdes + visual coerente" não é critério de fidelidade.** O critério é **renderizar a tela e comparar lado a lado com a região correspondente do mockup** a cada passo. Sem essa comparação explícita, o "aproximado" passa despercebido.
+- **Confirmar a estratégia com o Mestre antes de uma reescrita grande de UI:** restyle incremental vs rebuild fiel é uma decisão de abordagem que muda tudo — perguntar cedo evita refazer.
+
 ## 2026-06-23 — Refinos de Responsividade, Acessibilidade (:focus-visible) e Estilos no Design System
 Nesta sessão de refinamento do Design System canônico (`design-system.html`), identificamos e corrigimos três problemas estruturais importantes de UI/UX:
 - **Grid responsivo no CSS Grid:** O media query para telas menores reduzia as colunas de 6 para 5, mas o HTML mantinha os 6 elementos. Isso causava a quebra do layout responsivo (jogando a coluna "Ação" para fora). A solução correta foi ocultar a coluna secundária "Modificado" (`.dt`) de forma limpa, garantindo que o grid permanecesse com as 5 colunas funcionais sem quebras.

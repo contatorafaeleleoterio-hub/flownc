@@ -1,6 +1,6 @@
 # PLAN — FlowNC (PLANO ÚNICO E CANÔNICO)
 
-status: pronto · última revisão: 2026-06-23 (pipeline 2–5 concluído)
+status: pronto · última revisão: 2026-06-24 (pipeline 2–5 reexecutado: disambiguate → atomize → resilience → validate)
 
 > Atualização 2026-06-23: a change `nova-proposta-painel` fechou a fase de descoberta (blueprint aprovado). A direção WSD v2.0 foi validada zona a zona com o Mestre em 23/06/2026 — wireframes (GATE 1) ✅ aprovados. Change OpenSpec `mockup-painel-wsd-v2` criada e validada (`openspec validate --strict` ✓, 4/4 artefatos); aguarda `/opsx:apply` para construir `mockups/FlowNC_painel_final_aprovado.html`.
 
@@ -10,6 +10,20 @@ status: pronto · última revisão: 2026-06-23 (pipeline 2–5 concluído)
 
 ## Regra de ouro (inegociável)
 Nenhuma UI nasce no app sem estar **antes no mockup aprovado** (derivado da nova proposta de painel). Divergência mockup↔app = dívida a quitar. Verificação sempre no venv `flownc/.venv` (PySide6 6.11.1): `pytest` + `mypy` + `ruff` verdes, zero regressões.
+
+## Glossário (termos recorrentes — para qualquer agente externo entender sem abrir outros docs)
+- **WSD v2.0** — nome da direção/versão aprovada do painel de Edições em Lote (é um rótulo da versão, não uma sigla a ser expandida aqui). Suas 24 decisões + guia de interações estão em `docs/_canonico/PAINEL-LOTE-WSD-v2.md`.
+- **DS** — `docs/_canonico/design-system.html`: a fonte de verdade visual (cores, tipografia, componentes, estados). Em qualquer conflito visual, o DS vence.
+- **segmented control** — grupo de abas em botões lado a lado (aqui: Substituir · Inserir · Renomear · Remover); trocar de aba muda só os campos abaixo, sem alterar a altura da seção.
+- **chip** — etiqueta da edição anexada **na linha do programa** (cor por operação); clicável, abre o detalhe inline (`.exprow-expand`).
+- **edição órfã** — grupo de uma edição que ficou **sem nenhum programa** (ex.: removeu o último); o cartão fica âmbar e bloqueia o CTA até ser resolvido.
+- **borda de palavra CNC** — regra do `matcher` que casa o código exato **sem** casar dentro de outro (encontra `M09`, mas não dentro de `M091`).
+- **relatório código × programa** — tabela que cruza cada código procurado com cada programa marcado, indicando presente / ausente / quantidade.
+- **swap** — tipo "troca de código" na configuração salva (`config_store`), distinto de "inserir bloco" e "renomear".
+- **casca / casca interativa** — protótipo navegável em HTML/CSS (estrutura e interações, sem lógica de produção).
+- **GATE (🚦)** — parada obrigatória de aprovação; não avançar enquanto o critério não for satisfeito.
+- **`[CRÍTICO]`** — passo que não pode ser pulado nem feito "às cegas"; se falhar, **parar e reportar ao Mestre**.
+- **venv `flownc/.venv`** — ambiente Python do projeto (PySide6 6.11.1); comandos exatos de teste/lint/tipos estão em D.1.
 
 ---
 
@@ -75,9 +89,11 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 
 ## Parte C — Fluxo de execução (passos atômicos)
 
-> **Como ler esta parte (atomizada em 2026-06-17 etapa 3/5; FASE 1.5 + GATE 2 re-atomizados em 2026-06-23 etapa 3/5; resiliência de FASE 2+ adicionada em 2026-06-17 etapa 4/5; resiliência de FASE 1.5 + GATE 2 + P2.0 adicionada em 2026-06-23 etapa 4/5):** cada passo tem **um verbo de ação** e **um critério de conclusão mensurável** (entre `→` no fim). Nada de inferência: o critério diz exatamente quando o passo está feito. Cada passo traz também **✔ Verificar** (como confirmar o sucesso antes de avançar) e **✖ Se falhar** (fallback ou parada segura). Passos marcados **`[CRÍTICO]`** não podem ser pulados nem feitos "às cegas": se falharem, **parar e reportar ao Mestre**, nunca improvisar. A ordem é de cima para baixo; o **🚦 GATE** é parada obrigatória. As listas C.1 (conteúdo do mockup) e C.2 (escopo de cada change) são **referência de conteúdo**, não passos.
+> **Como ler esta parte (atomizada em 2026-06-17 etapa 3/5; FASE 1.5 + GATE 2 re-atomizados em 2026-06-23 etapa 3/5; passos por change C1–C8 e G.2b quebrados em sub-passos de um verbo em 2026-06-24 etapa 3/5; resiliência de FASE 2+ adicionada em 2026-06-17 etapa 4/5; resiliência de FASE 1.5 + GATE 2 + P2.0 adicionada em 2026-06-23 etapa 4/5; resiliência dos sub-passos atomizados revisada e sub-passos de maior risco C3.2/C7.1 marcados `[CRÍTICO]` em 2026-06-24 etapa 4/5):** cada passo tem **um verbo de ação** e **um critério de conclusão mensurável** (entre `→` no fim). Nada de inferência: o critério diz exatamente quando o passo está feito. Cada passo traz também **✔ Verificar** (como confirmar o sucesso antes de avançar) e **✖ Se falhar** (fallback ou parada segura). Passos marcados **`[CRÍTICO]`** não podem ser pulados nem feitos "às cegas": se falharem, **parar e reportar ao Mestre**, nunca improvisar. A ordem é de cima para baixo; o **🚦 GATE** é parada obrigatória. As listas C.1 (conteúdo do mockup) e C.2 (escopo de cada change) são **referência de conteúdo**, não passos.
 >
 > **Regra de segurança transversal:** antes de qualquer passo que altere arquivos (`apply`, edição de código, migração de config, persistência), o repositório deve estar **limpo** (`git status` sem mudanças pendentes não commitadas) — assim qualquer falha se desfaz com `git restore`/`git checkout`. Se o passo falhar e deixar o working tree sujo, o fallback padrão é **reverter (`git restore .`) e reportar**, em vez de seguir por cima de um estado quebrado.
+
+> **⚠ Nota de validação (2026-06-24, etapa 5/5) — leia antes de executar:** boa parte da Parte C foi escrita **quando o mockup ainda não existia**. Hoje o repositório **já contém** o mockup construído e refinado (`mockups/FlowNC_painel_final_aprovado.html` + refino aprovado em `docs/operacional/refino-painel/{mockup-refinado.html, HANDOFF-PAINEL-REFINADO.md}`) e **já existe a change de FASE 2 `portar-painel-refinado-app`** (porta o painel refinado para o app `flownc/`, criada por `/opsx:propose`). Por isso o marcador literal "← PASSO ATUAL" em **C1.4a** e a seção "Próximo passo" no fim deste arquivo são **ponteiros históricos** e podem estar desatualizados. **Procedimento obrigatório antes de agir:** (1) ler `HANDOFF.md`; (2) confirmar com o Mestre se o **GATE 2** (aprovação do mockup) está concluído; (3) **não reconstruir** o mockup que já existe nem repropor a change `portar-painel-refinado-app`. A estrutura de fases, critérios e a barreira **P2.0** abaixo continuam válidas como referência de execução; só o ponteiro de "onde estamos" depende dessa confirmação.
 
 ### FASE 1 — Descoberta e Proposição do Novo Painel ✅ CONCLUÍDA (2026-06-23)
 > Blueprint conceitual e aprovação de wireframes concluídos. Não reabrir.
@@ -92,7 +108,7 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 > Criação da casca interativa em HTML/CSS baseada nos wireframes aprovados (GATE 1 ✅), aplicando as regras estéticas do Design System. Cada sub-passo C1.4a–e é apresentado ao Mestre antes de avançar (regra "pausar a cada finalização"). Fonte de verdade visual: `docs/_canonico/design-system.html` (abreviado "DS" nesta seção); nunca reusar CSS de mockups anteriores (`painel_nova_proposta.html` etc.). As referências "tasks X.Y–Z.Z" nesta seção apontam sempre para `openspec/changes/mockup-painel-wsd-v2/tasks.md`.
 
 - **C1.3** ✅ Plano operacional criado como OpenSpec change `mockup-painel-wsd-v2` (`openspec/changes/mockup-painel-wsd-v2/tasks.md`, 10 grupos / 24+ tasks, `openspec validate --strict` ✓).
-- **C1.4a** ← **PASSO ATUAL** Criar `mockups/FlowNC_painel_final_aprovado.html` importando apenas tokens/componentes de `docs/_canonico/design-system.html` e montar grid das 5 zonas + menu gaveta retrátil (tasks 1.1–1.3) → arquivo abre no browser sem erros; grid das 5 zonas distinguíveis no layout; menu gaveta recolhe e expande.
+- **C1.4a** ← *(ponteiro histórico — ver Nota de validação no topo da Parte C; o mockup já existe, não reconstruir)* Criar `mockups/FlowNC_painel_final_aprovado.html` importando apenas tokens/componentes de `docs/_canonico/design-system.html` e montar grid das 5 zonas + menu gaveta retrátil (tasks 1.1–1.3) → arquivo abre no browser sem erros; grid das 5 zonas distinguíveis no layout; menu gaveta recolhe e expande.
   - ✔ Verificar: abrir arquivo no browser; nenhum erro de console; 5 zonas visíveis (menu · editor lote topo · área de trabalho · painel direito recolhido · rodapé); menu recolhe/expande.
   - ✖ Se falhar: descartar o HTML e recomeçar importando apenas `docs/_canonico/design-system.html`; nunca copiar CSS de mockups descartados.
 - **C1.4b** Construir o Editor de Lote com segmented control de 4 abas e a Área de Trabalho com fila estática (tasks 2.1–3.3) → segmented control troca campos por aba sem alterar a altura da seção; fila exibe `O2500`–`O2503` com checkboxes, modificado, tamanho e `[+ Importar]`.
@@ -115,9 +131,10 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
 - **G.2a** Arquivar a change obsoleta `mockup-redesign-lote` via `/opsx:archive mockup-redesign-lote` (ou mover manualmente para `_descarte/`) → diretório `openspec/changes/mockup-redesign-lote/` ausente em `openspec/changes/` ativo.
   - ✔ Verificar: listar `openspec/changes/` e confirmar ausência de `mockup-redesign-lote/`.
   - ✖ Se falhar no `/opsx:archive`: mover a pasta manualmente para `_descarte/` como fallback.
-- **G.2b** Atualizar `PLAN.md` fazendo duas mudanças: (1) na seção GATE 2, adicionar "✅ APROVADO ([data])" ao título; (2) na seção "Arquivos críticos", substituir a linha "Contrato visual:" pelo texto exato: `Contrato visual: \`mockups/FlowNC_painel_final_aprovado.html\` (aprovado pelo Mestre em [data])` → `PLAN.md` salvo com essas duas mudanças.
-  - ✔ Verificar: abrir `PLAN.md`; GATE 2 tem "✅ APROVADO" no título; linha "Contrato visual:" cita `mockups/FlowNC_painel_final_aprovado.html` sem mencionar "em construção".
-  - ✖ Se falhar: editar manualmente os dois trechos (buscar por "GATE 2" e por "Contrato visual:") e salvar.
+- **G.2b-1** Adicionar "✅ APROVADO ([data])" ao título da seção GATE 2 no `PLAN.md` → o título do GATE 2 contém o texto "✅ APROVADO".
+  - ✔ Verificar: abrir `PLAN.md`; o título do GATE 2 mostra "✅ APROVADO". ✖ Se falhar: buscar por "GATE 2" no arquivo, editar o título à mão e salvar.
+- **G.2b-2** Substituir, na seção "Arquivos críticos" do `PLAN.md`, a linha que começa com "Contrato visual:" pelo texto exato `Contrato visual: \`mockups/FlowNC_painel_final_aprovado.html\` (aprovado pelo Mestre em [data])` → a linha "Contrato visual:" cita o mockup como aprovado e não menciona "em construção".
+  - ✔ Verificar: abrir `PLAN.md`; a linha "Contrato visual:" cita `mockups/FlowNC_painel_final_aprovado.html` sem "em construção". ✖ Se falhar: buscar por "Contrato visual:" no arquivo, editar a linha à mão e salvar.
 - **G.2c** Atualizar `HANDOFF.md` registrando mockup aprovado e próximo passo = FASE 2 / change C1 (`limpeza-rodape-lote`) → `HANDOFF.md` salvo com estado pós-GATE e próxima change da FASE 2 listada.
   - ✔ Verificar: `HANDOFF.md` contém "mockup aprovado" e "próxima change: limpeza-rodape-lote".
   - ✖ Se falhar: reescrever manualmente conforme template padrão.
@@ -151,29 +168,52 @@ Para **cada** change `Cn` na ordem C1 → C2 → C3 → C4 → C5 → C6 → C7 
   - ✔ Verificar: pasta em `openspec/changes/archive/`; specs vivas afetadas atualizadas (D.2).
   - ✖ Se falhar: se o archive reclamar de specs desatualizadas, atualizar a spec citada e rearquivar; só então sincronizar docs (D.3).
 
-Passos específicos a executar **dentro** do `apply` de cada change (critério extra de conclusão + resiliência):
-- **C1 (`limpeza-rodape-lote`)** — Remover `_btn_aplicar`/`_on_aplicar_marcados`/`_refresh_aplicar` e adicionar 2 ações inline ao aviso órfão → grep por `_btn_aplicar` em `lote_screen.py` retorna 0 ocorrências.
+Passos específicos a executar **dentro** do `apply` de cada change (cada sub-passo = **um verbo + um critério mensurável**; a resiliência ✔/✖ vale para a change inteira):
+
+- **C1 (`limpeza-rodape-lote`)** — I6 + I10
+  - **C1.1** Remover os membros `_btn_aplicar`/`_on_aplicar_marcados`/`_refresh_aplicar` de `lote_screen.py` → `grep` por `_btn_aplicar` em `lote_screen.py` retorna 0 ocorrências.
+  - **C1.2** Adicionar 2 botões inline ("Atribuir marcados" e "Remover edição") ao aviso de edição órfã em `_EdicaoCard`/`_refresh_cta` → os 2 botões aparecem no aviso órfão e cada um dispara sua ação.
   - ✔ Verificar: grep `_btn_aplicar` = 0; os 2 botões inline funcionam no aviso órfão. ✖ Se falhar: reverter `lote_screen.py` e refazer; risco baixo.
-- **C2 (`biblioteca-codigos-e-blocos`)** — Dividir biblioteca por `tem_bloco`, adicionar `ActionButton("edit")` e combo editável com `QCompleter` → `codigos_screen.py` tem 2 seções e botão edit por linha.
-  - ✔ Verificar: 2 seções visíveis; botão edit abre `_AddCodeDialog` pré-preenchido. ✖ Se falhar: reverter `codigos_screen.py`; conferir que `library.json` não foi corrompido (mesmo formato, sem migração).
-- **C3 (`config-edicao-multitipo`) `[CRÍTICO]`** — Fazer `config_store` serializar swap + bloco + renomear com `schema_version` e migrar config antigo → salvar config de tipo `bloco` não levanta erro.
+- **C2 (`biblioteca-codigos-e-blocos`)** — I5 + I4 + I3 (+P3,P5)
+  - **C2.1** Dividir a biblioteca da tela Códigos em 2 seções pelo campo `tem_bloco` (Códigos simples × Blocos) → `codigos_screen.py` renderiza 2 seções distintas.
+  - **C2.2** Adicionar `ActionButton("edit")` por linha reusando `_AddCodeDialog` → o botão Editar abre o diálogo pré-preenchido com os dados da linha.
+  - **C2.3** Tornar o combo de código editável com `QCompleter` + ação "salvar novo" via `library_store.save_library` (validando formato, P5) → digitar um código novo oferece salvá-lo e grava em `library.json` no mesmo formato.
+  - ✔ Verificar: 2 seções visíveis; botão edit abre `_AddCodeDialog` pré-preenchido; combo aceita digitação com autocomplete. ✖ Se falhar: reverter `codigos_screen.py`; conferir que `library.json` não foi corrompido (mesmo formato, sem migração).
+- **C3 (`config-edicao-multitipo`) `[CRÍTICO]`** — I2 + P2
+  - **C3.1** Fazer `config_store.save_config` serializar os 3 tipos (`swap` + bloco + renomear) com campo `schema_version` → salvar config de tipo `bloco` e de tipo renomear não levanta erro.
+  - **C3.2 `[CRÍTICO]`** Implementar migração leve ao abrir config antigo (só `swap`) → abrir um `.json` de config no formato antigo carrega sem erro já no formato novo.
+    - ✔ Verificar (sub-passo): abrir um config antigo real (só swap) e confirmar leitura correta no formato novo, com teste de leitura passando. ✖ Se falhar: **risco de dados** — **parar e reportar ao Mestre**; restaurar o backup dos `.json` (feito antes de mexer) e não sobrescrever nenhum config antigo enquanto o teste de leitura não passar.
   - ✔ Verificar: salvar/abrir config dos 3 tipos sem erro; **abrir um config antigo (só swap) ainda funciona** (migração leve OK). ✖ Se falhar: **risco de dados** — fazer backup dos `.json` de config antes de mexer; se a migração corromper, restaurar o backup e parar. Não sobrescrever config antigo sem teste de leitura passando.
-- **C4 (`linha-de-programa-unica`)** — Extrair componente único de linha (base `program_list_v4._FileRow`) usado em lista, acordeão e Verificação → um único componente referenciado nos 3 lugares.
+- **C4 (`linha-de-programa-unica`)** — I7 + P4
+  - **C4.1** Extrair um componente único de linha de programa (base `program_list_v4._FileRow`, com nome + data + tamanho + ação) → existe um único componente de linha definido no código.
+  - **C4.2** Referenciar esse componente nos 3 consumidores (lista, acordeão do cartão, tela Verificação) → os 3 lugares importam o mesmo componente.
   - ✔ Verificar: um só componente importado nos 3 lugares; lista/acordeão/Verificação renderizam igual a antes. ✖ Se falhar: reverter e refatorar em passos menores (um consumidor por vez).
-- **C5 (`tela-verificacao`) `[CRÍTICO]`** — Criar `ui/screens/verificacao_screen.py`, registrar `VERIFICACAO` em `rail.py`, ligar no `main_window` e atualizar a spec `rail-navegacao-4-telas` → tela abre pelo menu e procura "M09" num lote.
+- **C5 (`tela-verificacao`) `[CRÍTICO]`** — I9
+  - **C5.1** Criar o arquivo `flownc/ui/screens/verificacao_screen.py` reusando `scan`/`verifier`/`matcher`/`file_handler` → o arquivo existe e importa sem erro.
+  - **C5.2** Registrar a constante `VERIFICACAO` no índice de navegação em `rail.py` → `VERIFICACAO` aparece como item na gaveta de navegação.
+  - **C5.3** Ligar a tela Verificação no `main_window` → clicar o item de menu abre a tela sem erro.
+  - **C5.4** Atualizar a spec `openspec/specs/rail-navegacao-4-telas/spec.md` para incluir a tela Verificação → a spec cita a nova tela.
   - ✔ Verificar: tela abre pelo menu; busca real por "M09" devolve relatório código×programa; spec atualizada. ✖ Se falhar: reusar `scan`/`verifier`/`matcher` existentes (não reescrever motor); se o registro no `rail.py`/`main_window` quebrar a navegação, reverter e religar a tela isoladamente antes de tentar a busca.
-- **C6 (`persistir-historico`)** — Persistir `_historico_entries` em JSON (`json_store`) e carregar no início → fechar e reabrir o app mantém o histórico.
+- **C6 (`persistir-historico`)** — P1
+  - **C6.1** Persistir `_historico_entries` em JSON (padrão `json_store`) ao registrar um evento → o arquivo JSON de histórico é escrito em disco e é válido.
+  - **C6.2** Carregar o histórico do JSON na inicialização do app → fechar e reabrir o app mantém o histórico.
   - ✔ Verificar: fechar e reabrir mantém o histórico; arquivo JSON válido em disco. ✖ Se falhar: se o JSON corromper na leitura, o app deve **degradar para histórico vazio** (não travar na abertura); reverter se a inicialização quebrar.
-- **C7 (`editor-busca-substituir`) `[CRÍTICO]`** — Reproduzir I11/I1 com o app rodando ANTES de codar, redesenhar o editor e reposicionar `EdSave` → bug Localizar reproduzido e depois não reproduz; aviso não transborda.
-  - ✔ Verificar: o bug I11/I1 reproduz ANTES da correção e **não reproduz depois**; aviso com altura fixa não transborda. ✖ Se falhar: **se não conseguir reproduzir o bug primeiro, NÃO corrigir às cegas** — reportar ao Mestre. Change pesada: reverter por inteiro se o redesenho regredir os testes.
-- **C8 (`conformidade-visual`)** — Varrer `QPushButton`/`QLabel` divergentes e padronizar com tokens/`ActionButton` → grep não acha estilos inline fora do design system. Executar **depois de C7**.
+- **C7 (`editor-busca-substituir`) `[CRÍTICO]`** — I11 + I12 + I13 + I1 (+parte I8)
+  - **C7.1 `[CRÍTICO]`** Reproduzir os bugs I11 (Localizar não funciona) e I1 (aviso transborda) com o app rodando, ANTES de codar → os dois bugs são reproduzidos e o cenário de reprodução fica anotado.
+    - ✔ Verificar (sub-passo): o cenário anotado dispara o bug de forma repetível no app. ✖ Se falhar: **se não conseguir reproduzir, NÃO seguir para C7.2 — parar e reportar ao Mestre**; corrigir às cegas é proibido nesta change.
+  - **C7.2** Redesenhar a seção de edição conforme o mockup (barra única de busca/substituição; "Inserir bloco" em área separada; área de aviso com altura fixa + `wordWrap`) → Localizar funciona e o aviso não transborda ao digitar.
+  - **C7.3** Reposicionar o elemento `EdSave` (botão Salvar) do cabeçalho `head` para uma barra própria colada acima do elemento `editor`, alinhado à esquerda → `EdSave` aparece na barra acima da caixa de edição, não mais no `head`.
+  - ✔ Verificar: o bug I11/I1 reproduz ANTES da correção e **não reproduz depois**; aviso com altura fixa não transborda; `EdSave` na barra acima do editor. ✖ Se falhar: **se não conseguir reproduzir o bug primeiro, NÃO corrigir às cegas** — reportar ao Mestre. Change pesada: reverter por inteiro se o redesenho regredir os testes.
+- **C8 (`conformidade-visual`)** — I8 · executar **depois de C7**
+  - **C8.1** Varrer `QPushButton`/`QLabel` com estilos inline divergentes do design system → lista dos elementos divergentes levantada.
+  - **C8.2** Padronizar cada elemento divergente com tokens/`ActionButton` → `grep` por estilos inline fora dos tokens retorna 0.
   - ✔ Verificar: grep por estilos inline fora dos tokens = 0; visual inalterado. ✖ Se falhar: reverter e padronizar por arquivo, conferindo cada tela no app após cada lote de mudanças.
 
 ### C.1 — Conteúdo a aparecer no mockup (referência da FASE 1)
 - **Menu (gaveta por grupos — GUIA §3):** incluir "Verificador em Lote" + nova view de Verificação (antes descrito como "5º item do rail").
 - **Códigos:** duas seções (Códigos simples × Blocos, por `tem_bloco`); botão **Editar** por linha (diálogo pré-preenchido); input de código **editável com autocomplete** + ação "Salvar 'XXX' na biblioteca?".
 - **Lote:** remover "Aplicar aos marcados"; acordeão com **nome + Modificado + Tamanho + lixeira (`del`) + divisória 1px**; aviso de edição órfã com **2 botões inline**: "Atribuir marcados" e "Remover edição".
-- **Editor:** **barra única de busca/substituição compacta** (campo + contador `n/N` de "ocorrência atual / total" + setas anterior/próxima + botões "Substituir"/"Substituir todos"); remover o botão "Um a um" (vira um modo dessa barra); "Inserir bloco" em **área separada**; **reservar a área de aviso** (altura fixa mesmo vazia + quebra de linha `wordWrap`) → resolve I1. **Mover o botão `Salvar` para uma barra própria colada acima da caixa de edição, alinhado à esquerda** (ajusta apenas o Salvar dentro do bloco já marcado no HTML do mockup como "Mudança v4/2"; os botões `Salvar como…` / ↶ desfazer / ↷ refazer continuam no cabeçalho — refino do resto adiado).
+- **Editor:** **barra única de busca/substituição compacta** (campo + contador `n/N` de "ocorrência atual / total" + setas anterior/próxima + botões "Substituir"/"Substituir todos"); remover o botão "Um a um" (vira um modo dessa barra); "Inserir bloco" em **área separada**; **reservar a área de aviso** (altura fixa mesmo vazia + quebra de linha `wordWrap`) → resolve I1. **Mover o botão `Salvar` para uma barra própria colada acima da caixa de edição, alinhado à esquerda** (ajusta apenas o botão `Salvar`, dentro do trecho do HTML do mockup identificado pelo comentário/marcador `Mudança v4/2`; os botões `Salvar como…` / ↶ desfazer / ↷ refazer continuam no cabeçalho — refino do resto adiado).
 - **Verificação (nova view):** escopo = programas marcados; **chips de códigos a checar** (multi); **relatório código × programa** (presente/ausente/quantidade); export adiado.
 
 ### C.2 — Escopo de cada change da FASE 2 (referência)
@@ -193,8 +233,8 @@ Passos específicos a executar **dentro** do `apply` de cada change (critério e
   - ✔ Verificar: código 0; nº de testes ≥ histórico (146+). ✖ Se falhar: não declarar pronto; identificar a change culpada (bisect por archive) e corrigir antes de fechar.
 - **F3.2** Rodar `ruff` no venv → termina com código 0 (sem erros).
   - ✔ Verificar: código 0. ✖ Se falhar: rodar `ruff --fix` para o trivial; o resto corrigir à mão.
-- **F3.3** Rodar `mypy` no app no venv → termina com código 0 no escopo do app.
-  - ✔ Verificar: código 0 no escopo do app. ✖ Se falhar: corrigir tipos; se for limitação conhecida de stub, anotar e reportar (não suprimir em massa).
+- **F3.3** Rodar `mypy` no venv (alvo = `core`, conforme `[tool.mypy] files = ["core"]` do `pyproject.toml`; comando exato em D.1 — não passar caminho à mão) → termina com código 0 no escopo configurado (`core`).
+  - ✔ Verificar: código 0 no escopo configurado (`core`). ✖ Se falhar: corrigir tipos; se for limitação conhecida de stub, anotar e reportar (não suprimir em massa).
 - **F3.4** Fazer smoke do C1 → "Aplicar aos marcados" não aparece na tela Lote do app.
   - ✔ Verificar: abrir o app e confirmar ausência do botão. ✖ Se falhar: reabrir C1 (a remoção não chegou ao app).
 - **F3.5** Fazer smoke do C2 → biblioteca mostra 2 seções e o botão Editar abre o diálogo pré-preenchido.
@@ -219,7 +259,7 @@ Passos específicos a executar **dentro** do `apply` de cada change (critério e
 - **D.2** Toda change termina com `/opsx:archive` → pasta em `openspec/changes/archive/` e specs vivas afetadas atualizadas.
 - **D.3** Todo fecho de change sincroniza `docs/_canonico/CONTEXTO-FLOWNC.md` + `HANDOFF.md` → os dois citam a change recém-arquivada.
 - **D.4 (resiliência)** Antes de todo passo que escreve arquivos, repo deve estar limpo; fallback padrão em qualquer falha que suje o working tree = **reverter (`git restore .`) e reportar**, nunca seguir por cima de estado quebrado.
-- **D.5 (resiliência)** Passos **`[CRÍTICO]`** (C1.4e, G.2, P2.0, todos os `Cn.c`, C3, C5, C7, F3.1) são paradas obrigatórias: se falharem, **parar e reportar ao Mestre** — proibido pular ou improvisar. (G.1 já concluído ✅)
+- **D.5 (resiliência)** Passos **`[CRÍTICO]`** (C1.4e, G.2, P2.0, todos os `Cn.c`, C3 — em especial a migração **C3.2**, C5, C7 — em especial a reprodução **C7.1**, F3.1) são paradas obrigatórias: se falharem, **parar e reportar ao Mestre** — proibido pular ou improvisar. (G.1 já concluído ✅)
 
 ## Arquivos críticos
 - Contrato visual: `docs/_canonico/PAINEL-LOTE-WSD-v2.md` (canônico descritivo, 24 decisões); mockup em construção: `mockups/FlowNC_painel_final_aprovado.html` (torna-se contrato oficial após GATE 2).
@@ -227,5 +267,7 @@ Passos específicos a executar **dentro** do `apply` de cada change (critério e
 - Núcleo (reuso, não duplicar): `flownc/core/{verifier,scan,matcher,file_handler,config_store,library_store,json_store}.py`.
 - Specs: `openspec/specs/{rail-navegacao-4-telas,tela-codigos-biblioteca,tela-lote-layout,editor-de-arquivo}/spec.md`.
 
-## Próximo passo (retomar a sessão por aqui)
-Rodar `/opsx:apply mockup-painel-wsd-v2` — começar pela task 1.1 (criar `mockups/FlowNC_painel_final_aprovado.html` importando apenas tokens/componentes de `docs/_canonico/design-system.html`). Apresentar ao Mestre parte a parte (regra "pausar a cada finalização") e aguardar GATE 2 antes de qualquer código em `flownc/`.
+## Próximo passo (confirmar o estado antes de executar)
+⚠ O texto histórico abaixo pode estar **desatualizado** — ver a "Nota de validação" no início da Parte C. **Antes de agir:** (1) ler `HANDOFF.md`; (2) confirmar com o Mestre se o **GATE 2** (aprovação do mockup) está concluído; (3) **não reconstruir** o mockup `mockups/FlowNC_painel_final_aprovado.html` (já existe, construído e refinado) nem repropor a change `portar-painel-refinado-app` (já criada). Com o GATE 2 confirmado, a FASE 2 começa pelo passo **P2.0** (calibrar o escopo C1–C8 da tabela C.2 contra o mockup aprovado) antes de qualquer `apply`.
+
+> **Referência histórica (quando o mockup ainda não existia):** "Rodar `/opsx:apply mockup-painel-wsd-v2` — começar pela task 1.1 (criar `mockups/FlowNC_painel_final_aprovado.html` importando apenas tokens/componentes de `docs/_canonico/design-system.html`). Apresentar ao Mestre parte a parte (regra 'pausar a cada finalização') e aguardar GATE 2 antes de qualquer código em `flownc/`."
