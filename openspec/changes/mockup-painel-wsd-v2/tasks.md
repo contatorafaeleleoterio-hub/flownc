@@ -1,6 +1,6 @@
 ## 1. Preparação e shell base
 
-- [x] 1.1 Criar `mockups/FlowNC_painel_final_aprovado.html` do zero, importando só tokens/componentes do `docs/_canonico/design-system.html` (tema claro operacional; azul=marca, laranja `#E85D04`=ação; IBM Plex Sans/Mono offline). Não reusar CSS de mockups descartados
+- [x] 1.1 Criar `docs/_canonico/FlowNC_painel_final_aprovado.html` do zero, importando só tokens/componentes do `docs/_canonico/design-system.html` (tema claro operacional; azul=marca, laranja `#E85D04`=ação; IBM Plex Sans/Mono offline). Não reusar CSS de mockups descartados
 - [x] 1.2 Montar o grid das 5 zonas (menu · editor de lote topo · área de trabalho · painel direito recolhido · barra de resumo rodapé) conforme canônico §2
 - [x] 1.3 Menu lateral = gaveta `sbnav__*` do DS, retrátil com estado lembrado; itens de navegação + funções futuras "em breve"/desabilitadas
 

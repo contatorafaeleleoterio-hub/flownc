@@ -1,11 +1,11 @@
 # DESIGN SYSTEM — FlowNC
 
 **Versão: 1.2.2** · Criado: 2026-06-19 · Atualizado: 2026-06-23
-> **1.2.2 (2026-06-23):** Caminhos de fontes locais `@font-face` foram corrigidos para o diretório físico (`../../flownc/assets/fonts/`); estilos legados de marcas textuais em CSS foram eliminados para priorizar o uso estrito do ativo oficial da marca; a acessibilidade visual foi estendida com pseudo-classes `:focus-visible` nativas de teclado em botões, abas, select, spin e linkbtn; correção no layout responsivo da tabela Explorer ocultando a coluna Modificado (`.dt`) abaixo de 900px; eliminação de estilos inline nos chips e botões compactos substituídos por novas classes (`.rmchip` semânticos e `.btn.iconly.sm`); e acréscimo de tags semânticas ARIA no modal.
+> **1.2.2 (2026-06-23):** Caminhos de fontes locais `@font-face` foram corrigidos para o diretório físico (`../../flownc/assets/fonts/`); estilos legados de marcas textuais em CSS foram eliminados para priorizar o uso estrito do ativo oficial da marca; a acessibilidade visual foi estendida com pseudo-classes `:focus-visible` nativas de teclado em botões, abas, select, spin e linkbtn; correção no layout responsivo da tabela Explorer ocultando a coluna Modificado (`.dt`) abaixo de 1080px; eliminação de estilos inline nos chips e botões compactos substituídos por novas classes (`.rmchip` semânticos e `.btn.iconly.sm`); e acréscimo de tags semânticas ARIA no modal.
 >
 > **1.2.1 (2026-06-20):** demos legadas da área App foram alinhadas ao padrão aprovado de ícones funcionais **nomeados e monocromáticos**; o shell de navegação/contexto deixou de usar glifos antigos, a ação auxiliar do combo virou botão semântico (`.linkbtn`), a área de proteção da marca passou a usar classe específica (`.brand-clearspace`) e o `scrollTo` foi normalizado para `behavior: auto`.
 >
-> Documento derivado do contrato `docs/_canonico/design-system.html`. Em caso de divergência, o HTML vence.
+> Documento derivado do contrato `docs/_canonico/03-DESIGN-SYSTEM.html`. Em caso de divergência, o HTML vence.
 
 ---
 

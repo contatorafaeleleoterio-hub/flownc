@@ -4,7 +4,7 @@ A direção anterior do painel de Lote (change `mockup-redesign-lote`: gaveta + 
 
 ## What Changes
 
-- Construir o mockup-contrato em **`mockups/FlowNC_painel_final_aprovado.html`** (tema claro operacional), consumindo exclusivamente tokens/componentes de `docs/_canonico/design-system.html`.
+- Construir o mockup-contrato em **`docs/_canonico/FlowNC_painel_final_aprovado.html`** (tema claro operacional), consumindo exclusivamente tokens/componentes de `docs/_canonico/design-system.html`.
 - **BREAKING (vs. `mockup-redesign-lote`)**: abandona Compositor+Receita em 2 colunas, stepper de 3 passos e espelho ao vivo da pasta. Novo layout: **Editor de Lote no topo** (4 abas segmented: Substituir/Inserir/Renomear/Remover) + **Área de Trabalho** (fila de programas, cada linha = checkbox + nome + chips + lápis) + **Barra de resumo** no rodapé.
 - **Edições = chips na linha do programa**, planejadas (pending) até **Executar**; chip clicável expande detalhe inline (de→para + ✕ por alteração); colapso `+N` a partir de 3 chips; conflito = chip âmbar + alerta.
 - **Fila estática importada** via seletor nativo do Windows (`[+ Importar]`); sem espelho ao vivo. Alvo da edição = seleção por checkbox + "selecionar tudo"; botão "Adicionar edição aos arquivos" desabilitado sem seleção.
@@ -24,7 +24,7 @@ A direção anterior do painel de Lote (change `mockup-redesign-lote`: gaveta + 
 
 ## Impact
 
-- Entregável: **`mockups/FlowNC_painel_final_aprovado.html`** — contrato visual oficial da tela de Lote; substitui qualquer mockup anterior como base.
+- Entregável: **`docs/_canonico/FlowNC_painel_final_aprovado.html`** — contrato visual oficial da tela de Lote; substitui qualquer mockup anterior como base.
 - Sem alteração de código Python nesta change (FASE 1).
 - A change `mockup-redesign-lote` fica **obsoleta** (direção antiga); deve ser arquivada/descartada após o GATE da v2.
 - Docs sincronizados (espelho mockup ↔ doc): `docs/_canonico/PAINEL-LOTE-WSD-v2.md` (canônico descritivo, fonte de verdade) e o derivado `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md`; ao fim, atualizar `HANDOFF.md` e `PLAN.md`.

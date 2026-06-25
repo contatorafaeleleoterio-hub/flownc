@@ -1,17 +1,18 @@
 # Documentação do FlowNC — índice
 
-Mapa de navegação. **A fonte da verdade é `docs/_canonico/CONTEXTO-FLOWNC.md`** — leia-o primeiro.
+Mapa de navegação. **A fonte da verdade é `docs/_canonico/02-CONTEXTO-FLOWNC.md`** — leia-o primeiro. O contrato visual é o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`.
 
 > Organização por **ciclo de vida**: contratos canônicos (não mudam sem autorização do Mestre) ficam separados dos documentos vivos (mudam na rotina). Não há cópias duplicadas — cada documento existe num único lugar.
 
 ## `docs/_canonico/` — contratos (só mudam com autorização do Mestre)
-- **`CONTEXTO-FLOWNC.md`** ★ — fonte de verdade única (produto, problema, experiência, estado).
-- `ARQUITETURA.md` — estrutura técnica (pastas, módulos, stack).
-- `../mockups/FlowNC_painel_final_aprovado.html` — **contrato visual do painel** (refinado aprovado 24/06/2026, fonte única de layout/comportamento).
-- `design-system.html` — **fonte dos tokens/componentes** (o HTML é a verdade, alinhado ao mockup) · `DESIGN-SYSTEM.md` (referência escrita) · `MAPA-ELEMENTOS.md` (mapa derivado).
-- `PLANO-NOVA-PROPOSTA-PAINEL.md` — plano de descoberta do novo painel · `guia-design-painel-industrial.md` (base metodológica).
-- `PRD.md` · `DECISOES.md` — especificação e decisões travadas.
-- `MONETIZACAO.md` · `PAGINA-DE-VENDAS.md` — negócio/venda.
+Numerados por importância (`00`=índice, `01`=contrato visual…):
+- **`01-PAINEL-CONTRATO-VISUAL.html`** ★ — **contrato visual do painel** (mockup refinado aprovado 24/06/2026, fonte única de layout/comportamento; onde algo divergir, o mockup vence).
+- **`02-CONTEXTO-FLOWNC.md`** ★ — fonte de verdade única (produto, problema, experiência, estado).
+- `03-DESIGN-SYSTEM.html` — **fonte dos tokens/componentes** (o HTML é a verdade, alinhado ao mockup) · `04-DESIGN-SYSTEM.md` (referência escrita) · `05-MAPA-ELEMENTOS.md` (mapa derivado).
+- `06-PRD.md` · `08-DECISOES.md` — especificação e decisões travadas.
+- `07-ARQUITETURA.md` — estrutura técnica (pastas, módulos, stack) + contrato de domínio CNC.
+- `09-GUIA-INTERACOES.md` — guia de interações.
+- `10-RESPONSIVIDADE.md` — dimensionamento e breakpoints (alinhado ao mockup).
 
 ## Vivos (mudam na rotina, sem autorização)
 - `docs/operacional/HISTORICO-VERSOES.md` — changelog/versionamento do contexto.
@@ -19,8 +20,8 @@ Mapa de navegação. **A fonte da verdade é `docs/_canonico/CONTEXTO-FLOWNC.md`
 - `HANDOFF.md` (raiz) — estado entre sessões. *(Fica na raiz: lido pelos gatilhos de sessão.)*
 - `CONTRIBUTING.md` (raiz) — como rodar e testar.
 
-## Apoio / referência (em `docs/`, detalhe sob demanda)
-- `CONTEXTO-IA.md` (telas/fluxos detalhados do app atual), `PROPOSTA-REDESIGN-LOTE.md`, `GUIA-INTERACOES.md`, `DS-PENDENCIAS.md` e demais — **não são contrato**; o painel novo não se baseia neles (ver §12 do contexto).
+## Apoio / referência
+- Detalhe de telas/fluxos: `docs/_canonico/09-GUIA-INTERACOES.md` (subordinado ao mockup `01-PAINEL-CONTRATO-VISUAL.html`). Material visual/textual antigo vive em `_descarte/` e **não é contrato**.
 
 ## Como rodar
 Ver `CONTRIBUTING.md` (raiz).

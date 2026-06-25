@@ -1,16 +1,16 @@
 # Handoff — FlowNC — 2026-06-25
 
-Status: documentação + Design System **realinhados ao mockup-contrato** (PLANO-REALINHAR-DOC-PAINEL.md, 5 etapas concluídas). Change `portar-painel-refinado-app` arquivada (41/41).
+Status: documentação **renumerada e realinhada ao mockup-contrato**. Pasta `docs/_canonico/` agora numerada por importância (mockup = `01`).
 
 Feito nesta sessão:
-- Fechei e arquivei `portar-painel-refinado-app` (pytest 197 passed + smoke 4 telas).
-- **Etapa 1:** `mockups/FlowNC_painel_final_aprovado.html` virou o refinado aprovado (+banner de contrato); `painel_nova_proposta.html`→`_descarte/`; `mockup-refinado.html` rebaixado a cópia histórica.
-- **Etapa 2:** `design-system.html` alinhado (tokens de layout `--h-top/--h-bottom/--maxw/--gutter`, sidebar 232/60, explorer grid 5 col + chips inline, chip Substituir `--accent-ac`, FAB descontinuado, Executar CTA, `await-import`/`ds-blocker-banner`/`ds-editor-hint`, breakpoints 1280/1080); `DESIGN-SYSTEM.md` e `MAPA-ELEMENTOS.md` espelhados.
-- **Etapa 3:** `PAINEL-LOTE-WSD-v2.md` — diagrama sem FAB, rótulos `.btn-addprog`, bloco contrato aponta o mockup.
-- **Etapa 4:** nome corrigido em Tier 1/2 (CLAUDE.md, AGENTS.md, 17 docs vivos); banner HISTÓRICO em 5 Tier 3.
-- **Etapa 5:** bloco de fonte única idêntico nos 4 contratos (CLAUDE/CONTEXTO/PAINEL-WSD/LEIA-ME); índices (LEIA-ME/README) + checklist de UI em CONTRIBUTING atualizados.
+- **Mockup movido** de `mockups/FlowNC_painel_final_aprovado.html` → `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (git mv; pasta `mockups/` removida).
+- **Pasta canônica renumerada por importância:** `00-LEIA-ME` · `01-PAINEL-CONTRATO-VISUAL.html` · `02-CONTEXTO-FLOWNC` · `03-DESIGN-SYSTEM.html` · `04-DESIGN-SYSTEM.md` · `05-MAPA-ELEMENTOS` · `06-PRD` · `07-ARQUITETURA` · `08-DECISOES` · `09-GUIA-INTERACOES`.
+- **`02-CONTEXTO-FLOWNC.md` reescrito** refletindo o mockup como contrato **final** (removidas seções "em descoberta / WSD v2.0 / refino aprovado / gate" + refs a docs apagados).
+- **Índices e docs ativos** atualizados pros nomes novos: `00-LEIA-ME`, `docs/README`, CLAUDE, AGENTS, CONTRIBUTING, PLAN, HANDOFF, 08-DECISOES, 03-DESIGN-SYSTEM.
+- **Refs mortas removidas** dos vivos (MONETIZACAO, PAGINA-DE-VENDAS, PLANO-NOVA-PROPOSTA, guia-design, PAINEL-LOTE-WSD-v2, refino-painel/*, PROPOSTA-REDESIGN-LOTE, DS-PENDENCIAS).
+- Lição registrada em `LESSONS.md` (2026-06-25).
 
-Onde parou: doc 100% alinhada; falta só commitar.
-Próximo passo: `git add` + `commit` desta sessão (push só se o Mestre pedir). **Fora deste plano:** port do código Qt à FASE 2 e demais changes OpenSpec.
+Onde parou: renumeração + realinhamento da doc 100% feitos; falta só commitar.
+Próximo passo: `git add` + `commit` (push só se o Mestre pedir). Fora deste plano: port do código Qt e changes OpenSpec.
 Blockers: nenhum.
 Retomar com: "continuar".

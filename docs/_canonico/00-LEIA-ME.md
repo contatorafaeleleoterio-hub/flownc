@@ -1,0 +1,18 @@
+# `_canonico/` — documentos canônicos (PROTEGIDOS)
+> **FONTE ÚNICA DA VERDADE — PAINEL.** O contrato visual é `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (refinado aprovado 24/06/2026). Os tokens/componentes vêm de `docs/_canonico/03-DESIGN-SYSTEM.html`, alinhado a esse mockup. Qualquer divergência (app, doc ou outro HTML) é dívida a quitar contra este par. Material anterior vive em `_descarte/` e **não deve ser consultado nem implementado**.
+
+Esta pasta contém os **contratos** do FlowNC: a fonte de verdade do produto, da arquitetura, do design e do negócio. Os arquivos são **numerados por importância** (`00`=índice, `01`=contrato visual, e assim por diante).
+
+**Regra:** os arquivos aqui **não podem ser alterados sem autorização explícita do Mestre.** Qualquer mudança nestes documentos precisa de aprovação antes de ser feita.
+
+- `00-LEIA-ME.md` — este índice.
+- **`01-PAINEL-CONTRATO-VISUAL.html`** — **contrato visual do painel** (mockup refinado aprovado 24/06/2026); fonte única de layout/comportamento. Onde algo divergir, **o mockup vence**.
+- **`02-CONTEXTO-FLOWNC.md`** — fonte de verdade central (produto, problema, experiência, estado).
+- **`03-DESIGN-SYSTEM.html`** — tokens/componentes (o HTML é a verdade, alinhado ao mockup) · `04-DESIGN-SYSTEM.md` (referência escrita) · `05-MAPA-ELEMENTOS.md` (mapa derivado).
+- `06-PRD.md` · `08-DECISOES.md` — especificação e decisões travadas.
+- `07-ARQUITETURA.md` — estrutura técnica + contrato de domínio CNC.
+- `09-GUIA-INTERACOES.md` — guia de interações.
+- `10-RESPONSIVIDADE.md` — dimensionamento/breakpoints (alinhado ao mockup).
+- Versionamento/changelog destes contratos: `../operacional/HISTORICO-VERSOES.md`.
+
+Documentos **vivos** (que mudam na rotina) ficam fora daqui: `../operacional/` e a raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`). Índice geral: `../README.md`.

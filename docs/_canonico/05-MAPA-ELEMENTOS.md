@@ -1,21 +1,21 @@
 # MAPA DE ELEMENTOS — FlowNC
 
-**Versão: 2.1.2** · Atualizado: 2026-06-23
-> **Fonte única da verdade = `docs/_canonico/design-system.html`.** Este mapa é o espelho do HTML: a Parte 1 lista, na ordem em que aparecem no contrato, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar.
+**Versão: 2.2.0** · Atualizado: 2026-06-25
+> **Fonte dos tokens/componentes = `docs/_canonico/03-DESIGN-SYSTEM.html`.** Este mapa é o espelho do HTML do DS: a Parte 1 lista, na ordem em que aparecem, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar. A **Parte 3** compara o DS com o **contrato visual** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (onde divergirem, o mockup vence).
 >
-> Regra: o HTML só muda quando o contrato realmente precisa mudar. Os docs seguem o HTML, nunca o contrário.
+> Regra: o HTML do DS só muda quando o contrato precisa mudar. Os docs seguem o HTML, nunca o contrário.
 
 Legenda: ✅ **no HTML** · ⏺ **falta adicionar**
 
 ---
 
 # PARTE 1 — ITENS PRESENTES NO HTML (✅ fonte da verdade)
-Ordem = a mesma do `design-system.html`.
+Ordem = a mesma do `03-DESIGN-SYSTEM.html`.
 
 ## Área "App" (claro/escuro, via `data-theme`)
 
 ### 1. Cores — `.swatch`
-✅ Amostra de cor clicável: bloco `.chip` (56px) + `.meta` (nome `.name` + hex `.hex` em mono). Estados: **hover**, **copiado** (`.copied`) e **falha ao copiar** (`.copyfail`). HEX vem do valor computado e atualiza ao trocar de tema.
+✅ Amostra de cor clicável: bloco `.sw-chip` (56px — renomeado de `.chip` para não colidir com o chip de ação) + `.meta` (nome `.name` + hex `.hex` em mono). Estados: **hover**, **copiado** (`.copied`) e **falha ao copiar** (`.copyfail`). HEX vem do valor computado e atualiza ao trocar de tema.
 
 ### 2. Feedback rápido — `.pill`
 ✅ Pílula semântica: `.ok`, `.warn`, `.err`, `.acc`. Cada uma usa fundo + borda + cor do trio semântico.
@@ -64,11 +64,10 @@ Ordem = a mesma do `design-system.html`.
 ### 12. Campos de formulário — `.fld` / `.fin`
 ✅ Campo 40px. Estados: padrão, foco `.foc`, erro `.err`, sucesso `.ok`, desabilitado `.dis`, com unidade `.unit`.
 
-### 12B. Campos — busca, número e seleção pesquisável
-✅ `.search` — busca com ícone nomeado de pesquisa (`SR`), placeholder/valor e limpar (`CL`).
-✅ `.findbar` — barra de localizar/substituir do editor.
-✅ `.spin` — campo numérico com passos.
-✅ `.combo` — dropdown pesquisável aberto, com opção selecionada `.on` e vazio `.combo-empty`; a ação interna agora usa botão semântico `.linkbtn`.
+### 12B. Campos — CodeCombo, número e barra de busca
+✅ **CodeCombo** `.cc` — campo de código editável (mono) + seta `.cc-caret` que abre a lista; portado verbatim do contrato. Estrutura: `.cc-field` (com `.focus`), input `.cc-inp`, lista `.cc-list` com grupos `.cc-grp`, opções `.cc-opt` (selecionada `.hi`, descrição `.desc`) e vazio `.cc-empty` (ação `.linkbtn`). *(Substituiu os mocks antigos `.search` e `.combo*`.)*
+✅ `.findbar` — barra de localizar/substituir do Editor: input `.find-inp`, separador `.find-sep`, contador `.find-count` e botões-ícone `.fbtn` (portado do contrato; substituiu `.count/.findsep/.btn.iconly`).
+✅ `.spin` — campo numérico com passos ▲▼.
 
 ### 13. Controles — `.toggle`, `.seg`, `.select`
 ✅ Liga/desliga, segmentado e seletor simples.
@@ -85,7 +84,7 @@ Ordem = a mesma do `design-system.html`.
 ✅ `.ctx` + `.ctx-item` — menu de contexto com destrutivo `.danger`, desabilitado `.dis` e separador `.ctx-sep`; ícones antigos foram substituídos por siglas nomeadas (`ED`, `DP`, `UP`, `SV`, `EX`).
 
 ### 14. Listas e cartões reaproveitáveis
-✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; grid de 5 colunas do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+**chips inline** `.chip-action` · modificado `.dt` · tamanho `.sz` · ação). Responsivo: 1280px esconde `.sz`, 1080px esconde `.dt`. Expansão inline `.exprow-expand`.
+✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; grid de 5 colunas do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+**chips inline** `.chip` + `.chip-more`/`.chip-none` · modificado `.dt` · tamanho `.sz` · ação). Responsivo: 1280px esconde `.sz`, 1080px esconde `.dt`. Expansão inline `.exprow-expand`.
 ✅ **Estados nomeados do Editor de Lote** — `.ds-editor-hint` (dica âmbar de espera) e `.ds-blocker-banner` (colisão de Renomear, não-destrutiva); estado `await-import` atenua o corpo.
 ✅ **Cartão genérico** — `.card`; estados **normal**, **editando** `.editing`, **atenção/órfão** `.warn` e **perigo** `.danger`.
 ✅ **Cartão de resumo/registro** — `.sumcard` com topo `.sumtop`, índice `.sumidx`, texto `.sumtxt`, escopo `.sumscope` e barra de ações `.sumbar`.
@@ -152,3 +151,26 @@ Escopo enxuto: só entra aqui o que ainda faz sentido como contrato visual está
 - Componentes presos à dinâmica atual do app e que podem mudar com o redesign antes de virarem contrato.
 - Controles operacionais muito específicos do compositor antigo.
 - Estados que já estão suficientemente cobertos por componentes mais genéricos do catálogo novo.
+
+---
+
+# PARTE 3 — Comparação DS × Contrato visual (2026-06-25)
+Confronto do `03-DESIGN-SYSTEM.html` contra o contrato `01-PAINEL-CONTRATO-VISUAL.html`.
+
+## ✅ Conferem (token e nomenclatura)
+- **Tokens** — paleta, espaçamento, raios, tipografia, alturas (`--h-top` 54 / `--h-bottom` 72), `--maxw`/`--gutter`, `--on-accent`: idênticos no tema claro (o DS só adiciona o tema escuro, aditivo).
+- **Gaveta lateral** `.sbnav__*` (brand/logo/tag/list/grp/sep/item/ic/lbl/dot/arrow/sub/foot/avatar/finfo): mesmos nomes BEM nos dois.
+- **Segmentado** `.seg`/`.segb` (com `.on`): valores iguais.
+- **Chip de ação** `.chip` (+`.sub/.ins/.ren/.rem/.warn`, `.chip-more`, `.chip-none`): alinhado (era `.chip-action` no DS).
+- **CodeCombo** `.cc*` e **barra de busca** `.findbar`/`.find-*`/`.fbtn`: portados verbatim do contrato.
+- **Checkbox/radio** marcados em laranja (`--accent`/`--on-accent`); **chip removível** `.rmchip` com variantes semânticas.
+- **Explorer** `.exphead`/`.exprow` (grid 5 col + breakpoints 1280/1080) e expansão `.exprow-expand`.
+
+## ⚠️ Divergem (a quitar — o mockup vence)
+- **Barra superior:** o DS tem um mock simplificado `.topbar` (48px) com `.tbrand`/`.tfile`/`.tactions`; o **contrato** usa `.topbar` a **54px** (`--h-top`) com estrutura completa `.topbar__brand/__logo/__divider/__title/__screen/__crumb/__folder/__spacer` + botões `.tb-ic`. **Pendência:** portar o topbar real do contrato pro DS (como foi feito com CodeCombo/busca).
+
+## ➖ Só no DS (catálogo/fundação — não são tela do app)
+Cores `.swatch`, `.pill`, escalas (`.scaleitem`/`.raditem`/`.elevitem`), tipografia, `.tile`, `.list`, `.acc`, `.dont`, área **Vendas & Criativos** e **Marca & Favícon**. Esperado: o DS cataloga fundações e material de marca que não aparecem como tela única no painel.
+
+## ➖ Só no contrato (composição de página — não é componente de catálogo)
+`.lote-editor*`, zonas (`.zone-*`), `.lote-work`, `.programs`, `.verify-screen`, `.work-card`, barra de resumo/ação inferior. Esperado: são o arranjo da página, montados a partir dos componentes do DS.

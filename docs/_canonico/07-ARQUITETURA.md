@@ -1,6 +1,6 @@
 # ARQUITETURA — FlowNC (detalhes técnicos)
 
-> Detalhe técnico de estrutura/pastas/módulos. Não é contexto de produto — o agente abre isto só quando a tarefa for sobre código/estrutura. Contexto do produto: `docs/_canonico/CONTEXTO-FLOWNC.md`.
+> Detalhe técnico de estrutura/pastas/módulos. Não é contexto de produto — o agente abre isto só quando a tarefa for sobre código/estrutura. Contexto do produto: `docs/_canonico/02-CONTEXTO-FLOWNC.md`.
 
 ## Estrutura de pastas
 - `flownc/core/` — lógica estável:
@@ -18,8 +18,8 @@
   - `components/`: `rail.py`, `top_bar.py`, `compositor_v4.py`, `program_list_v4.py`, `code_combo.py`.
   - `screens/`: `lote_screen.py`, `editor_screen.py`, `codigos_screen.py`, `historico_screen.py`.
   - `modals/`: `conferencia_modal.py`, `publicacao_modal.py`.
-- `mockups/` — exploração visual. O **único contrato visual** é `docs/_canonico/design-system.html`; os HTML de painel são estudos, **não contrato** (o desenho é feito do zero — ver CONTEXTO §12).
-- `docs/` — documentação (contexto, guias, propostas).
+- `docs/_canonico/` — contratos protegidos. O **contrato visual** é o mockup `01-PAINEL-CONTRATO-VISUAL.html`; tokens/componentes em `03-DESIGN-SYSTEM.html`. Material visual anterior vive em `_descarte/` e não é contrato (ver CONTEXTO §12).
+- `docs/` — documentação (contexto, guias, referência).
 - `openspec/` — fluxo spec-driven (propose → apply → archive).
 
 ## Stack

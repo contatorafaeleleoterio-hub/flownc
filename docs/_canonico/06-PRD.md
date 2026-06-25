@@ -2,7 +2,7 @@
 
 ## Resumo
 
-FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o design system (`docs/_canonico/design-system.html`). Este PRD trata de **o quê** o produto faz; **não prescreve telas, quantidade de telas nem layout** — a arquitetura de interação é decidida no design (design system + change `nova-proposta-painel`).
+FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (tokens/componentes em `docs/_canonico/03-DESIGN-SYSTEM.html`). Este PRD trata de **o quê** o produto faz; o **como** a interface se organiza está definido no mockup-contrato (aprovado) — este documento não o represcreve.
 
 ## Escopo atual validado
 
@@ -23,7 +23,7 @@ FlowNC é um app desktop Windows para edição em lote de programas CNC: substit
 
 ## Interface
 
-O **contrato visual** é o **design system** (`docs/_canonico/design-system.html`). Telas, quantidade de telas e layout **não são prescritos aqui** — o desenho é feito do zero a partir do design system e da change `nova-proposta-painel`. As capacidades de cada área (edição em lote, editor por arquivo, biblioteca/códigos, histórico, verificação) estão descritas pelos requisitos e decisões funcionais deste documento; **como** elas se distribuem na interface é decisão do design.
+O **contrato visual** é o mockup **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (tokens em `docs/_canonico/03-DESIGN-SYSTEM.html`). Telas, layout e distribuição das áreas **estão definidos nesse mockup**, não aqui. As capacidades de cada área (edição em lote, editor por arquivo, biblioteca/códigos, histórico, verificação) estão descritas pelos requisitos e decisões funcionais deste documento; **como** elas se distribuem na interface segue o mockup-contrato.
 
 ## Decisões funcionais consolidadas
 

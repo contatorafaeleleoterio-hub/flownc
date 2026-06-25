@@ -22,7 +22,7 @@
     --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
     --radius-xs:2px; --radius-sm:4px; --radius-md:8px; --radius-lg:14px; --radius-pill:999px;
     --h-cta:56px; --h-btn:44px; --h-ghost:34px;
-    /* Layout do painel (do contrato mockups/FlowNC_painel_final_aprovado.html) */
+    /* Layout do painel (do contrato docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html) */
     --h-top:54px; --h-bottom:72px;
     --maxw:1240px; --gutter:max(20px, calc((100% - 1240px)/2));
     --sidebar-w:232px; --sidebar-w-collapsed:60px;
@@ -100,7 +100,7 @@
   .grid{display:grid;gap:var(--sp-12);}
   .cols{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));}
   .swatch{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface);cursor:pointer;transition:var(--t-fast);position:relative;}
-  .chip{height:56px;}
+  .sw-chip{height:56px;}
   .swatch .meta{padding:var(--sp-8);}
   .swatch .name{font:600 13px/1 var(--sans);}
   .swatch .hex{font:600 12px/1.4 var(--mono);color:var(--tx-2);}
@@ -231,20 +231,37 @@
   .fnote{font:600 11px/1.3 var(--sans);}
   .fnote.err{color:var(--err);} .fnote.ok{color:var(--ok);}
 
-  /* campos — busca, numerico, combo pesquisavel (bloco 2) */
-  .search{display:inline-flex;align-items:center;gap:8px;height:40px;border:1px solid var(--border);
-    border-radius:var(--radius-sm);background:var(--surface);color:var(--tx-1);padding:0 10px;min-width:200px;}
-  .search .mag{color:var(--tx-3);font:700 11px/1 var(--mono);letter-spacing:.04em;flex:none;}
-  .search .ph{color:var(--tx-3);font:600 13px/1 var(--sans);flex:1;}
-  .search .val{color:var(--tx-1);font:600 13px/1 var(--mono);flex:1;}
-  .search .clr{color:var(--tx-3);cursor:pointer;flex:none;font:700 10px/1 var(--mono);letter-spacing:.04em;}
-  .search .clr:hover{color:var(--tx-1);}
-  .search.foc{border-color:var(--sec);box-shadow:var(--ring);}
-  .findbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);
-    border:1px solid var(--border);border-radius:var(--radius-md);padding:8px 10px;}
-  .findbar .count{font:600 12px/1 var(--mono);color:var(--tx-2);min-width:32px;text-align:center;}
-  .findbar .findsep{width:1px;align-self:stretch;background:var(--border);margin:0 2px;}
-  .findbar .btn.iconly{width:34px;height:34px;}
+  /* campos — CodeCombo, numérico e barra de busca (portados do contrato 01-PAINEL-CONTRATO-VISUAL.html) */
+  /* CodeCombo (.cc) — campo de código editável + dropdown pesquisável */
+  .cc{position:relative;display:inline-flex;flex-direction:column;}
+  .cc-field{display:flex;align-items:stretch;height:40px;border:1px solid var(--border);
+    border-radius:var(--radius-sm);background:var(--bg);transition:border-color var(--t),box-shadow var(--t);}
+  .cc-field.focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
+  .cc-inp{border:0;background:transparent;outline:none;color:var(--tx-1);padding:0 8px 0 11px;
+    font:600 13px/1 var(--mono);min-width:96px;width:100%;}
+  .cc-caret{width:30px;border:0;border-left:1px solid var(--border);background:transparent;
+    color:var(--tx-3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;}
+  .cc-caret:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .cc-caret svg{width:11px;height:7px;stroke:currentColor;fill:none;stroke-width:1.6;transition:transform var(--t-fast);}
+  .cc.open .cc-caret svg{transform:rotate(180deg);}
+  .cc-list{position:absolute;top:calc(100% + 4px);left:0;right:0;min-width:150px;background:var(--surface);
+    border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-2);
+    z-index:80;max-height:208px;overflow-y:auto;padding:4px;display:none;}
+  .cc.open .cc-list{display:block;animation:slideDown var(--t-fast) ease-out;}
+  .cc-list::-webkit-scrollbar{width:6px;}
+  .cc-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+  .cc-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;
+    border-radius:var(--radius-sm);cursor:pointer;font:600 12px/1 var(--mono);color:var(--tx-1);}
+  .cc-opt:hover,.cc-opt.hi{background:var(--accent-bg);}
+  .cc-opt .desc{font:400 12px/1 var(--sans);color:var(--tx-3);}
+  .cc-grp{font:700 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);
+    padding:8px 10px 4px;}
+  .cc-empty{padding:10px;font:400 12px/1.4 var(--sans);color:var(--tx-3);text-align:center;}
+  .cc-empty .linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;
+    text-decoration:underline;font:inherit;}
+  .cc-empty .linkbtn:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-xs);}
+  /* numérico (passo ▲▼) */
   .spin{display:inline-flex;align-items:stretch;height:40px;border:1px solid var(--border);
     border-radius:var(--radius-sm);background:var(--surface);overflow:hidden;width:fit-content;}
   .spin .num{display:flex;align-items:center;padding:0 12px;font:600 13px/1 var(--mono);color:var(--tx-1);min-width:44px;}
@@ -254,19 +271,19 @@
   .spin .steps button:hover{background:var(--sec-tint);color:var(--tx-1);}
   .spin .steps button:focus-visible{outline:none;background:var(--sec-tint);color:var(--tx-1);}
   .spin .steps button:first-child{border-bottom:1px solid var(--border);}
-  .combo{width:280px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);
-    box-shadow:var(--shadow);overflow:hidden;}
-  .combo-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);
-     font:600 13px/1 var(--mono);color:var(--tx-1);}
-  .combo-search .mag{color:var(--tx-3);}
-  .combo-list{max-height:208px;overflow:auto;}
-  .combo-opt{padding:10px 12px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
-  .combo-opt:hover{background:var(--sec-tint);}
-  .combo-opt.on{background:var(--accent-bg);color:var(--accent);}
-  .combo-empty{padding:14px 12px;font:600 12px/1.4 var(--sans);color:var(--tx-3);}
-  .combo-empty .linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;
-    text-decoration:underline;font:inherit;}
-  .combo-empty .linkbtn:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-xs);}
+  /* barra de busca / substituição do Editor (.findbar) */
+  .findbar{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-10) var(--sp-12);
+    border-bottom:1px solid var(--border);background:var(--surface);flex:none;flex-wrap:wrap;}
+  .find-inp{height:32px;flex:1;min-width:80px;border:1px solid var(--border);border-radius:var(--radius-sm);
+    background:var(--bg);color:var(--tx-1);padding:0 9px;font:600 12px/1 var(--mono);outline:none;transition:border-color var(--t);}
+  .find-inp:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
+  .find-sep{color:var(--tx-3);font:600 12px/1 var(--mono);}
+  .find-count{font:600 11px/1 var(--mono);color:var(--tx-3);min-width:30px;text-align:center;}
+  .fbtn{width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);
+    background:var(--surface);color:var(--tx-2);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:background var(--t-fast);flex:none;font:700 10px/1 var(--mono);}
+  .fbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .fbtn:hover{background:var(--sec-tint);color:var(--tx-1);}
 
   /* controles */
   .ctrlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -380,7 +397,7 @@
   .brand-clearspace{position:relative;border:1px dashed #34414f;border-radius:var(--radius-md);padding:40px;display:inline-block;}
   .mwrap h2{font:700 14px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:#cdd6e2;margin:40px 0 14px;}
   .mwrap p.note{color:#8A99AD;font:400 14px/1.6 var(--sans);max-width:720px;}
-  /* logo oficial (imagem fiel — ver flownc/assets/brand/) */
+  /* logo oficial (imagem fiel — ver docs/logo/) */
   .brandimg{display:block;height:auto;width:auto;max-width:100%;}
   .canon{border:1px solid var(--brand-orange);background:rgba(232,93,4,.08);border-radius:var(--radius-md);padding:16px 18px;margin:8px 0 6px;color:#e7ecf3;font:400 13.5px/1.6 var(--sans);max-width:900px;}
   .canon b{color:#fff;}
@@ -549,22 +566,22 @@
   .exprow .act{justify-self:end;}
   
   /* Chips compactos de ação para o loteamento */
-  .chip-action {
+  .chip {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-4);
     padding: 3px var(--sp-8);
     border-radius: var(--radius-sm);
-    font: 600 11px/1 var(--sans);
+    font: 600 12px/1 var(--sans);
     border: 1px solid transparent;
     user-select: none;
     white-space: nowrap;
   }
-  .chip-action.sub { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent-ac); }
-  .chip-action.ins { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
-  .chip-action.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
-  .chip-action.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
-  .chip-action.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
+  .chip.sub { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent-ac); }
+  .chip.ins { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
+  .chip.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
+  .chip.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
+  .chip.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
 
   /* Estados nomeados do Editor de Lote (contrato do refinado) */
   .ds-editor-hint{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--sans);color:var(--warn);
@@ -686,7 +703,7 @@
     stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .gcode{font:600 10px/1 var(--mono);color:var(--tx-3);letter-spacing:.04em;
     border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px 5px;}
-  /* Breakpoints do contrato (mockups/FlowNC_painel_final_aprovado.html): 1500 · 1280 · 1080 */
+  /* Breakpoints do contrato (docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html): 1500 · 1280 · 1080 */
   @media (max-width:1280px){
     .exphead,.exprow{grid-template-columns:32px minmax(0,1fr) 132px 40px;}
     .exphead .sz, .exprow .sz{display:none;}
@@ -704,7 +721,7 @@
 <body>
 
 <div class="topnav">
-  <span class="brandmini"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:20px;width:auto;display:block"></span>
+  <span class="brandmini"><img src="../logo/logo_flownc.png" alt="FlowNC" style="height:20px;width:auto;display:block"></span>
   <div class="navbtns">
     <button type="button" class="navbtn on" data-v="app" data-th="claro">1 · App Claro</button>
     <button type="button" class="navbtn" data-v="app" data-th="escuro">2 · App Escuro</button>
@@ -719,22 +736,22 @@
     <div class="wrap">
       <h1>App · Componentes</h1>
       <p class="lead">Linguagem visual do produto, extraída da identidade FlowNC. Alterne <b>App Claro</b> / <b>App Escuro</b> no topo. Laranja = única cor de ação · azul-ardósia = estrutura. Tudo abaixo nasce de tokens (fonte única da verdade).</p>
-      <p class="lead" style="font:600 12px/1.5 var(--sans);color:var(--tx-2);background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:var(--radius-sm)"><strong>Tema do contrato:</strong> o painel <code>mockups/FlowNC_painel_final_aprovado.html</code> é <em>claro-only</em>. O tema <strong>claro</strong> é o do contrato; o <strong>escuro</strong> é camada aditiva derivada dele (não conflita). Onde DS e mockup divergirem, o mockup vence — corrigir aqui.</p>
+      <p class="lead" style="font:600 12px/1.5 var(--sans);color:var(--tx-2);background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:var(--radius-sm)"><strong>Tema do contrato:</strong> o painel <code>docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html</code> é <em>claro-only</em>. O tema <strong>claro</strong> é o do contrato; o <strong>escuro</strong> é camada aditiva derivada dele (não conflita). Onde DS e mockup divergirem, o mockup vence — corrigir aqui.</p>
 
       <section>
         <h2>Cores</h2>
         <p class="hint">Estrutura neutra + uma só cor de ação. Mudam por tema; o significado não muda. <b>Clique em qualquer cor para copiar o HEX.</b></p>
         <div class="grid cols" id="swatches">
-          <div class="swatch" data-token="--bg"><div class="chip" style="background:var(--bg)"></div><div class="meta"><div class="name">Fundo</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--surface"><div class="chip" style="background:var(--surface);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--surface-2"><div class="chip" style="background:var(--surface-2);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície 2</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--rail"><div class="chip" style="background:var(--rail)"></div><div class="meta"><div class="name">Rail / menu</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--accent"><div class="chip" style="background:var(--accent)"></div><div class="meta"><div class="name">Ação</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--info"><div class="chip" style="background:var(--info)"></div><div class="meta"><div class="name">Info</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--sec"><div class="chip" style="background:var(--sec)"></div><div class="meta"><div class="name">Secundário</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--tx-1"><div class="chip" style="background:var(--tx-1)"></div><div class="meta"><div class="name">Texto forte</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--tx-2"><div class="chip" style="background:var(--tx-2)"></div><div class="meta"><div class="name">Texto médio</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--border"><div class="chip" style="background:var(--border)"></div><div class="meta"><div class="name">Borda</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--bg"><div class="sw-chip" style="background:var(--bg)"></div><div class="meta"><div class="name">Fundo</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--surface"><div class="sw-chip" style="background:var(--surface);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--surface-2"><div class="sw-chip" style="background:var(--surface-2);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície 2</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--rail"><div class="sw-chip" style="background:var(--rail)"></div><div class="meta"><div class="name">Rail / menu</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--accent"><div class="sw-chip" style="background:var(--accent)"></div><div class="meta"><div class="name">Ação</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--info"><div class="sw-chip" style="background:var(--info)"></div><div class="meta"><div class="name">Info</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--sec"><div class="sw-chip" style="background:var(--sec)"></div><div class="meta"><div class="name">Secundário</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--tx-1"><div class="sw-chip" style="background:var(--tx-1)"></div><div class="meta"><div class="name">Texto forte</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--tx-2"><div class="sw-chip" style="background:var(--tx-2)"></div><div class="meta"><div class="name">Texto médio</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--border"><div class="sw-chip" style="background:var(--border)"></div><div class="meta"><div class="name">Borda</div><div class="hex"></div></div></div>
         </div>
         <div style="height:16px"></div>
         <div class="feedback">
@@ -873,44 +890,40 @@
       </section>
 
       <section>
-        <h2>Campos · busca, número e seleção pesquisável</h2>
-        <p class="hint">Mesma altura (40px) e borda dos campos de formulário. Busca com lupa + limpar; número com passo ▲▼; lista que filtra enquanto digita.</p>
+        <h2>Campos · CodeCombo, número e barra de busca</h2>
+        <p class="hint">Mesma altura (40px) e borda dos campos de formulário. CodeCombo: campo de código (mono) + seta que abre a lista pesquisável; número com passo ▲▼; barra de busca/substituição do Editor.</p>
         <div class="formgrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-          <div class="fld"><span class="flbl">Busca (vazio)</span><div class="search"><span class="mag">SR</span><span class="ph">Localizar código…</span></div></div>
-          <div class="fld"><span class="flbl">Busca (texto + foco)</span><div class="search foc"><span class="mag">SR</span><span class="val">M09</span><span class="clr">CL</span></div></div>
+          <div class="fld"><span class="flbl">CodeCombo (vazio)</span><div class="cc"><div class="cc-field"><input class="cc-inp" placeholder="Código…"><button class="cc-caret"><svg viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1"/></svg></button></div></div></div>
+          <div class="fld"><span class="flbl">CodeCombo (foco)</span><div class="cc"><div class="cc-field focus"><input class="cc-inp" value="M09"><button class="cc-caret"><svg viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1"/></svg></button></div></div></div>
           <div class="fld"><span class="flbl">Campo numérico</span><div class="spin"><span class="num">12</span><span class="steps"><button class="up">▲</button><button class="dn">▼</button></span></div></div>
         </div>
         <div class="foundlabel">Barra de busca / substituição (Editor)</div>
         <div class="findbar">
-          <div class="search" style="min-width:140px"><span class="mag">SR</span><span class="val">M09</span><span class="clr">CL</span></div>
-          <span class="count">2/7</span>
-          <button class="btn iconly" title="Anterior"><span class="ic">PV</span></button>
-          <button class="btn iconly" title="Próxima"><span class="ic">NX</span></button>
-          <span class="findsep"></span>
-          <div class="search" style="min-width:140px"><span class="ph">Substituir por…</span></div>
+          <input class="find-inp" value="M09">
+          <span class="find-count">2/7</span>
+          <button class="fbtn" title="Anterior">PV</button>
+          <button class="fbtn" title="Próxima">NX</button>
+          <span class="find-sep">·</span>
+          <input class="find-inp" placeholder="Substituir por…">
           <button class="btn sec">Substituir</button>
           <button class="btn ghost">Substituir todos</button>
         </div>
-        <div class="foundlabel">Dropdown pesquisável / combo editável (aberto)</div>
-        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-          <div>
-            <div class="select" style="margin-bottom:10px">M08 — Refrigeração ligada <span class="chev">CV</span></div>
-            <div class="combo">
-              <div class="combo-search"><span class="mag">SR</span>M0</div>
-              <div class="combo-list">
-                <div class="combo-opt on">M08 — Refrigeração ligada</div>
-                <div class="combo-opt">M09 — Refrigeração desligada</div>
-                <div class="combo-opt">M00 — Parada programada</div>
-                <div class="combo-opt">M03 — Liga eixo-árvore</div>
-              </div>
+        <div class="foundlabel">CodeCombo aberto · lista pesquisável e estado vazio</div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-bottom:210px">
+          <div class="cc open" style="width:240px">
+            <div class="cc-field focus"><input class="cc-inp" value="M0"><button class="cc-caret"><svg viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1"/></svg></button></div>
+            <div class="cc-list">
+              <div class="cc-grp">Refrigeração</div>
+              <div class="cc-opt hi">M08 <span class="desc">Refrigeração ligada</span></div>
+              <div class="cc-opt">M09 <span class="desc">Refrigeração desligada</span></div>
+              <div class="cc-grp">Programa</div>
+              <div class="cc-opt">M00 <span class="desc">Parada programada</span></div>
+              <div class="cc-opt">M03 <span class="desc">Liga eixo-árvore</span></div>
             </div>
           </div>
-          <div>
-            <div class="flbl" style="margin-bottom:10px">Nada encontrado</div>
-            <div class="combo">
-              <div class="combo-search"><span class="mag">SR</span>XYZ</div>
-              <div class="combo-empty">Nada encontrado · <button type="button" class="linkbtn">salvar "XYZ" na biblioteca?</button></div>
-            </div>
+          <div class="cc open" style="width:240px">
+            <div class="cc-field focus"><input class="cc-inp" value="XYZ"><button class="cc-caret"><svg viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1"/></svg></button></div>
+            <div class="cc-list"><div class="cc-empty">Nada encontrado · <button type="button" class="linkbtn">salvar "XYZ" na biblioteca?</button></div></div>
           </div>
         </div>
       </section>
@@ -967,7 +980,7 @@
 
           <aside class="sbnav" role="navigation" aria-label="Navegação principal">
             <div class="sbnav__brand">
-              <span class="sbnav__logo"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:18px;width:auto;display:block"></span>
+              <span class="sbnav__logo"><img src="../logo/logo_flownc.png" alt="FlowNC" style="height:18px;width:auto;display:block"></span>
               <span class="sbnav__tag">v1.0</span>
             </div>
 
@@ -1095,7 +1108,7 @@
 
         <div class="foundlabel" style="margin-top:24px">Barra superior do app</div>
         <div class="topbar">
-          <span class="tbrand"><img src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="height:22px;width:auto;display:block"></span>
+          <span class="tbrand"><img src="../logo/logo_flownc.png" alt="FlowNC" style="height:22px;width:auto;display:block"></span>
         </div>
 
         <div class="foundlabel" style="margin-top:24px">Abas com sublinhado (padrão — largura livre)</div>
@@ -1130,14 +1143,14 @@
           <div class="exphead"><span></span><span>Nome</span><span class="dt">Modificado</span><span class="sz" style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
           <div class="exprow">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0008.NC</span><span class="chip-action sub">Substituir</span></span>
+            <span class="nm"><span class="mono">PROG_0008.NC</span><span class="chip sub">Substituir</span></span>
             <span class="dt">20/06/2026 09:41</span>
             <span class="sz">18.4 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chip-action sub">Substituir</span><span class="chip-action ins">Inserir</span></span>
+            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chip sub">Substituir</span><span class="chip ins">Inserir</span></span>
             <span class="dt">20/06/2026 09:48</span>
             <span class="sz">22.1 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1153,14 +1166,14 @@
           </div>
           <div class="exprow foc">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0042.NC</span><span class="chip-action warn">Aviso G54</span></span>
+            <span class="nm"><span class="mono">PROG_0042.NC</span><span class="chip warn">Aviso G54</span></span>
             <span class="dt">20/06/2026 10:03</span>
             <span class="sz">17.9 KB</span>
             <span class="act"><button class="btn iconly sm foc focusdemo" title="Editar">✎</button></span>
           </div>
           <div class="exprow">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0110.NC</span><span class="chip-action rem">Remover</span></span>
+            <span class="nm"><span class="mono">PROG_0110.NC</span><span class="chip rem">Remover</span></span>
             <span class="dt">20/06/2026 10:11</span>
             <span class="sz">9.7 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1490,7 +1503,7 @@
     <p class="note">Esta aba consolida o manual oficial da marca dentro do design system. A base visual é a seção já aprovada deste HTML: wordmark FlowNC com <b style="color:var(--brand-blue-lt)">Flow</b> em azul, <b style="color:var(--brand-orange)">NC</b> em laranja, inclinação itálica e marca de velocidade com 3 barras.</p>
 
     <div class="canon">
-      <b>ATIVO OFICIAL DA MARCA.</b> Toda aplicação da marca deve partir exclusivamente dos arquivos em <code>flownc/assets/brand/</code>. As imagens exibidas nesta seção são as únicas referências visuais válidas para a marca no projeto. É <b>proibido recriar, redesenhar, vetorizar, aproximar ou reinterpretar</b> a logo por IA, HTML/CSS, vetor alternativo ou qualquer outro processo paralelo. Antes de usar a marca em tela, documento, landing ou material interno, copie o ativo oficial (arquivo ou <code>data:</code> de <code>logo_flownc.b64.txt</code>). Regras, tokens e proibições detalhadas: <code>flownc/assets/brand/README.md</code>.
+      <b>ATIVO OFICIAL DA MARCA.</b> Toda aplicação da marca deve partir exclusivamente dos arquivos em <code>docs/logo/</code>. As imagens exibidas nesta seção são as únicas referências visuais válidas para a marca no projeto. É <b>proibido recriar, redesenhar, vetorizar, aproximar ou reinterpretar</b> a logo por IA, HTML/CSS, vetor alternativo ou qualquer outro processo paralelo. Antes de usar a marca em tela, documento, landing ou material interno, copie o ativo oficial (arquivo ou <code>data:</code> de <code>logo_flownc.b64.txt</code>). Regras, tokens e proibições detalhadas: <code>docs/logo/README.md</code>.
     </div>
 
     <h2>Composição da marca</h2>
@@ -1522,7 +1535,7 @@
       </div>
       <div class="rulebox">
         <b>Fluxo correto de uso</b>
-        <p>Sempre puxar a marca de <code>flownc/assets/brand/</code>, preservando arquivo, proporção, recorte e aparência. Se for necessário regenerar formatos, isso só acontece pelos artefatos e scripts canônicos já definidos no projeto.</p>
+        <p>Sempre puxar a marca de <code>docs/logo/</code>, preservando arquivo, proporção, recorte e aparência. Se for necessário regenerar formatos, isso só acontece pelos artefatos e scripts canônicos já definidos no projeto.</p>
       </div>
     </div>
 
@@ -1531,19 +1544,19 @@
     <div class="mgrid">
       <div>
         <div class="logobox" style="background:#0A0E1A">
-          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="max-height:52px">
+          <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:52px">
         </div>
         <div class="mcap">Fundo escuro (preferencial)</div>
       </div>
       <div>
         <div class="logobox" style="background:#FFFFFF">
-          <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="max-height:52px">
+          <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:52px">
         </div>
         <div class="mcap">Fundo claro</div>
       </div>
       <div>
         <div class="logobox" style="background:#0A0E1A">
-          <img class="brandimg" src="../../flownc/assets/brand/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="max-height:48px">
+          <img class="brandimg" src="../logo/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="max-height:48px">
         </div>
         <div class="mcap">Marca de velocidade (símbolo)</div>
       </div>
@@ -1551,7 +1564,7 @@
 
     <h2>Área de proteção</h2>
     <div class="brand-clearspace" style="background:#0A0E1A">
-      <img class="brandimg" src="../../flownc/assets/brand/logo_flownc.png" alt="FlowNC" style="max-height:40px">
+      <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:40px">
     </div>
     <p class="note" style="margin-top:12px">O respiro mínimo ao redor da marca equivale à altura de uma letra da própria assinatura. Nenhum texto, borda, ilustração, ícone ou limite visual deve invadir essa zona. A função desse espaço é proteger a leitura da wordmark e manter a presença da marca mesmo em composições densas.</p>
 
@@ -1616,10 +1629,10 @@
     <h2>Favícon e redução</h2>
     <p class="note">Em tamanhos pequenos a wordmark perde leitura. O favícon oficial usa somente a <b>marca de velocidade</b>, a partir dos arquivos <code>marca_velocidade.png</code> e <code>flownc.ico</code>. O uso reduzido deve preservar o mesmo símbolo aprovado, sem redesenhos, monogramas ou composições novas.</p>
     <div class="favrow" style="margin-top:16px">
-      <div><div class="fav" style="width:64px;height:64px;padding:12px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">64</div></div>
-      <div><div class="fav" style="width:48px;height:48px;padding:9px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">48</div></div>
-      <div><div class="fav" style="width:32px;height:32px;padding:6px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">32</div></div>
-      <div><div class="fav" style="width:16px;height:16px;padding:3px"><img src="../../flownc/assets/brand/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">16</div></div>
+      <div><div class="fav" style="width:64px;height:64px;padding:12px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">64</div></div>
+      <div><div class="fav" style="width:48px;height:48px;padding:9px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">48</div></div>
+      <div><div class="fav" style="width:32px;height:32px;padding:6px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">32</div></div>
+      <div><div class="fav" style="width:16px;height:16px;padding:3px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">16</div></div>
     </div>
     <p class="note" style="margin-top:12px">As miniaturas acima ilustram a redução oficial em 64, 48, 32 e 16 px. Elas existem para mostrar legibilidade e comportamento do mesmo ativo aprovado, não para abrir espaço a novas variações.</p>
   </div>

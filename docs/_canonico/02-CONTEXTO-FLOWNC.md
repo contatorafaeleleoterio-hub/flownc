@@ -1,13 +1,12 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
-> **FONTE ÚNICA DA VERDADE — PAINEL.** O contrato visual é `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Os tokens/componentes vêm de `docs/_canonico/design-system.html`, alinhado a esse mockup. Qualquer divergência (app, doc ou outro HTML) é dívida a quitar contra este par. Material anterior vive em `_descarte/` e **não deve ser consultado nem implementado**.
+> **FONTE ÚNICA DA VERDADE — PAINEL.** O contrato visual é `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (refinado aprovado 24/06/2026). Os tokens/componentes vêm de `docs/_canonico/03-DESIGN-SYSTEM.html`, alinhado a esse mockup. Qualquer divergência (app, doc ou outro HTML) é dívida a quitar contra este par. Material anterior vive em `_descarte/` e **não deve ser consultado nem implementado**.
 
 > **Para a IA/agente:** este é o **único documento de contexto** do projeto (fonte da verdade). Ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa exigir — o §18 diz qual doc abrir para cada assunto. Este documento concentra **o problema, o produto, a experiência desejada e o estado do projeto** — sem detalhes técnicos de código, sem histórico e sem versionamento.
-> - **Detalhes técnicos** (estrutura de pastas, caminhos, módulos): `docs/_canonico/ARQUITETURA.md`.
+> - **Detalhes técnicos** (estrutura de pastas, caminhos, módulos): `docs/_canonico/07-ARQUITETURA.md`.
 > - **Comandos de teste / como rodar:** `CONTRIBUTING.md` (raiz).
 > - **Histórico de versões / changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só abrir em tarefa de versionamento).
-> - **Contrato visual:** o painel-contrato é **`mockups/FlowNC_painel_final_aprovado.html`** (refinado aprovado 24/06/2026); os tokens/componentes vêm do **design system** `docs/_canonico/design-system.html` (HTML = fonte dos tokens) e `docs/_canonico/DESIGN-SYSTEM.md`, já alinhado ao mockup. Material anterior em `_descarte/` não serve de base.
-> - **Descoberta consolidada da Fase 1:** `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` (usar como doc mestre quando a tarefa for executar/revisar a descoberta sem abrir os insumos separados).
-> - **Organização da documentação:** contratos protegidos em `docs/_canonico/` (não mudar sem autorização do Mestre — ver `docs/_canonico/LEIA-ME.md`); vivos em `docs/operacional/` e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`.
+> - **Contrato visual:** o painel-contrato é **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (refinado aprovado 24/06/2026); os tokens/componentes vêm do **design system** `docs/_canonico/03-DESIGN-SYSTEM.html` (HTML = fonte dos tokens) e `docs/_canonico/04-DESIGN-SYSTEM.md`, já alinhado ao mockup. Material anterior em `_descarte/` não serve de base.
+> - **Organização da documentação:** contratos protegidos em `docs/_canonico/` (não mudar sem autorização do Mestre — ver `docs/_canonico/00-LEIA-ME.md`); vivos em `docs/operacional/` e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`.
 
 ---
 
@@ -69,7 +68,7 @@ Funções futuras previstas:
 
 **Público-alvo principal de aquisição (quem compra):** donos de empresas de usinagem · gestores industriais · gerentes de produção · administradores de fábricas. São eles que sofrem o **impacto financeiro** de: perda de tempo operacional, erros de programação, quebra de ferramentas, colisões de máquina, retrabalho, baixa produtividade e falta de padronização.
 
-> **Direcionamento comercial:** a comunicação de venda, a validação de dores e a estratégia comercial devem mirar principalmente os **responsáveis pela gestão da operação** (não só o operador que usa). Detalhe de marketing/venda em `docs/_canonico/MONETIZACAO.md` e `docs/_canonico/PAGINA-DE-VENDAS.md`.
+> **Direcionamento comercial:** a comunicação de venda, a validação de dores e a estratégia comercial devem mirar principalmente os **responsáveis pela gestão da operação** (não só o operador que usa).
 
 ---
 
@@ -183,26 +182,19 @@ As necessidades de UX organizadas em 5 pilares (cada um agrupa diretrizes espec�
 
 ---
 
-## 12. Design System — o único contrato visual
+## 12. Contrato visual — mockup + design system
 
-O **único contrato visual** do produto é o **`docs/_canonico/design-system.html`** (o HTML é a **fonte da verdade**); sua referência escrita é **`docs/_canonico/DESIGN-SYSTEM.md`** (e o mapa de elementos `docs/_canonico/MAPA-ELEMENTOS.md`, derivado do HTML). Toda decisão de cor, tipografia, componente e estado sai daí.
+O **contrato visual e comportamental do painel** é o mockup **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (refinado e aprovado pelo Mestre em 24/06/2026). Ele é a **fonte única** de layout, estrutura e comportamento: onde qualquer doc, DS ou o app divergir dele, **o mockup vence** — a divergência é dívida de sincronia a quitar.
 
-> **Importante:** **não existe painel, tela ou protótipo anterior que sirva de base.** O desenho do(s) painel(is) será feito **do zero**, a partir do design system e das propostas em andamento (§18). O agente tem liberdade para escolher o caminho — sem herdar layout antigo.
+Os **tokens e componentes** (cor, tipografia, estados, peças de UI) vêm do design system **`docs/_canonico/03-DESIGN-SYSTEM.html`** (o HTML é a verdade dos tokens, **alinhado ao mockup** — não é uma fonte concorrente); sua referência escrita é **`docs/_canonico/04-DESIGN-SYSTEM.md`** e o mapa de elementos **`docs/_canonico/05-MAPA-ELEMENTOS.md`** (derivado do HTML).
+
+> **Importante:** **não existe painel, tela ou protótipo anterior que sirva de base.** Tudo que precede o mockup aprovado é material descartado (`_descarte/`) e **não se consulta nem implementa**.
 
 - **Paleta:** par **azul = estrutura ↔ laranja = ação**. Ação = laranja da marca (`#E85D04` claro / `#F26511` escuro) com texto/ícone escuro `--on-accent #21130A` (≥4.9:1); branco sobre laranja descartado. Neutros = cinza-ardósia frio. Foco = anel azul. Semânticos distintos: verde, dourado (atenção), vermelho (erro), azul (info).
-- **Refino do DS em 4 etapas (pausa em cada):** 1) paleta+bugs (FEITO) · 2) acessibilidade (FEITO — foco de teclado `:focus-visible` e tags WAI-ARIA consolidados em 23/06/2026) · 3) camada de feedback · 4) componentes do app.
-- **Regra:** o HTML `design-system.html` é a fonte da verdade e **não muda sem ordem do Mestre** (atualizado para v1.2.2/v2.1.2); `DESIGN-SYSTEM.md` e `MAPA-ELEMENTOS.md` são derivados. Radio/checkbox marcados = laranja no DS (o app usa verde/slate → dívida de sincronia).
-- **Dívida de sincronia:** a paleta do app ainda usa a cor antiga; portar só **depois** que o DS fechar.
+- **Regra:** o mockup `01-PAINEL-CONTRATO-VISUAL.html` e o HTML `03-DESIGN-SYSTEM.html` **não mudam sem ordem do Mestre**; `04-DESIGN-SYSTEM.md` e `05-MAPA-ELEMENTOS.md` são derivados.
+- **Dívida de sincronia:** o app (`flownc/`) ainda não reflete o mockup 1:1 — portar é a frente de trabalho atual, sempre no sentido **mockup/DS → app**, reconstruindo componentes Qt que espelhem o mockup e **verificando lado a lado** (testes verdes ≠ fidelidade visual; ver `LESSONS.md`).
 
-**Nova proposta de interação do painel (em descoberta):** a arquitetura de interação do(s) painel(is) está sendo redefinida em `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` (apoiada por `docs/_canonico/guia-design-painel-industrial.md`). O caminho é aberto. **Para executar a FASE 1, ler o doc mestre consolidado `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`** (junta todos os insumos + tokens do DS num só arquivo). **`GUIA-INTERACOES.md` e qualquer painel/mockup antigo NÃO são base de design** (o desenho é do zero) — servem só como retrato a diagnosticar. As changes C1–C8 do `PLAN.md` assumem o painel atual e serão **re-derivadas do mockup novo** após o GATE 2.
-
-O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-proposta-painel/`, que agora está pronta para apply.
-
-**Direção APROVADA do painel principal (WSD v2.0 — 23/06/2026):** o painel de Edições em Lote foi redefinido e aprovado pelo Mestre em sessão de refino. Princípio: **foco no programa, não na alteração** — edições viram **chips na linha de cada programa** (não há lista separada); editor de lote no **topo central** (abas Substituir/Inserir/Renomear/Remover); direita = **editor individual** do G-code; edições são **planejadas até "Executar"**; verificação = **tela própria**. Documento canônico descritivo (espelho do mockup, com guia de interações + design system): **`docs/_canonico/PAINEL-LOTE-WSD-v2.md`** (operacional: `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md`). Sincronia do Design System: Adicionado o componente de expansão inline (`.exprow-expand`) e chips compactos de ação (`.chip-action`), atualizando a tabela Explorer para 6 colunas (incluindo a coluna Alterações). A imagem oficial (`logo_flownc.png`) é usada estritamente na gaveta lateral (`.sbnav`), proibindo texto puro ou marca customizada. **Próximo:** `/opsx:propose` + construir o mockup (gate MOCKUP PRIMEIRO). Esta direção concretiza/substitui a descoberta aberta acima para a tela de Lote.
-
-**Refino aprovado (24/06/2026) + direção de implementação fiel:** o mockup foi refinado e aprovado — contrato visual final = **`docs/operacional/refino-painel/mockup-refinado.html`** (visual, pixel a pixel) + **`docs/operacional/refino-painel/HANDOFF-PAINEL-REFINADO.md`** (regras; prevalece sobre o mockup). A 1ª tentativa de portar ao app (change `portar-painel-refinado-app`) foi um **restyle dos widgets v4** e ficou **divergente** — reprovada pelo Mestre. **Regra firmada:** quando o contrato é um mockup pixel-a-pixel e a estrutura de componentes difere, **reconstruir componentes Qt dedicados espelhando o mockup 1:1** (transcrever o CSS dele para QSS via tokens), **aposentando os widgets v4**, e **verificar renderizando lado a lado com o mockup** a cada passo (testes verdes ≠ fidelidade). Plano da reconstrução: `docs/operacional/refino-painel/PLANO-REFAC-DESIGN-FIEL.md`. Lição: `LESSONS.md` (2026-06-24).
-
-> **Fonte ÚNICA do desenho (decisão 2026-06-24/25):** para acabar com a disputa entre vários mockups e o "DS vence", ficou definido que **o contrato visual e comportamental é o mockup refinado/aprovado**, que será **promovido para o nome único `mockups/FlowNC_painel_final_aprovado.html`** (o `mockup-refinado.html` vira cópia de trabalho/histórico). O `design-system.html` passa a ser a **fonte dos tokens, alinhada a esse mockup** (não uma fonte concorrente), e o `PAINEL-LOTE-WSD-v2.md` é o **espelho descritivo** — onde divergir, o mockup vence. O realinhamento de TODA a documentação + DS a esse mockup está planejado em **`docs/operacional/refino-painel/PLANO-REALINHAR-DOC-PAINEL.md`** (ainda **não executado** — aguarda "pode seguir" do Mestre, começando pela Etapa 1: promover o mockup). Enquanto não executado, este §12 e os demais docs ainda contêm referências antigas a corrigir.
+**Princípio do painel (mockup aprovado):** **foco no programa, não na alteração** — as edições viram **chips na linha de cada programa** (não há lista separada); editor de lote no **topo central** (abas Substituir/Inserir/Renomear/Remover); direita = **editor individual** do G-code; edições são **planejadas até "Executar"**; verificação = **tela própria**. A logo oficial (`logo_flownc.png`) aparece só na gaveta lateral (`.sbnav`) — proibido texto puro ou marca recriada.
 
 ---
 
@@ -211,16 +203,15 @@ O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-propost
 - **Editor:** manter a vigia de alteração externa (avisar quando o arquivo muda fora do app + recarregar); implementar **realce de sintaxe (Syntax Highlighting)** de G-code por famílias de código baseadas nas cores semânticas do design system para facilitar a leitura operacional.
 - **Verificação = capacidade dedicada:** varrer os programas marcados conferindo se códigos saíram/não existem (relatório código × programa); reusa o motor do core.
 - **Salvar edição = reutilizável + multi-tipo:** blocos/renomear viram itens reutilizáveis e a configuração salva serializa troca + bloco + renomear.
-- **Design-primeiro:** toda mudança de interface nasce **no design** (design system / proposta de design) **antes** de ir ao app.
-- **Nova proposta de painel:** a change `nova-proposta-painel` fechou a direção principal como **cockpit híbrido com gate de verificação**; o lote segue no centro, a faixa contextual cuida de detalhe e revisão, e a verificação entra como gate antes da publicação.
-- **Wireframe antes do hi-fi:** a fase seguinte do painel só começa depois de aprovar wireframes de baixa fidelidade; mockup final e app continuam separados por gate.
+- **Design-primeiro / MOCKUP-PRIMEIRO:** toda mudança de interface nasce **no mockup** (`01-PAINEL-CONTRATO-VISUAL.html`) / design system **antes** de ir ao app.
+- **Painel aprovado:** a direção do painel está **fechada** no mockup `01-PAINEL-CONTRATO-VISUAL.html` (foco no programa, edições como chips na linha, editor de lote no topo, editor individual à direita, verificação como tela própria). O app é sincronizado a esse contrato.
 
 ---
 
 ## 14. Marca e padrões gerais
 - Paleta: **azul = marca**, **laranja `#E85D04` = ação**. Tipografia: **IBM Plex Sans** (interface) + **IBM Plex Mono** (códigos/nomes/números), embutidas, offline.
 - Componentes, estados e padrões de interação (botões, campos, modais, toasts, estados vazios, dropdowns, etc.) **vêm do design system** (§12) — não duplicar nem prescrever layout aqui.
-- **Logomarca = ativo oficial fiel (NUNCA recriar):** a logo aprovada é a arte `docs/logo/logo FlowNC.jpeg`, derivada **pixel-a-pixel** para `flownc/assets/brand/` (`logo_flownc.png` master transparente · `.svg` · `.b64.txt` · `flownc.ico` · `marca_velocidade.png` = **3 barras**). **Antes de exibir a logo em qualquer tela/doc/landing, copie o ativo de `flownc/assets/brand/`** (arquivo ou o `data:` de `logo_flownc.b64.txt`). **Proibido recriar/redesenhar/vetorizar/aproximar a marca** por IA ou em HTML/CSS — toda reprodução deriva desse ativo. Regerar só via `flownc/tools/gera_brand.py`. Detalhe, tokens e proibições: `flownc/assets/brand/README.md`.
+- **Logomarca = ativo oficial fiel (NUNCA recriar):** a logo aprovada é a arte `docs/logo/logo FlowNC.jpeg`, derivada **pixel-a-pixel** para `docs/logo/` (`logo_flownc.png` master transparente · `.svg` · `.b64.txt` · `flownc.ico` · `marca_velocidade.png` = **3 barras**). **Antes de exibir a logo em qualquer tela/doc/landing, copie o ativo de `docs/logo/`** (arquivo ou o `data:` de `logo_flownc.b64.txt`). **Proibido recriar/redesenhar/vetorizar/aproximar a marca** por IA ou em HTML/CSS — toda reprodução deriva desse ativo. Regerar só via `flownc/tools/gera_brand.py`. Detalhe, tokens e proibições: `docs/logo/README.md`.
 - Cores **da logomarca** (medidas da arte, distintas da paleta de UI): "Flow" azul `#1B4DC0→#57B3FC`, "NC" laranja `#C15511→#FA943A`, barras `#194AB5→#56B4F9`.
 
 ---
@@ -248,8 +239,8 @@ O ciclo já foi formalizado em OpenSpec na change `openspec/changes/nova-propost
 
 ## 17. Sincronia, aprendizados e distribuição
 
-### 17.1 Design system ↔ app
-O **design system (`design-system.html`)** é o contrato visual. Quando o app divergir dele (ex.: paleta antiga em `theme.py`), isso é **dívida de sincronia** a quitar — sempre no sentido **design system → app**.
+### 17.1 Mockup/Design system ↔ app
+O **mockup (`01-PAINEL-CONTRATO-VISUAL.html`)** + o **design system (`03-DESIGN-SYSTEM.html`)** são o contrato visual. Quando o app divergir deles (ex.: paleta antiga em `theme.py`), isso é **dívida de sincronia** a quitar — sempre no sentido **mockup/design system → app**.
 
 ### 17.2 Aprendizados (não repetir)
 - Colunas com `auto` **amontoam** → usar larguras fixas.
@@ -263,13 +254,14 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
 Abra **só** o que a tarefa exigir:
-- **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/ARQUITETURA.md` — inclui o **contrato de domínio CNC** (tokenização/borda, encoding/EOL/BOM, estados do lote/alteração, edge cases).
+- **Contrato visual do painel (PRINCIPAL):** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (mockup aprovado — fonte única de layout/comportamento).
+- **Tokens/componentes:** `docs/_canonico/03-DESIGN-SYSTEM.html` (HTML = verdade) + `docs/_canonico/04-DESIGN-SYSTEM.md` (+ `docs/_canonico/05-MAPA-ELEMENTOS.md`, derivado).
+- **Guia de interações:** `docs/_canonico/09-GUIA-INTERACOES.md`.
+- **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/07-ARQUITETURA.md` — inclui o **contrato de domínio CNC** (tokenização/borda, encoding/EOL/BOM, estados do lote/alteração, edge cases).
+- **Produto e decisões:** `docs/_canonico/06-PRD.md` (não-objetivos, personas, riscos e métricas) + `docs/_canonico/08-DECISOES.md`.
 - **Como rodar / comandos de teste:** `CONTRIBUTING.md` (raiz).
 - **Plano de execução vivo:** `PLAN.md` (raiz).
-- **Nova proposta de interação do painel (FASE 1):** ler o **doc mestre `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`** (consolidado — basta este). Fontes: `docs/_canonico/PLANO-NOVA-PROPOSTA-PAINEL.md` + `docs/_canonico/guia-design-painel-industrial.md`.
-- **Contrato visual (ÚNICO):** `docs/_canonico/design-system.html` (HTML = verdade) + `docs/_canonico/DESIGN-SYSTEM.md` (+ `docs/_canonico/MAPA-ELEMENTOS.md`, derivado).
-- **Produto/negócio/venda:** `docs/_canonico/PRD.md` (inclui não-objetivos, personas, riscos e métricas), `docs/_canonico/DECISOES.md`, `docs/_canonico/MONETIZACAO.md`, `docs/_canonico/PAGINA-DE-VENDAS.md`.
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.
 
-> **Regra:** este `CONTEXTO-FLOWNC.md` é o **único documento de contexto / fonte da verdade**; o **design system** é o **único contrato visual**. Os demais são apoio (detalhe sob demanda). Se algum conflitar com este, **este prevalece** — e a divergência deve ser corrigida.
+> **Regra:** este `CONTEXTO-FLOWNC.md` é o **único documento de contexto / fonte da verdade**; o **mockup `01-PAINEL-CONTRATO-VISUAL.html` + design system** são o **contrato visual**. Os demais são apoio (detalhe sob demanda). Se algum conflitar com este, **este prevalece** — e a divergência deve ser corrigida.

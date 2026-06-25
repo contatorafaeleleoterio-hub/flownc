@@ -7,7 +7,7 @@ Esta change entrega **apenas o mockup-contrato HTML** — FASE 1, sem código de
 ## Goals / Non-Goals
 
 **Goals:**
-- Produzir `mockups/FlowNC_painel_final_aprovado.html` em alta fidelidade, tema claro operacional, consumindo só tokens/componentes do DS.
+- Produzir `docs/_canonico/FlowNC_painel_final_aprovado.html` em alta fidelidade, tema claro operacional, consumindo só tokens/componentes do DS.
 - Materializar o modelo "foco no programa": editor de lote no topo, chips na linha, fila estática, painel direito de G-code, barra de resumo.
 - Demonstrar todos os estados obrigatórios (vazio → relatório final) com dados simulados honestos (`O2500`–`O2503`).
 - Permitir aprovação parte-a-parte pelo Mestre e travar o contrato da FASE 2.
