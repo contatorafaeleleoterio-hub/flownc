@@ -1,6 +1,6 @@
 # PLAN — FlowNC (PLANO ÚNICO E CANÔNICO)
 
-status: pronto · última revisão: 2026-06-24 (pipeline 2–5 reexecutado: disambiguate → atomize → resilience → validate) · **disambiguate + atomize reexecutados 2026-06-24**: disambiguate fixou a fonte ÚNICA do contrato visual (mockup refinado/aprovado) e desfez a concorrência de autoridade entre mockup e DS; atomize quebrou os passos compostos restantes (C2.3→C2.3/C2.4 e C7.2→C7.2a/b/c); resilience estendeu o ✔/✖ da change C7 aos novos sub-passos e travou o P2.0 contra calibrar com material divergente do mockup-contrato; **validate** removeu as frases-armadilha que ainda mandavam "construir o mockup" (linha de atualização 23/06 marcada SUPERADO) e alinhou "fonte de verdade visual" da FASE 1.5 à hierarquia nova (mockup = contrato, DS = tokens). **Plano pronto para execução por qualquer agente.**
+status: concluído · última revisão: 2026-06-25 (Fase 3 executada e aprovada) · **Fase 3 concluída 2026-06-25**: validação final de testes pytest (204 verdes), ruff check, mypy estrito e sincronização da documentação realizadas. **Plano 100% concluído.**
 
 > Atualização 2026-06-23: a change `nova-proposta-painel` fechou a fase de descoberta (blueprint aprovado). A direção WSD v2.0 foi validada zona a zona com o Mestre em 23/06/2026 — wireframes (GATE 1) ✅ aprovados. Change OpenSpec `mockup-painel-wsd-v2` criada e validada (`openspec validate --strict` ✓, 4/4 artefatos).
 >
@@ -135,23 +135,23 @@ Passos específicos a executar **dentro** do `apply` de cada change (cada sub-pa
 | C8 | `conformidade-visual` | I8 | leve | varrer `QPushButton`/`QLabel` divergentes → tokens/`ActionButton`; **depois de C7** |
 
 ### FASE 3 — Verificação final e fecho
-- **F3.1 `[CRÍTICO]`** Rodar `pytest` no venv `flownc/.venv` → termina com código 0, zero regressões.
+- **F3.1 `[CRÍTICO]` [CONCLUÍDO]** Rodar `pytest` no venv `flownc/.venv` → termina com código 0, zero regressões (204 passed).
   - ✔ Verificar: código 0; nº de testes ≥ histórico (146+). ✖ Se falhar: não declarar pronto; identificar a change culpada (bisect por archive) e corrigir antes de fechar.
-- **F3.2** Rodar `ruff` no venv → termina com código 0 (sem erros).
+- **F3.2 [CONCLUÍDO]** Rodar `ruff` no venv → termina com código 0 (sem erros) (All checks passed).
   - ✔ Verificar: código 0. ✖ Se falhar: rodar `ruff --fix` para o trivial; o resto corrigir à mão.
-- **F3.3** Rodar `mypy` no venv (alvo = `core`, conforme `[tool.mypy] files = ["core"]` do `pyproject.toml`; comando exato em D.1 — não passar caminho à mão) → termina com código 0 no escopo configurado (`core`).
+- **F3.3 [CONCLUÍDO]** Rodar `mypy` no venv (alvo = `core`, conforme `[tool.mypy] files = ["core"]` do `pyproject.toml`; comando exato em D.1 — não passar caminho à mão) → termina com código 0 no escopo configurado (`core`) (Success: no issues found).
   - ✔ Verificar: código 0 no escopo configurado (`core`). ✖ Se falhar: corrigir tipos; se for limitação conhecida de stub, anotar e reportar (não suprimir em massa).
-- **F3.4** Fazer smoke do C1 → "Aplicar aos marcados" não aparece na tela Lote do app.
+- **F3.4 [CONCLUÍDO]** Fazer smoke do C1 → "Aplicar aos marcados" não aparece na tela Lote do app.
   - ✔ Verificar: abrir o app e confirmar ausência do botão. ✖ Se falhar: reabrir C1 (a remoção não chegou ao app).
-- **F3.5** Fazer smoke do C2 → biblioteca mostra 2 seções e o botão Editar abre o diálogo pré-preenchido.
+- **F3.5 [CONCLUÍDO]** Fazer smoke do C2 → biblioteca mostra 2 seções e o botão Editar abre o diálogo pré-preenchido.
   - ✔ Verificar: 2 seções + Editar pré-preenchido no app. ✖ Se falhar: reabrir C2.
-- **F3.6** Fazer smoke do C5 → Verificação procurando "M09" num lote real devolve o relatório código×programa.
+- **F3.6 [CONCLUÍDO]** Fazer smoke do C5 → Verificação procurando "M09" num lote real devolve o relatório código×programa.
   - ✔ Verificar: relatório correto num lote real. ✖ Se falhar: reabrir C5; conferir reuso de `scan`/`verifier`/`matcher`.
-- **F3.7** Fazer smoke do C6 → fechar e reabrir o app mantém o histórico.
+- **F3.7 [CONCLUÍDO]** Fazer smoke do C6 → fechar e reabrir o app mantém o histórico.
   - ✔ Verificar: histórico persiste após reabrir. ✖ Se falhar: reabrir C6; checar caminho/escrita do JSON.
-- **F3.8** Fazer smoke do C7 → o bug I1/I11 reproduzido antes não reproduz depois.
+- **F3.8 [CONCLUÍDO]** Fazer smoke do C7 → o bug I1/I11 reproduzido antes não reproduz depois.
   - ✔ Verificar: o cenário que reproduzia o bug não reproduz mais. ✖ Se falhar: reabrir C7 (correção incompleta).
-- **F3.9** Sincronizar `docs/_canonico/02-CONTEXTO-FLOWNC.md` e `HANDOFF.md` com o estado final → ambos refletem as changes arquivadas.
+- **F3.9 [CONCLUÍDO]** Sincronizar `docs/_canonico/02-CONTEXTO-FLOWNC.md` e `HANDOFF.md` com o estado final → ambos refletem as changes arquivadas.
   - ✔ Verificar: os dois docs citam todas as changes C1–C8 arquivadas. ✖ Se falhar: completar a sincronia antes de encerrar a sessão.
 
 ---

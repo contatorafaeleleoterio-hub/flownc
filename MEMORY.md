@@ -12,6 +12,16 @@
   - **C1 (`limpeza-rodape-lote`)**: Concluída e arquivada (botões inline no aviso órfão, removido CTA antigo).
   - **C2 (`biblioteca-codigos-e-blocos`)**: Concluída e arquivada (divisão simples/bloco na biblioteca, autocomplete QCompleter e salvamento rápido inline validado).
   - **C3 (`config-edicao-multitipo`)**: Concluída e arquivada (serialização dos 3 tipos de edições na config, migração leve do formato antigo/lista e integração no compositor/lote).
+  - **C4 (`linha-de-programa-unica`)**: Concluída e arquivada (componente único FileRow reusado em Lote, Editor e Verificação).
+  - **C5 (`tela-verificacao`)**: Concluída e arquivada (tela dedicada de Verificação de códigos em lote real, integrada ao rail e na navegação).
+  - **C6 (`persistir-historico`)**: Concluída e arquivada (persistência atômica silenciosa do histórico em disco `history.json`).
+  - **C7 (`editor-busca-substituir`)**: Concluída e arquivada (barra de busca compacta em linha única, correção do bug I11/I1 de transbordo e reposicionamento do botão Salvar).
+  - **C8 (`conformidade-visual`)**: Concluída e arquivada (padronização de estilos inline para uso exclusivo dos tokens de `theme.py`).
+- **Fase 3 (Verificação Final e Fecho) (2026-06-25):**
+  - Suíte de 204 testes unitários e de integração 100% verde (pytest).
+  - Ruff e mypy 100% limpos e conformes.
+  - Sincronização e auditoria final concluídas, app pronto para build e lançamento.
+
 
 ## Nota
 

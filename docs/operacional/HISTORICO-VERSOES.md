@@ -4,11 +4,12 @@
 >
 > **Regra de versionamento (obrigatória):** a cada mudança no `02-CONTEXTO-FLOWNC.md`, suba a **Versão** aqui (MAJOR.MINOR.PATCH — ver `docs/_canonico/09-GUIA-INTERACOES.md` §"Regra de versionamento"), atualize a data e registre a linha no histórico abaixo. O documento de contexto principal **não** carrega versão nem changelog.
 
-**Versão atual: 2.0.0** · Última atualização: 2026-06-25
+**Versão atual: 2.1.0** · Última atualização: 2026-06-25
 
 ## Tabela de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 2.1.0 | 2026-06-25 | **Finalização do Lançamento do FlowNC v4 (Fases 2 e 3)**: Conclusão de todas as changes (C1 a C8) e portabilidade ao app, validados via 204 testes pytest verdes, ruff check e mypy estrito. Redesenho da busca compacta no editor, nova tela de Verificação dedicada e persistência atômica silenciosa de histórico em disco. |
 | 2.0.0 | 2026-06-25 | **Pasta canônica renumerada por importância (`00`–`10`)** com o mockup como `01-PAINEL-CONTRATO-VISUAL.html` (movido de `mockups/`). `02-CONTEXTO-FLOWNC` reescrito refletindo o mockup como contrato final; `03-DESIGN-SYSTEM.html` alinhado (chip de ação, CodeCombo e barra de busca portados do contrato); `05-MAPA`, `06-PRD`, `07-ARQUITETURA`, `08-DECISOES`, `09-GUIA-INTERACOES` (reescrito p/ o fluxo atual) e `10-RESPONSIVIDADE` (novo) atualizados. Aposentados → `_descarte/`: CONTEXTO-IA; apagados: refino-painel/*, PAINEL-LOTE-WSD-v2, PLANO-NOVA-PROPOSTA, MONETIZACAO, PAGINA-DE-VENDAS. |
 | 1.9.1 | 2026-06-20 | §9 (Bibliotecas): esclarecido que a biblioteca **Operacional não é base única** — tem **bases separadas por função** (base de códigos para *Substituir*; base de blocos para *Inserir bloco*, onde se salva uma configuração de bloco e se reacessa depois). Cada função que exija itens próprios ganha sua base; a de Consulta segue independente. |
 | 1.9.0 | 2026-06-20 | **Reorganização da documentação por ciclo de vida.** Criada `docs/_canonico/` (contratos protegidos — não mudam sem autorização) com: CONTEXTO-FLOWNC, ARQUITETURA, design-system.html, DESIGN-SYSTEM, MAPA-ELEMENTOS, PRD, DECISOES, MONETIZACAO, PAGINA-DE-VENDAS, PLANO-NOVA-PROPOSTA-PAINEL, guia-design-painel-industrial (+ `LEIA-ME.md`). Criada `docs/operacional/` com este HISTORICO-VERSOES. `PLAN.md`/`HANDOFF.md` mantidos na raiz (exigência das skills `plan-*` e gatilhos de sessão); `CONTRIBUTING.md` na raiz. Sem cópias duplicadas — navegação via `docs/README.md`. Referências ativas reescritas (CLAUDE.md, AGENTS.md, MEMORY, LESSONS, DS-PENDENCIAS, cross-refs dos canônicos); histórico/arquivado não tocado. |
