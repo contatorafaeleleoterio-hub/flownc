@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 import app_paths
-from core.library_store import CodeEntry, LibraryError, load_library
+from core.library_store import CodeEntry, LibraryError, load_library, save_library
 from core.settings_store import AppSettings, load_settings
 from ui import theme
 from ui.components import RailWidget, TopBar
@@ -125,6 +125,7 @@ class MainWindow(QMainWindow):
         self._lote.program_list.programas_alterados.connect(self._sync_pasta)
         self._editor_screen.dirty_changed.connect(self._rail.set_editor_dirty)
         self._codigos.biblioteca_alterada.connect(self._on_biblioteca_alterada)
+        self._lote.cadastrar_codigo.connect(self._on_cadastrar_codigo)
 
     # ============ navegacao ============
     def _ir_para_tela(self, idx: int) -> None:
@@ -159,6 +160,18 @@ class MainWindow(QMainWindow):
         """Recadastro de códigos na tela Códigos: repropaga a todas as telas."""
         self._library = list(entries)
         self._aplicar_biblioteca()
+
+    def _on_cadastrar_codigo(self, codigo: str) -> None:
+        """Salva um código novo na biblioteca e atualiza as telas."""
+        if any(e.find.upper() == codigo.upper() for e in self._library):
+            return
+        entry = CodeEntry(find=codigo, replace="", label="", tags=[])
+        self._library.append(entry)
+        try:
+            save_library(app_paths.library_path(), self._library)
+            self._aplicar_biblioteca()
+        except LibraryError as exc:
+            print(f"[FlowNC] Erro ao salvar biblioteca após cadastro rápido: {exc}", file=sys.stderr)
 
     # ============ Conferência → Publicação (Blocos 5 e 6) ============
     def _on_conferir(self) -> None:

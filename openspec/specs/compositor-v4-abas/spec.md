@@ -25,32 +25,11 @@ O Editor de Lote SHALL viver no **topo central** da tela e apresentar **quatro a
 
 ### Requirement: Aba "Trocar código" com dois dropdowns pesquisáveis
 
-A aba "Trocar código" SHALL exibir dois `QComboBox` pesquisáveis: **Código de origem** e **Trocar por**. Cada dropdown SHALL abrir com campo de busca, seção **"★ Frequentes"** (5 mais usados) e lista completa da biblioteca. Os dropdowns SHALL mostrar **só o código** como texto visível; a **descrição** SHALL aparecer apenas em **tooltip** (ao passar o mouse). O botão "+ Adicionar ao lote" SHALL ser habilitado somente quando **ambos** os campos estiverem preenchidos **e houver ao menos 1 programa marcado** no painel Programas.
+A aba "Substituir" (anteriormente "Trocar código") SHALL exibir dois combos editáveis baseados em `CodeCombo` para **De (código atual)** e **Para (novo código)**. Cada dropdown SHALL permitir busca por digitação, autocomplete integrado via `QCompleter` e tooltip contendo a descrição dos códigos cadastrados ao passar o mouse. O botão "Adicionar edição aos arquivos" SHALL ser habilitado apenas quando ambos os campos estiverem preenchidos e houver ao menos 1 programa marcado.
 
-#### Scenario: Dropdown mostra só código, descrição no tooltip
-
-- **WHEN** o usuário passa o mouse sobre um item no dropdown de origem
-- **THEN** o tooltip exibe a descrição cadastrada do código; o texto visível do item é só o código
-
-#### Scenario: Seção "★ Frequentes" presente
-
-- **WHEN** o usuário abre um dos dropdowns
-- **THEN** os 5 códigos mais usados aparecem no topo com a marcação "★"
-
-#### Scenario: Botão habilitado só com origem e destino
-
-- **WHEN** o usuário seleciona o código de origem mas não o destino
-- **THEN** o botão "+ Adicionar ao lote" permanece desabilitado
-
-#### Scenario: Botão exige programas marcados
-
-- **WHEN** o usuário preenche origem e destino mas nenhum programa está marcado
-- **THEN** o botão "+ Adicionar ao lote" permanece desabilitado com tooltip "Marque ao menos 1 programa"
-
-#### Scenario: Botão habilitado com campos e programas
-
-- **WHEN** o usuário seleciona origem e destino e há ao menos 1 programa marcado
-- **THEN** o botão "+ Adicionar ao lote" fica habilitado
+#### Scenario: Digitação livre com autocomplete
+- **WHEN** o usuário ativa o campo "De" e digita um caractere
+- **THEN** o combo permite a digitação livre e filtra a lista de sugestões do autocomplete com base na entrada do usuário
 
 ### Requirement: Opção explícita "✕ Remover" no dropdown de destino
 
@@ -105,4 +84,26 @@ O sistema SHALL exibir o botão laranja **"Conferir lote →"** no rodapé da li
 
 - **WHEN** há ao menos uma edição e todas têm ≥1 programa no conjunto
 - **THEN** o botão "Conferir lote →" está habilitado
+
+### Requirement: Autocomplete em combos de código
+
+O compositor de lote SHALL equipar os combos de entrada de código (`CodeCombo`) com autocompletar (`QCompleter`) utilizando a biblioteca operacional correspondente.
+- A aba "Substituir" e o input de "Remover" usam autocomplete apenas com códigos simples.
+- A aba "Inserir bloco" usa autocomplete contendo apenas os blocos cadastrados.
+
+#### Scenario: Autocomplete sugere códigos cadastrados
+- **WHEN** o usuário clica e digita "M" na aba Substituir no campo "De"
+- **THEN** o sistema exibe um popup com sugestões de códigos cadastrados que começam com "M" (ex: M08, M09)
+
+### Requirement: Cadastro rápido de novos códigos pelo Compositor
+
+Se o usuário digitar um código que não existe na biblioteca operacional, o combo SHALL oferecer a opção de cadastrar esse código diretamente na biblioteca. O cadastro SHALL validar o formato (SHALL conter apenas letras CNC válidas seguidas de números; não SHALL permitir caracteres especiais ou lixo).
+
+#### Scenario: Cadastrar novo código válido
+- **WHEN** o usuário digita "G99" no campo de Substituir e seleciona a opção "Salvar na biblioteca"
+- **THEN** o código "G99" é gravado em `library.json` e passa a constar no autocomplete dos combos
+
+#### Scenario: Impedir cadastro de formato inválido
+- **WHEN** o usuário digita "INVALID_CODE" e tenta salvar
+- **THEN** o sistema recusa a gravação exibindo um aviso de erro e não insere o registro na biblioteca
 

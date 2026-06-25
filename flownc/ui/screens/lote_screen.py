@@ -103,6 +103,7 @@ class _EdicaoCard(QFrame):
     editar = Signal()
     duplicar = Signal()
     excluir = Signal()
+    atribuir_marcados = Signal()
     programas_alterados = Signal(tuple)   # programas restantes
     expandido_alterado = Signal(bool)     # acordeão abriu/fechou
 
@@ -179,10 +180,36 @@ class _EdicaoCard(QFrame):
         lay.addLayout(linha)
 
         if sem_prog:
-            aviso = QLabel(
-                "Sem programas — adicione programas (em “+ programas”) ou remova esta edição.")
+            aviso_widget = QWidget()
+            aviso_lay = QVBoxLayout(aviso_widget)
+            aviso_lay.setContentsMargins(0, 0, 0, 0)
+            aviso_lay.setSpacing(6)
+
+            aviso = QLabel("Sem programas — associe programas ou remova esta edição.")
             aviso.setObjectName("RcConflict")
-            lay.addWidget(aviso)
+            aviso.setWordWrap(True)
+            aviso_lay.addWidget(aviso)
+
+            btn_lay = QHBoxLayout()
+            btn_lay.setContentsMargins(0, 0, 0, 0)
+            btn_lay.setSpacing(8)
+
+            btn_atribuir = QPushButton("Atribuir marcados")
+            btn_atribuir.setObjectName("GhostBtnV4")
+            btn_atribuir.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn_atribuir.clicked.connect(self.atribuir_marcados.emit)
+
+            btn_remover = QPushButton("Remover edição")
+            btn_remover.setObjectName("GhostBtnV4")
+            btn_remover.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn_remover.clicked.connect(self.excluir.emit)
+
+            btn_lay.addWidget(btn_atribuir)
+            btn_lay.addWidget(btn_remover)
+            btn_lay.addStretch(1)
+            aviso_lay.addLayout(btn_lay)
+
+            lay.addWidget(aviso_widget)
         elif conflito and is_rename:
             aviso = QLabel("Nome repetido — dois programas ficariam com o mesmo nome.")
             aviso.setObjectName("RcConflict")
@@ -325,6 +352,7 @@ class LoteScreen(QWidget):
 
     abrir_arquivo = Signal(str)
     conferir_solicitado = Signal()
+    cadastrar_codigo = Signal(str)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -416,6 +444,7 @@ class LoteScreen(QWidget):
         # Compositor com abas (monta a edição ativa)
         self.compositor = CompositorV4()
         self.compositor.adicionar.connect(self._on_adicionar)
+        self.compositor.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
         rlay.addWidget(self.compositor)
         return zona
 
@@ -444,11 +473,6 @@ class LoteScreen(QWidget):
         self._btn_addprog.setToolTip("Importar programas da pasta para a área de trabalho")
         self._btn_addprog.clicked.connect(self.open_slide_import)
         tlay.addWidget(self._btn_addprog)
-        self._btn_aplicar = QPushButton("Aplicar aos marcados")
-        self._btn_aplicar.setObjectName("GhostBtnV4")
-        self._btn_aplicar.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_aplicar.clicked.connect(self._on_aplicar_marcados)
-        tlay.addWidget(self._btn_aplicar)
         wlay.addWidget(tb)
 
         # Programas (área de trabalho — linha por programa).
@@ -727,32 +751,13 @@ class LoteScreen(QWidget):
         self._config_nome = nome
         self.compositor.carregar_edicao(troca, como_edicao=False)
 
-    # ============ aplicar aos marcados ============
-    def _on_aplicar_marcados(self) -> None:
+    # ============ atribuir aos marcados ============
+    def _on_atribuir_marcados(self, idx: int) -> None:
         marcados = tuple(str(p) for p in self.program_list.get_marcados())
         if not marcados:
             return
-        mudou = False
-        for i, ed in enumerate(self._edicoes):
-            if not ed.programas:
-                self._edicoes[i] = replace(ed, programas=marcados)
-                mudou = True
-        if mudou:
-            self._render_lote()
-
-    def _refresh_aplicar(self) -> None:
-        sem_prog = any(not ed.programas for ed in self._edicoes)
-        marcados = len(self.program_list.get_marcados())
-        self._btn_aplicar.setEnabled(sem_prog and marcados > 0)
-        if not self._edicoes:
-            dica = "Carregue ou monte edições primeiro"
-        elif not sem_prog:
-            dica = "Todas as edições já têm programas"
-        elif marcados == 0:
-            dica = "Marque ao menos 1 programa"
-        else:
-            dica = "Atribui os programas marcados às edições que estão sem programas"
-        self._btn_aplicar.setToolTip(dica)
+        self._edicoes[idx] = replace(self._edicoes[idx], programas=marcados)
+        self._render_lote()
 
     # ============ lote de edições ============
     def _conflitos_por_origem(self) -> dict[str, int]:
@@ -886,6 +891,8 @@ class LoteScreen(QWidget):
             card.editar.connect(lambda i=i: self._on_editar(i))
             card.duplicar.connect(lambda i=i: self._on_duplicar(i))
             card.excluir.connect(lambda i=i: self._on_excluir(i))
+            card.atribuir_marcados.connect(
+                lambda i=i: self._on_atribuir_marcados(i))
             card.programas_alterados.connect(
                 lambda progs, i=i: self._on_programas(i, progs))
             card.expandido_alterado.connect(
@@ -908,7 +915,6 @@ class LoteScreen(QWidget):
         self.program_list.set_chips_por_programa(self._build_chips_map())
         self._update_chip()
         self._refresh_cta()
-        self._refresh_aplicar()
 
     def _update_chip(self) -> None:
         if not self._edicoes:
@@ -935,7 +941,6 @@ class LoteScreen(QWidget):
     def _on_selecao_alterada(self) -> None:
         self.compositor.set_marcados(self.program_list.get_marcados())
         self._refresh_cta()
-        self._refresh_aplicar()
 
     def _refresh_cta(self) -> None:
         n = len(self._edicoes)

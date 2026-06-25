@@ -21,6 +21,8 @@ from pathlib import Path
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QButtonGroup,
+    QComboBox,
+    QCompleter,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -29,7 +31,6 @@ from PySide6.QtWidgets import (
     QPlainTextEdit,
     QPushButton,
     QRadioButton,
-    QScrollArea,
     QSizePolicy,
     QSpinBox,
     QTabWidget,
@@ -40,8 +41,8 @@ from PySide6.QtWidgets import (
 from core.file_handler import read_file
 from core.matcher import find_spans
 from core.rename_file import nome_invalido
-from ui.icons import icon_pixmap
 from core.models import Mode
+from ui.components.code_combo import CodeCombo
 
 # Amostra da biblioteca (FASE 2) — espelha LIB/FREQ de mockups/painel-final.v4.html.
 LIB_EXEMPLO: list[tuple[str, str]] = [
@@ -102,14 +103,8 @@ def _clear_layout(layout: QLayout) -> None:
             w.deleteLater()
 
 
-class LibDropdown(QWidget):
-    """Dropdown pesquisável da biblioteca (libdrop do v4).
-
-    Botão com só o código (descrição no tooltip) que abre um popup com campo de
-    busca, seção "★ Frequentes" e a lista completa. Com `com_remover=True`, o
-    primeiro item é "✕ Remover (sem código)" e selecioná-lo deixa o botão
-    vermelho com o texto "✕ remover".
-    """
+class _LibDropdownCombo(CodeCombo):
+    """Combo editável de códigos e blocos da biblioteca (mockup v4/refinado)."""
 
     alterado = Signal()
 
@@ -125,40 +120,30 @@ class LibDropdown(QWidget):
         self._com_remover = com_remover
         self._lib: list[tuple[str, str]] = list(LIB_EXEMPLO)
         self._freq: list[str] = list(FREQ_EXEMPLO)
-        self._value = ""
         self._is_remove = False
 
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
-        self._btn = QPushButton()
-        self._btn.setObjectName("LibDropBtn")
-        self._btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn.setFixedHeight(44 if big else 32)
-        blay = QHBoxLayout(self._btn)
-        blay.setContentsMargins(12, 0, 12, 0)
-        self._code = QLabel()
-        self._code.setObjectName("LibDropCode")
-        self._caret = QLabel()
-        self._caret.setObjectName("LibDropCaret")
-        self._caret.setPixmap(icon_pixmap("caret-down", 14, "#4E6278"))
-        for lbl in (self._code, self._caret):
-            lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
-        blay.addWidget(self._code)
-        blay.addStretch(1)
-        blay.addWidget(self._caret)
-        self._btn.clicked.connect(self._abrir_popup)
-        lay.addWidget(self._btn)
+        self.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
 
-        self._pop: QFrame | None = None
+        line = self.lineEdit()
+        if line is not None:
+            line.setPlaceholderText(placeholder)
+            line.textChanged.connect(self._on_text_changed)
+            line.editingFinished.connect(self.alterado.emit)
+
+        self.currentIndexChanged.connect(self._on_index_changed)
+        self.setFixedHeight(44 if big else 32)
+        self._update_items()
         self._sync_btn()
 
-    # ============ API pública ============
     def value(self) -> str:
-        return self._value
+        text = self.currentText().strip()
+        if text == _TXT_REMOVER or text == "✕ remover":
+            return ""
+        return text
 
     def is_remove(self) -> bool:
-        return self._is_remove
+        text = self.currentText().strip()
+        return self._com_remover and (text == _TXT_REMOVER or text == "✕ remover")
 
     def set_biblioteca(
         self, biblioteca: list[tuple[str, str]], frequentes: list[str] | None = None
@@ -166,127 +151,177 @@ class LibDropdown(QWidget):
         self._lib = list(biblioteca)
         if frequentes is not None:
             self._freq = list(frequentes)
+        self._update_items()
 
     def set_value(self, code: str, desc: str = "", remover: bool = False) -> None:
-        self._value = code
-        self._is_remove = bool(remover) and code == ""
-        if code and not desc:
-            desc = self._desc(code)
-        self._btn.setToolTip(
-            "Remove o código nos programas marcados" if self._is_remove else desc
-        )
+        if remover:
+            self.setCurrentText(_TXT_REMOVER)
+        else:
+            self.setCurrentText(code)
         self._sync_btn()
         self.alterado.emit()
 
     def clear(self) -> None:
         self.set_value("", "", remover=False)
 
-    # ============ interno ============
     def _desc(self, code: str) -> str:
         return next((d for c, d in self._lib if c == code), "")
 
+    def _update_items(self) -> None:
+        self.blockSignals(True)
+        curr = self.currentText()
+
+        while self.count() > 0:
+            self.removeItem(0)
+
+        sugestoes = []
+        if self._com_remover:
+            sugestoes.append(_TXT_REMOVER)
+
+        for code, desc in self._lib:
+            sugestoes.append(code)
+
+        self.addItems(sugestoes)
+
+        offset = 1 if self._com_remover else 0
+        if self._com_remover:
+            self.setItemData(0, "Destino vazio = remover o código", Qt.ItemDataRole.ToolTipRole)
+
+        for i, (code, desc) in enumerate(self._lib):
+            self.setItemData(i + offset, desc, Qt.ItemDataRole.ToolTipRole)
+
+        completer = QCompleter(sugestoes, self)
+        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+        self.setCompleter(completer)
+
+        self.setCurrentText(curr)
+        self._sync_btn()
+        self.blockSignals(False)
+
     def _sync_btn(self) -> None:
-        empty = self._value == "" and not self._is_remove
-        self._btn.setProperty("empty", empty)
-        self._btn.setProperty("remove", self._is_remove)
-        if self._is_remove:
-            self._code.setText("× remover")
+        remove = self.is_remove()
+        empty = self.value() == "" and not remove
+
+        self.setProperty("empty", empty)
+        self.setProperty("remove", remove)
+
+        line = self.lineEdit()
+        if line is not None:
+            line.setProperty("empty", empty)
+            line.setProperty("remove", remove)
+            _repolish(line)
+
+        _repolish(self)
+
+    def _on_text_changed(self, text: str) -> None:
+        self._sync_btn()
+        self.alterado.emit()
+
+    def _on_index_changed(self, index: int) -> None:
+        self._sync_btn()
+        self.alterado.emit()
+
+
+class LibDropdown(QWidget):
+    """Wrapper que junta o combo editável de códigos com o botão 'Salvar na biblioteca'."""
+
+    alterado = Signal()
+    cadastrar_codigo = Signal(str)
+
+    def __init__(
+        self,
+        placeholder: str = "Selecione o código",
+        com_remover: bool = False,
+        big: bool = True,
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(2)
+
+        self.drop = _LibDropdownCombo(placeholder, com_remover, big, self)
+        self.drop.alterado.connect(self.alterado.emit)
+        
+        line = self.drop.lineEdit()
+        if line is not None:
+            line.textChanged.connect(self._on_text_changed)
+
+        lay.addWidget(self.drop)
+
+        self.btn_save = QPushButton()
+        self.btn_save.setObjectName("SaveInlineBtn")
+        self.btn_save.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_save.setVisible(False)
+        self.btn_save.clicked.connect(self._on_save_clicked)
+        lay.addWidget(self.btn_save)
+
+    def value(self) -> str:
+        return self.drop.value()
+
+    def is_remove(self) -> bool:
+        return self.drop.is_remove()
+
+    def currentText(self) -> str:
+        return self.drop.currentText()
+
+    def set_biblioteca(
+        self, biblioteca: list[tuple[str, str]], frequentes: list[str] | None = None
+    ) -> None:
+        self.drop.set_biblioteca(biblioteca, frequentes)
+        self._on_text_changed(self.drop.currentText())
+
+    def set_value(self, code: str, desc: str = "", remover: bool = False) -> None:
+        self.drop.set_value(code, desc, remover)
+        self._on_text_changed(self.drop.currentText())
+
+    def clear(self) -> None:
+        self.drop.clear()
+        self._on_text_changed("")
+
+    def setFixedWidth(self, w: int) -> None:
+        super().setFixedWidth(w)
+        self.drop.setFixedWidth(w)
+
+    def _on_text_changed(self, text: str) -> None:
+        text = text.strip()
+        if not text:
+            self.btn_save.setVisible(False)
+            return
+
+        # Regex inegociável do plano: r"^[a-zA-Z][0-9]+(\.[0-9]+)?$"
+        match = re.match(r"^[a-zA-Z][0-9]+(\.[0-9]+)?$", text)
+        if not match:
+            self.btn_save.setVisible(False)
+            return
+
+        # Verifica se já existe na biblioteca (case-insensitive)
+        ja_existe = False
+        for code, _ in self.drop._lib:
+            if code.strip().upper() == text.upper():
+                ja_existe = True
+                break
+
+        if ja_existe:
+            self.btn_save.setVisible(False)
         else:
-            self._code.setText(self._value or self._placeholder)
-        for w in (self._btn, self._code):
-            w.setProperty("empty", empty)
-            w.setProperty("remove", self._is_remove)
-            _repolish(w)
+            self.btn_save.setText(f"Salvar '{text.upper()}' na biblioteca?")
+            self.btn_save.setVisible(True)
 
-    def _abrir_popup(self) -> None:
-        pop = QFrame(self, Qt.WindowType.Popup)
-        pop.setObjectName("LibPop")
-        pop.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        play = QVBoxLayout(pop)
-        play.setContentsMargins(8, 8, 8, 8)
-        play.setSpacing(8)
-
-        busca = QLineEdit()
-        busca.setObjectName("LibSearch")
-        busca.setPlaceholderText("Procurar código…")
-        busca.setClearButtonEnabled(True)
-        play.addWidget(busca)
-
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        host = QWidget()
-        self._list_lay = QVBoxLayout(host)
-        self._list_lay.setContentsMargins(0, 0, 0, 0)
-        self._list_lay.setSpacing(2)
-        scroll.setWidget(host)
-        play.addWidget(scroll)
-
-        busca.textChanged.connect(self._render_lista)
-        self._pop = pop
-        self._render_lista("")
-
-        pop.setFixedWidth(max(240, self._btn.width()))
-        pop.setMaximumHeight(280)
-        abaixo = self._btn.mapToGlobal(self._btn.rect().bottomLeft())
-        pop.move(abaixo.x(), abaixo.y() + 4)
-        pop.show()
-        busca.setFocus()
-
-    def _render_lista(self, q: str) -> None:
-        _clear_layout(self._list_lay)
-        q = (q or "").strip().lower()
-
-        def add_item(code: str, desc: str, remover: bool = False) -> None:
-            it = QPushButton(_TXT_REMOVER if remover else code)
-            it.setObjectName("LibItem")
-            it.setProperty("remove", remover)
-            it.setToolTip("Destino vazio = remover o código" if remover else desc)
-            it.setCursor(Qt.CursorShape.PointingHandCursor)
-            it.clicked.connect(lambda _=False, c=code, d=desc, r=remover: self._pick(c, d, r))
-            self._list_lay.addWidget(it)
-
-        def add_hint(texto: str) -> None:
-            h = QLabel(texto)
-            h.setObjectName("LibHint")
-            self._list_lay.addWidget(h)
-
-        if self._com_remover and not q:
-            add_item("", "", remover=True)
-        if not q:
-            freq = [(c, d) for c, d in self._lib if c in self._freq]
-            if freq:
-                add_hint("★ Frequentes")
-                for c, d in freq:
-                    add_item(c, d)
-            add_hint(f"Todos · {len(self._lib)}")
-            for c, d in self._lib:
-                add_item(c, d)
-        else:
-            achados = [
-                (c, d) for c, d in self._lib
-                if q in c.lower() or q in d.lower()
-            ]
-            if achados:
-                for c, d in achados:
-                    add_item(c, d)
-            else:
-                vazio = QLabel("Nenhum código")
-                vazio.setObjectName("LibHint")
-                self._list_lay.addWidget(vazio)
-        self._list_lay.addStretch(1)
-
-    def _pick(self, code: str, desc: str, remover: bool) -> None:
-        if self._pop is not None:
-            self._pop.close()
-            self._pop = None
-        self.set_value(code, desc, remover=remover)
+    def _on_save_clicked(self) -> None:
+        text = self.drop.currentText().strip().upper()
+        if text:
+            self.cadastrar_codigo.emit(text)
+            self.btn_save.setVisible(False)
 
 
 class CompositorV4(QWidget):
     """Compositor com abas: monta uma `Edicao` e emite `adicionar` para o lote."""
 
     adicionar = Signal(object)  # Edicao
+    cadastrar_codigo = Signal(str)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -367,6 +402,7 @@ class CompositorV4(QWidget):
         campo_src.addWidget(self._label_caps("CÓDIGO DE ORIGEM"))
         self.drop_origem = LibDropdown(placeholder="Selecione o código")
         self.drop_origem.alterado.connect(self._refresh_add)
+        self.drop_origem.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
         campo_src.addWidget(self.drop_origem)
         campo_src.addStretch(1)
         lay.addLayout(campo_src, stretch=1)
@@ -377,6 +413,7 @@ class CompositorV4(QWidget):
         self.drop_destino = LibDropdown(
             placeholder="Selecione o destino", com_remover=True)
         self.drop_destino.alterado.connect(self._refresh_add)
+        self.drop_destino.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
         campo_dst.addWidget(self.drop_destino)
         campo_dst.addStretch(1)
         lay.addLayout(campo_dst, stretch=1)
@@ -421,6 +458,7 @@ class CompositorV4(QWidget):
         self.drop_ancora.setFixedWidth(128)
         self.drop_ancora.set_value("G54")
         self.drop_ancora.alterado.connect(self._on_ins_mudou)
+        self.drop_ancora.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
         l1.addWidget(self.drop_ancora)
         l1.addStretch(1)
         campo_pos.addLayout(l1)

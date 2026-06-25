@@ -778,6 +778,14 @@ QPushButton#EdInsertBtn:hover {
     color: ${COLOR_TEXT_SECONDARY};
 }
 
+#LibSectionHeader {
+    color: ${COLOR_TEXT_PRIMARY};
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
 #LibBlk {
     background-color: ${COLOR_ACCENT_BG};
     color: ${COLOR_ACCENT};
@@ -1779,5 +1787,24 @@ QLabel#CebTxt {
     font-size: 12px;
     font-weight: 600;
     color: ${COLOR_TEXT_PRIMARY};
+}
+
+QPushButton#SaveInlineBtn {
+    background-color: ${COLOR_ACCENT_BG};
+    color: ${COLOR_ACCENT};
+    border: 1px dashed ${COLOR_ACCENT_BORDER};
+    border-radius: 4px;
+    min-height: 24px;
+    max-height: 24px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0px 8px;
+    margin-top: 2px;
+}
+
+QPushButton#SaveInlineBtn:hover {
+    background-color: ${COLOR_ACCENT};
+    color: ${COLOR_ON_ACCENT};
+    border-style: solid;
 }
 

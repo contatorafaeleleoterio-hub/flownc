@@ -94,6 +94,13 @@ class _AddCodeDialog(QDialog):
             tags=[TAG_BLOCO] if bloco else [],
         )
 
+    def carregar_dados(self, entry: CodeEntry) -> None:
+        self.setWindowTitle("Editar código")
+        self.ed_code.setText(entry.find)
+        self.ed_code.setReadOnly(True)
+        self.ed_desc.setText(entry.label)
+        self.ed_block.setPlainText(entry.replace or "")
+
 
 class CodigosScreen(QWidget):
     """Tela-lugar 'Códigos' (índice 2 do QStackedWidget)."""
@@ -143,6 +150,29 @@ class CodigosScreen(QWidget):
         self._lay = QVBoxLayout(host)
         self._lay.setContentsMargins(0, 0, 0, 0)
         self._lay.setSpacing(6)
+
+        # Seção Códigos
+        self._lbl_secao_codigos = QLabel("Códigos Simples")
+        self._lbl_secao_codigos.setObjectName("LibSectionHeader")
+        self._lay.addWidget(self._lbl_secao_codigos)
+
+        self._widget_codigos = QWidget()
+        self._lay_codigos = QVBoxLayout(self._widget_codigos)
+        self._lay_codigos.setContentsMargins(0, 0, 0, 0)
+        self._lay_codigos.setSpacing(6)
+        self._lay.addWidget(self._widget_codigos)
+
+        # Seção Blocos
+        self._lbl_secao_blocos = QLabel("Blocos de Código")
+        self._lbl_secao_blocos.setObjectName("LibSectionHeader")
+        self._lay.addWidget(self._lbl_secao_blocos)
+
+        self._widget_blocos = QWidget()
+        self._lay_blocos = QVBoxLayout(self._widget_blocos)
+        self._lay_blocos.setContentsMargins(0, 0, 0, 0)
+        self._lay_blocos.setSpacing(6)
+        self._lay.addWidget(self._widget_blocos)
+
         self._lay.addStretch(1)
         self._scroll.setWidget(host)
         root.addWidget(self._scroll, stretch=1)
@@ -178,11 +208,27 @@ class CodigosScreen(QWidget):
             row.setParent(None)
             row.deleteLater()
         self._rows = []
+
         itens = self._filtrados()
-        for entry in itens:
+        codigos_simples = [e for e in itens if not tem_bloco(e)]
+        blocos = [e for e in itens if tem_bloco(e)]
+
+        # Códigos Simples
+        self._lbl_secao_codigos.setVisible(bool(codigos_simples) or not self._filtro)
+        self._widget_codigos.setVisible(bool(codigos_simples) or not self._filtro)
+        for entry in codigos_simples:
             row = self._build_row(entry)
-            self._lay.insertWidget(self._lay.count() - 1, row)
+            self._lay_codigos.addWidget(row)
             self._rows.append(row)
+
+        # Blocos
+        self._lbl_secao_blocos.setVisible(bool(blocos) or not self._filtro)
+        self._widget_blocos.setVisible(bool(blocos) or not self._filtro)
+        for entry in blocos:
+            row = self._build_row(entry)
+            self._lay_blocos.addWidget(row)
+            self._rows.append(row)
+
         total = len(self._entries)
         plural = "" if total == 1 else "s"
         texto = f"{total} código{plural} cadastrado{plural}"
@@ -209,6 +255,11 @@ class CodigosScreen(QWidget):
             tag.setObjectName("LibBlk")
             tag.setToolTip(entry.replace)
             lay.addWidget(tag)
+
+        btn_edit = ActionButton("edit", "Editar")
+        btn_edit.clicked.connect(lambda _=False, e=entry: self._on_editar(e))
+        lay.addWidget(btn_edit)
+
         btn = ActionButton("del", "Excluir")
         btn.clicked.connect(lambda _=False, e=entry: self._on_remover(e))
         lay.addWidget(btn)
@@ -220,6 +271,18 @@ class CodigosScreen(QWidget):
             return
         novo = dlg.resultado()
         self._entries = [e for e in self._entries if e.find != novo.find]
+        self._entries.append(novo)
+        self._persistir()
+        self._rebuild()
+        self.biblioteca_alterada.emit(list(self._entries))
+
+    def _on_editar(self, entry: CodeEntry) -> None:
+        dlg = _AddCodeDialog(self)
+        dlg.carregar_dados(entry)
+        if dlg.exec() != QDialog.DialogCode.Accepted:
+            return
+        novo = dlg.resultado()
+        self._entries = [e for e in self._entries if e.find != entry.find]
         self._entries.append(novo)
         self._persistir()
         self._rebuild()

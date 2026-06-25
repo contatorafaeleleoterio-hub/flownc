@@ -792,16 +792,20 @@ def test_lote_aplicar_aos_marcados(app: QApplication, tmp_path) -> None:
 
     lote = LoteScreen()
     lote._on_adicionar(Edicao(tipo="swap", origem="G54", destino="G55"))  # 0 programas
-    assert not lote._btn_aplicar.isEnabled()  # nada marcado ainda
+    assert len(lote._cards) == 1
+
+    # Sem programas marcados, chamar atribuir não associa nada
+    lote._on_atribuir_marcados(0)
+    assert len(lote.get_edicoes()[0].programas) == 0
+
     progs = _criar_programas(tmp_path, 3)
     lote.program_list.set_programs(progs)
     lote.program_list._toggle_all()
-    assert lote._btn_aplicar.isEnabled()  # edição sem programas + marcados
-    lote._on_aplicar_marcados()
+
+    # Com programas marcados, atribuir associa os programas
+    lote._on_atribuir_marcados(0)
     nomes = {Path(p).name for p in lote.get_edicoes()[0].programas}
     assert nomes == {p.name for p in progs}
-    # já com programas, o botão desabilita
-    assert not lote._btn_aplicar.isEnabled()
 
 
 # ============ editor · inserir bloco (Bloco 8.7) ============
@@ -915,3 +919,34 @@ def test_main_window_realmente_aplica_qss(app: QApplication) -> None:
     """A janela principal aplica a folha de estilo — não fica sem tema."""
     win = MainWindow()
     assert len(win.styleSheet()) > 1000  # QSS aplicado, não vazio/descartado
+
+
+def test_lib_dropdown_save_new_code(app: QApplication) -> None:
+    from ui.components.compositor_v4 import LibDropdown
+
+    drop = LibDropdown()
+    # Mock da biblioteca com G54 e M3
+    drop.set_biblioteca([("G54", "Origem 1"), ("M3", "Liga spindle")])
+
+    # Caso 1: Código novo e válido -> Deve mostrar o botão
+    drop.drop.setCurrentText("G99")
+    assert not drop.btn_save.isHidden()
+    assert drop.btn_save.text() == "Salvar 'G99' na biblioteca?"
+
+    # Caso 2: Código já existente -> Deve ocultar o botão
+    drop.drop.setCurrentText("G54")
+    assert drop.btn_save.isHidden()
+
+    # Caso 3: Código inválido -> Deve ocultar o botão
+    drop.drop.setCurrentText("G")
+    assert drop.btn_save.isHidden()
+    drop.drop.setCurrentText("123")
+    assert drop.btn_save.isHidden()
+
+    # Caso 4: Salvar dispara o sinal com o código em maiúscula
+    drop.drop.setCurrentText("g98")
+    sinal_recebido = []
+    drop.cadastrar_codigo.connect(sinal_recebido.append)
+    drop.btn_save.click()
+    assert sinal_recebido == ["G98"]
+    assert drop.btn_save.isHidden()
