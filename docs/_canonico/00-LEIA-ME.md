@@ -5,6 +5,8 @@ Esta pasta contém os **contratos** do FlowNC: a fonte de verdade do produto, da
 
 **Regra:** os arquivos aqui **não podem ser alterados sem autorização explícita do Mestre.** Qualquer mudança nestes documentos precisa de aprovação antes de ser feita.
 
+> **★ REGRA DE FIDELIDADE VISUAL (inegociável — qualquer nova implementação):** todo código da parte visual e toda edição de design devem ser **fiéis ao contrato `01-PAINEL-CONTRATO-VISUAL.html` e ao Design System `03-DESIGN-SYSTEM.html`/`04`**. **Proibido "port aproximado":** divergência de layout, espaçamento, cor, tipografia, componente, estado ou comportamento é **defeito a corrigir contra o contrato/DS**, não variação aceitável. Conferir **item a item** antes de fechar qualquer tarefa visual.
+
 - `00-LEIA-ME.md` — este índice.
 - **`01-PAINEL-CONTRATO-VISUAL.html`** — **contrato visual do painel** (mockup refinado aprovado 24/06/2026); fonte única de layout/comportamento. Onde algo divergir, **o mockup vence**.
 - **`02-CONTEXTO-FLOWNC.md`** — fonte de verdade central (produto, problema, experiência, estado).

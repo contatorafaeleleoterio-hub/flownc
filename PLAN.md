@@ -13,6 +13,8 @@ status: concluído · última revisão: 2026-06-25 (Fase 3 executada e aprovada)
 ## Regra de ouro (inegociável)
 Nenhuma UI nasce no app sem estar **antes no mockup aprovado** (derivado da nova proposta de painel). Divergência mockup↔app = dívida a quitar. Verificação sempre no venv `flownc/.venv` (PySide6 6.11.1): `pytest` + `mypy` + `ruff` verdes, zero regressões.
 
+**★ Fidelidade visual (inegociável — qualquer nova implementação):** todo código da parte visual e toda edição de design devem ser **fiéis ao contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` e ao Design System `03`/`04`**. **Proibido "port aproximado":** divergência de layout, espaçamento, cor, tipografia, componente, estado ou comportamento é **defeito a corrigir contra o contrato/DS**, não variação aceitável. Conferir **item a item** antes de fechar; ao refinar o contrato, re-sincronizar o app na mesma leva. (Ver decisão `#15` em `08-DECISOES.md`.)
+
 ## Glossário (termos recorrentes — para qualquer agente externo entender sem abrir outros docs)
 - **WSD v2.0** — nome da direção/versão aprovada do painel de Edições em Lote (é um rótulo da versão, não uma sigla a ser expandida aqui). Suas especificações de fluxo e comportamento estão em `docs/_canonico/09-GUIA-INTERACOES.md`.
 - **mockup-contrato** — `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`: o protótipo HTML/CSS **refinado e aprovado (24/06/2026)**; é o contrato visual e comportamental do painel e a **fonte única da verdade do desenho**. Qualquer divergência (app, DS ou outro doc) é dívida a quitar contra ele. Material de painéis anteriores fica em `_descarte/` e não deve ser consultado.

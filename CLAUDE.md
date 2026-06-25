@@ -13,6 +13,8 @@
 
 > **Regra de processo — MOCKUP PRIMEIRO:** o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` é o **contrato** de design (refinado aprovado em 24/06/2026 — material anterior em `_descarte/`, não consultar). Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
 
+> **★ REGRA DE FIDELIDADE VISUAL (inegociável — vale para QUALQUER nova implementação, a qualquer momento):** todo código da parte visual e toda edição de design devem ser **fiéis ao contrato** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` **e às regras do Design System** `docs/_canonico/03-DESIGN-SYSTEM.html` (+ `04-DESIGN-SYSTEM.md`). **Proibido "port aproximado":** se o código divergir do contrato/DS em layout, espaçamento, cor, tipografia, componente, estado ou comportamento, isso é **defeito a corrigir** — não uma variação aceitável. Antes de fechar qualquer tarefa visual, conferir **item a item** contra o contrato + DS. Quem mudou o contrato e não re-sincronizou o app deixou dívida; quem implementa UI re-verifica a fidelidade sempre.
+
 ## Estrutura
 - `flownc/ui/` — interface v4: `main_window.py` (maestro: topo + rail + `QStackedWidget`), `components/` (`rail.py`, `top_bar.py`, `code_combo.py`), `screens/` (Lote/Editor/Códigos/Histórico), `editor_panel.py` (motor de edição, adaptado no Bloco 7).
 - `flownc/core/` — lógica estável (`inplace_save.py`, matcher, etc.).

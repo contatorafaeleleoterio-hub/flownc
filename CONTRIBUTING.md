@@ -17,12 +17,17 @@ Regra: testes **verdes**, zero regressões, mypy e ruff limpos antes de fechar u
 - PyInstaller via `flownc/FlowNC.spec` → `flownc/dist/FlowNC/FlowNC.exe` (onedir, portátil, offline).
 
 ## Mudança de UI — ciclo obrigatório (fonte única)
-Toda alteração de interface segue a ordem **mockup → design-system → doc canônico → app**. O contrato é `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (refinado aprovado 24/06/2026); os tokens vêm de `docs/_canonico/03-DESIGN-SYSTEM.html`, alinhado a ele. Checklist antes de fechar:
+Toda alteração de interface segue a ordem **mockup → design-system → doc canônico → app**. O contrato é `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (refinado aprovado 24/06/2026); os tokens vêm de `docs/_canonico/03-DESIGN-SYSTEM.html`, alinhado a ele.
+
+> **★ REGRA DE FIDELIDADE VISUAL (inegociável):** o código da parte visual deve ser **fiel** ao contrato `01` e ao Design System `03`/`04`. **Proibido "port aproximado":** qualquer divergência de layout, espaçamento, cor, tipografia, componente, estado ou comportamento é **defeito a corrigir contra o contrato/DS**, não variação aceitável. Ao refinar o contrato, re-sincronizar o app na mesma leva. (Ver decisão `#15` em `docs/_canonico/08-DECISOES.md`.)
+
+Checklist antes de fechar:
 1. O arquivo certo foi tocado? (`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` — não outro HTML).
 2. O token/componente novo está no design system?
-3. O contexto canônico (`02-CONTEXTO-FLOWNC.md`) reflete a mudança?
-4. Não sobrou referência a mockup antigo (sem banner de histórico)?
-5. O bloco de fonte única continua presente nos contratos?
+3. **O app ficou fiel ao contrato + DS (item a item: layout, espaçamento, cor, tipografia, componente, estado, comportamento)? Sem "port aproximado".**
+4. O contexto canônico (`02-CONTEXTO-FLOWNC.md`) reflete a mudança?
+5. Não sobrou referência a mockup antigo (sem banner de histórico)?
+6. O bloco de fonte única continua presente nos contratos?
 
 ## Protocolo de sessão
 - Início ("continuar"): ler `docs/_canonico/02-CONTEXTO-FLOWNC.md` + `HANDOFF.md`, resumir em ≤3 linhas (onde parou + próximo passo), executar.
