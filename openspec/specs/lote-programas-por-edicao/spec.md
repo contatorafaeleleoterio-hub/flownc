@@ -5,48 +5,35 @@ TBD - created by archiving change lote-edicoes-por-programa. Update Purpose afte
 ## Requirements
 ### Requirement: Cada edição guarda seu próprio conjunto de programas
 
-O sistema SHALL associar a cada edição do lote um **conjunto próprio de programas**, fotografado no
-momento em que o operador clica "+ Adicionar ao lote" (os programas marcados naquele instante no
-painel Programas). A conferência e a publicação SHALL aplicar cada edição **apenas aos programas do
-conjunto dela**, não a uma marcação global. Alterar a marcação no painel Programas após adicionar
-NOT SHALL alterar o conjunto de uma edição já no lote.
+O sistema SHALL anexar cada edição montada como **chip na linha dos programas marcados** no momento em que o operador clica "Adicionar edição aos arquivos" (fotografando os programas marcados naquele instante). As edições SHALL ser **planejadas (pending)** — não tocam o arquivo até o usuário clicar **Executar**. A área de trabalho SHALL ser a verdade única do estado: cada linha mostra seus chips, conflitos e o atalho de edição manual. Alterar a marcação após anexar NOT SHALL alterar os chips já anexados.
 
-#### Scenario: Adicionar fotografa os programas marcados
-
-- **WHEN** o operador marca 10 programas e clica "+ Adicionar ao lote" com uma troca G54 → G55
-- **THEN** a edição criada guarda exatamente esses 10 programas, independente de marcações futuras
+#### Scenario: Anexar fotografa os programas marcados
+- **WHEN** o operador marca 10 programas e clica "Adicionar edição aos arquivos" com uma troca G54 → G55
+- **THEN** o chip "Substituir" é anexado exatamente nesses 10 programas, sem tocar nenhum arquivo, independente de marcações futuras
 
 #### Scenario: Edições diferentes, escopos diferentes
+- **WHEN** o operador anexa G54 → G55 com 10 programas, depois desmarca, marca outros 6 e anexa M8 → M9
+- **THEN** os 10 primeiros mantêm o chip Substituir e os 6 recebem o novo chip — sem misturar
 
-- **WHEN** o operador adiciona G54 → G55 com 10 programas marcados, depois desmarca, marca outros 6 e adiciona M8 → M9
-- **THEN** a primeira edição mantém seus 10 programas e a segunda guarda os 6 — sem misturar
-
-#### Scenario: Marcar/desmarcar depois não afeta edições no lote
-
-- **WHEN** o operador altera a marcação no painel Programas após já ter adicionado edições
-- **THEN** os conjuntos das edições existentes permanecem inalterados
+#### Scenario: Planejado até Executar
+- **WHEN** existem chips anexados mas o operador ainda não clicou Executar
+- **THEN** nenhum arquivo foi modificado no disco; os chips representam apenas o plano
 
 ### Requirement: Contagem de programas e dropdown no cartão
 
-O sistema SHALL exibir, na ponta direita de cada cartão de edição, a **contagem de programas** da
-edição (ex.: "3 programas") como um controle clicável. Clicar SHALL abrir um **dropdown** listando
-os programas daquela edição (nome em fonte monoespaçada). O cartão SHALL manter também as ações
-**⧉ duplicar** e **✕ excluir** a edição.
+Cada edição anexada SHALL ser exibida como **chip clicável na linha do programa**, com colapso `+N` a partir de 3 chips e conflito âmbar sempre visível. Clicar num chip SHALL abrir a **gaveta de detalhe inline** (`exprow-expand`), recuada e distinta da linha, com barra de acento na cor da operação, mini-cabeçalho "Detalhe da edição · {programa}", o de→para (ou detalhe) em chip removível e um ✕ para desfazer apenas aquela edição daquele programa. A contagem global (programas · edições · avisos) SHALL aparecer no rodapé de resumo.
 
-#### Scenario: Cartão mostra a contagem
+#### Scenario: Chip abre gaveta de detalhe
+- **WHEN** o operador clica num chip de edição numa linha de programa
+- **THEN** abre a gaveta inline com o de→para e o ✕ para desfazer apenas aquela edição
 
-- **WHEN** uma edição com 3 programas é exibida no lote
-- **THEN** o cartão mostra "3 programas" na ponta direita, ao lado de ⧉ e ✕
+#### Scenario: Desfazer por chip atualiza contagem
+- **WHEN** o operador clica no ✕ da gaveta de detalhe de um chip
+- **THEN** aquela edição é removida só daquele programa e o contador de edições no rodapé é atualizado
 
-#### Scenario: Abrir o dropdown lista os programas
-
-- **WHEN** o operador clica na contagem de programas de um cartão
-- **THEN** abre um dropdown com a lista dos programas daquela edição, um por linha
-
-#### Scenario: Excluir o cartão remove a edição inteira
-
-- **WHEN** o operador clica em ✕ no cartão
-- **THEN** a edição é removida do lote e os cartões restantes são renumerados
+#### Scenario: Resumo no rodapé
+- **WHEN** há programas importados, selecionados, edições planejadas e avisos
+- **THEN** o rodapé mostra as contagens reais (N programas · N edições · N avisos) coerentes com a fila visível
 
 ### Requirement: Remover programa de uma edição com desfazer
 

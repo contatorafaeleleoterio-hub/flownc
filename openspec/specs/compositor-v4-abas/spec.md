@@ -9,17 +9,19 @@ TBD - created by archiving change plano-execucao-mockup-v4. Update Purpose after
 ## Requirements
 ### Requirement: Compositor com duas abas
 
-O sistema SHALL implementar o compositor de edições como um `QTabWidget` com exatamente **duas abas**: "Trocar código" e "➕ Inserir bloco". As abas SHALL compartilhar o mesmo botão **"+ Adicionar ao lote"** abaixo do tab widget. O botão SHALL estar desabilitado até que os campos obrigatórios da aba ativa estejam preenchidos.
+O Editor de Lote SHALL viver no **topo central** da tela e apresentar **quatro abas segmented sempre visíveis**: **Substituir · Inserir · Renomear · Remover** (padrão Substituir). Só a área de campos abaixo das abas SHALL trocar. O botão **"Adicionar edição aos arquivos"** SHALL ficar em **linha própria, alinhado à esquerda, abaixo dos campos** (separado por divisória pontilhada), com dica dinâmica ("Será aplicada aos N programas marcados"). O botão SHALL habilitar somente com os campos obrigatórios da aba ativa preenchidos **e** ≥1 programa marcado.
 
-#### Scenario: Duas abas sempre presentes
-
+#### Scenario: Quatro abas segmented sempre presentes
 - **WHEN** a tela Lote é aberta
-- **THEN** o compositor exibe as abas "Trocar código" e "➕ Inserir bloco" e o botão "+ Adicionar ao lote" abaixo
+- **THEN** o Editor de Lote no topo exibe as abas Substituir, Inserir, Renomear e Remover, com Substituir ativa por padrão
 
-#### Scenario: Botão desabilitado sem campos preenchidos
+#### Scenario: Botão em linha própria com dica
+- **WHEN** os campos da aba ativa estão preenchidos e há ≥1 programa marcado
+- **THEN** "Adicionar edição aos arquivos" habilita, em linha própria à esquerda, com a dica "Será aplicada aos N programas marcados"
 
-- **WHEN** a aba "Trocar código" está ativa e nenhum código de origem foi selecionado
-- **THEN** o botão "+ Adicionar ao lote" permanece desabilitado
+#### Scenario: Editor atenuado sem fila
+- **WHEN** não há programas na área de trabalho
+- **THEN** o corpo do Editor de Lote entra em await-import (atenuado) com dica âmbar "Importe programas para começar"
 
 ### Requirement: Aba "Trocar código" com dois dropdowns pesquisáveis
 
@@ -66,27 +68,15 @@ O dropdown "Trocar por" SHALL incluir o item especial **"✕ Remover (sem códig
 
 ### Requirement: Lote de edições como lista de cartões numerados
 
-O sistema SHALL exibir as edições adicionadas como **cartões numerados** na lista de edições. Cada cartão SHALL mostrar: número sequencial, a edição (troca `A → B`, `A → remover` ou `➕ bloco`) e, na ponta direita, a **contagem de programas** da edição (clicável, abre o dropdown de programas) seguida das ações **⧉ duplicar** e **✕ excluir**. Para cartões de troca de código, origem e destino SHALL ser **editáveis inline** (clique abre o dropdown da biblioteca no próprio cartão). Ao adicionar, o cartão novo SHALL piscar brevemente e a lista SHALL rolar até ele.
+As edições montadas SHALL ser representadas como **chips na linha de cada programa** (não como lista separada de cartões numerados). Não SHALL existir "lista de alterações" em lugar nenhum: a lista é a coluna de chips dentro de cada programa. Cada chip SHALL ter ícone + palavra da ação, cor por operação, e SHALL ser clicável para abrir a gaveta de detalhe inline com de→para e ✕ para desfazer apenas aquela edição.
 
-#### Scenario: Adicionar edição cria cartão numerado
+#### Scenario: Edição vira chip na linha
+- **WHEN** o usuário clica "Adicionar edição aos arquivos" com programas marcados
+- **THEN** a edição aparece como chip na linha de cada programa marcado, sem criar cartão numerado separado
 
-- **WHEN** o usuário clica em "+ Adicionar ao lote"
-- **THEN** um cartão numerado é adicionado à lista; o cartão novo pisca e a lista rola até ele
-
-#### Scenario: Cartão exibe contagem de programas e ações
-
-- **WHEN** um cartão de troca com 3 programas é exibido
-- **THEN** o cartão mostra "3 programas" (clicável), ⧉ duplicar e ✕ excluir na ponta direita
-
-#### Scenario: Editar origem/destino inline
-
-- **WHEN** o usuário clica no código de origem ou destino de um cartão de troca
-- **THEN** o dropdown pesquisável abre no próprio cartão e a escolha atualiza a edição na hora
-
-#### Scenario: Excluir cartão remove da lista
-
-- **WHEN** o usuário clica em ✕ num cartão
-- **THEN** o cartão é removido e os demais são renumerados
+#### Scenario: Detalhe e desfazer por chip
+- **WHEN** o usuário clica num chip
+- **THEN** abre a gaveta de detalhe inline com o de→para e um ✕ que desfaz apenas aquela edição e atualiza o contador
 
 ### Requirement: Destaque âmbar para conflitos
 

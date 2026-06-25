@@ -74,6 +74,6 @@
 
 ## 9. Fechamento
 
-- [ ] 9.1 `pytest` verde (zero regressão de core) + smoke final das 4 telas no venv `flownc/.venv`
-- [ ] 9.2 Registrar follow-up de espelho mockup↔DS (HANDOFF §5) e atualizar `HANDOFF.md` / `PLAN.md`
+- [x] 9.1 `pytest` verde (zero regressão de core) + smoke final das 4 telas no venv `flownc/.venv` — **197 passed** (16.4s); 4 telas (Lote/Editor/Códigos/Histórico) montam e navegam sem exceção (offscreen).
+- [x] 9.2 Registrar follow-up de espelho mockup↔DS (HANDOFF §5) e atualizar `HANDOFF.md` / `PLAN.md` — HANDOFF reescrito (estado 39/41 + follow-up DS); PLAN.md FASE 2 com nota de estado da change.
 - [ ] 9.3 `/opsx:archive` da change após aprovação do Mestre

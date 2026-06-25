@@ -9,27 +9,33 @@ TBD - created by archiving change lote-corrigir-vao-paineis. Update Purpose afte
 ## Requirements
 ### Requirement: Painéis da tela Lote dividem a largura igual ao mockup
 
-Na tela Lote do app, os painéis Programas (esquerda) e Lote de edições (direita) MUST dividir a
-largura disponível em proporção ~50/50, preenchendo a linha, com apenas o espaçamento de 16px
-entre eles — sem faixa vazia central — espelhando `mockups/painel-final.v4.html`.
+A tela de Lote SHALL adotar a estrutura de zonas do WSD v2.0 refinado, no lugar da divisão 50/50 de painéis do v4: topbar global (54px) · menu lateral retrátil (`sbnav`, ~232px, recolhe a 60px) · **Editor de Lote no topo central** · **Área de Trabalho** (Explorer denso) abaixo · **painel direito deslizante** (~½ tela, recolhido por padrão) · **rodapé de resumo** (72px, largura total). O conteúdo central SHALL ter largura máxima ~1240px centralizada, com vazios nas extremidades em telas largas.
 
-#### Scenario: Janela em largura normal
+#### Scenario: Zonas em largura normal
 - **WHEN** a tela Lote é exibida numa janela de largura típica
-- **THEN** cada painel ocupa aproximadamente metade da largura, sem vão de fundo aparecendo no meio
+- **THEN** aparecem topbar, menu lateral, Editor de Lote no topo, Área de Trabalho abaixo e rodapé de resumo, com o conteúdo central limitado a ~1240px
 
-#### Scenario: Cabeçalho do painel Programas não força mais que a metade
-- **WHEN** o painel Programas tem sua fileira de botões de ação no cabeçalho
-- **THEN** essa fileira não impõe uma largura mínima maior que a metade da tela
-- **AND** o painel direito mantém sua metade ao redimensionar a janela
+#### Scenario: Painel direito recolhido por padrão
+- **WHEN** a tela Lote é aberta sem ação no painel direito
+- **THEN** o painel direito permanece recolhido; ao abrir (lápis ou Importar), desliza da direita ocupando ~½ da largura com scrim leve
+
+#### Scenario: Menu lateral retrátil
+- **WHEN** o usuário recolhe o menu lateral
+- **THEN** ele reduz para ~60px (só ícones) e o estado recolhido é lembrado
 
 ### Requirement: Lista de Programas (ProgramListV4) no estilo Windows Explorer
-A lista de programas no painel da esquerda (ProgramListV4) SHALL ser organizada em colunas no estilo do Windows Explorer (Nome, Tamanho, Data de Modificação). As ações associadas a cada arquivo na lista SHALL ser "Editar" (que substitui o antigo "Abrir") e SHALL NOT haver ação de "Excluir" (lixeira) diretamente na lista de arquivos.
 
-#### Scenario: Visualização da lista estilo Explorer
-- **WHEN** a lista de programas é renderizada
-- **THEN** ela exibe colunas detalhadas de Nome, Tamanho e Data de Modificação para cada arquivo
+A Área de Trabalho SHALL ser um Explorer denso de **linha única** por programa: checkbox · nome em mono · **chips de edição logo após o nome** · modificado · tamanho · editar (lápis). SHALL NOT haver caminho por linha (a pasta-fonte aparece uma vez no topo) nem ação de excluir na linha. O **contador de seleção** SHALL viver no cabeçalho da tabela. As colunas Modificado/Tamanho SHALL se esconder em telas estreitas.
 
-#### Scenario: Ação de arquivo na lista de programas
-- **WHEN** o usuário passa o mouse ou interage com um arquivo na lista
-- **THEN** ele vê a ação "Editar" e nenhuma ação "Excluir" está presente
+#### Scenario: Linha única densa
+- **WHEN** a Área de Trabalho é renderizada com programas importados
+- **THEN** cada programa ocupa uma linha com checkbox, nome mono, chips após o nome, modificado, tamanho e ação Editar
+
+#### Scenario: Contador de seleção no cabeçalho
+- **WHEN** o usuário marca programas
+- **THEN** o número de selecionados aparece no cabeçalho da tabela, sem barra de seleção própria
+
+#### Scenario: Colunas escondem em tela estreita
+- **WHEN** a janela fica estreita
+- **THEN** as colunas Modificado e Tamanho se ocultam, preservando nome e chips
 

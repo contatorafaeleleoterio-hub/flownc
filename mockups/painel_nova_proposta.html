@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC - Nova proposta do painel</title>
+<style>
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
+
+  :root{
+    --bg:#E8EDF3;
+    --head:#253545;
+    --head-2:#1C2936;
+    --slate:#DCE4EE;
+    --slate-2:#C9D4E1;
+    --surface:#F8FAFC;
+    --surface-2:#EEF3F8;
+    --surface-3:#E5EBF2;
+    --line:#C7D1DD;
+    --text:#1C2733;
+    --muted:#5B6E80;
+    --soft:#7E8FA3;
+    --accent:#E85D04;
+    --accent-2:#F28A45;
+    --blue:#2563EB;
+    --green:#2D7D46;
+    --amber:#B7791F;
+    --red:#C53F2D;
+    --white:#fff;
+    --shadow:0 18px 42px rgba(19,26,33,.18);
+    --shadow-soft:0 8px 20px rgba(19,26,33,.09);
+    --radius:16px;
+    --radius-sm:10px;
+    --radius-xs:8px;
+    --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--text);
+    background:
+      radial-gradient(circle at top left, rgba(37,99,235,.10), transparent 28%),
+      radial-gradient(circle at 85% 10%, rgba(232,93,4,.11), transparent 24%),
+      linear-gradient(180deg, #f5f7fb 0%, var(--bg) 100%);
+  }
+  button,input{font:inherit}
+  .app{
+    min-height:100vh;
+    display:grid;
+    grid-template-rows:72px 1fr;
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:0 20px 0 14px;
+    background:linear-gradient(180deg, var(--head) 0%, var(--head-2) 100%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    color:#EAF1F8;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+  }
+  .brand img{
+    display:block;
+    height:38px;
+    width:auto;
+    max-width:260px;
+    object-fit:contain;
+  }
+  .brand-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .brand-copy strong{font-size:15px;letter-spacing:.03em}
+  .brand-copy span{font-size:12px;color:#AAC0D5}
+  .top-status{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .pill{
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.06);
+    padding:8px 12px;
+    border-radius:999px;
+    color:#DDE7F1;
+    font-size:12px;
+  }
+  .workspace{
+    display:grid;
+    grid-template-columns: 292px minmax(0,1fr);
+    min-height:0;
+  }
+  .workspace.drawer-closed{
+    grid-template-columns: 72px minmax(0,1fr);
+  }
+  .drawer{
+    min-height:0;
+    background:linear-gradient(180deg, #2E3D4D 0%, #253545 100%);
+    color:#D7E4F1;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    border-right:1px solid rgba(255,255,255,.06);
+    transition:width .16s ease-out, opacity .16s ease-out;
+  }
+  .drawer-inner{
+    padding:14px 12px 10px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-height:0;
+    height:100%;
+  }
+  .drawer-group{display:flex;flex-direction:column;gap:8px}
+  .drawer-group h3{
+    margin:0;
+    font-size:11px;
+    letter-spacing:.14em;
+    color:#9FB2C7;
+    text-transform:uppercase;
+    padding:0 10px;
+  }
+  .drawer-btn{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:inherit;
+    text-align:left;
+    border-radius:12px;
+    padding:10px 12px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+  }
+  .drawer-btn:hover{background:rgba(255,255,255,.06)}
+  .drawer-btn.active{
+    background:rgba(255,255,255,.09);
+    box-shadow:inset 3px 0 0 var(--accent);
+  }
+  .drawer-btn small{margin-left:auto;color:#8FA5B9}
+  .drawer-filler{margin-top:auto;padding:10px 10px 2px;color:#8FA5B9;font-size:12px;line-height:1.5}
+  .drawer-toggle{
+    position:sticky;
+    bottom:10px;
+    margin-top:8px;
+    padding:11px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:#314252;
+    color:#EEF4FA;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    box-shadow:var(--shadow-soft);
+  }
+  .drawer-toggle:hover{background:#3A4D61}
+  .workspace.drawer-closed .drawer-inner{
+    padding:10px 8px 12px;
+    justify-content:flex-end;
+  }
+  .workspace.drawer-closed .drawer-group h3,
+  .workspace.drawer-closed .drawer-btn,
+  .workspace.drawer-closed .drawer-filler{
+    display:none;
+  }
+  .workspace.drawer-closed .drawer-toggle{
+    width:100%;
+    padding:11px 0;
+    border-radius:16px;
+    font-size:0;
+  }
+  .workspace.drawer-closed .drawer-toggle strong{display:none}
+  .workspace.drawer-closed .drawer-toggle span{font-size:18px}
+  .stage{
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  .stage-head{
+    padding:14px 18px 10px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+    border-bottom:1px solid rgba(40,54,68,.08);
+    background:rgba(255,255,255,.55);
+    backdrop-filter: blur(6px);
+  }
+  .section-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .section-nav button{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, #fff, #f1f5f9);
+    color:#334155;
+    border-radius:999px;
+    padding:9px 14px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .section-nav button.active{
+    background:linear-gradient(180deg, #2F4255, #253545);
+    color:#fff;
+    border-color:#223240;
+    box-shadow:0 8px 20px rgba(29,42,55,.16);
+  }
+  .stage-meta{
+    margin-left:auto;
+    color:var(--muted);
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .content{
+    padding:18px;
+    overflow:auto;
+    min-height:0;
+  }
+  .screen{
+    display:none;
+    animation:fade .18s ease-out;
+  }
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);
+    gap:16px;
+    margin-bottom:16px;
+  }
+  .card{
+    background:linear-gradient(180deg,#fff,#f5f8fb);
+    border:1px solid rgba(39,55,70,.10);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+    padding:18px;
+    min-width:0;
+  }
+  .card h2,.card h3,.card h4{margin:0 0 10px}
+  .card h2{font-size:24px;line-height:1.1}
+  .card h3{font-size:16px}
+  .card p{margin:0;color:var(--muted);line-height:1.55}
+  .kpis{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    margin-top:14px;
+  }
+  .kpi{
+    background:linear-gradient(180deg,#fff,#edf3f8);
+    border:1px solid rgba(39,55,70,.08);
+    border-radius:14px;
+    padding:14px;
+  }
+  .kpi strong{display:block;font-size:24px;margin-bottom:4px}
+  .kpi span{color:var(--muted);font-size:12px}
+  .stack{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .recent-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    padding:12px 0;
+    border-top:1px solid rgba(39,55,70,.08);
+  }
+  .recent-item:first-child{border-top:0;padding-top:0}
+  .dot{
+    width:10px;height:10px;border-radius:999px;background:var(--accent);margin-top:5px;flex:0 0 auto;
+  }
+  .recent-item strong{display:block;margin-bottom:2px}
+  .recent-item small{color:var(--muted)}
+  .ghost{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:#334155;
+    padding:10px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:var(--shadow-soft);
+  }
+  .ghost.primary{
+    background:linear-gradient(180deg,#F16A18,#E85D04);
+    color:#fff;
+    border-color:#CC4F00;
+  }
+  .ghost.secondary{
+    background:#eef3f8;
+    border-color:#ccd7e3;
+  }
+  .ghost.warn{
+    background:#FFF5E7;
+    border-color:#F3C58C;
+    color:#8A5410;
+  }
+  .ghost.danger{
+    background:#FEEBE6;
+    border-color:#F6B2A5;
+    color:#A93B24;
+  }
+  .screen-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .screen-header .label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:11px;
+    color:#6F8090;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .screen-header h2{margin:0;font-size:28px}
+  .screen-header p{max-width:68ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border-radius:999px;
+    padding:8px 12px;
+    background:#fff;
+    border:1px solid var(--line);
+    font-size:12px;
+    color:#344454;
+    box-shadow:var(--shadow-soft);
+  }
+  .chip strong{font-family:var(--mono);font-size:12px}
+
+  /* Lote / cockpit */
+  .lot-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.22fr) minmax(320px,.78fr);
+    gap:16px;
+    min-height:0;
+  }
+  .zone{
+    background:linear-gradient(180deg,#fff,#f4f7fb);
+    border:1px solid rgba(39,55,70,.09);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+    padding:16px;
+    min-width:0;
+  }
+  .zone-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .zone-title h3{font-size:16px}
+  .stepper{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .step{
+    background:linear-gradient(180deg,#fff,#eef3f8);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px;
+    min-height:86px;
+  }
+  .step .n{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:28px;height:28px;border-radius:999px;
+    background:#dfe7ef;color:#304252;font-weight:700;
+    margin-bottom:8px;
+  }
+  .step strong{display:block;margin-bottom:4px}
+  .step p{font-size:13px}
+  .step.active{
+    border-color:#F0B17D;
+    box-shadow:0 12px 22px rgba(232,93,4,.09);
+  }
+  .step.active .n{background:var(--accent);color:#fff}
+  .cockpit{
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(280px,.58fr);
+    gap:14px;
+  }
+  .tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .tabs button{
+    border:1px solid var(--line);
+    background:#fff;
+    padding:9px 12px;
+    border-radius:999px;
+    color:#334155;
+    cursor:pointer;
+  }
+  .tabs button.active{
+    background:#283A4A;
+    color:#fff;
+    border-color:#253545;
+  }
+  .field{
+    display:grid;
+    gap:10px;
+  }
+  .field .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .input{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:12px;
+    padding:12px 14px;
+    min-height:48px;
+    color:#2b3948;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .input::placeholder{color:#8A97A6}
+  .composer-note{
+    border-left:4px solid var(--accent);
+    background:#FFF6EF;
+    padding:12px 14px;
+    border-radius:10px;
+    color:#8A4C0C;
+  }
+  .composer-actions,.footer-actions,.gate-actions,.context-actions{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center
+  }
+  .receipt{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .receipt-card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+    padding:12px;
+  }
+  .receipt-card.ghost{
+    background:#FFF8EC;
+    border-color:#E4C58E;
+  }
+  .receipt-card .meta{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    margin-bottom:6px;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .receipt-card strong{display:block;margin-bottom:4px}
+  .receipt-card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .receipt-card .actions .ghost{padding:8px 10px;font-size:12px}
+  .context-stack{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .context-block{
+    background:#f4f8fc;
+    border:1px solid rgba(39,55,70,.08);
+    border-radius:14px;
+    padding:14px;
+  }
+  .context-block h4{margin:0 0 8px}
+  .context-block ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.6}
+  .programs{
+    margin-top:14px;
+  }
+  .program-list{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .program-row{
+    display:grid;
+    grid-template-columns:28px 1fr 92px 70px;
+    gap:10px;
+    align-items:center;
+    padding:12px 14px;
+    border-top:1px solid rgba(39,55,70,.07);
+  }
+  .program-row:first-child{border-top:0}
+  .program-row:nth-child(odd){background:#fafcff}
+  .program-row .box{
+    width:18px;height:18px;border-radius:5px;border:2px solid #94A6B8;
+    display:inline-grid;place-items:center;color:transparent;font-size:12px;
+  }
+  .program-row.active .box{
+    border-color:var(--green);
+    background:var(--green);
+    color:#fff;
+  }
+  .program-row.active{
+    box-shadow:inset 3px 0 0 var(--green);
+    background:#EEF7EF;
+  }
+  .program-row small{color:var(--muted)}
+  .program-row .file{
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .program-row .size,.program-row .date{
+    font-family:var(--mono);
+    color:#516272;
+    font-size:12px;
+  }
+  .lote-footer{
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 16px;
+    border-radius:16px;
+    background:linear-gradient(180deg,#fff,#eef4fa);
+    border:1px solid rgba(39,55,70,.09);
+    box-shadow:var(--shadow-soft);
+  }
+  .counter{
+    font-family:var(--mono);
+    font-size:18px;
+    color:#2B3A4A;
+  }
+  .counter small{display:block;font-family:var(--font);font-size:12px;color:var(--muted);margin-top:2px}
+  .execute{
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+
+  /* Gate/verificação */
+  .verify-shell{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(320px,.78fr);
+    gap:16px;
+  }
+  .verify-table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .verify-table th,.verify-table td{
+    padding:12px 12px;
+    text-align:left;
+    border-bottom:1px solid rgba(39,55,70,.08);
+    font-size:13px;
+  }
+  .verify-table th{
+    background:#f3f7fb;
+    color:#5C7084;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-size:11px;
+  }
+  .state{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .state.pres{background:#EAF5EA;color:var(--green)}
+  .state.abs{background:#FFF4E7;color:#A86614}
+  .state.miss{background:#FEEBE6;color:#B03E29}
+  .right-rail{
+    display:grid;
+    gap:14px;
+  }
+  .gate{
+    background:linear-gradient(180deg,#fff,#f5f8fb);
+    border:1px solid rgba(39,55,70,.09);
+    border-radius:16px;
+    padding:16px;
+    box-shadow:var(--shadow-soft);
+  }
+  .gate .score{
+    font-family:var(--mono);
+    font-size:34px;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .gate .score small{
+    display:block;
+    font-family:var(--font);
+    font-size:12px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .gate-list{display:grid;gap:8px;margin-top:12px}
+  .gate-line{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    color:#334454;
+    font-size:13px;
+  }
+
+  /* Editor */
+  .editor-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 320px;
+    gap:16px;
+  }
+  .search-bar{
+    display:grid;
+    grid-template-columns:minmax(220px,1fr) 110px 110px 1fr;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .editor-box{
+    min-height:440px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow-soft);
+  }
+  .editor-toolbar{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    padding:12px 14px;
+    border-bottom:1px solid rgba(39,55,70,.08);
+    background:#F3F7FB;
+  }
+  .editor-area{
+    padding:14px;
+    min-height:340px;
+    font-family:var(--mono);
+    color:#22313F;
+    line-height:1.7;
+  }
+  .editor-area pre{
+    margin:0;
+    white-space:pre-wrap;
+  }
+  .warning-band{
+    margin:14px 0 0;
+    border-left:4px solid var(--amber);
+    background:#FFF8E8;
+    padding:12px 14px;
+    border-radius:10px;
+    color:#845317;
+  }
+  .editor-side .context-block{min-height:unset}
+
+  /* Reference */
+  .ref-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+  }
+  .ref-list{
+    display:grid;
+    gap:10px;
+  }
+  .ref-item{
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+  }
+  .ref-item strong{display:block;margin-bottom:4px}
+  .ref-item small{color:var(--muted)}
+  .stub{
+    background:linear-gradient(180deg,#fff,#F8FBFF);
+    border:1px dashed #B5C4D3;
+    border-radius:14px;
+    padding:16px;
+    color:#5F7286;
+  }
+  .stub h4{margin:0 0 8px;color:#344454}
+
+  .muted-line{color:var(--muted);font-size:13px;line-height:1.6}
+  .footnote{margin-top:10px;color:#6B7D8F;font-size:12px}
+  .hidden{display:none !important}
+
+  @media (max-width: 1280px){
+    .workspace{grid-template-columns: 80px minmax(0,1fr)}
+    .workspace.drawer-closed{grid-template-columns: 0 minmax(0,1fr)}
+    .brand-copy span,.drawer-group h3,.drawer-inner .drawer-filler,.drawer-btn small{display:none}
+    .drawer-btn{justify-content:center}
+    .drawer-btn span{display:none}
+    .drawer-toggle{font-size:0}
+    .drawer-toggle::after{content:"≡";font-size:22px}
+    .hero,.lot-grid,.cockpit,.verify-shell,.editor-layout,.ref-grid{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .search-bar{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="../flownc/assets/brand/logo_flownc.svg" alt="FlowNC">
+      <div class="brand-copy">
+        <strong>Nova proposta de painel</strong>
+        <span>cockpit híbrido com gate de verificação</span>
+      </div>
+    </div>
+    <div class="top-status">
+      <span class="pill">Design primeiro</span>
+      <span class="pill">Novas superfícies sem herdar o legado</span>
+      <span class="pill">Mockup em aprovação</span>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <aside class="drawer" id="drawer">
+      <div class="drawer-inner">
+        <div class="drawer-group">
+          <h3>Dashboard</h3>
+          <button class="drawer-btn active" data-view="dashboard"><span>Visão geral</span><small>↵</small></button>
+        </div>
+        <div class="drawer-group">
+          <h3>Edição</h3>
+          <button class="drawer-btn" data-view="lote"><span>Edições em lote</span><small>↵</small></button>
+          <button class="drawer-btn" data-view="editor"><span>Editor 2D</span><small>↵</small></button>
+          <button class="drawer-btn" data-view="verificar"><span>Verificador em lote</span><small>↵</small></button>
+        </div>
+        <div class="drawer-group">
+          <h3>Ferramentas</h3>
+          <button class="drawer-btn" data-view="ferramentas"><span>Calculadoras</span><small>Em breve</small></button>
+          <button class="drawer-btn" data-view="ferramentas"><span>Conversão de arquivo</span><small>Em breve</small></button>
+          <button class="drawer-btn" data-view="ferramentas"><span>Tabelas</span><small>Em breve</small></button>
+        </div>
+        <div class="drawer-group">
+          <h3>Referência</h3>
+          <button class="drawer-btn" data-view="referencia"><span>Biblioteca de Código ISO</span><small>↵</small></button>
+        </div>
+        <div class="drawer-filler">
+          Códigos de edição e histórico vivem dentro das superfícies de trabalho, não no menu.
+        </div>
+        <button class="drawer-toggle" id="drawerToggle" aria-label="Alternar gaveta">
+          <span>◀</span><strong>Gaveta</strong>
+        </button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-head">
+        <nav class="section-nav" aria-label="Seções do mockup">
+          <button class="active" data-view="dashboard">Dashboard</button>
+          <button data-view="lote">Edições em lote</button>
+          <button data-view="editor">Editor 2D</button>
+          <button data-view="verificar">Verificador</button>
+          <button data-view="referencia">Referência</button>
+        </nav>
+        <div class="stage-meta">
+          <span>HTML novo, sem contrato legado</span>
+          <span class="pill">5 superfícies</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="screen active" id="screen-dashboard">
+          <div class="hero">
+            <div class="card">
+              <div class="screen-header">
+                <div>
+                  <div class="label">Ponto de entrada</div>
+                  <h2>O operador cai no que importa: lote, revisão e publicação.</h2>
+                  <p>O painel se organiza por tarefa real, não por lista de telas. O centro é o lote; o detalhe acompanha como contexto e a verificação vira gate antes de gravar.</p>
+                </div>
+                <div class="context-actions">
+                  <button class="ghost primary" data-view="lote">Abrir cockpit</button>
+                  <button class="ghost secondary" data-view="editor">Editar arquivo</button>
+                </div>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><strong>01</strong><span>centro operacional</span></div>
+                <div class="kpi"><strong>02</strong><span>faixa contextual</span></div>
+                <div class="kpi"><strong>03</strong><span>gate de revisão</span></div>
+                <div class="kpi"><strong>05</strong><span>superfícies navegáveis</span></div>
+              </div>
+            </div>
+            <div class="card stack">
+              <h3>Últimos movimentos</h3>
+              <div class="recent-item">
+                <span class="dot"></span>
+                <div>
+                  <strong>Nova proposta de painel fechada</strong>
+                  <small>cockpit híbrido com gate de verificação</small>
+                </div>
+              </div>
+              <div class="recent-item">
+                <span class="dot" style="background:var(--blue)"></span>
+                <div>
+                  <strong>Wireframes low-fi preparados</strong>
+                  <small>zonas, fluxo e gatilhos principais</small>
+                </div>
+              </div>
+              <div class="recent-item">
+                <span class="dot" style="background:var(--green)"></span>
+                <div>
+                  <strong>Próxima fase</strong>
+                  <small>mockup de alta fidelidade após aprovação do gate</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero">
+            <div class="card">
+              <h3>Decisão de arquitetura</h3>
+              <p>Centro operacional com leitura contextual ao lado, em vez de jogar tudo numa superfície única. A verificação é independente e aparece como gate, não como nota de rodapé.</p>
+              <div class="chips" style="margin-top:12px">
+                <span class="chip"><strong>A</strong> centro operacional</span>
+                <span class="chip"><strong>B</strong> fluxo guiado</span>
+                <span class="chip" style="border-color:#F0C38B;background:#FFF7EC"><strong>C</strong> cockpit híbrido</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>O que não está no menu</h3>
+              <div class="ref-list">
+                <div class="ref-item">
+                  <strong>Códigos de edição</strong>
+                  <small>vivem dentro do lote e alimentam os campos de composição</small>
+                </div>
+                <div class="ref-item">
+                  <strong>Histórico</strong>
+                  <small>acesso contextual, não item de navegação primária</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-lote">
+          <div class="screen-header">
+            <div>
+              <div class="label">cockpit central</div>
+              <h2>Edições em lote</h2>
+              <p>A proposta central mantém o lote como centro, com composição, revisão e programas em torno da mesma tarefa. O preview acontece antes da execução; a verificação é gate dedicado.</p>
+            </div>
+            <div class="context-actions">
+              <button class="ghost secondary">Conferir</button>
+              <button class="ghost warn">Verificar</button>
+              <button class="ghost primary">Publicar</button>
+            </div>
+          </div>
+
+          <div class="zone">
+            <div class="stepper">
+              <div class="step active">
+                <div class="n">1</div>
+                <strong>Configurar alterações</strong>
+                <p>Onde o operador monta a intenção antes de qualquer ação em lote.</p>
+              </div>
+              <div class="step active">
+                <div class="n">2</div>
+                <strong>Selecionar programas</strong>
+                <p>Escopo marcado por caixinha, com seleção compartilhada para revisão e verificação.</p>
+              </div>
+              <div class="step">
+                <div class="n">3</div>
+                <strong>Revisar e executar</strong>
+                <p>Preview e gate antes da gravação real, sem esconder o impacto.</p>
+              </div>
+            </div>
+
+            <div class="cockpit">
+              <div class="zone">
+                <div class="zone-title">
+                  <h3>Compositor e receita</h3>
+                  <span class="pill" style="color:#7B4A10;background:#FFF4DF;border-color:#F1D19B">alteração órfã bloqueia</span>
+                </div>
+                <div class="tabs">
+                  <button class="active">Substituir código</button>
+                  <button>Inserir bloco</button>
+                  <button>Renomear programa</button>
+                  <button style="color:#A93C29;border-color:#F0B3A6;background:#FFF1ED">Remover código</button>
+                </div>
+                <div class="field">
+                  <div class="row">
+                    <input class="input" value="T01" aria-label="código origem">
+                    <input class="input" value="T02" aria-label="código destino">
+                  </div>
+                  <div class="composer-note">Campos aceitam valor digitado fora da biblioteca. O autocomplete sugere e o operador decide.</div>
+                  <div class="composer-actions">
+                    <button class="ghost primary">Adicionar alteração ao lote</button>
+                    <button class="ghost secondary">Salvar modelo</button>
+                    <button class="ghost secondary">Abrir modelo</button>
+                  </div>
+                </div>
+
+                <div style="margin-top:16px" class="receipt">
+                  <div class="receipt-card">
+                    <div class="meta"><span>[01] trocar origem</span><span>4 programas</span></div>
+                    <strong>Trocar T01 por T02</strong>
+                    <small>Editar · Duplicar · Excluir</small>
+                    <div class="actions">
+                      <button class="ghost secondary">Editar</button>
+                      <button class="ghost secondary">Duplicar</button>
+                      <button class="ghost danger">Excluir</button>
+                    </div>
+                  </div>
+                  <div class="receipt-card ghost">
+                    <div class="meta"><span>⚠ alteração órfã</span><span>bloqueia executar</span></div>
+                    <strong>Atribuir programas marcados ou remover alteração</strong>
+                    <small>gate consciente antes da publicação</small>
+                    <div class="actions">
+                      <button class="ghost warn">Atribuir marcados</button>
+                      <button class="ghost danger">Remover alteração</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="context-stack">
+                <div class="context-block">
+                  <h4>Faixa contextual</h4>
+                  <ul>
+                    <li>Edção pontual quando o operador precisa ajustar sem sair do fluxo.</li>
+                    <li>Histórico lateral como apoio, não como navegação principal.</li>
+                    <li>Resumo do impacto antes de abrir a revisão.</li>
+                  </ul>
+                </div>
+                <div class="context-block">
+                  <h4>Verificação como gate</h4>
+                  <p class="muted-line">A checagem não é um painel qualquer. Ela entra quando há impacto a validar e mostra relatório código × programa antes da gravação.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="programs">
+              <div class="zone-title">
+                <h3>Programas no escopo</h3>
+                <span class="pill">checkbox + barra verde = escopo</span>
+              </div>
+              <div class="program-list">
+                <div class="program-row active">
+                  <span class="box">✓</span>
+                  <div>
+                    <div class="file">O2583.nc</div>
+                    <small>marcado, pronto para revisão</small>
+                  </div>
+                  <div class="date">21/06</div>
+                  <div class="size">12 KB</div>
+                </div>
+                <div class="program-row active">
+                  <span class="box">✓</span>
+                  <div>
+                    <div class="file">O2584.nc</div>
+                    <small>marcado, ainda no lote</small>
+                  </div>
+                  <div class="date">21/06</div>
+                  <div class="size">8 KB</div>
+                </div>
+                <div class="program-row">
+                  <span class="box"></span>
+                  <div>
+                    <div class="file">O2585.nc</div>
+                    <small>desmarcado</small>
+                  </div>
+                  <div class="date">20/06</div>
+                  <div class="size">16 KB</div>
+                </div>
+                <div class="program-row">
+                  <span class="box"></span>
+                  <div>
+                    <div class="file">O2586.nc</div>
+                    <small>desmarcado</small>
+                  </div>
+                  <div class="date">20/06</div>
+                  <div class="size">9 KB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lote-footer">
+            <div class="counter">
+              2 marcados · 1 alteração
+              <small>contador real para revisão e execução</small>
+            </div>
+            <div class="execute">
+              <button class="ghost primary">Executar alteração</button>
+              <span class="pill" style="background:#FFF4E7;color:#9B6115;border-color:#F0C58F">motivo visível quando bloqueado</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-editor">
+          <div class="screen-header">
+            <div>
+              <div class="label">texto e precisão</div>
+              <h2>Editor 2D</h2>
+              <p>Busca, substituição, barra fixa de salvar e área reservada para avisos sem empurrar o conteúdo. O editor continua separado da navegação principal, mas perto do lote quando necessário.</p>
+            </div>
+            <div class="context-actions">
+              <button class="ghost secondary">Salvar como…</button>
+              <button class="ghost primary">Salvar</button>
+            </div>
+          </div>
+
+          <div class="search-bar">
+            <input class="input" value="M09" aria-label="buscar código">
+            <input class="input" value="1/4" aria-label="contador">
+            <input class="input" value="Substituir todos" aria-label="ação">
+            <div class="composer-actions">
+              <button class="ghost secondary">Substituir</button>
+              <button class="ghost secondary">Substituir todos</button>
+            </div>
+          </div>
+
+          <div class="editor-layout">
+            <div>
+              <div class="editor-box">
+                <div class="editor-toolbar">
+                  <strong>Salvar em barra própria acima da caixa de texto</strong>
+                  <span class="pill">área de aviso reservada</span>
+                </div>
+                <div class="editor-area">
+<pre>O2583
+G54 G90 G17
+M08
+G00 X0 Y0
+...
+M09
+M30</pre>
+                </div>
+              </div>
+              <div class="warning-band">A área de aviso permanece com altura fixa, mesmo vazia, para não deslocar o editor durante a busca ou a inserção de bloco.</div>
+            </div>
+            <div class="editor-side">
+              <div class="context-block">
+                <h4>Inserir bloco</h4>
+                <p class="muted-line">Painel separado e colapsável, com prévia e validação da âncora antes de inserir.</p>
+              </div>
+              <div class="context-block">
+                <h4>Códigos de edição</h4>
+                <ul>
+                  <li>Biblioteca de simples e blocos.</li>
+                  <li>Autocomplete só sugere.</li>
+                  <li>Salvar novo código direto da sugestão.</li>
+                </ul>
+              </div>
+              <div class="context-block">
+                <h4>Histórico contextual</h4>
+                <p class="muted-line">Acesso discreto para rastrear o que mudou sem reabrir o menu principal.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-verificar">
+          <div class="screen-header">
+            <div>
+              <div class="label">gate de conferência</div>
+              <h2>Verificador em lote</h2>
+              <p>Este painel lê os programas marcados e compara os códigos solicitados. Ele não substitui o lote, apenas entra como gate dedicado antes da execução.</p>
+            </div>
+            <div class="context-actions">
+              <button class="ghost secondary">Adicionar código</button>
+              <button class="ghost warn">Verificar</button>
+            </div>
+          </div>
+
+          <div class="verify-shell">
+            <div class="card">
+              <div class="chips" style="margin-bottom:12px">
+                <span class="chip"><strong>M09</strong> checar presença</span>
+                <span class="chip"><strong>G28</strong> checar presença</span>
+                <span class="chip"><strong>G54</strong> checar ocorrência</span>
+              </div>
+              <table class="verify-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Arquivo</th>
+                    <th>Estado</th>
+                    <th>Qtd.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>M09</td>
+                    <td>O2583.nc</td>
+                    <td><span class="state pres">presente</span></td>
+                    <td class="mono">2</td>
+                  </tr>
+                  <tr>
+                    <td>M09</td>
+                    <td>O2584.nc</td>
+                    <td><span class="state abs">ausente</span></td>
+                    <td class="mono">0</td>
+                  </tr>
+                  <tr>
+                    <td>G28</td>
+                    <td>O2583.nc</td>
+                    <td><span class="state miss">conflito</span></td>
+                    <td class="mono">1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="right-rail">
+              <div class="gate">
+                <div class="score">93<small>preview antes de publicar</small></div>
+                <p class="muted-line">A verificação entra como gate. Se houver conflito real, ele aparece aqui antes da gravação.</p>
+                <div class="gate-list">
+                  <div class="gate-line"><span>Escopo</span><strong>programas marcados</strong></div>
+                  <div class="gate-line"><span>Relatório</span><strong>código × programa</strong></div>
+                  <div class="gate-line"><span>Export</span><strong>adiado</strong></div>
+                </div>
+              </div>
+              <div class="context-block">
+                <h4>Barreira consciente</h4>
+                <p class="muted-line">A publicação depende de clique deliberado depois da revisão. Não há desfazer na etapa final.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-referencia">
+          <div class="screen-header">
+            <div>
+              <div class="label">consulta</div>
+              <h2>Biblioteca de Código ISO</h2>
+              <p>Referência independente dos códigos de edição. Aqui o objetivo é consultar e aprender, não reusar alterações.</p>
+            </div>
+            <div class="context-actions">
+              <button class="ghost secondary">Pesquisar</button>
+              <button class="ghost primary">Em breve</button>
+            </div>
+          </div>
+          <div class="ref-grid">
+            <div class="card">
+              <h3>Biblioteca ISO</h3>
+              <div class="ref-list">
+                <div class="ref-item"><strong>G00</strong><small>posicionamento rápido</small></div>
+                <div class="ref-item"><strong>M03</strong><small>spindle horário</small></div>
+                <div class="ref-item"><strong>M08</strong><small>refrigeração ligada</small></div>
+                <div class="ref-item"><strong>M09</strong><small>refrigeração desligada</small></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Ferramentas em breve</h3>
+              <div class="ref-list">
+                <div class="stub">
+                  <h4>Calculadoras</h4>
+                  <div class="muted-line">Calc. Massa, Calc. Trig. e parâmetros vivem aqui como stubs visíveis porém desabilitados.</div>
+                </div>
+                <div class="stub">
+                  <h4>Conversão e tabelas</h4>
+                  <div class="muted-line">Conversão de arquivo, tabelas e outros utilitários entram como itens opacos com a mensagem de disponibilidade futura.</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Organização</h3>
+              <div class="ref-list">
+                <div class="ref-item"><strong>Dashboard</strong><small>entrada resumida</small></div>
+                <div class="ref-item"><strong>Edição</strong><small>lote, editor e verificação</small></div>
+                <div class="ref-item"><strong>Referência</strong><small>consulta técnica</small></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-ferramentas">
+          <div class="card">
+            <div class="screen-header">
+              <div>
+                <div class="label">stub</div>
+                <h2>Ferramentas em breve</h2>
+                <p>Calculadoras, conversão e tabelas aparecem como superfície visível, porém não habilitada, até a sua própria proposta existir.</p>
+              </div>
+            </div>
+            <div class="ref-grid">
+              <div class="stub"><h4>Calc. Massa</h4><div class="muted-line">disponível em breve</div></div>
+              <div class="stub"><h4>Calc. Trig.</h4><div class="muted-line">disponível em breve</div></div>
+              <div class="stub"><h4>Parâmetros</h4><div class="muted-line">disponível em breve</div></div>
+              <div class="stub"><h4>Conversão</h4><div class="muted-line">disponível em breve</div></div>
+              <div class="stub"><h4>Tabelas</h4><div class="muted-line">disponível em breve</div></div>
+              <div class="stub"><h4>Biblioteca ISO</h4><div class="muted-line">consulta reservada no menu</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const workspace = document.getElementById('workspace');
+  const drawer = document.getElementById('drawer');
+  const drawerToggle = document.getElementById('drawerToggle');
+  const sectionButtons = document.querySelectorAll('[data-view]');
+  const screens = document.querySelectorAll('.screen');
+  const drawerButtons = document.querySelectorAll('.drawer-btn');
+
+  function setView(view) {
+    screens.forEach(screen => screen.classList.toggle('active', screen.id === `screen-${view}`));
+    document.querySelectorAll('.section-nav button').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
+    drawerButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === view || (view === 'dashboard' && btn.dataset.view === 'dashboard')));
+    localStorage.setItem('flownc-mockup-view', view);
+  }
+
+  function setDrawer(open) {
+    workspace.classList.toggle('drawer-closed', !open);
+    drawer.dataset.open = open ? '1' : '0';
+    localStorage.setItem('flownc-mockup-drawer', open ? 'open' : 'closed');
+  }
+
+  sectionButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      if (view) setView(view);
+    });
+  });
+
+  drawerButtons.forEach(btn => {
+    btn.addEventListener('click', () => setView(btn.dataset.view));
+  });
+
+  drawerToggle.addEventListener('click', () => {
+    const open = !workspace.classList.contains('drawer-closed');
+    setDrawer(!open);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'b' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      const open = !workspace.classList.contains('drawer-closed');
+      setDrawer(!open);
+    }
+    if (event.key >= '1' && event.key <= '5' && (event.ctrlKey || event.metaKey)) {
+      const map = ['dashboard','lote','editor','verificar','referencia'];
+      setView(map[Number(event.key) - 1]);
+    }
+  });
+
+  const savedView = localStorage.getItem('flownc-mockup-view') || 'dashboard';
+  const savedDrawer = localStorage.getItem('flownc-mockup-drawer');
+  setView(savedView);
+  setDrawer(savedDrawer ? savedDrawer === 'open' : true);
+  if (savedDrawer === null) setDrawer(true);
+</script>
+</body>
+</html>

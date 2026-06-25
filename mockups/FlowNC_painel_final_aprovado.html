@@ -13,20 +13,21 @@
 @font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
 
 :root{
-  --sp-2:2px;--sp-4:4px;--sp-6:6px;--sp-8:8px;--sp-10:10px;--sp-12:12px;--sp-16:16px;
+  --sp-2:2px;--sp-4:4px;--sp-6:6px;--sp-8:8px;--sp-10:10px;--sp-12:12px;--sp-14:14px;--sp-16:16px;
   --sp-20:20px;--sp-24:24px;--sp-32:32px;--sp-40:40px;--sp-48:48px;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --radius-xs:2px;--radius-sm:4px;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;
   --h-top:54px;--h-bottom:58px;
+  --maxw:1240px;--gutter:max(20px,calc((100% - 1240px)/2));
   --t-fast:.12s;--t:.18s;--t-slow:.3s;
   --brand-blue:#2E6BE6;--brand-orange:#E85D04;--brand-bg-dark:#0A0E1A;
   --on-accent:#21130A;--on-sec:#FFFFFF;
 }
 [data-theme="claro"]{
-  --bg:#F4F6FB;--surface:#FFFFFF;--surface-2:#F7F9FD;--rail:#EAEEF6;
-  --border:#D5DCE8;--border-strong:#AEB9CC;
-  --tx-1:#18212E;--tx-2:#4A5A70;--tx-3:#647289;
+  --bg:#E8ECF4;--surface:#FFFFFF;--surface-2:#EDF1F8;--rail:#DCE3EF;--zone:#E6EBF3;
+  --border:#C5CFDD;--border-strong:#94A2B8;
+  --tx-1:#18212E;--tx-2:#4A5A70;--tx-3:#536179;
   --accent:#E85D04;--accent-hv:#CF5204;--accent-ac:#A8430A;--accent-bg:#FFF1E8;--accent-bd:#F4B48C;
   --sec:#2B3A4A;--sec-hv:#1F2C39;--sec-tint:#E7ECF3;
   --ok:#1A7A3C;--ok-bg:#E7F5EC;--ok-bd:#9AD3AD;
@@ -36,8 +37,8 @@
   --code-bg:#EEF1F7;
   --scrim:rgba(15,21,33,.50);
   --ring:0 0 0 3px rgba(46,107,230,.45);
-  --shadow:0 4px 14px rgba(20,28,38,.10);
-  --shadow-2:0 16px 40px rgba(20,28,40,.16);
+  --shadow:0 5px 16px rgba(20,28,38,.13);
+  --shadow-2:0 16px 40px rgba(20,28,40,.18);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;overflow:hidden;font-family:var(--sans);background:var(--bg);color:var(--tx-1);
@@ -152,8 +153,8 @@ button{font-family:inherit;}
 .screen.active{display:flex;}
 
 /* ===== EDITOR DE LOTE (cartão no topo) ===== */
-.lote-editor{flex:none;background:var(--surface);border-bottom:1px solid var(--border);
-  padding:var(--sp-16) var(--sp-20) var(--sp-16);box-shadow:0 1px 0 rgba(20,28,38,.02);}
+.lote-editor{flex:none;background:var(--surface);border-bottom:1px solid var(--border-strong);
+  padding-block:var(--sp-16);padding-inline:var(--gutter);box-shadow:0 1px 0 rgba(20,28,38,.02);}
 .zone-hd{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-14);}
 .zone-label{display:flex;align-items:center;gap:8px;font:700 12px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-2);}
@@ -187,9 +188,13 @@ button{font-family:inherit;}
 .btn-ghost-sm:hover{background:var(--sec-tint);}
 .btn-ghost-sm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
-.lote-editor__body{display:flex;align-items:flex-end;gap:var(--sp-16);flex-wrap:wrap;}
-.lote-editor__fields{display:flex;gap:var(--sp-12);align-items:flex-end;flex:1;flex-wrap:wrap;
+.lote-editor__body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-14);}
+.lote-editor__fields{display:flex;gap:var(--sp-12);align-items:flex-end;width:100%;flex-wrap:wrap;
   min-height:58px;}
+/* Linha de ação: separa a montagem dos campos da ação primária */
+.lote-editor__action{display:flex;align-items:center;gap:var(--sp-14);width:100%;
+  padding-top:var(--sp-12);border-top:1px dashed var(--border);}
+.action-hint{font:400 12px/1.4 var(--sans);color:var(--tx-3);}
 
 .tab-panel{display:none;}
 .tab-panel.on{display:flex;align-items:flex-end;gap:var(--sp-12);flex-wrap:wrap;}
@@ -237,10 +242,10 @@ button{font-family:inherit;}
 .ren-preview.empty{color:var(--tx-3);border-color:var(--border);background:var(--surface-2);border-style:dashed;}
 
 .tooltip-wrap{position:relative;display:inline-flex;}
-.tooltip-wrap .tip{position:absolute;bottom:calc(100% + 8px);right:0;background:var(--sec);color:var(--on-sec);
+.tooltip-wrap .tip{position:absolute;bottom:calc(100% + 8px);left:0;background:var(--sec);color:var(--on-sec);
   font:600 11px/1.4 var(--sans);padding:6px 10px;border-radius:var(--radius-sm);
   white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--t-fast);z-index:200;box-shadow:var(--shadow);}
-.tooltip-wrap .tip::after{content:"";position:absolute;top:100%;right:14px;border:5px solid transparent;border-top-color:var(--sec);}
+.tooltip-wrap .tip::after{content:"";position:absolute;top:100%;left:14px;border:5px solid transparent;border-top-color:var(--sec);}
 .tooltip-wrap:hover .tip{opacity:1;}
 
 .btn-add{height:38px;padding:0 18px;font:700 13px/1 var(--sans);background:var(--accent);
@@ -252,11 +257,19 @@ button{font-family:inherit;}
 .btn-add:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;}
 
 /* ===== ÁREA DE TRABALHO ===== */
-.lote-work{flex:1;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-height:0;}
-.work-toolbar{display:flex;align-items:center;gap:var(--sp-12);padding:11px var(--sp-20);
-  background:var(--surface);border-bottom:1px solid var(--border);flex:none;}
-.sel-count{font:600 12px/1 var(--sans);color:var(--accent);background:var(--accent-bg);
-  border:1px solid var(--accent-bd);border-radius:var(--radius-pill);padding:4px 10px;}
+.lote-work{flex:1;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-height:0;position:relative;}
+/* FAB — adicionar programas (suspenso/fixo no canto da seção, como apps consagrados) */
+.fab-add{position:absolute;right:calc(var(--gutter) + var(--sp-16));bottom:var(--sp-24);z-index:8;
+  height:48px;padding:0 22px;display:inline-flex;align-items:center;gap:9px;
+  background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-pill);
+  font:700 14px/1 var(--sans);cursor:pointer;box-shadow:0 6px 18px rgba(232,93,4,.40);
+  transition:background var(--t),box-shadow var(--t),transform var(--t-fast);}
+.fab-add:hover{background:var(--accent-hv);box-shadow:0 9px 24px rgba(232,93,4,.48);transform:translateY(-1px);}
+.fab-add:active{transform:translateY(0);}
+.fab-add:focus-visible{outline:none;box-shadow:var(--ring),0 6px 18px rgba(232,93,4,.40);}
+.fab-add svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sel-count{font:600 12px/1 var(--sans);color:var(--accent-ac);background:var(--accent-bg);
+  border:1px solid var(--accent-bd);border-radius:var(--radius-pill);padding:4px 10px;text-transform:none;letter-spacing:0;}
 .sel-count.none{color:var(--tx-3);background:var(--surface-2);border-color:var(--border);}
 
 .btn-sm{height:34px;padding:0 14px;font:600 12px/1 var(--sans);background:var(--surface);
@@ -280,7 +293,7 @@ button{font-family:inherit;}
 .btn-cta:hover{background:var(--accent-hv);}
 .btn-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
-.file-list-wrap{display:flex;flex-direction:column;flex:1;overflow:hidden;padding:var(--sp-16) var(--sp-20);min-height:0;}
+.file-list-wrap{display:flex;flex-direction:column;flex:1;overflow:hidden;padding-block:var(--sp-16);padding-inline:var(--gutter);min-height:0;}
 .work-card{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);min-height:0;}
 
@@ -294,37 +307,51 @@ button{font-family:inherit;}
 .blocker-banner .bdesc{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
 
 /* Explorer table */
-.explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;}
+.explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:84px;}
 .explorer-wrap::-webkit-scrollbar{width:8px;}
 .explorer-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-.exphead{display:grid;grid-template-columns:32px minmax(160px,1.6fr) 130px 78px minmax(150px,1fr) 44px;
-  gap:14px;align-items:center;padding:10px var(--sp-16);background:var(--surface-2);
-  border-bottom:1px solid var(--border);font:700 10px/1 var(--sans);
+.exphead{display:grid;grid-template-columns:32px minmax(0,1fr) 132px 80px 40px;
+  gap:14px;align-items:center;padding:9px var(--sp-16);background:var(--zone);
+  border-bottom:1px solid var(--border-strong);font:700 10px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);position:sticky;top:0;z-index:2;}
+.exphead-main{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;}
+.exphead .col-sz{text-align:right;}
 
 .file-entry{border-bottom:1px solid var(--border);}
 .file-entry:last-child{border-bottom:0;}
-.exprow{display:grid;grid-template-columns:32px minmax(160px,1.6fr) 130px 78px minmax(150px,1fr) 44px;
-  gap:14px;align-items:center;padding:11px var(--sp-16);font:400 13px/1 var(--sans);
+.exprow{display:grid;grid-template-columns:32px minmax(0,1fr) 132px 80px 40px;
+  gap:14px;align-items:center;padding:8px var(--sp-16);font:600 13px/1 var(--sans);
   color:var(--tx-1);transition:background var(--t-fast);cursor:default;}
-.exprow:hover{background:var(--surface-2);}
+.exprow:hover{background:var(--sec-tint);}
 .exprow.sel{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);}
 
-.exprow .nm{display:flex;flex-direction:column;gap:3px;min-width:0;}
-.exprow .nm .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx-1);}
-.exprow .nm .path{font:400 11px/1 var(--sans);color:var(--tx-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.exprow .dt{font:500 12px/1 var(--sans);color:var(--tx-2);}
-.exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);}
-.exprow .chips-cell{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;}
+/* Linha única e densa (padrão Explorer do DS) — sem caminho por linha (a pasta está no topo) */
+.exprow .nm-line{display:flex;align-items:center;gap:9px;min-width:0;}
+.exprow .nm-line .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;color:var(--tx-1);flex:none;}
+.exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);white-space:nowrap;}
+.exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;white-space:nowrap;}
+.chips-cell{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;min-width:0;overflow:hidden;}
 .exprow .act{display:flex;justify-content:flex-end;}
 
-/* Expand detail */
-.exprow-expand{background:var(--surface-2);padding:var(--sp-10) var(--sp-16) var(--sp-12) 60px;
-  display:flex;flex-wrap:wrap;gap:var(--sp-10);align-items:center;
-  border-top:1px solid var(--border);animation:slideDown var(--t) ease-out;}
+/* Gaveta de detalhe da edição — nitidamente aninhada na linha (não é outra linha) */
+.exprow-expand{background:var(--surface-2);margin:2px var(--sp-16) var(--sp-12) 46px;
+  padding:var(--sp-10) var(--sp-14) var(--sp-12);border:1px solid var(--border);
+  border-left:3px solid var(--border-strong);border-radius:var(--radius-md);
+  display:flex;flex-direction:column;gap:var(--sp-8);align-items:stretch;
+  box-shadow:inset 0 1px 3px rgba(20,28,38,.05);animation:slideDown var(--t) ease-out;}
+.exprow-expand.sub{border-left-color:var(--accent);}
+.exprow-expand.ins{border-left-color:var(--ok);}
+.exprow-expand.ren{border-left-color:var(--info);}
+.exprow-expand.rem{border-left-color:var(--err);}
+.exprow-expand.warn{border-left-color:var(--warn);}
+.exprow-expand.applied{border-left-color:var(--ok);}
 @keyframes slideDown{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
 
-.expand-lbl{font:600 11px/1 var(--sans);color:var(--tx-3);text-transform:uppercase;letter-spacing:.04em;margin-right:2px;}
+.exp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.exp-title{font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);
+  display:flex;align-items:center;gap:6px;}
+.exp-title svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.exp-body{display:flex;flex-wrap:wrap;gap:var(--sp-10);align-items:center;}
 
 /* Checkbox */
 .chk{width:18px;height:18px;border-radius:var(--radius-sm);border:1.5px solid var(--border-strong);
@@ -336,7 +363,7 @@ button{font-family:inherit;}
 .chk.ind::before{content:"";width:9px;height:2px;background:var(--accent);border-radius:1px;}
 
 /* Action chips */
-.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:var(--radius-sm);
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px var(--sp-8);border-radius:var(--radius-sm);
   font:600 11px/1 var(--sans);border:1px solid transparent;white-space:nowrap;cursor:pointer;
   transition:filter var(--t-fast),transform var(--t-fast);}
 .chip:hover{filter:brightness(.97);}
@@ -382,16 +409,10 @@ button{font-family:inherit;}
   cursor:pointer;transition:background var(--t-fast);margin-left:auto;}
 .close-detail:hover{background:var(--sec-tint);}
 
-/* Error indicator (toolbar) */
-.err-tag{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--sans);
-  color:var(--err);background:var(--err-bg);border:1px solid var(--err-bd);
-  border-radius:var(--radius-pill);padding:5px 11px;}
-.err-tag svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;}
-
 /* ===== RESUMO BAR (rodapé fixo) ===== */
-.resumo-bar{flex:none;height:var(--h-bottom);background:var(--surface);border-top:1px solid var(--border);
+.resumo-bar{flex:none;height:var(--h-bottom);background:var(--zone);border-top:1px solid var(--border-strong);
   display:flex;align-items:center;gap:var(--sp-16);padding:0 var(--sp-20);
-  box-shadow:0 -2px 10px rgba(20,28,38,.05);z-index:5;}
+  box-shadow:0 -2px 10px rgba(20,28,38,.07);z-index:5;}
 .resumo-stats{display:flex;align-items:center;gap:var(--sp-12);flex:1;}
 .resumo-stat{display:flex;align-items:center;gap:7px;font:500 13px/1 var(--sans);color:var(--tx-2);}
 .resumo-stat .num{font:700 16px/1 var(--mono);color:var(--tx-1);min-width:14px;text-align:right;}
@@ -415,8 +436,8 @@ button{font-family:inherit;}
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:50;
   opacity:0;pointer-events:none;transition:opacity var(--t-slow);}
 .scrim.on{opacity:1;pointer-events:all;}
-.side-panel{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:92vw;
-  background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-2);z-index:60;
+.side-panel{position:fixed;top:0;right:0;bottom:0;width:clamp(560px,50vw,980px);max-width:94vw;
+  background:var(--surface);border-left:1px solid var(--border-strong);box-shadow:var(--shadow-2);z-index:60;
   display:flex;flex-direction:column;transform:translateX(100%);
   transition:transform var(--t-slow) cubic-bezier(.4,0,.2,1);}
 .side-panel.open{transform:translateX(0);}
@@ -575,20 +596,26 @@ button{font-family:inherit;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 .toast svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 
+/* ===== ACESSIBILIDADE — foco visível consistente em todos os interativos ===== */
+.btn-edit:focus-visible,.btn-close:focus-visible,.fbtn:focus-visible,.close-detail:focus-visible,
+.btn-save:focus-visible,.btn-cancel:focus-visible,.btn-confirm:focus-visible,.cc-caret:focus-visible,
+.btn-add:focus-visible,.btn-exec:focus-visible,.btn-verif:focus-visible,.btn-cta:focus-visible,
+.btn-ghost-sm:focus-visible,.btn-sm:focus-visible,.imp-link:focus-visible,.chip:focus-visible,
+.chip-more:focus-visible,.rmchip .rx:focus-visible{outline:none;box-shadow:var(--ring);}
+
 /* ===== RESPONSIVO (telas comuns) ===== */
 @media(max-width:1500px){
-  .lote-editor{padding:var(--sp-12) var(--sp-16);}
-  .work-toolbar{padding:10px var(--sp-16);}
-  .file-list-wrap{padding:var(--sp-12) var(--sp-16);}
+  .lote-editor{padding-block:var(--sp-12);}
+  .file-list-wrap{padding-block:var(--sp-12);}
   .resumo-bar,.topbar{padding:0 var(--sp-16);}
 }
 @media(max-width:1280px){
-  .exphead,.exprow{grid-template-columns:30px minmax(140px,1.4fr) 96px minmax(130px,1fr) 40px;}
+  .exphead,.exprow{grid-template-columns:32px minmax(0,1fr) 132px 40px;}
   .exphead .col-sz,.exprow .sz{display:none;}
   .topbar__folder{max-width:200px;}
 }
 @media(max-width:1080px){
-  .exphead,.exprow{grid-template-columns:30px minmax(120px,1.3fr) minmax(120px,1fr) 40px;}
+  .exphead,.exprow{grid-template-columns:30px minmax(0,1fr) 40px;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
 }
@@ -800,34 +827,21 @@ button{font-family:inherit;}
               </div>
 
             </div>
-            <div class="tooltip-wrap">
-              <button class="btn-add" id="btn-add" onclick="addEdit()" disabled>
-                <svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>
-                Adicionar edição aos arquivos
-              </button>
-              <span class="tip">Marque ao menos um programa antes de adicionar</span>
+            <div class="lote-editor__action">
+              <div class="tooltip-wrap">
+                <button class="btn-add" id="btn-add" onclick="addEdit()" disabled>
+                  <svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>
+                  Adicionar edição aos arquivos
+                </button>
+                <span class="tip">Marque ao menos um programa antes de adicionar</span>
+              </div>
+              <span class="action-hint" id="action-hint">Marque programas na lista para aplicar a edição montada acima.</span>
             </div>
           </div>
         </section>
 
         <!-- Área de Trabalho -->
         <div class="lote-work">
-          <div class="work-toolbar">
-            <span class="zone-label">
-              <span class="zi"><svg viewBox="0 0 18 18"><path d="M2 5a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V14a1 1 0 01-1 1H3a1 1 0 01-1-1V5z"/></svg></span>
-              Programas
-            </span>
-            <button class="btn-sm primary" onclick="openImporter()">
-              <svg viewBox="0 0 16 16"><path d="M2 5a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V12a1 1 0 01-1 1H3a1 1 0 01-1-1V5z"/><path d="M8 7v3M6.5 8.5L8 10l1.5-1.5"/></svg>
-              Adicionar pasta
-            </button>
-            <span class="sel-count none" id="sel-count">Nada selecionado</span>
-            <div style="flex:1"></div>
-            <span class="err-tag" id="blocker-tag" style="display:none">
-              <svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg>
-              Erro bloqueante
-            </span>
-          </div>
 
           <!-- Empty state -->
           <div class="empty-state" id="empty-state" style="display:none">
@@ -836,7 +850,7 @@ button{font-family:inherit;}
             <p>Adicione uma pasta-fonte para escolher os programas CNC e montar edições em lote.</p>
             <button class="btn-cta" onclick="openImporter()">
               <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H16a1 1 0 011 1V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10l2 2 2-2"/></svg>
-              Adicionar pasta
+              Adicionar Programas ao Editor
             </button>
           </div>
 
@@ -855,17 +869,22 @@ button{font-family:inherit;}
               <!-- Explorer -->
               <div class="explorer-wrap" id="explorer-wrap">
                 <div class="exphead">
-                  <div class="chk" id="chk-all" onclick="toggleAll()" title="Selecionar tudo"></div>
-                  <div>Nome / Caminho</div>
+                  <div class="chk" id="chk-all" onclick="toggleAll()" title="Selecionar tudo" tabindex="0" role="checkbox" aria-label="Selecionar todos os programas"></div>
+                  <div class="exphead-main"><span>Programa e edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
                   <div class="col-dt">Modificado</div>
                   <div class="col-sz">Tamanho</div>
-                  <div>Edições planejadas</div>
                   <div></div>
                 </div>
                 <div id="file-rows"></div>
               </div>
             </div>
           </div>
+
+          <!-- FAB: adicionar programas (suspenso, fixo no canto da seção) -->
+          <button class="fab-add" id="fab-add" onclick="openImporter()" title="Adicionar Programas ao Editor — abre os programas da pasta lembrada">
+            <svg viewBox="0 0 20 20"><path d="M3 6a1 1 0 011-1h4l1.8 1.8H16a1 1 0 011 1V14a1 1 0 01-1 1H4a1 1 0 01-1-1V6z"/><path d="M10 8.5v4M8 10.5h4"/></svg>
+            Adicionar Programas ao Editor
+          </button>
         </div>
 
       </div><!-- /sc-lote -->
@@ -1227,6 +1246,8 @@ function refreshEmpty(){
   const has=files.length>0;
   document.getElementById('empty-state').style.display=has?'none':'';
   document.getElementById('file-list-wrap').style.display=has?'':'none';
+  const fab=document.getElementById('fab-add');
+  if(fab)fab.style.display=has?'':'none';
 }
 function renderFiles(){
   checkBlocker();
@@ -1240,34 +1261,37 @@ function renderFiles(){
     if(chips.length===0){chipsHtml='<span class="chip-none">—</span>';}
     else{
       const visible=chips.length<=2?chips.map((c,i)=>i):[0];
-      visible.forEach(ci=>{const c=chips[ci];chipsHtml+=`<span class="chip ${chipCls(c)}" onclick="expandChip(${fi},${ci})"><span class="ci">${CHIP_ICON[c.type]}</span>${chipText(c)}</span>`;});
+      visible.forEach(ci=>{const c=chips[ci];chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="button" onclick="expandChip(${fi},${ci})"><span class="ci">${CHIP_ICON[c.type]}</span>${chipText(c)}</span>`;});
       if(chips.length>2){
         const warnIdx=chips.findIndex((c,i)=>c.conflict&&i>=1);
-        if(warnIdx>0)chipsHtml+=`<span class="chip warn" onclick="expandChip(${fi},${warnIdx})"><span class="ci">⚠</span>${CHIP_LABEL[chips[warnIdx].type]}</span>`;
+        if(warnIdx>0)chipsHtml+=`<span class="chip warn" tabindex="0" role="button" onclick="expandChip(${fi},${warnIdx})"><span class="ci">⚠</span>${CHIP_LABEL[chips[warnIdx].type]}</span>`;
         const extra=chips.length-1-(warnIdx>0?1:0);
-        if(extra>0)chipsHtml+=`<span class="chip-more" onclick="expandChip(${fi},1)">+${extra}</span>`;
+        if(extra>0)chipsHtml+=`<span class="chip-more" tabindex="0" role="button" onclick="expandChip(${fi},1)">+${extra}</span>`;
       }
     }
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}">
-        <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm"><span class="mono">${f.name}.cnc</span><span class="path">${f.path}</span></div>
-        <div class="dt">${f.mod}</div>
-        <div class="sz">${f.size}</div>
-        <div class="chips-cell" id="cc-${fi}">${chipsHtml}</div>
+        <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
+        <div class="nm-line"><span class="mono">${f.name}.cnc</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
+        <div class="dt col-dt">${f.mod}</div>
+        <div class="sz col-sz">${f.size}</div>
         <div class="act"><button class="btn-edit" onclick="openEditor(${fi})" title="Editar rápido o G-code"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button></div>
       </div>`;
     if(f.expanded!==null&&f.chips[f.expanded]){
       const c=f.chips[f.expanded];
       const detail=document.createElement('div');
-      detail.className='exprow-expand';
+      detail.className='exprow-expand '+chipCls(c);
       detail.innerHTML=`
-        <span class="expand-lbl">Detalhe:</span>
-        <span class="rmchip ${chipCls(c)}"><span class="ci">${CHIP_ICON[c.type]}</span> ${CHIP_LABEL[c.type]}: ${chipDetail(c)}
-          <span class="rx" onclick="removeChip(${fi},${f.expanded})" title="Desfazer esta alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>
-        </span>
-        ${c.conflict?`<span class="detail-warn"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg> ${c.conflictMsg||'Código não encontrado neste arquivo'}</span>`:''}
-        <button class="close-detail" onclick="collapseChip(${fi})">Fechar</button>`;
+        <div class="exp-head">
+          <span class="exp-title"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h7"/></svg> Detalhe da edição · ${f.name}.cnc</span>
+          <button class="close-detail" onclick="collapseChip(${fi})">Fechar</button>
+        </div>
+        <div class="exp-body">
+          <span class="rmchip ${chipCls(c)}"><span class="ci">${CHIP_ICON[c.type]}</span> ${CHIP_LABEL[c.type]}: ${chipDetail(c)}
+            <span class="rx" onclick="removeChip(${fi},${f.expanded})" title="Desfazer esta alteração" tabindex="0" role="button" aria-label="Desfazer esta alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>
+          </span>
+          ${c.conflict?`<span class="detail-warn"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg> ${c.conflictMsg||'Código não encontrado neste arquivo'}</span>`:''}
+        </div>`;
       entry.appendChild(detail);
     }
     container.appendChild(entry);
@@ -1282,6 +1306,8 @@ function renderFiles(){
   sc.textContent=selN>0?`${selN} selecionado${selN>1?'s':''}`:'Nada selecionado';
   sc.className='sel-count'+(selN>0?'':' none');
   document.getElementById('btn-add').disabled=selN===0;
+  const ah=document.getElementById('action-hint');
+  if(ah)ah.textContent=selN>0?`Será aplicada aos ${selN} programa${selN>1?'s':''} marcado${selN>1?'s':''}.`:'Marque programas na lista para aplicar a edição montada acima.';
 }
 
 // ===== SELECT =====
@@ -1324,7 +1350,6 @@ function checkBlocker(){
   files.forEach(f=>f.chips.forEach(c=>{if(c.type==='ren'){if(seen[c.newName])blocker=true;seen[c.newName]=true;}}));
   hasBlocker=blocker;
   document.getElementById('blocker-banner').style.display=blocker?'':'none';
-  document.getElementById('blocker-tag').style.display=blocker?'':'none';
   const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
   document.getElementById('btn-exec').disabled=totalEdits===0||blocker;
 }
@@ -1448,6 +1473,13 @@ function seedDemo(){
   ];
   refreshEmpty();
 }
+
+// Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.chip-more,.chk,.rx')){
+    e.preventDefault();e.target.click();
+  }
+});
 
 // ===== INIT =====
 setupCombos();

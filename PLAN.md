@@ -149,6 +149,8 @@ Origem: laudo de auditoria de 2026-06-15, **revisado e validado contra o código
   - ✖ Se falhar: verificar se há specs não atualizadas citadas no archive; atualizar e rearquivar.
 
 ### FASE 2 — Execução por change OpenSpec (uma por vez, ordem C1→C8)
+> **Estado (2026-06-25):** change `portar-painel-refinado-app` (porta o painel refinado ao app `flownc/`) implementada **39/41** — Seção 9 fechada: `pytest` **197 passed** (zero regressão) + smoke das 4 telas OK. Falta só `/opsx:archive` (aguarda aprovação do Mestre). Dívida de sincronia restante: saneamento de doc/Design System em `PLANO-REALINHAR-DOC-PAINEL.md`.
+>
 > Padrão de cada change Cn (4 passos atômicos): **propose → apply → verificar → archive**. Itens e escopo de cada uma estão na tabela C.2. C6 não tem mockup e não depende do mockup aprovado — pode ser executada em qualquer ordem após **P2.0** (único item sem mockup; sua execução não depende da posição de outras changes).
 >
 > **Contexto:** as changes C1–C8 e os itens I1–I13/P1–P5 foram escritos contra o app ATUAL. O mockup aprovado (GATE 2) pode ter mudado zonas, removido ou fundido elementos. O passo P2.0 abaixo é a barreira obrigatória antes de executar qualquer change.

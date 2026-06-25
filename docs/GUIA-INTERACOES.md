@@ -1,9 +1,12 @@
+﻿##Esse arquivo deve ser revisado e atualizado pois um nova proposta sera criada e não deve ser usado como referencia
+
 # Guia de Interações — FlowNC
 
 **Versão: 1.8.0** · Última atualização: 2026-06-17
 
 > Documento canônico de comportamentos, estados, transições e regras de ação da interface.
-> É a extensão do mockup `mockups/painel_final_aprovado.html` — o mockup mostra **como parece**,
+> Ele deve ser a extensão do mockup `design_system.html` — e deve ser atualizado para refletir o designsystyem
+##Esse arquivo deve ser revisado e atualizado pois um nova proposta sera criada e não deve ser usado como referencia
 > este guia define **como funciona**.
 >
 > **Como usar:** antes de implementar qualquer elemento, consulte a seção dele aqui.
@@ -774,3 +777,4 @@ Alvo: 1280px a 1920px.
 
 > Atalhos `Ctrl+1..3/0` seguem a nova ordem do menu; itens de FERRAMENTAS/REFERÊNCIA são acessados pelo menu (sem atalho numérico nesta fase).
 > **Ctrl+B no Qt:** sem colisão padrão conhecida com os widgets usados — confirmado seguro para alternar a gaveta. *(decisão 2026-06-17)*
+
