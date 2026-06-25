@@ -604,6 +604,78 @@ def test_config_store_nome_invalido(app: QApplication, tmp_path, monkeypatch) ->
             "../escapar", Edicao(tipo="swap", origem="G54", destino="G55"))
 
 
+def test_config_store_multitipo_round_trip(app: QApplication, tmp_path, monkeypatch) -> None:
+    import app_paths
+    from core import config_store
+    from ui.components.compositor_v4 import Edicao
+
+    monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
+
+    # 1. Bloco (ins)
+    edic_ins = Edicao(tipo="ins", texto="G68 R90.", modo="code", codigo="G54", linha=10)
+    config_store.save_config("Modelo Bloco", edic_ins)
+    carregada_ins = config_store.load_config("Modelo Bloco")
+    assert carregada_ins.tipo == "ins"
+    assert carregada_ins.texto == "G68 R90."
+    assert carregada_ins.modo == "code"
+    assert carregada_ins.codigo == "G54"
+    assert carregada_ins.linha == 10
+
+    # 2. Renomear (rename)
+    edic_rn = Edicao(tipo="rename", novo_nome="O1234")
+    config_store.save_config("Modelo Nome", edic_rn)
+    carregada_rn = config_store.load_config("Modelo Nome")
+    assert carregada_rn.tipo == "rename"
+    assert carregada_rn.novo_nome == "O1234"
+
+
+def test_config_store_migracao_leve(app: QApplication, tmp_path, monkeypatch) -> None:
+    import app_paths
+    from core import config_store
+    import json
+
+    monkeypatch.setattr(app_paths, "configs_dir", lambda: tmp_path / "configs")
+    configs_dir = tmp_path / "configs"
+    configs_dir.mkdir(parents=True, exist_ok=True)
+
+    # Caso A: Lista JSON crua na raiz (legado antigo)
+    legado_lista = [
+        {
+            "tipo": "swap",
+            "origem": "M3",
+            "destino": "M5",
+            "remover": False
+        }
+    ]
+    with open(configs_dir / "cfg_lista.json", "w", encoding="utf-8") as f:
+        json.dump(legado_lista, f)
+
+    carregada_lista = config_store.load_config("cfg_lista")
+    assert carregada_lista.tipo == "swap"
+    assert carregada_lista.origem == "M3"
+    assert carregada_lista.destino == "M5"
+
+    # Caso B: Dicionário sem schema_version (objeto antigo)
+    legado_obj = {
+        "nome": "cfg_obj",
+        "edicoes": [
+            {
+                "tipo": "swap",
+                "origem": "G54",
+                "destino": "G55",
+                "remover": False
+            }
+        ]
+    }
+    with open(configs_dir / "cfg_obj.json", "w", encoding="utf-8") as f:
+        json.dump(legado_obj, f)
+
+    carregada_obj = config_store.load_config("cfg_obj")
+    assert carregada_obj.tipo == "swap"
+    assert carregada_obj.origem == "G54"
+    assert carregada_obj.destino == "G55"
+
+
 def test_historico_screen_estado_vazio_e_linhas(app: QApplication) -> None:
     from ui.modals.publicacao_modal import PublicacaoEntrada
     from ui.screens import HistoricoScreen

@@ -596,18 +596,36 @@ class CompositorV4(QWidget):
         self._render_chips()
 
     def troca_atual(self) -> Edicao | None:
-        """A troca montada nos campos (origem→destino); None se incompleta.
-
-        Usado por "Salvar configuração" — uma configuração é uma troca de código.
-        """
-        if not self._swap_ok():
-            return None
-        return Edicao(
-            tipo="swap",
-            origem=self.drop_origem.value(),
-            destino=self.drop_destino.value(),
-            remover=self.drop_destino.is_remove(),
-        )
+        """A edicao (troca, bloco ou renomear) montada nos campos da aba ativa; None se incompleta."""
+        idx = self.tabs.currentIndex()
+        if idx == 0:
+            if not self._swap_ok():
+                return None
+            return Edicao(
+                tipo="swap",
+                origem=self.drop_origem.value(),
+                destino=self.drop_destino.value(),
+                remover=self.drop_destino.is_remove(),
+            )
+        elif idx == 1:
+            if not self._ins_ok():
+                return None
+            return Edicao(
+                tipo="ins",
+                texto=self.ins_texto.toPlainText().rstrip(),
+                modo="line" if self.rad_line.isChecked() else "code",
+                codigo=self.drop_ancora.value(),
+                linha=self.ins_linha.value(),
+            )
+        elif idx == 2:
+            nome = self._rename_nome()
+            if not nome or nome_invalido(nome) is not None:
+                return None
+            return Edicao(
+                tipo="rename",
+                novo_nome=nome,
+            )
+        return None
 
     def carregar_edicao(self, ed: Edicao, como_edicao: bool = True) -> None:
         """Recarrega a edição nos campos da aba certa.

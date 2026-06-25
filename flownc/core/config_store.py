@@ -70,6 +70,7 @@ def _edicao_to_dict(ed: Edicao) -> dict[str, object]:
         "modo": ed.modo,
         "codigo": ed.codigo,
         "linha": ed.linha,
+        "novo_nome": ed.novo_nome,
     }
 
 
@@ -98,8 +99,8 @@ def _edicao_from_dict(d: object, where: str) -> Edicao:
     if not isinstance(d, dict):
         raise ConfigError(f"{where}: esperado objeto JSON, veio {type(d).__name__}.")
     tipo = _as_str(d.get("tipo"), f"{where}.tipo")
-    if tipo not in ("swap", "ins"):
-        raise ConfigError(f"{where}.tipo: valor '{tipo}' invalido (esperado swap|ins).")
+    if tipo not in ("swap", "ins", "rename"):
+        raise ConfigError(f"{where}.tipo: valor '{tipo}' invalido (esperado swap|ins|rename).")
     return Edicao(
         tipo=tipo,
         origem=_as_str(d.get("origem"), f"{where}.origem"),
@@ -109,15 +110,14 @@ def _edicao_from_dict(d: object, where: str) -> Edicao:
         modo=_as_str(d.get("modo"), f"{where}.modo", default="code"),
         codigo=_as_str(d.get("codigo"), f"{where}.codigo"),
         linha=_as_int(d.get("linha", 1), f"{where}.linha", 1),
+        novo_nome=_as_str(d.get("novo_nome"), f"{where}.novo_nome"),
         programas=(),  # configuracao nunca guarda programas
     )
 
 
 def save_config(nome: str, edicao: Edicao) -> Path:
-    """Grava a configuracao (uma troca de codigo, sem programas) de forma atomica."""
+    """Grava a configuracao (sem programas) de forma atomica."""
     _validate_name(nome)
-    if edicao.tipo != "swap":
-        raise ConfigError("So e possivel salvar uma troca de codigo (swap).")
     data = {
         "schema_version": SUPPORTED_SCHEMA,
         "nome": nome,
@@ -141,26 +141,40 @@ def list_configs() -> list[str]:
 
 
 def load_config(nome: str) -> Edicao:
-    """Le a configuracao e reconstroi a troca de codigo (sem programas).
+    """Le a configuracao e reconstroi a edicao (sem programas).
 
-    Aceita o formato antigo (lista de edicoes), devolvendo a primeira troca
-    (`swap`) encontrada.
+    Aceita o formato antigo (lista de edicoes), devolvendo a primeira edicao
+    encontrada.
     """
     try:
         data = read_json(_path(nome))
     except (OSError, json.JSONDecodeError) as exc:
         raise ConfigError(f"Falha ao ler a configuracao '{nome}': {exc}") from exc
+
+    # Se for uma lista direta (formato legado)
+    if isinstance(data, list):
+        for i, e in enumerate(data):
+            try:
+                ed = _edicao_from_dict(e, f"list[{i}]")
+                return ed
+            except ConfigError:
+                continue
+        raise ConfigError(f"Configuracao '{nome}' (lista) nao contem edicoes validas.")
+
     if not isinstance(data, dict):
-        raise ConfigError("Configuracao (topo): esperado objeto JSON.")
+        raise ConfigError("Configuracao (topo): esperado objeto ou lista JSON.")
+
     schema = data.get("schema_version")
-    if schema != SUPPORTED_SCHEMA:
+    if schema is not None and schema != SUPPORTED_SCHEMA:
         raise ConfigError(
             f"schema_version {schema} incompativel (suportado: {SUPPORTED_SCHEMA}).")
+
     edicoes_raw = data.get("edicoes", [])
     if not isinstance(edicoes_raw, list):
         raise ConfigError("Campo 'edicoes': esperado lista.")
+
     for i, e in enumerate(edicoes_raw):
         ed = _edicao_from_dict(e, f"edicoes[{i}]")
-        if ed.tipo == "swap":
-            return ed
-    raise ConfigError(f"Configuracao '{nome}' nao contem uma troca de codigo.")
+        return ed
+
+    raise ConfigError(f"Configuracao '{nome}' nao contem edicoes validas.")

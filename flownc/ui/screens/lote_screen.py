@@ -706,7 +706,7 @@ class LoteScreen(QWidget):
             QMessageBox.information(
                 self,
                 "Salvar configuração",
-                "Preencha “Código de origem” e “Trocar por” antes de salvar.")
+                "Campos da aba ativa vazios ou inválidos. Preencha-os antes de salvar.")
             return
         nome, ok = QInputDialog.getText(
             self, "Salvar configuração", "Nome da configuração:")
