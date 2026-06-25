@@ -245,7 +245,7 @@ O **mockup (`01-PAINEL-CONTRATO-VISUAL.html`)** + o **design system (`03-DESIGN-
 ### 17.2 Aprendizados (não repetir)
 - Colunas com `auto` **amontoam** → usar larguras fixas.
 - Renomear em lote deve ser **tudo-ou-nada** — validar o lote inteiro (nome inválido/repetido/colisão) ANTES de mover qualquer arquivo.
-- Achados da auditoria já verificados (não re-verificar): a verificação tem motor pronto no core; a configuração salva hoje só guarda a troca (swap); **o histórico só vive em memória → some ao fechar**.
+- Achados da auditoria já verificados (não re-verificar): a verificação tem motor pronto no core; a configuração salva hoje serializa os 3 tipos (swap + bloco + renomear); **o histórico é persistido localmente e carregado na inicialização**.
 
 ### 17.3 Estado atual de distribuição (provisório)
 Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no PC e facilitando testes de campo (pen drive, instalação rápida). **Esse formato é provisório** para a fase atual de desenvolvimento/validação. Depois de estabilizar o produto e concluir as funções principais, será avaliada a **melhor forma de distribuição desktop**, priorizando desempenho, facilidade de instalação e atualização, estabilidade e melhor experiência do usuário final. O formato definitivo ainda **não está decidido** — o desenvolvimento segue em EXE até o sistema amadurecer.

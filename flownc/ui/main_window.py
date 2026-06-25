@@ -24,12 +24,13 @@ from PySide6.QtWidgets import (
 import app_paths
 from core.library_store import CodeEntry, LibraryError, load_library, save_library
 from core.settings_store import AppSettings, load_settings
+from core.history_store import PublicacaoEntrada, load_history, save_history
 from ui import theme
 from ui.components import RailWidget, TopBar
 from ui.components.compositor_v4 import Edicao
 from ui.lote_scan import ScanLote
 from ui.modals.conferencia_modal import ConferenciaModal, programas_texto
-from ui.modals.publicacao_modal import PublicacaoEntrada, PublicacaoModal
+from ui.modals.publicacao_modal import PublicacaoModal
 from ui.screens import CodigosScreen, EditorScreen, HistoricoScreen, LoteScreen, VerificacaoScreen
 
 # Índices-lugar (espelham a ordem dos botões do rail)
@@ -217,6 +218,10 @@ class MainWindow(QMainWindow):
     def _registrar_historico(self, entrada: PublicacaoEntrada) -> None:
         self._historico_entries.insert(0, entrada)
         self._historico_screen.set_historico(self._historico_entries)
+        try:
+            save_history(app_paths.history_path(), self._historico_entries)
+        except Exception:
+            pass
 
     def _pos_publicacao(self, entrada: PublicacaoEntrada) -> None:
         """Estado 'novo lote': registra no Histórico e zera a tela Lote."""
@@ -244,7 +249,6 @@ class MainWindow(QMainWindow):
         self._ir_para_tela(TELA_VERIFICACAO)
 
 
-    # ============ carga de estado (defensiva) ============
     def _load_state(self) -> None:
         try:
             self._library = load_library(app_paths.library_path())
@@ -256,3 +260,9 @@ class MainWindow(QMainWindow):
             self._settings = load_settings(app_paths.settings_path())
         except OSError:
             self._settings = AppSettings()
+
+        try:
+            self._historico_entries = load_history(app_paths.history_path())
+        except Exception:
+            self._historico_entries = []
+        self._historico_screen.set_historico(self._historico_entries)

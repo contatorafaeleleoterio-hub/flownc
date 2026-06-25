@@ -43,6 +43,10 @@ def settings_path() -> Path:
     return base_dir() / "data" / "settings.json"
 
 
+def history_path() -> Path:
+    return base_dir() / "data" / "history.json"
+
+
 def fonts_dir() -> Path:
     return resource_dir() / "assets" / "fonts"
 

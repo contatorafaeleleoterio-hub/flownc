@@ -680,7 +680,7 @@ def test_config_store_migracao_leve(app: QApplication, tmp_path, monkeypatch) ->
 
 
 def test_historico_screen_estado_vazio_e_linhas(app: QApplication) -> None:
-    from ui.modals.publicacao_modal import PublicacaoEntrada
+    from core.history_store import PublicacaoEntrada
     from ui.screens import HistoricoScreen
 
     h = HistoricoScreen()

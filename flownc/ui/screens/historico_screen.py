@@ -6,8 +6,6 @@ restauração (o backup foi removido do app; a cópia-mestre fica na programaç�
 """
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from PySide6.QtCore import Qt
 
 from ui.icons import icon_pixmap
@@ -19,9 +17,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-
-if TYPE_CHECKING:
-    from ui.modals.publicacao_modal import PublicacaoEntrada
+from core.history_store import PublicacaoEntrada
 
 
 def _facts(trocas: int, blocos: int) -> str:

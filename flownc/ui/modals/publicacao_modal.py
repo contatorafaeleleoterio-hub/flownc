@@ -12,7 +12,6 @@ exibido — nunca silenciado.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -33,19 +32,7 @@ from core.inplace_save import salvar_no_lugar
 from core.rename_file import renomear_em_duas_fases
 from ui.lote_scan import ScanLote, aplicar_edicoes_no_programa
 from ui.components.compositor_v4 import Edicao
-
-
-@dataclass(frozen=True)
-class PublicacaoEntrada:
-    """Entrada para o Histórico, devolvida ao concluir a publicação."""
-
-    quando: str
-    config: str
-    edicoes: int
-    programas: int
-    trocas: int
-    blocos: int
-    renomeados: int = 0
+from core.history_store import PublicacaoEntrada
 
 
 class PublicacaoModal(QDialog):
