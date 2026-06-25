@@ -235,3 +235,9 @@ Numa limpa de documentação, os contratos em `docs/_canonico/` ganharam prefixo
 - **Por que:** o mockup era um `.html` solto em `mockups/` sendo o contrato principal; numerar deixa a ordem de leitura/autoridade óbvia no próprio nome.
 - **Feito junto:** `02-CONTEXTO-FLOWNC.md` reescrito refletindo o mockup como contrato **final** (removidas as seções "em descoberta / WSD v2.0 / refino aprovado / gate" e refs a docs apagados na limpa); índices (`00-LEIA-ME`, `docs/README`) e docs ativos (CLAUDE/AGENTS/CONTRIBUTING/PLAN/HANDOFF/08-DECISOES/03-DESIGN-SYSTEM) com os nomes novos.
 - **Refs mortas removidas dos vivos:** `MONETIZACAO.md`, `PAGINA-DE-VENDAS.md`, `PLANO-NOVA-PROPOSTA-PAINEL.md`, `guia-design-painel-industrial.md`, `PAINEL-LOTE-WSD-v2.md`, `refino-painel/*`, `PROPOSTA-REDESIGN-LOTE.md`, `DS-PENDENCIAS.md`.
+
+## 2026-06-25 (sessão port painel / FASE 2) — Sincronização de especificações do OpenSpec requer cabeçalho exato
+
+Durante o arquivamento da change `config-edicao-multitipo`, o comando `openspec archive` abortou com erro pois o cabeçalho no arquivo delta spec (`### Requirement: Salvar configuração com nome a partir da aba ativa`) não existia idêntico na especificação principal (`### Requirement: Salvar configuração com nome (acesso rápido)`).
+- **Regra prática:** no OpenSpec, os cabeçalhos de requisitos marcados sob `## MODIFIED Requirements` nas delta specs devem ter grafia **exatamente idêntica** aos correspondentes no arquivo de especificação principal (`spec.md`) para que o parser consiga localizá-los e aplicar o diff de sincronização.
+
