@@ -55,29 +55,6 @@ O sistema SHALL oferecer um **dropdown "Substituir por"** (também da biblioteca
 - **WHEN** o usuário escolhe "Substituir por" e clica em "Substituir todos"
 - **THEN** todas as ocorrências do código localizado são trocadas no buffer, Salvar fica habilitado e a contagem é recalculada
 
-### Requirement: Substituir um a um com confirmação
-
-O sistema SHALL ter o botão **"Substituir todos"** (substitui todas as ocorrências de uma vez) e o botão **"Um a um"** que abre uma **barra inferior inline** com "Ocorrência i/N — substituir [A] → [B]?" e botões **Substituir / Pular → / Concluir**. A stepbar NOT SHALL usar `QMessageBox`.
-
-#### Scenario: "Um a um" abre stepbar inline
-
-- **WHEN** o usuário clica em "Um a um" com um código localizado
-- **THEN** a barra inferior aparece na tela com "Ocorrência 1/N — substituir [A] → [B]?" e os 3 botões
-
-#### Scenario: "Substituir todos" substitui sem stepbar
-
-- **WHEN** o usuário clica em "Substituir todos"
-- **THEN** todas as ocorrências são substituídas no buffer de uma vez e o contador é zerado
-
-### Requirement: Toolbar do editor em 3 grupos
-
-A toolbar SHALL ser organizada em **3 grupos visuais** separados: **Localizar** (dropdown de código + contador "N encontrados" + posição "i/N" + setas ↑ ↓), **Substituir** ("por [código ▾]" + "Substituir todos" + "Um a um") e **➕ Inserir bloco** (abre modal do inseridor de bloco). Os grupos SHALL ter separadores visuais entre si.
-
-#### Scenario: Toolbar exibe os 3 grupos
-
-- **WHEN** a tela Editor é aberta com um arquivo
-- **THEN** a toolbar exibe os 3 grupos distintos: Localizar, Substituir e Inserir bloco, com separadores visuais
-
 ### Requirement: Contagem automática sem botão de varredura
 
 O sistema SHALL recalcular automaticamente as ocorrências do código selecionado **sempre que**: o código for trocado no dropdown de localizar, o arquivo for trocado na faixa, ou o texto no buffer for editado. NÃO SHALL existir botão de "Varredura" ou estado "— encontrados" parado. O contador SHALL sempre refletir o estado atual do buffer.
@@ -105,4 +82,25 @@ O sistema SHALL realçar **todas as ocorrências** do código localizado no text
 
 - **WHEN** o usuário seleciona um código no dropdown de localizar
 - **THEN** todas as ocorrências no texto ficam realçadas em amarelo; a corrente fica com realce mais forte
+
+### Requirement: Barra única compacta de busca e substituição
+O sistema SHALL integrar Localizar e Substituir em uma única barra de ferramentas compacta colada acima ou abaixo do editor, contendo os campos de busca e substituição lado a lado, juntamente com o indicador de ocorrência corrente e total (`n/N`), setas de navegação anterior/próxima, botão de "Substituir" (atual) e "Substituir todos".
+
+#### Scenario: Visualizar barra única de busca
+- **WHEN** o usuário abre o editor de arquivos
+- **THEN** a barra única de busca/substituição é exibida com os campos e controles integrados, no layout de linha única compacta
+
+### Requirement: Substituição pontual e avanço integrados
+O sistema SHALL permitir que o operador substitua apenas a ocorrência corrente atualmente selecionada e em foco no editor. Ao clicar no botão "Substituir", a ocorrência corrente é substituída pelo texto de destino e o foco da navegação avança automaticamente para a próxima ocorrência (atualizando o realce e a contagem `n/N`).
+
+#### Scenario: Substituir ocorrência atual e avançar
+- **WHEN** o usuário clica no botão "Substituir" com ocorrências localizadas
+- **THEN** a ocorrência corrente é alterada, o foco muda para a próxima e o indicador exibe a nova posição
+
+### Requirement: Área separada para Inserir Bloco
+O sistema SHALL expor o botão de "➕ Inserir bloco" em uma área visual separada das ferramentas de busca e substituição (ex.: em uma barra de ferramentas superior junto com o Voltar e o Salvar, ou barra de controle própria), evitando sobreposição ou poluição das ferramentas de busca/substituição do buffer.
+
+#### Scenario: Inserir bloco fora da barra de busca
+- **WHEN** o editor é exibido
+- **THEN** o botão "Inserir bloco" é renderizado fora da barra única de busca e substituição
 

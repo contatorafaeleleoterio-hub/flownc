@@ -361,6 +361,7 @@ class _InserirBlocoDialog(QDialog):
 
         prev = QFrame()
         prev.setObjectName("PreviewBox")
+        prev.setFixedHeight(120)
         pv = QVBoxLayout(prev)
         pv.setContentsMargins(0, 0, 0, 0)
         cab = QLabel("Prévia")
@@ -369,6 +370,7 @@ class _InserirBlocoDialog(QDialog):
         self.previa = QLabel("—")
         self.previa.setObjectName("InsPreview")
         self.previa.setWordWrap(True)
+        self.previa.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         pv.addWidget(self.previa)
         lay.addWidget(prev)
 
@@ -461,7 +463,7 @@ class EditorPanel(QWidget):
         root.setSpacing(6)
         root.setContentsMargins(12, 8, 12, 12)
 
-        # cabecalho: Voltar (proeminente, topo-esquerdo) | nome do arquivo | aviso | Salvar
+        # cabecalho: Voltar (proeminente, topo-esquerdo) | nome do arquivo | aviso | Salvar como
         head = QHBoxLayout()
         head.setSpacing(8)
 
@@ -503,72 +505,81 @@ class EditorPanel(QWidget):
         self.btn_save_as.clicked.connect(self._on_save_as)
         head.addWidget(self.btn_save_as)
 
+        root.addLayout(head)
+
+        # Barra única de busca e substituição (linha única compacta)
+        find_row = QHBoxLayout()
+        find_row.setSpacing(6)
+
+        lbl_loc = QLabel("Localizar")
+        lbl_loc.setObjectName("EdGroup")
+        find_row.addWidget(lbl_loc)
+
+        self.cb_find = self._make_code_combo()
+        line_find = self.cb_find.lineEdit()
+        if line_find is not None:
+            line_find.setPlaceholderText("Buscar código…")
+        self.cb_find.currentTextChanged.connect(self._on_find_text_changed)
+        find_row.addWidget(self.cb_find, stretch=2)
+
+        self.btn_prev = QPushButton("↑")
+        self.btn_prev.setFixedWidth(28)
+        self.btn_prev.setFixedHeight(28)
+        self.btn_prev.clicked.connect(lambda: self._navigate(-1))
+        find_row.addWidget(self.btn_prev)
+
+        self.lbl_pos = QLabel("0/0")
+        self.lbl_pos.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbl_pos.setMinimumWidth(40)
+        find_row.addWidget(self.lbl_pos)
+
+        self.btn_next = QPushButton("↓")
+        self.btn_next.setFixedWidth(28)
+        self.btn_next.setFixedHeight(28)
+        self.btn_next.clicked.connect(lambda: self._navigate(1))
+        find_row.addWidget(self.btn_next)
+
+        self.lbl_count = QLabel("—")
+        self.lbl_count.setVisible(False)  # mantém guardado internamente para contagem
+        find_row.addWidget(self.lbl_count)
+
+        self.cb_repl_dest = self._make_code_combo()
+        line_repl = self.cb_repl_dest.lineEdit()
+        if line_repl is not None:
+            line_repl.setPlaceholderText("Substituir por…")
+        find_row.addWidget(self.cb_repl_dest, stretch=2)
+
+        self.btn_replace = QPushButton("Substituir")
+        self.btn_replace.setFixedHeight(28)
+        self.btn_replace.clicked.connect(self._on_replace_current)
+        find_row.addWidget(self.btn_replace)
+
+        self.btn_replace_all = QPushButton("Substituir todos")
+        self.btn_replace_all.setFixedHeight(28)
+        self.btn_replace_all.clicked.connect(self._on_replace_all)
+        find_row.addWidget(self.btn_replace_all)
+
+        root.addLayout(find_row)
+
+        # Barra de ferramentas própria colada acima do editor (Salvar + Inserir bloco)
+        actions_row = QHBoxLayout()
+        actions_row.setSpacing(8)
+
         self.btn_save = QPushButton("Salvar")
         self.btn_save.setObjectName("EdSave")
         self.btn_save.setEnabled(False)
         self.btn_save.clicked.connect(self._on_save)
-        head.addWidget(self.btn_save)
+        self.btn_save.setFixedWidth(100)
+        actions_row.addWidget(self.btn_save)
 
-        root.addLayout(head)
-
-        # toolbar de busca — grupo "Localizar"
-        find_row = QHBoxLayout()
-        find_row.setSpacing(6)
-        lbl_loc = QLabel("Localizar")
-        lbl_loc.setObjectName("EdGroup")
-        find_row.addWidget(lbl_loc)
-        self.cb_find = self._make_code_combo()
-        self.cb_find.currentTextChanged.connect(self._on_find_text_changed)
-        find_row.addWidget(self.cb_find, stretch=1)
-        self.lbl_count = QLabel("—")
-        find_row.addWidget(self.lbl_count)
-        self.btn_prev = QPushButton("↑")
-        self.btn_prev.setFixedWidth(32)
-        self.btn_prev.clicked.connect(lambda: self._navigate(-1))
-        find_row.addWidget(self.btn_prev)
-        self.lbl_pos = QLabel("0/0")
-        find_row.addWidget(self.lbl_pos)
-        self.btn_next = QPushButton("↓")
-        self.btn_next.setFixedWidth(32)
-        self.btn_next.clicked.connect(lambda: self._navigate(1))
-        find_row.addWidget(self.btn_next)
-        root.addLayout(find_row)
-
-        # toolbar de substituicao — grupo "Substituir" | grupo "Inserir bloco"
-        repl_row = QHBoxLayout()
-        repl_row.setSpacing(6)
-        lbl_sub = QLabel("Substituir")
-        lbl_sub.setObjectName("EdGroup")
-        repl_row.addWidget(lbl_sub)
-        self.cb_repl = self._make_code_combo()
-        repl_row.addWidget(self.cb_repl, stretch=1)
-        repl_row.addWidget(QLabel("por"))
-        self.cb_repl_dest = self._make_code_combo()
-        repl_row.addWidget(self.cb_repl_dest, stretch=1)
-        self.btn_replace_all = QPushButton("Substituir todos")
-        self.btn_replace_all.clicked.connect(self._on_replace_all)
-        repl_row.addWidget(self.btn_replace_all)
-        self.btn_one = QPushButton("Um a um")
-        self.btn_one.clicked.connect(self._on_one_by_one_start)
-        repl_row.addWidget(self.btn_one)
-        sep = QFrame()
-        sep.setObjectName("EdSep")
-        sep.setFrameShape(QFrame.Shape.VLine)
-        sep.setFixedWidth(1)
-        repl_row.addWidget(sep)
         self.btn_insert = QPushButton("+ Inserir bloco")
         self.btn_insert.setObjectName("EdInsertBtn")
         self.btn_insert.clicked.connect(self._on_inserir_bloco)
-        repl_row.addWidget(self.btn_insert)
-        root.addLayout(repl_row)
+        self.btn_insert.setFixedWidth(140)
+        actions_row.addWidget(self.btn_insert)
 
-        # stepbar inline (oculto por padrao)
-        self._stepbar = _StepBar()
-        self._stepbar.btn_prev.clicked.connect(self._step_prev)
-        self._stepbar.btn_next.clicked.connect(self._step_next)
-        self._stepbar.btn_replace.clicked.connect(self._step_replace)
-        self._stepbar.btn_end.clicked.connect(self._step_end)
-        root.addWidget(self._stepbar)
+        actions_row.addStretch(1)
+        root.addLayout(actions_row)
 
         self.editor = CodeEditor()
         self.editor.textChanged.connect(self._on_text_changed)
@@ -594,7 +605,7 @@ class EditorPanel(QWidget):
 
     def set_library(self, library: list[CodeEntry]) -> None:
         self._library = library
-        for cb in (self.cb_find, self.cb_repl, self.cb_repl_dest):
+        for cb in (self.cb_find, self.cb_repl_dest):
             self._fill_combo(cb)
 
     def set_case_sensitive(self, case_sensitive: bool) -> None:
@@ -761,11 +772,30 @@ class EditorPanel(QWidget):
             return
         self._navigate_to(self._idx + step)
 
+    def _on_replace_current(self) -> None:
+        if not self._spans or not (0 <= self._idx < len(self._spans)):
+            return
+        
+        repl = self._combo_code(self.cb_repl_dest)
+        start, end = self._spans[self._idx]
+        
+        cursor = self.editor.textCursor()
+        cursor.setPosition(start)
+        cursor.setPosition(end, QTextCursor.MoveMode.KeepAnchor)
+        cursor.insertText(repl)
+        
+        code = self._combo_code(self.cb_find)
+        self._recount_silent(code)
+        
+        if self._spans:
+            if self._idx >= len(self._spans):
+                self._idx = 0
+            self._navigate_to(self._idx)
+        else:
+            self._reset_scan()
+
     def _on_replace_all(self) -> None:
-        # Origem da troca = campo "Substituir" (cb_repl); o "Localizar" (cb_find)
-        # serve só para navegar/realçar. Antes lia cb_find por engano, deixando o
-        # campo "Substituir" sem efeito.
-        code = self._combo_code(self.cb_repl)
+        code = self._combo_code(self.cb_find)
         repl = self._combo_code(self.cb_repl_dest)
         text = self.editor.toPlainText()
         spans = count_matches(text, code, self._case_sensitive)
@@ -776,58 +806,3 @@ class EditorPanel(QWidget):
         self.editor.setPlainText(novo)
         self._on_find_text_changed()
         QMessageBox.information(self, "Substituído", f"{len(spans)} ocorrência(s) trocada(s).")
-
-    # ---------- stepbar Um a um ----------
-
-    def _on_one_by_one_start(self) -> None:
-        # Origem da troca = campo "Substituir" (cb_repl), igual ao "Substituir todos".
-        code = self._combo_code(self.cb_repl)
-        text = self.editor.toPlainText()
-        spans = count_matches(text, code, self._case_sensitive)
-        if not spans:
-            QMessageBox.information(self, "Nada encontrado", f"'{code}' não foi encontrado.")
-            return
-        self._spans = spans
-        self._step_idx = 0
-        self._step_decisions = [False] * len(spans)
-        # Realça as ocorrências da origem real durante o passo-a-passo.
-        self._highlighter.set_term(code, spans, self._case_sensitive)
-        self._stepbar.show()
-        self.btn_one.setEnabled(False)
-        self._step_update()
-
-    def _step_update(self) -> None:
-        n = len(self._spans)
-        self.lbl_pos.setText(f"{self._step_idx + 1}/{n}")
-        self._stepbar.lbl_pos.setText(f"{self._step_idx + 1}/{n}")
-        self._navigate_to(self._step_idx)
-
-    def _step_prev(self) -> None:
-        if self._step_idx > 0:
-            self._step_idx -= 1
-            self._step_update()
-
-    def _step_next(self) -> None:
-        if self._step_idx < len(self._spans) - 1:
-            self._step_idx += 1
-            self._step_update()
-
-    def _step_replace(self) -> None:
-        self._step_decisions[self._step_idx] = True
-        if self._step_idx < len(self._spans) - 1:
-            self._step_idx += 1
-            self._step_update()
-
-    def _step_end(self) -> None:
-        repl = self._combo_code(self.cb_repl_dest)
-        code = self._combo_code(self.cb_repl)
-        text = self.editor.toPlainText()
-        if any(self._step_decisions):
-            novo = replace_one_by_one(
-                text, code, repl, self._step_decisions, self._case_sensitive
-            )
-            self.editor.setPlainText(novo)
-            self._on_find_text_changed()
-        self._stepbar.hide()
-        self.btn_one.setEnabled(True)
-        self._step_decisions = []
