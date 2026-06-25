@@ -1,5 +1,7 @@
 # Proposta de Redesign — Tela de Lote (FlowNC)
 
+> ⚠️ HISTÓRICO — refere-se a um modelo anterior. Contrato atual: `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Não usar como base.
+
 status: análise concluída · refino UX aplicado (4 decisões fechadas) · pronto para virar mockup · 2026-06-16
 documento canônico (fonte única deste ciclo de redesign). O arquivo da área de trabalho
 `FlowNC_Proposta_Redesign_Lote.md` é só o resumo executivo e aponta para cá.

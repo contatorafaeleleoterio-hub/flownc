@@ -23,7 +23,7 @@ Para ajustes pontuais fora das regras, o operador abre o **editor por arquivo** 
 
 ## Interface vigente
 
-O mockup vigente e **único válido** é `mockups/painel_final_aprovado.html` (o v4 aprovado). A descrição detalhada de telas, fluxos e regras está em `docs/CONTEXTO-IA.md` (fonte central). O v4 organiza o app em **4 telas fixas num rail**:
+O mockup vigente e **único válido** é `mockups/FlowNC_painel_final_aprovado.html` (o v4 aprovado). A descrição detalhada de telas, fluxos e regras está em `docs/CONTEXTO-IA.md` (fonte central). O v4 organiza o app em **4 telas fixas num rail**:
 
 - **Lote** (principal): Programas + Lote de edições (compositor com **três abas**, conferência com números reais, publicação in-place segura);
 - **Editor:** ajustes finos por arquivo, com contagem automática;

@@ -6,7 +6,7 @@
 
 ## 1. O QUE ENTREGAR
 
-Um único arquivo HTML: `mockups/painel_final_aprovado.html` — estendido para ter **5 telas navegáveis**.
+Um único arquivo HTML: `mockups/FlowNC_painel_final_aprovado.html` — estendido para ter **5 telas navegáveis**.
 
 - **Tela Lote** — alta fidelidade (tudo clicável e com estado)
 - **Tela Editor** — esqueleto suficiente para travar navegação e a nova barra de busca

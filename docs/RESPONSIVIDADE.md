@@ -1,5 +1,7 @@
 # Estudo de Dimensionamento e Responsividade — FlowNC
 
+> ⚠️ HISTÓRICO — refere-se a um modelo anterior. Contrato atual: `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Não usar como base.
+
 status: **estratégia decidida (2026-06-08) — pronta para aplicar no protótipo** · largura máx. **1800px** · piso **1280×768**
 escopo: contrato visual de tamanho/adaptação da interface (FASE 1 — entra no protótipo antes de virar código)
 

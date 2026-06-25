@@ -1,5 +1,7 @@
 # Plano — Certificar e realinhar a proposta final do painel (WSD v2.0)
 
+> ⚠️ HISTÓRICO — refere-se a um modelo anterior. Contrato atual: `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Não usar como base.
+
 > Plano de execução criado em 23/06/2026 para a próxima sessão. Retomar com "continuar".
 > Pré-aprovado pelo Mestre: (1) WSD v2.0 é o painel final; (2) reescrever a change `mockup-redesign-lote` no lugar; (3) painel direito de dupla função (ver abaixo).
 

@@ -54,7 +54,7 @@
 ---
 
 ## 3. Componentes-base mantidos
-- Botões: CTA, secundário, fantasma, destrutivo, desabilitado, foco, perigo leve, ícone, toggle, split, FAB, CTA de 2 linhas.
+- Botões: CTA, secundário, fantasma, destrutivo, desabilitado, foco, perigo leve, ícone, toggle, split, CTA de 2 linhas. **FAB descontinuado** — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").
 - Campos: formulário, busca, número, combo pesquisável.
 - Seleção: radio, checkbox, chip removível.
 - Navegação: rail simples, gaveta retrátil, top bar, abas sublinhadas, menu de contexto.
@@ -66,7 +66,8 @@
 ## 4. Novos blocos estáveis do contrato
 
 ### 4.1 Listas e cartões
-- **Tabela Explorer** com colunas fixas: nome, modificado, tamanho e ação.
+- **Tabela Explorer** — grid de **5 colunas** do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+chips inline · modificado · tamanho · ação). Os **chips de ação vivem inline no nome** (sem coluna "Alterações" separada).
+- Responsivo: abaixo de **1280px** esconde Tamanho; abaixo de **1080px** esconde Modificado também.
 - Estados de linha explicitados: padrão, hover, selecionado e foco.
 - **Cartão genérico** com quatro estados estáveis: normal, editando, atenção/órfão e perigo.
 - **Cartão de resumo/registro** com índice, conteúdo read-only, escopo e barra de ações.
@@ -84,6 +85,14 @@
 - **Editor monoespaçado** com gutter.
 - **Realce de ocorrência** em dois níveis: ocorrência comum e atual.
 - **Separador** de 1px como utilitário explícito.
+- **Estados nomeados do Editor de Lote** (contrato do refinado): `await-import` (fila vazia → corpo a `opacity:.5; pointer-events:none` + dica âmbar `.ds-editor-hint`); `.ds-blocker-banner` (colisão de Renomear — sinaliza sem descartar a linha).
+
+### 4.5 Tokens de layout do painel
+- `--h-top: 54px`, `--h-bottom: 72px`, `--maxw: 1240px`, `--gutter: max(20px, calc((100% - 1240px)/2))`.
+- Sidebar: `--sidebar-w: 232px` / `--sidebar-w-collapsed: 60px`; painel direito `--sidepanel-w: clamp(560px, 50vw, 980px)` (máx 94vw).
+- Escala de espaçamento **autoritativa** = 4·8·12·16·24·32·40·48·64. `sp-2/6/10/14/20` são **apelidos remapeados** ao vizinho válido, não novos passos.
+- Breakpoints do contrato: **1500 · 1280 · 1080**. Colapso do menu: `width .3s cubic-bezier(.4,0,.2,1)`.
+- Chip **Substituir** usa texto `--accent-ac (#A8430A)` sobre `--accent-bg` (contraste). Botão **Executar** = CTA terminal 56px com contorno interno de ação. **Tema claro = tema do contrato**; escuro é camada aditiva.
 
 ### 4.4 Ícones e acessibilidade visual
 - **Sistema mínimo de ícones** com nomes estáveis para o redesign: flowmark, lote/grid, editor, códigos/tag, histórico/clock, pasta, caret, aviso, duplicar, excluir e fechar.

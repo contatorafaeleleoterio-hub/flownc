@@ -1,5 +1,7 @@
 # Paleta "Precisão Laranja" — FlowNC
 
+> ⚠️ HISTÓRICO — refere-se a um modelo anterior. Contrato atual: `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Não usar como base.
+
 **Fonte da verdade de cores do FlowNC.** Paleta mantida intacta do v3/v2 ao **v4**
 (`mockups/painel_final_aprovado.html`, contrato visual vigente) e já portada ao app. As referências a
 `painel-final.v2.html` abaixo são históricas; as cores valem para o v4. Filosofia: fundo slate azulado sóbrio

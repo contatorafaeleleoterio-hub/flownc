@@ -251,7 +251,7 @@ O FlowNC entrega hoje um **EXE portátil via PyInstaller**. Isso colide com as d
 
 ### 10.4 Ajustes de arquitetura para casar com o v4
 - A pasta proposta `conversor_module/` foge do padrão do projeto (`flownc/ui/screens/` + `flownc/core/`). Encaixar como: **`flownc/core/conversor/`** (lógica + engines, testável sem UI) e **`flownc/ui/screens/conversor_screen.py`** (widget no QStackedWidget). Mantém o motor desacoplado da UI — igual ao que já se faz com `inplace_save.py`.
-- O wireframe mostra "sidebar › Ferramentas" com submenu. O v4 atual usa **rail de 4 telas** (virando 5ª "Verificar" no redesign do Lote). Um submenu "Ferramentas" é **padrão novo de navegação** — decisão de UX que precisa nascer **primeiro no mockup** (`mockups/painel_final_aprovado.html`), conforme a regra MOCKUP PRIMEIRO. Não pular essa etapa.
+- O wireframe mostra "sidebar › Ferramentas" com submenu. O v4 atual usa **rail de 4 telas** (virando 5ª "Verificar" no redesign do Lote). Um submenu "Ferramentas" é **padrão novo de navegação** — decisão de UX que precisa nascer **primeiro no mockup** (`mockups/FlowNC_painel_final_aprovado.html`), conforme a regra MOCKUP PRIMEIRO. Não pular essa etapa.
 - O histórico JSON (§8) deve reusar a infra da tela **Histórico** já existente, não criar um log paralelo.
 
 ### 10.5 Pontos de atenção menores

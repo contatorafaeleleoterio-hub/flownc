@@ -14,7 +14,7 @@ Decisões do Mestre: botões no **cabeçalho, ao lado de Salvar**; atualizar **m
 ## Arquivos a alterar
 - `flownc/ui/editor_panel.py` — bug, indicador, botões (núcleo do trabalho).
 - `flownc/ui/style.qss` — estilo do indicador "não salvo" e dos botões desfazer/refazer.
-- `mockups/painel_final_aprovado.html` — refletir indicador + botões no cabeçalho (`#edWork .ed-head`, ~linha 801).
+- `mockups/FlowNC_painel_final_aprovado.html` — refletir indicador + botões no cabeçalho (`#edWork .ed-head`, ~linha 801).
 - `flownc/tests/` — teste do reset de scroll/baseline e do estado dos botões (sem GUI onde possível).
 
 ## 1. Bug de offset (editor_panel.py)
@@ -43,7 +43,7 @@ No cabeçalho, antes de `btn_save_as`:
 - Estilo `#EdUndo`/`#EdRedo` em `style.qss` como botões "soft" compactos (largura fixa ~32px), coerentes com `btn_prev`/`btn_next` existentes.
 
 ## 4. Mockup (contrato)
-Em `mockups/painel_final_aprovado.html`, dentro de `#edWork .ed-head` (~linha 801-808):
+Em `mockups/FlowNC_painel_final_aprovado.html`, dentro de `#edWork .ed-head` (~linha 801-808):
 - Adicionar o selo "● alterações não salvas" perto de `#edFname`.
 - Adicionar `↶`/`↷` em `.ed-head-actions`, antes de "Salvar como…".
 - Atualizar a nota explicativa `.note.nv4` mencionando os novos elementos, mantendo o tom das demais.

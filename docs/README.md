@@ -7,7 +7,8 @@ Mapa de navegação. **A fonte da verdade é `docs/_canonico/CONTEXTO-FLOWNC.md`
 ## `docs/_canonico/` — contratos (só mudam com autorização do Mestre)
 - **`CONTEXTO-FLOWNC.md`** ★ — fonte de verdade única (produto, problema, experiência, estado).
 - `ARQUITETURA.md` — estrutura técnica (pastas, módulos, stack).
-- `design-system.html` — **contrato visual** (o HTML é a verdade) · `DESIGN-SYSTEM.md` (referência escrita) · `MAPA-ELEMENTOS.md` (mapa derivado).
+- `../mockups/FlowNC_painel_final_aprovado.html` — **contrato visual do painel** (refinado aprovado 24/06/2026, fonte única de layout/comportamento).
+- `design-system.html` — **fonte dos tokens/componentes** (o HTML é a verdade, alinhado ao mockup) · `DESIGN-SYSTEM.md` (referência escrita) · `MAPA-ELEMENTOS.md` (mapa derivado).
 - `PLANO-NOVA-PROPOSTA-PAINEL.md` — plano de descoberta do novo painel · `guia-design-painel-industrial.md` (base metodológica).
 - `PRD.md` · `DECISOES.md` — especificação e decisões travadas.
 - `MONETIZACAO.md` · `PAGINA-DE-VENDAS.md` — negócio/venda.

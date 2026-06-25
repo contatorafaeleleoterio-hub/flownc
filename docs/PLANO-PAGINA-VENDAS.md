@@ -48,7 +48,7 @@ Em `site/index.html` e `site/style.css`:
 - **`main.js`:** remover o handler do modal (`264-326`) e do form de newsletter (`226-262`); manter simulador, FAQ e toggle de preço. Limpar `validateEmail` se ficar sem uso.
 
 ## Fase 3 — Demo navegável (o mockup rodando como "app")
-Reaproveitar **`mockups/painel_final_aprovado.html`** — já é auto-contido, com botões funcionando, **programas de exemplo carregados** e "Conferir" que varre de verdade mas **não grava nada** (confirmado no comentário do arquivo, linha 53).
+Reaproveitar **`mockups/FlowNC_painel_final_aprovado.html`** — já é auto-contido, com botões funcionando, **programas de exemplo carregados** e "Conferir" que varre de verdade mas **não grava nada** (confirmado no comentário do arquivo, linha 53).
 
 - **Criar `site/demo/index.html`** a partir desse mockup (cópia adaptada — o mockup original em `mockups/` continua sendo o contrato e não muda).
 - **Copiar as fontes** para `site/demo/assets/fonts/` (os 6 `.ttf` IBM Plex de `mockups/assets/fonts/`) e manter os caminhos relativos → demo offline, fiel ao app.
@@ -98,7 +98,7 @@ Passos (recomendado **Git conectado**):
 ## Arquivos a criar/alterar
 - **Alterar:** `site/index.html`, `site/style.css`, `site/js/main.js`.
 - **Criar:** `site/demo/index.html` (+ `site/demo/assets/fonts/*.ttf`), `site/obrigado/index.html`, assets em `site/assets/`.
-- **Não tocar:** `mockups/painel_final_aprovado.html` (contrato), `flownc/` (app).
+- **Não tocar:** `mockups/FlowNC_painel_final_aprovado.html` (contrato), `flownc/` (app).
 - **Reaproveitar:** funções de `site/js/main.js` (simulador, FAQ, toggle de preço); tokens de `site/style.css`; mockup como base do demo.
 
 ## Verificação (ponta a ponta)

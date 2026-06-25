@@ -15,7 +15,7 @@ Duas atualizações no fluxo do Lote solicitadas pelo Mestre para otimizar cliqu
 - `flownc/ui/components/program_list_v4.py` — Implementar espelho de pasta, watcher, busca, type-ahead, botão flutuante e atalhos.
 - `flownc/ui/main_window.py` — Inicializar a lista de programas com `working_dir` e conectar sinal para persistir novos diretórios escolhidos.
 - `flownc/ui/style.qss` — Estilos para destaque de foco, barra de busca e botão "Voltar ao topo".
-- `mockups/painel_final_aprovado.html` — Atualizar mockup do compositor (4ª aba) e da lista de programas (caminho da pasta, busca e botão topo).
+- `mockups/FlowNC_painel_final_aprovado.html` — Atualizar mockup do compositor (4ª aba) e da lista de programas (caminho da pasta, busca e botão topo).
 
 ---
 

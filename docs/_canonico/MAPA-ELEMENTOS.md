@@ -46,8 +46,8 @@ Ordem = a mesma do `design-system.html`.
 ✅ `.btn.iconly.sm` — botão-ícone compacto (32px, usado em tabelas).
 ✅ `.btn.tgl` — botão alternável.
 ✅ `.split` — ação + caret.
-✅ `.fab` — botão circular flutuante.
-✅ `.cta.two` — CTA em 2 linhas.
+⛔ `.fab` — botão circular flutuante. **DESCONTINUADO** no painel (substituído pelo botão-fantasma "Adicionar programas"); mantido só como referência histórica marcada.
+✅ `.cta.two` — CTA em 2 linhas. Caso terminal = **Executar** (CTA 56px com contorno interno de ação).
 
 ### 8. Gaveta retrátil canônica — `.sbnav` / `.sbnav-demo`
 ✅ Gaveta interativa retrátil colapsável com `.sbnav__brand` (logo em imagem e `.sbnav__tag`), lista `.sbnav__list` (com separador `.sbnav__sep`, cabeçalhos `.sbnav__grp` e itens `.sbnav__item` que mudam de estado via classes `.active`, `.soon` e submenu `.sbnav__sub`), e rodapé `.sbnav__foot` (com avatar `.sbnav__avatar` e dados de perfil `.sbnav__finfo`).
@@ -85,7 +85,8 @@ Ordem = a mesma do `design-system.html`.
 ✅ `.ctx` + `.ctx-item` — menu de contexto com destrutivo `.danger`, desabilitado `.dis` e separador `.ctx-sep`; ícones antigos foram substituídos por siglas nomeadas (`ED`, `DP`, `UP`, `SV`, `EX`).
 
 ### 14. Listas e cartões reaproveitáveis
-✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; colunas fixas de nome/data/tamanho/ação.
+✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; grid de 5 colunas do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+**chips inline** `.chip-action` · modificado `.dt` · tamanho `.sz` · ação). Responsivo: 1280px esconde `.sz`, 1080px esconde `.dt`. Expansão inline `.exprow-expand`.
+✅ **Estados nomeados do Editor de Lote** — `.ds-editor-hint` (dica âmbar de espera) e `.ds-blocker-banner` (colisão de Renomear, não-destrutiva); estado `await-import` atenua o corpo.
 ✅ **Cartão genérico** — `.card`; estados **normal**, **editando** `.editing`, **atenção/órfão** `.warn` e **perigo** `.danger`.
 ✅ **Cartão de resumo/registro** — `.sumcard` com topo `.sumtop`, índice `.sumidx`, texto `.sumtxt`, escopo `.sumscope` e barra de ações `.sumbar`.
 

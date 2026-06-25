@@ -8,7 +8,7 @@
 > **Para que serve este documento:** entregue este arquivo a qualquer ferramenta/agente de IA
 > (pesquisa, análise de mercado, copywriting, ideação de funções, UX, aprimoramentos em geral)
 > como base única e suficiente sobre o produto. Ele reflete **exatamente o design aprovado**:
-> o mockup `mockups/painel_final_aprovado.html` (o v4 aprovado pelo dono do projeto).
+> o mockup `mockups/FlowNC_painel_final_aprovado.html` (o v4 aprovado pelo dono do projeto).
 > Atualizado por último em: 2026-06-15.
 >
 > **Processo — MOCKUP PRIMEIRO:** o mockup é o contrato de design e decisões. Toda alteração
@@ -281,7 +281,7 @@ e o **editor** (restante da tela — linhas de NC são longas, o editor é tela 
 
 ## 13. Estado do projeto e stack (resumo técnico honesto)
 
-- **Design:** mockup **v4 aprovado** (`mockups/painel_final_aprovado.html`) = **contrato visual**.
+- **Design:** mockup **v4 aprovado** (`mockups/FlowNC_painel_final_aprovado.html`) = **contrato visual**.
   É um HTML interativo autocontido (abre no navegador, offline) com anotações explicativas
   embutidas. A interatividade do mockup é real: a conferência varre arquivos de exemplo de verdade.
 - **App:** Python 3.11+ / PySide6 (Qt), desktop Windows, com CLI auxiliar. O **núcleo está

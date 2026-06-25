@@ -6,11 +6,11 @@
 - Verificação: pytest (verde, zero regressões — usar o venv `flownc/.venv` com PySide6 6.11.1), mypy, ruff.
 
 ## Objetivo atual
-**Finalizar o FlowNC para lançamento.** O app já é funcional (4 telas, Conferir→Publicar real). Falta: Renomear programa, padronizar cartões/ações, logo no rail, sincronizar mockup↔app e atualizar a documentação. Plano: `PLAN.md` (raiz). **Contexto central (LER PRIMEIRO): `docs/_canonico/CONTEXTO-FLOWNC.md`** — fonte de verdade única. Contrato visual: **`mockups/painel_final_aprovado.html`**. Estado entre sessões: `HANDOFF.md`. Detalhe de telas/fluxos: `docs/CONTEXTO-IA.md`.
+**Finalizar o FlowNC para lançamento.** O app já é funcional (4 telas, Conferir→Publicar real). Falta: Renomear programa, padronizar cartões/ações, logo no rail, sincronizar mockup↔app e atualizar a documentação. Plano: `PLAN.md` (raiz). **Contexto central (LER PRIMEIRO): `docs/_canonico/CONTEXTO-FLOWNC.md`** — fonte de verdade única. Contrato visual: **`mockups/FlowNC_painel_final_aprovado.html`**. Estado entre sessões: `HANDOFF.md`. Detalhe de telas/fluxos: `docs/CONTEXTO-IA.md`.
 
 > **Regra de versão:** o v4 é o único alvo. Material antigo está em `_descarte/` e não se menciona mais (ver memória `arquivar-obsoleto-versao-antiga`).
 
-> **Regra de processo — MOCKUP PRIMEIRO:** o mockup `mockups/painel_final_aprovado.html` é o **contrato** de design. Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
+> **Regra de processo — MOCKUP PRIMEIRO:** o mockup `mockups/FlowNC_painel_final_aprovado.html` é o **contrato** de design. Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
 
 ## Estrutura
 - `flownc/ui/` — interface v4: `main_window.py` (maestro: topo + rail + `QStackedWidget`), `components/` (`rail.py`, `top_bar.py`, `code_combo.py`), `screens/` (Lote/Editor/Códigos/Histórico), `editor_panel.py` (motor de edição, adaptado no Bloco 7).

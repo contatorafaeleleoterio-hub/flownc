@@ -1,5 +1,7 @@
 # I0 - Redesenhar as telas no prototipo visual
 
+> ⚠️ HISTÓRICO — refere-se a um modelo anterior. Contrato atual: `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Não usar como base.
+
 **Status:** ⏳ Aguarda execucao (`/opsx:apply`)
 **Grupo:** Pre-requisito - bloqueador de tudo
 **Change OpenSpec:** `openspec/changes/mockup-redesign-lote/`

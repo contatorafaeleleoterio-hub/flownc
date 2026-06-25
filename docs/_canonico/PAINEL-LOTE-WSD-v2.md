@@ -1,10 +1,11 @@
 # Painel de Edições em Lote — WSD v2.0 (documento canônico descritivo)
+> **FONTE ÚNICA DA VERDADE — PAINEL.** O contrato visual é `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Os tokens/componentes vêm de `docs/_canonico/design-system.html`, alinhado a esse mockup. Qualquer divergência (app, doc ou outro HTML) é dívida a quitar contra este par. Material anterior vive em `_descarte/` e **não deve ser consultado nem implementado**.
 
 > **O que é este documento.** É a descrição canônica, explicativa e *espelho* de como o painel aprovado deve ser. Serve de apoio para construir e manter o mockup. **Regra de manutenção: sempre que o mockup mudar, este documento é atualizado para refletir a mudança — e vice-versa.** Eles devem permanecer idênticos em estrutura, textos, grupos de itens e interações.
 >
 > **Status:** direção aprovada pelo Mestre em sessão de refino (23/06/2026), pergunta a pergunta, zona por zona. Fonte da proposta: `FlowNC_claude_Lote_v2.md` (WSD v2.0). Documento operacional de construção: `docs/PAINEL-LOTE-WSD-v2-MOCKUP.md` (aponta para cá).
 >
-> **Contrato visual:** todo token de cor, tipografia, componente e estado vem do **design system** — `docs/_canonico/design-system.html` (HTML = fonte da verdade) + `docs/_canonico/DESIGN-SYSTEM.md`. Não há painel/protótipo anterior a herdar: o desenho é do zero.
+> **Contrato visual:** o painel-contrato é **`mockups/FlowNC_painel_final_aprovado.html`** (refinado, aprovado 24/06/2026) — fonte única do layout/comportamento. Os **tokens de cor, tipografia, componentes e estados** vêm do **design system** `docs/_canonico/design-system.html` (HTML = fonte dos tokens, já alinhado ao mockup) + `docs/_canonico/DESIGN-SYSTEM.md`. Onde este `.md` divergir do mockup, **o mockup vence** — corrigir aqui.
 
 ---
 
@@ -31,12 +32,12 @@ Consequência lógica que rege todo o resto:
 │ MENU │  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄  │   ╔═══════════════╗
 │ LAT. │  [+ Adicionar edição aos arquivos] ←esq.  │   ║ PAINEL DIREITO║
 │ (DS) ├──────────────────────────────────────────┤   ║  ~½ da tela   ║
-│      │  PROGRAMA E EDIÇÕES…        ☐ N selecion. │   ║  2 modos:     ║
+│      │  PROGRAMAS  [+ Adicionar programas]☐ N sel.│   ║  2 modos:     ║
 │      │  ☐ O2500 [Substituir]          20/06 ✎    │   ║  · Editar code║
 │      │  ☐ O2501 [Substituir][Renomear] 11:15 ✎   │   ║  · Importar   ║
 │      │  ☐ O2502 [Inserir] ⚠            09:00 ✎   │   ║    pasta      ║
 │      │  ☐ O2503 (sem edições)         16:45 ✎    │   ╚═══════════════╝
-│      │                      ( ➕ Adicionar Progr.)│ ←FAB fixo (canto)
+│      │  (botão-fantasma na toolbar — sem FAB)     │
 ├──────┴──────────────────────────────────────────┤
 │  RESUMO (rodapé):  N·N·N   [Verificador][Executar]│
 └──────────────────────────────────────────────────┘
@@ -46,8 +47,8 @@ Consequência lógica que rege todo o resto:
 |------|---------|-------|
 | Menu lateral | Esquerda | Navegação (design system). Retrátil; estado recolhido lembrado. |
 | Editor de Lote | Topo central | Monta a edição (4 abas). Botão "Adicionar edição aos arquivos" em **linha própria à esquerda, sob os campos**. |
-| Área de Trabalho | Centro-inferior | Fila densa de **linha única**; cada linha = checkbox + nome + **chips logo após o nome** + modificado/tamanho + editar. Contador de seleção **no cabeçalho**. FAB "Adicionar Programas ao Editor" fixo no canto inferior-direito. |
-| Painel direito | Direita (recolhido) | **~½ da tela**; dois modos: **Editar G-code** (lápis) e **Importar pasta** (FAB). |
+| Área de Trabalho | Centro-inferior | Fila densa de **linha única**; cada linha = checkbox + nome + **chips logo após o nome** + modificado/tamanho + editar. Contador de seleção **no cabeçalho**. Botão **"Adicionar programas"** = **botão-fantasma (`.btn-addprog`, 34px) na toolbar do cartão** (substitui o antigo FAB, descontinuado). |
+| Painel direito | Direita (recolhido) | **~½ da tela**; dois modos: **Editar G-code** (lápis) e **Importar pasta** (aberto pelo botão "Adicionar programas"). |
 | Barra de resumo | Rodapé (largura total) | Contagens reais + Abrir no Verificador + Executar. |
 | Conteúdo central | — | Largura máx. ~1240px centralizada; vazios nas extremidades em telas largas. |
 
@@ -58,9 +59,9 @@ Consequência lógica que rege todo o resto:
 1. **Chips de edição (não "badges" S/I/R/X).** Chip com **ícone + palavra da ação** — *Substituir · Inserir · Renomear · Remover* — coloridos e consistentes. *Por quê:* o público (operadores, não-técnicos) lê uma palavra mais rápido que uma letra críptica. Linha com muitas edições **colapsa para ícone + contador** (ex: `⚙ 3`) que expande ao clicar, para não poluir.
 2. **Chip é clicável, com revelação progressiva.** Clicar abre a **gaveta de detalhe** (`.exprow-expand`) **aninhada na linha mas claramente distinta dela**: recuada, fundo próprio, **barra de acento à esquerda na cor da operação** e mini-cabeçalho "Detalhe da edição · {programa}" com botão Fechar. Exibe o de→para ou o detalhe em chip removível (`.rmchip` na cor da ação) + um **✕ (`.rx`)** para desfazer apenas aquela alteração. *Por quê:* mantém o operador focado na área de trabalho, conferindo e desfazendo com rapidez sem confundir a gaveta com outra linha de programa.
 3. **Alvo da edição = seleção por checkbox.** "Adicionar edição aos arquivos" só age nos programas **marcados**; **desabilitado** (com dica) quando nada marcado. Há checkbox-mestre "selecionar tudo". *Por quê:* controle explícito e previsível; evita aplicar em arquivo errado.
-4. **Origem = importar de uma pasta lembrada.** O botão **"Adicionar Programas ao Editor"** — **FAB suspenso/fixo no canto inferior-direito da lista** (e CTA central no estado vazio) — abre o **painel direito em modo Importar**, mostrando os programas da **pasta-fonte lembrada** (escolhida via seletor nativo do Windows). O operador marca e adiciona à área de trabalho; fila **estática**, só muda por importar/remover. A pasta aparece **uma vez** (chip no topo), **não por linha**. *Por quê:* simplicidade e previsibilidade; sem espelho ao vivo de pasta.
+4. **Origem = importar de uma pasta lembrada.** O botão **"Adicionar programas"** — **botão-fantasma (`.btn-addprog`, 34px) na toolbar do cartão** (e CTA central no estado vazio) — abre o **painel direito em modo Importar**, mostrando os programas da **pasta-fonte lembrada** (escolhida via seletor nativo do Windows). O operador marca e adiciona à área de trabalho; fila **estática**, só muda por importar/remover. A pasta aparece **uma vez** (chip no topo), **não por linha**. *Por quê:* simplicidade e previsibilidade; sem espelho ao vivo de pasta. *(O FAB flutuante foi descontinuado — ver design-system.)*
 5. **Edições são planejadas até Executar.** Os chips são o *plano*; nada é gravado antes. *Por quê:* coerência com gravação segura e com o painel direito mostrar o estado real.
-6. **Painel direito = dupla função, ~½ da tela.** O painel desliza da direita ocupando **~metade da largura** (`clamp(560px,50vw,980px)`) e tem **dois modos** mutuamente exclusivos: (a) **Editar G-code** — ícone **lápis** na linha → mostra o **código no estado atual real** (antes de Executar = original; depois = atualizado), **ajuste pontual manual**; (b) **Importar pasta** — via FAB "Adicionar Programas ao Editor" → lista os programas da pasta lembrada para marcar e adicionar. Fecha **sem perder contexto**; overlay com leve escurecimento. *Por quê:* a direita serve o programa individual e a importação sob demanda; o lote vive no topo; meia tela dá leitura confortável do G-code.
+6. **Painel direito = dupla função, ~½ da tela.** O painel desliza da direita ocupando **~metade da largura** (`clamp(560px,50vw,980px)`) e tem **dois modos** mutuamente exclusivos: (a) **Editar G-code** — ícone **lápis** na linha → mostra o **código no estado atual real** (antes de Executar = original; depois = atualizado), **ajuste pontual manual**; (b) **Importar pasta** — via botão-fantasma "Adicionar programas" (`.btn-addprog`) → lista os programas da pasta lembrada para marcar e adicionar. Fecha **sem perder contexto**; overlay com leve escurecimento. *Por quê:* a direita serve o programa individual e a importação sob demanda; o lote vive no topo; meia tela dá leitura confortável do G-code.
 7. **Editor de Lote = abas fixas (segmented control).** As 4 abas sempre visíveis; só a área de campos abaixo troca. Padrão **Substituir**. O botão **"Adicionar edição aos arquivos"** fica em **linha própria, alinhado à esquerda, logo abaixo dos campos** (separado por divisória pontilhada), com **dica dinâmica** ao lado ("Será aplicada aos N programas marcados"). Campos por aba: Substituir (de→para) · Inserir (bloco + posição) · Renomear (padrão prefixo+nº) · Remover (código-alvo). *Por quê:* aproxima a ação do contexto que a gera; padrão limpo e previsível.
 8. **Executar = Confirma → grava → relatório.** Diálogo de confirmação (N programas · N alterações · N avisos), gravação ao confirmar (**sobrescreve o original**, como o app já faz), e **relatório final por programa** (sucesso/erro). Os chips passam a "aplicado". *Por quê:* segurança antes de uma ação irreversível; feedback claro depois.
 9. **Verificação = tela/aba própria.** Capacidade dedicada no menu (relatório **código × programa** antes de publicar), **não** embutida no Executar. *Por quê:* alinha com a decisão de produto canônica (§13 do CONTEXTO) de verificação como gate dedicado.
@@ -84,7 +85,7 @@ Consequência lógica que rege todo o resto:
 
 ## 4. Guia de interações (fluxo completo)
 
-1. **Importar** — **"Adicionar Programas ao Editor"** (FAB fixo no canto da lista; CTA central no estado vazio) → painel direito em **modo Importar** com a pasta lembrada → marca os programas → **Adicionar à área de trabalho** → fecha. Fila estática (só muda por importar/remover).
+1. **Importar** — **"Adicionar programas"** (botão-fantasma `.btn-addprog` na toolbar do cartão; CTA central no estado vazio) → painel direito em **modo Importar** com a pasta lembrada → marca os programas → **Adicionar à área de trabalho** → fecha. Fila estática (só muda por importar/remover).
 2. **Selecionar** — marca um ou mais programas (checkbox por linha ou "selecionar tudo").
 3. **Montar a edição** — no Editor de Lote (topo): escolhe a aba (ex.: Substituir → `G54 → G55`), preenche os campos.
 4. **Anexar** — clica **"Adicionar edição aos arquivos"** (só habilitado com seleção) → a edição vira **chip** nas linhas marcadas.
@@ -136,4 +137,4 @@ Consequência lógica que rege todo o resto:
 - Linha de programa deve seguir o padrão Explorer/tabela densa do DS.
 - Menu lateral deve usar a gaveta `sbnav__*` do design system, com funções futuras desabilitadas / "em breve".
 
-*FlowNC · Painel de Edições em Lote · WSD v2.0 · canônico descritivo · 24/06/2026 (refino visual: contraste/zonas, conteúdo centralizado, indicadores logo após o nome, gaveta redesenhada, FAB "Adicionar Programas ao Editor", painel ½ tela, lista densa de linha única)*
+*FlowNC · Painel de Edições em Lote · WSD v2.0 · canônico descritivo · 24/06/2026 (refino visual: contraste/zonas, conteúdo centralizado, indicadores logo após o nome, gaveta redesenhada, botão-fantasma "Adicionar programas" na toolbar (FAB descontinuado), painel ½ tela, lista densa de linha única)*

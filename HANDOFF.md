@@ -1,17 +1,16 @@
 # Handoff — FlowNC — 2026-06-25
 
-Status: change `portar-painel-refinado-app` **39/41** (só falta `/opsx:archive`). Painel refinado portado ao app (`flownc/`).
+Status: documentação + Design System **realinhados ao mockup-contrato** (PLANO-REALINHAR-DOC-PAINEL.md, 5 etapas concluídas). Change `portar-painel-refinado-app` arquivada (41/41).
 
 Feito nesta sessão:
-- `/opsx:apply portar-painel-refinado-app` — executada a Seção 9 (fechamento).
-- **9.1**: `pytest` no venv `flownc/.venv` = **197 passed** (zero regressão de core); smoke das 4 telas (Lote/Editor/Códigos/Histórico) montam e navegam sem exceção (offscreen).
-- **9.2**: HANDOFF/PLAN atualizados; follow-up de espelho mockup↔Design System registrado (abaixo).
+- Fechei e arquivei `portar-painel-refinado-app` (pytest 197 passed + smoke 4 telas).
+- **Etapa 1:** `mockups/FlowNC_painel_final_aprovado.html` virou o refinado aprovado (+banner de contrato); `painel_nova_proposta.html`→`_descarte/`; `mockup-refinado.html` rebaixado a cópia histórica.
+- **Etapa 2:** `design-system.html` alinhado (tokens de layout `--h-top/--h-bottom/--maxw/--gutter`, sidebar 232/60, explorer grid 5 col + chips inline, chip Substituir `--accent-ac`, FAB descontinuado, Executar CTA, `await-import`/`ds-blocker-banner`/`ds-editor-hint`, breakpoints 1280/1080); `DESIGN-SYSTEM.md` e `MAPA-ELEMENTOS.md` espelhados.
+- **Etapa 3:** `PAINEL-LOTE-WSD-v2.md` — diagrama sem FAB, rótulos `.btn-addprog`, bloco contrato aponta o mockup.
+- **Etapa 4:** nome corrigido em Tier 1/2 (CLAUDE.md, AGENTS.md, 17 docs vivos); banner HISTÓRICO em 5 Tier 3.
+- **Etapa 5:** bloco de fonte única idêntico nos 4 contratos (CLAUDE/CONTEXTO/PAINEL-WSD/LEIA-ME); índices (LEIA-ME/README) + checklist de UI em CONTRIBUTING atualizados.
 
-Onde parou: implementação 39/41 concluída e verde; falta só arquivar a change.
-Próximo passo: **9.3** — `/opsx:archive portar-painel-refinado-app` (aguarda aprovação do Mestre).
-
-Follow-up (mockup↔DS): o app agora reflete o mockup `FlowNC_painel_final_aprovado.html`; resta o saneamento de doc/Design System do `PLANO-REALINHAR-DOC-PAINEL.md` (dívida de sincronia aberta, fora do escopo desta change).
-
+Onde parou: doc 100% alinhada; falta só commitar.
+Próximo passo: `git add` + `commit` desta sessão (push só se o Mestre pedir). **Fora deste plano:** port do código Qt à FASE 2 e demais changes OpenSpec.
 Blockers: nenhum.
-Arquivos tocados: `openspec/changes/portar-painel-refinado-app/tasks.md`, `HANDOFF.md`, `PLAN.md`.
 Retomar com: "continuar".

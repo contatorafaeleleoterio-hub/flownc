@@ -1,10 +1,11 @@
 # CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
+> **FONTE ÚNICA DA VERDADE — PAINEL.** O contrato visual é `mockups/FlowNC_painel_final_aprovado.html` (refinado aprovado 24/06/2026). Os tokens/componentes vêm de `docs/_canonico/design-system.html`, alinhado a esse mockup. Qualquer divergência (app, doc ou outro HTML) é dívida a quitar contra este par. Material anterior vive em `_descarte/` e **não deve ser consultado nem implementado**.
 
 > **Para a IA/agente:** este é o **único documento de contexto** do projeto (fonte da verdade). Ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa exigir — o §18 diz qual doc abrir para cada assunto. Este documento concentra **o problema, o produto, a experiência desejada e o estado do projeto** — sem detalhes técnicos de código, sem histórico e sem versionamento.
 > - **Detalhes técnicos** (estrutura de pastas, caminhos, módulos): `docs/_canonico/ARQUITETURA.md`.
 > - **Comandos de teste / como rodar:** `CONTRIBUTING.md` (raiz).
 > - **Histórico de versões / changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só abrir em tarefa de versionamento).
-> - **Contrato visual:** apenas o **design system** — `docs/_canonico/design-system.html` (HTML = fonte da verdade) e `docs/_canonico/DESIGN-SYSTEM.md`. **Não há painel/tela/protótipo anterior a usar como base.**
+> - **Contrato visual:** o painel-contrato é **`mockups/FlowNC_painel_final_aprovado.html`** (refinado aprovado 24/06/2026); os tokens/componentes vêm do **design system** `docs/_canonico/design-system.html` (HTML = fonte dos tokens) e `docs/_canonico/DESIGN-SYSTEM.md`, já alinhado ao mockup. Material anterior em `_descarte/` não serve de base.
 > - **Descoberta consolidada da Fase 1:** `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md` (usar como doc mestre quando a tarefa for executar/revisar a descoberta sem abrir os insumos separados).
 > - **Organização da documentação:** contratos protegidos em `docs/_canonico/` (não mudar sem autorização do Mestre — ver `docs/_canonico/LEIA-ME.md`); vivos em `docs/operacional/` e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`.
 

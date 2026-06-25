@@ -13,12 +13,20 @@
   @font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
 
   :root{
+    /* Escala oficial AUTORITATIVA: 4·8·12·16·24·32·40·48·64 */
     --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px;
     --sp-24:24px; --sp-32:32px; --sp-40:40px; --sp-48:48px; --sp-64:64px;
+    /* Apelidos remapeados ao vizinho válido (NÃO são novos passos da escala) */
+    --sp-2:4px; --sp-6:8px; --sp-10:12px; --sp-14:16px; --sp-20:24px;
     --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
     --radius-xs:2px; --radius-sm:4px; --radius-md:8px; --radius-lg:14px; --radius-pill:999px;
     --h-cta:56px; --h-btn:44px; --h-ghost:34px;
+    /* Layout do painel (do contrato mockups/FlowNC_painel_final_aprovado.html) */
+    --h-top:54px; --h-bottom:72px;
+    --maxw:1240px; --gutter:max(20px, calc((100% - 1240px)/2));
+    --sidebar-w:232px; --sidebar-w-collapsed:60px;
+    --sidepanel-w:clamp(560px, 50vw, 980px); --sidepanel-maxw:94vw;
     --t-fast:.12s; --t:.18s; --t-slow:.3s;
     /* MARCA — identidade fixa (azul <-> laranja, par complementar) */
     --brand-blue:#2E6BE6; --brand-blue-lt:#5AA0FF; --brand-orange:#E85D04; --brand-orange-lt:#FF7A1E;
@@ -102,7 +110,8 @@
   .btn{font:600 13px/1 var(--sans);border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;
     height:var(--h-btn);padding:0 18px;display:inline-flex;align-items:center;gap:8px;transition:.15s;}
   .btn .ic{width:15px;height:15px;display:inline-block;}
-  .cta{background:var(--accent);color:var(--on-accent);height:var(--h-cta);padding:0 22px;font-size:15px;}
+  .cta{background:var(--accent);color:var(--on-accent);height:var(--h-cta);padding:0 22px;font-size:15px;
+    box-shadow:inset 0 0 0 2px rgba(33,19,10,.18);}
   .cta:hover{background:var(--accent-hv);}
   .cta:active{background:var(--accent-ac);}
   .sec{background:var(--sec);color:var(--on-sec);}
@@ -250,7 +259,7 @@
   .combo-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);
      font:600 13px/1 var(--mono);color:var(--tx-1);}
   .combo-search .mag{color:var(--tx-3);}
-  .combo-list{max-height:180px;overflow:auto;}
+  .combo-list{max-height:208px;overflow:auto;}
   .combo-opt{padding:10px 12px;font:600 13px/1 var(--sans);color:var(--tx-1);cursor:pointer;}
   .combo-opt:hover{background:var(--sec-tint);}
   .combo-opt.on{background:var(--accent-bg);color:var(--accent);}
@@ -270,7 +279,7 @@
   .toggle.on .knob{left:21px;}
   .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-md);overflow:hidden;}
   .segb{font:600 13px/1 var(--sans);background:var(--surface);color:var(--tx-2);border:0;
-    border-right:1px solid var(--border);padding:10px 16px;cursor:pointer;transition:.12s;}
+    border-right:1px solid var(--border);padding:9px 18px;cursor:pointer;transition:.12s;}
   .segb:last-child{border-right:0;}
   .segb:hover{background:var(--sec-tint);color:var(--tx-1);}
   .segb.on{background:var(--accent);color:var(--on-accent);}
@@ -401,13 +410,13 @@
   /* gaveta retrátil canônica — handle no meio da divisão, colapsa a ícones */
   .sbnav-demo{position:relative;height:480px;border:1px solid var(--border);border-radius:var(--radius-md);
     overflow:hidden;background:var(--bg);}
-  .sbnav{position:absolute;top:0;left:0;bottom:0;width:220px;z-index:2;background:var(--rail);
-    border-right:1px solid var(--border);display:flex;flex-direction:column;padding:8px 6px;
+  .sbnav{position:absolute;top:0;left:0;bottom:0;width:var(--sidebar-w);z-index:2;background:var(--rail);
+    border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px 8px;
     overflow-y:auto;overflow-x:hidden;transition:width var(--t-slow) cubic-bezier(.4,0,.2,1);}
   .sbnav::-webkit-scrollbar{width:4px;}
   .sbnav::-webkit-scrollbar-track{background:transparent;}
   .sbnav::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
-  .sbnav-demo.is-collapsed .sbnav{width:56px;}
+  .sbnav-demo.is-collapsed .sbnav{width:var(--sidebar-w-collapsed);}
   /* brand */
   .sbnav__brand{padding:10px 6px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;}
   .sbnav__logo{flex:none;display:flex;align-items:center;}
@@ -422,7 +431,7 @@
   .sbnav__sep{height:1px;background:var(--border);margin:6px 0;border:none;}
   .sbnav-demo.is-collapsed .sbnav__sep{margin:6px 8px;}
   /* item */
-  .sbnav__item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-md);
+  .sbnav__item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-md);
     min-height:40px;cursor:pointer;color:var(--tx-2);text-decoration:none;position:relative;
     transition:background var(--t),color var(--t);margin-bottom:2px;width:100%;border:none;
     background:transparent;text-align:left;font:600 13px/1 var(--sans);}
@@ -433,7 +442,7 @@
   .sbnav__item.active:hover{background:var(--accent-hv);}
   .sbnav__item.soon{opacity:.45;cursor:not-allowed;pointer-events:none;}
   /* ícone */
-  .sbnav__ic{font:700 10px/1 var(--mono);color:var(--tx-3);width:20px;height:16px;display:flex;
+  .sbnav__ic{font:700 10px/1 var(--mono);color:var(--tx-3);width:20px;height:20px;display:flex;
     align-items:center;justify-content:center;flex:none;letter-spacing:.04em;text-transform:uppercase;
     transition:color var(--t);}
   .sbnav__ic svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;
@@ -526,14 +535,14 @@
   /* ====== B5 · LISTAS, CARTOES, FEEDBACK, EDITOR, ICONES ====== */
   .focusdemo{box-shadow:var(--ring);}
   .explorer{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);}
-  .exphead,.exprow{display:grid;grid-template-columns:24px minmax(200px,1.5fr) 160px 130px 70px 60px;gap:12px;align-items:center;padding:12px 14px;}
+  .exphead,.exprow{display:grid;grid-template-columns:32px minmax(0,1fr) 132px 80px 40px;gap:12px;align-items:center;padding:12px 14px;}
   .exphead{background:var(--surface-2);border-bottom:1px solid var(--border);font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);}
   .exprow{border-bottom:1px solid var(--border);font:600 13px/1 var(--sans);color:var(--tx-1);transition:var(--t-fast);}
   .exprow:last-child{border-bottom:0;}
   .exprow:hover{background:var(--sec-tint);}
   .exprow.foc{box-shadow:inset 0 0 0 2px rgba(46,107,230,.22);}
   .exprow.sel{background:var(--accent-bg);}
-  .exprow .nm{display:flex;align-items:center;gap:10px;min-width:0;}
+  .exprow .nm{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;}
   .exprow .nm .mono{font:600 13px/1 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);}
   .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;}
@@ -551,11 +560,23 @@
     user-select: none;
     white-space: nowrap;
   }
-  .chip-action.sub { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); }
+  .chip-action.sub { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent-ac); }
   .chip-action.ins { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
   .chip-action.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
   .chip-action.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
   .chip-action.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
+
+  /* Estados nomeados do Editor de Lote (contrato do refinado) */
+  .ds-editor-hint{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--sans);color:var(--warn);
+    background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--radius-pill);padding:6px 12px;width:fit-content;}
+  .ds-editor-hint .ic{font:700 12px/1 var(--sans);}
+  .ds-blocker-banner{display:flex;align-items:flex-start;gap:12px;padding:12px var(--sp-16);
+    background:var(--err-bg);border:1px solid var(--err-bd);border-radius:var(--radius-md);}
+  .ds-blocker-banner .bic{width:28px;height:28px;border-radius:50%;background:var(--surface);
+    border:1.5px solid var(--err);color:var(--err);display:flex;align-items:center;justify-content:center;
+    font:700 14px/1 var(--sans);flex:none;}
+  .ds-blocker-banner .btitle{font:700 13px/1.2 var(--sans);color:var(--err);margin-bottom:3px;}
+  .ds-blocker-banner .bdesc{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
 
   /* Detalhe inline expansível para linhas do explorer */
   .exprow-expand {
@@ -665,9 +686,16 @@
     stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .gcode{font:600 10px/1 var(--mono);color:var(--tx-3);letter-spacing:.04em;
     border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px 5px;}
-  @media (max-width:900px){
-    .exphead,.exprow{grid-template-columns:24px minmax(150px,1.2fr) 120px 70px 50px; gap:8px;}
+  /* Breakpoints do contrato (mockups/FlowNC_painel_final_aprovado.html): 1500 · 1280 · 1080 */
+  @media (max-width:1280px){
+    .exphead,.exprow{grid-template-columns:32px minmax(0,1fr) 132px 40px;}
+    .exphead .sz, .exprow .sz{display:none;}
+  }
+  @media (max-width:1080px){
+    .exphead,.exprow{grid-template-columns:30px minmax(0,1fr) 40px;}
     .exphead .dt, .exprow .dt{display:none;}
+  }
+  @media (max-width:900px){
     .stripdemo{grid-template-columns:1fr;}
     .editor-main{grid-template-columns:52px 1fr;}
   }
@@ -691,6 +719,7 @@
     <div class="wrap">
       <h1>App · Componentes</h1>
       <p class="lead">Linguagem visual do produto, extraída da identidade FlowNC. Alterne <b>App Claro</b> / <b>App Escuro</b> no topo. Laranja = única cor de ação · azul-ardósia = estrutura. Tudo abaixo nasce de tokens (fonte única da verdade).</p>
+      <p class="lead" style="font:600 12px/1.5 var(--sans);color:var(--tx-2);background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:var(--radius-sm)"><strong>Tema do contrato:</strong> o painel <code>mockups/FlowNC_painel_final_aprovado.html</code> é <em>claro-only</em>. O tema <strong>claro</strong> é o do contrato; o <strong>escuro</strong> é camada aditiva derivada dele (não conflita). Onde DS e mockup divergirem, o mockup vence — corrigir aqui.</p>
 
       <section>
         <h2>Cores</h2>
@@ -789,13 +818,16 @@
             <button class="btn sec">Exportar</button>
             <button class="btn sec"><span class="ic">CV</span></button>
           </div>
-          <button class="fab" title="Adicionar">+</button>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;opacity:.5">
+            <button class="fab" title="FAB descontinuado" disabled style="text-decoration:line-through">+</button>
+            <span style="font:700 9px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--err)">descontinuado</span>
+          </span>
         </div>
         <div style="height:14px"></div>
         <div class="btnrow">
-          <button class="btn cta two"><span class="ic">GO</span><span class="col"><span class="t1">Publicar lote</span><span class="t2">12 arquivos prontos</span></span></button>
+          <button class="btn cta two"><span class="ic">→</span><span class="col"><span class="t1">EXECUTAR</span><span class="t2">grava na pasta original</span></span></button>
         </div>
-        <p class="hint" style="margin:12px 0 0">Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · CTA de 2 linhas e FAB vêm do produto.</p>
+        <p class="hint" style="margin:12px 0 0">Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · <strong>Executar</strong> = CTA terminal 56px (única ação que grava). <strong>FAB descontinuado</strong> — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").</p>
       </section>
 
       <section>
@@ -1095,22 +1127,17 @@
 
         <div class="foundlabel">Tabela estilo Explorer</div>
         <div class="explorer">
-          <div class="exphead"><span></span><span>Nome</span><span>Alterações</span><span class="dt">Modificado</span><span class="sz" style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
+          <div class="exphead"><span></span><span>Nome</span><span class="dt">Modificado</span><span class="sz" style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
           <div class="exprow">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0008.NC</span></span>
-            <span class="chips-col"><span class="chip-action sub">Substituir</span></span>
+            <span class="nm"><span class="mono">PROG_0008.NC</span><span class="chip-action sub">Substituir</span></span>
             <span class="dt">20/06/2026 09:41</span>
             <span class="sz">18.4 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0012.NC</span></span>
-            <span class="chips-col">
-              <span class="chip-action sub">Substituir</span>
-              <span class="chip-action ins">Inserir</span>
-            </span>
+            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chip-action sub">Substituir</span><span class="chip-action ins">Inserir</span></span>
             <span class="dt">20/06/2026 09:48</span>
             <span class="sz">22.1 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1126,16 +1153,14 @@
           </div>
           <div class="exprow foc">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0042.NC</span></span>
-            <span class="chips-col"><span class="chip-action warn">Aviso G54</span></span>
+            <span class="nm"><span class="mono">PROG_0042.NC</span><span class="chip-action warn">Aviso G54</span></span>
             <span class="dt">20/06/2026 10:03</span>
             <span class="sz">17.9 KB</span>
             <span class="act"><button class="btn iconly sm foc focusdemo" title="Editar">✎</button></span>
           </div>
           <div class="exprow">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0110.NC</span></span>
-            <span class="chips-col"><span class="chip-action rem">Remover</span></span>
+            <span class="nm"><span class="mono">PROG_0110.NC</span><span class="chip-action rem">Remover</span></span>
             <span class="dt">20/06/2026 10:11</span>
             <span class="sz">9.7 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1303,6 +1328,20 @@
 
         <div class="foundlabel">Separador</div>
         <div class="separator"></div>
+
+        <div class="foundlabel">Estados nomeados do Editor de Lote</div>
+        <p class="hint">Componentes-contrato do refinado: dica âmbar de espera, corpo atenuado e banner de colisão bloqueante (não destrói a linha — só sinaliza).</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="ds-editor-hint"><span class="ic" aria-hidden="true">⚠</span> Importe programas para começar</span>
+          <div class="ds-blocker-banner">
+            <span class="bic">!</span>
+            <div>
+              <div class="btitle">Colisão de Renomear</div>
+              <div class="bdesc">Dois programas receberiam o mesmo nome — ajuste antes de executar. A linha não é descartada.</div>
+            </div>
+          </div>
+          <p class="hint" style="margin:0"><strong>await-import:</strong> quando a fila está vazia, o corpo do Editor de Lote vai a <code>opacity:.5; pointer-events:none</code> e exibe a dica âmbar acima.</p>
+        </div>
       </section>
 
       <section>

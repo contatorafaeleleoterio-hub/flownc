@@ -28,4 +28,4 @@ Navegar pelas 5 telas e não encontrar nenhum elemento visual claramente fora do
 ## Referências
 
 - PLAN.md: seção C.2, linha C8
-- Mockup de referência: `mockups/painel_final_aprovado.html`
+- Mockup de referência: `mockups/FlowNC_painel_final_aprovado.html`

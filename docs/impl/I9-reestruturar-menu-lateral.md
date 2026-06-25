@@ -1,7 +1,7 @@
 # I9 — Reestruturar o menu lateral
 
 > Atividade de execução. Decisões e detalhe de comportamento: `docs/GUIA-INTERACOES.md` §3.
-> **Status:** 🔒 Aguarda GATE (mockup primeiro — nasce no `mockups/painel_final_aprovado.html`, depois vai ao app).
+> **Status:** 🔒 Aguarda GATE (mockup primeiro — nasce no `mockups/FlowNC_painel_final_aprovado.html`, depois vai ao app).
 > **Origem:** decisão do Mestre em 2026-06-17 (modelo de menu agrupado trazido por ele — só a *ideia* de estrutura; **paleta v4 mantida**, azul=marca / laranja #E85D04=ação/seleção).
 
 ## O quê

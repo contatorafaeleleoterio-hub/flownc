@@ -138,7 +138,7 @@ O Mestre listou ~13 itens entre bugs, ajustes de UI/UX e uma nova funcionalidade
 ### I13 — Redesenho geral da seção de edição (UI/UX minimalista, áreas separadas, pesquisa de referências)
 - **Descrição:** revisar toda a seção de edição para ficar mais simples/limpa, separar funções em áreas, com base em referências validadas (incl. GitHub).
 - **Validação:** Procede (guarda-chuva de I11+I12).
-- **Análise:** consolida os ajustes do editor num redesenho único, regido pela regra do projeto "MOCKUP PRIMEIRO" (`mockups/painel_final_aprovado.html` é o contrato). Estrutura sugerida: (a) cabeçalho do arquivo + salvar/desfazer; (b) barra única de busca/substituição compacta; (c) ação "Inserir bloco" destacada; (d) editor com gutter. Separar "buscar/substituir" de "inserir bloco" em áreas visuais distintas.
+- **Análise:** consolida os ajustes do editor num redesenho único, regido pela regra do projeto "MOCKUP PRIMEIRO" (`mockups/FlowNC_painel_final_aprovado.html` é o contrato). Estrutura sugerida: (a) cabeçalho do arquivo + salvar/desfazer; (b) barra única de busca/substituição compacta; (c) ação "Inserir bloco" destacada; (d) editor com gutter. Separar "buscar/substituir" de "inserir bloco" em áreas visuais distintas.
 - **Solução recomendada:** produzir primeiro o mockup do editor, validar com o Mestre, depois portar ao app. Pesquisar referências (find/replace de VS Code, Qt Creator, editores G-code) para o padrão de barra compacta.
 - **Benefícios:** experiência coerente, base para manutenção.
 - **Localização:** `mockups/` (novo mockup do editor) → `flownc/ui/editor_panel.py`.

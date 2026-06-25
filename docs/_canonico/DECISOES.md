@@ -12,13 +12,13 @@
 
 ## Decisões de design (mockup v4 aprovado — 2026-06-11)
 
-> O **v4 (`mockups/painel_final_aprovado.html`) é o único contrato visual válido.** Ele **supera o v2**
+> O **v4 (`mockups/FlowNC_painel_final_aprovado.html`) é o único contrato visual válido.** Ele **supera o v2**
 > e o conceito de 2 colunas dinâmicas. Mockups anteriores (3 colunas, v2) ficam só como histórico
 > em `_descarte/`. Descrição completa: `docs/CONTEXTO-IA.md`.
 
 | ID | Decisão |
 | --- | --- |
-| `#6` | Design de referência único: `mockups/painel_final_aprovado.html` (o v4 aprovado). v2 e o conceito de 3 colunas estão **descartados** (só histórico). |
+| `#6` | Design de referência único: `mockups/FlowNC_painel_final_aprovado.html` (o v4 aprovado). v2 e o conceito de 3 colunas estão **descartados** (só histórico). |
 | `#7` | Navegação por **4 telas fixas num rail** (Lote · Editor · Códigos · Histórico) — "lugares, não modos". Substitui o layout de 2 colunas dinâmicas do v2. |
 | `#8` | Tela Lote: compositor com **três abas** ("Trocar código", "➕ Inserir bloco" e "✎ Renomear programa") e **um único** `+ Adicionar ao lote`; lote de edições como lista única de cartões numerados. |
 | `#9` | Conferência com **números reais** num modal (varredura simula o mesmo encadeamento da publicação) → publicação **in-place, sem backup**, + dupla conferência SHA-256. CTA "Conferir lote" nunca grava. |
