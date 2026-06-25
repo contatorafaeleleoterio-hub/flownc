@@ -41,7 +41,7 @@ from ui.icons import icon_pixmap
 from ui.editor_panel import EditorPanel
 from ui.components.compositor_v4 import CompositorV4, Edicao
 from ui.components.program_list_v4 import ProgramListV4
-from ui.components import ActionButton
+from ui.components import ActionButton, FileRow
 
 
 def _repolish(w: QWidget) -> None:
@@ -125,7 +125,7 @@ class _EdicaoCard(QFrame):
         self.setProperty("warn", conflito or sem_prog)
         self.setProperty("editing", False)
         self._riscados: set[int] = set()
-        self._prog_labels: list[QLabel] = []
+        self._prog_rows: list[FileRow] = []
         self._expanded = False
 
         lay = QVBoxLayout(self)
@@ -245,25 +245,13 @@ class _EdicaoCard(QFrame):
             lst.addWidget(vazio)
             return host
         for i, prog in enumerate(self._ed.programas):
-            row = QHBoxLayout()
-            row.setSpacing(8)
-            nome = QLabel(Path(prog).name)
-            nome.setObjectName("ProgPopName")
-            nome.setToolTip(prog)
-            self._prog_labels.append(nome)
-            row.addWidget(nome, stretch=1)
-            btn = QPushButton("×")
-            btn.setObjectName("ProgPopX")
-            btn.setFixedHeight(24)
-            btn.setMinimumWidth(72)
-            btn.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn.setToolTip("Remover desta edição")
-            btn.clicked.connect(lambda _=False, idx=i, b=btn: self._toggle_risca(idx, b))
-            row.addWidget(btn)
-            wrap = QWidget()
-            wrap.setLayout(row)
-            lst.addWidget(wrap)
+            row = FileRow(Path(prog), checkbox_visible=False, chips_visible=False, action_type="delete")
+            row.set_cols_visible(False)
+            row.action_triggered.connect(lambda idx=i, r=row: self._toggle_risca(idx, r))
+            self._prog_rows.append(row)
+            lst.addWidget(row)
         return host
+
 
     def _sync_btn_prog(self) -> None:
         n = len(self._ed.programas)
@@ -297,20 +285,18 @@ class _EdicaoCard(QFrame):
             self._prog_expand.setVisible(True)
             self._sync_btn_prog()
 
-    def _toggle_risca(self, idx: int, btn: QPushButton) -> None:
-        lbl = self._prog_labels[idx]
-        fonte = lbl.font()
+    def _toggle_risca(self, idx: int, row: FileRow) -> None:
         if idx in self._riscados:
             self._riscados.discard(idx)
-            fonte.setStrikeOut(False)
-            btn.setText("×")
-            btn.setToolTip("Remover desta edição")
+            row.set_strikeout(False)
+            row.set_action_text("×")
+            row.set_action_tooltip("Remover desta edição")
         else:
             self._riscados.add(idx)
-            fonte.setStrikeOut(True)
-            btn.setText("desfazer")
-            btn.setToolTip("Manter na edição")
-        lbl.setFont(fonte)
+            row.set_strikeout(True)
+            row.set_action_text("desfazer")
+            row.set_action_tooltip("Manter na edição")
+
 
     @staticmethod
     def _formula(ed: Edicao) -> str:
