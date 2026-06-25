@@ -75,6 +75,9 @@ def icon_pixmap(kind: str, size: int, color: str) -> QPixmap:
         p.setBrush(c)
         p.setPen(Qt.PenStyle.NoPen)
         p.drawPolygon(poly)
+    elif kind == "check":
+        p.drawLine(QPointF(s * 0.22, s * 0.52), QPointF(s * 0.44, s * 0.74))
+        p.drawLine(QPointF(s * 0.44, s * 0.74), QPointF(s * 0.82, s * 0.28))
     elif kind == "dot":
         p.setBrush(c)
         p.setPen(Qt.PenStyle.NoPen)

@@ -31,12 +31,14 @@ LOTE = 0
 EDITOR = 1
 CODIGOS = 2
 HISTORICO = 3
+VERIFICACAO = 4
 
 _ITENS = [
     (LOTE, "grid", "Lote"),
     (EDITOR, "pencil", "Editor"),
     (CODIGOS, "tag", "Códigos"),
     (HISTORICO, "clock", "Histórico"),
+    (VERIFICACAO, "check", "Verificar"),
 ]
 
 # Funções futuras (decisão de produto): itens visíveis, desabilitados, "em breve".

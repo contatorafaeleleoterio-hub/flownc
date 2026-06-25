@@ -10,5 +10,6 @@ from ui.screens.codigos_screen import CodigosScreen
 from ui.screens.editor_screen import EditorScreen
 from ui.screens.historico_screen import HistoricoScreen
 from ui.screens.lote_screen import LoteScreen
+from ui.screens.verificacao_screen import VerificacaoScreen
 
-__all__ = ["LoteScreen", "EditorScreen", "CodigosScreen", "HistoricoScreen"]
+__all__ = ["LoteScreen", "EditorScreen", "CodigosScreen", "HistoricoScreen", "VerificacaoScreen"]

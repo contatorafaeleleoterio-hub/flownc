@@ -339,6 +339,7 @@ class LoteScreen(QWidget):
     abrir_arquivo = Signal(str)
     conferir_solicitado = Signal()
     cadastrar_codigo = Signal(str)
+    abrir_verificador = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -503,8 +504,9 @@ class LoteScreen(QWidget):
         self._btn_verif = QPushButton("Abrir no Verificador")
         self._btn_verif.setObjectName("BtnVerif")
         self._btn_verif.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_verif.setToolTip("Verificação dedicada (tela própria — em breve)")
+        self._btn_verif.setToolTip("Verificação dedicada (tela própria)")
         self._btn_verif.setEnabled(False)
+        self._btn_verif.clicked.connect(self.abrir_verificador.emit)
         flay.addWidget(self._btn_verif)
         # Divisor: separa o risco do Verificador (não grava) do Executar (grava).
         div = QLabel()
@@ -955,3 +957,10 @@ class LoteScreen(QWidget):
                 "abra “programas” no cartão e desfaça as remoções, ou exclua a edição")
         else:
             self._cta.setToolTip("Varre os programas de cada edição e mostra a conferência")
+
+        marcados = self.program_list.get_marcados()
+        self._btn_verif.setEnabled(len(marcados) > 0)
+        if len(marcados) > 0:
+            self._btn_verif.setToolTip("Abrir o relatório de verificação dedicada")
+        else:
+            self._btn_verif.setToolTip("Selecione ao menos um programa na Área de Trabalho para habilitar o Verificador")

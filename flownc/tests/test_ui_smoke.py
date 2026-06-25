@@ -25,6 +25,7 @@ from ui.main_window import (  # noqa: E402
     TELA_EDITOR,
     TELA_HISTORICO,
     TELA_LOTE,
+    TELA_VERIFICACAO,
     MainWindow,
 )
 from ui.screens import (  # noqa: E402
@@ -32,6 +33,7 @@ from ui.screens import (  # noqa: E402
     EditorScreen,
     HistoricoScreen,
     LoteScreen,
+    VerificacaoScreen,
 )
 
 
@@ -79,19 +81,20 @@ def test_rail_instancia_com_marca(app: QApplication) -> None:
     """O rail monta com a marca no topo (flowmark) sem exceção."""
     rail = RailWidget()
     assert rail is not None
-    assert len(rail._botoes) == 4
+    assert len(rail._botoes) == 5
 
 
 def test_maestro_monta_estrutura_v4(win: MainWindow) -> None:
-    """Topo + rail + pilha de 4 telas na ordem fixa; Lote ativa por padrão."""
+    """Topo + rail + pilha de 5 telas na ordem fixa; Lote ativa por padrão."""
     assert isinstance(win._top, TopBar)
     assert isinstance(win._rail, RailWidget)
-    assert win._stack.count() == 4
+    assert win._stack.count() == 5
     assert win._stack.currentIndex() == TELA_LOTE
     assert isinstance(win._stack.widget(TELA_LOTE), LoteScreen)
     assert isinstance(win._stack.widget(TELA_EDITOR), EditorScreen)
     assert isinstance(win._stack.widget(TELA_CODIGOS), CodigosScreen)
     assert isinstance(win._stack.widget(TELA_HISTORICO), HistoricoScreen)
+    assert isinstance(win._stack.widget(TELA_VERIFICACAO), VerificacaoScreen)
 
 
 # ============ navegação pelo rail ============
@@ -105,9 +108,9 @@ def test_rail_sinal_troca_tela(win: MainWindow) -> None:
     assert win._stack.currentIndex() == TELA_LOTE
 
 
-def test_rail_clique_nos_4_botoes_troca_tela(win: MainWindow) -> None:
-    """Clicar em cada um dos 4 botões do rail leva à tela correspondente."""
-    for idx in (TELA_LOTE, TELA_EDITOR, TELA_CODIGOS, TELA_HISTORICO):
+def test_rail_clique_nos_5_botoes_troca_tela(win: MainWindow) -> None:
+    """Clicar em cada um dos 5 botões do rail leva à tela correspondente."""
+    for idx in (TELA_LOTE, TELA_EDITOR, TELA_CODIGOS, TELA_HISTORICO, TELA_VERIFICACAO):
         win._rail._botoes[idx].click()
         assert win._stack.currentIndex() == idx
 

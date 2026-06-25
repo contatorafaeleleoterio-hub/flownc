@@ -30,13 +30,15 @@ from ui.components.compositor_v4 import Edicao
 from ui.lote_scan import ScanLote
 from ui.modals.conferencia_modal import ConferenciaModal, programas_texto
 from ui.modals.publicacao_modal import PublicacaoEntrada, PublicacaoModal
-from ui.screens import CodigosScreen, EditorScreen, HistoricoScreen, LoteScreen
+from ui.screens import CodigosScreen, EditorScreen, HistoricoScreen, LoteScreen, VerificacaoScreen
 
 # Índices-lugar (espelham a ordem dos botões do rail)
 TELA_LOTE = 0
 TELA_EDITOR = 1
 TELA_CODIGOS = 2
 TELA_HISTORICO = 3
+TELA_VERIFICACAO = 4
+
 
 
 class MainWindow(QMainWindow):
@@ -99,11 +101,14 @@ class MainWindow(QMainWindow):
         self._editor_screen = EditorScreen()
         self._codigos = CodigosScreen()
         self._historico_screen = HistoricoScreen()
+        self._verificacao = VerificacaoScreen()
         self._stack.addWidget(self._lote)            # índice 0 = Lote
         self._stack.addWidget(self._editor_screen)   # índice 1 = Editor
         self._stack.addWidget(self._codigos)         # índice 2 = Códigos
         self._stack.addWidget(self._historico_screen)  # índice 3 = Histórico
+        self._stack.addWidget(self._verificacao)       # índice 4 = Verificação
         corpo_lay.addWidget(self._stack, stretch=1)
+
 
         root.addWidget(corpo, stretch=1)
         self._stack.setCurrentIndex(TELA_LOTE)
@@ -114,6 +119,7 @@ class MainWindow(QMainWindow):
         TELA_EDITOR: "Editor",
         TELA_CODIGOS: "Biblioteca de Códigos",
         TELA_HISTORICO: "Histórico",
+        TELA_VERIFICACAO: "Verificador em Lote",
     }
 
     def _connect_signals(self) -> None:
@@ -121,11 +127,14 @@ class MainWindow(QMainWindow):
         self._top.menu_toggled.connect(self._rail.toggle)
         self._lote.conferir_solicitado.connect(self._on_conferir)
         self._lote.abrir_arquivo.connect(self._on_abrir_no_editor)
+        self._lote.abrir_verificador.connect(self._on_abrir_no_verificador)
         self._lote.program_list.programas_alterados.connect(self._sync_editor_programs)
         self._lote.program_list.programas_alterados.connect(self._sync_pasta)
         self._editor_screen.dirty_changed.connect(self._rail.set_editor_dirty)
         self._codigos.biblioteca_alterada.connect(self._on_biblioteca_alterada)
         self._lote.cadastrar_codigo.connect(self._on_cadastrar_codigo)
+        self._verificacao.voltar_lote.connect(lambda: self._ir_para_tela(TELA_LOTE))
+
 
     # ============ navegacao ============
     def _ir_para_tela(self, idx: int) -> None:
@@ -137,6 +146,9 @@ class MainWindow(QMainWindow):
         self._stack.setCurrentIndex(idx)
         self._rail.set_tela_ativa(idx)
         self._top.set_screen_name(self._SCREEN_NAMES.get(idx, "FlowNC"))
+        if idx == TELA_VERIFICACAO:
+            self._verificacao.set_programas(self._lote.program_list.get_marcados())
+
 
     def _sync_editor_programs(self) -> None:
         """Mantém a faixa de arquivos do Editor em dia com os programas do Lote."""
@@ -226,6 +238,11 @@ class MainWindow(QMainWindow):
         self._ir_para_tela(TELA_EDITOR)
         if self._stack.currentIndex() == TELA_EDITOR:
             self._editor_screen.abrir(Path(caminho))
+
+    def _on_abrir_no_verificador(self) -> None:
+        """Abrir a tela de Verificação."""
+        self._ir_para_tela(TELA_VERIFICACAO)
+
 
     # ============ carga de estado (defensiva) ============
     def _load_state(self) -> None:
