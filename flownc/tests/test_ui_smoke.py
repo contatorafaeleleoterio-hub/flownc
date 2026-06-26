@@ -283,6 +283,42 @@ def test_compositor_aba_inserir_exige_texto(app: QApplication) -> None:
     assert c.btn_add.isEnabled()  # texto + âncora G54 (padrão)
 
 
+def test_compositor_inserir_posicoes_combo(app: QApplication) -> None:
+    """Verifica se as 3 opções de inserção (início, fim e após código) geram as edições corretas."""
+    from ui.components.compositor_v4 import CompositorV4
+
+    c = CompositorV4()
+    c.set_marcados([Path("O1.nc")])
+    c.tabs.setCurrentIndex(1)  # Inserir
+    c.ins_texto.setPlainText("G68")
+
+    # 1. No início (index 0)
+    c.ins_pos.setCurrentIndex(0)
+    assert c.btn_add.isEnabled()
+    ed1 = c._montar_edicao()
+    assert ed1 is not None
+    assert ed1.tipo == "ins" and ed1.modo == "line" and ed1.linha == 0
+
+    # 2. No final (index 1)
+    c.ins_pos.setCurrentIndex(1)
+    assert c.btn_add.isEnabled()
+    ed2 = c._montar_edicao()
+    assert ed2 is not None
+    assert ed2.tipo == "ins" and ed2.modo == "line" and ed2.linha == 999999
+
+    # 3. Após um código (index 2)
+    c.ins_pos.setCurrentIndex(2)
+    c.drop_ancora.set_value("G54")
+    assert c.btn_add.isEnabled()
+    ed3 = c._montar_edicao()
+    assert ed3 is not None
+    assert ed3.tipo == "ins" and ed3.modo == "code" and ed3.codigo == "G54"
+
+    # Após um código - limpando a âncora (deve desabilitar)
+    c.drop_ancora.set_value("")
+    assert not c.btn_add.isEnabled()
+
+
 def test_compositor_rename_exige_exatamente_um_marcado(app: QApplication) -> None:
     from ui.components.compositor_v4 import CompositorV4
 
