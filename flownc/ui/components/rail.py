@@ -113,12 +113,12 @@ class RailWidget(QWidget):
                 btn.setIcon(normal)
                 lay.addWidget(btn)
 
-        for nome_grupo, itens in _GRUPOS_SOON:
+        for nome_grupo, itens_soon in _GRUPOS_SOON:
             grp = QLabel(nome_grupo.upper())
             grp.setObjectName("RailGroup")
             lay.addWidget(grp)
             self._grupos.append(grp)
-            for icone, texto in itens:
+            for icone, texto in itens_soon:
                 btn = self._make_item(icone, texto)
                 btn.setEnabled(False)
                 btn.setProperty("soon", True)
