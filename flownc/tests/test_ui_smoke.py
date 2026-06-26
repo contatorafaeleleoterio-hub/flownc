@@ -78,10 +78,14 @@ def test_icon_flowmark_renderiza(app: QApplication) -> None:
 
 
 def test_rail_instancia_com_marca(app: QApplication) -> None:
-    """O rail monta com a marca no topo (flowmark) sem exceção."""
+    """O rail monta com os 3 lugares ativos do contrato (Edição), sem exceção.
+
+    Códigos e Histórico saíram do menu (decisão 2026-06-25): acessam-se de dentro
+    da tela de Lote, não pelo rail.
+    """
     rail = RailWidget()
     assert rail is not None
-    assert len(rail._botoes) == 5
+    assert set(rail._botoes) == {TELA_LOTE, TELA_EDITOR, TELA_VERIFICACAO}
 
 
 def test_maestro_monta_estrutura_v4(win: MainWindow) -> None:
@@ -108,11 +112,19 @@ def test_rail_sinal_troca_tela(win: MainWindow) -> None:
     assert win._stack.currentIndex() == TELA_LOTE
 
 
-def test_rail_clique_nos_5_botoes_troca_tela(win: MainWindow) -> None:
-    """Clicar em cada um dos 5 botões do rail leva à tela correspondente."""
-    for idx in (TELA_LOTE, TELA_EDITOR, TELA_CODIGOS, TELA_HISTORICO, TELA_VERIFICACAO):
+def test_rail_clique_nos_botoes_troca_tela(win: MainWindow) -> None:
+    """Clicar em cada lugar ativo do rail (3 do contrato) leva à tela certa."""
+    for idx in (TELA_LOTE, TELA_EDITOR, TELA_VERIFICACAO):
         win._rail._botoes[idx].click()
         assert win._stack.currentIndex() == idx
+
+
+def test_lote_abre_codigos_e_historico(win: MainWindow) -> None:
+    """Códigos e Histórico são acessados pelos botões da tela de Lote."""
+    win._lote.abrir_codigos.emit()
+    assert win._stack.currentIndex() == TELA_CODIGOS
+    win._lote.abrir_historico.emit()
+    assert win._stack.currentIndex() == TELA_HISTORICO
 
 
 def test_rail_bolinha_editor_liga_desliga(win: MainWindow) -> None:

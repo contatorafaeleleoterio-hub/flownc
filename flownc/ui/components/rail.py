@@ -33,18 +33,31 @@ CODIGOS = 2
 HISTORICO = 3
 VERIFICACAO = 4
 
-_ITENS = [
-    (LOTE, "grid", "Lote"),
-    (EDITOR, "pencil", "Editor"),
-    (CODIGOS, "tag", "Códigos"),
-    (HISTORICO, "clock", "Histórico"),
-    (VERIFICACAO, "check", "Verificar"),
+# Lugares ativos do contrato (grupo "Edição"). Códigos e Histórico saíram do
+# menu por decisão do Mestre (2026-06-25): acessam-se de dentro da tela de Lote.
+# "Painel" fica para uma etapa futura — por ora não aparece no menu.
+_GRUPOS_ATIVOS: list[tuple[str, list[tuple[int, str, str]]]] = [
+    ("Edição", [
+        (LOTE, "grid", "Edições em Lote"),
+        (EDITOR, "pencil", "Editor 2D"),
+        (VERIFICACAO, "check", "Verificador em Lote"),
+    ]),
 ]
 
-# Funções futuras (decisão de produto): itens visíveis, desabilitados, "em breve".
-_FUTUROS = [
-    ("copy", "Parâmetros"),
-    ("folder", "Tabelas ISO"),
+# Funções futuras (contrato): itens visíveis, desabilitados, "em breve".
+_GRUPOS_SOON: list[tuple[str, list[tuple[str, str]]]] = [
+    ("Ferramentas", [
+        ("copy", "Calc. Massa"),
+        ("copy", "Calc. Trig."),
+        ("copy", "Calc. de Parâmetros"),
+        ("folder", "Conversão de Arquivo"),
+    ]),
+    ("Referência", [
+        ("folder", "Biblioteca ISO"),
+        ("grid", "Tabelas"),
+        ("tag", "Materiais"),
+        ("tag", "Roscas"),
+    ]),
 ]
 
 _ICON_SIZE = 20
@@ -69,8 +82,8 @@ class RailWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._collapsed = False
         self.setFixedWidth(theme.SBNAV_W)
-        self._botoes: list[QToolButton] = []
-        self._icones: list[tuple[QIcon, QIcon]] = []  # (normal, ativo)
+        self._botoes: dict[int, QToolButton] = {}          # índice-tela → botão
+        self._icones: dict[int, tuple[QIcon, QIcon]] = {}  # índice-tela → (normal, ativo)
         self._grupos: list[QLabel] = []
         self._futuros: list[QToolButton] = []
         self._build_ui()
@@ -81,36 +94,37 @@ class RailWidget(QWidget):
         lay.setContentsMargins(theme.SP_8, theme.SP_8, theme.SP_8, theme.SP_8)
         lay.setSpacing(2)
 
-        grp = QLabel("NAVEGAÇÃO")
-        grp.setObjectName("RailGroup")
-        lay.addWidget(grp)
-        self._grupos.append(grp)
-
         grupo = QButtonGroup(self)
         grupo.setExclusive(True)
-        for idx, icone, texto in _ITENS:
-            btn = self._make_item(icone, texto)
-            btn.setCheckable(True)
-            btn.clicked.connect(lambda _checked=False, i=idx: self._on_click(i))
-            grupo.addButton(btn, idx)
-            self._botoes.append(btn)
-            normal = QIcon(icon_pixmap(icone, _ICON_SIZE, theme.COLOR_TEXT_TERTIARY))
-            ativo = QIcon(icon_pixmap(icone, _ICON_SIZE, theme.COLOR_ON_ACCENT))
-            self._icones.append((normal, ativo))
-            btn.setIcon(normal)
-            lay.addWidget(btn)
+        for nome_grupo, itens in _GRUPOS_ATIVOS:
+            grp = QLabel(nome_grupo.upper())
+            grp.setObjectName("RailGroup")
+            lay.addWidget(grp)
+            self._grupos.append(grp)
+            for idx, icone, texto in itens:
+                btn = self._make_item(icone, texto)
+                btn.setCheckable(True)
+                btn.clicked.connect(lambda _checked=False, i=idx: self._on_click(i))
+                grupo.addButton(btn, idx)
+                self._botoes[idx] = btn
+                normal = QIcon(icon_pixmap(icone, _ICON_SIZE, theme.COLOR_TEXT_TERTIARY))
+                ativo = QIcon(icon_pixmap(icone, _ICON_SIZE, theme.COLOR_ON_ACCENT))
+                self._icones[idx] = (normal, ativo)
+                btn.setIcon(normal)
+                lay.addWidget(btn)
 
-        grp2 = QLabel("EM BREVE")
-        grp2.setObjectName("RailGroup")
-        lay.addWidget(grp2)
-        self._grupos.append(grp2)
-        for icone, texto in _FUTUROS:
-            btn = self._make_item(icone, texto)
-            btn.setEnabled(False)
-            btn.setProperty("soon", True)
-            btn.setIcon(QIcon(icon_pixmap(icone, _ICON_SIZE, theme.COLOR_TEXT_TERTIARY)))
-            self._futuros.append(btn)
-            lay.addWidget(btn)
+        for nome_grupo, itens in _GRUPOS_SOON:
+            grp = QLabel(nome_grupo.upper())
+            grp.setObjectName("RailGroup")
+            lay.addWidget(grp)
+            self._grupos.append(grp)
+            for icone, texto in itens:
+                btn = self._make_item(icone, texto)
+                btn.setEnabled(False)
+                btn.setProperty("soon", True)
+                btn.setIcon(QIcon(icon_pixmap(icone, _ICON_SIZE, theme.COLOR_TEXT_TERTIARY)))
+                self._futuros.append(btn)
+                lay.addWidget(btn)
 
         lay.addStretch(1)
 
@@ -142,7 +156,7 @@ class RailWidget(QWidget):
 
     def set_tela_ativa(self, idx: int) -> None:
         """Marca o botão `idx` como ativo (fundo laranja) e os demais como inativos."""
-        for i, btn in enumerate(self._botoes):
+        for i, btn in self._botoes.items():
             ativo = i == idx
             btn.setChecked(ativo)
             btn.setProperty("active", ativo)
@@ -163,7 +177,7 @@ class RailWidget(QWidget):
             Qt.ToolButtonStyle.ToolButtonIconOnly if collapsed
             else Qt.ToolButtonStyle.ToolButtonTextBesideIcon
         )
-        for btn in (*self._botoes, *self._futuros):
+        for btn in (*self._botoes.values(), *self._futuros):
             btn.setToolButtonStyle(estilo)
         for g in self._grupos:
             g.setVisible(not collapsed)

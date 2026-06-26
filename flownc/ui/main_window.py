@@ -117,7 +117,7 @@ class MainWindow(QMainWindow):
     # Nomes de tela exibidos no topo (espelham os índices-lugar).
     _SCREEN_NAMES = {
         TELA_LOTE: "Edições em Lote",
-        TELA_EDITOR: "Editor",
+        TELA_EDITOR: "Editor 2D",
         TELA_CODIGOS: "Biblioteca de Códigos",
         TELA_HISTORICO: "Histórico",
         TELA_VERIFICACAO: "Verificador em Lote",
@@ -129,6 +129,8 @@ class MainWindow(QMainWindow):
         self._lote.conferir_solicitado.connect(self._on_conferir)
         self._lote.abrir_arquivo.connect(self._on_abrir_no_editor)
         self._lote.abrir_verificador.connect(self._on_abrir_no_verificador)
+        self._lote.abrir_codigos.connect(lambda: self._ir_para_tela(TELA_CODIGOS))
+        self._lote.abrir_historico.connect(lambda: self._ir_para_tela(TELA_HISTORICO))
         self._lote.program_list.programas_alterados.connect(self._sync_editor_programs)
         self._lote.program_list.programas_alterados.connect(self._sync_pasta)
         self._editor_screen.dirty_changed.connect(self._rail.set_editor_dirty)
