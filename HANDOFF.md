@@ -9,6 +9,7 @@ Feito nesta sessão:
 - **Resolução Estática**: Correção de importações no linter Ruff e resolução de erro de tipo do mypy no `rail.py`.
 - **Qualidade & Compilação**: Executada a suíte com 206 testes unitários (100% verde) e gerado o novo EXE de lançamento via PyInstaller.
 
-Onde parou: Compositor sincronizado com o contrato visual e build finalizado.
-Próximo passo: Homologação e testes de usabilidade manuais no executável.
-Retomar com: "homologar painel".
+Onde parou: Protocolos criados e integrados. Estrutura do compositor sincronizada e validada.
+Próximo passo: Iniciar a implementação das alterações de layout e gavetas inline na tela Lote.
+Retomar com: "protocolo execucao missao lote" (ou variações). Ao ouvir este comando, abra imediatamente o arquivo `docs/Protocolos/PROTOCOLO-EXECUCAO-MISSAO-LOTE.md` e siga o roteiro de auditoria e correção nele estabelecido.
+
