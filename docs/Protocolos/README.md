@@ -6,6 +6,10 @@ Este diretório centraliza as orientações e diretrizes de trabalho para agente
 
 ## 1. Índice de Documentos e Direções
 
+* **Protocolo de Revisão Visual:**
+  Rotina de verificação lado a lado para garantir que o aplicativo atinja 100% de conformidade visual com o mockup canônico.
+  [PROTOCOLO-REVISAO-VISUAL.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/Protocolos/PROTOCOLO-REVISAO-VISUAL.md)
+
 * **Regra de Ouro do Design (Mockup-Primeiro):**
   Toda e qualquer alteração de interface e comportamento visual nasce obrigatoriamente primeiro no mockup canônico:
   ```
