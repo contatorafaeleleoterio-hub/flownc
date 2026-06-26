@@ -1,13 +1,14 @@
-# Handoff — FlowNC — 2026-06-25
+# Handoff — FlowNC — 2026-06-26
 
-Status: **Fase 3 de Verificação Final e Fecho Concluída com Sucesso**. Todas as changes C1 a C8 estão integradas, testadas e validadas sem regressões.
+Status: **Port Fiel do Painel de Lote Concluído e Build Gerado**. As abas do compositor estão 100% fiéis ao mockup-contrato e o EXE novo foi compilado.
 
 Feito nesta sessão:
-- **Verificação Estática e Qualidade**: Validação de qualidade de tipos (mypy) e estilo de código (ruff) com zero erros (100% conformes).
-- **Testes de Integração e UI**: Executada a suíte de 204 testes pytest com 100% de sucesso.
-- **Sincronização de Documentação**: Atualizados os arquivos `MEMORY.md`, `HANDOFF.md` e `docs/operacional/HISTORICO-VERSOES.md` (versão 2.1.0) registrando o encerramento do desenvolvimento das changes C1 a C8 e Fase 3.
-- **Auditoria Visual & Smokes**: Conferência sistemática de cada funcionalidade das mudanças de layout (C1 a C8) contra o mockup-contrato e tokens, cobertas de forma robusta e automatizada na suíte de testes de fumaça da interface.
+- **Painel de Lote Segmentado**: Transição completa do compositor para 4 abas segmentadas (Substituir, Inserir, Renomear, Remover) com comportamento fiel de visibilidade de âncora.
+- **Estilização Segmented Control**: Customização via QSS no `style.qss` para renderizar as abas em formato de botões segmentados com fundo branco e ativa em laranja.
+- **Inserção Aprimorada**: Suporte nativo para inserção de blocos no início (linha 0) no final de programas, interligando a UI e o motor de lote (`lote_scan.py`).
+- **Resolução Estática**: Correção de importações no linter Ruff e resolução de erro de tipo do mypy no `rail.py`.
+- **Qualidade & Compilação**: Executada a suíte com 206 testes unitários (100% verde) e gerado o novo EXE de lançamento via PyInstaller.
 
-Onde parou: Ciclo v4 de desenvolvimento, verificação e documentação 100% finalizado e integrado.
-Próximo passo: Preparação do build de lançamento (`flownc/FlowNC.spec` via PyInstaller) ou publicação da versão.
-Retomar com: "iniciar build".
+Onde parou: Compositor sincronizado com o contrato visual e build finalizado.
+Próximo passo: Homologação e testes de usabilidade manuais no executável.
+Retomar com: "homologar painel".

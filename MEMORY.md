@@ -21,6 +21,11 @@
   - Suíte de 204 testes unitários e de integração 100% verde (pytest).
   - Ruff e mypy 100% limpos e conformes.
   - Sincronização e auditoria final concluídas, app pronto para build e lançamento.
+- **Sincronização e Port Fiel do Painel de Lote (2026-06-26):**
+  - Compositor de lote adaptado para as 4 abas segmentadas (Substituir, Inserir, Renomear, Remover) com estilo Segmented Control 1:1 com o mockup.
+  - Expansão do suporte do motor de inserção para linha 0 (início do programa) e fim do arquivo.
+  - Suíte de 206 testes unitários verde, ruff e mypy limpos.
+  - Geração do novo executável desktop FlowNC.exe com PyInstaller.
 
 
 ## Nota

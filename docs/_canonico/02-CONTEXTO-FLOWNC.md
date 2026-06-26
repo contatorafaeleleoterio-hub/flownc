@@ -247,6 +247,7 @@ O **mockup (`01-PAINEL-CONTRATO-VISUAL.html`)** + o **design system (`03-DESIGN-
 ### 17.2 Aprendizados (não repetir)
 - Colunas com `auto` **amontoam** → usar larguras fixas.
 - Renomear em lote deve ser **tudo-ou-nada** — validar o lote inteiro (nome inválido/repetido/colisão) ANTES de mover qualquer arquivo.
+- **Compositor de abas**: A aba Inserir e a aba Remover devem ser implementadas exatamente de acordo com o mockup. Inserir mapeia 'início' (linha 0) e 'fim' (linha 999999) no motor. Remover emite swap com destino vazio e remover=True, eliminando a dependência de opções complexas no dropdown de destino.
 - Achados da auditoria já verificados (não re-verificar): a verificação tem motor pronto no core; a configuração salva hoje serializa os 3 tipos (swap + bloco + renomear); **o histórico é persistido localmente e carregado na inicialização**.
 
 ### 17.3 Estado atual de distribuição (provisório)

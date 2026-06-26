@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-06-26 — Mypy type collision com variáveis de loop reutilizadas e build do PyInstaller com dist não vazio
+- **Tipagem em Loops Reutilizados (mypy):** Reutilizar o mesmo nome de variável local de loop (como `itens`) para iterar coleções de tipos diferentes em loops consecutivos no mesmo método (ex: em `rail.py` para `_GRUPOS_ATIVOS` e `_GRUPOS_SOON`) faz com que o `mypy` gere erros de tipo incompatível de atribuição e desempacotamento de tuplas. Solução: utilizar nomes de variáveis distintos (como `itens_soon`) para evitar poluição e inferência incorreta.
+- **PyInstaller em dist Não Vazio:** O PyInstaller falha ao tentar criar o pacote final em `dist/` se a pasta de destino correspondente ao app já contiver um build anterior. A execução do build deve ser sempre feita com a flag `-y` (`--noconfirm`) para limpar automaticamente o diretório de destino sem confirmações interativas que travam o ambiente automatizado/CI.
+
 ## 2026-06-24 — Restyle dos widgets antigos ≠ reprodução fiel do mockup (verificar lado a lado)
 Ao "portar" o mockup refinado (`mockup-refinado.html`) para o app, a 1ª abordagem foi **restilizar e reposicionar os widgets v4 existentes** (`CompositorV4` 3 abas, `ProgramListV4` com cabeçalho próprio, cartões `_EdicaoCard`). Resultado: passou nos 197 testes e "parecia coerente", mas ficou **divergente do contrato** — 3 abas em vez de 4 segmentadas, work-card errado, cartões antigos sobrando, sem "Modelos salvos", sem gaveta inline `exprow-expand`, sem tela Verificação, slide/rodapé/modais fora do padrão. O Mestre reprovou.
 - **Quando o contrato é um mockup pixel-a-pixel e a estrutura de componentes do app é diferente, NÃO restilizar o que existe — reconstruir componentes dedicados que espelham o mockup 1:1**, transcrevendo o CSS dele para QSS (`${TOKEN}`) e **aposentando** os widgets antigos. Reusar só o núcleo/lógica, nunca a casca.
