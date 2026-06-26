@@ -318,6 +318,37 @@ QTabBar::tab:disabled {
     color: ${COLOR_TEXT_TERTIARY};
 }
 
+#CompTabs::pane {
+    border: none;
+    background-color: transparent;
+}
+#CompTabs QTabBar {
+    background-color: transparent;
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: ${RADIUS_MD}px;
+    qproperty-drawBase: 0;
+}
+#CompTabs QTabBar::tab {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_SECONDARY};
+    border: none;
+    border-right: 1px solid ${COLOR_BORDER_STRONG};
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+#CompTabs QTabBar::tab:last {
+    border-right: none;
+}
+#CompTabs QTabBar::tab:hover {
+    background-color: ${COLOR_SEC_TINT};
+    color: ${COLOR_TEXT_PRIMARY};
+}
+#CompTabs QTabBar::tab:selected {
+    background-color: ${COLOR_ACCENT};
+    color: ${COLOR_ON_ACCENT};
+}
+
 /* -----------------------------------------------------------------------
    QDialog — rodapé fixo dos modais (Conferência / Publicação)
    ----------------------------------------------------------------------- */
