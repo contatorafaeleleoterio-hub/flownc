@@ -124,7 +124,7 @@ def _ponto_insercao(texto: str, ed: Edicao) -> int:
             if find_spans(ln, ed.codigo, Mode.AUTO, case_sensitive=True):
                 return i + 1
         return -1
-    return min(max(1, ed.linha), len(linhas))
+    return min(max(0, ed.linha), len(linhas))
 
 
 def _aplicar_ins(texto: str, ed: Edicao) -> tuple[str, int]:

@@ -1,9 +1,11 @@
-"""CompositorV4: compositor de edições da tela Lote (mockup v4).
+"""CompositorV4: compositor de edições da tela Lote (contrato 01).
 
-`QTabWidget` com duas abas — "Trocar código" e "+ Inserir bloco" — e um único
-botão "+ Adicionar ao lote" abaixo, compartilhado pelas duas. O botão só habilita
-com os campos obrigatórios da aba ativa preenchidos; remover é escolha explícita
-("✕ Remover (sem código)" no dropdown de destino, estado vermelho).
+Editor de lote com quatro abas (controle segmentado do contrato) —
+"Substituir", "Inserir", "Renomear" e "Remover" — e um único botão
+"+ Adicionar ao lote" abaixo, compartilhado por todas. O botão só habilita com os
+campos obrigatórios da aba ativa preenchidos. "Remover" é a sua própria aba
+(apaga o código dos programas marcados); internamente vira um `swap` com
+`destino=""` e `remover=True`.
 
 Inclui o `LibDropdown` (dropdown pesquisável da biblioteca: busca + "★ Frequentes",
 só o código visível, descrição no tooltip) e a dataclass `Edicao`, o item que o
@@ -337,6 +339,7 @@ class CompositorV4(QWidget):
         """Limpa todos os campos das abas e restaura o estado padrão."""
         self.drop_origem.clear()
         self.drop_destino.clear()
+        self.drop_remover.clear()
         self.ins_texto.clear()
         self.rn_nome.clear()
         self.rn_prefixo.clear()
@@ -349,11 +352,14 @@ class CompositorV4(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(12)
 
+        # Abas do contrato (controle segmentado): índices fixos
+        # 0=Substituir · 1=Inserir · 2=Renomear · 3=Remover.
         self.tabs = QTabWidget()
         self.tabs.setObjectName("CompTabs")
-        self.tabs.addTab(self._build_swap(), "Trocar código")
-        self.tabs.addTab(self._build_ins(), "+ Inserir bloco")
-        self.tabs.addTab(self._build_rename(), "✎ Renomear programa")
+        self.tabs.addTab(self._build_swap(), "Substituir")
+        self.tabs.addTab(self._build_ins(), "Inserir")
+        self.tabs.addTab(self._build_rename(), "Renomear")
+        self.tabs.addTab(self._build_remove(), "Remover")
         self.tabs.currentChanged.connect(self._on_tab_changed)
         # Cada aba tem altura natural diferente; sem isto o QTabWidget assume a
         # altura da MAIOR (Inserir bloco) e a aba de troca fica com um vão enorme.
@@ -411,12 +417,35 @@ class CompositorV4(QWidget):
         campo_dst.setSpacing(8)
         campo_dst.addWidget(self._label_caps("TROCAR POR"))
         self.drop_destino = LibDropdown(
-            placeholder="Selecione o destino", com_remover=True)
+            placeholder="Selecione o destino", com_remover=False)
         self.drop_destino.alterado.connect(self._refresh_add)
         self.drop_destino.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
         campo_dst.addWidget(self.drop_destino)
         campo_dst.addStretch(1)
         lay.addLayout(campo_dst, stretch=1)
+        return page
+
+    def _build_remove(self) -> QWidget:
+        page = QWidget()
+        lay = QHBoxLayout(page)
+        lay.setContentsMargins(16, 12, 16, 12)
+        lay.setSpacing(12)
+        lay.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        campo = QVBoxLayout()
+        campo.setSpacing(8)
+        campo.addWidget(self._label_caps("CÓDIGO A REMOVER"))
+        self.drop_remover = LibDropdown(placeholder="Selecione o código")
+        self.drop_remover.alterado.connect(self._refresh_add)
+        self.drop_remover.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
+        campo.addWidget(self.drop_remover)
+        aviso = QLabel(
+            "O código é apagado dos programas marcados; a linha some se ficar vazia.")
+        aviso.setObjectName("AddHint")
+        aviso.setWordWrap(True)
+        campo.addWidget(aviso)
+        campo.addStretch(1)
+        lay.addLayout(campo, stretch=1)
         return page
 
     def _build_ins(self) -> QWidget:
@@ -443,53 +472,37 @@ class CompositorV4(QWidget):
         campo_pos = QVBoxLayout()
         campo_pos.setSpacing(6)
         campo_pos.addWidget(self._label_caps("POSIÇÃO EM CADA PROGRAMA"))
-        self._grupo_pos = QButtonGroup(self)
 
-        # Cada opção: o rádio numa linha; o controle indentado logo abaixo —
-        # evita o estouro horizontal quando a coluna fica estreita no notebook.
-        self.rad_code = QRadioButton("Abaixo da 1ª ocorrência de")
-        self.rad_code.setChecked(True)
-        self._grupo_pos.addButton(self.rad_code)
-        campo_pos.addWidget(self.rad_code)
-        l1 = QHBoxLayout()
-        l1.setContentsMargins(22, 0, 0, 0)
-        l1.setSpacing(8)
+        self.ins_pos = QComboBox()
+        self.ins_pos.setObjectName("InsPos")
+        self.ins_pos.addItems([
+            "No início do programa",
+            "No final do programa",
+            "Após um código"
+        ])
+        self.ins_pos.currentIndexChanged.connect(self._on_ins_pos_changed)
+        campo_pos.addWidget(self.ins_pos)
+
+        # Container para a âncora (só visível se for "Após um código")
+        self.ins_ancora_container = QWidget()
+        anc_lay = QVBoxLayout(self.ins_ancora_container)
+        anc_lay.setContentsMargins(0, 8, 0, 0)
+        anc_lay.setSpacing(6)
+        anc_lay.addWidget(self._label_caps("APÓS O CÓDIGO"))
+
         self.drop_ancora = LibDropdown(big=False)
         self.drop_ancora.setFixedWidth(128)
         self.drop_ancora.set_value("G54")
         self.drop_ancora.alterado.connect(self._on_ins_mudou)
         self.drop_ancora.cadastrar_codigo.connect(self.cadastrar_codigo.emit)
-        l1.addWidget(self.drop_ancora)
-        l1.addStretch(1)
-        campo_pos.addLayout(l1)
 
-        self.rad_line = QRadioButton("Abaixo da linha Nº")
-        self._grupo_pos.addButton(self.rad_line)
-        campo_pos.addWidget(self.rad_line)
-        l2 = QHBoxLayout()
-        l2.setContentsMargins(22, 0, 0, 0)
-        l2.setSpacing(8)
-        self.ins_linha = QSpinBox()
-        self.ins_linha.setObjectName("InsLineNum")
-        self.ins_linha.setRange(1, 999999)
-        self.ins_linha.setFixedWidth(96)
-        self.ins_linha.valueChanged.connect(self._on_ins_mudou)
-        l2.addWidget(self.ins_linha)
-        l2.addStretch(1)
-        campo_pos.addLayout(l2)
+        anc_lay.addWidget(self.drop_ancora)
+        campo_pos.addWidget(self.ins_ancora_container)
+        self.ins_ancora_container.setVisible(False)  # Inicia oculto (início)
 
-        self.aviso_linha = QLabel(
-            "O número da linha pode variar entre programas — prefira a opção por código.")
-        self.aviso_linha.setObjectName("InsWarnLine")
-        self.aviso_linha.setWordWrap(True)
-        self.aviso_linha.setVisible(False)
-        campo_pos.addWidget(self.aviso_linha)
         campo_pos.addStretch(1)
         linha.addLayout(campo_pos, stretch=1)
         lay.addLayout(linha)
-
-        self.rad_code.toggled.connect(self._on_pos_mudou)
-        self.rad_line.toggled.connect(self._on_pos_mudou)
 
         self._chips_host = QWidget()
         self._chips_lay = QHBoxLayout(self._chips_host)
@@ -580,7 +593,9 @@ class CompositorV4(QWidget):
         self, biblioteca: list[tuple[str, str]], frequentes: list[str] | None = None
     ) -> None:
         """Atualiza os três dropdowns com a biblioteca real (código, descrição)."""
-        for drop in (self.drop_origem, self.drop_destino, self.drop_ancora):
+        for drop in (
+            self.drop_origem, self.drop_destino, self.drop_ancora, self.drop_remover
+        ):
             drop.set_biblioteca(biblioteca, frequentes)
 
     def set_marcados(self, paths: list[Path]) -> None:
@@ -605,17 +620,31 @@ class CompositorV4(QWidget):
                 tipo="swap",
                 origem=self.drop_origem.value(),
                 destino=self.drop_destino.value(),
-                remover=self.drop_destino.is_remove(),
+                remover=False,
             )
         elif idx == 1:
             if not self._ins_ok():
                 return None
+            pos_idx = self.ins_pos.currentIndex()
+            if pos_idx == 0:  # No início
+                modo = "line"
+                codigo = ""
+                linha = 0
+            elif pos_idx == 1:  # No final
+                modo = "line"
+                codigo = ""
+                linha = 999999
+            else:  # Após um código
+                modo = "code"
+                codigo = self.drop_ancora.value()
+                linha = 1
+
             return Edicao(
                 tipo="ins",
                 texto=self.ins_texto.toPlainText().rstrip(),
-                modo="line" if self.rad_line.isChecked() else "code",
-                codigo=self.drop_ancora.value(),
-                linha=self.ins_linha.value(),
+                modo=modo,
+                codigo=codigo,
+                linha=linha,
             )
         elif idx == 2:
             nome = self._rename_nome()
@@ -624,6 +653,15 @@ class CompositorV4(QWidget):
             return Edicao(
                 tipo="rename",
                 novo_nome=nome,
+            )
+        elif idx == 3:
+            if not self._remove_ok():
+                return None
+            return Edicao(
+                tipo="swap",
+                origem=self.drop_remover.value(),
+                destino="",
+                remover=True,
             )
         return None
 
@@ -647,16 +685,22 @@ class CompositorV4(QWidget):
             self.tabs.setCurrentIndex(1)
             self.ins_texto.setPlainText(ed.texto)
             if ed.modo == "line":
-                self.rad_line.setChecked(True)
-                self.ins_linha.setValue(max(1, ed.linha))
+                if ed.linha == 0:
+                    self.ins_pos.setCurrentIndex(0)  # início
+                else:
+                    self.ins_pos.setCurrentIndex(1)  # final
             else:
-                self.rad_code.setChecked(True)
+                self.ins_pos.setCurrentIndex(2)  # após código
                 if ed.codigo:
                     self.drop_ancora.set_value(ed.codigo)
+            self._on_ins_pos_changed()
+        elif ed.remover:
+            self.tabs.setCurrentIndex(3)
+            self.drop_remover.set_value(ed.origem)
         else:
             self.tabs.setCurrentIndex(0)
             self.drop_origem.set_value(ed.origem)
-            self.drop_destino.set_value(ed.destino, remover=ed.remover)
+            self.drop_destino.set_value(ed.destino)
         self.btn_add.setText("Atualizar" if como_edicao else "+ Adicionar ao lote")
         self._refresh_add()
 
@@ -731,22 +775,28 @@ class CompositorV4(QWidget):
         self.tabs.setMaximumHeight(conteudo + barra + 4)
         self.updateGeometry()
 
-    def _on_pos_mudou(self, _checked: bool) -> None:
-        self.aviso_linha.setVisible(self.rad_line.isChecked())
+    def _on_ins_pos_changed(self) -> None:
+        idx = self.ins_pos.currentIndex()
+        self.ins_ancora_container.setVisible(idx == 2)
         self._on_ins_mudou()
+        self._ajustar_altura_aba()
 
     def _on_ins_mudou(self) -> None:
         self._refresh_add()
         self._atualizar_previa()
 
     def _swap_ok(self) -> bool:
-        return bool(self.drop_origem.value()) and (
-            bool(self.drop_destino.value()) or self.drop_destino.is_remove())
+        return bool(self.drop_origem.value()) and bool(self.drop_destino.value())
+
+    def _remove_ok(self) -> bool:
+        return bool(self.drop_remover.value())
 
     def _ins_ok(self) -> bool:
         if not self.ins_texto.toPlainText().strip():
             return False
-        return self.rad_line.isChecked() or bool(self.drop_ancora.value())
+        if self.ins_pos.currentIndex() == 2:
+            return bool(self.drop_ancora.value())
+        return True
 
     def _rename_nome(self) -> str:
         return (self.rn_nome.text() or "").strip()
@@ -787,9 +837,12 @@ class CompositorV4(QWidget):
             if not campos and not self.drop_origem.value():
                 dica = "Escolha o código de origem"
             elif not campos:
-                dica = "Escolha o destino — ou × Remover para apagar o código"
+                dica = "Escolha o código de destino"
             else:
                 dica = ""
+        elif idx == 3:
+            campos = self._remove_ok()
+            dica = "" if campos else "Escolha o código a remover"
         else:
             campos = self._ins_ok()
             if not campos and not self.ins_texto.toPlainText().strip():
@@ -824,17 +877,42 @@ class CompositorV4(QWidget):
                 tipo="swap",
                 origem=self.drop_origem.value(),
                 destino=self.drop_destino.value(),
-                remover=self.drop_destino.is_remove(),
+                remover=False,
+                programas=programas,
+            )
+        if self.tabs.currentIndex() == 3:
+            if not self._remove_ok():
+                return None
+            return Edicao(
+                tipo="swap",
+                origem=self.drop_remover.value(),
+                destino="",
+                remover=True,
                 programas=programas,
             )
         if not self._ins_ok():
             return None
+        
+        pos_idx = self.ins_pos.currentIndex()
+        if pos_idx == 0:  # No início do programa
+            modo = "line"
+            codigo = ""
+            linha = 0
+        elif pos_idx == 1:  # No final do programa
+            modo = "line"
+            codigo = ""
+            linha = 999999
+        else:  # Após um código
+            modo = "code"
+            codigo = self.drop_ancora.value()
+            linha = 1
+
         return Edicao(
             tipo="ins",
             texto=self.ins_texto.toPlainText().rstrip(),
-            modo="line" if self.rad_line.isChecked() else "code",
-            codigo=self.drop_ancora.value(),
-            linha=self.ins_linha.value(),
+            modo=modo,
+            codigo=codigo,
+            linha=linha,
             programas=programas,
         )
 
@@ -842,7 +920,9 @@ class CompositorV4(QWidget):
         ed = self._montar_edicao()
         if ed is None:
             return
-        if ed.tipo == "swap":
+        if ed.tipo == "swap" and ed.remover:
+            self.drop_remover.clear()
+        elif ed.tipo == "swap":
             self.drop_origem.clear()
             self.drop_destino.clear()
         elif ed.tipo == "rename":
@@ -893,18 +973,33 @@ class CompositorV4(QWidget):
                 if find_spans(ln, ed.codigo, Mode.AUTO):
                     return i + 1
             return -1
-        return min(max(1, ed.linha), len(linhas))
+        return min(max(0, ed.linha), len(linhas))
 
     def _atualizar_previa(self) -> None:
         if self.tabs.currentIndex() != 1:
             return
         self.previa_head.setText("Prévia")
+        
+        pos_idx = self.ins_pos.currentIndex()
+        if pos_idx == 0:
+            modo = "line"
+            codigo = ""
+            linha = 0
+        elif pos_idx == 1:
+            modo = "line"
+            codigo = ""
+            linha = 999999
+        else:
+            modo = "code"
+            codigo = self.drop_ancora.value()
+            linha = 1
+
         ed = Edicao(
             tipo="ins",
             texto=self.ins_texto.toPlainText().rstrip(),
-            modo="line" if self.rad_line.isChecked() else "code",
-            codigo=self.drop_ancora.value(),
-            linha=self.ins_linha.value(),
+            modo=modo,
+            codigo=codigo,
+            linha=linha,
         )
         if not ed.texto:
             self.previa.setText("(digite o bloco para ver a prévia)")

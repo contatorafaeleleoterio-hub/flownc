@@ -201,14 +201,16 @@ def test_lote_screen_integra_program_list(win: MainWindow) -> None:
 # ============ tela Lote · compositor com abas (Bloco 4) ============
 
 
-def test_compositor_tem_tres_abas_e_botao_unico(app: QApplication) -> None:
-    """Compositor: 3 abas + 1 botão "Adicionar ao lote" desabilitado de início."""
+def test_compositor_tem_quatro_abas_e_botao_unico(app: QApplication) -> None:
+    """Compositor: 4 abas do contrato + 1 botão desabilitado de início."""
     from ui.components.compositor_v4 import CompositorV4
 
     c = CompositorV4()
-    assert c.tabs.count() == 3
-    assert c.tabs.tabText(0) == "Trocar código"
-    assert c.tabs.tabText(2) == "✎ Renomear programa"
+    assert c.tabs.count() == 4
+    assert c.tabs.tabText(0) == "Substituir"
+    assert c.tabs.tabText(1) == "Inserir"
+    assert c.tabs.tabText(2) == "Renomear"
+    assert c.tabs.tabText(3) == "Remover"
     assert not c.btn_add.isEnabled()  # sem campos preenchidos
 
 
@@ -235,15 +237,21 @@ def test_compositor_sem_programa_marcado_nao_habilita(app: QApplication) -> None
     assert c.btn_add.isEnabled()
 
 
-def test_compositor_remover_explicito_habilita(app: QApplication) -> None:
-    from ui.components.compositor_v4 import CompositorV4
+def test_compositor_remover_aba_propria_emite_swap_vazio(app: QApplication) -> None:
+    """A aba Remover (índice 3) emite um swap com destino vazio + remover=True."""
+    from ui.components.compositor_v4 import CompositorV4, Edicao
 
     c = CompositorV4()
     c.set_marcados([Path("O1.nc")])
-    c.drop_origem.set_value("M9")
-    c.drop_destino.set_value("", remover=True)
-    assert c.drop_destino.is_remove()
+    c.tabs.setCurrentIndex(3)
+    c.drop_remover.set_value("M9")
     assert c.btn_add.isEnabled()
+    recebidas: list[Edicao] = []
+    c.adicionar.connect(recebidas.append)
+    c._emit_add()
+    assert len(recebidas) == 1
+    ed = recebidas[0]
+    assert ed.tipo == "swap" and ed.remover and ed.origem == "M9" and ed.destino == ""
 
 
 def test_compositor_emite_edicao_com_programas_e_limpa(app: QApplication) -> None:
