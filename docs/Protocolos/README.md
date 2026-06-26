@@ -10,6 +10,10 @@ Este diretório centraliza as orientações e diretrizes de trabalho para agente
   Rotina de verificação lado a lado para garantir que o aplicativo atinja 100% de conformidade visual com o mockup canônico.
   [PROTOCOLO-REVISAO-VISUAL.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/Protocolos/PROTOCOLO-REVISAO-VISUAL.md)
 
+* **Protocolo de Execução da Missão (Lote Fiel ao Contrato):**
+  Roteiro de execução cíclico e interativo para auditoria, correção, validação e handoff no alinhamento da tela Lote com o mockup.
+  [PROTOCOLO-EXECUCAO-MISSAO-LOTE.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/Protocolos/PROTOCOLO-EXECUCAO-MISSAO-LOTE.md)
+
 * **Regra de Ouro do Design (Mockup-Primeiro):**
   Toda e qualquer alteração de interface e comportamento visual nasce obrigatoriamente primeiro no mockup canônico:
   ```
