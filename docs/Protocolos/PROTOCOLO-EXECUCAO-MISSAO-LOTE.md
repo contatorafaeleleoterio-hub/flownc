@@ -15,7 +15,9 @@ Ao iniciar sua execução, você deve seguir este checklist inicial sem exceçõ
 3. **Mapeamento de Estado Atual:** Execute o aplicativo e abra o mockup lado a lado para entender visualmente o que já foi implementado e o que resta fazer:
    - Executar aplicativo: `.venv\Scripts\python.exe -m flownc`
    - Abrir mockup: `Start-Process "docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html"`
-4. **Resumo de Inicialização:** Apresente em até 3 linhas onde o assistente anterior parou e qual será a sua ação imediata.
+4. **Foco Inicial de Ação:** A sua primeira e principal atividade após a análise inicial deve ser **executar o plano de missão** (`MISAO-SISTEMA-FIEL-AO-CONTRATO.md`) etapa por etapa, conforme detalhado no plano de mudanças propostas.
+5. **Resumo de Inicialização:** Apresente em até 3 linhas onde o assistente anterior parou e qual será a sua ação imediata para dar andamento ao plano.
+
 
 ---
 

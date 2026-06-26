@@ -11,5 +11,6 @@ Feito nesta sessão:
 
 Onde parou: Protocolos criados e integrados. Estrutura do compositor sincronizada e validada.
 Próximo passo: Iniciar a implementação das alterações de layout e gavetas inline na tela Lote.
-Retomar com: "protocolo execucao missao lote" (ou variações). Ao ouvir este comando, abra imediatamente o arquivo `docs/Protocolos/PROTOCOLO-EXECUCAO-MISSAO-LOTE.md` e siga o roteiro de auditoria e correção nele estabelecido.
+Retomar com: "protocolo execucao missao lote" (ou variações). Ao ouvir este comando, abra imediatamente o protocolo em `docs/Protocolos/PROTOCOLO-EXECUCAO-MISSAO-LOTE.md`, execute primeiro o plano de missão e siga o roteiro de auditoria e correção nele estabelecido.
+
 
