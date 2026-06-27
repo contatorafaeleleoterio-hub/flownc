@@ -1,0 +1,1592 @@
+/* FlowNC — folha de estilo central (paleta v4 "Precisão Laranja")
+   Tokens: flownc/ui/theme.py — este arquivo é um TEMPLATE interpolado por
+   theme.render_qss(): cada placeholder (cifrao + nome entre chaves) vira o
+   valor da constante de mesmo nome em theme.py.
+   REGRA: nenhuma cor hexadecimal literal aqui — toda cor vem de um token.
+   Cobre os widgets-base do v4; os seletores especificos de cada tela entram
+   junto com a tela (Blocos 3+ do PLAN.md).
+*/
+
+/* -----------------------------------------------------------------------
+   Base — janela, diálogo e fonte padrão
+   ----------------------------------------------------------------------- */
+QMainWindow,
+QDialog {
+    background-color: ${COLOR_BG_SURFACE};
+    color: ${COLOR_TEXT_PRIMARY};
+    font-family: ${FONT_SANS};
+    font-size: 14px;
+    font-weight: 400;
+}
+
+QWidget {
+    font-family: ${FONT_SANS};
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+QStackedWidget {
+    background-color: ${COLOR_BG_SURFACE};
+}
+
+QScrollArea {
+    border: none;
+    background: transparent;
+}
+
+/* O viewport e o widget interno do scroll herdam a cor do painel (evita
+   "buracos" pretos nas áreas vazias das listas roláveis). */
+QScrollArea > QWidget {
+    background: transparent;
+}
+
+QScrollArea > QWidget > QWidget {
+    background: transparent;
+}
+
+/* -----------------------------------------------------------------------
+   QPushButton — botão padrão (secundário / ghost)
+   ----------------------------------------------------------------------- */
+QPushButton {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    padding: 0px 16px;
+    min-height: 32px;
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: ${COLOR_PANEL_LEFT};
+    border-color: ${COLOR_BORDER_STRONG};
+}
+
+QPushButton:pressed {
+    background-color: ${COLOR_PANEL_RIGHT};
+    border-color: ${COLOR_BORDER_STRONG};
+}
+
+QPushButton:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+    border-color: ${COLOR_BORDER};
+}
+
+/* Botão principal (CTA laranja) — via setProperty("primary", True) ou #CTA */
+QPushButton[primary="true"],
+QPushButton#CTA {
+    background-color: ${COLOR_CTA};
+    color: ${COLOR_CTA_TEXT};
+    border: none;
+    border-radius: 4px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+QPushButton[primary="true"]:hover,
+QPushButton#CTA:hover {
+    background-color: ${COLOR_ACCENT_HV};
+}
+
+QPushButton[primary="true"]:pressed,
+QPushButton#CTA:pressed {
+    background-color: ${COLOR_ACCENT_ACTIVE};
+}
+
+QPushButton[primary="true"]:disabled,
+QPushButton#CTA:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+/* Botão de ação secundária (azul-ardósia) */
+QPushButton[interactive="true"] {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+    border: 1px solid ${COLOR_BORDER};
+}
+
+QPushButton[interactive="true"]:hover {
+    background-color: ${COLOR_INTERACTIVE};
+    color: ${COLOR_WHITE};
+    border-color: ${COLOR_INTERACTIVE};
+}
+
+/* -----------------------------------------------------------------------
+   QComboBox — dropdown
+   ----------------------------------------------------------------------- */
+QComboBox {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    padding: 0px 12px;
+    min-height: 44px;
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    font-weight: 600;
+    selection-background-color: ${COLOR_INTERACTIVE_BG};
+}
+
+QComboBox:hover {
+    border-color: ${COLOR_BORDER_STRONG};
+}
+
+QComboBox:focus {
+    border-color: ${COLOR_ACCENT};
+    border-width: 2px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border-left: 1px solid ${COLOR_BORDER};
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    selection-background-color: ${COLOR_INTERACTIVE_BG};
+    selection-color: ${COLOR_TEXT_PRIMARY};
+    padding: 4px;
+    outline: none;
+}
+
+/* -----------------------------------------------------------------------
+   QListWidget — lista de programas / itens
+   ----------------------------------------------------------------------- */
+QListWidget {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    outline: none;
+}
+
+QListWidget::item {
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+QListWidget::item:hover {
+    background-color: ${COLOR_PANEL_LEFT};
+}
+
+QListWidget::item:selected,
+QListWidget::item:selected:active {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+}
+
+/* -----------------------------------------------------------------------
+   QLineEdit — campo de texto
+   ----------------------------------------------------------------------- */
+QLineEdit {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    padding: 0px 12px;
+    min-height: 44px;
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    selection-background-color: ${COLOR_INTERACTIVE_BG};
+    selection-color: ${COLOR_TEXT_PRIMARY};
+}
+
+QLineEdit:hover {
+    border-color: ${COLOR_BORDER_STRONG};
+}
+
+QLineEdit:focus {
+    border-color: ${COLOR_ACCENT};
+    border-width: 2px;
+}
+
+QLineEdit:disabled {
+    background-color: ${COLOR_PANEL_LEFT};
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+/* -----------------------------------------------------------------------
+   QLabel — rótulos
+   ----------------------------------------------------------------------- */
+QLabel {
+    color: ${COLOR_TEXT_PRIMARY};
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    font-weight: 400;
+    background: transparent;
+}
+
+QLabel[secondary="true"] {
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+QLabel[tertiary="true"] {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 12px;
+}
+
+QLabel[heading="true"] {
+    color: ${COLOR_TEXT_PRIMARY};
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* -----------------------------------------------------------------------
+   QCheckBox — caixa de seleção (marcado = verde "success" do v4)
+   ----------------------------------------------------------------------- */
+QCheckBox {
+    color: ${COLOR_TEXT_PRIMARY};
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    background-color: ${COLOR_WHITE};
+}
+
+QCheckBox::indicator:hover {
+    border-color: ${COLOR_BORDER_STRONG};
+    background-color: ${COLOR_PANEL_LEFT};
+}
+
+QCheckBox::indicator:checked {
+    background-color: ${COLOR_SUCCESS};
+    border-color: ${COLOR_SUCCESS};
+    image: none;
+}
+
+QCheckBox:disabled {
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+QCheckBox::indicator:disabled {
+    background-color: ${COLOR_PANEL_LEFT};
+    border-color: ${COLOR_BORDER};
+}
+
+/* -----------------------------------------------------------------------
+   QTabWidget — compositor com abas ("Trocar código" / "➕ Inserir bloco")
+   ----------------------------------------------------------------------- */
+QTabWidget::pane {
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    background-color: ${COLOR_WHITE};
+    top: -1px;
+}
+
+QTabBar::tab {
+    background-color: ${COLOR_PANEL_LEFT};
+    color: ${COLOR_TEXT_SECONDARY};
+    border: 1px solid ${COLOR_BORDER};
+    border-bottom: none;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    padding: 8px 16px;
+    font-family: ${FONT_SANS};
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QTabBar::tab:hover {
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+QTabBar::tab:selected {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_ACCENT};
+    border-bottom: 2px solid ${COLOR_ACCENT};
+}
+
+QTabBar::tab:disabled {
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+/* -----------------------------------------------------------------------
+   QDialog — rodapé fixo dos modais (Conferência / Publicação)
+   ----------------------------------------------------------------------- */
+QDialog QFrame[modalFooter="true"] {
+    background-color: ${COLOR_MODAL_FOOTER};
+    border-top: 1px solid ${COLOR_BORDER};
+}
+
+#ModalHead {
+    background-color: ${COLOR_HEAD};
+    color: ${COLOR_WHITE};
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 20px;
+}
+
+/* Faixa de resumo da Conferência */
+#ConfSum {
+    background-color: ${COLOR_SUCCESS_BG};
+    border: 1px solid ${COLOR_SUCCESS_BORDER};
+    border-radius: 6px;
+}
+
+#ConfSum[zero="true"] {
+    background-color: ${COLOR_WARNING_BG};
+    border: 1px solid ${COLOR_WARNING_BORDER};
+}
+
+#ConfSumN {
+    font-family: ${FONT_MONO};
+    font-size: 24px;
+    font-weight: 700;
+    color: ${COLOR_SUCCESS};
+}
+
+#ConfSum[zero="true"] #ConfSumN {
+    color: ${COLOR_WARNING};
+}
+
+#ConfSumT {
+    font-size: 14px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#ConfSumSub {
+    font-size: 12px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+#ConfWarn {
+    background-color: ${COLOR_WARNING_BG};
+    color: ${COLOR_WARNING};
+    border: 1px solid ${COLOR_WARNING_BORDER};
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#ConfCard {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 6px;
+}
+
+#ConfCard[zero="true"] {
+    background-color: ${COLOR_BG_SURFACE};
+}
+
+#ConfFormula {
+    font-family: ${FONT_MONO};
+    font-size: 15px;
+    font-weight: 600;
+    color: ${COLOR_INTERACTIVE};
+}
+
+#ConfTot {
+    font-size: 12px;
+    font-weight: 700;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+#CfName {
+    font-family: ${FONT_MONO};
+    font-size: 13px;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#CfN {
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_SUCCESS};
+}
+
+#CfNameZero,
+#CfNZero {
+    font-size: 12px;
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+#ConfTag {
+    background-color: ${COLOR_ACCENT_BG};
+    color: ${COLOR_ACCENT};
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#ConfExOld {
+    font-family: ${FONT_MONO};
+    font-size: 12px;
+    color: ${COLOR_DANGER};
+}
+
+#ConfExNew {
+    font-family: ${FONT_MONO};
+    font-size: 12px;
+    color: ${COLOR_SUCCESS};
+}
+
+#ConfExWhere {
+    font-size: 11px;
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+#BackupLine {
+    background-color: ${COLOR_BG_SURFACE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+}
+
+#BackupLineTxt {
+    font-size: 12px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+#ConfFacts {
+    font-size: 12px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+/* Botão de publicar (estados: orange / warn / ghost) */
+QPushButton#PubBtn {
+    border: none;
+    border-radius: 4px;
+    min-height: 44px;
+    padding: 0px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: ${COLOR_WHITE};
+    background-color: ${COLOR_CTA};
+}
+
+QPushButton#PubBtn[estado="orange"] {
+    background-color: ${COLOR_CTA};
+    color: ${COLOR_WHITE};
+}
+
+QPushButton#PubBtn[estado="orange"]:hover {
+    background-color: ${COLOR_ACCENT_HV};
+}
+
+QPushButton#PubBtn[estado="warn"] {
+    background-color: ${COLOR_WARNING};
+    color: ${COLOR_WHITE};
+}
+
+QPushButton#PubBtn[estado="ghost"] {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+/* Modal de Publicação */
+#PubStep {
+    font-size: 14px;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#PubMono {
+    font-family: ${FONT_MONO};
+    font-size: 12px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+#SavedIcon {
+    font-size: 40px;
+    color: ${COLOR_SUCCESS};
+    font-weight: 700;
+}
+
+#ErrIcon {
+    font-size: 40px;
+    color: ${COLOR_DANGER};
+}
+
+QProgressBar#PubProgress {
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 6px;
+    background-color: ${COLOR_SPINNER_TRACK};
+    min-height: 12px;
+    max-height: 12px;
+    text-align: center;
+}
+
+QProgressBar#PubProgress::chunk {
+    background-color: ${COLOR_CTA};
+    border-radius: 6px;
+}
+
+/* -----------------------------------------------------------------------
+   Tela Histórico
+   ----------------------------------------------------------------------- */
+#HistRow {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+}
+
+#HistWhen {
+    font-size: 13px;
+    font-weight: 700;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#HistFacts {
+    font-size: 12px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+#HistCfg {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* -----------------------------------------------------------------------
+   Tela Editor (faixa de arquivos + cabeçalho + toast)
+   ----------------------------------------------------------------------- */
+#EdStrip {
+    background-color: ${COLOR_PANEL_LEFT};
+    border-radius: 6px;
+}
+
+#StripRow {
+    background-color: ${COLOR_WHITE};
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+}
+
+#StripRow:hover {
+    border: 1px solid ${COLOR_BORDER_STRONG};
+}
+
+#StripRow[ativo="true"] {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    border-left: 3px solid ${COLOR_ACCENT};
+}
+
+#StripName {
+    font-family: ${FONT_MONO};
+    font-size: 13px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#StripDot {
+    background-color: ${COLOR_ACCENT};
+    border-radius: 4px;
+    min-width: 8px;
+    max-width: 8px;
+    min-height: 8px;
+    max-height: 8px;
+}
+
+#EdFileName {
+    font-family: ${FONT_MONO};
+    font-size: 15px;
+    font-weight: 700;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#EdNoBackup {
+    color: ${COLOR_WARNING};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#EdDirtyTag {
+    color: ${COLOR_ACCENT};
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QPushButton#EdUndo,
+QPushButton#EdRedo,
+QPushButton#EdSaveAs {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+    border: none;
+    border-radius: ${RADIUS_SM}px;
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 32px;
+    max-height: 32px;
+}
+
+QPushButton#EdUndo,
+QPushButton#EdRedo {
+    min-width: 32px;
+    max-width: 32px;
+    width: 32px;
+    padding: 0px;
+    font-size: 13px;
+}
+
+QPushButton#EdSaveAs {
+    padding: 0px 12px;
+}
+
+QPushButton#EdUndo:hover,
+QPushButton#EdRedo:hover,
+QPushButton#EdSaveAs:hover {
+    background-color: ${COLOR_BORDER};
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+QPushButton#EdUndo:disabled,
+QPushButton#EdRedo:disabled,
+QPushButton#EdSaveAs:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+QPushButton#EdSave {
+    background-color: ${COLOR_CTA};
+    color: ${COLOR_CTA_TEXT};
+    border: none;
+    border-radius: ${RADIUS_SM}px;
+    padding: 0px 16px;
+    min-height: 32px;
+    max-height: 32px;
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton#EdSave:hover {
+    background-color: ${COLOR_ACCENT_HV};
+}
+
+QPushButton#EdSave:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+QPushButton#EdToastBtn {
+    background-color: transparent;
+    color: ${COLOR_CTA_TEXT};
+    border: 1px solid ${COLOR_CTA_TEXT_SOFT};
+    border-radius: 4px;
+    min-height: 28px;
+    padding: 0px 12px;
+    font-weight: 700;
+}
+
+#EdToast {
+    background-color: ${COLOR_HEAD};
+    border-radius: 6px;
+}
+
+#EdToastMsg {
+    color: ${COLOR_WHITE};
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Banner: arquivo alterado fora do FlowNC */
+#ExtChangeBanner {
+    background-color: ${COLOR_WARNING_BG};
+    border: 1px solid ${COLOR_WARNING_BORDER};
+    border-radius: 4px;
+}
+
+#ExtChangeMsg {
+    color: ${COLOR_WARNING};
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#ExtChangeBtn {
+    background-color: ${COLOR_WARNING};
+    color: ${COLOR_WHITE};
+    border: none;
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-weight: 700;
+}
+
+#StepBar {
+    background-color: ${COLOR_ACCENT_BG};
+    border: 1px solid ${COLOR_ACCENT_BORDER};
+    border-radius: 4px;
+}
+
+#EdGroup {
+    color: ${COLOR_TEXT_SECONDARY};
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#EdSep {
+    background-color: ${COLOR_BORDER};
+}
+
+QPushButton#EdInsertBtn {
+    background-color: ${COLOR_ACCENT_BG};
+    color: ${COLOR_ACCENT};
+    border: 1px solid ${COLOR_ACCENT_BORDER};
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-weight: 600;
+}
+
+QPushButton#EdInsertBtn:hover {
+    background-color: ${COLOR_ACCENT};
+    color: ${COLOR_WHITE};
+}
+
+/* -----------------------------------------------------------------------
+   Tela Códigos (biblioteca)
+   ----------------------------------------------------------------------- */
+#LibRow {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+}
+
+#LibCode {
+    font-family: ${FONT_MONO};
+    font-size: 14px;
+    font-weight: 700;
+    color: ${COLOR_INTERACTIVE};
+}
+
+#LibDesc {
+    font-size: 13px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+#LibBlk {
+    background-color: ${COLOR_ACCENT_BG};
+    color: ${COLOR_ACCENT};
+    border: 1px solid ${COLOR_ACCENT_BORDER};
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* -----------------------------------------------------------------------
+   Rail — barra lateral escura com os 4 botões-lugar (RailWidget)
+   ----------------------------------------------------------------------- */
+#Rail {
+    background-color: ${COLOR_RAIL};
+    border-right: 1px solid ${COLOR_HEAD_BORDER};
+}
+
+#RailLogo {
+    background-color: transparent;
+    border: none;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px;
+    max-height: 40px;
+}
+
+QToolButton#RailItem {
+    background-color: transparent;
+    color: ${COLOR_RAIL_TEXT};
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 4px;
+    padding: 12px 4px;
+    min-height: 44px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+QToolButton#RailItem:hover {
+    background-color: ${COLOR_SLATE_2};
+    color: ${COLOR_WHITE};
+}
+
+QToolButton#RailItem[active="true"] {
+    background-color: ${COLOR_SLATE_2};
+    color: ${COLOR_WHITE};
+    border-left: 3px solid ${COLOR_ACCENT};
+}
+
+#RailDot {
+    background-color: ${COLOR_ACCENT};
+    border-radius: 4px;
+}
+
+#RailFoot {
+    color: ${COLOR_RAIL_FOOT};
+    font-size: 10px;
+}
+
+/* -----------------------------------------------------------------------
+   TopBar — topo global (marca + seletor de receita + chip de backup)
+   ----------------------------------------------------------------------- */
+#TopBar {
+    background-color: ${COLOR_TOP};
+    border-bottom: 1px solid ${COLOR_HEAD_BORDER};
+}
+
+#TopBrandName {
+    color: ${COLOR_WHITE};
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#TopBrandSub {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 10px;
+    font-weight: 700;
+}
+
+QComboBox#CfgSelect {
+    background-color: ${COLOR_SLATE_2};
+    color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_TOP_BORDER_SOFT};
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QComboBox#CfgSelect:hover {
+    border-color: ${COLOR_RAIL_TEXT};
+}
+
+QComboBox#CfgSelect::drop-down {
+    border-left: 1px solid ${COLOR_TOP_BORDER_SOFT};
+}
+
+QPushButton#ChipBackup {
+    background-color: transparent;
+    color: ${COLOR_TOP_BTN_TEXT};
+    border: 1px solid ${COLOR_TOP_BORDER_SOFT};
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#ChipBackup:hover {
+    background-color: ${COLOR_SLATE_2};
+    color: ${COLOR_WHITE};
+}
+
+/* -----------------------------------------------------------------------
+   Tela Lote · painel Programas (program_list_v4)
+   ----------------------------------------------------------------------- */
+#ProgramListV4 {
+    background-color: ${COLOR_PANEL_LEFT};
+    border-radius: 6px;
+}
+
+#LotePanelRight {
+    background-color: ${COLOR_PANEL_RIGHT};
+    border-radius: 6px;
+}
+
+#ProgramListV4[dragover="true"] {
+    border: 1px dashed ${COLOR_INTERACTIVE};
+}
+
+#PTitle {
+    color: ${COLOR_TEXT_SECONDARY};
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#ProgChip {
+    color: ${COLOR_TEXT_SECONDARY};
+    background-color: ${COLOR_BG_RAIL};
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#GhostBtnV4 {
+    background-color: ${COLOR_BG_RAIL};
+    color: ${COLOR_TEXT_SECONDARY};
+    border: none;
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#GhostBtnV4:hover {
+    background-color: ${COLOR_GHOST_HOVER};
+}
+
+QPushButton#GhostBtnV4:disabled {
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+/* "+ Adicionar programa" — exceção pontual: azul da marca (ver theme.py). */
+QPushButton#AddProgBtn {
+    background-color: ${COLOR_BRAND_ACTION};
+    color: ${COLOR_WHITE};
+    border: none;
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#AddProgBtn:hover {
+    background-color: ${COLOR_BRAND_ACTION_HV};
+}
+
+#FilesHead {
+    border-bottom: 1px solid ${COLOR_BORDER};
+}
+
+#FilesHead QLabel {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#FileRow {
+    background-color: ${COLOR_WHITE};
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+}
+
+#FileRow:hover {
+    border: 1px solid ${COLOR_BORDER_STRONG};
+}
+
+#FileRow[marcado="true"] {
+    background-color: ${COLOR_SUCCESS_BG};
+    border-left: 3px solid ${COLOR_SUCCESS};
+}
+
+#Chk {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: 2px;
+    color: ${COLOR_WHITE};
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#Chk[marcado="true"] {
+    background-color: ${COLOR_SUCCESS};
+    border: 1px solid ${COLOR_SUCCESS};
+    color: ${COLOR_WHITE};
+}
+
+#FName {
+    font-family: ${FONT_MONO};
+    font-size: 14px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#FCol {
+    color: ${COLOR_TEXT_SECONDARY};
+    font-size: 12px;
+}
+
+QPushButton#RowEditBtn {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+    border: none;
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#RowEditBtn:hover {
+    background-color: ${COLOR_INTERACTIVE};
+    color: ${COLOR_WHITE};
+}
+
+QPushButton#RowFileX {
+    padding: 0px;
+    font-size: 16px;
+    background-color: ${COLOR_BG_RAIL};
+    color: ${COLOR_DANGER};
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+QPushButton#RowFileX:hover {
+    background-color: ${COLOR_DANGER_BG};
+}
+
+#EmptyState {
+    border: 1px dashed ${COLOR_BORDER_STRONG};
+    border-radius: 4px;
+}
+
+#EmptyIcon {
+    font-size: 32px;
+}
+
+#EmptyT1 {
+    color: ${COLOR_TEXT_PRIMARY};
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#EmptyT2 {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 12px;
+}
+
+QPushButton#EmptyCTA, QPushButton#AddProgCTA {
+    background-color: ${COLOR_INTERACTIVE};
+    color: ${COLOR_WHITE};
+    border: none;
+    border-radius: 4px;
+    min-height: 44px;
+    padding: 0px 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton#EmptyCTA:hover {
+    background-color: ${COLOR_INTERACTIVE_HV};
+}
+
+/* CTA do estado vazio da lista de programas — azul da marca (exceção pontual). */
+QPushButton#AddProgCTA {
+    background-color: ${COLOR_BRAND_ACTION};
+}
+
+QPushButton#AddProgCTA:hover {
+    background-color: ${COLOR_BRAND_ACTION_HV};
+}
+
+/* -----------------------------------------------------------------------
+   Tela Lote · Compositor com abas (compositor_v4)
+   ----------------------------------------------------------------------- */
+#LabelCaps {
+    color: ${COLOR_TEXT_SECONDARY};
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Dropdown pesquisável da biblioteca (LibDropdown) */
+QPushButton#LibDropBtn {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    padding: 0px;
+    text-align: left;
+}
+
+QPushButton#LibDropBtn:hover {
+    border-color: ${COLOR_BORDER_STRONG};
+}
+
+#LibDropCode {
+    font-family: ${FONT_MONO};
+    font-size: 16px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+#LibDropCode[empty="true"] {
+    font-family: ${FONT_SANS};
+    font-size: 14px;
+    font-weight: 400;
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+#LibDropCode[remove="true"] {
+    font-family: ${FONT_SANS};
+    font-size: 14px;
+    font-weight: 600;
+    color: ${COLOR_DANGER};
+}
+
+#LibDropCaret {
+    color: ${COLOR_TEXT_SECONDARY};
+    font-size: 12px;
+}
+
+#LibPop {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: 6px;
+}
+
+QLineEdit#LibSearch {
+    min-height: 32px;
+    font-size: 13px;
+}
+
+#LibHint {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px;
+}
+
+QPushButton#LibItem {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 8px;
+    min-height: 24px;
+    text-align: left;
+    font-family: ${FONT_MONO};
+    font-size: 14px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
+QPushButton#LibItem:hover {
+    background-color: ${COLOR_INTERACTIVE_BG};
+}
+
+QPushButton#LibItem[remove="true"] {
+    font-family: ${FONT_SANS};
+    font-weight: 600;
+    color: ${COLOR_DANGER};
+}
+
+QPushButton#LibItem[remove="true"]:hover {
+    background-color: ${COLOR_DANGER_BG};
+}
+
+/* Botão único "+ Adicionar ao lote" */
+QPushButton#CompAddBtn {
+    background-color: ${COLOR_INTERACTIVE};
+    color: ${COLOR_WHITE};
+    border: none;
+    border-radius: 4px;
+    min-height: 44px;
+    padding: 0px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#CompAddBtn:hover {
+    background-color: ${COLOR_INTERACTIVE_HV};
+}
+
+QPushButton#CompAddBtn:disabled {
+    background-color: ${COLOR_DISABLED_BG};
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+/* Aba "➕ Inserir bloco" */
+QPlainTextEdit#InsText {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: 4px;
+    padding: 8px;
+    font-family: ${FONT_MONO};
+    font-size: 12px;
+}
+
+/* Editor principal por arquivo — fundo claro explícito (a regra global
+   QWidget{color} tornaria o QPlainTextEdit transparente → texto some no fundo). */
+QPlainTextEdit#CodeEditor {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    border: none;
+    selection-background-color: ${COLOR_OCCURRENCE_CURRENT};
+    selection-color: ${COLOR_TEXT_PRIMARY};
+}
+
+QPlainTextEdit#InsText:focus {
+    border-color: ${COLOR_ACCENT};
+}
+
+QRadioButton {
+    color: ${COLOR_TEXT_PRIMARY};
+    font-size: 13px;
+    spacing: 8px;
+}
+
+QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: 8px;
+    background-color: ${COLOR_WHITE};
+}
+
+QRadioButton::indicator:checked {
+    background-color: ${COLOR_INTERACTIVE};
+    border: 2px solid ${COLOR_WHITE};
+}
+
+QSpinBox#InsLineNum {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    min-height: 28px;
+    min-width: 64px;
+    padding: 0px 8px;
+    font-size: 13px;
+}
+
+#InsWarnLine {
+    color: ${COLOR_WARNING};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#InsChip {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_INTERACTIVE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    min-height: 32px;
+    padding: 0px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#InsChip:hover {
+    background-color: ${COLOR_INTERACTIVE_BG};
+}
+
+#InsChipEmpty {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 12px;
+}
+
+#PreviewBox {
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+    background-color: ${COLOR_WHITE};
+}
+
+#PvHead {
+    color: ${COLOR_TEXT_TERTIARY};
+    background-color: ${COLOR_PANEL_LEFT};
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+#InsPreview {
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_PRIMARY};
+    font-family: ${FONT_MONO};
+    font-size: 12px;
+    padding: 12px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* -----------------------------------------------------------------------
+   Tela Lote · Lote de edições (cartões + chip + CTA)
+   ----------------------------------------------------------------------- */
+#LoteChip {
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#LoteChip[estado="mut"] {
+    color: ${COLOR_TEXT_SECONDARY};
+    background-color: ${COLOR_BG_RAIL};
+}
+
+#LoteChip[estado="ok"] {
+    color: ${COLOR_SUCCESS};
+    background-color: ${COLOR_SUCCESS_BG};
+}
+
+#LoteChip[estado="warn"] {
+    color: ${COLOR_WARNING};
+    background-color: ${COLOR_WARNING_BG};
+}
+
+#RCard {
+    background-color: ${COLOR_WHITE};
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+}
+
+#RCard[warn="true"] {
+    background-color: ${COLOR_WARNING_BG};
+    border-left: 3px solid ${COLOR_WARNING};
+}
+
+#RCard[flash="true"] {
+    background-color: ${COLOR_ACCENT_BG};
+    border-left: 3px solid ${COLOR_ACCENT};
+}
+
+#RIdx {
+    font-family: ${FONT_MONO};
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+#RFormula {
+    font-family: ${FONT_MONO};
+    font-size: 16px;
+    font-weight: 600;
+    color: ${COLOR_INTERACTIVE};
+}
+
+QPushButton#RcAct,
+QPushButton#RcActDel {
+    padding: 0px;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    color: ${COLOR_TEXT_SECONDARY};
+}
+
+QPushButton#RcAct:hover {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+}
+
+QPushButton#RcActDel {
+    color: ${COLOR_DANGER};
+    font-size: 16px;
+    font-weight: 700;
+}
+
+QPushButton#RcActDel:hover {
+    background-color: ${COLOR_DANGER_BG};
+}
+
+#RcConflict {
+    color: ${COLOR_WARNING};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Seta entre os dropdowns inline de troca (origem → destino) */
+#RArrow {
+    font-family: ${FONT_MONO};
+    font-size: 15px;
+    font-weight: 700;
+    color: ${COLOR_TEXT_TERTIARY};
+}
+
+/* Controle "N programas ▾" na ponta direita do cartão */
+QPushButton#RcProg {
+    padding: 4px 10px;
+    background-color: ${COLOR_INTERACTIVE_BG};
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_INTERACTIVE};
+}
+
+QPushButton#RcProg:hover {
+    background-color: ${COLOR_ACCENT_BG};
+}
+
+QPushButton#RcProg[warn="true"] {
+    background-color: ${COLOR_WARNING_BG};
+    color: ${COLOR_WARNING};
+}
+
+/* Acordeão de programas dentro do cartão (largura total, embutido) */
+#RcProgExpand {
+    background-color: ${COLOR_BG_SURFACE};
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: 4px;
+}
+
+#RcProgEmpty {
+    color: ${COLOR_TEXT_TERTIARY};
+    font-size: 12px;
+    padding: 2px 4px;
+}
+
+/* Lista de programas da edição (linha por programa + ✕/desfazer) */
+#ProgPopName {
+    font-family: ${FONT_MONO};
+    font-size: 13px;
+    color: ${COLOR_INTERACTIVE};
+    padding: 2px 4px;
+}
+
+QPushButton#ProgPopX {
+    padding: 0px 8px;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_DANGER};
+}
+
+QPushButton#ProgPopX:hover {
+    background-color: ${COLOR_DANGER_BG};
+}
+
+#LoteFacts {
+    color: ${COLOR_TEXT_SECONDARY};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Menu de "Abrir configuração" (e menus em geral) — legível na paleta v4.
+   Sem isto o QMenu herda fundo escuro e os nomes ficam invisíveis. */
+QMenu {
+    background-color: ${COLOR_WHITE};
+    border: 1px solid ${COLOR_BORDER_STRONG};
+    border-radius: 6px;
+    padding: 4px;
+}
+
+QMenu::item {
+    background-color: transparent;
+    color: ${COLOR_TEXT_PRIMARY};
+    padding: 6px 24px 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+QMenu::item:selected {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: ${COLOR_BORDER};
+    margin: 4px 8px;
+}
+
+/* CTA "Conferir lote →" (laranja, 2 linhas) — QFrame clicável */
+#CtaConf {
+    background-color: ${COLOR_CTA};
+    border: none;
+    border-radius: 6px;
+}
+
+#CtaConf:hover {
+    background-color: ${COLOR_ACCENT_HV};
+}
+
+#CtaConf:disabled {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+}
+
+#CtaConf[off="true"] {
+    background-color: ${COLOR_BTN_DISABLED_BG};
+}
+
+#CtaBig {
+    color: ${COLOR_CTA_TEXT};
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#CtaSmall {
+    color: ${COLOR_CTA_TEXT_SOFT};
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#CtaBig[off="true"],
+#CtaSmall[off="true"] {
+    color: ${COLOR_BTN_DISABLED_TEXT};
+}
+
+/* ====== BOTÃO DE AÇÃO PADRÃO (ícone + texto) ====== */
+QPushButton#ActBtn {
+    padding: 0px 12px;
+    height: ${H_GHOST}px;
+    border: 1px solid ${COLOR_BORDER};
+    border-radius: ${RADIUS_SM}px;
+    background-color: ${COLOR_WHITE};
+    color: ${COLOR_TEXT_SECONDARY};
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#ActBtn:hover {
+    background-color: ${COLOR_INTERACTIVE_BG};
+    color: ${COLOR_INTERACTIVE};
+}
+
+QPushButton#ActBtn[kind="del"] {
+    color: ${COLOR_DANGER};
+}
+
+QPushButton#ActBtn[kind="del"]:hover {
+    background-color: ${COLOR_DANGER_BG};
+    color: ${COLOR_DANGER};
+}
+
+/* ====== DESTAQUES DO CARTÃO EM EDIÇÃO ====== */
+#RCard[editing="true"] {
+    border: 1px solid ${COLOR_ACCENT};
+}
+
+QLabel#RcEditing {
+    font-family: ${FONT_SANS};
+    font-size: 11px;
+    font-weight: 600;
+    color: ${COLOR_ACCENT};
+    background-color: ${COLOR_ACCENT_BG};
+    border-radius: 9px;
+    padding: 2px 8px;
+}
+
+/* ====== BANNER DE EDIÇÃO EM CURSO ====== */
+QWidget#CompEditBanner {
+    background-color: ${COLOR_ACCENT_BG};
+    border: 1px solid ${COLOR_ACCENT};
+    border-radius: ${RADIUS_SM}px;
+}
+
+QLabel#CebTxt {
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+    color: ${COLOR_TEXT_PRIMARY};
+}
+
