@@ -17,14 +17,31 @@ _COL_MOD = 116
 _COL_SIZE = 84
 
 
-def _make_chip(op: str, rotulo: str, conflito: bool) -> QLabel:
-    """Cria um chip de edição (cor por operação; âmbar + ⚠ se conflito)."""
-    texto = f"⚠ {rotulo}" if conflito else rotulo
-    chip = QLabel(texto)
-    chip.setObjectName("Chip")
-    chip.setProperty("op", "warn" if conflito else op)
-    chip.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
-    return chip
+class ClickableChip(QLabel):
+    """QLabel interativo que atua como chip clicável para edições de lote."""
+    clicked = Signal(int)  # emite o ed_idx
+
+    def __init__(
+        self,
+        op: str,
+        rotulo: str,
+        conflito: bool,
+        ed_idx: int,
+        parent: QWidget | None = None,
+    ) -> None:
+        texto = f"⚠ {rotulo}" if conflito else rotulo
+        super().__init__(texto, parent)
+        self.setObjectName("Chip")
+        self.setProperty("op", "warn" if conflito else op)
+        self.ed_idx = ed_idx
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.clicked.emit(self.ed_idx)
+            event.accept()
+            return
+        super().mousePressEvent(event)
 
 
 def _repolish(w: QWidget) -> None:
@@ -58,6 +75,7 @@ class FileRow(QFrame):
 
     toggled = Signal()
     action_triggered = Signal()
+    chip_clicked = Signal(int)  # ed_idx
 
     def __init__(
         self,
@@ -107,8 +125,6 @@ class FileRow(QFrame):
         # Chips de edições anexadas (se visíveis)
         if self._chips_visible:
             self._chips_host = QWidget()
-            self._chips_host.setAttribute(
-                Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
             self._chips_lay = QHBoxLayout(self._chips_host)
             self._chips_lay.setContentsMargins(0, 0, 0, 0)
             self._chips_lay.setSpacing(6)
@@ -148,7 +164,7 @@ class FileRow(QFrame):
             self._btn_action.clicked.connect(self.action_triggered.emit)
             lay.addWidget(self._btn_action)
 
-    def set_chips(self, chips: list[tuple[str, str, bool]]) -> None:
+    def set_chips(self, chips: list[tuple[str, str, bool, int]]) -> None:
         """Renderiza os chips de edição da linha."""
         if not self._chips_visible:
             return
@@ -169,19 +185,21 @@ class FileRow(QFrame):
 
         warn = [c for c in chips if c[2]]
         normal = [c for c in chips if not c[2]]
-        visiveis: list[tuple[str, str, bool]] = list(warn)
-        ocultos: list[tuple[str, str, bool]] = []
+        visiveis: list[tuple[str, str, bool, int]] = list(warn)
+        ocultos: list[tuple[str, str, bool, int]] = []
         for c in normal:
             (visiveis if len(visiveis) < 2 else ocultos).append(c)
 
-        for op, rotulo, conflito in visiveis:
-            self._chips_lay.addWidget(_make_chip(op, rotulo, conflito))
+        for op, rotulo, conflito, ed_idx in visiveis:
+            chip = ClickableChip(op, rotulo, conflito, ed_idx)
+            chip.clicked.connect(self.chip_clicked.emit)
+            self._chips_lay.addWidget(chip)
         if ocultos:
-            mais = QLabel(f"+{len(ocultos)}")
+            mais = ClickableChip("more", f"+{len(ocultos)}", False, ocultos[0][3])
             mais.setObjectName("ChipMore")
             mais.setToolTip(
-                "  ·  ".join(f"{r}" for _, r, _ in ocultos))
-            mais.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+                "  ·  ".join(f"{r}" for _, r, _, _ in ocultos))
+            mais.clicked.connect(self.chip_clicked.emit)
             self._chips_lay.addWidget(mais)
 
     def set_cols_visible(self, on: bool) -> None:

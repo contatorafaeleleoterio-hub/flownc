@@ -1,0 +1,512 @@
+"""Bridge Python/JavaScript da Web UI experimental.
+
+A bridge recebe intencoes da Web UI (cliques, selecoes) e devolve estado JSON
+versionado. Regra critica permanece em Python/backend; o JavaScript so renderiza
+estado e coleta interacoes (Gate 3 do plano HTML-como-UI-real).
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import replace
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from PySide6.QtCore import QObject, Signal, Slot
+from PySide6.QtWidgets import QFileDialog
+
+from core.file_handler import read_file
+from core.inplace_save import salvar_no_lugar
+from core.matcher import find_spans
+from core.models import Mode
+from core.rename_file import renomear_em_duas_fases
+from ui.components.compositor_v4 import Edicao
+from ui.lote_scan import aplicar_edicoes_no_programa, no_escopo, scan_lote, track_renomeacoes
+
+# Extensoes reconhecidas como programas CNC (espelha program_list_v4._CNC_EXTS).
+_CNC_SUFFIXES = {
+    ".nc", ".txt", ".iso", ".ptp", ".min", ".mpf", ".cnc", ".prg", ".eia",
+    ".tap", ".gcode", ".ngc", ".spf", ".h", ".pgm", ".din", ".dnc",
+}
+
+
+def initial_web_state() -> dict[str, Any]:
+    """Estado minimo versionado que a Web UI entende."""
+    return {
+        "version": 1,
+        "screen": "lote",
+        "folder": "",
+        "programs": [],
+        "edits": [],
+        "selectedProgramIds": [],
+        "summary": {
+            "programsWithEdits": 0,
+            "plannedEdits": 0,
+            "warnings": 0,
+        },
+        "modal": None,
+    }
+
+
+def _fmt_mod(ts: float) -> str:
+    """Formata mtime como 'dd/mm HH:MM' (igual ao contrato demo)."""
+    return datetime.fromtimestamp(ts).strftime("%d/%m %H:%M")
+
+
+def _fmt_size(num_bytes: int) -> str:
+    """Formata tamanho em KB com virgula decimal (igual ao contrato demo)."""
+    kb = num_bytes / 1024
+    if kb < 0.1 and num_bytes > 0:
+        return "0,1 KB"
+    return f"{kb:.1f} KB".replace(".", ",")
+
+
+def _program_from_path(path: Path) -> dict[str, Any]:
+    """Monta o dict de programa esperado pela Web UI a partir de um arquivo."""
+    try:
+        stat = path.stat()
+        mod = _fmt_mod(stat.st_mtime)
+        size = _fmt_size(stat.st_size)
+    except OSError:
+        mod = "—"
+        size = "—"
+    return {
+        "id": path.name,
+        "name": path.name,
+        "path": str(path.parent) + "\\",
+        "mod": mod,
+        "size": size,
+        "chips": [],
+    }
+
+
+class FlowNCBridge(QObject):
+    """Objeto exposto ao JavaScript via QtWebChannel.
+
+    A bridge recebe intencoes da Web UI. Regras criticas devem permanecer em
+    Python/backend; JavaScript so renderiza estado e coleta interacoes.
+    """
+
+    stateChanged = Signal(str)
+
+    def __init__(self, state: dict[str, Any] | None = None) -> None:
+        super().__init__()
+        self._state = state or initial_web_state()
+        # Caminhos reais por id (id == basename), fonte de verdade dos arquivos.
+        self._paths: dict[str, Path] = {}
+        # Edicoes do lote: (id, Edicao). Edicao e o mesmo dominio testado do app.
+        self._edits: list[tuple[str, Edicao]] = []
+        self._edit_seq = 0
+
+    # ----- estado -----
+    @Slot(result=str)
+    def getState(self) -> str:
+        return json.dumps(self._state, ensure_ascii=False)
+
+    @Slot(result=str)
+    def ping(self) -> str:
+        return self._ok({"message": "FlowNCBridge ativo"})
+
+    def set_state(self, state: dict[str, Any]) -> None:
+        self._state = state
+        self.stateChanged.emit(self.getState())
+
+    # ----- carregamento de arquivos -----
+    @Slot(result=str)
+    def pickFolder(self) -> str:
+        """Abre o seletor de pasta nativo e carrega os programas CNC dela."""
+        folder = QFileDialog.getExistingDirectory(None, "Escolher pasta de programas")
+        if not folder:
+            return self.getState()
+        base = Path(folder)
+        paths = sorted(
+            p for p in base.iterdir()
+            if p.is_file() and p.suffix.lower() in _CNC_SUFFIXES
+        )
+        self._paths = {p.name: p for p in paths}
+        self._state["folder"] = str(base) + "\\"
+        self._state["programs"] = [_program_from_path(p) for p in paths]
+        self._state["selectedProgramIds"] = []
+        self._recompute_summary()
+        return self.getState()
+
+    @Slot(result=str)
+    def addPrograms(self) -> str:
+        """Abre o seletor de arquivos e adiciona programas reais ao estado."""
+        filter_str = "Programas CNC (" + " ".join(
+            f"*{s}" for s in sorted(_CNC_SUFFIXES)
+        ) + ");;Todos os arquivos (*.*)"
+        files, _ = QFileDialog.getOpenFileNames(
+            None, "Adicionar programas", "", filter_str
+        )
+        if not files:
+            return self.getState()
+        existing = {p["id"] for p in self._state["programs"]}
+        for f in files:
+            path = Path(f)
+            if path.name in existing:
+                continue
+            self._paths[path.name] = path
+            self._state["programs"].append(_program_from_path(path))
+            existing.add(path.name)
+        if not self._state["folder"] and self._state["programs"]:
+            self._state["folder"] = str(Path(files[0]).parent) + "\\"
+        self._recompute_summary()
+        return self.getState()
+
+    @Slot(str, bool, result=str)
+    def selectProgram(self, program_id: str, selected: bool) -> str:
+        """Marca/desmarca um programa, atualizando selecao e contadores."""
+        sel = list(self._state.get("selectedProgramIds", []))
+        if selected and program_id not in sel:
+            sel.append(program_id)
+        elif not selected and program_id in sel:
+            sel.remove(program_id)
+        self._state["selectedProgramIds"] = sel
+        self._recompute_summary()
+        return self.getState()
+
+    @Slot(str, result=str)
+    def removeProgram(self, program_id: str) -> str:
+        """Remove um programa da area de trabalho (nao mexe no disco)."""
+        self._state["programs"] = [
+            p for p in self._state["programs"] if p["id"] != program_id
+        ]
+        self._state["selectedProgramIds"] = [
+            i for i in self._state.get("selectedProgramIds", []) if i != program_id
+        ]
+        self._paths.pop(program_id, None)
+        self._recompute_summary()
+        return self.getState()
+
+    # ----- edicoes do lote -----
+    @Slot(str, result=str)
+    def createEdit(self, payload_json: str) -> str:
+        """Cria uma edicao a partir do payload da Web UI e liga aos programas.
+
+        Payload esperado: {"type":"sub|ins|ren|rem", ...campos, "targets":[ids]}.
+        Validacao e dominio ficam no Python (Edicao); o JS so coleta intencao.
+        """
+        try:
+            payload = json.loads(payload_json)
+        except (TypeError, ValueError):
+            return self._err("Payload de edicao invalido")
+        targets = payload.get("targets") or list(self._state.get("selectedProgramIds", []))
+        prog_paths = tuple(str(self._paths[i]) for i in targets if i in self._paths)
+        tipo = payload.get("type")
+        try:
+            ed = self._build_edicao(tipo, payload, prog_paths)
+        except ValueError as exc:
+            return self._err(str(exc))
+        self._edit_seq += 1
+        self._edits.append((f"e{self._edit_seq}", ed))
+        self._rebuild_derived()
+        return self.getState()
+
+    @Slot(str, result=str)
+    def removeEdit(self, edit_id: str) -> str:
+        """Remove uma edicao do lote pelo id (todos os programas)."""
+        self._edits = [(i, e) for (i, e) in self._edits if i != edit_id]
+        self._rebuild_derived()
+        return self.getState()
+
+    @Slot(str, str, result=str)
+    def removeProgramEdit(self, program_id: str, edit_id: str) -> str:
+        """Remove a edicao de UM programa (semantica do chip na linha).
+
+        Se o programa era o unico no escopo da edicao, a edicao inteira sai.
+        """
+        novo: list[tuple[str, Edicao]] = []
+        for eid, ed in self._edits:
+            if eid == edit_id and ed.programas:
+                restante = tuple(p for p in ed.programas if Path(p).name != program_id)
+                if not restante:
+                    continue  # escopo esvaziou: descarta a edicao
+                ed = replace(ed, programas=restante)
+            novo.append((eid, ed))
+        self._edits = novo
+        self._rebuild_derived()
+        return self.getState()
+
+    def _build_edicao(self, tipo: str, p: dict[str, Any], paths: tuple[str, ...]) -> Edicao:
+        if tipo == "sub":
+            origem = (p.get("from") or "").strip()
+            destino = (p.get("to") or "").strip()
+            if not origem or not destino:
+                raise ValueError("Preencha o codigo de origem e o de destino")
+            return Edicao(tipo="swap", origem=origem, destino=destino, programas=paths)
+        if tipo == "rem":
+            origem = (p.get("code") or "").strip()
+            if not origem:
+                raise ValueError("Preencha o codigo a remover")
+            return Edicao(tipo="swap", origem=origem, destino="", remover=True, programas=paths)
+        if tipo == "ins":
+            bloco = (p.get("block") or "").strip()
+            if not bloco:
+                raise ValueError("Preencha o bloco a inserir")
+            pos = p.get("pos") or "start"
+            return Edicao(tipo="ins", texto=bloco, modo="line", linha=0 if pos == "start" else 10**9, programas=paths)
+        if tipo == "ren":
+            prefix = (p.get("prefix") or "").strip()
+            if not prefix:
+                raise ValueError("Preencha o prefixo do novo nome")
+            num = int(p.get("num") or 1)
+            novo = f"{prefix}{str(num).zfill(3)}"
+            return Edicao(tipo="rename", novo_nome=novo, programas=paths[:1])
+        raise ValueError(f"Tipo de edicao desconhecido: {tipo!r}")
+
+    # ----- editor por arquivo -----
+    @Slot(str, result=str)
+    def openEditor(self, program_id: str) -> str:
+        """Le o conteudo real do programa para o editor lateral."""
+        path = self._paths.get(program_id)
+        if path is None:
+            return self._err("Programa nao encontrado")
+        try:
+            texto, _info = read_file(path)
+        except Exception as exc:  # noqa: BLE001 — nunca silenciar falha de leitura
+            return self._err(f"Nao foi possivel ler {path.name}: {exc}")
+        editor_text = texto.replace("\r\n", "\n").replace("\r", "\n")
+        return self._ok({"programId": program_id, "content": editor_text})
+
+    @Slot(str, str, result=str)
+    def saveEditor(self, program_id: str, content: str) -> str:
+        """Grava o conteudo do editor pelo fluxo in-place existente (atomico+SHA)."""
+        path = self._paths.get(program_id)
+        if path is None:
+            return self._err("Programa nao encontrado")
+        try:
+            _texto, info = read_file(path)
+        except Exception as exc:  # noqa: BLE001
+            return self._err(f"Nao foi possivel ler {path.name}: {exc}")
+        out = content if info.eol == "\n" else content.replace("\n", info.eol)
+        res = salvar_no_lugar(path, out, info)
+        if not res.ok:
+            return self._err(f"{path.name}: {res.mensagem}")
+        return self._ok({"programId": program_id, "saved": True})
+
+    # ----- conferir / publicar -----
+    @Slot(result=str)
+    def runCheck(self, _payload_json: str = "") -> str:
+        """Conferencia: mesma cadeia logica da publicacao, sem gravar nada."""
+        scan = self._scan_lote()
+        modal = {
+            "kind": "conferir",
+            "programasAfetados": scan.programas_afetados(),
+            "totalTrocas": scan.total_trocas,
+            "totalRenomeacoes": scan.total_renomeacoes,
+            "programasComBloco": scan.programas_com_bloco,
+            "conflitoRename": scan.tem_conflito_rename,
+            "semEfeito": [
+                f"{e.tipo}:{e.origem or e.texto or e.novo_nome}" for e in scan.sem_efeito()
+            ],
+        }
+        self._state["modal"] = modal
+        return self.getState()
+
+    @Slot(result=str)
+    def publish(self) -> str:
+        """Publica de verdade: gravacao in-place atomica + renomeacao em 2 fases."""
+        erros: list[str] = []
+        gravados = 0
+        edicoes = [e for (_i, e) in self._edits]
+        for program_id, path in list(self._paths.items()):
+            if not any(p["id"] == program_id for p in self._state["programs"]):
+                continue
+            try:
+                texto, info = read_file(path)
+            except Exception as exc:  # noqa: BLE001
+                erros.append(f"{path.name}: nao foi possivel ler ({exc})")
+                continue
+            editor_text = texto.replace("\r\n", "\n").replace("\r", "\n")
+            final, _ns, _ni = aplicar_edicoes_no_programa(editor_text, edicoes, path.name)
+            if final == editor_text:
+                continue
+            out = final if info.eol == "\n" else final.replace("\n", info.eol)
+            res = salvar_no_lugar(path, out, info)
+            if res.ok:
+                gravados += 1
+            else:
+                erros.append(f"{path.name}: {res.mensagem}")
+        renomeados = self._aplicar_renomeacoes(edicoes, erros)
+        self._state["modal"] = {
+            "kind": "resultado",
+            "gravados": gravados,
+            "renomeados": renomeados,
+            "erros": erros,
+            "ok": not erros,
+        }
+        # Apos publicar, recarrega metadados (mtime/size mudaram no disco).
+        for p in self._state["programs"]:
+            real = self._paths.get(p["id"])
+            if real is not None and real.exists():
+                fresh = _program_from_path(real)
+                p["mod"], p["size"] = fresh["mod"], fresh["size"]
+        return self.getState()
+
+    @Slot(str, result=str)
+    def runVerify(self, codes_json: str = "") -> str:
+        """Verificador em Lote: presenca real de cada codigo por programa.
+
+        `codes_json` = lista de codigos a verificar. Vazio -> deriva dos codigos
+        das edicoes atuais; sem edicoes, usa um conjunto padrao comum.
+        """
+        codes: list[str] = []
+        try:
+            parsed = json.loads(codes_json) if codes_json else []
+            codes = [str(c).strip() for c in parsed if str(c).strip()]
+        except (TypeError, ValueError):
+            codes = []
+        if not codes:
+            codes = self._codes_das_edicoes() or ["G54", "M08", "G41", "T01"]
+
+        rows: list[dict[str, Any]] = []
+        for p in self._state["programs"]:
+            path = self._paths.get(p["id"])
+            if path is None:
+                continue
+            try:
+                texto, _info = read_file(path)
+            except Exception:  # noqa: BLE001 — programa ilegivel sai do relatorio
+                continue
+            counts = [
+                len(find_spans(texto, c, Mode.AUTO, case_sensitive=True)) for c in codes
+            ]
+            rows.append({"program": p["name"], "counts": counts})
+
+        self._state["verify"] = {"codes": codes, "rows": rows}
+        self._state["screen"] = "verify"
+        return self.getState()
+
+    def _codes_das_edicoes(self) -> list[str]:
+        """Codigos referenciados pelas edicoes (origem de swap; ancora de ins)."""
+        vistos: list[str] = []
+        for _eid, ed in self._edits:
+            cod = ed.origem if ed.tipo == "swap" else (ed.codigo or "")
+            cod = cod.strip()
+            if cod and cod not in vistos:
+                vistos.append(cod)
+        return vistos
+
+    @Slot(result=str)
+    def undoLastSave(self) -> str:
+        """Desfazer a ultima gravacao — backend atual nao expoe undo seguro."""
+        return self._err("Desfazer ainda nao esta disponivel neste fluxo")
+
+    def _aplicar_renomeacoes(self, edicoes: list[Edicao], erros: list[str]) -> int:
+        rens = [
+            (Path(ed.programas[0]), ed.novo_nome)
+            for ed in edicoes
+            if ed.tipo == "rename" and ed.programas
+        ]
+        if not rens:
+            return 0
+        renomeados = 0
+        for (origem, _), res in zip(rens, renomear_em_duas_fases(rens)):
+            if not res.ok:
+                erros.append(f"{origem.name}: {res.mensagem}")
+            elif res.novo_path is not None and res.novo_path.name != origem.name:
+                renomeados += 1
+                # mantem o mapa de paths coerente com o novo nome no disco
+                self._paths.pop(origem.name, None)
+                self._paths[res.novo_path.name] = res.novo_path
+        return renomeados
+
+    def _scan_lote(self) -> Any:
+        programas: dict[str, str] = {}
+        for p in self._state["programs"]:
+            path = self._paths.get(p["id"])
+            if path is None:
+                continue
+            try:
+                texto, _info = read_file(path)
+            except Exception:  # noqa: BLE001 — programa ilegivel sai da conferencia
+                continue
+            programas[path.name] = texto.replace("\r\n", "\n").replace("\r", "\n")
+        return scan_lote([e for (_i, e) in self._edits], programas)
+
+    def _rebuild_derived(self) -> None:
+        """Reconstroi chips por programa e o espelho de edicoes a partir do scan."""
+        scan = self._scan_lote()
+        # n por (indice da edicao, nome do programa)
+        n_lookup: dict[tuple[int, str], int] = {}
+        for idx, res in enumerate(scan.resultados):
+            for pp in res.por_programa:
+                n_lookup[(idx, pp.nome)] = pp.n
+        ren_por_origem = {Path(r.path).name: r for r in track_renomeacoes(
+            [e for (_i, e) in self._edits])}
+
+        for p in self._state["programs"]:
+            chips: list[dict[str, Any]] = []
+            name = p["id"]
+            for idx, (eid, ed) in enumerate(self._edits):
+                if not no_escopo(ed, name):
+                    continue
+                n = n_lookup.get((idx, name), 0)
+                if ed.tipo == "swap":
+                    chips.append({
+                        "editId": eid,
+                        "type": "rem" if not ed.destino else "sub",
+                        "from": ed.origem,
+                        "to": ed.destino or "(remover)",
+                        "code": ed.origem,
+                        "conflict": n == 0,
+                        "conflictMsg": f"{ed.origem} nao encontrado em {name}" if n == 0 else "",
+                    })
+                elif ed.tipo == "ins":
+                    chips.append({
+                        "editId": eid,
+                        "type": "ins",
+                        "block": ed.texto,
+                        "pos": "start" if ed.linha == 0 else "end",
+                        "conflict": n == 0,
+                    })
+                elif ed.tipo == "rename":
+                    r = ren_por_origem.get(name)
+                    conflict = bool(r and (r.duplicado or r.colide_disco))
+                    chips.append({
+                        "editId": eid,
+                        "type": "ren",
+                        "prefix": ed.novo_nome,
+                        "newName": r.novo if r else ed.novo_nome,
+                        "conflict": conflict,
+                    })
+            p["chips"] = chips
+
+        self._state["edits"] = [
+            {"id": eid, "type": ed.tipo, "label": self._edit_label(ed)}
+            for (eid, ed) in self._edits
+        ]
+        self._recompute_summary()
+
+    @staticmethod
+    def _edit_label(ed: Edicao) -> str:
+        if ed.tipo == "swap":
+            return f"Remover {ed.origem}" if not ed.destino else f"{ed.origem}→{ed.destino}"
+        if ed.tipo == "ins":
+            return f"Inserir {ed.texto}"
+        if ed.tipo == "rename":
+            return f"Renomear {ed.novo_nome}"
+        return ed.tipo
+
+    # ----- helpers internos -----
+    def _recompute_summary(self) -> None:
+        programs = self._state.get("programs", [])
+        with_edits = sum(1 for p in programs if p.get("chips"))
+        planned = sum(len(p.get("chips", [])) for p in programs)
+        warnings = sum(
+            1 for p in programs for c in p.get("chips", []) if c.get("conflict")
+        )
+        self._state["summary"] = {
+            "programsWithEdits": with_edits,
+            "plannedEdits": planned,
+            "warnings": warnings,
+        }
+
+    @staticmethod
+    def _ok(data: dict[str, Any] | None = None) -> str:
+        return json.dumps({"ok": True, "data": data or {}}, ensure_ascii=False)
+
+    @staticmethod
+    def _err(message: str) -> str:
+        return json.dumps({"ok": False, "error": message}, ensure_ascii=False)

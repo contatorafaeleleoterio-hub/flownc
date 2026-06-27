@@ -35,20 +35,32 @@ def _install_excepthook() -> None:
 
 
 def main() -> int:
+    import os
+
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import QApplication
 
     from app_paths import resource_dir
     from core.seed import ensure_seed
-    from ui.main_window import MainWindow
 
     ensure_seed()  # garante data/ ao lado do .exe antes de carregar biblioteca/presets
     app = QApplication(sys.argv)
     app.setApplicationName("FlowNC")
     app.setWindowIcon(QIcon(str(resource_dir() / "assets" / "logo" / "flownc.ico")))
     _install_excepthook()
-    window = MainWindow()
-    window.show()
+
+    # Migracao HTML-como-UI-real: a Web UI embarcada (contrato HTML real) e o
+    # caminho oficial e PADRAO. A UI Qt antiga e fallback temporario, acessivel
+    # so com FLOWNC_WEB_UI=0 ate a remocao do legado (Gate 7).
+    if os.environ.get("FLOWNC_WEB_UI") == "0":
+        from ui.main_window import MainWindow
+
+        window: object = MainWindow()
+    else:
+        from ui.web_shell import FlowNCWebShell
+
+        window = FlowNCWebShell()
+    window.show()  # type: ignore[attr-defined]
     return app.exec()
 
 

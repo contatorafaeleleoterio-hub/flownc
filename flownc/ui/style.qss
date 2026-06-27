@@ -1839,3 +1839,45 @@ QPushButton#SaveInlineBtn:hover {
     border-style: solid;
 }
 
+/* ====== HOVER E INTERATIVIDADE DOS CHIPS ====== */
+#Chip:hover {
+    border-color: ${COLOR_BORDER_STRONG};
+}
+
+/* ====== GAVETA INLINE DE DETALHES (TABELA EXPANSÍVEL) ====== */
+QFrame#DetailPanel {
+    background-color: ${COLOR_SURFACE_2};
+    border: 1px solid ${COLOR_BORDER};
+    border-left: 3px solid ${COLOR_BORDER_STRONG};
+    border-radius: ${RADIUS_MD}px;
+    margin: 2px 16px 12px 46px; /* Margens para aninhar a gaveta de detalhe */
+}
+
+QFrame#DetailPanel[op="sub"] {
+    border-left-color: ${COLOR_ACCENT};
+}
+QFrame#DetailPanel[op="ins"] {
+    border-left-color: ${COLOR_SUCCESS};
+}
+QFrame#DetailPanel[op="ren"] {
+    border-left-color: ${COLOR_INFO};
+}
+QFrame#DetailPanel[op="rem"] {
+    border-left-color: ${COLOR_DANGER};
+}
+QFrame#DetailPanel[op="warn"] {
+    border-left-color: ${COLOR_WARNING};
+}
+
+QLabel#DetailWarnLabel {
+    background-color: ${COLOR_WARNING_BG};
+    border: 1px solid ${COLOR_WARNING_BORDER};
+    color: ${COLOR_WARNING};
+    border-radius: ${RADIUS_SM}px;
+    padding: 6px 10px;
+    font-family: ${FONT_SANS};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+

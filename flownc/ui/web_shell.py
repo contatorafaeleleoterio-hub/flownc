@@ -1,0 +1,50 @@
+"""Shell experimental da Web UI do FlowNC.
+
+Este modulo carrega o contrato visual canonico diretamente em QWebEngineView.
+Ele fica isolado da MainWindow atual enquanto a migracao por gates ainda esta
+em andamento.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from PySide6.QtCore import QUrl
+from PySide6.QtWebChannel import QWebChannel
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtWidgets import QApplication, QMainWindow
+
+from ui.web_bridge import FlowNCBridge
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CONTRACT_HTML = PROJECT_ROOT / "docs" / "_canonico" / "01-PAINEL-CONTRATO-VISUAL.html"
+
+
+class FlowNCWebShell(QMainWindow):
+    """Janela minima para provar o contrato HTML dentro do PySide6."""
+
+    def __init__(self, contract_path: Path = CONTRACT_HTML) -> None:
+        super().__init__()
+        self.contract_path = contract_path
+        self.setWindowTitle("FlowNC - Web UI experimental")
+        self.resize(1180, 720)
+
+        self.view = QWebEngineView(self)
+        self.bridge = FlowNCBridge()
+        self.channel = QWebChannel(self.view.page())
+        self.channel.registerObject("flowNCBridge", self.bridge)
+        self.view.page().setWebChannel(self.channel)
+        self.setCentralWidget(self.view)
+        self.view.setUrl(QUrl.fromLocalFile(str(self.contract_path)))
+
+
+def main() -> int:
+    app = QApplication(sys.argv)
+    window = FlowNCWebShell()
+    window.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

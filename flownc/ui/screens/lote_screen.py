@@ -13,12 +13,14 @@ from pathlib import Path
 from PySide6.QtCore import (
     QEasingCurve,
     QEvent,
+    QObject,
     QPropertyAnimation,
     QRect,
     Qt,
-    QTimer,
     Signal,
 )
+
+from PySide6.QtGui import QMouseEvent, QResizeEvent
 
 from PySide6.QtWidgets import (
     QFrame,
@@ -28,7 +30,6 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPushButton,
-    QScrollArea,
     QSizePolicy,
     QStackedWidget,
     QVBoxLayout,
@@ -41,7 +42,6 @@ from ui.icons import icon_pixmap
 from ui.editor_panel import EditorPanel
 from ui.components.compositor_v4 import CompositorV4, Edicao
 from ui.components.program_list_v4 import ProgramListV4
-from ui.components import ActionButton, FileRow
 
 
 def _repolish(w: QWidget) -> None:
@@ -86,251 +86,13 @@ class _CtaButton(QFrame):
             _repolish(lbl)
         _repolish(self)
 
-    def mousePressEvent(self, event) -> None:  # noqa: N802, ANN001
+    def mousePressEvent(self, event: QMouseEvent) -> None:  # noqa: N802, ANN001
         if self.isEnabled() and event.button() == Qt.MouseButton.LeftButton:
             self.clicado.emit()
         super().mousePressEvent(event)
 
 
-class _EdicaoCard(QFrame):
-    """Cartão numerado de uma edição do lote.
 
-    Resumo textual read-only para todos os tipos (Swap, Block, Rename).
-    Mostra **"N programas"** (abre o popup com desfazer, emite `programas_alterados`),
-    botões de ação padronizados ActionButton (Editar, Duplicar, Excluir).
-    """
-
-    editar = Signal()
-    duplicar = Signal()
-    excluir = Signal()
-    atribuir_marcados = Signal()
-    programas_alterados = Signal(tuple)   # programas restantes
-    expandido_alterado = Signal(bool)     # acordeão abriu/fechou
-
-    def __init__(
-        self,
-        indice: int,
-        ed: Edicao,
-        conflito: bool,
-        biblioteca: list[tuple[str, str]] | None = None,
-        frequentes: list[str] | None = None,
-        parent: QWidget | None = None,
-    ) -> None:
-        super().__init__(parent)
-        self.setObjectName("RCard")
-        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        self._ed = ed
-        is_rename = ed.tipo == "rename"
-        sem_prog = len(ed.programas) == 0 and not is_rename
-        self.setProperty("warn", conflito or sem_prog)
-        self.setProperty("editing", False)
-        self._riscados: set[int] = set()
-        self._prog_rows: list[FileRow] = []
-        self._expanded = False
-
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(12, 8, 12, 8)
-        lay.setSpacing(8)
-
-        linha = QHBoxLayout()
-        linha.setSpacing(8)
-        
-        idx = QLabel(f"{indice + 1:02d}")
-        idx.setObjectName("RIdx")
-        linha.addWidget(idx)
-
-        # Fórmula read-only
-        formula = QLabel(self._formula(ed))
-        formula.setObjectName("RFormula")
-        formula.setTextFormat(Qt.TextFormat.RichText)
-        linha.addWidget(formula)
-
-        # Tag "editando..."
-        self._lbl_editing = QLabel("editando…")
-        self._lbl_editing.setObjectName("RcEditing")
-        self._lbl_editing.setVisible(False)
-        linha.addWidget(self._lbl_editing)
-
-        linha.addStretch(1)
-
-        # "N programas ▾"
-        if not is_rename:
-            self._btn_prog = QPushButton()
-            self._btn_prog.setObjectName("RcProg")
-            self._btn_prog.setProperty("warn", sem_prog)
-            self._btn_prog.setCursor(Qt.CursorShape.PointingHandCursor)
-            self._btn_prog.setToolTip("Ver/editar os programas desta edição")
-            self._btn_prog.clicked.connect(self._toggle_prog)
-            linha.addWidget(self._btn_prog)
-
-        # Grupo de ações padronizado (ActionButton)
-        self.btn_edit = ActionButton("edit", "Editar")
-        self.btn_edit.clicked.connect(self.editar.emit)
-        linha.addWidget(self.btn_edit)
-
-        if not is_rename:
-            self.btn_dup = ActionButton("dup", "Duplicar")
-            self.btn_dup.clicked.connect(self.duplicar.emit)
-            linha.addWidget(self.btn_dup)
-
-        self.btn_del = ActionButton("del", "Excluir")
-        self.btn_del.clicked.connect(self.excluir.emit)
-        linha.addWidget(self.btn_del)
-
-        lay.addLayout(linha)
-
-        if sem_prog:
-            aviso_widget = QWidget()
-            aviso_lay = QVBoxLayout(aviso_widget)
-            aviso_lay.setContentsMargins(0, 0, 0, 0)
-            aviso_lay.setSpacing(6)
-
-            aviso = QLabel("Sem programas — associe programas ou remova esta edição.")
-            aviso.setObjectName("RcConflict")
-            aviso.setWordWrap(True)
-            aviso_lay.addWidget(aviso)
-
-            btn_lay = QHBoxLayout()
-            btn_lay.setContentsMargins(0, 0, 0, 0)
-            btn_lay.setSpacing(8)
-
-            btn_atribuir = QPushButton("Atribuir marcados")
-            btn_atribuir.setObjectName("GhostBtnV4")
-            btn_atribuir.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn_atribuir.clicked.connect(self.atribuir_marcados.emit)
-
-            btn_remover = QPushButton("Remover edição")
-            btn_remover.setObjectName("GhostBtnV4")
-            btn_remover.setCursor(Qt.CursorShape.PointingHandCursor)
-            btn_remover.clicked.connect(self.excluir.emit)
-
-            btn_lay.addWidget(btn_atribuir)
-            btn_lay.addWidget(btn_remover)
-            btn_lay.addStretch(1)
-            aviso_lay.addLayout(btn_lay)
-
-            lay.addWidget(aviso_widget)
-        elif conflito and is_rename:
-            aviso = QLabel("Nome repetido — dois programas ficariam com o mesmo nome.")
-            aviso.setObjectName("RcConflict")
-            lay.addWidget(aviso)
-        elif conflito:
-            aviso = QLabel(
-                f"Conflito: <b>{ed.origem}</b> é alterado por mais de uma edição.")
-            aviso.setObjectName("RcConflict")
-            aviso.setTextFormat(Qt.TextFormat.RichText)
-            lay.addWidget(aviso)
-
-        if not is_rename:
-            self._prog_expand = self._build_prog_expand()
-            self._prog_expand.setVisible(False)
-            lay.addWidget(self._prog_expand)
-            self._sync_btn_prog()
-
-    def set_editing(self, active: bool) -> None:
-        self.setProperty("editing", active)
-        self._lbl_editing.setVisible(active)
-        _repolish(self)
-
-    def _build_prog_expand(self) -> QWidget:
-        host = QFrame()
-        host.setObjectName("RcProgExpand")
-        host.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        lst = QVBoxLayout(host)
-        lst.setContentsMargins(8, 8, 8, 8)
-        lst.setSpacing(2)
-        if not self._ed.programas:
-            vazio = QLabel("Nenhum programa nesta edição")
-            vazio.setObjectName("RcProgEmpty")
-            lst.addWidget(vazio)
-            return host
-        for i, prog in enumerate(self._ed.programas):
-            row = FileRow(Path(prog), checkbox_visible=False, chips_visible=False, action_type="delete")
-            row.set_cols_visible(False)
-            row.action_triggered.connect(lambda idx=i, r=row: self._toggle_risca(idx, r))
-            self._prog_rows.append(row)
-            lst.addWidget(row)
-        return host
-
-
-    def _sync_btn_prog(self) -> None:
-        n = len(self._ed.programas)
-        caret = "▴" if self._expanded else "▾"
-        self._btn_prog.setText(f"{n} programa{'s' if n != 1 else ''}  {caret}")
-
-    def _toggle_prog(self) -> None:
-        if self._expanded:
-            self._recolher()
-        else:
-            self._expanded = True
-            self._prog_expand.setVisible(True)
-            self._sync_btn_prog()
-            self.expandido_alterado.emit(True)
-
-    def _recolher(self) -> None:
-        """Recolhe o acordeão e efetiva as remoções (programas riscados saem)."""
-        self._expanded = False
-        self._prog_expand.setVisible(False)
-        self._sync_btn_prog()
-        self.expandido_alterado.emit(False)
-        if self._riscados:
-            restantes = tuple(
-                p for i, p in enumerate(self._ed.programas) if i not in self._riscados)
-            self.programas_alterados.emit(restantes)
-
-    def set_expandido(self, on: bool) -> None:
-        """Reabre o acordeão após um re-render (preserva o estado do usuário)."""
-        if on and not self._expanded and self._ed.programas:
-            self._expanded = True
-            self._prog_expand.setVisible(True)
-            self._sync_btn_prog()
-
-    def _toggle_risca(self, idx: int, row: FileRow) -> None:
-        if idx in self._riscados:
-            self._riscados.discard(idx)
-            row.set_strikeout(False)
-            row.set_action_text("×")
-            row.set_action_tooltip("Remover desta edição")
-        else:
-            self._riscados.add(idx)
-            row.set_strikeout(True)
-            row.set_action_text("desfazer")
-            row.set_action_tooltip("Manter na edição")
-
-
-    @staticmethod
-    def _formula(ed: Edicao) -> str:
-        if ed.tipo == "rename":
-            atual = Path(ed.programas[0]).name if ed.programas else "?"
-            ext = Path(ed.programas[0]).suffix if ed.programas else ""
-            return f"✎ {atual} → {ed.novo_nome}{ext}"
-        if ed.tipo == "ins":
-            n = len(ed.texto.split("\n")) if ed.texto else 0
-            plural = "s" if n > 1 else ""
-            ancora = (
-                f"após {ed.codigo}" if ed.modo == "code" else f"após a linha {ed.linha}")
-            cor = theme.COLOR_TEXT_TERTIARY
-            return (
-                f"+ bloco · {n} linha{plural} "
-                f"<span style='color:{cor};'>{ancora}</span>"
-            )
-        if ed.remover:
-            return (
-                f"{ed.origem} → "
-                f"<span style='color:{theme.COLOR_DANGER};'>remover</span>"
-            )
-        return f"{ed.origem} → {ed.destino}"
-
-    def flash(self) -> None:
-        """Pisca brevemente (cartão recém-adicionado)."""
-        self.setProperty("flash", True)
-        _repolish(self)
-
-        def apagar() -> None:
-            self.setProperty("flash", False)
-            _repolish(self)
-
-        QTimer.singleShot(900, apagar)
 
 
 class LoteScreen(QWidget):
@@ -347,12 +109,10 @@ class LoteScreen(QWidget):
         super().__init__(parent)
         self.setObjectName("LoteScreen")
         self._edicoes: list[Edicao] = []
-        self._cards: list[_EdicaoCard] = []
         self._biblioteca: list[tuple[str, str]] | None = None
         self._frequentes: list[str] | None = None
         self._config_nome: str = "sem configuração"
-        self._expandido_idx: int | None = None  # cartão com acordeão aberto
-        self._editing_idx: int | None = None  # cartão sob edição ativa
+        self._editing_idx: int | None = None  # edição sob edição ativa
 
         # Layout raiz — conteúdo centralizado, largura máx ~1240px (zonas WSD v2.0).
         outer = QHBoxLayout(self)
@@ -483,24 +243,11 @@ class LoteScreen(QWidget):
         self.program_list.selecao_alterada.connect(self._on_selecao_alterada)
         self.program_list.programas_alterados.connect(self._on_selecao_alterada)
         self.program_list.programas_alterados.connect(self._update_work_count)
+        self.program_list.editar_edicao_solicitada.connect(self._on_editar)
+        self.program_list.excluir_edicao_solicitada.connect(self._on_excluir)
         self.program_list.setSizePolicy(
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        wlay.addWidget(self.program_list, stretch=2)
-
-        # Lote de edições (cartões) — transitório; vira chips por linha na Seção 4.
-        self._scroll = QScrollArea()
-        self._scroll.setWidgetResizable(True)
-        self._scroll.setFrameShape(QFrame.Shape.NoFrame)
-        host = QWidget()
-        self._lista_lay = QVBoxLayout(host)
-        self._lista_lay.setContentsMargins(theme.SP_8, theme.SP_8, theme.SP_8, theme.SP_8)
-        self._lista_lay.setSpacing(8)
-        self._lista_lay.addStretch(1)
-        self._scroll.setWidget(host)
-        wlay.addWidget(self._scroll, stretch=1)
-
-        self._empty = self._build_empty()
-        wlay.addWidget(self._empty, stretch=1)
+        wlay.addWidget(self.program_list, stretch=1)
         return zona
 
     def _build_footer_zone(self) -> QWidget:
@@ -565,8 +312,7 @@ class LoteScreen(QWidget):
         imp_btn = QPushButton("Escolher programas…")
         imp_btn.setObjectName("CompAddBtn")
         imp_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        imp_btn.clicked.connect(
-            lambda: (self.program_list.adicionar_dialogo(), self.close_slide()))
+        imp_btn.clicked.connect(self._on_importar_programas_escolhidos)
         imp_lay.addWidget(imp_t)
         imp_lay.addWidget(imp_btn, alignment=Qt.AlignmentFlag.AlignCenter)
         self._slide_stack.addWidget(imp)
@@ -608,6 +354,10 @@ class LoteScreen(QWidget):
         self._slide_stack.setCurrentIndex(1)
         self._abrir_slide()
 
+    def _on_importar_programas_escolhidos(self) -> None:
+        self.program_list.adicionar_dialogo()
+        self.close_slide()
+
     def close_slide(self) -> None:
         if not self._slide.isVisible():
             return
@@ -624,7 +374,7 @@ class LoteScreen(QWidget):
         self._slide_anim.finished.connect(_fim)
         self._slide_anim.start()
 
-    def eventFilter(self, obj, event) -> bool:  # noqa: N802, ANN001 (Qt override)
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:  # noqa: N802, ANN001 (Qt override)
         if obj is self._scrim and event.type() == QEvent.Type.MouseButtonPress:
             self.close_slide()
             return True
@@ -643,7 +393,7 @@ class LoteScreen(QWidget):
         largura = max(560, min(int(self.width() * 0.5), 980))
         self._slide.setGeometry(self.width() - largura, 0, largura, self.height())
 
-    def resizeEvent(self, event) -> None:  # noqa: N802, ANN001 (Qt override)
+    def resizeEvent(self, event: QResizeEvent) -> None:  # noqa: N802, ANN001 (Qt override)
         super().resizeEvent(event)
         self._reposition_slide()
 
@@ -784,12 +534,12 @@ class LoteScreen(QWidget):
                 contagem[final] = contagem.get(final, 0) + 1
         return contagem
 
-    def _build_chips_map(self) -> dict[str, list[tuple[str, str, bool]]]:
-        """Mapa caminho-do-programa → lista de chips ``(op, rótulo, conflito)``."""
+    def _build_chips_map(self) -> dict[str, list[tuple[str, str, bool, int]]]:
+        """Mapa caminho-do-programa → lista de chips ``(op, rótulo, conflito, ed_idx)``."""
         origem = self._conflitos_por_origem()
         nomes = self._conflitos_por_nome()
-        mapa: dict[str, list[tuple[str, str, bool]]] = {}
-        for ed in self._edicoes:
+        mapa: dict[str, list[tuple[str, str, bool, int]]] = {}
+        for i, ed in enumerate(self._edicoes):
             if ed.tipo == "rename":
                 final = self._nome_final(ed)
                 conflito = final is not None and nomes.get(final, 0) > 1
@@ -801,7 +551,7 @@ class LoteScreen(QWidget):
                 conflito = origem.get(ed.origem, 0) > 1
                 op, rotulo = ("rem", "Remover") if ed.remover else ("sub", "Substituir")
             for prog in ed.programas:
-                mapa.setdefault(prog, []).append((op, rotulo, conflito))
+                mapa.setdefault(prog, []).append((op, rotulo, conflito, i))
         return mapa
 
     def _on_adicionar(self, ed: Edicao) -> None:
@@ -870,50 +620,8 @@ class LoteScreen(QWidget):
             self._edicoes[i] = replace(self._edicoes[i], programas=tuple(programas))
             self._render_lote()
 
-    def _on_expandido(self, i: int, on: bool) -> None:
-        self._expandido_idx = i if on else None
-
     def _render_lote(self, flash: bool = False) -> None:
-        for card in self._cards:
-            card.setParent(None)
-            card.deleteLater()
-        self._cards = []
-
-        origem = self._conflitos_por_origem()
-        nomes = self._conflitos_por_nome()
-        for i, ed in enumerate(self._edicoes):
-            if ed.tipo == "rename":
-                final = self._nome_final(ed)
-                conflito = final is not None and nomes.get(final, 0) > 1
-            else:
-                conflito = ed.tipo == "swap" and origem.get(ed.origem, 0) > 1
-            card = _EdicaoCard(
-                i, ed, conflito, self._biblioteca, self._frequentes)
-            card.set_editing(i == self._editing_idx)
-            card.editar.connect(lambda i=i: self._on_editar(i))
-            card.duplicar.connect(lambda i=i: self._on_duplicar(i))
-            card.excluir.connect(lambda i=i: self._on_excluir(i))
-            card.atribuir_marcados.connect(
-                lambda i=i: self._on_atribuir_marcados(i))
-            card.programas_alterados.connect(
-                lambda progs, i=i: self._on_programas(i, progs))
-            card.expandido_alterado.connect(
-                lambda on, i=i: self._on_expandido(i, on))
-            self._lista_lay.insertWidget(self._lista_lay.count() - 1, card)
-            self._cards.append(card)
-
-        # Reabre o acordeão que o usuário tinha aberto antes do re-render.
-        if self._expandido_idx is not None and 0 <= self._expandido_idx < len(self._cards):
-            self._cards[self._expandido_idx].set_expandido(True)
-
-        tem = bool(self._edicoes)
-        self._scroll.setVisible(tem)
-        self._empty.setVisible(not tem)
-        if flash and self._cards:
-            ultimo = self._cards[-1]
-            ultimo.flash()
-            QTimer.singleShot(0, lambda: self._scroll.ensureWidgetVisible(ultimo))
-
+        self.program_list.set_edicoes(self._edicoes)
         self.program_list.set_chips_por_programa(self._build_chips_map())
         self._update_chip()
         self._refresh_cta()

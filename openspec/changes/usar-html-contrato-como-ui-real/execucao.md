@@ -1,0 +1,61 @@
+# Execucao - usar-html-contrato-como-ui-real
+
+## 2026-06-26
+
+- Gate 0 iniciado.
+- `openspec` CLI nao estava disponivel no PATH deste terminal; tentativa de `openspec new change "usar-html-contrato-como-ui-real"` falhou com comando nao reconhecido.
+- Change criada seguindo a estrutura existente do projeto: `.openspec.yaml`, `proposal.md`, `design.md`, `tasks.md` e `specs/web-ui-contrato/spec.md`.
+- Gate 1.1 aprovado: `flownc/.venv/Scripts/python.exe -c "from PySide6.QtWebEngineWidgets import QWebEngineView; print(QWebEngineView.__name__)"` retornou `QWebEngineView`.
+- Shell experimental criado em `flownc/ui/web_shell.py` para carregar o contrato canonico por URL local.
+- Tentativa de screenshot offscreen gerou `evidencia-web-shell.png`, mas a imagem ficou em branco. Gate 1.4/1.6 permanecem abertos ate captura visual valida em ambiente WebEngine visivel ou ajuste da captura offscreen.
+- Gate 2.1 concluido por leitura do contrato: dados mockados principais ficam em `GC` (G-code demo O2500-O2505), `CODE_LIB` (biblioteca demo), `FOLDER` (pasta e programas demo), `savedModels` (modelos salvos), `seedDemo()`/`files` (estado inicial de lote, chips, conflitos e selecao), linhas estaticas da tela Verificador e textos/contadores de modais/resumo.
+- Gate 2.2/2.3 concluidos: `window.FlowNC.render(state)` criado no contrato e `seedDemo()` passou a renderizar a partir de `DEMO_STATE`. Checagem `node` do script retornou `script syntax ok`.
+- Gate 1.4 / 2.4 / 2.6 concluidos: captura visual valida obtida com janela visivel (script `capture_shell.py` no scratchpad) esperando `loadFinished` + intervalo de pintura. A captura offscreen anterior saia em branco porque o QWebEngineView nao pintava sem janela visivel. Evidencia substituida em `evidencia-web-shell.png` (1180x720): contrato renderiza fiel dentro do `QWebEngineView` (rail+logo, header, editor de lote com abas Substituir/Inserir/Renomear, estado vazio, rodape). Fontes/logo/icones carregaram offline.
+- Gate 3.4 concluido: classes CSS, tokens e estrutura visual preservados (visual identico ao contrato no navegador).
+- Prova tecnica do Gate 1 aprovada: PySide6 exibe o contrato HTML real dentro do app. Liberado avancar para Gate 3 (bridge Python/JavaScript).
+- Gate 3 (parte 1 - carregamento de dados) concluido: `FlowNCBridge` (`ui/web_bridge.py`) ja registrada no WebChannel pelo `web_shell.py` (4.1/4.2). Implementados `pickFolder()` (QFileDialog de pasta + varredura de extensoes CNC), `addPrograms()` (QFileDialog multi-arquivo) e `selectProgram(id, selected)`, mais `removeProgram(id)` auxiliar. Helpers `_program_from_path`/`_fmt_mod`/`_fmt_size` formatam metadados iguais ao demo do contrato; `_recompute_summary` recalcula contadores/avisos. Extensoes CNC espelham `program_list_v4._CNC_SUFFIXES`.
+- Verificacao Gate 3 parte 1: smoke headless (offscreen) de selectProgram/removeProgram/summary/ping OK; `ruff` verde em web_bridge/web_shell; `pytest` 206 verdes (zero regressao).
+- Gate 3 (parte 2 - edicao/editor/publicacao) CONCLUIDO. Todos ligados ao backend ja testado, sem duplicar regra:
+  - `createEdit(payload)` / `removeEdit(id)`: monta `Edicao` (dominio do app) por tipo sub/ins/ren/rem; chips por programa e conflitos derivam de `scan_lote`/`track_renomeacoes` via `_rebuild_derived` (conflito = 0 ocorrencias no swap/ins; rename duplicado/colisao).
+  - `openEditor(id)` / `saveEditor(id, content)`: le com `core.file_handler.read_file` e grava com `core.inplace_save.salvar_no_lugar` (atomico + SHA-256), preservando EOL.
+  - `runCheck()`: usa a MESMA cadeia da publicacao (`_scan_lote`), so monta o modal com numeros reais; nao grava.
+  - `publish()`: replica o fluxo provado de `publicacao_modal._publicar` — `aplicar_edicoes_no_programa` + `salvar_no_lugar`, depois `renomear_em_duas_fases`; recarrega mtime/size pos-gravacao e mantem `_paths` coerente apos renomear.
+  - `undoLastSave()`: retorna erro estruturado (backend atual nao expoe undo seguro).
+- Verificacao Gate 3 parte 2: teste e2e em pasta temporaria gravou G54->G55 no disco; conflito de codigo inexistente detectado; conferir bate com publicar. `ruff` + `mypy` verdes em web_bridge; `pytest` 206 verdes.
+- Gate 3 COMPLETO.
+- Gate 4 (corte vertical 1 - importacao + render real) iniciado:
+  - 5.1 flag `FLOWNC_WEB_UI=1` em `main.py`: com a flag, o app abre `FlowNCWebShell` (Web UI embarcada); sem ela, a `MainWindow` Qt legada.
+  - Contrato HTML ligado a bridge: `openImporter()`/`repickFolder()` agora chamam `bridge.pickFolder()` (seletor de pasta nativo do Windows) e renderizam o estado retornado; no navegador sem bridge, mantem o modo simulado.
+  - 5.2/5.5 comprovados: lista de programas, selecao, chips, conflito ambar e rodape/resumo renderizam a partir do estado real do backend.
+  - Correcao de fidelidade: o template duplicava a extensao (`${f.name}.cnc`) porque os ids demo nao tinham extensao; agora usa `${f.name}` (nome real do arquivo) e o DEMO_STATE passou a incluir `.cnc` para o preview no navegador continuar fiel.
+  - Evidencia: `evidencia-gate4-lote.png` — pasta real no topo, 3 programas (O2500 selecionado com chip Substituir, O2502 com conflito ambar, O2501 sem edicao), rodape "2 programas com edicao / 2 alteracoes / 1 aviso", botao Executar ativo (laranja).
+  - Verificacao: `ruff` verde (main/web_bridge/web_shell); `pytest` 206 verdes.
+- Gate 4 (corte vertical 2 - interacoes completas) CONCLUIDO. Contrato HTML inteiro ligado a bridge (helpers `_bridge()`/`_applyState()`; sem bridge mantem o demo do navegador):
+  - 5.3 abas do Compositor: `addEdit()` monta payload por aba (sub/ins/ren/rem) e chama `createEdit`; helper `_editPayload()`.
+  - 5.7 selecao/chips: `toggleSel`/`toggleAll` -> `selectProgram`; `removeChip` -> novo `removeProgramEdit(programId, editId)` (remove a edicao so daquele programa; se esvaziar o escopo, descarta a edicao). Chips agora carregam `editId`; swap sem destino vira chip tipo `rem`.
+  - 5.4 gavetas inline: o detalhe (`expandChip`) renderiza a partir dos chips do estado real.
+  - 5.8 Conferir/Publicar: `openConfirm` chama `runCheck` (mesma cadeia da publicacao, sem gravar) antes de abrir o modal; `executeAll` chama `publish` (gravacao real) e monta o relatorio com o `modal` retornado (erros incluidos).
+  - Editor lateral: `openEditor` carrega conteudo real via `openEditor` da bridge; `savePanel` grava via `saveEditor`.
+  - 5.9 renomear real comprovado: aba Renomear -> `createEdit` ren -> `publish` renomeou `O7.nc`->`FURO_001.nc` no disco e atualizou o mapa de paths.
+  - Fidelidade: removidas as duplicacoes de extensao remanescentes (titulo do editor e relatorio usavam `${f.name}.cnc`).
+  - Verificacao: `node --check` do JS do contrato OK; e2e bridge (createEdit/removeProgramEdit/rem/runCheck/rename no disco) OK; `ruff`+`mypy` verdes; `pytest` 206 verdes.
+- Gate 4 COMPLETO (tela Lote inteira operando pela Web UI atras da flag).
+- Gate 5 (teste visual automatizado) ENTREGUE — comando unico `python tools/visual_check.py [baseline|check]`:
+  - Renderiza o contrato no `QWebEngineView` e injeta estados via `window.FlowNC.render(state)`; captura por `view.grab()`.
+  - Aquecimento inicial (1.5s + estado descartavel) elimina a instabilidade de primeiro-paint (fontes assentando) que fazia o 1o estado divergir ~434k px.
+  - Comparacao pixel a pixel com tolerancia 0 (Pillow `ImageChops.difference`); `check` retorna 1 se qualquer estado diverge, 0 se todos batem. Comprovado: diff controlado -> exit 1; restaurado -> exit 0.
+  - LIMITACAO CONHECIDA (2026-06-26): a gating pixel-exata NAO esta estavel entre rodadas. Causa raiz: `QWebEngineView.grab()` captura o widget enquanto o conteudo web e composto fora dele, entao a captura depende do instante do paint. Mitigacoes aplicadas (desligar transicoes/animacoes via CSS injetado; aquecimento de 1.5s; folga de 1.4s por estado) reduziram mas nao eliminaram a flutuacao (estados como lote-vazio/lote-gaveta divergem ~96k-430k px em rodadas isoladas). Conforme a "parada segura" do plano (nao versionar baseline instavel), a trava fica como ferramenta INDICATIVA, nao bloqueante, ate trocar o metodo de captura por um determinista (ex.: capturar via devtools/headless do Chromium ou render offscreen com sincronizacao de frame). Pendencia registrada para nao mascarar o problema.
+  - Baseline versionada em `openspec/changes/usar-html-contrato-como-ui-real/baseline/` (7 estados data-driven).
+  - COBERTURA ATUAL (7/17 estados obrigatorios): lote-vazio, lote-programas, lote-selecionados, lote-chips, lote-conflito, lote-gaveta, rail-colapsado. FALTAM (proxima leva, dependem de campos de input/modais): abas Substituir/Inserir/Renomear/Remover preenchidas, modal de confirmacao, modal de progresso, relatorio final, rail aberto, verificador em lote, editor lateral aberto. Registrado para nao mascarar truncamento de cobertura.
+  - `ruff` verde em `tools/visual_check.py`.
+- Gate 6 (migracao das demais telas) CONCLUIDO no escopo deste contrato:
+  - 6.2 Verificador em Lote migrado e data-driven: bridge `runVerify(codes_json)` le os programas reais e conta presenca de cada codigo com o boundary CNC (`core.matcher.find_spans`, Mode.AUTO). Codigos default derivam das edicoes atuais (origem de swap / ancora de ins); fallback `["G54","M08","G41","T01"]`. JS `renderVerify(state.verify)` monta a tabela (✓ presente / ✗ ausente); `openVerifier()` liga o botao do rodape e o item do rail a bridge. Evidencia: `evidencia-gate6-verificador.png`.
+  - 6.3 Editor / 6.4 Biblioteca / 6.5 Historico: N/A neste contrato. "Editor 2D" e "Biblioteca ISO" sao stubs "Em breve" (FASE 2) e Historico nao existe como tela. O editor real (ajuste rapido de G-code) e o painel lateral do Lote, ja migrado no Gate 4 (openEditor/saveEditor).
+  - 6.6 rail/topbar/rodape: ja fazem parte do contrato HTML embarcado e renderizam no shell (rail com logo, topbar com pasta, rodape com resumo).
+  - Verificacao: e2e `runVerify` (contagem correta por programa, screen->verify); `node --check` do JS OK; `ruff`+`mypy` verdes; `pytest` 206 verdes.
+- Gate 7 (remocao do legado visual) — parte SEGURA/reversivel feita; remocao em si ENGATILHADA ate a conferencia geral do Mestre:
+  - `main.py` invertido: a Web UI embarcada agora e o caminho PADRAO; a UI Qt antiga abre so com `FLOWNC_WEB_UI=0` (escape ate o corte).
+  - 6.8 docs: contexto canonico (`02-CONTEXTO-FLOWNC.md` secao 13) atualizado — contrato HTML e executavel e oficial; lista o que foi migrado (Lote, Verificador) e o que e stub/inexistente; aponta a trava visual.
+  - 6.7 NAO executado de proposito: apagar telas Qt (`lote_screen`, `program_list_v4`, `compositor_v4`, etc.) e os testes dependentes e irreversivel e o Mestre faz a conferencia geral no final. Acao de corte aguarda "pode cortar".
+  - Verificacao: `ruff` (main/visual_check) verde; `pytest` 206 verdes (fallback Qt intacto).
+- ESTADO GERAL: Gates 0-4 e 6 completos; Gate 5 entregue como ferramenta indicativa (gating pixel-exata pendente de metodo de captura determinista); Gate 7 so falta o corte do legado pos-conferencia. App roda por padrao na Web UI real ligada ao backend.

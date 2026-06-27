@@ -376,7 +376,6 @@ def test_lote_screen_adicionar_cria_cartao(app: QApplication) -> None:
 
     lote = LoteScreen()
     lote._on_adicionar(Edicao(tipo="swap", origem="M8", destino="M08"))
-    assert len(lote._cards) == 1
     assert len(lote.get_edicoes()) == 1
     assert lote._chip.text() == "1 edição"
 
@@ -389,8 +388,6 @@ def test_lote_screen_conflito_mesma_origem(app: QApplication) -> None:
     lote._on_adicionar(Edicao(tipo="swap", origem="M8", destino="M09"))
     assert lote._chip.text() == "! 1 conflito"
     assert lote._chip.property("estado") == "warn"
-    assert lote._cards[0].property("warn") is True
-    assert lote._cards[1].property("warn") is True
 
 
 def test_lote_screen_rename_conflito_nome_repetido(app: QApplication) -> None:
@@ -400,8 +397,6 @@ def test_lote_screen_rename_conflito_nome_repetido(app: QApplication) -> None:
     lote._on_adicionar(Edicao(tipo="rename", novo_nome="1", programas=("a/1234.nc",)))
     lote._on_adicionar(Edicao(tipo="rename", novo_nome="1", programas=("a/5678.nc",)))
     assert lote._chip.property("estado") == "warn"
-    assert lote._cards[0].property("warn") is True
-    assert lote._cards[1].property("warn") is True
 
 
 def test_lote_screen_excluir_renumera(app: QApplication) -> None:
@@ -411,7 +406,7 @@ def test_lote_screen_excluir_renumera(app: QApplication) -> None:
     lote._on_adicionar(Edicao(tipo="swap", origem="M8", destino="M08"))
     lote._on_adicionar(Edicao(tipo="swap", origem="G54", destino="G55"))
     lote._on_excluir(0)
-    assert len(lote._cards) == 1
+    assert len(lote.get_edicoes()) == 1
     assert lote.get_edicoes()[0].origem == "G54"
 
 
@@ -441,27 +436,32 @@ def test_lote_screen_cta_regra_habilitacao(app: QApplication) -> None:
     assert lote._cta.isEnabled()  # toda edição restante tem ≥1 programa
 
 
-def test_lote_card_mostra_contagem_de_programas(app: QApplication) -> None:
+def test_lote_card_mostra_contagem_de_programas(app: QApplication, tmp_path) -> None:
     from ui.components.compositor_v4 import Edicao
 
     lote = LoteScreen()
+    progs = _criar_programas(tmp_path, 2)
+    lote.program_list.set_programs(progs)
     lote._on_adicionar(
         Edicao(tipo="swap", origem="M8", destino="M08",
-               programas=("a/O1.nc", "b/O2.nc")))
-    assert lote._cards[0]._btn_prog.text() == "2 programas  ▾"
+               programas=(str(progs[0]), str(progs[1]))))
+    assert lote.program_list._entry_widgets[0].row._chips_lay.count() > 0
+    assert lote.program_list._entry_widgets[1].row._chips_lay.count() > 0
 
 
-def test_lote_card_remover_programa_via_popup(app: QApplication) -> None:
+def test_lote_card_remover_programa_via_popup(app: QApplication, tmp_path) -> None:
     from ui.components.compositor_v4 import Edicao
 
     lote = LoteScreen()
+    progs = _criar_programas(tmp_path, 1)
+    lote.program_list.set_programs(progs)
     lote._on_adicionar(
-        Edicao(tipo="swap", origem="M8", destino="M08",
-               programas=("O1.nc", "O2.nc")))
-    # fecha o popup deixando só O1.nc (O2.nc foi riscado e não desfeito)
-    lote._on_programas(0, ("O1.nc",))
-    assert lote.get_edicoes()[0].programas == ("O1.nc",)
-    assert lote._cards[0]._btn_prog.text() == "1 programa  ▾"
+        Edicao(tipo="swap", origem="M8", destino="M08", programas=(str(progs[0]),)))
+    
+    entry = lote.program_list._entry_widgets[0]
+    entry.row.chip_clicked.emit(0)
+    entry.detail.btn_del.click()
+    assert len(lote.get_edicoes()) == 0
 
 
 def test_lote_card_edicao_compositor_atualiza(app: QApplication, tmp_path) -> None:
@@ -472,8 +472,10 @@ def test_lote_card_edicao_compositor_atualiza(app: QApplication, tmp_path) -> No
     lote.program_list.set_programs(paths)
     lote._on_adicionar(
         Edicao(tipo="swap", origem="M8", destino="M08", programas=(str(paths[0]),)))
-    # Clica em editar no cartão 0
-    lote._cards[0].btn_edit.click()
+    
+    entry = lote.program_list._entry_widgets[0]
+    entry.row.chip_clicked.emit(0)
+    entry.detail.btn_edit.click()
     assert lote._editing_idx == 0
     assert lote.compositor.btn_add.text() == "Atualizar"
     # Altera no compositor
@@ -923,7 +925,7 @@ def test_lote_aplicar_aos_marcados(app: QApplication, tmp_path) -> None:
 
     lote = LoteScreen()
     lote._on_adicionar(Edicao(tipo="swap", origem="G54", destino="G55"))  # 0 programas
-    assert len(lote._cards) == 1
+    assert len(lote.get_edicoes()) == 1
 
     # Sem programas marcados, chamar atribuir não associa nada
     lote._on_atribuir_marcados(0)

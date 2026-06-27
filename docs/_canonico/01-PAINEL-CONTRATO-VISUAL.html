@@ -693,7 +693,7 @@ button{font-family:inherit;}
               <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></span>
               <span class="sbnav__lbl">Editor 2D</span>
             </button></li>
-            <li><button class="sbnav__item" data-sc="verify" onclick="goScreen('verify')" title="Verificador em Lote">
+            <li><button class="sbnav__item" data-sc="verify" onclick="openVerifier()" title="Verificador em Lote">
               <span class="sbnav__ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 11l3 3 5-6"/></svg></span>
               <span class="sbnav__lbl">Verificador em Lote</span>
             </button></li>
@@ -969,7 +969,7 @@ button{font-family:inherit;}
       <span class="resumo-sep">·</span>
       <div class="resumo-stat warn-stat"><span class="num warn-num" id="s-warns">0</span> avisos</div>
     </div>
-    <button class="btn-verif" onclick="goScreen('verify')">
+    <button class="btn-verif" onclick="openVerifier()">
       <svg viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1.5"/><path d="M6 8l2 2 4-4"/></svg>
       Abrir no Verificador
     </button>
@@ -1103,6 +1103,13 @@ let navCollapsed = false;
 let rememberedFolder = null;
 let importSel = {};
 
+window.FlowNC = window.FlowNC || {};
+
+// Atalhos para a ponte Python (app real). Sem bridge (preview no navegador), as
+// funcoes caem no comportamento demo local.
+function _bridge(){return window.FlowNC&&window.FlowNC.bridge;}
+function _applyState(s){try{window.FlowNC.render(JSON.parse(s));}catch(_e){}}
+
 let savedModels = [
   {name:'Offset G54→G55', tab:'sub', data:{from:'G54',to:'G55'}},
   {name:'Refrigeração M08 no início', tab:'ins', data:{block:'M08',pos:'start'}}
@@ -1116,6 +1123,94 @@ const FOLDER = {path:'C:\\CNC\\FUROS\\', programs:[
   {id:'O2504',mod:'17/06 08:20',size:'1,2 KB'},
   {id:'O2505',mod:'16/06 13:05',size:'1,9 KB'}
 ]};
+
+const DEMO_STATE = {
+  version: 1,
+  screen: 'lote',
+  folder: FOLDER.path,
+  programs: [
+    {id:'O2500',name:'O2500.cnc',path:FOLDER.path,mod:'20/06 14:32',size:'2,1 KB',
+     chips:[{type:'sub',from:'G54',to:'G55',conflict:false}]},
+    {id:'O2501',name:'O2501.cnc',path:FOLDER.path,mod:'20/06 11:15',size:'1,8 KB',
+     chips:[{type:'sub',from:'M09',to:'M08',conflict:false},{type:'ren',prefix:'FURO_',newName:'FURO_001',conflict:false}]},
+    {id:'O2502',name:'O2502.cnc',path:FOLDER.path,mod:'19/06 09:00',size:'2,4 KB',
+     chips:[{type:'ins',block:'M08',pos:'start',conflict:false},{type:'sub',from:'G54',to:'G55',conflict:true,conflictMsg:'G54 não encontrado em O2502 — usa G55'}]},
+    {id:'O2503',name:'O2503.cnc',path:FOLDER.path,mod:'18/06 16:45',size:'1,6 KB',chips:[]}
+  ],
+  edits: [],
+  selectedProgramIds: [],
+  summary: {programsWithEdits: 3, plannedEdits: 5, warnings: 1},
+  modal: null
+};
+
+function normalizeProgram(p,state){
+  const selected = new Set(state.selectedProgramIds||[]);
+  return {
+    id: p.id,
+    name: p.name||p.id,
+    path: p.path||state.folder||'',
+    mod: p.mod||p.modified||'—',
+    size: p.size||'—',
+    chips: Array.isArray(p.chips)?p.chips:(Array.isArray(p.edits)?p.edits:[]),
+    sel: selected.has(p.id),
+    expanded: p.expanded ?? null
+  };
+}
+
+window.FlowNC.render = function render(state){
+  if(!state||state.version!==1)return;
+  rememberedFolder = state.folder ? {path: state.folder, programs: FOLDER.programs} : null;
+  const folderEl = document.getElementById('top-folder');
+  const folderTxt = document.getElementById('top-folder-txt');
+  if(folderEl&&folderTxt){
+    folderEl.classList.toggle('empty',!state.folder);
+    folderTxt.textContent = state.folder || 'Nenhuma pasta selecionada';
+  }
+  files = (state.programs||[]).map(p=>normalizeProgram(p,state));
+  if(state.verify)renderVerify(state.verify);
+  if(state.screen)goScreen(state.screen);
+  refreshEmpty();
+  renderFiles();
+  updateStats();
+  updateRenPreview();
+};
+
+// Verificador em Lote: monta a tabela de presenca de codigos a partir do estado.
+function renderVerify(v){
+  const tbl=document.querySelector('#sc-verify .vt');
+  if(!tbl||!v||!v.codes)return;
+  const head='<div class="vt-hd"><div>Programa</div>'+v.codes.map(c=>`<div>${c}</div>`).join('')+'</div>';
+  const rows=(v.rows||[]).map(r=>{
+    const cells=r.counts.map(n=>n>0
+      ?'<div><span class="badge-ok">✓</span></div>'
+      :'<div><span class="badge-err">✗</span></div>').join('');
+    return `<div class="vt-row"><div class="mono">${r.program}</div>${cells}</div>`;
+  }).join('');
+  tbl.innerHTML=head+rows;
+}
+function openVerifier(){
+  const b=_bridge();
+  if(b&&b.runVerify){b.runVerify('',_applyState);return;}
+  goScreen('verify');
+}
+
+window.FlowNC.connectBridge = function connectBridge(){
+  if(!window.qt||!window.qt.webChannelTransport||window.FlowNC.bridge)return;
+  const script=document.createElement('script');
+  script.src='qrc:///qtwebchannel/qwebchannel.js';
+  script.onload=()=>{
+    new QWebChannel(window.qt.webChannelTransport,channel=>{
+      window.FlowNC.bridge=channel.objects.flowNCBridge;
+      if(window.FlowNC.bridge&&window.FlowNC.bridge.getState){
+        window.FlowNC.bridge.getState(stateJson=>{
+          try{window.FlowNC.render(JSON.parse(stateJson));}
+          catch(_err){/* Mantem o estado demo se o backend retornar JSON invalido. */}
+        });
+      }
+    });
+  };
+  document.head.appendChild(script);
+};
 
 // ===== NAV =====
 function toggleNav(){navCollapsed=!navCollapsed;document.getElementById('app').classList.toggle('nav-col',navCollapsed);}
@@ -1225,7 +1320,11 @@ function saveModel(){
 function val(id){return document.getElementById(id).value.trim();}
 
 // ===== IMPORTADOR (painel direito, modo pasta) =====
+// Com a bridge embarcada (app real), a importacao usa o seletor de pasta nativo
+// do Windows via Python; sem bridge (preview no navegador), cai no modo simulado.
 function openImporter(){
+  const b=window.FlowNC&&window.FlowNC.bridge;
+  if(b&&b.pickFolder){b.pickFolder(s=>{try{window.FlowNC.render(JSON.parse(s));}catch(_e){}});return;}
   rememberedFolder=FOLDER;
   document.getElementById('top-folder').classList.remove('empty');
   document.getElementById('top-folder-txt').textContent=FOLDER.path;
@@ -1237,7 +1336,11 @@ function openImporter(){
   renderImporter();
   openPanelShell();
 }
-function repickFolder(){toast('Seletor de pasta do Windows (simulado)');openImporter();}
+function repickFolder(){
+  const b=window.FlowNC&&window.FlowNC.bridge;
+  if(b&&b.pickFolder){b.pickFolder(s=>{try{window.FlowNC.render(JSON.parse(s));}catch(_e){}});return;}
+  toast('Seletor de pasta do Windows (simulado)');openImporter();
+}
 function renderImporter(){
   const inWs=new Set(files.map(f=>f.id));
   document.getElementById('imp-list').innerHTML=FOLDER.programs.map(p=>{
@@ -1314,7 +1417,7 @@ function renderFiles(){
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line"><span class="mono">${f.name}.cnc</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
+        <div class="nm-line"><span class="mono">${f.name}</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
         <div class="act"><button class="btn-edit" onclick="openEditor(${fi})" title="Editar rápido o G-code"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button></div>
@@ -1353,11 +1456,40 @@ function renderFiles(){
 }
 
 // ===== SELECT =====
-function toggleSel(fi){files[fi].sel=!files[fi].sel;renderFiles();updateStats();updateRenPreview();}
-function toggleAll(){const any=files.some(f=>!f.sel);files.forEach(f=>f.sel=any);renderFiles();updateStats();updateRenPreview();}
+function toggleSel(fi){
+  const b=_bridge();
+  if(b&&b.selectProgram){b.selectProgram(files[fi].id,!files[fi].sel,_applyState);updateRenPreview();return;}
+  files[fi].sel=!files[fi].sel;renderFiles();updateStats();updateRenPreview();
+}
+function toggleAll(){
+  const any=files.some(f=>!f.sel);
+  const b=_bridge();
+  if(b&&b.selectProgram){files.forEach(f=>b.selectProgram(f.id,any,_applyState));updateRenPreview();return;}
+  files.forEach(f=>f.sel=any);renderFiles();updateStats();updateRenPreview();
+}
 
 // ===== ADD EDIT =====
+function _editPayload(){
+  if(activeTab==='sub'){const from=val('sub-from'),to=val('sub-to');if(!from||!to){toast('Preencha "De" e "Para"');return null;}return {type:'sub',from,to};}
+  if(activeTab==='ins'){const block=val('ins-block'),pos=document.getElementById('ins-pos').value;if(!block){toast('Preencha o bloco');return null;}return {type:'ins',block,pos};}
+  if(activeTab==='ren'){const prefix=val('ren-prefix'),num=parseInt(document.getElementById('ren-num').value)||1;if(!prefix){toast('Preencha o prefixo');return null;}return {type:'ren',prefix,num};}
+  if(activeTab==='rem'){const code=val('rem-code');if(!code){toast('Preencha o código');return null;}return {type:'rem',code};}
+  return null;
+}
 function addEdit(){
+  const b=_bridge();
+  if(b&&b.createEdit){
+    const sel=files.filter(f=>f.sel);
+    if(!sel.length)return toast('Marque ao menos um programa');
+    const payload=_editPayload();if(!payload)return;
+    payload.targets=sel.map(f=>f.id);
+    b.createEdit(JSON.stringify(payload),s=>{
+      const r=JSON.parse(s);
+      if(r&&r.ok===false)return toast(r.error||'Não foi possível criar a edição');
+      window.FlowNC.render(r);toast(`Edição adicionada a ${sel.length} programa(s)`);
+    });
+    return;
+  }
   const sel=files.filter(f=>f.sel);
   if(!sel.length)return;
   if(activeTab==='sub'){
@@ -1384,7 +1516,11 @@ function addEdit(){
 // ===== CHIP EXPAND =====
 function expandChip(fi,ci){files[fi].expanded=(files[fi].expanded===ci?null:ci);renderFiles();}
 function collapseChip(fi){files[fi].expanded=null;renderFiles();}
-function removeChip(fi,ci){files[fi].chips.splice(ci,1);files[fi].expanded=null;renderFiles();updateStats();}
+function removeChip(fi,ci){
+  const b=_bridge();const chip=files[fi].chips[ci];
+  if(b&&b.removeProgramEdit&&chip&&chip.editId){b.removeProgramEdit(files[fi].id,chip.editId,_applyState);return;}
+  files[fi].chips.splice(ci,1);files[fi].expanded=null;renderFiles();updateStats();
+}
 
 // ===== BLOCKER =====
 function checkBlocker(){
@@ -1418,10 +1554,19 @@ function openEditor(fi){
   panelIdx=fi;panelMode='edit';
   const f=files[fi];
   setPanelMode();
-  document.getElementById('sp-title').textContent=f.name+'.cnc';
+  document.getElementById('sp-title').textContent=f.name;
   document.getElementById('sp-sub').textContent='Editar rápido · Salvar grava imediatamente';
-  renderGCode(f.id);
   document.getElementById('find-q').value='';document.getElementById('rep-q').value='';document.getElementById('find-ct').textContent='—';
+  const b=_bridge();
+  if(b&&b.openEditor){
+    b.openEditor(f.id,s=>{
+      const r=JSON.parse(s);
+      if(r&&r.ok&&r.data){GC[f.id]=r.data.content;renderGCode(f.id);}
+      else{toast((r&&r.error)||'Não foi possível abrir o editor');}
+    });
+    openPanelShell();return;
+  }
+  renderGCode(f.id);
   openPanelShell();
 }
 function closePanel(){document.getElementById('side-panel').classList.remove('open');document.getElementById('scrim').classList.remove('on');}
@@ -1458,10 +1603,28 @@ function doReplace(){
   GC[id]=GC[id].replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),r);
   renderGCode(id);doFind();toast('Ocorrências substituídas');
 }
-function savePanel(){const fb=document.getElementById('save-fb');fb.classList.add('on');setTimeout(()=>fb.classList.remove('on'),1800);}
+function savePanel(){
+  const b=_bridge();
+  if(b&&b.saveEditor&&panelIdx!==null){
+    const id=files[panelIdx].id;
+    b.saveEditor(id,GC[id]||'',s=>{
+      const r=JSON.parse(s);
+      if(r&&r.ok){const fb=document.getElementById('save-fb');fb.classList.add('on');setTimeout(()=>fb.classList.remove('on'),1800);}
+      else{toast((r&&r.error)||'Falha ao salvar');}
+    });
+    return;
+  }
+  const fb=document.getElementById('save-fb');fb.classList.add('on');setTimeout(()=>fb.classList.remove('on'),1800);
+}
 
 // ===== CONFIRM / EXEC =====
 function openConfirm(){
+  const b=_bridge();
+  // Conferencia real: roda a MESMA cadeia logica da publicacao (sem gravar).
+  if(b&&b.runCheck){b.runCheck('',s=>{_applyState(s);_openConfirmUI();});return;}
+  _openConfirmUI();
+}
+function _openConfirmUI(){
   const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
   const warns=files.reduce((s,f)=>s+f.chips.filter(c=>c.conflict).length,0);
   const progs=files.filter(f=>f.chips.length>0).length;
@@ -1483,7 +1646,7 @@ function buildReport(){
     const item=document.createElement('div');
     item.className='report-item '+(warns?'err':'ok');
     item.innerHTML=`<span class="ri-icon ${warns?'err':'ok'}"><svg viewBox="0 0 16 16">${warns?'<path d="M8 4v5M8 12h.01"/>':'<path d="M3 8l3.5 3.5L13 4"/>'}</svg></span>
-      <span class="ri-name">${f.name}.cnc</span>
+      <span class="ri-name">${f.name}</span>
       <span class="ri-msg">${warns?`${ok} aplicada(s) · ${warns} com aviso`:`${f.chips.length} alteração(ões) aplicada(s)`}</span>`;
     rl.appendChild(item);
   });
@@ -1492,6 +1655,24 @@ function buildReport(){
 }
 function executeAll(){
   closeConfirm();
+  const b=_bridge();
+  if(b&&b.publish){
+    document.getElementById('modal-progress').classList.add('on');
+    const total=files.filter(f=>f.chips.length>0).length;
+    document.getElementById('prog-bar').style.width='100%';
+    document.getElementById('prog-count').innerHTML=`<span class="mono">${total}</span> de <span class="mono">${total}</span> programas`;
+    b.publish(s=>{
+      const st=JSON.parse(s);
+      window.FlowNC.render(st);
+      executed=true;
+      document.getElementById('modal-progress').classList.remove('on');
+      buildReport();
+      const m=st.modal||{};
+      if(m.erros&&m.erros.length){document.getElementById('report-sub').textContent='Concluído com erros: '+m.erros.join(' · ');}
+      document.getElementById('modal-report').classList.add('on');
+    });
+    return;
+  }
   const queue=files.filter(f=>f.chips.length>0);
   const total=queue.length;
   const bar=document.getElementById('prog-bar');
@@ -1523,19 +1704,7 @@ function toast(msg){const t=document.getElementById('toast');document.getElement
 
 // ===== SEED (demo: já com pasta importada e estados visíveis) =====
 function seedDemo(){
-  rememberedFolder=FOLDER;
-  document.getElementById('top-folder').classList.remove('empty');
-  document.getElementById('top-folder-txt').textContent=FOLDER.path;
-  files=[
-    {id:'O2500',name:'O2500',path:FOLDER.path,mod:'20/06 14:32',size:'2,1 KB',sel:false,expanded:null,
-     chips:[{type:'sub',from:'G54',to:'G55',conflict:false}]},
-    {id:'O2501',name:'O2501',path:FOLDER.path,mod:'20/06 11:15',size:'1,8 KB',sel:false,expanded:null,
-     chips:[{type:'sub',from:'M09',to:'M08',conflict:false},{type:'ren',prefix:'FURO_',newName:'FURO_001',conflict:false}]},
-    {id:'O2502',name:'O2502',path:FOLDER.path,mod:'19/06 09:00',size:'2,4 KB',sel:false,expanded:null,
-     chips:[{type:'ins',block:'M08',pos:'start',conflict:false},{type:'sub',from:'G54',to:'G55',conflict:true,conflictMsg:'G54 não encontrado em O2502 — usa G55'}]},
-    {id:'O2503',name:'O2503',path:FOLDER.path,mod:'18/06 16:45',size:'1,6 KB',sel:false,expanded:null,chips:[]}
-  ];
-  refreshEmpty();
+  window.FlowNC.render(DEMO_STATE);
 }
 
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
@@ -1549,8 +1718,7 @@ document.addEventListener('keydown',e=>{
 setupCombos();
 refreshModels();
 seedDemo();
-renderFiles();
-updateStats();
+window.FlowNC.connectBridge();
 </script>
 </body>
 </html>
