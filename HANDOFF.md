@@ -1,17 +1,16 @@
 # Handoff — FlowNC — 27/06/2026
 
-Status: missão de QA prática concluída + 1 correção + 2 protocolos novos (testes e limpeza)
+Status: rotina de limpeza/arquivamento executada (1ª rodada do protocolo)
 
 Feito nesta sessão:
-- **QA prático ponta a ponta** do app real (HTML no QWebEngine + ponte): harness `flownc/tests/qa_agent_test.py` que dirige a UI como usuário (importar→substituir→conferir→publicar grava no disco), captura screenshots e erros de JS. 17/17 fluxos PASS. Relatório em `RELATORIO_QA.md`.
-- **Bug #1 corrigido:** aba Renomear aceitava nome inválido (ex.: `a/b`) e só falhava no relatório final. Validação reativada no HTML (prévia+bloqueio) e na ponte (`web_bridge._build_edicao` ramo `ren`, reusa `core.rename_file.nome_invalido`). Teste de regressão em `test_web_bridge.py`. **211 testes pytest verdes**.
-- **B4 confirmado resolvido:** "Abrir no Verificador" e "Executar" a ~56px; vão entre eles não dispara nada; só 2 caminhos intencionais ao Verificador.
-- **Protocolo de testes:** `docs/operacional/PROTOCOLO-DE-TESTES.md` (como rodar, armadilhas, histórico).
-- **Protocolo de limpeza/arquivamento:** `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` (arquivar≠apagar, proposta+aprovação, `_arquivo/DATA/`+manifesto).
-- **Guias religados** (CLAUDE.md, 02-CONTEXTO §18, 00-LEIA-ME): gatilhos "fazer os testes" e "limpar o projeto" → abrir o protocolo certo só sob pedido.
-- `.gitignore`: ignora `screenshots/` e `flownc/tests/_qa_findings.json` (artefatos regerados).
+- **Limpeza de documentos (protocolo `PROTOCOLO-DE-LIMPEZA.md`):** proposta apresentada + aprovada pelo Mestre, depois `git mv` (arquivar≠apagar).
+- **3 docs arquivados** em `_arquivo/2026-06-27/` (missão Lote por "port manual", superada pela UI-HTML): `MISAO-SISTEMA-FIEL-AO-CONTRATO.md`, `Protocolos/PROTOCOLO-EXECUCAO-MISSAO-LOTE.md`, `Protocolos/README.md`. Manifesto reversível em `_arquivo/2026-06-27/MANIFESTO.md`.
+- **Mantidos por decisão do Mestre:** `docs/Protocolos/PROTOCOLO-REVISAO-VISUAL.md` e `RELATORIO_QA.md` (recente).
+- Histórico de limpezas registrado na seção 8 do protocolo. Sem referências órfãs em guias vivos.
+- Commit `69e8ff1` (sem push).
 
-Onde parou: tudo implementado, testado e documentado; commit feito (sem push).
-Próximo passo: lacunas de QA sem teste automático (inserir bloco, editor individual, tabela do Verificador com dados, salvar modelo) — rodar quando o Mestre pedir "fazer os testes".
+Onde parou: limpeza concluída e commitada; pasta `docs/planos/` removida (ficou vazia).
+Próximo passo: frente ativa = Editor 2D (planejamento em `docs/PLANEJAMENTO/EDITOR-2D-*`) — montar o mockup navegável a partir do brief. Ou "fazer os testes" para as lacunas de QA.
 Blockers: nenhum.
+Arquivos tocados: HANDOFF.md, PROTOCOLO-DE-LIMPEZA.md, _arquivo/2026-06-27/* (+ 3 movidos).
 Retomar com: "continuar"
