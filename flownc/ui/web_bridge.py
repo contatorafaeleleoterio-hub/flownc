@@ -30,12 +30,27 @@ _CNC_SUFFIXES = {
 }
 
 
+def _is_cnc_file(path: Path) -> bool:
+    """Decide se um arquivo conta como programa CNC para a importacao.
+
+    Vale: extensao reconhecida (`_CNC_SUFFIXES`) OU **sem extensao nenhuma**.
+    Muitos controles (Fanuc/Mazak) gravam o programa so com o numero `O####`,
+    sem extensao — por isso esses tambem entram. Arquivos com extensao nao-CNC
+    (`.pdf`, `.png`, etc.) continuam de fora.
+    """
+    if not path.is_file():
+        return False
+    suffix = path.suffix.lower()
+    return suffix == "" or suffix in _CNC_SUFFIXES
+
+
 def initial_web_state() -> dict[str, Any]:
     """Estado minimo versionado que a Web UI entende."""
     return {
         "version": 1,
         "screen": "lote",
         "folder": "",
+        "importFolder": None,
         "programs": [],
         "edits": [],
         "selectedProgramIds": [],
@@ -94,6 +109,8 @@ class FlowNCBridge(QObject):
         self._state = state or initial_web_state()
         # Caminhos reais por id (id == basename), fonte de verdade dos arquivos.
         self._paths: dict[str, Path] = {}
+        # Candidatos da gaveta de importacao (id -> Path), antes de entrar na area.
+        self._import_paths: dict[str, Path] = {}
         # Edicoes do lote: (id, Edicao). Edicao e o mesmo dominio testado do app.
         self._edits: list[tuple[str, Edicao]] = []
         self._edit_seq = 0
@@ -114,20 +131,22 @@ class FlowNCBridge(QObject):
     # ----- carregamento de arquivos -----
     @Slot(result=str)
     def pickFolder(self) -> str:
-        """Abre o seletor de pasta nativo e carrega os programas CNC dela."""
+        """Abre o seletor de pasta nativo e lista os CNC dela na gaveta.
+
+        Os arquivos NAO entram direto na area de trabalho: ficam em `importFolder`
+        para o usuario escolher quais importar (ver `importPrograms`).
+        """
         folder = QFileDialog.getExistingDirectory(None, "Escolher pasta de programas")
         if not folder:
             return self.getState()
         base = Path(folder)
-        paths = sorted(
-            p for p in base.iterdir()
-            if p.is_file() and p.suffix.lower() in _CNC_SUFFIXES
-        )
-        self._paths = {p.name: p for p in paths}
+        paths = sorted(p for p in base.iterdir() if _is_cnc_file(p))
+        self._import_paths = {p.name: p for p in paths}
         self._state["folder"] = str(base) + "\\"
-        self._state["programs"] = [_program_from_path(p) for p in paths]
-        self._state["selectedProgramIds"] = []
-        self._recompute_summary()
+        self._state["importFolder"] = {
+            "path": str(base) + "\\",
+            "programs": [_program_from_path(p) for p in paths],
+        }
         return self.getState()
 
     @Slot(result=str)
@@ -152,6 +171,28 @@ class FlowNCBridge(QObject):
         if not self._state["folder"] and self._state["programs"]:
             self._state["folder"] = str(Path(files[0]).parent) + "\\"
         self._recompute_summary()
+        return self.getState()
+
+    @Slot(str, result=str)
+    def importPrograms(self, ids_json: str) -> str:
+        """Move da gaveta para a area de trabalho apenas os ids marcados.
+
+        `ids_json` = lista JSON de ids (basenames). Ids fora de `_import_paths`
+        ou ja presentes na area sao ignorados (nao duplica).
+        """
+        try:
+            ids = json.loads(ids_json)
+        except (TypeError, ValueError):
+            return self._err("Lista de programas invalida")
+        existing = {p["id"] for p in self._state["programs"]}
+        for pid in ids:
+            path = self._import_paths.get(pid)
+            if path is None or pid in existing:
+                continue
+            self._paths[pid] = path
+            self._state["programs"].append(_program_from_path(path))
+            existing.add(pid)
+        self._rebuild_derived()
         return self.getState()
 
     @Slot(str, bool, result=str)
