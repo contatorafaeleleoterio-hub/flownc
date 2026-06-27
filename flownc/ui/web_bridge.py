@@ -19,7 +19,7 @@ from core.file_handler import read_file
 from core.inplace_save import salvar_no_lugar
 from core.matcher import find_spans
 from core.models import Mode
-from core.rename_file import renomear_em_duas_fases
+from core.rename_file import nome_invalido, renomear_em_duas_fases
 from ui.components.compositor_v4 import Edicao
 from ui.lote_scan import aplicar_edicoes_no_programa, no_escopo, scan_lote, track_renomeacoes
 
@@ -293,6 +293,9 @@ class FlowNCBridge(QObject):
                 raise ValueError("Preencha o prefixo do novo nome")
             num = int(p.get("num") or 1)
             novo = f"{prefix}{str(num).zfill(3)}"
+            erro = nome_invalido(novo)  # mesma regra do core/rename_file
+            if erro:
+                raise ValueError(erro)
             return Edicao(tipo="rename", novo_nome=novo, programas=paths[:1])
         raise ValueError(f"Tipo de edicao desconhecido: {tipo!r}")
 

@@ -1,22 +1,17 @@
 # Handoff — FlowNC — 27/06/2026
 
-Status: bugs UI + redesenho de gavetas IMPLEMENTADOS (aguardando validação visual do Mestre)
+Status: missão de QA prática concluída + 1 correção + 2 protocolos novos (testes e limpeza)
 
-Feito nesta sessão (9 etapas do plano, no contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`):
-- B3: regra `prefers-reduced-motion` neutralizada no HTML + Windows `MinAnimate=1` (registro+broadcast).
-- G1: `.btn-edit` ao DS (radius-md); cabeçalho "Fechar"(X) → "Voltar" estilo `.ghost`; rodapés "Fechar"→"Voltar"; `.btn-cancel` fundo transparente.
-- G2: painel direito virou GAVETA — trilho de abas recolhidas na borda direita (Editor/Importar), sem scrim, animação `--t`+cubic-bezier; `.app-body` ganhou `padding-right:46px`.
-- G3: gaveta de edição em 2 colunas (lista de programas `#edit-list` + editor); clicar em outro programa troca via `openEditor` sem fechar; `renderEditList()`.
-- G4: aba "Importar" reaproveita `openImporter`/`mode-import` (sem backend novo).
-- B1: "Salvar modelo" agora usa modal do DS (`#modal-savemodel`) no lugar do `prompt()` nativo.
-- B2: barra do Executar (ramo bridge) enche ~700ms garantidos antes de fechar (`executeAll`).
-- B4: "Abrir no Verificador" afastado do "Executar" (espaçador `.exec-gap`, sem o "|").
+Feito nesta sessão:
+- **QA prático ponta a ponta** do app real (HTML no QWebEngine + ponte): harness `flownc/tests/qa_agent_test.py` que dirige a UI como usuário (importar→substituir→conferir→publicar grava no disco), captura screenshots e erros de JS. 17/17 fluxos PASS. Relatório em `RELATORIO_QA.md`.
+- **Bug #1 corrigido:** aba Renomear aceitava nome inválido (ex.: `a/b`) e só falhava no relatório final. Validação reativada no HTML (prévia+bloqueio) e na ponte (`web_bridge._build_edicao` ramo `ren`, reusa `core.rename_file.nome_invalido`). Teste de regressão em `test_web_bridge.py`. **211 testes pytest verdes**.
+- **B4 confirmado resolvido:** "Abrir no Verificador" e "Executar" a ~56px; vão entre eles não dispara nada; só 2 caminhos intencionais ao Verificador.
+- **Protocolo de testes:** `docs/operacional/PROTOCOLO-DE-TESTES.md` (como rodar, armadilhas, histórico).
+- **Protocolo de limpeza/arquivamento:** `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` (arquivar≠apagar, proposta+aprovação, `_arquivo/DATA/`+manifesto).
+- **Guias religados** (CLAUDE.md, 02-CONTEXTO §18, 00-LEIA-ME): gatilhos "fazer os testes" e "limpar o projeto" → abrir o protocolo certo só sob pedido.
+- `.gitignore`: ignora `screenshots/` e `flownc/tests/_qa_findings.json` (artefatos regerados).
 
-Validação: `pytest` 210 passou (venv `flownc/.venv`); app sobe sem erro.
-
-Onde parou: tudo implementado e testado; falta o Mestre validar visualmente no app.
-Próximo passo: colher feedback visual; em especial CONFIRMAR a origem do clique acidental (B4) — se vinha de outro ponto, ajustar lá.
+Onde parou: tudo implementado, testado e documentado; commit feito (sem push).
+Próximo passo: lacunas de QA sem teste automático (inserir bloco, editor individual, tabela do Verificador com dados, salvar modelo) — rodar quando o Mestre pedir "fazer os testes".
 Blockers: nenhum.
-Arquivos tocados: `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (UI real); registro do Windows (MinAnimate).
-
 Retomar com: "continuar"

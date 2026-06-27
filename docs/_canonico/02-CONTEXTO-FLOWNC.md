@@ -270,6 +270,8 @@ Abra **só** o que a tarefa exigir:
 - **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/07-ARQUITETURA.md` — inclui o **contrato de domínio CNC** (tokenização/borda, encoding/EOL/BOM, estados do lote/alteração, edge cases).
 - **Produto e decisões:** `docs/_canonico/06-PRD.md` (não-objetivos, personas, riscos e métricas) + `docs/_canonico/08-DECISOES.md`.
 - **Como rodar / comandos de teste:** `CONTRIBUTING.md` (raiz).
+- **Testes práticos / QA (só abrir quando o Mestre pedir para testar):** `docs/operacional/PROTOCOLO-DE-TESTES.md` — protocolo executável (`flownc/tests/qa_agent_test.py`), o que já foi testado, armadilhas e histórico.
+- **Limpeza / arquivamento de docs (só abrir quando o Mestre pedir limpeza):** `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` — como arquivar (não apagar) documentos obsoletos em `_arquivo/`, com proposta+aprovação e manifesto.
 - **Plano de execução vivo:** `PLAN.md` (raiz).
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.

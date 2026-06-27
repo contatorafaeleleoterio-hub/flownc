@@ -19,7 +19,7 @@
 - `flownc/ui/` — interface v4: `main_window.py` (maestro: topo + rail + `QStackedWidget`), `components/` (`rail.py`, `top_bar.py`, `code_combo.py`), `screens/` (Lote/Editor/Códigos/Histórico), `editor_panel.py` (motor de edição, adaptado no Bloco 7).
 - `flownc/core/` — lógica estável (`inplace_save.py`, matcher, etc.).
 - `docs/_canonico/` — **contratos protegidos** (não mudar sem autorização), numerados por importância: **`01-PAINEL-CONTRATO-VISUAL.html` ★ contrato visual**, **`02-CONTEXTO-FLOWNC.md` ★ fonte de verdade única**, `03-DESIGN-SYSTEM.html` + `04-DESIGN-SYSTEM.md` + `05-MAPA-ELEMENTOS.md`, `06-PRD.md`, `07-ARQUITETURA.md`, `08-DECISOES.md`, `09-GUIA-INTERACOES.md`. Ver `docs/_canonico/00-LEIA-ME.md`.
-- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
+- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`, **`PROTOCOLO-DE-TESTES.md` (testes práticos/QA — só abrir quando o Mestre pedir testes)**, **`PROTOCOLO-DE-LIMPEZA.md` (arquivar docs antigos — só abrir quando o Mestre pedir limpeza)**. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
 - `docs/` — apoio/referência (não-contrato) e `docs/operacional/` (vivos). Material antigo em `_descarte/`.
 - `openspec/` — fluxo OpenSpec (propose → apply → archive).
 
@@ -27,6 +27,12 @@
 
 ### Início de sessão (gatilho: "continuar")
 Ler **apenas** este `CLAUDE.md` (automático) + **`docs/_canonico/02-CONTEXTO-FLOWNC.md`** + `HANDOFF.md`. Resumir em ≤3 linhas (onde parou + próximo passo) e executar. **Não varrer o projeto**; só abrir outros arquivos se a tarefa exigir. (Objetivo: economizar tokens — todo o contexto está no doc consolidado.)
+
+### Testes práticos / QA (gatilho: "fazer os testes", "testar o app", "rodar o QA")
+**Só então** abrir **`docs/operacional/PROTOCOLO-DE-TESTES.md`** (fora desse pedido, não ler — economia de contexto). Esse doc diz o que já foi testado, como rodar de forma otimizada (1 comando), o que evitar e o histórico. Resumo: rodar `flownc/.venv/Scripts/python.exe flownc/tests/qa_agent_test.py`, ler `flownc/tests/_qa_findings.json` + `screenshots/`, reportar em lista simples sem jargão e **só corrigir bug após aprovação do Mestre**.
+
+### Limpeza / arquivamento (gatilho: "limpar o projeto", "limpeza de arquivos", "arquivar documentos antigos", "organizar a documentação")
+**Só então** abrir **`docs/operacional/PROTOCOLO-DE-LIMPEZA.md`** (fora desse pedido, não ler). Resumo: varrer docs candidatos a obsoletos, **propor a lista com motivos e esperar aprovação**, e só então **mover** (nunca apagar) para `_arquivo/AAAA-MM-DD/` com `git mv` + `MANIFESTO.md`. Lista de protegidos (canônicos, guias vivos, código) é sagrada.
 
 ### Fim de sessão (gatilho: "fim de sessão" ou "encerrar sessão")
 1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo passo).

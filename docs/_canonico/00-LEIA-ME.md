@@ -17,4 +17,4 @@ Esta pasta contém os **contratos** do FlowNC: a fonte de verdade do produto, da
 - `10-RESPONSIVIDADE.md` — dimensionamento/breakpoints (alinhado ao mockup).
 - Versionamento/changelog destes contratos: `../operacional/HISTORICO-VERSOES.md`.
 
-Documentos **vivos** (que mudam na rotina) ficam fora daqui: `../operacional/` e a raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`). Índice geral: `../README.md`.
+Documentos **vivos** (que mudam na rotina) ficam fora daqui: `../operacional/` e a raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`). Testes práticos/QA: `../operacional/PROTOCOLO-DE-TESTES.md` (abrir só quando o Mestre pedir testes). Limpeza/arquivamento: `../operacional/PROTOCOLO-DE-LIMPEZA.md` (abrir só quando o Mestre pedir limpeza). Índice geral: `../README.md`.

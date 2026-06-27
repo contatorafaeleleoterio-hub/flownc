@@ -1,5 +1,12 @@
 # Lessons — FlowNC
 
+## 2026-06-27 (QA prático autônomo) — como testar a UI HTML/QWebEngine como usuário + protocolos
+- **Dirigir a UI real por dentro com `runJavaScript`, não Playwright.** Playwright/CDP **aborta** no QtWebEngine (`Browser.setDownloadBehavior` não implementado). O caminho confiável: subir `FlowNCWebShell` real e chamar via `QWebEnginePage.runJavaScript` **as mesmas funções globais que os botões chamam** (`openImporter`, `addEdit`, `executeAll`...), lendo o DOM de volta. Screenshots por `QWidget.grab()`; diálogos nativos por *monkeypatch* de `QFileDialog`; sandbox descartável (Publicar grava no disco DE VERDADE).
+- **`let files` (e `let/const` no topo do script) NÃO viram `window.files`** — ficam no escopo léxico global. Checagens devem usar o nome puro (`files`), não `window.files` (dá `undefined` e gera falso-negativo). Funções `function foo(){}` viram `window.foo`.
+- **Console do Windows é cp1252:** sem `sys.stdout.reconfigure(encoding="utf-8")`, imprimir `→`/acento derruba o script. Linha `GPU state invalid...` no fim = ruído de encerramento do WebEngine, ignorar.
+- **Regressão de migração Qt→HTML:** guardas que a UI Qt tinha (ex.: bloquear nome de arquivo inválido no compositor) podem se perder no port HTML. Validar nome cedo (HTML + ponte) reusando a regra do core (`nome_invalido`), não só no relatório final da publicação.
+- **Protocolos sob gatilho (anti-clutter):** testes e limpeza viram docs vivos em `docs/operacional/` lidos **só quando o Mestre pede** (gatilhos em CLAUDE.md). Limpeza = arquivar≠apagar (`git mv` → `_arquivo/DATA/` + manifesto, proposta+aprovação antes).
+
 ## 2026-06-27 (revisão de bugs de UI) — onde os bugs vivem agora + armadilhas do fluxo HTML/bridge
 - **Bug de UI = editar o contrato canônico.** Como a UI real é o HTML `01-PAINEL-CONTRATO-VISUAL.html` no QWebEngine (via `web_shell.py`, padrão do `main.py`), todo defeito de interação/visual se corrige nesse HTML — não na Qt nativa (`ui/screens/`, só fallback `FLOWNC_WEB_UI=0`). Antes de caçar bug, confirmar QUAL UI está rodando.
 - **`prompt()/confirm()/alert()` nativos vazam o estilo do Chromium.** "Salvar modelo" usava `prompt()` → fora do DS. Toda entrada/confirmação deve ser modal do app (reusar `.modal-overlay`/`.modal-box`).

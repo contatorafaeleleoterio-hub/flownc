@@ -1318,12 +1318,20 @@ function switchTab(t){
     document.getElementById('p-'+x).classList.toggle('on',x===t);
   });
 }
+// Caracteres proibidos em nome de arquivo no Windows (espelha core/rename_file.py
+// CARACTERES_INVALIDOS). Avisa o operador na hora, antes de virar edição.
+function _nomeInvalido(nome){
+  const m=(nome||'').match(/[\\/:*?"<>|]/g);
+  return m?('Nome inválido: não pode conter '+Array.from(new Set(m)).join(' ')):null;
+}
 function updateRenPreview(){
   const prefix=document.getElementById('ren-prefix').value||'';
   const num=parseInt(document.getElementById('ren-num').value)||1;
   const sel=files.filter(f=>f.sel);
   const el=document.getElementById('ren-preview');
   if(!prefix){el.textContent=sel.length?'Informe um prefixo':'Selecione um programa';el.className='ren-preview empty';return;}
+  const bad=_nomeInvalido(prefix);
+  if(bad){el.textContent=bad;el.className='ren-preview empty';return;}
   const name=sel.length?sel[0].name:'(1º selecionado)';
   el.textContent=`${name} → ${prefix}${String(num).padStart(3,'0')}`;
   el.className='ren-preview';
@@ -1593,7 +1601,7 @@ function removeProgramFromWorkspace(fi){
 function _editPayload(){
   if(activeTab==='sub'){const from=val('sub-from'),to=val('sub-to');if(!from||!to){toast('Preencha "De" e "Para"');return null;}return {type:'sub',from,to};}
   if(activeTab==='ins'){const block=val('ins-block'),pos=document.getElementById('ins-pos').value;if(!block){toast('Preencha o bloco');return null;}return {type:'ins',block,pos};}
-  if(activeTab==='ren'){const prefix=val('ren-prefix'),num=parseInt(document.getElementById('ren-num').value)||1;if(!prefix){toast('Preencha o prefixo');return null;}return {type:'ren',prefix,num};}
+  if(activeTab==='ren'){const prefix=val('ren-prefix'),num=parseInt(document.getElementById('ren-num').value)||1;if(!prefix){toast('Preencha o prefixo');return null;}const bad=_nomeInvalido(prefix);if(bad){toast(bad);return null;}return {type:'ren',prefix,num};}
   if(activeTab==='rem'){const code=val('rem-code');if(!code){toast('Preencha o código');return null;}return {type:'rem',code};}
   return null;
 }

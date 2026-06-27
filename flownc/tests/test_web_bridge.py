@@ -100,3 +100,32 @@ def test_remove_program_sai_da_area(app, tmp_path) -> None:
     assert "A.nc" not in bridge._paths
     # o arquivo no disco continua existindo
     assert a.exists()
+
+
+def test_create_edit_rename_nome_invalido_e_rejeitado(app, tmp_path) -> None:
+    """createEdit com prefixo de nome ilegal (`/`, `:`...) volta erro e nao cria edicao.
+
+    Regressao: a UI Qt antiga ja barrava nome invalido no compositor; na migracao
+    para HTML a guarda se perdeu e o nome so falhava no relatorio final da
+    publicacao. A bridge agora reaproveita a regra do core (`nome_invalido`).
+    """
+    import json
+
+    a = tmp_path / "O0001.nc"
+    a.write_text("O0001\nN10 G54\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"O0001.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+
+    res = json.loads(bridge.createEdit(json.dumps(
+        {"type": "ren", "prefix": "a/b", "num": 1, "targets": ["O0001.nc"]})))
+    assert res["ok"] is False
+    assert "/" in res["error"]
+    assert bridge._edits == []  # nenhuma edicao montada
+
+    # nome valido continua passando e vira edicao de rename
+    bridge.createEdit(json.dumps(
+        {"type": "ren", "prefix": "FURO_", "num": 1, "targets": ["O0001.nc"]}))
+    assert len(bridge._edits) == 1
+    assert bridge._edits[0][1].tipo == "rename"
+    assert bridge._edits[0][1].novo_nome == "FURO_001"
