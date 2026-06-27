@@ -107,7 +107,7 @@ original. Como o histórico foi preservado, `git log --follow` mostra a vida int
 ---
 
 ## 8. Histórico de limpezas
-- *(vazio — registrar aqui cada rotina: data, nº de arquivos arquivados, link do manifesto.)*
+- **2026-06-27** — 3 arquivos arquivados (missão Lote por port manual, superada pela UI-HTML): `MISAO-SISTEMA-FIEL-AO-CONTRATO.md` + `PROTOCOLO-EXECUCAO-MISSAO-LOTE.md` + `Protocolos/README.md`. Manifesto: `_arquivo/2026-06-27/MANIFESTO.md`.
 
 ---
 
