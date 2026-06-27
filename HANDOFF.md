@@ -1,26 +1,33 @@
 # Handoff
 
-etapa_concluida: editor-2d-espec-design
-proximo_comando: gerar mockup navegável do Editor 2D
+etapa_concluida: relatorio-bugs-ui + plano-redesenho-gavetas (planejado, aguardando execucao)
+proximo_comando: executar etapa 1 do plano (animacoes: ligar no Windows + neutralizar prefers-reduced-motion no HTML)
 status: pronto
 
 ## Resumo da sessão (27/06/2026)
-Nova tela: **Editor de Código CNC (Editor 2D)**. Validei a pesquisa `~/Downloads/FlowNC_Editor_CNC_Planejamento_v1.md`, fiz entrevista de refino (8 decisões via AskUserQuestion) e entreguei o descritivo técnico **só de design/interação** em `docs/EDITOR-2D-ESPEC-DESIGN.md`.
+Mestre testou o app e pediu varredura de bugs + correção de detalhes de interação. **Descoberta-chave:**
+a UI REAL hoje é o HTML canônico `01-PAINEL-CONTRATO-VISUAL.html` carregado no QWebEngineView via
+`flownc/ui/web_shell.py` (padrão do `main.py`; a Qt nativa em `ui/screens/` é fallback só com
+`FLOWNC_WEB_UI=0`). Logo, corrigir UI = editar o contrato canônico. Backend via `flowNCBridge`
+(`flownc/ui/web_bridge.py`). Plano completo salvo em
+`C:\Users\USUARIO\.claude\plans\seguinte-preciso-que-voc-logical-rose.md`.
 
-## Decisões travadas (no doc, §2)
-- Paleta de snippets = painel FIXO ao lado (não flyout) + busca global no topo.
-- Inserir: clique insere + botão "substituir seleção" (base) + **cursor inteligente** (substituir↔inserir ponto-a-ponto na linha, Enter aplica).
-- Painel direito = **lista de programas compartilhada com o Lote** (mesma área de trabalho); status 3-estados `◌ aberto / ● editado / ✓ salvo`.
-- Sync Lote↔Editor em tempo real; gravação no disco **explícita** (salvar), com desfazer.
-- Editor simples do Lote MANTÉM (verificação rápida); Editor 2D = edição robusta/criar do zero.
-- Barra-guia fixa no rodapé narrando cada passo (histórico ~3 linhas).
-- Dialeto: Fanuc foco; demais "em breve". Snippets com CRUD ("Meus snippets").
-- Escopo do mockup: visão completa (9 estados listados no §8).
+## Bugs identificados (relatório)
+- B1 "Salvar modelo" usa `prompt()` nativo (`...html:1320`) → trocar por modal do DS.
+- B2 Barra do Executar não enche: `executeAll` ramo bridge seta width 100% e `publish()` síncrono fecha
+  o modal na hora (`...html:1696-1709`). Decidido: animação garantida ~700ms.
+- B3 Animações sumiram: `MinAnimate=0` no Windows do Mestre + regra `prefers-reduced-motion` (`...html:48`).
+  Decidido: ligar no Windows (registro+broadcast) E neutralizar a regra no HTML.
+- B4 Clique "vai pra verificação": só `openVerifier()` (rodapé `...html:977` colado ao Executar, e menu
+  `...html:701`). Reproduzir ao vivo e mitigar.
 
-## Onde parou
-Documento criado e aprovado verbalmente; aguardando seguir.
+## Redesenho de gavetas (novo pedido, decidido)
+Painel direito vira GAVETA: abas recolhidas empilhadas na borda direita (Editor + Importar), desliza
+**sem scrim** (sobrepõe sem bloquear), animação suave/rápida. Gaveta de edição = lista de programas à
+esquerda + editor à direita, troca de programa sem fechar. "Adicionar Programa" = importar existentes
+(reaproveita `openImporter`, sem backend novo). Padronizar botões Editar/Fechar(→Voltar) ao DS.
 
 ## Próximo passo
-Gerar o mockup navegável do Editor 2D a partir do §8, fiel ao contrato visual `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` + Design System.
+Executar o plano por etapas (ordem no arquivo do plano), pausando a cada uma. Começar pela etapa 1.
 
 Retomar com: "continuar"
