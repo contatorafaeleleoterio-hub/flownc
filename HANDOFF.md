@@ -1,17 +1,26 @@
-# Handoff — FlowNC — 2026-06-27
-Status: **Migração HTML-como-UI-real — Gates 0–4 e 6 completos; 5 entregue (indicativo); 7 falta só o corte do legado.** App roda por PADRÃO na Web UI real ligada ao backend.
+# Handoff
 
-Feito nesta sessão:
-- Gate 1/2: prova técnica (contrato renderiza no `QWebEngineView`) + captura visual corrigida (janela visível + `loadFinished`).
-- Gate 3: bridge completa `flownc/ui/web_bridge.py` (pickFolder/addPrograms/selectProgram/createEdit/removeEdit/removeProgramEdit/openEditor/saveEditor/runCheck/publish/undoLastSave/runVerify) — reusa backend testado; grava/renomeia de verdade.
-- Gate 4: tela Lote inteira ligada no contrato HTML (abas, chips, seleção, conferir/publicar, editor lateral). Flag `FLOWNC_WEB_UI`.
-- Gate 6: Verificador data-driven (`runVerify` + `renderVerify`). Editor 2D/Painel = stubs; Biblioteca/Histórico não existem no contrato.
-- Gate 5: `flownc/tools/visual_check.py` (baseline/check, animações off). Pixel-exato instável (ver LESSONS) → ferramenta indicativa.
-- Gate 7 (seguro): `main.py` agora abre Web UI por padrão (Qt só com `FLOWNC_WEB_UI=0`); docs canônicas atualizadas. Remoção do legado NÃO feita (aguarda conferência).
-- 206 testes verdes; ruff/mypy verdes nos arquivos novos.
+etapa_concluida: editor-2d-espec-design
+proximo_comando: gerar mockup navegável do Editor 2D
+status: pronto
 
-Onde parou: tudo implementado e verde; app abre na Web UI real.
-Próximo passo: **conferência geral do Mestre** → depois (a) cortar legado Qt (Gate 7.7) e (b) trocar método de captura visual por determinístico.
-Blockers: captura `view.grab()` do WebEngine é flaky (não trava pixel-a-pixel ainda).
-Arquivos tocados: flownc/ui/web_bridge.py, web_shell.py, flownc/main.py, flownc/tools/visual_check.py, docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html, docs/_canonico/02-CONTEXTO-FLOWNC.md, openspec/changes/usar-html-contrato-como-ui-real/* (+ baseline/ e evidências).
+## Resumo da sessão (27/06/2026)
+Nova tela: **Editor de Código CNC (Editor 2D)**. Validei a pesquisa `~/Downloads/FlowNC_Editor_CNC_Planejamento_v1.md`, fiz entrevista de refino (8 decisões via AskUserQuestion) e entreguei o descritivo técnico **só de design/interação** em `docs/EDITOR-2D-ESPEC-DESIGN.md`.
+
+## Decisões travadas (no doc, §2)
+- Paleta de snippets = painel FIXO ao lado (não flyout) + busca global no topo.
+- Inserir: clique insere + botão "substituir seleção" (base) + **cursor inteligente** (substituir↔inserir ponto-a-ponto na linha, Enter aplica).
+- Painel direito = **lista de programas compartilhada com o Lote** (mesma área de trabalho); status 3-estados `◌ aberto / ● editado / ✓ salvo`.
+- Sync Lote↔Editor em tempo real; gravação no disco **explícita** (salvar), com desfazer.
+- Editor simples do Lote MANTÉM (verificação rápida); Editor 2D = edição robusta/criar do zero.
+- Barra-guia fixa no rodapé narrando cada passo (histórico ~3 linhas).
+- Dialeto: Fanuc foco; demais "em breve". Snippets com CRUD ("Meus snippets").
+- Escopo do mockup: visão completa (9 estados listados no §8).
+
+## Onde parou
+Documento criado e aprovado verbalmente; aguardando seguir.
+
+## Próximo passo
+Gerar o mockup navegável do Editor 2D a partir do §8, fiel ao contrato visual `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` + Design System.
+
 Retomar com: "continuar"
