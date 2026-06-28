@@ -1,15 +1,13 @@
 # Handoff — FlowNC — 28/06/2026
 
-Status: Implementação e refinamento de ergonomia do Editor 2D no Mockup Canônico (Fase 3 do PLAN) — 100% concluída.
+Status: Criação do plano de execução do Editor 2D concluído. Pronto para revisão e refinamento do plano na próxima sessão.
 
 Feito nesta sessão:
-- **Mockup Canônico (`01-PAINEL-CONTRATO-VISUAL.html`):**
-  - Implementada a função `rowEdit` para permitir abrir/trocar de programa na lista lateral de navegação do Editor 2D.
-  - Sincronizada a classe `.dirty` no botão de salvar (`#saveBtn`) para acender em laranja quando há edições pendentes e voltar para "Salvo ✓" ao salvar.
-  - Adicionado suporte reativo de sincronia para a bolinha laranja `.edit-dot` (não-salvo) na barra lateral no modo editor.
-  - Escondidos visualmente as checkboxes (`.chk`) e o contador de selecionados (`#sel-count`) no modo editor para fornecer um navegador de arquivos limpo.
-  - Adicionado reset de estados pendentes de snippets (`pendingCode`, `pendingAction`) ao trocar ou fechar programas.
-- **Validação:** Pytest verde (211 testes passados) e verificação visual automatizada `visual_check.py` 100% com sucesso batendo com a baseline.
+- **Planejamento (`PLAN.md` e `implementation_plan.md`):**
+  - Elaborado plano detalhado cobrindo a sincronização de estados dirty, o sinal `stateChanged` no HTML/JS para reatividade do Lote, os slots do `openEditor` e `saveEditor` integrados com `core/file_handler.py` e `core/inplace_save.py`, e cobertura de testes.
+  - O plano de execução foi salvo na raiz em `PLAN.md` e no artefato de dados da sessão em `implementation_plan.md`.
+- **Validação de baseline:**
+  - Rodada a suíte do pytest (211 testes passando, verde).
 
-Onde parou: Mockup Canônico com ergonomia de navegação 100% concluída e testada.
-Próximo passo: Sincronizar qualquer lógica pendente no backend ou seguir com o empacotamento/lançamento.
+Onde parou: Plano criado e salvo na pasta do projeto.
+Próximo passo: Próximo agente deve revisar este plano, fazer os ajustes necessários e deixá-lo atualizado/validado para execução imediata.
