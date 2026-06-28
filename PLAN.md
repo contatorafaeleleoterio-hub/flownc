@@ -1,8 +1,8 @@
 # PLAN — FlowNC (2 ajustes — gaveta de importação + excluir programa)
 
-status: pronto · etapa 5/5 (validate) concluída · última revisão: 2026-06-27
+status: pronto · última revisão: 2026-06-28
 
-> **Histórico (encerrado):** o plano de finalização do FlowNC (fases C1–C8 + verificação final) foi **100% concluído e arquivado em 25/06/2026**. Cumpriu o papel e não é mais plano de trabalho. Este `PLAN.md` foi **reiniciado em 27/06/2026** para conter apenas os 2 ajustes abaixo, pedidos pelo Mestre. Detalhe completo do histórico vive em `docs/_canonico/02-CONTEXTO-FLOWNC.md` e nas changes em `openspec/changes/archive/`.
+> **Histórico (encerrado):** o plano de finalização do FlowNC (fases C1–C8 + verificação final) foi **100% concluído e arquivado em 25/06/2026**. Em **28/06/2026**, a implementação do **Editor 2D** (Fase 2) foi completamente finalizada no Mockup Canônico (`01-PAINEL-CONTRATO-VISUAL.html`) e seus componentes promovidos ao Design System (`03-DESIGN-SYSTEM.html`/`04-DESIGN-SYSTEM.md`), passando com sucesso em todos os testes unitários (`pytest`) e testes de pixel a pixel (`visual_check.py check`). Este `PLAN.md` foi reiniciado originalmente em 27/06/2026 para conter apenas os 2 ajustes abaixo, já implementados pelo Mestre. Detalhe completo do histórico vive em `docs/_canonico/02-CONTEXTO-FLOWNC.md` e nas changes em `openspec/changes/archive/`.
 
 ## Contexto
 O FlowNC já roda na interface real (o contrato HTML é carregado dentro da janela do app e ligado ao backend Python). Ao testar, o Mestre pediu dois ajustes no jeito de trazer programas para editar. Este plano cobre **somente esses dois ajustes**.

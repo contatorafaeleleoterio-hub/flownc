@@ -28,6 +28,7 @@
   - Suíte de 206 testes unitários verde, ruff e mypy limpos.
   - Geração do novo executável desktop FlowNC.exe com PyInstaller.
 - **Docs sincronizados ao app real + atalhos + 2 bugs (2026-06-28):** documentação canônica alinhada à UI HTML-no-QWebEngine (`07-ARQUITETURA` ganhou "Contrato da ponte": estado JSON + 17 `@Slot`; `AGENTS/CLAUDE/PRD/DECISOES/GUIA/CONTEXTO/LEIA-ME/MAPA/README` dizem que a UI real é o HTML, Qt = fallback). App: atalhos de teclado no HTML (Ctrl+B/1/2/3/0/F/S, Esc); corrigidos o caminho das fontes (`../flownc`→`../../flownc`, IBM Plex agora carrega) e o empacotamento (`web_shell` `_MEIPASS` + `FlowNC.spec` embala HTML/fontes/logo). 211 testes verdes, ruff+mypy limpos. Pendente: validação visual do Mestre, FASE 3 (reorg docs), gerar/testar EXE. Limpeza: `RELATORIO_QA` + 4 changes OpenSpec → `_descarte/`.
+- **Editor 2D integrado no Mockup Canônico (2026-06-28):** Implementação completa do Editor 2D interativo com coreografia, tokenização inteligente, snippets semente Fanuc, dicas contextuais na barra-guia, histórico e suporte a atalhos (Ctrl+S, Ctrl+Z, Escape) no mockup `01-PAINEL-CONTRATO-VISUAL.html`. Os 6 novos componentes foram promovidos ao Design System (`03-DESIGN-SYSTEM.html`/`04-DESIGN-SYSTEM.md` v2.1.0) e as baselines visuais do `visual_check.py` foram atualizadas com sucesso (pytest verde com 211 testes passados).
 
 
 ## Nota

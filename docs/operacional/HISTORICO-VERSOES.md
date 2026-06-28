@@ -4,11 +4,12 @@
 >
 > **Regra de versionamento (obrigatória):** a cada mudança no `02-CONTEXTO-FLOWNC.md`, suba a **Versão** aqui (MAJOR.MINOR.PATCH — ver `docs/_canonico/09-GUIA-INTERACOES.md` §"Regra de versionamento"), atualize a data e registre a linha no histórico abaixo. O documento de contexto principal **não** carrega versão nem changelog.
 
-**Versão atual: 2.1.0** · Última atualização: 2026-06-25
+**Versão atual: 2.2.0** · Última atualização: 2026-06-28
 
 ## Tabela de versões
 | Versão | Data | Mudança |
 |--------|------|---------|
+| 2.2.0 | 2026-06-28 | **Editor 2D integrado no Mockup de Contrato Visual Canônico**: Promoção de 6 novos componentes ao design system (v2.1.0) e implementação do Editor 2D interativo completo (HTML, CSS e JS) com coreografia deslizante na tela de Lote, realce inteligente de tokens, paleta de snippets Fanuc e suporte a atalhos. |
 | 2.1.0 | 2026-06-25 | **Finalização do Lançamento do FlowNC v4 (Fases 2 e 3)**: Conclusão de todas as changes (C1 a C8) e portabilidade ao app, validados via 204 testes pytest verdes, ruff check e mypy estrito. Redesenho da busca compacta no editor, nova tela de Verificação dedicada e persistência atômica silenciosa de histórico em disco. |
 | 2.0.0 | 2026-06-25 | **Pasta canônica renumerada por importância (`00`–`10`)** com o mockup como `01-PAINEL-CONTRATO-VISUAL.html` (movido de `mockups/`). `02-CONTEXTO-FLOWNC` reescrito refletindo o mockup como contrato final; `03-DESIGN-SYSTEM.html` alinhado (chip de ação, CodeCombo e barra de busca portados do contrato); `05-MAPA`, `06-PRD`, `07-ARQUITETURA`, `08-DECISOES`, `09-GUIA-INTERACOES` (reescrito p/ o fluxo atual) e `10-RESPONSIVIDADE` (novo) atualizados. Aposentados → `_descarte/`: CONTEXTO-IA; apagados: refino-painel/*, PAINEL-LOTE-WSD-v2, PLANO-NOVA-PROPOSTA, MONETIZACAO, PAGINA-DE-VENDAS. |
 | 1.9.1 | 2026-06-20 | §9 (Bibliotecas): esclarecido que a biblioteca **Operacional não é base única** — tem **bases separadas por função** (base de códigos para *Substituir*; base de blocos para *Inserir bloco*, onde se salva uma configuração de bloco e se reacessa depois). Cada função que exija itens próprios ganha sua base; a de Consulta segue independente. |
