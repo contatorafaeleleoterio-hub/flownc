@@ -1,6 +1,6 @@
 # PLAN — Integração e Validação do Editor 2D (Python/Backend)
 
-status: pronto para revisão · última revisão: 2026-06-28
+Status: pronto para execução · última revisão: 2026-06-28
 
 > **Histórico:** A ergonomia, a coreografia e o comportamento visual do Editor 2D foram consolidados no Mockup Canônico (`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`) e no Design System. Este plano visa garantir a ponte estável (Python WebBridge) ligando a UI às operações físicas de leitura e gravação segura de G-code, com testes unitários e sincronia automática de estados.
 
@@ -16,7 +16,7 @@ status: pronto para revisão · última revisão: 2026-06-28
 
 ### Fase 1 — Sincronia de Estado no Front (HTML Canônico)
 - **F1.1 — Modificar** a função `window.FlowNC.connectBridge` em `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` para escutar e conectar o sinal `stateChanged` do `flowNCBridge`, chamando `window.FlowNC.render` com o JSON atualizado.
-  → ✔ Concluído quando: o trecho contendo `bridge.stateChanged.connect` estiver integrado.
+  → ✔ Concluído quando: o trecho contendo `bridge.stateChanged.connect` estiver integrated.
   → ✖ Se falhar: reverter o arquivo de contrato HTML.
 
 ### Fase 2 — Ponte Python (Leitura, Escrita e Atualização)

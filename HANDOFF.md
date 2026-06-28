@@ -1,13 +1,12 @@
 # Handoff — FlowNC — 28/06/2026
 
-Status: Criação do plano de execução do Editor 2D concluído. Pronto para revisão e refinamento do plano na próxima sessão.
+Status: Plano de execução refinado, atualizado em PLAN.md na raiz e aprovado. Pronto para iniciar a implementação da Fase 1.
 
 Feito nesta sessão:
-- **Planejamento (`PLAN.md` e `implementation_plan.md`):**
-  - Elaborado plano detalhado cobrindo a sincronização de estados dirty, o sinal `stateChanged` no HTML/JS para reatividade do Lote, os slots do `openEditor` e `saveEditor` integrados com `core/file_handler.py` e `core/inplace_save.py`, e cobertura de testes.
-  - O plano de execução foi salvo na raiz em `PLAN.md` e no artefato de dados da sessão em `implementation_plan.md`.
-- **Validação de baseline:**
-  - Rodada a suíte do pytest (211 testes passando, verde).
+- **Refinamento do Planejamento:**
+  - Revisão do contexto (`docs/_canonico/02-CONTEXTO-FLOWNC.md`), dos slots na bridge e da conexão no HTML.
+  - O `PLAN.md` na raiz foi atualizado com a ordem atômica de fases (Fases 1 a 4) e critérios de conclusão.
+  - Criado o plano detalhado no diretório de artefatos (`implementation_plan.md`).
 
-Onde parou: Plano criado e salvo na pasta do projeto.
-Próximo passo: Próximo agente deve revisar este plano, fazer os ajustes necessários e deixá-lo atualizado/validado para execução imediata.
+Onde parou: Planejamento aprovado e atualizado na raiz do repositório.
+Próximo passo: Iniciar a Fase 1 (Sincronia de Estado no Front) e Fase 2 (Ajustes de slots de leitura/escrita na Ponte Python).
