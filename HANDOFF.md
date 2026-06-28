@@ -1,13 +1,15 @@
 # Handoff — FlowNC — 28/06/2026
 
-Status: Renovação do empacotamento PyInstaller concluída e validada (corrigida discrepância de diretórios que impedia a inicialização da Web UI).
+Status: Planejamento aprovado (análise feita); implementação pendente. Tarefa: responsividade + padronização visual via Design System primeiro.
 
 Feito nesta sessão:
-- **Renovação de Build do Executável (.exe)**:
-  - Excluído o arquivo de especificação obsoleto `flownc/FlowNC-portatil.spec`.
-  - Reconstruído o arquivo `flownc/FlowNC.spec` substituindo os caminhos absolutos locais do PC de desenvolvimento por caminhos relativos genéricos e portáteis.
-  - Corrigida discrepância de pastas do PyInstaller: o script `flownc/build_exe.ps1` foi ajustado com `--distpath` e `--workpath` para forçar o build para dentro de `flownc/dist/` (antes caía na raiz em `dist/` do workspace, fazendo com que o executável antigo de `flownc/dist/FlowNC/` rodasse em branco por não ter o HTML da Web UI embarcado).
-  - Executado o novo build e validado o funcionamento do `FlowNC.exe` gerado em `flownc/dist/FlowNC/`, confirmando que ele inicializa com sucesso e traz todos os recursos embutidos.
+- Diagnóstico dos 3 pontos no contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`:
+  1. **4 opções de edição em lote** = segmentado `.seg`/`.segb` (Substituir/Inserir/Renomear/Remover) dentro do `.zone-hd` (linha 1034). Em tela estreita a linha estoura e botões somem — sem media query. Tornar responsivo (wrap/scroll, nunca sumir item).
+  2. **Barra lateral** = trilho direito `.drawer-rail` (linha 1288) abas Editor + Importar("Adicionar pasta"); rótulos na VERTICAL (`writing-mode:vertical-rl`, linha 467). Pôr horizontal ou só-ícone; esconder "Editor" quando área de trabalho vazia (manter só Importar).
+  3. **Botões Editar/Excluir da lista** = `.btn-edit`/`.btn-del` (linhas 410-419). DS tem só `iconly`/`danger-text`; criar par canônico.
 
-Onde parou: O empacotamento portátil do executável foi unificado e está 100% pronto e portátil para distribuição offline.
-Próximo passo: Prosseguir com a fase final de validação manual da aplicação Web UI embarcada ou novos aprimoramentos de interface.
+Onde parou: aguardando "pode seguir" para iniciar Etapa 1 (Design System `03-DESIGN-SYSTEM.html`).
+Próximo passo: Etapa 1 — adicionar ao DS: (a) componente trilho lateral horizontal + variante só-ícone; (b) par Editar/Excluir da lista. Depois Etapa 2 — aplicar no contrato (segmentado responsivo, trilho horizontal, ocultar Editor sem arquivos, padronizar botões).
+Blockers: nenhum.
+Arquivos a tocar: `docs/_canonico/03-DESIGN-SYSTEM.html`, `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`.
+Retomar com: "continuar"
