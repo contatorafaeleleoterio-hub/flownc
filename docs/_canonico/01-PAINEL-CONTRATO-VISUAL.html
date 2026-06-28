@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FlowNC — Painel de Lote WSD v2.0</title>
 <style>
-@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
-@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
-@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
-@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
-@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
-@font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url("../flownc/assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
 
 :root{
   /* Escala oficial do DS: 4·8·12·16·24·32·40·48·64. Tokens fora da escala remapeados ao vizinho válido. */
@@ -1871,8 +1871,31 @@ function seedDemo(){
 
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
 document.addEventListener('keydown',e=>{
+  // Enter/Espaço ativam itens focáveis personalizados (chips e caixas de seleção).
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.chip-more,.chk,.rx')){
-    e.preventDefault();e.target.click();
+    e.preventDefault();e.target.click();return;
+  }
+  // Esc fecha o que estiver aberto, do topo para a base: dropdown → modal → gaveta.
+  if(e.key==='Escape'){
+    if(document.querySelector('.cc.open')){closeCombos();return;}
+    const modal=document.querySelector('.modal-overlay.on:not(#modal-progress)');
+    if(modal){modal.classList.remove('on');return;}
+    if(document.getElementById('side-panel').classList.contains('open')){closePanel();}
+    return;
+  }
+  // Atalhos com Ctrl (números/letras não-digitáveis: seguros mesmo com foco em campo).
+  if(e.ctrlKey||e.metaKey){
+    const sp=document.getElementById('side-panel');
+    const panelEdit=sp.classList.contains('open')&&document.getElementById('tab-edit').classList.contains('active');
+    switch(e.key){
+      case 'b': case 'B': e.preventDefault();toggleNav();break;
+      case '1': e.preventDefault();goScreen('lote');break;
+      case '2': e.preventDefault();goScreen('editor');break;
+      case '3': e.preventDefault();openVerifier();break;
+      case '0': e.preventDefault();goScreen('dash');break;
+      case 'f': case 'F': if(panelEdit){e.preventDefault();const fq=document.getElementById('find-q');fq.focus();fq.select();}break;
+      case 's': case 'S': e.preventDefault();if(panelEdit)savePanel();break;
+    }
   }
 });
 

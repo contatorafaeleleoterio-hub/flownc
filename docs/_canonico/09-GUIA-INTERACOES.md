@@ -6,6 +6,8 @@
 >
 > **Onde divergir do mockup, o mockup vence.** Este guia detalha o *como funciona*; a estrutura visual e os estados estão no mockup. Antes de implementar um elemento, confira-o no mockup; recorra aqui para a regra de interação.
 > Campos marcados com `⚠ A DEFINIR` não têm decisão tomada — não implementar sem aprovação.
+>
+> **Como funciona por dentro:** a tela é HTML real rodando no app; cada ação chama um método da ponte Python (`flownc/ui/web_bridge.py`) e a tela se redesenha a partir do estado devolvido — importar → `importPrograms`, escolher pasta → `pickFolder`, montar edição → `createEdit`, conferir → `runCheck`, **Executar** → `publish`, verificar → `runVerify`, editar/salvar G-code → `openEditor`/`saveEditor`. Mapa completo em `07-ARQUITETURA.md`.
 
 ---
 
@@ -40,7 +42,7 @@
 
 - **Cor de ação:** laranja `#E85D04` (claro) / `#F26511` (escuro) com texto escuro `--on-accent`. Neutros = slate frio. Semânticos: verde (ok), dourado/âmbar (atenção), vermelho (erro), azul (info). Foco = anel azul (`--ring`).
 - **Tipografia:** IBM Plex Sans (interface) + IBM Plex Mono (códigos/nomes/números), embutidas, offline.
-- **Animações:** gaveta abre/fecha em **160 ms ease-out** (corta sob `prefers-reduced-motion`); painel direito desliza da borda; listas/expansões usam `slideDown` curto. Troca de tela é instantânea (`QStackedWidget`).
+- **Animações:** gaveta abre/fecha em **160 ms ease-out** (corta sob `prefers-reduced-motion`); painel direito desliza da borda; listas/expansões usam `slideDown` curto. Troca de tela é instantânea (CSS/JS: alterna a classe `.screen.active`; no fallback Qt era `QStackedWidget`).
 
 ---
 

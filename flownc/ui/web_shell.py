@@ -17,7 +17,19 @@ from PySide6.QtWidgets import QApplication, QMainWindow
 from ui.web_bridge import FlowNCBridge
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+def _resource_root() -> Path:
+    """Raiz para localizar recursos (o HTML do contrato e o que ele referencia).
+
+    No EXE (PyInstaller) os dados empacotados ficam sob ``sys._MEIPASS``; em
+    desenvolvimento, na raiz do repositório (3 níveis acima deste arquivo).
+    """
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        return Path(meipass)
+    return Path(__file__).resolve().parents[2]
+
+
+PROJECT_ROOT = _resource_root()
 CONTRACT_HTML = PROJECT_ROOT / "docs" / "_canonico" / "01-PAINEL-CONTRATO-VISUAL.html"
 
 

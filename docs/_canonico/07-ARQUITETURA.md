@@ -9,24 +9,63 @@
   - `rename_file.py` — renomeação segura de arquivo (duas fases, p/ troca circular).
   - `library_store.py`, `settings_store.py`, `file_handler.py`.
   - `verifier.py` — motor de verificação (`MUST_NOT_EXIST` + scan).
-- `flownc/ui/` — interface:
-  - `main_window.py` — maestro: topo + rail + `QStackedWidget`.
-  - `theme.py` + `style.qss` — paleta.
-  - `icons.py` — ícones desenhados via QPainter.
-  - `editor_panel.py` — motor de edição.
-  - `lote_scan.py` — varredura em cadeia.
-  - `components/`: `rail.py`, `top_bar.py`, `compositor_v4.py`, `program_list_v4.py`, `code_combo.py`.
-  - `screens/`: `lote_screen.py`, `editor_screen.py`, `codigos_screen.py`, `historico_screen.py`.
-  - `modals/`: `conferencia_modal.py`, `publicacao_modal.py`.
+- `flownc/ui/` — interface. **A UI real é HTML rodando no QWebEngine** (não widgets Qt):
+  - `web_shell.py` — janela `FlowNCWebShell` (`QMainWindow`): carrega o contrato HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` dentro de um `QWebEngineView` e registra a ponte no `QWebChannel`. **É o que o app abre por padrão.**
+  - `web_bridge.py` — **a ponte** `FlowNCBridge` (`QObject`): expõe ao JavaScript, via `@Slot`, os métodos que rodam a lógica real (escolher pasta, importar, montar edição, conferir, publicar, verificar, editar G-code). Ver "Contrato da ponte" abaixo.
+  - `lote_scan.py` — varredura em cadeia (aplica as edições do lote a cada programa); usada pela ponte.
+  - **Fallback Qt (legado, em remoção no Gate 7):** a UI antiga em widgets, acessível só com `FLOWNC_WEB_UI=0` (ver `main.py`). Mantida só como rede de segurança e coberta por testes de fumaça; **não recebe novas features**. Inclui `main_window.py` (`QStackedWidget`), `theme.py`+`style.qss`, `icons.py`, `editor_panel.py`, `components/` (`rail.py`, `top_bar.py`, `compositor_v4.py`, `program_list_v4.py`, `code_combo.py`), `screens/` (`lote/editor/codigos/historico`), `modals/`. Toda evolução de UI vai para o HTML + a ponte.
 - `docs/_canonico/` — contratos protegidos. O **contrato visual** é o mockup `01-PAINEL-CONTRATO-VISUAL.html`; tokens/componentes em `03-DESIGN-SYSTEM.html`. Material visual anterior vive em `_descarte/` e não é contrato (ver CONTEXTO §12).
 - `docs/` — documentação (contexto, guias, referência).
 - `openspec/` — fluxo spec-driven (propose → apply → archive).
 
 ## Stack
 - Python 3.11+, PySide6 (Qt), desktop Windows + CLI auxiliar.
+- **UI real renderizada em QWebEngine** (Chromium do Qt) a partir do contrato HTML; ponte UI↔Python via `QWebChannel`.
 - Build: PyInstaller (`flownc/FlowNC.spec`) → `flownc/dist/FlowNC/FlowNC.exe` (onedir, portátil, offline).
 - Fontes IBM Plex Sans/Mono embutidas localmente.
 - Verificação: venv `flownc/.venv` (PySide6 6.11.1).
+
+## Contrato da ponte (UI HTML ↔ Python)
+
+> A tela (HTML/CSS/JS) e o backend (Python) conversam por uma ponte `QWebChannel`. O objeto Python é registrado como `flowNCBridge`; o JS o acessa via `window.FlowNC.bridge`. Em desenvolvimento, `web_shell.py` resolve o caminho do HTML a partir da raiz do repo; no EXE, o HTML é empacotado junto (ver `FlowNC.spec`).
+
+### Fluxo
+`clique no HTML → JS chama window.FlowNC.bridge.<método>(args, callback) → Python executa e devolve o estado JSON → JS chama window.FlowNC.render(estado) e redesenha a tela.` Todo método devolve o **estado completo** (string JSON); a tela é função do estado.
+
+### Estado JSON (o que a ponte devolve)
+| Campo | O que é |
+|-------|---------|
+| `screen` | tela ativa (`lote`/`editor`/`verify`/`dash`) |
+| `folder` | pasta lembrada (origem dos programas) |
+| `importFolder` | candidatos da gaveta de importação (antes de entrar na área) |
+| `programs` | programas na área de trabalho (`id`, `name`, `path`, `mod`, `size`, `chips`) |
+| `selectedProgramIds` | ids marcados (escopo de edição e de verificação, compartilhado) |
+| `edits` | edições do lote (resumo: `id`, tipo, `label`) |
+| `summary` | contadores reais (`programsWithEdits`, `plannedEdits`, `warnings`) |
+| `modal` | modal ativo (confirmação/progresso/relatório) ou `null` |
+| `verify` | resultado do verificador (tabela código × programa), quando aplicável |
+
+### Métodos expostos (`@Slot`)
+| Método | Faz |
+|--------|-----|
+| `getState()` | devolve o estado JSON atual |
+| `ping()` | teste de saúde da ponte |
+| `pickFolder()` | abre seletor de pasta; preenche a gaveta de importação (não mexe na área) |
+| `addPrograms()` | abre seletor de arquivos; adiciona direto à área |
+| `importPrograms(ids)` | move da gaveta para a área só os marcados |
+| `selectProgram(id, on)` | marca/desmarca um programa |
+| `removeProgram(id)` | tira o programa da área (não apaga do disco) |
+| `createEdit(payload)` | monta uma edição (sub/ins/ren/rem) e valida |
+| `removeEdit(id)` | remove uma edição de todos os programas |
+| `removeProgramEdit(pid, eid)` | remove a edição de um programa só |
+| `openEditor(id)` | lê o arquivo e abre o editor lateral de G-code |
+| `saveEditor(id, conteúdo)` | grava o G-code in-place (atômico + SHA-256) |
+| `runCheck()` | conferência (simula a publicação, **não grava**) |
+| `publish()` | publica de verdade (grava + renomeia em 2 fases) |
+| `runVerify(codes)` | verificador em lote (conta presença de códigos) |
+| `undoLastSave()` | reservado (ainda não implementado) |
+
+> A lógica de negócio mora na ponte + `core/` (funções puras); o HTML só desenha e coleta cliques. Regra de comportamento detalhada: `09-GUIA-INTERACOES.md`.
 
 ## Contrato de domínio CNC (parsing/IO) — testável
 

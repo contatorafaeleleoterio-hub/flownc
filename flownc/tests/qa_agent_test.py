@@ -285,7 +285,6 @@ def run() -> Report:
         rep_sub = h.js("document.getElementById('report-sub').textContent")
         s3 = h.shot("04c_relatorio_publicacao")
         after = (work / "O0001.nc").read_text(encoding="utf-8")
-        disk_changed = ("M09" in after) and ("M08" not in after.replace("M09", ""))
         if done and "M08" in before and "M09" in after and "N20 M08" not in after:
             rep.ok("Fluxo principal",
                    f"Publicação gravou no disco: O0001.nc N20 virou M09. Relatório: {(rep_sub or '')[:90]}", s3)

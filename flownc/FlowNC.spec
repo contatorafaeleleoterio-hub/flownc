@@ -10,6 +10,11 @@ a = Analysis(
         ('assets/fonts', 'assets/fonts'),
         ('assets/logo', 'assets/logo'),
         ('data_default', 'data_default'),
+        # UI real (HTML) carregada pelo web_shell + recursos que o HTML referencia
+        # por caminho relativo: fontes em ../../flownc/assets/fonts e logo em ../logo.
+        ('../docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html', 'docs/_canonico'),
+        ('assets/fonts', 'flownc/assets/fonts'),
+        ('../docs/logo', 'docs/logo'),
     ],
     hiddenimports=[],
     hookspath=[],

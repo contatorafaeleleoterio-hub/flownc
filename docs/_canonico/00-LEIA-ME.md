@@ -8,11 +8,11 @@ Esta pasta contém os **contratos** do FlowNC: a fonte de verdade do produto, da
 > **★ REGRA DE FIDELIDADE VISUAL (inegociável — qualquer nova implementação):** todo código da parte visual e toda edição de design devem ser **fiéis ao contrato `01-PAINEL-CONTRATO-VISUAL.html` e ao Design System `03-DESIGN-SYSTEM.html`/`04`**. **Proibido "port aproximado":** divergência de layout, espaçamento, cor, tipografia, componente, estado ou comportamento é **defeito a corrigir contra o contrato/DS**, não variação aceitável. Conferir **item a item** antes de fechar qualquer tarefa visual.
 
 - `00-LEIA-ME.md` — este índice.
-- **`01-PAINEL-CONTRATO-VISUAL.html`** — **contrato visual do painel** (mockup refinado aprovado 24/06/2026); fonte única de layout/comportamento. Onde algo divergir, **o mockup vence**.
+- **`01-PAINEL-CONTRATO-VISUAL.html`** — **contrato visual do painel** (mockup refinado aprovado 24/06/2026); fonte única de layout/comportamento. Onde algo divergir, **o mockup vence**. **É também a UI real executável** — o app carrega este HTML via QWebEngine (ver `07-ARQUITETURA.md`); corrigir a interface = editar este arquivo.
 - **`02-CONTEXTO-FLOWNC.md`** — fonte de verdade central (produto, problema, experiência, estado).
 - **`03-DESIGN-SYSTEM.html`** — tokens/componentes (o HTML é a verdade, alinhado ao mockup) · `04-DESIGN-SYSTEM.md` (referência escrita) · `05-MAPA-ELEMENTOS.md` (mapa derivado).
 - `06-PRD.md` · `08-DECISOES.md` — especificação e decisões travadas.
-- `07-ARQUITETURA.md` — estrutura técnica + contrato de domínio CNC.
+- `07-ARQUITETURA.md` — estrutura técnica + **contrato da ponte UI↔Python** + contrato de domínio CNC.
 - `09-GUIA-INTERACOES.md` — guia de interações.
 - `10-RESPONSIVIDADE.md` — dimensionamento/breakpoints (alinhado ao mockup).
 - Versionamento/changelog destes contratos: `../operacional/HISTORICO-VERSOES.md`.

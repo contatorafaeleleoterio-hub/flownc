@@ -13,10 +13,10 @@
 > **Regra de processo — MOCKUP PRIMEIRO:** o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` é o **contrato** de design. Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
 
 ## Estrutura
-- `flownc/ui/` — interface v4: `main_window.py` (maestro: topo + rail + `QStackedWidget`), `components/` (`rail.py`, `top_bar.py`, `code_combo.py`), `screens/` (Lote/Editor/Códigos/Histórico), `editor_panel.py` (motor de edição, adaptado no Bloco 7).
+- `flownc/ui/` — interface. **A UI real é o HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` carregado no app via QWebEngine; corrigir/mudar a UI = editar esse HTML.** Shell: `web_shell.py` (carrega o HTML em `QWebEngineView`); ponte: `web_bridge.py` (`FlowNCBridge`, métodos `@Slot` que ligam os cliques à lógica Python). A UI Qt antiga (`main_window.py` + `screens/` + `components/`) é **fallback** (`FLOWNC_WEB_UI=0`), em remoção no Gate 7. Contrato da ponte: `docs/_canonico/07-ARQUITETURA.md`.
 - `flownc/core/` — lógica estável (`inplace_save.py`, matcher, etc.).
 - `docs/_canonico/` — **contratos protegidos** (não mudar sem autorização), numerados por importância: **`01-PAINEL-CONTRATO-VISUAL.html` ★ contrato visual**, **`02-CONTEXTO-FLOWNC.md` ★ fonte de verdade única**, `03-DESIGN-SYSTEM.html` + `04-DESIGN-SYSTEM.md` + `05-MAPA-ELEMENTOS.md`, `06-PRD.md`, `07-ARQUITETURA.md`, `08-DECISOES.md`, `09-GUIA-INTERACOES.md`. Ver `docs/_canonico/00-LEIA-ME.md`.
-- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
+- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`, `PROTOCOLO-DE-TESTES.md`, `PROTOCOLO-DE-LIMPEZA.md`, `PLANO-EXECUCAO-HTML-COMO-UI-REAL.md`. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
 - `docs/` — apoio/referência (não-contrato) e `docs/operacional/` (vivos). Material antigo em `_descarte/`.
 - `openspec/` — fluxo OpenSpec (propose → apply → archive).
 

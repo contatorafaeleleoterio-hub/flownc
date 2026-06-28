@@ -2,7 +2,7 @@
 
 ## Resumo
 
-FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (tokens/componentes em `docs/_canonico/03-DESIGN-SYSTEM.html`). Este PRD trata de **o quê** o produto faz; o **como** a interface se organiza está definido no mockup-contrato (aprovado) — este documento não o represcreve.
+FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` — que **é a própria interface executável do app** (carregado no QWebEngine), não um desenho de referência a reproduzir noutra tecnologia (tokens/componentes em `docs/_canonico/03-DESIGN-SYSTEM.html`). Este PRD trata de **o quê** o produto faz; o **como** a interface se organiza está definido no mockup-contrato (aprovado) — este documento não o represcreve.
 
 ## Escopo atual validado
 
@@ -24,6 +24,8 @@ FlowNC é um app desktop Windows para edição em lote de programas CNC: substit
 ## Interface
 
 O **contrato visual** é o mockup **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (tokens em `docs/_canonico/03-DESIGN-SYSTEM.html`). Telas, layout e distribuição das áreas **estão definidos nesse mockup**, não aqui. As capacidades de cada área (edição em lote, editor por arquivo, biblioteca/códigos, histórico, verificação) estão descritas pelos requisitos e decisões funcionais deste documento; **como** elas se distribuem na interface segue o mockup-contrato.
+
+> **A interface real é esse HTML, executável:** o app carrega `01-PAINEL-CONTRATO-VISUAL.html` dentro de uma janela PySide6 (QWebEngine) e o liga ao Python pela ponte `flownc/ui/web_bridge.py`. Mexer na interface = editar esse HTML (e, se precisar de lógica nova, a ponte). Detalhe técnico em `07-ARQUITETURA.md`; comportamento em `09-GUIA-INTERACOES.md`.
 
 ## Decisões funcionais consolidadas
 

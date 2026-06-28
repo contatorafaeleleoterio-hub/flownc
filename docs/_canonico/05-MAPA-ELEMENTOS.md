@@ -1,6 +1,6 @@
 # MAPA DE ELEMENTOS — FlowNC
 
-**Versão: 2.2.0** · Atualizado: 2026-06-25
+**Versão: 2.3.0** · Atualizado: 2026-06-28
 > **Fonte dos tokens/componentes = `docs/_canonico/03-DESIGN-SYSTEM.html`.** Este mapa é o espelho do HTML do DS: a Parte 1 lista, na ordem em que aparecem, todos os elementos que já existem; a Parte 2 registra o que ainda falta adicionar. A **Parte 3** compara o DS com o **contrato visual** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (onde divergirem, o mockup vence).
 >
 > Regra: o HTML do DS só muda quando o contrato precisa mudar. Os docs seguem o HTML, nunca o contrário.
@@ -173,4 +173,4 @@ Confronto do `03-DESIGN-SYSTEM.html` contra o contrato `01-PAINEL-CONTRATO-VISUA
 Cores `.swatch`, `.pill`, escalas (`.scaleitem`/`.raditem`/`.elevitem`), tipografia, `.tile`, `.list`, `.acc`, `.dont`, área **Vendas & Criativos** e **Marca & Favícon**. Esperado: o DS cataloga fundações e material de marca que não aparecem como tela única no painel.
 
 ## ➖ Só no contrato (composição de página — não é componente de catálogo)
-`.lote-editor*`, zonas (`.zone-*`), `.lote-work`, `.programs`, `.verify-screen`, `.work-card`, barra de resumo/ação inferior. Esperado: são o arranjo da página, montados a partir dos componentes do DS.
+`.lote-editor*`, zonas (`.zone-*`), `.lote-work`, `.programs`, `.verify-screen`, `.work-card`, barra de resumo/ação inferior, **gaveta direita `.side-panel`** (2 modos: editar G-code / importar) e **trilho `.drawer-rail`/`.drawer-tab`** (abas recolhidas na borda direita). Esperado: são o arranjo da página, montados a partir dos componentes do DS.
