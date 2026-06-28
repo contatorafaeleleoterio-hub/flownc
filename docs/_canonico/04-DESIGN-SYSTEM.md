@@ -113,6 +113,11 @@
 - **Token Highlight (`.tok.hit`) e Caret (`.ins-caret`)** — marcações do cursor inteligente: fundo laranja suave com borda `--accent-bd` no token ativo (modo substituir) e cursor vertical piscante azul no espaço vazio (modo inserir).
 - **Ficha-Letra Colapsada (`.chipdot`)** — versão compacta e minimalista dos chips de edições no explorer estreitado, colapsando o rótulo para apenas uma letra semântica correspondente (S, I, R, X) com fundo e bordas de sua cor original.
 
+### 4.7 Ações de linha e trilho lateral (responsividade/padronização)
+- **Par Editar/Excluir (`.btn-rowedit` / `.btn-rowdel`)** — dupla canônica de ações por linha de programa: dois botões 32px só-ícone, borda neutra, raio `md`. Hover azul (info) em Editar, âmbar (warn) em Excluir. Usar sempre juntos, nessa ordem, ao fim da linha. No contrato correspondem a `.btn-edit`/`.btn-del`.
+- **Aba de trilho lateral (`.railtab`)** — aba do trilho fixo das gavetas com **rótulo sempre horizontal** (ícone em cima, texto embaixo) — nunca vertical. Variante `.railtab.iconly` (só-ícone, rótulo no `title`/`aria-label`) para espaço crítico. Ativa = realce azul (info). **Regra:** esconder a aba cuja ação não existe no estado atual (ex.: "Editor" quando não há programas na área de trabalho — resta só "Adicionar pasta"). No contrato corresponde a `.drawer-tab`/`.dt-lbl`.
+- **Controle segmentado responsivo (`.seg`/`.segb`)** — as 4 opções de edição em lote (Substituir/Inserir/Renomear/Remover) nunca somem: a barra (`.zone-hd`) quebra linha e o segmentado ocupa a largura cheia em telas médias; em mobile (≤640px) vira grade 2×2 com todos os itens visíveis.
+
 ---
 
 ## 5. Regras de uso

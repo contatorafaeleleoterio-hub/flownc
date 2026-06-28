@@ -407,13 +407,14 @@ button{font-family:inherit;}
 .detail-warn{font:500 12px/1.3 var(--sans);color:var(--warn);display:flex;align-items:center;gap:5px;}
 .detail-warn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;}
 
+/* Par canônico Editar/Excluir da lista — ver Design System (.btn-rowedit/.btn-rowdel) */
 .btn-edit{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
-  background:var(--surface);color:var(--tx-3);display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surface);color:var(--tx-1);display:inline-flex;align-items:center;justify-content:center;
   cursor:pointer;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);}
 .btn-edit svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .btn-edit:hover{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
-.btn-del{width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);
-  background:var(--surface);color:var(--tx-3);display:inline-flex;align-items:center;justify-content:center;
+.btn-del{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--tx-2);display:inline-flex;align-items:center;justify-content:center;
   cursor:pointer;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);}
 .btn-del svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .btn-del:hover{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd);}
@@ -663,7 +664,7 @@ button{font-family:inherit;}
 .btn-save:focus-visible,.btn-cancel:focus-visible,.btn-confirm:focus-visible,.cc-caret:focus-visible,
 .btn-add:focus-visible,.btn-exec:focus-visible,.btn-verif:focus-visible,.btn-cta:focus-visible,
 .btn-ghost-sm:focus-visible,.btn-sm:focus-visible,.imp-link:focus-visible,.chip:focus-visible,
-.chip-more:focus-visible,.rmchip .rx:focus-visible{outline:none;box-shadow:var(--ring);}
+.chip-more:focus-visible,.rmchip .rx:focus-visible,.btn-del:focus-visible{outline:none;box-shadow:var(--ring);}
 
 /* ===== RESPONSIVO (telas comuns) ===== */
 @media(max-width:1500px){
@@ -680,6 +681,18 @@ button{font-family:inherit;}
   .exphead,.exprow{grid-template-columns:30px minmax(0,1fr) 40px;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
+  /* segmentado das 4 opções: ocupa a linha inteira quando a barra quebra */
+  .seg{order:3;flex:1 1 100%;}
+  .segb{flex:1 1 0;justify-content:center;padding:9px 10px;}
+}
+/* Mobile: as 4 opções viram grade 2×2 — nenhuma some, cada uma é independente */
+@media(max-width:640px){
+  .seg{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:hidden;}
+  .segb{border-right:1px solid var(--border);padding:11px 8px;font-size:12px;}
+  .segb:nth-child(2n){border-right:0;}
+  .segb:nth-child(-n+2){border-bottom:1px solid var(--border);}
+  .model-wrap{flex:1 1 100%;}
+  .model-select{flex:1 1 auto;min-width:0;}
 }
 
 /* ===== ESTILOS ADICIONAIS DO EDITOR 2D E COREOGRAFIA ===== */
