@@ -1,19 +1,14 @@
-# Handoff — FlowNC — 2026-06-28 (Responsividade + padronização visual)
-Status: Concluída a tarefa de responsividade/padronização (DS primeiro). Aguardando revisão visual do Mestre.
+# Handoff — FlowNC — 2026-06-28 (Padronização de botões contra o DS)
+Status: Concluída a padronização de botões do painel (DS primeiro). Commitado (sem push). Aguardando revisão visual do Mestre.
 
 Feito nesta sessão:
-- **DS (`03` HTML + `04` md §4.7):** catalogados 3 componentes novos —
-  - `.btn-rowedit`/`.btn-rowdel` (par Editar/Excluir da lista, 32px só-ícone, hover info/warn).
-  - `.railtab` (aba do trilho lateral com rótulo HORIZONTAL) + variante `.railtab.iconly`; regra: esconder aba sem ação.
-  - Regra do segmentado responsivo (`.seg`/`.segb`).
-- **Contrato `01`:**
-  - Trilho direito `.drawer-rail`: removido `writing-mode:vertical`, rótulo horizontal, largura 46→72px (ajustado `app-body` padding e `side-panel` offset). Label "Importar"→"Adicionar pasta".
-  - Aba "Editor" (`#tab-edit`) some quando `files.length===0` (em `refreshEmpty`).
-  - Segmentado das 4 opções: `.zone-hd` ganhou `flex-wrap`; ≤1080px ocupa linha cheia; ≤640px vira grade 2×2 (nenhum item some).
-  - `.btn-edit`/`.btn-del` alinhados ao DS (raio md, cores tx-1/tx-2, foco visível em ambos).
+- **DS (`03` HTML + `04` md v2.3.0):** 2 variantes aditivas para fechar lacunas — `.cta.md` (laranja 44px, sem contorno interno; ação principal de cartão/modal) e `.ghost.xs` (28px, fechar inline). Showcase + tabela de mapeamento contrato→DS. Resto já existia no DS (`.cta`, `.ghost`, `.iconly/.sm`, `.seg/.segb`, `.btn-rowedit/.btn-rowdel`, `.btn-act`, `.ed-save`, `.toolrail`).
+- **Painel `01`:** inserido o catálogo oficial de botões do DS e migrados TODOS os botões; removidas ~14 classes próprias (`.btn-add`, `.btn-cta`, `.btn-exec`, `.btn-confirm`, `.btn-sm`, `.btn-ghost-sm`, `.btn-addprog`, `.btn-verif`, `.btn-close`, `.btn-cancel`, `.btn-edit/.btn-del`, `.fbtn`, `.close-detail`, `.btn-save`). Mapeamento: laranja principal→`.cta.md`, Executar→`.cta` (56px), contornos→`.ghost`, editar/excluir→`.btn-rowedit/.btn-rowdel`, lupa→`.iconly.sm`, fechar-detalhe→`.ghost.xs`. `.segb`/`.btn-act`/`.ed-save`/`.tb-ic` intactos.
+- **`02-CONTEXTO` §12:** regra permanente "botões = catálogo do DS".
+- Verificação: 0 usos de classe antiga (só restam `id="btn-add"`/`id="btn-exec"`); ponte usa id, não classe; **215 testes verdes**. Commit `68183d1`.
 
-Onde parou: contrato aberto no navegador para revisão; alterações só com tokens existentes, sem cores novas.
-Próximo passo: após "é esse" do Mestre, conferir se a UI real (QWebEngine carrega o `01`) reflete tudo e validar no app.
+Onde parou: commit feito; mudanças visuais pequenas a conferir (contornos a 34px; ícone/sombra do Executar no padrão DS).
+Próximo passo: revisão visual do Mestre no `01` (navegador); depois validar a UI real no app (QWebEngine carrega o `01`).
 Blockers: nenhum.
-Arquivos tocados: `docs/_canonico/{01-PAINEL-CONTRATO-VISUAL.html, 03-DESIGN-SYSTEM.html, 04-DESIGN-SYSTEM.md}`.
+Arquivos tocados: `docs/_canonico/{01-PAINEL-CONTRATO-VISUAL.html, 02-CONTEXTO-FLOWNC.md, 03-DESIGN-SYSTEM.html, 04-DESIGN-SYSTEM.md}`.
 Retomar com: "continuar"
