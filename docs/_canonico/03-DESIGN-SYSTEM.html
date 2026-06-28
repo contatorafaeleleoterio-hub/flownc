@@ -783,6 +783,29 @@
   .chipdot.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
   .chipdot.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
 
+  /* Botão de AÇÃO compacto (primário ~34px) — Confirmar / Incluir / Substituir (usado na barra-guia) */
+  .btn-act { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); font: 700 12px/1 var(--sans); cursor: pointer; box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); transition: background var(--t-fast); }
+  .btn-act:hover { background: var(--accent-hv); }
+  .btn-act:active { background: var(--accent-ac); }
+  .btn-act:focus-visible { outline: none; box-shadow: var(--ring); }
+  .btn-act.is-sec { background: var(--sec); color: var(--on-sec); box-shadow: none; }
+  /* Botão SALVAR — estados: salvo (neutro) / a salvar (aceso/laranja quando há edição) */
+  .btn-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
+  .btn-save.dirty { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); }
+  .btn-save:focus-visible { outline: none; box-shadow: var(--ring); }
+  /* Item de snippet — estado COPIADO (clique copia, não insere) */
+  .snip.copied { border-color: var(--accent-bd); background: var(--accent-bg); }
+  /* Campo "salvar código" (Meus snippets) + dica */
+  .sp-add { display: flex; gap: 6px; padding: 0 8px 8px; }
+  .sp-add input { flex: 1; height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 9px; font: 600 12px/1 var(--mono); outline: none; }
+  .sp-add input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
+  .sp-hint2 { padding: 16px 12px; font: 400 12px/1.5 var(--sans); color: var(--tx-3); text-align: center; }
+  .sp-hint2 code { font: 600 11px/1 var(--mono); color: var(--info); background: var(--info-bg); border: 1px solid var(--info-bd); padding: 1px 5px; border-radius: var(--radius-xs); }
+  /* Indicador de menu deslizante (#navInd): bloco laranja posicionado por JS no item ativo do rail (top/left/width/height); itens com z-index:1 e .active sem fundo próprio. */
+  /* Linha de programa: aberto / com edição não salva (lista como navegador no Editor 2D) */
+  .exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
+  .edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+
   /* Breakpoints do contrato (docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html): 1500 · 1280 · 1080 */
   @media (max-width:1280px){
     .exphead,.exprow{grid-template-columns:32px minmax(0,1fr) 132px 40px;}
@@ -1457,7 +1480,7 @@
               <div class="guidebar" style="margin:-12px; margin-top:20px">
                 <div class="gb-cur">
                   <span class="gb-ic">⌨</span>
-                  <span class="gb-msg">Substituir <code>G54</code> — escolha um snippet na paleta ou digite o novo.</span>
+                  <span class="gb-msg">Substituir <code>G54</code> por <code>G00</code>? <button class="btn-act">✓ Confirmar</button></span>
                 </div>
               </div>
             </div>
@@ -1496,6 +1519,23 @@
             <span class="chipdot ins" title="Inserir">I</span>
             <span class="chipdot ren" title="Renomear">R</span>
             <span class="chipdot rem" title="Remover">X</span>
+          </div>
+
+          <!-- Botão de ação compacto (barra-guia) + Salvar (salvo / a salvar) -->
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+            <span class="glabel">Ação (barra-guia):</span>
+            <button class="btn-act">✓ Confirmar</button>
+            <button class="btn-act">Substituir</button>
+            <button class="btn-act">Inserir</button>
+            <span class="glabel" style="margin-left:16px">Salvar:</span>
+            <button class="btn-save">Salvo ✓</button>
+            <button class="btn-save dirty">Salvar</button>
+          </div>
+
+          <!-- Item de snippet: normal e copiado -->
+          <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap">
+            <div class="snip" style="width:200px"><div class="t"><b>G00</b><span class="tag">G</span></div><div class="d">Posicionamento rápido</div><div class="p">G00</div></div>
+            <div class="snip copied" style="width:200px"><div class="t"><b>G00</b><span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span></div><div class="d">Posicionamento rápido</div><div class="p">G00</div></div>
           </div>
 
         </div>

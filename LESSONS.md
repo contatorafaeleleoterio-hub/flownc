@@ -269,3 +269,7 @@ Numa limpa de documentação, os contratos em `docs/_canonico/` ganharam prefixo
 Durante o arquivamento da change `config-edicao-multitipo`, o comando `openspec archive` abortou com erro pois o cabeçalho no arquivo delta spec (`### Requirement: Salvar configuração com nome a partir da aba ativa`) não existia idêntico na especificação principal (`### Requirement: Salvar configuração com nome (acesso rápido)`).
 - **Regra prática:** no OpenSpec, os cabeçalhos de requisitos marcados sob `## MODIFIED Requirements` nas delta specs devem ter grafia **exatamente idêntica** aos correspondentes no arquivo de especificação principal (`spec.md`) para que o parser consiga localizá-los e aplicar o diff de sincronização.
 
+
+## 2026-06-28 — Reposicionamento dinâmico de elementos posicionados absolutamente (navInd) no colapsar/expandir
+- **Elementos absolutos dependem de reflow/redimensionamento manual:** O indicador deslizante laranja `#navInd` é posicionado de forma absoluta relativo à barra de navegação `.sbnav`. Quando colapsamos o rail lateral (`toggleNav()`), o rail muda de largura e os botões mudam de tamanho. Como `#navInd` não recalculava sua posição automaticamente ao mudar de classe, ele ficava estagnado na largura/posição do estado anterior (causando falha de alinhamento visual de 449 pixels no visual check). A solução foi chamar `moveNavTo` de forma síncrona e em `requestAnimationFrame` logo após alterar a classe do rail no JS para garantir o reflow correto.
+

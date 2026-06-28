@@ -21,7 +21,7 @@
   --radius-xs:2px;--radius-sm:4px;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;
   --h-top:54px;--h-bottom:72px;
   --maxw:1240px;--gutter:max(20px,calc((100% - 1240px)/2));
-  --t-fast:.12s;--t:.18s;--t-slow:.3s;
+  --t-fast:.12s;--t:.18s;--t-slow:.3s;--ease:cubic-bezier(.4,0,.2,1);
   --brand-blue:#2E6BE6;--brand-orange:#E85D04;--brand-bg-dark:#0A0E1A;
   --on-accent:#21130A;--on-sec:#FFFFFF;
 }
@@ -264,7 +264,7 @@ button{font-family:inherit;}
 .btn-add:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;}
 
 /* ===== ÁREA DE TRABALHO ===== */
-.lote-work{flex:1;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-height:0;position:relative;}
+.lote-work{flex:1;overflow:hidden;background:var(--bg);display:flex;flex-direction:row;min-height:0;position:relative;}
 /* Botão secundário "Adicionar programas" na toolbar do cartão (substitui o antigo FAB flutuante) */
 .work-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);
   padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
@@ -302,7 +302,7 @@ button{font-family:inherit;}
 .btn-cta:hover{background:var(--accent-hv);}
 .btn-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
-.file-list-wrap{display:flex;flex-direction:column;flex:1;overflow:hidden;padding-block:var(--sp-16);padding-inline:var(--gutter);min-height:0;}
+.file-list-wrap{display:flex;flex-direction:column;flex:none;width:100%;overflow:hidden;padding-block:var(--sp-16);padding-inline:var(--gutter);min-height:0;transition:width var(--t-slow) var(--ease),padding var(--t-slow) var(--ease);}
 .work-card{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);min-height:0;}
 
@@ -683,6 +683,11 @@ button{font-family:inherit;}
 }
 
 /* ===== ESTILOS ADICIONAIS DO EDITOR 2D E COREOGRAFIA ===== */
+/* Indicador de menu deslizante (o laranja desliza entre itens do rail) */
+.sbnav__item{position:relative;z-index:1;}
+.sbnav__item.active{background:transparent!important;}
+.sbnav__item.active:hover{background:transparent!important;}
+#navInd{position:absolute;left:0;top:0;width:0;height:40px;background:var(--accent);border-radius:var(--radius-md);z-index:0;opacity:0;pointer-events:none;transition:top var(--t-slow) var(--ease),height var(--t-slow) var(--ease),left var(--t) var(--ease),width var(--t) var(--ease),opacity var(--t);}
 .lote-editor {
   transition: max-height var(--t-slow) var(--ease), opacity var(--t), padding var(--t-slow) var(--ease), border var(--t-slow) var(--ease);
 }
@@ -733,6 +738,13 @@ button{font-family:inherit;}
   padding-inline: var(--sp-8) !important;
 }
 .screen#sc-lote.editing .exprow .act {
+  display: none !important;
+}
+.screen#sc-lote.editing .chk {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.screen#sc-lote.editing .sel-count {
   display: none !important;
 }
 .screen#sc-lote.editing .exprow-expand {
@@ -844,6 +856,26 @@ button{font-family:inherit;}
 .snip .t .tag { font: 600 9px/1 var(--sans); text-transform: uppercase; color: var(--tx-3); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 2px 6px; }
 .snip .d { font: 500 11px/1.3 var(--sans); color: var(--tx-3); margin-top: 2px; }
 .snip .p { font: 500 11px/1.4 var(--mono); color: var(--tx-3); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snip.copied { border-color: var(--accent-bd); background: var(--accent-bg); }
+/* espelho do DS .btn-act (botão de ação compacto da barra-guia) */
+.btn-act { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); font: 700 12px/1 var(--sans); cursor: pointer; box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); transition: background var(--t-fast); vertical-align: middle; }
+.btn-act:hover { background: var(--accent-hv); }
+.btn-act:active { background: var(--accent-ac); }
+.btn-act:focus-visible { outline: none; box-shadow: var(--ring); }
+/* espelho do DS .btn-save / topo do editor à esquerda */
+.ed-actions-main { display: flex; align-items: center; gap: 6px; }
+.ed-sep { width: 1px; height: 22px; background: var(--border); flex: none; }
+.btn-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
+.btn-save.dirty { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); }
+.btn-save:focus-visible { outline: none; box-shadow: var(--ring); }
+/* espelho do DS — linha de programa aberta / não-salva (lista como navegador) */
+.exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
+.edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; margin-right: 6px; }
+.sp-add { display: flex; gap: 6px; padding: 0 8px 8px; }
+.sp-add input { flex: 1; height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 9px; font: 600 12px/1 var(--mono); outline: none; }
+.sp-add input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
+.sp-hint2 { padding: 16px 12px; font: 400 12px/1.5 var(--sans); color: var(--tx-3); text-align: center; }
+.sp-hint2 code { font: 600 11px/1 var(--mono); color: var(--info); background: var(--info-bg); border: 1px solid var(--info-bd); padding: 1px 5px; border-radius: var(--radius-xs); }
 
 /* Vazio Meus Snippets */
 .sp-empty { padding: 30px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--surface-2); margin: 8px; }
@@ -900,6 +932,7 @@ button{font-family:inherit;}
 
     <!-- ===== SIDEBAR (menu do Design System) ===== -->
     <nav class="sbnav" id="sbnav" aria-label="Navegação principal">
+      <div id="navInd" aria-hidden="true"></div>
       <ul class="sbnav__list" role="list">
 
         <li role="none"><button class="sbnav__item" data-sc="dash" onclick="goScreen('dash')" title="Painel">
@@ -1129,7 +1162,7 @@ button{font-family:inherit;}
               <div class="explorer-wrap" id="explorer-wrap">
                 <div class="exphead">
                   <div class="chk" id="chk-all" onclick="toggleAll()" title="Selecionar tudo" tabindex="0" role="checkbox" aria-label="Selecionar todos os programas"></div>
-                  <div class="exphead-main"><span>Programa e edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
+                  <div class="exphead-main"><span id="exp-label">Programa e edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
                   <div class="col-dt">Modificado</div>
                   <div class="col-sz">Tamanho</div>
                   <div></div>
@@ -1144,18 +1177,21 @@ button{font-family:inherit;}
             <div class="editor-col">
               <div class="ed-top">
                 <button class="btn-sm" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
-                <div class="select" id="dialect" onclick="toggleDialect(event)">Fanuc <span class="chev">▾</span></div>
-                <span class="ed-file" id="edFile">—</span>
-                <span class="badge" id="edStatus"><span class="dot"></span><span>—</span></span>
-                <div class="ed-actions">
+                <div class="ed-actions-main">
+                  <button class="btn-save" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)">Salvar</button>
                   <button class="tb-ic" id="undoBtn" onclick="undoEditor()" title="Desfazer (Ctrl+Z)" style="width:34px;height:34px">
                     <svg viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
                   </button>
                   <button class="tb-ic" id="redoBtn" onclick="redoEditor()" title="Refazer" style="width:34px;height:34px">
                     <svg viewBox="0 0 24 24"><path d="M21 7v6h-6M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"/></svg>
                   </button>
+                </div>
+                <span class="ed-sep"></span>
+                <div class="select" id="dialect" onclick="toggleDialect(event)">Fanuc <span class="chev">▾</span></div>
+                <span class="ed-file" id="edFile">—</span>
+                <span class="badge" id="edStatus"><span class="dot"></span><span>—</span></span>
+                <div class="ed-actions" style="margin-left:auto">
                   <button class="btn-sm" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
-                  <button class="btn-add primary" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)" style="height:34px;padding:0 14px">Salvar</button>
                   <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
                 </div>
               </div>
@@ -1469,6 +1505,9 @@ window.FlowNC.render = function render(state){
   updateRenPreview();
 };
 
+// Posiciona o indicador do menu no item ativo (sem deslizar no load) + reposiciona após carregar fontes.
+(function(){function reposition(){var a=document.querySelector('.sbnav__item.active');if(a)moveNavTo(a);}var i0=document.getElementById('navInd');if(i0)i0.style.transition='none';reposition();if(i0)requestAnimationFrame(function(){i0.style.transition='';});window.addEventListener('load',reposition);})();
+
 // Verificador em Lote: monta a tabela de presenca de codigos a partir do estado.
 function renderVerify(v){
   const tbl=document.querySelector('#sc-verify .vt');
@@ -1507,13 +1546,23 @@ window.FlowNC.connectBridge = function connectBridge(){
 };
 
 // ===== NAV =====
-function toggleNav(){navCollapsed=!navCollapsed;document.getElementById('app').classList.toggle('nav-col',navCollapsed);}
+function toggleNav(){
+  navCollapsed=!navCollapsed;
+  document.getElementById('app').classList.toggle('nav-col',navCollapsed);
+  const activeBtn = document.querySelector('.sbnav__item.active');
+  if (activeBtn) {
+    moveNavTo(activeBtn);
+    requestAnimationFrame(() => moveNavTo(activeBtn));
+  }
+}
 function toggleSub(btn,id){
   const open=btn.getAttribute('aria-expanded')==='true';
   btn.setAttribute('aria-expanded',!open);
   document.getElementById(id).classList.toggle('open',!open);
 }
 const SCREEN_TITLES={lote:['Edição','Edições em Lote'],verify:['Edição','Verificador em Lote'],editor:['Edição','Editor 2D'],dash:['Geral','Painel']};
+// Indicador laranja deslizante do menu: move até o item ativo (mede ao vivo).
+function moveNavTo(btn){var ind=document.getElementById('navInd');if(!ind||!btn||btn.offsetParent===null)return;ind.style.top=btn.offsetTop+'px';ind.style.left=btn.offsetLeft+'px';ind.style.width=btn.offsetWidth+'px';ind.style.height=btn.offsetHeight+'px';ind.style.opacity='1';}
 function goScreen(name){
   if(name==='editor'){
     const targetIdx = (typeof activeEditorFileIdx !== 'undefined' && activeEditorFileIdx !== null) ? activeEditorFileIdx : (files.length > 0 ? 0 : null);
@@ -1529,6 +1578,7 @@ function goScreen(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('sc-'+name).classList.add('active');
   document.querySelectorAll('.sbnav__item').forEach(b=>b.classList.toggle('active',b.dataset.sc===name));
+  moveNavTo(document.querySelector('.sbnav__item[data-sc="'+name+'"]'));
   document.getElementById('resumo-bar').style.display=(name==='lote')?'':'none';
   const t=SCREEN_TITLES[name]||['',''];
   document.getElementById('top-screen').textContent=t[1];
@@ -1763,13 +1813,15 @@ function renderFiles(){
       const extra=chips.length-shown.size;
       if(extra>0){const firstHidden=chips.findIndex((c,i)=>!shown.has(i));chipsHtml+=`<span class="chip-more" tabindex="0" role="button" onclick="expandChip(${fi},${firstHidden})">+${extra}</span>`;}
     }
+    const _open=(activeEditorFileIdx===fi);
+    const _dirty=undoStack2D[f.id]&&undoStack2D[f.id].length>0;
     entry.innerHTML=`
-      <div class="exprow${f.sel?' sel':''}">
+      <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line"><span class="mono">${f.name}</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
-        <div class="act"><button class="btn-edit" onclick="openEditor(${fi})" title="Editar rápido o G-code"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-del" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+        <div class="act"><button class="btn-edit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-del" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       </div>`;
     if(f.expanded!==null&&f.chips[f.expanded]){
       const c=f.chips[f.expanded];
@@ -1820,6 +1872,12 @@ function removeProgramFromWorkspace(fi){
   const b=_bridge();
   if(b&&b.removeProgram){b.removeProgram(files[fi].id,_applyState);toast('Programa removido da área');return;}
   files.splice(fi,1);refreshEmpty();renderFiles();updateStats();toast('Programa removido da área');
+}
+function rowEdit(fi, event){
+  if(event.target.closest('.chk') || event.target.closest('.act') || event.target.closest('.chip') || event.target.closest('.chip-more') || event.target.closest('.exprow-expand')){
+    return;
+  }
+  openEditor(fi);
 }
 
 // ===== ADD EDIT =====
@@ -2088,12 +2146,12 @@ const FAMS=[
   {k:'meus',ic:'★',name:'Meus snippets'}
 ];
 const SNIPS={
-  g:[['G00','Posicionamento rápido','G00 X__ Y__ Z__'],['G01','Interpolação linear','G01 X__ Y__ Z__ F__'],['G02','Arco horário','G02 X__ Y__ I__ J__ F__'],['G28','Retorno ao home','G91 G28 Z0.'],['G40','Cancela comp. raio','G40'],['G43','Comp. comprimento','G43 Z__ H__'],['G54','WCS 1','G54'],['G90','Absolutas','G90']],
-  m:[['M03','Spindle CW','S__ M03'],['M05','Para spindle','M05'],['M06','Troca de ferramenta','T__ M06'],['M08','Refrigerante','M08'],['M09','Desliga refrigerante','M09'],['M30','Fim de programa','M30'],['M98','Chama subprograma','M98 P____'],['M99','Fim de subprograma','M99']],
+  g:[['G00','Posicionamento rápido','G00'],['G01','Interpolação linear','G01'],['G02','Arco horário (CW)','G02'],['G03','Arco anti-horário (CCW)','G03'],['G04','Tempo de espera','G04'],['G17','Plano XY','G17'],['G20','Polegada','G20'],['G21','Milímetro','G21'],['G28','Retorno ao home','G28'],['G40','Cancela comp. raio','G40'],['G41','Comp. raio esq.','G41'],['G42','Comp. raio dir.','G42'],['G43','Comp. comprimento','G43'],['G49','Cancela comp. compr.','G49'],['G54','WCS 1','G54'],['G55','WCS 2','G55'],['G68','Rotação coord.','G68'],['G80','Cancela ciclo','G80'],['G90','Absolutas','G90'],['G91','Incrementais','G91'],['G94','Avanço/min','G94'],['G98','Retorno plano inicial','G98']],
+  m:[['M00','Parada programada','M00'],['M01','Parada opcional','M01'],['M03','Spindle CW','M03'],['M04','Spindle CCW','M04'],['M05','Para spindle','M05'],['M06','Troca de ferramenta','M06'],['M08','Refrigerante','M08'],['M09','Desliga refrigerante','M09'],['M19','Orienta spindle','M19'],['M30','Fim de programa','M30'],['M98','Chama subprograma','M98'],['M99','Fim de subprograma','M99']],
   cf:[['G81','Furação simples','G98 G81 X__ Y__ Z__ R__ F__'],['G83','Furo profundo (peck)','G98 G83 X__ Y__ Z__ R__ Q__ F__'],['G84','Roscamento','G98 G84 X__ Y__ Z__ R__ F__'],['G80','Cancela ciclo','G80'],['G76','Mandrilamento fino','G98 G76 X__ Y__ Z__ R__ Q__ P__ F__']],
   cab:[['Inicialização segura','Início do programa','G21 G17 G90 G94 G40 G49 G80 G54'],['Troca de ferramenta','Sequência segura','G49 G40 G80\nG91 G28 Z0.\nT__ M06\nG90 G54\nG43 Z100. H__\nS__ M03 M08\nG00 X__ Y__'],['Encerramento','Fim de programa','G49 G40 G80\nG91 G28 Z0.\nG90\nM05\nM09\nM30']],
   sr:[['Chamar subprograma','M98','M98 P____'],['Com repetições','M98 … L','M98 P____ L__'],['Esqueleto','O… / M99','O____\n(conteudo)\nM99']],
-  meus:[]
+  meus:[['Z50.','Altura segura (salvo)','Z50.']]
 };
 const FAMNAME={g:'Código G',m:'Código M',cf:'Ciclos fixos',cab:'Cabeçalho',sr:'Sub-rotinas',meus:'Meus snippets'};
 
@@ -2103,6 +2161,8 @@ let undoStack2D = {};
 let activeTokenSel = null;
 let activeLineIdx = 0;
 let panelOpen = false;
+let pendingCode = null;   // código copiado da paleta, aguardando o usuário escolher o local
+let pendingAction = null; // {kind:'rep'|'ins', at?} aguardando confirmação no editor
 
 function tokenize2D(s, li, base) {
   let r = '';
@@ -2171,14 +2231,24 @@ function renderEditorStatus() {
   if (activeEditorFileIdx === null) return;
   const f = files[activeEditorFileIdx];
   const b = document.getElementById('edStatus');
+  const saveBtn = document.getElementById('saveBtn');
   const hasEdits = undoStack2D[f.id] && undoStack2D[f.id].length > 0;
   if (hasEdits) {
     b.className = 'badge warn';
     b.innerHTML = '<span class="dot"></span><span>editado</span>';
+    if (saveBtn) {
+      saveBtn.classList.add('dirty');
+      saveBtn.textContent = 'Salvar';
+    }
   } else {
     b.className = 'badge ok';
     b.innerHTML = '<span class="dot"></span><span>salvo</span>';
+    if (saveBtn) {
+      saveBtn.classList.remove('dirty');
+      saveBtn.textContent = 'Salvo ✓';
+    }
   }
+  renderFiles();
 }
 function guide2D(html) {
   const hist = document.getElementById('gbHist');
@@ -2195,20 +2265,62 @@ function toggleGbHist() {
   document.getElementById('gbHist').classList.toggle('show');
 }
 function selectToken(el) {
-  activeTokenSel = {
-    li: +el.dataset.li,
-    s: +el.dataset.s,
-    t: el.dataset.t
-  };
-  activeLineIdx = activeTokenSel.li;
+  const li = +el.dataset.li, s = +el.dataset.s, t = el.dataset.t;
+  activeTokenSel = { li, s, t };
+  activeLineIdx = li;
   renderEditor2D();
-  guide2D(`Substituir <code>${esc(activeTokenSel.t)}</code> — escolha um snippet ou digite o novo · <span class="kbd">Enter</span> aplica · <span class="kbd">Esc</span> cancela.`);
+  if (!pendingCode) {
+    // Sem código copiado: só seleciona (exploração) — NUNCA insere sozinho.
+    pendingAction = null;
+    guide2D(`<code>${esc(t)}</code> selecionado. Copie um código na paleta para substituí-lo, ou clique numa linha para inserir.`);
+    return;
+  }
+  const single = !/\s|\n/.test(pendingCode.snip);
+  if (single) {
+    pendingAction = { kind: 'rep' };
+    guide2D(`Substituir <code>${esc(t)}</code> por <code>${esc(pendingCode.code)}</code>? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
+  } else {
+    activeTokenSel = null; renderEditor2D();
+    pendingAction = { kind: 'ins', at: li };
+    guide2D(`Inserir <code>${esc(pendingCode.code)}</code> abaixo desta linha? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
+  }
 }
 function selectLine2D(i) {
-  if (activeTokenSel) return;
   activeLineIdx = i;
+  activeTokenSel = null;
   renderEditor2D();
-  guide2D(`Inserir aqui — escolha um snippet · <span class="kbd">Enter</span> aplica.`);
+  if (!pendingCode) {
+    pendingAction = null;
+    guide2D(`Linha ${i + 1} selecionada. Copie um código na paleta para inserir aqui.`);
+    return;
+  }
+  pendingAction = { kind: 'ins', at: i };
+  guide2D(`Inserir <code>${esc(pendingCode.code)}</code> abaixo da linha ${i + 1}? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
+}
+function copyCode(code, snip) {
+  pendingCode = { code: code, snip: snip };
+  pendingAction = null;
+  activeTokenSel = null;
+  renderPanel();
+  renderEditor2D();
+  const single = !/\s|\n/.test(snip);
+  guide2D(`Copiado <code>${esc(code)}</code> — no editor: ${single ? 'clique num <b>código</b> para SUBSTITUIR, ou numa <b>linha</b> para INSERIR' : 'clique numa <b>linha</b> para INSERIR o bloco'} abaixo. <span class="kbd">Esc</span> cancela.`);
+}
+function confirmAction() {
+  if (!pendingCode || !pendingAction) return;
+  applySnippet(pendingCode.code, pendingCode.snip);
+  pendingCode = null;
+  pendingAction = null;
+  renderPanel();
+}
+function saveMeu() {
+  const inp = document.getElementById('meus-inp');
+  if (!inp) return;
+  const v = inp.value.trim();
+  if (!v) return;
+  SNIPS.meus.push([v, 'Meu código', v]);
+  renderPanel();
+  guide2D(`✓ <code>${esc(v)}</code> salvo em Meus snippets. Clique nele para copiar.`);
 }
 function applySnippet(code, snip) {
   if (activeEditorFileIdx === null) return;
@@ -2319,6 +2431,13 @@ function toggleEditor2D(fi) {
   activeTokenSel = null;
   activeLineIdx = 0;
   panelOpen = false;
+  
+  // Resets de ergonomia:
+  pendingCode = null;
+  pendingAction = null;
+  const elLabel = document.getElementById('exp-label');
+  if (elLabel) elLabel.textContent = 'Programas — clique para abrir';
+  
   const f = files[fi];
   goScreen('lote');
   if (loteSc) loteSc.classList.add('editing');
@@ -2327,6 +2446,7 @@ function toggleEditor2D(fi) {
   document.querySelectorAll('.sbnav__item').forEach(b => {
     b.classList.toggle('active', b.dataset.sc === 'editor');
   });
+  moveNavTo(document.querySelector('.sbnav__item[data-sc="editor"]'));
   const b = _bridge();
   if (b && b.openEditor && (!GC[f.id])) {
     b.openEditor(f.id, s => {
@@ -2344,6 +2464,8 @@ function toggleEditor2D(fi) {
   }
   renderRail();
   closePanel();
+  if (typeof renderPanel === 'function') renderPanel();
+  renderFiles();
   guide2D(`Abriu <code>${esc(f.name)}</code> no Editor 2D. Clique num código ou abra a paleta (›).`);
 }
 function closeEditor2D() {
@@ -2351,12 +2473,20 @@ function closeEditor2D() {
   if (loteSc) loteSc.classList.remove('editing');
   activeEditorFileIdx = null;
   activeTokenSel = null;
+  pendingCode = null;
+  pendingAction = null;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   if (loteSc) loteSc.classList.add('active');
   document.querySelectorAll('.sbnav__item').forEach(b=>b.classList.toggle('active',b.dataset.sc==='lote'));
+  moveNavTo(document.querySelector('.sbnav__item[data-sc="lote"]'));
   document.getElementById('resumo-bar').style.display='';
   document.getElementById('top-screen').textContent='Edições em Lote';
   document.querySelector('.topbar__crumb').textContent='Edição';
+  
+  const elLabel = document.getElementById('exp-label');
+  if (elLabel) elLabel.textContent = 'Programa e edições planejadas';
+  
+  renderFiles();
   guide2D('Abriu Edições em Lote.');
 }
 function renderRail() {
@@ -2423,24 +2553,34 @@ function renderPanel() {
     return;
   }
   const arr = SNIPS[curFam];
+  if (curFam === 'meus') {
+    list.innerHTML = '<div class="sp-add"><input id="meus-inp" placeholder="ex: Z50." onkeydown="if(event.key===&quot;Enter&quot;)saveMeu()"><button class="btn-sm" onclick="saveMeu()">Salvar</button></div>';
+    if (!arr.length) {
+      list.innerHTML += '<div class="sp-hint2">Salve códigos que você usa direto (ex.: <code>Z50.</code>) e copie rápido depois.</div>';
+    } else {
+      arr.forEach(it => addSnip(it));
+    }
+    return;
+  }
   if (!arr.length) {
-    list.innerHTML = '<div class="sp-empty"><div class="eic">★</div><div class="et1">Crie seu primeiro snippet</div><div class="et2">Guarde blocos que usa direto e reaproveite.</div><button class="btn sec sm" onclick="toast(\'Criar novo snippet (só na versão final)\')">＋ Novo snippet</button></div>';
+    list.innerHTML = '<div class="sp-empty"><div class="eic">★</div><div class="et1">Nada aqui ainda</div><div class="et2">Esta família está vazia.</div></div>';
     return;
   }
   arr.forEach(it => addSnip(it));
 }
 function addSnip(it, tag) {
   const prev = it[2].split('\n')[0] + (it[2].indexOf('\n') >= 0 ? ' …' : '');
+  const isCopied = pendingCode && pendingCode.snip === it[2];
   const d = document.createElement('div');
-  d.className = 'snip';
+  d.className = 'snip' + (isCopied ? ' copied' : '');
   d.tabIndex = 0;
   d.title = it[1];
-  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${tag ? `<span class="tag">${tag}</span>` : ''}</div><div class="d">${esc(it[1])}</div><div class="p">${esc(prev)}</div>`;
-  d.addEventListener('click', () => applySnippet(it[0], it[2]));
+  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${isCopied ? '<span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span>' : (tag ? `<span class="tag">${tag}</span>` : '')}</div><div class="d">${esc(it[1])}</div><div class="p">${esc(prev)}</div>`;
+  d.addEventListener('click', () => copyCode(it[0], it[2]));
   d.addEventListener('keydown', ev => {
     if (ev.key === 'Enter' || ev.key === ' ') {
       ev.preventDefault();
-      applySnippet(it[0], it[2]);
+      copyCode(it[0], it[2]);
     }
   });
   document.getElementById('spList').appendChild(d);
@@ -2478,9 +2618,13 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.chip-more,.chk,.rx')){
     e.preventDefault();e.target.click();return;
   }
+  if(e.key==='Enter' && typeof pendingAction!=='undefined' && pendingAction && !(e.target&&e.target.matches&&e.target.matches('input,textarea'))){
+    e.preventDefault();confirmAction();return;
+  }
   const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
   if(e.key==='Escape'){
     if(document.querySelector('.cc.open')){closeCombos();return;}
+    if((typeof pendingCode!=='undefined'&&pendingCode)||(typeof pendingAction!=='undefined'&&pendingAction)||(typeof activeTokenSel!=='undefined'&&activeTokenSel)){pendingCode=null;pendingAction=null;activeTokenSel=null;renderEditor2D();if(typeof renderPanel==='function')renderPanel();guide2D('Cancelado.');return;}
     if(typeof panelOpen !== 'undefined' && panelOpen){closePanel();return;}
     if(typeof activeTokenSel !== 'undefined' && activeTokenSel){activeTokenSel=null;renderEditor2D();guide2D('Cancelado.');return;}
     const modal=document.querySelector('.modal-overlay.on:not(#modal-progress)');
