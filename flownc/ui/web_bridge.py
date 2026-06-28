@@ -327,7 +327,24 @@ class FlowNCBridge(QObject):
         res = salvar_no_lugar(path, out, info)
         if not res.ok:
             return self._err(f"{path.name}: {res.mensagem}")
-        return self._ok({"programId": program_id, "saved": True})
+
+        # Atualiza os metadados do programa correspondente no estado interno
+        for p in self._state["programs"]:
+            if p["id"] == program_id:
+                fresh = _program_from_path(path)
+                p["mod"], p["size"] = fresh["mod"], fresh["size"]
+                break
+
+        self.stateChanged.emit(self.getState())
+
+        return json.dumps({
+            "ok": True,
+            "saved": True,
+            "data": {
+                "programId": program_id,
+                "saved": True
+            }
+        }, ensure_ascii=False)
 
     # ----- conferir / publicar -----
     @Slot(result=str)

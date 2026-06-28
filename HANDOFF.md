@@ -1,12 +1,16 @@
 # Handoff — FlowNC — 28/06/2026
 
-Status: Plano de execução refinado, atualizado em PLAN.md na raiz e aprovado. Pronto para iniciar a implementação da Fase 1.
+Status: Implementação das Fases 1, 2 e 3 concluídas e testadas. Pronto para a validação manual final (Fase 4).
 
 Feito nesta sessão:
-- **Refinamento do Planejamento:**
-  - Revisão do contexto (`docs/_canonico/02-CONTEXTO-FLOWNC.md`), dos slots na bridge e da conexão no HTML.
-  - O `PLAN.md` na raiz foi atualizado com a ordem atômica de fases (Fases 1 a 4) e critérios de conclusão.
-  - Criado o plano detalhado no diretório de artefatos (`implementation_plan.md`).
+- **Fase 1 (Sincronia de Estado no Front)**:
+  - Modificado o `connectBridge` no HTML canônico (`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`) para escutar o sinal `stateChanged` e atualizar a renderização em tempo real.
+- **Fase 2 (Ponte Python)**:
+  - Ajustado o slot `saveEditor` em `flownc/ui/web_bridge.py` para atualizar `mod` e `size` do arquivo editado em `self._state` e emitir `stateChanged`. Retorno JSON ajustado para conter `ok` e `saved` tanto na raiz quanto na chave `data`.
+- **Fase 3 (Testes e Qualidade)**:
+  - Escritos testes unitários em `flownc/tests/test_web_bridge.py` cobrindo o fluxo de `openEditor` e `saveEditor` com sucesso e erro.
+  - Testes unitários (9/9) e toda a suíte de testes (215/215) do pytest passaram com sucesso.
+  - Linter `ruff` e tipagem `mypy` validados com sucesso nos arquivos editados.
 
-Onde parou: Planejamento aprovado e atualizado na raiz do repositório.
-Próximo passo: Iniciar a Fase 1 (Sincronia de Estado no Front) e Fase 2 (Ajustes de slots de leitura/escrita na Ponte Python).
+Onde parou: Implementação concluída e testes verdes.
+Próximo passo: Executar validação manual (Fase 4) rodando o aplicativo real e realizando alterações e salvamento a partir do editor.

@@ -129,3 +129,74 @@ def test_create_edit_rename_nome_invalido_e_rejeitado(app, tmp_path) -> None:
     assert len(bridge._edits) == 1
     assert bridge._edits[0][1].tipo == "rename"
     assert bridge._edits[0][1].novo_nome == "FURO_001"
+
+
+def test_open_editor_sucesso(app, tmp_path) -> None:
+    import json
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+
+    res_str = bridge.openEditor("A.nc")
+    res = json.loads(res_str)
+    assert res["ok"] is True
+    assert res["data"]["programId"] == "A.nc"
+    assert res["data"]["content"] == "M8\nN10 G54\n"
+
+
+def test_open_editor_erro(app) -> None:
+    import json
+    bridge = FlowNCBridge()
+    res_str = bridge.openEditor("inexistente.nc")
+    res = json.loads(res_str)
+    assert res["ok"] is False
+    assert "nao encontrado" in res["error"].lower() or "não encontrado" in res["error"].lower()
+
+
+def test_save_editor_sucesso_atualiza_metadados(app, tmp_path) -> None:
+    import json
+    import time
+    a = tmp_path / "A.nc"
+    a.write_text("M8\n" + "A" * 45 + "\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    prog_state = _program_from_path(a)
+    bridge._state["programs"] = [prog_state]
+
+    tamanho_antigo = prog_state["size"]
+
+    time.sleep(0.1)
+
+    sinal_recebido = []
+    bridge.stateChanged.connect(lambda s: sinal_recebido.append(s))
+
+    novo_conteudo = "M8\n" + "A" * 490 + "\n"
+    res_str = bridge.saveEditor("A.nc", novo_conteudo)
+    res = json.loads(res_str)
+    
+    assert res["ok"] is True
+    assert res["saved"] is True
+    assert res["data"]["programId"] == "A.nc"
+    assert res["data"]["saved"] is True
+
+    assert a.read_text(encoding="utf-8").replace("\r\n", "\n") == novo_conteudo
+
+    updated_prog = bridge._state["programs"][0]
+    fresh = _program_from_path(a)
+    assert updated_prog["size"] != tamanho_antigo
+    assert updated_prog["size"] == fresh["size"]
+    assert updated_prog["mod"] == fresh["mod"]
+
+    assert len(sinal_recebido) == 1
+    assert json.loads(sinal_recebido[0]) == bridge._state
+
+
+def test_save_editor_erro(app, tmp_path) -> None:
+    import json
+    bridge = FlowNCBridge()
+    res_str = bridge.saveEditor("inexistente.nc", "conteudo")
+    res = json.loads(res_str)
+    assert res["ok"] is False
+    assert "nao encontrado" in res["error"].lower() or "não encontrado" in res["error"].lower()

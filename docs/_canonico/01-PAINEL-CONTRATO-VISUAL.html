@@ -1534,11 +1534,19 @@ window.FlowNC.connectBridge = function connectBridge(){
   script.onload=()=>{
     new QWebChannel(window.qt.webChannelTransport,channel=>{
       window.FlowNC.bridge=channel.objects.flowNCBridge;
-      if(window.FlowNC.bridge&&window.FlowNC.bridge.getState){
-        window.FlowNC.bridge.getState(stateJson=>{
-          try{window.FlowNC.render(JSON.parse(stateJson));}
-          catch(_err){/* Mantem o estado demo se o backend retornar JSON invalido. */}
-        });
+      if(window.FlowNC.bridge){
+        if(window.FlowNC.bridge.stateChanged){
+          window.FlowNC.bridge.stateChanged.connect(stateJson=>{
+            try{window.FlowNC.render(JSON.parse(stateJson));}
+            catch(_err){}
+          });
+        }
+        if(window.FlowNC.bridge.getState){
+          window.FlowNC.bridge.getState(stateJson=>{
+            try{window.FlowNC.render(JSON.parse(stateJson));}
+            catch(_err){/* Mantem o estado demo se o backend retornar JSON invalido. */}
+          });
+        }
       }
     });
   };
