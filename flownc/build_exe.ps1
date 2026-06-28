@@ -1,4 +1,4 @@
-# Build do EXE portatil (PyInstaller onedir) — PRD secao 6 / Fase 9.
+# Build do EXE portatil (PyInstaller via FlowNC.spec) — PRD secao 6 / Fase 9.
 # Gera dist\FlowNC\ com o .exe + _internal + data\presets (editavel).
 # Copie a pasta dist\FlowNC inteira para o pen drive e rode o .exe.
 
@@ -8,8 +8,8 @@ $py = "$root\.venv\Scripts\python.exe"
 
 # Usar `python -m PyInstaller` (o wrapper pyinstaller.exe pode estar quebrado
 # apos o venv ser movido de pasta — shebang com caminho absoluto antigo).
-Write-Host "Empacotando (onedir, windowed)..." -ForegroundColor Cyan
-& $py -m PyInstaller --noconfirm --onedir --windowed --name FlowNC --paths "$root" "$root\main.py"
+Write-Host "Empacotando (PyInstaller via FlowNC.spec)..." -ForegroundColor Cyan
+& $py -m PyInstaller --noconfirm "$root\FlowNC.spec"
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller falhou (exit $LASTEXITCODE)." }
 
 # Presets ficam AO LADO do exe para o operador editar/adicionar no pen drive.

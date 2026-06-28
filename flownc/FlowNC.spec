@@ -1,9 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-
 a = Analysis(
-    ['C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\flownc\\main.py'],
-    pathex=['C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\flownc'],
+    ['main.py'],
+    pathex=[],
     binaries=[],
     datas=[
         ('ui/style.qss', 'ui'),
@@ -42,7 +41,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='assets\\logo\\flownc.ico',
+    icon='assets/logo/flownc.ico',
 )
 coll = COLLECT(
     exe,
