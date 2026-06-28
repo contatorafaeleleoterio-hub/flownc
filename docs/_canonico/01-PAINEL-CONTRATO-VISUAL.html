@@ -77,7 +77,7 @@ button{font-family:inherit;}
   stroke-linecap:round;stroke-linejoin:round;}
 
 /* ----- BODY (sidebar + conteúdo) ----- */
-.app-body{flex:1;display:flex;min-height:0;position:relative;padding-right:46px;}/* reserva o trilho de gavetas */
+.app-body{flex:1;display:flex;min-height:0;position:relative;padding-right:72px;}/* reserva o trilho de gavetas */
 
 /* ===== SIDEBAR ===== */
 .sbnav{width:232px;flex:none;background:var(--rail);border-right:1px solid var(--border);
@@ -163,7 +163,7 @@ button{font-family:inherit;}
 .editor-hint svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .lote-editor{flex:none;background:var(--surface);border-bottom:1px solid var(--border-strong);
   padding-block:var(--sp-16);padding-inline:var(--gutter);box-shadow:0 1px 0 rgba(20,28,38,.02);}
-.zone-hd{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-14);}
+.zone-hd{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-14);flex-wrap:wrap;}
 .zone-label{display:flex;align-items:center;gap:8px;font:700 12px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-2);}
 .zone-label .zi{color:var(--accent);display:flex;}
@@ -455,24 +455,24 @@ button{font-family:inherit;}
 .scrim.on{opacity:1;pointer-events:all;}
 
 /* Trilho fixo na borda direita — abas recolhidas sempre visíveis */
-.drawer-rail{position:fixed;right:0;top:var(--h-top);bottom:var(--h-bottom);width:46px;z-index:55;
+.drawer-rail{position:fixed;right:0;top:var(--h-top);bottom:var(--h-bottom);width:72px;z-index:55;
   background:var(--surface-2);border-left:1px solid var(--border-strong);
-  display:flex;flex-direction:column;gap:var(--sp-8);padding:var(--sp-12) 0;align-items:center;
+  display:flex;flex-direction:column;gap:var(--sp-8);padding:var(--sp-12) var(--sp-8);align-items:stretch;
   box-shadow:-2px 0 10px rgba(20,28,38,.05);}
-.drawer-tab{width:38px;border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  background:var(--surface);color:var(--tx-2);cursor:pointer;padding:11px 0;
-  display:flex;flex-direction:column;align-items:center;gap:9px;
+.drawer-tab{width:100%;border:1px solid var(--border-strong);border-radius:var(--radius-md);
+  background:var(--surface);color:var(--tx-2);cursor:pointer;padding:8px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
   transition:background var(--t),color var(--t),border-color var(--t);}
 .drawer-tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.drawer-tab .dt-lbl{writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px/1 var(--sans);letter-spacing:.02em;}
+.drawer-tab .dt-lbl{font:600 11px/1 var(--sans);letter-spacing:.02em;text-align:center;}
 .drawer-tab:hover{background:var(--sec-tint);color:var(--tx-1);}
 .drawer-tab:focus-visible{outline:none;box-shadow:var(--ring);}
 .drawer-tab.active{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
 
 /* Painel desliza da direita, encostado à esquerda do trilho; sobrepõe sem bloquear (sem scrim) */
-.side-panel{position:fixed;top:0;right:46px;bottom:0;width:clamp(560px,50vw,980px);max-width:90vw;
+.side-panel{position:fixed;top:0;right:72px;bottom:0;width:clamp(560px,50vw,980px);max-width:90vw;
   background:var(--surface);border-left:1px solid var(--border-strong);box-shadow:var(--shadow-2);z-index:60;
-  display:flex;flex-direction:column;transform:translateX(calc(100% + 46px));
+  display:flex;flex-direction:column;transform:translateX(calc(100% + 72px));
   transition:transform var(--t) cubic-bezier(.4,0,.2,1);}
 .side-panel.open{transform:translateX(0);}
 .sp-hd{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-16);
@@ -744,6 +744,12 @@ button{font-family:inherit;}
   visibility: hidden !important;
   pointer-events: none !important;
 }
+/* lista como navegador no modo editor: some seleção em lote + grid de 1 coluna limpo */
+.screen#sc-lote.editing .exphead,
+.screen#sc-lote.editing .exprow { grid-template-columns: 1fr !important; }
+.screen#sc-lote.editing .chk,
+.screen#sc-lote.editing #chk-all,
+.screen#sc-lote.editing .sel-count { display: none !important; }
 .screen#sc-lote.editing .sel-count {
   display: none !important;
 }
@@ -865,9 +871,9 @@ button{font-family:inherit;}
 /* espelho do DS .btn-save / topo do editor à esquerda */
 .ed-actions-main { display: flex; align-items: center; gap: 6px; }
 .ed-sep { width: 1px; height: 22px; background: var(--border); flex: none; }
-.btn-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
-.btn-save.dirty { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); }
-.btn-save:focus-visible { outline: none; box-shadow: var(--ring); }
+.ed-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
+.ed-save.dirty { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); }
+.ed-save:focus-visible { outline: none; box-shadow: var(--ring); }
 /* espelho do DS — linha de programa aberta / não-salva (lista como navegador) */
 .exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
 .edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; margin-right: 6px; }
@@ -1178,7 +1184,7 @@ button{font-family:inherit;}
               <div class="ed-top">
                 <button class="btn-sm" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
                 <div class="ed-actions-main">
-                  <button class="btn-save" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)">Salvar</button>
+                  <button class="ed-save" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)">Salvar</button>
                   <button class="tb-ic" id="undoBtn" onclick="undoEditor()" title="Desfazer (Ctrl+Z)" style="width:34px;height:34px">
                     <svg viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
                   </button>
@@ -1291,7 +1297,7 @@ button{font-family:inherit;}
     <span class="dt-lbl">Editor</span></button>
   <button class="drawer-tab" id="tab-imp" onclick="openImporter()" title="Importar programas de uma pasta">
     <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-    <span class="dt-lbl">Importar</span></button>
+    <span class="dt-lbl">Adicionar pasta</span></button>
 </div>
 
 <!-- ===== PAINEL DIREITO (dois modos) ===== -->
@@ -1798,6 +1804,9 @@ function refreshEmpty(){
   document.getElementById('file-list-wrap').style.display=has?'':'none';
   const wt=document.getElementById('wt-count');
   if(wt)wt.textContent=files.length;
+  // Aba "Editor" só faz sentido com programas na área; sem nada, esconde (resta só "Adicionar pasta")
+  const tabEdit=document.getElementById('tab-edit');
+  if(tabEdit)tabEdit.style.display=has?'':'none';
   const ed=document.getElementById('lote-editor');
   if(ed)ed.classList.toggle('await-import',!has);
 }

@@ -1,7 +1,7 @@
 # DESIGN SYSTEM — FlowNC
 
 **Versão: 2.2.0** · Criado: 2026-06-19 · Atualizado: 2026-06-28
-> **2.2.0 (2026-06-28):** Componentes de **ação/ergonomia** do Editor 2D: **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir, usado na barra-guia ao copiar um código), **botão Salvar** `.btn-save` com estado `.dirty` (aceso/laranja quando há edição), **item de snippet** estado `.copied` (clique copia, não insere), campo *salvar código* `.sp-add`, **indicador de menu deslizante** `#navInd`, e **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo). Contrato `01` **espelha** essas classes (DS = fonte da verdade).
+> **2.2.0 (2026-06-28):** Componentes de **ação/ergonomia** do Editor 2D: **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir, usado na barra-guia ao copiar um código), **botão Salvar** `.ed-save` com estado `.dirty` (aceso/laranja quando há edição), **item de snippet** estado `.copied` (clique copia, não insere), campo *salvar código* `.sp-add`, **indicador de menu deslizante** `#navInd`, e **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo). Contrato `01` **espelha** essas classes (DS = fonte da verdade).
 >
 > **2.1.0 (2026-06-28):** Inclusão oficial dos 6 componentes do Editor 2D (Fase 2): painel deslizante `.editwrap`, barra-guia instrutiva `.guidebar`, tira de ícones de ferramenta `.toolrail`, painel de snippets deslizante `.snippanel`, itens de snippet `.snip`, realce de token `.tok.hit` com cursor inteligente `.ins-caret`, e colapsabilidade de chips para `.chipdot` na visualização estreitada.
 >
@@ -90,7 +90,7 @@
 - **Realce de ocorrência** em dois níveis: ocorrência comum e atual.
 - **Separador** de 1px como utilitário explícito.
 - **Estados nomeados do Editor de Lote** (contrato do refinado): `await-import` (fila vazia → corpo a `opacity:.5; pointer-events:none` + dica âmbar `.ds-editor-hint`); `.ds-blocker-banner` (colisão de Renomear — sinaliza sem descartar a linha).
-- **Ações e ergonomia do Editor 2D:** **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir — primário ~34px, na barra-guia); **botão Salvar** `.btn-save` (estado `.dirty` = aceso/laranja quando há edição não salva); **item de snippet** estado `.copied` (clique = copiar, aplica só após escolher local + confirmar); campo *salvar código* `.sp-add` (Meus snippets); **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo) p/ a lista como navegador; **indicador de menu deslizante** `#navInd`. **Regra:** laranja só em ação; seleção/ativo = azul/slate; estado por forma+texto.
+- **Ações e ergonomia do Editor 2D:** **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir — primário ~34px, na barra-guia); **botão Salvar** `.ed-save` (estado `.dirty` = aceso/laranja quando há edição não salva); **item de snippet** estado `.copied` (clique = copiar, aplica só após escolher local + confirmar); campo *salvar código* `.sp-add` (Meus snippets); **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo) p/ a lista como navegador; **indicador de menu deslizante** `#navInd`. **Regra:** laranja só em ação; seleção/ativo = azul/slate; estado por forma+texto.
 
 ### 4.5 Tokens de layout do painel
 - `--h-top: 54px`, `--h-bottom: 72px`, `--maxw: 1240px`, `--gutter: max(20px, calc((100% - 1240px)/2))`.

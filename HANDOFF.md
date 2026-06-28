@@ -1,15 +1,15 @@
-# Handoff — FlowNC — 28/06/2026
-
-Status: Planejamento aprovado (análise feita); implementação pendente. Tarefa: responsividade + padronização visual via Design System primeiro.
+# Handoff — FlowNC — 2026-06-28 (Editor 2D no contrato)
+Status: Editor 2D integrado ao contrato `01` + componentes catalogados no DS
 
 Feito nesta sessão:
-- Diagnóstico dos 3 pontos no contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`:
-  1. **4 opções de edição em lote** = segmentado `.seg`/`.segb` (Substituir/Inserir/Renomear/Remover) dentro do `.zone-hd` (linha 1034). Em tela estreita a linha estoura e botões somem — sem media query. Tornar responsivo (wrap/scroll, nunca sumir item).
-  2. **Barra lateral** = trilho direito `.drawer-rail` (linha 1288) abas Editor + Importar("Adicionar pasta"); rótulos na VERTICAL (`writing-mode:vertical-rl`, linha 467). Pôr horizontal ou só-ícone; esconder "Editor" quando área de trabalho vazia (manter só Importar).
-  3. **Botões Editar/Excluir da lista** = `.btn-edit`/`.btn-del` (linhas 410-419). DS tem só `iconly`/`danger-text`; criar par canônico.
+- Editor 2D desenhado/refinado/aprovado via mockups (`docs/PLANEJAMENTO/`) e **integrado ao contrato `01`**: abre como **gaveta dentro do Lote** (caneta ✎) com coreografia — compositor sobe/some, lista estreita pra esquerda, editor entra deslizando, **laranja do menu desliza** (`#navInd`) pra "Editor 2D"; reverte ao fechar.
+- **Paleta = segurança:** clicar COPIA (não insere); aplicar exige escolher local no editor (token=substituir · linha=inserir) + **CONFIRMAR** (`.btn-act`/Enter). Código G/M = códigos individuais; ★ Meus snippets salva código editável (ex.: Z50.).
+- **Ergonomia:** Salvar/Desfazer/Refazer no **topo-esquerda** do editor; **Salvar acende** (`.ed-save.dirty`) quando há edição; lista vira **navegador** no modo editor (sem checkboxes/"Nada selecionado", clique abre, `.edit-dot` = não-salvo, `.exprow.open` = aberto).
+- **DS (`03` + `04` v2.2.0):** catalogados `.btn-act`, `.ed-save`, `.snip.copied`, `.sp-add`, `.exprow.open`/`.edit-dot`, `#navInd`. Corrigida colisão `.btn-save` (editor → `.ed-save`).
+- Biblioteca Fanuc real (fresamento) em `docs/PLANEJAMENTO/EDITOR-2D-BIBLIOTECA-FANUC.md`.
 
-Onde parou: aguardando "pode seguir" para iniciar Etapa 1 (Design System `03-DESIGN-SYSTEM.html`).
-Próximo passo: Etapa 1 — adicionar ao DS: (a) componente trilho lateral horizontal + variante só-ícone; (b) par Editar/Excluir da lista. Depois Etapa 2 — aplicar no contrato (segmentado responsivo, trilho horizontal, ocultar Editor sem arquivos, padronizar botões).
+Onde parou: contrato `01` coerente (DS = espelho), reaberto no navegador.
+Próximo passo: ligar ao **app Python** (o `01` é a UI real no QWebEngine — já reflete; falta semear as bases Operacionais c/ a biblioteca Fanuc + salvar/lista reais). Entrada: `docs/PLANEJAMENTO/00-EDITOR-2D-LEIA-PRIMEIRO.md`.
 Blockers: nenhum.
-Arquivos a tocar: `docs/_canonico/03-DESIGN-SYSTEM.html`, `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`.
+Arquivos tocados: `docs/_canonico/{01-PAINEL-CONTRATO-VISUAL.html, 03-DESIGN-SYSTEM.html, 04-DESIGN-SYSTEM.md}`.
 Retomar com: "continuar"

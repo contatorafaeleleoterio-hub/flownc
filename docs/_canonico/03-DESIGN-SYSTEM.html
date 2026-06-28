@@ -146,6 +146,30 @@
     display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-2);
     font-size:24px;line-height:1;}
   .fab:hover{background:var(--accent-hv);}
+  /* Ações de linha (lista de programas) — par canônico Editar/Excluir */
+  .rowact{display:inline-flex;gap:8px;}
+  .btn-rowedit{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--tx-1);display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:.15s;}
+  .btn-rowedit:hover{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
+  .btn-rowedit:focus-visible{outline:none;box-shadow:var(--ring);}
+  .btn-rowdel{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--tx-2);display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:.15s;}
+  .btn-rowdel:hover{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd);}
+  .btn-rowdel:focus-visible{outline:none;box-shadow:var(--ring);}
+  .btn-rowedit .ic,.btn-rowdel .ic{width:15px;height:15px;display:inline-block;}
+  /* Trilho lateral de gavetas — aba com rótulo HORIZONTAL (nunca vertical) + variante só-ícone */
+  .railtabs{display:inline-flex;gap:10px;align-items:flex-start;}
+  .railtab{min-width:64px;border:1px solid var(--border-strong);border-radius:var(--radius-md);
+    background:var(--surface);color:var(--tx-2);cursor:pointer;padding:8px 12px;
+    display:inline-flex;flex-direction:column;align-items:center;gap:6px;transition:.15s;}
+  .railtab .ic{width:18px;height:18px;display:inline-block;}
+  .railtab .railtab__lbl{font:600 11px/1 var(--sans);letter-spacing:.02em;}
+  .railtab:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .railtab:focus-visible{outline:none;box-shadow:var(--ring);}
+  .railtab.active{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
+  .railtab.iconly{padding:9px;min-width:0;}
 
   /* layout exemplo: lista */
   .avatar{width:32px;height:32px;border-radius:50%;background:var(--sec);flex:none;}
@@ -790,9 +814,9 @@
   .btn-act:focus-visible { outline: none; box-shadow: var(--ring); }
   .btn-act.is-sec { background: var(--sec); color: var(--on-sec); box-shadow: none; }
   /* Botão SALVAR — estados: salvo (neutro) / a salvar (aceso/laranja quando há edição) */
-  .btn-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
-  .btn-save.dirty { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); }
-  .btn-save:focus-visible { outline: none; box-shadow: var(--ring); }
+  .ed-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
+  .ed-save.dirty { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); }
+  .ed-save:focus-visible { outline: none; box-shadow: var(--ring); }
   /* Item de snippet — estado COPIADO (clique copia, não insere) */
   .snip.copied { border-color: var(--accent-bd); background: var(--accent-bg); }
   /* Campo "salvar código" (Meus snippets) + dica */
@@ -947,7 +971,15 @@
         <div class="btnrow">
           <button class="btn cta two"><span class="ic">→</span><span class="col"><span class="t1">EXECUTAR</span><span class="t2">grava na pasta original</span></span></button>
         </div>
-        <p class="hint" style="margin:12px 0 0">Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · <strong>Executar</strong> = CTA terminal 56px (única ação que grava). <strong>FAB descontinuado</strong> — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").</p>
+        <div style="height:14px"></div>
+        <div class="foundlabel">Ações de linha · par canônico Editar / Excluir (lista de programas)</div>
+        <div class="btnrow">
+          <span class="rowact">
+            <button class="btn-rowedit" title="Editar no Editor 2D" aria-label="Editar"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></span></button>
+            <button class="btn-rowdel" title="Remover da área de trabalho" aria-label="Excluir"><span class="ic"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button>
+          </span>
+        </div>
+        <p class="hint" style="margin:12px 0 0"><strong>Editar / Excluir</strong> = par 32px só-ícone fixo no fim de cada linha de programa; mesma borda neutra, hover azul (info) para editar e âmbar (warn) para excluir. Use sempre o par junto, nessa ordem. · Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · <strong>Executar</strong> = CTA terminal 56px (única ação que grava). <strong>FAB descontinuado</strong> — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").</p>
       </section>
 
       <section>
@@ -1223,6 +1255,25 @@
             <button class="tab">Aba</button>
           </div>
           <div class="tabpanel"><span class="phtext">Conteúdo da aba ativa</span></div>
+        </div>
+
+        <div class="foundlabel" style="margin-top:24px">Trilho lateral de gavetas · abas com rótulo horizontal</div>
+        <p class="hint">Abas do trilho fixo (borda direita) que abrem as gavetas. <strong>Rótulo sempre horizontal</strong> — nunca texto vertical. Quando o espaço for crítico, use a variante <strong>só-ícone</strong> (rótulo no <code>title</code>/<code>aria-label</code>). Ativa = realce azul (info). Esconda a aba cuja ação não existe no estado atual (ex.: "Editor" sem programas na área).</p>
+        <div class="railtabs">
+          <button class="railtab active" title="Editor de G-code" aria-label="Editor">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></span>
+            <span class="railtab__lbl">Editor</span>
+          </button>
+          <button class="railtab" title="Adicionar pasta" aria-label="Adicionar pasta">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span>
+            <span class="railtab__lbl">Adicionar pasta</span>
+          </button>
+        </div>
+        <div style="height:14px"></div>
+        <div class="foundlabel">Variante só-ícone (espaço crítico)</div>
+        <div class="railtabs">
+          <button class="railtab iconly" title="Editor de G-code" aria-label="Editor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></span></button>
+          <button class="railtab iconly" title="Adicionar pasta" aria-label="Adicionar pasta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span></button>
         </div>
 
         <div class="foundlabel" style="margin-top:24px">Menu de contexto (aberto)</div>
@@ -1528,8 +1579,8 @@
             <button class="btn-act">Substituir</button>
             <button class="btn-act">Inserir</button>
             <span class="glabel" style="margin-left:16px">Salvar:</span>
-            <button class="btn-save">Salvo ✓</button>
-            <button class="btn-save dirty">Salvar</button>
+            <button class="ed-save">Salvo ✓</button>
+            <button class="ed-save dirty">Salvar</button>
           </div>
 
           <!-- Item de snippet: normal e copiado -->

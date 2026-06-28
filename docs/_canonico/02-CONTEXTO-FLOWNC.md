@@ -208,6 +208,7 @@ Os **tokens e componentes** (cor, tipografia, estados, peças de UI) vêm do des
 - **Salvar edição = reutilizável + multi-tipo:** blocos/renomear viram itens reutilizáveis e a configuração salva serializa troca + bloco + renomear.
 - **Design-primeiro / MOCKUP-PRIMEIRO:** toda mudança de interface nasce **no mockup** (`01-PAINEL-CONTRATO-VISUAL.html`) / design system **antes** de ir ao app.
 - **Painel aprovado:** a direção do painel está **fechada** no mockup `01-PAINEL-CONTRATO-VISUAL.html` (foco no programa, edições como chips na linha, editor de lote no topo, editor individual à direita, verificação como tela própria). O app é sincronizado a esse contrato.
+- **Editor 2D (2026-06-28):** integrado ao contrato `01` como **gaveta dentro do Lote** (caneta ✎ abre; coreografia compositor↑/lista estreita/editor entra/laranja do menu desliza). Paleta segue **copiar→escolher local→confirmar** (clicar não insere; token=substituir, linha=inserir); G/M = códigos individuais; "Meus snippets" salva código editável. Ergonomia: Salvar/Desfazer no topo-esquerda, **Salvar acende** quando há edição, lista vira navegador no modo editor. Componentes catalogados no DS (`03`/`04`). **Regra firmada: DS ↔ painel são espelhos** — todo componente/alteração visual nasce no DS e o painel usa as mesmas classes.
 
 ---
 
