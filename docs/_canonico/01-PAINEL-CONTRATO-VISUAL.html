@@ -681,6 +681,184 @@ button{font-family:inherit;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
 }
+
+/* ===== ESTILOS ADICIONAIS DO EDITOR 2D E COREOGRAFIA ===== */
+.lote-editor {
+  transition: max-height var(--t-slow) var(--ease), opacity var(--t), padding var(--t-slow) var(--ease), border var(--t-slow) var(--ease);
+}
+.screen#sc-lote.editing .lote-editor {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0px solid transparent !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}
+.lote-work {
+  transition: flex-direction var(--t-slow) var(--ease);
+}
+.screen#sc-lote.editing .lote-work {
+  flex-direction: row !important;
+}
+.screen#sc-lote.editing .file-list-wrap {
+  flex: none !important;
+  width: 250px !important;
+  padding-inline: var(--sp-8) !important;
+  padding-block: var(--sp-8) !important;
+  border-right: 1px solid var(--border) !important;
+}
+.screen#sc-lote.editing .file-list-wrap .work-card {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.screen#sc-lote.editing .work-toolbar {
+  display: none !important;
+}
+.screen#sc-lote.editing .col-dt,
+.screen#sc-lote.editing .col-sz,
+.screen#sc-lote.editing .exphead div:nth-child(3),
+.screen#sc-lote.editing .exphead div:nth-child(4) {
+  display: none !important;
+}
+.screen#sc-lote.editing .exphead {
+  grid-template-columns: 24px 1fr !important;
+  padding-inline: var(--sp-8) !important;
+}
+.screen#sc-lote.editing .exprow {
+  grid-template-columns: 24px 1fr !important;
+  padding-block: var(--sp-6) !important;
+  padding-inline: var(--sp-8) !important;
+}
+.screen#sc-lote.editing .exprow .act {
+  display: none !important;
+}
+.screen#sc-lote.editing .exprow-expand {
+  display: none !important;
+}
+
+/* Colapsabilidade de chips CSS-only */
+.screen#sc-lote.editing .chip {
+  padding: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-xs) !important;
+  text-indent: -9999px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.screen#sc-lote.editing .chip::before {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-indent: 0;
+}
+.screen#sc-lote.editing .chip.sub::before { content: "S" !important; }
+.screen#sc-lote.editing .chip.ins::before { content: "I" !important; }
+.screen#sc-lote.editing .chip.ren::before { content: "R" !important; }
+.screen#sc-lote.editing .chip.rem::before { content: "X" !important; }
+.screen#sc-lote.editing .chip.warn::before { content: "⚠" !important; }
+.screen#sc-lote.editing .chip .ci { display: none !important; }
+.screen#sc-lote.editing .chip-more { display: none !important; }
+.screen#sc-lote.editing .chip-none { display: none !important; }
+
+/* ===== ESTILOS DO EDITOR 2D ===== */
+.editwrap {
+  display: none !important;
+  flex: 1; min-width: 0; position: relative; background: var(--bg);
+  opacity: 0; transform: translateX(26px); pointer-events: none;
+  transition: opacity var(--t) ease, transform var(--t-slow) var(--ease);
+}
+.screen#sc-lote.editing .editwrap {
+  display: flex !important;
+  opacity: 1 !important; transform: none !important; pointer-events: auto !important;
+}
+.editor-col {
+  flex: 1; min-width: 0; display: flex; flex-direction: column;
+}
+.ed-top {
+  height: 46px; flex: none; display: flex; align-items: center; gap: var(--sp-12);
+  padding: 0 var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.ed-file { font: 700 13px/1 var(--mono); }
+.ed-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.ed-body { flex: 1; overflow: auto; padding: var(--sp-16) var(--sp-24); min-height: 0; }
+.editor-shell { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); min-height: 100%; box-shadow: var(--shadow); }
+.editor-main { display: grid; grid-template-columns: 56px 1fr; min-height: 100%; }
+.gutter { background: var(--surface-2); border-right: 1px solid var(--border); padding: 16px 10px; font: 600 13px/2 var(--mono); color: var(--tx-3); text-align: right; user-select: none; }
+.ecode { padding: 16px 18px; background: var(--code-bg); font: 600 13px/2 var(--mono); color: var(--tx-1); }
+.eline { display: block; padding: 0 8px; border-radius: var(--radius-sm); min-height: 2em; }
+.eline:hover { background: var(--sec-tint); }
+.eline.current { background: rgba(46, 107, 230, 0.10); box-shadow: inset 2px 0 0 var(--accent); }
+.tok { cursor: pointer; border-radius: var(--radius-xs); padding: 0 1px; transition: var(--t-fast); }
+.tok:hover { background: var(--sec-tint); }
+.tok.hit { background: rgba(232, 93, 4, 0.18); box-shadow: 0 0 0 1.5px var(--accent-bd); }
+.ins-caret { display: inline-block; width: 2px; height: 1.05em; background: var(--brand-blue); vertical-align: text-bottom; margin: 0 1px; animation: blink 1.05s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Barra-guia (rodapé instrutivo) */
+.guidebar { flex: none; min-height: var(--h-bottom); background: var(--surface-2); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.gb-cur { display: flex; align-items: center; gap: 10px; }
+.gb-ic { width: 24px; height: 24px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--mono); color: var(--tx-2); flex: none; }
+.gb-msg { font: 600 12.5px/1.35 var(--sans); color: var(--tx-1); }
+.gb-msg code { font: 600 12px/1 var(--mono); color: var(--info); background: var(--info-bg); border: 1px solid var(--info-bd); padding: 1px 5px; border-radius: var(--radius-xs); }
+.gb-msg .kbd { font: 700 11px/1 var(--mono); color: var(--tx-2); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-xs); padding: 2px 5px; }
+.gb-more { margin-left: auto; font: 600 11px/1 var(--sans); color: var(--tx-3); background: none; border: 0; cursor: pointer; }
+.gb-more:hover { color: var(--tx-1); text-decoration: underline; }
+.gb-hist { display: none; flex-direction: column; gap: 2px; padding-left: 34px; }
+.gb-hist.show { display: flex; }
+.gb-hist div { font: 500 11.5px/1.4 var(--sans); color: var(--tx-3); }
+
+/* Tira de ícones de ferramenta (tool-rail / paleta colapsável) */
+.toolrail { width: 52px; flex: none; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; }
+.tr-item { width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font: 700 10px/1 var(--mono); color: var(--tx-3); cursor: pointer; border: 1px solid transparent; background: transparent; transition: var(--t-fast); }
+.tr-item:hover { background: var(--sec-tint); color: var(--tx-1); }
+.tr-item:focus-visible { outline: none; box-shadow: var(--ring); }
+.tr-item.active { background: var(--surface-2); color: var(--tx-1); border-color: var(--border); box-shadow: inset 2px 0 0 var(--brand-blue); }
+.tr-sep { width: 24px; height: 1px; background: var(--border); margin: 2px 0; }
+
+/* Painel de snippets deslizante */
+.snippanel { position: absolute; top: 0; right: 52px; bottom: 0; width: 300px; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-2); display: flex; flex-direction: column; transform: translateX(16px); opacity: 0; pointer-events: none; transition: transform var(--t), opacity var(--t); z-index: 60; }
+.snippanel.open { transform: none; opacity: 1; pointer-events: auto; }
+.sp-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px; }
+.sp-title { font: 700 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--tx-2); flex: 1; }
+.sp-search { padding: 0 12px 10px; }
+.sp-search input { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 10px; font: 600 12px/1 var(--sans); outline: none; }
+.sp-search input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
+.sp-list { flex: 1; overflow-y: auto; padding: 4px 8px 12px; }
+
+/* Item de snippet */
+.snip { padding: 9px 10px; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid transparent; transition: var(--t-fast); }
+.snip:hover { background: var(--sec-tint); border-color: var(--border); }
+.snip:focus-visible { outline: none; box-shadow: var(--ring); }
+.snip .t { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.snip .t b { font: 700 12.5px/1.2 var(--sans); color: var(--tx-1); }
+.snip .t .tag { font: 600 9px/1 var(--sans); text-transform: uppercase; color: var(--tx-3); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 2px 6px; }
+.snip .d { font: 500 11px/1.3 var(--sans); color: var(--tx-3); margin-top: 2px; }
+.snip .p { font: 500 11px/1.4 var(--mono); color: var(--tx-3); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Vazio Meus Snippets */
+.sp-empty { padding: 30px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--surface-2); margin: 8px; }
+.sp-empty .eic { width: 46px; height: 46px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--tx-2); font: 700 18px/1 var(--sans); }
+.sp-empty .et1 { font: 700 13px/1.2 var(--sans); color: var(--tx-1); }
+.sp-empty .et2 { font: 400 12px/1.5 var(--sans); color: var(--tx-2); max-width: 200px; }
+
+/* Breakpoint responsivo para o Editor 2D colapsado */
+@media(max-width:1280px){
+  .screen#sc-lote.editing .file-list-wrap { display: none !important; }
+}
+@media(max-width:1080px){
+  .toolrail { display: none !important; }
+  .snippanel { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -960,6 +1138,42 @@ button{font-family:inherit;}
               </div>
             </div>
           </div>
+
+          <!-- Editor 2D wrap -->
+          <section class="editwrap" id="editwrap" aria-label="Editor 2D">
+            <div class="editor-col">
+              <div class="ed-top">
+                <button class="btn-sm" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
+                <div class="select" id="dialect" onclick="toggleDialect(event)">Fanuc <span class="chev">▾</span></div>
+                <span class="ed-file" id="edFile">—</span>
+                <span class="badge" id="edStatus"><span class="dot"></span><span>—</span></span>
+                <div class="ed-actions">
+                  <button class="tb-ic" id="undoBtn" onclick="undoEditor()" title="Desfazer (Ctrl+Z)" style="width:34px;height:34px">
+                    <svg viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+                  </button>
+                  <button class="tb-ic" id="redoBtn" onclick="redoEditor()" title="Refazer" style="width:34px;height:34px">
+                    <svg viewBox="0 0 24 24"><path d="M21 7v6h-6M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"/></svg>
+                  </button>
+                  <button class="btn-sm" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
+                  <button class="btn-add primary" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)" style="height:34px;padding:0 14px">Salvar</button>
+                  <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
+                </div>
+              </div>
+              <div class="ed-body"><div class="editor-shell"><div class="editor-main">
+                <div class="gutter" id="gutter"></div><div class="ecode" id="ecode"></div>
+              </div></div></div>
+              <div class="guidebar">
+                <div class="gb-cur"><span class="gb-ic">⌨</span><span class="gb-msg" id="gbMsg">Clique num código para substituir, ou abra a paleta (›).</span><button class="gb-more" id="gbMore" onclick="toggleGbHist()">histórico</button></div>
+                <div class="gb-hist" id="gbHist"></div>
+              </div>
+            </div>
+            <div class="toolrail" id="toolrail"></div>
+            <div class="snippanel" id="snippanel">
+              <div class="sp-head"><span class="sp-title" id="spTitle">Código G</span><button class="tb-ic" id="spClose" onclick="closePanel()" title="Fechar paleta" style="width:30px;height:30px">✕</button></div>
+              <div class="sp-search"><input id="spSearch" type="text" placeholder="Buscar em todas as famílias…" oninput="renderPanel()"></div>
+              <div class="sp-list" id="spList"></div>
+            </div>
+          </section>
 
           <!-- (FAB removido — ação movida para a toolbar do cartão) -->
         </div>
@@ -1301,6 +1515,17 @@ function toggleSub(btn,id){
 }
 const SCREEN_TITLES={lote:['Edição','Edições em Lote'],verify:['Edição','Verificador em Lote'],editor:['Edição','Editor 2D'],dash:['Geral','Painel']};
 function goScreen(name){
+  if(name==='editor'){
+    const targetIdx = (typeof activeEditorFileIdx !== 'undefined' && activeEditorFileIdx !== null) ? activeEditorFileIdx : (files.length > 0 ? 0 : null);
+    if(targetIdx !== null){
+      toggleEditor2D(targetIdx);
+    } else {
+      toast('Importe ou crie programas para usar o Editor 2D.');
+    }
+    return;
+  }
+  const loteSc = document.getElementById('sc-lote');
+  if(loteSc) loteSc.classList.remove('editing');
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('sc-'+name).classList.add('active');
   document.querySelectorAll('.sbnav__item').forEach(b=>b.classList.toggle('active',b.dataset.sc===name));
@@ -1701,24 +1926,7 @@ function renderEditList(){
   }).join('');
 }
 function openEditor(fi){
-  panelIdx=fi;panelMode='edit';
-  const f=files[fi];
-  setPanelMode();
-  renderEditList();
-  document.getElementById('sp-title').textContent=f.name;
-  document.getElementById('sp-sub').textContent='Editar rápido · Salvar grava imediatamente';
-  document.getElementById('find-q').value='';document.getElementById('rep-q').value='';document.getElementById('find-ct').textContent='—';
-  const b=_bridge();
-  if(b&&b.openEditor){
-    b.openEditor(f.id,s=>{
-      const r=JSON.parse(s);
-      if(r&&r.ok&&r.data){GC[f.id]=r.data.content;renderGCode(f.id);}
-      else{toast((r&&r.error)||'Não foi possível abrir o editor');}
-    });
-    openPanelShell();return;
-  }
-  renderGCode(f.id);
-  openPanelShell();
+  toggleEditor2D(fi);
 }
 function closePanel(){document.getElementById('side-panel').classList.remove('open');setActiveTab(null);}
 
@@ -1869,32 +2077,439 @@ function seedDemo(){
   window.FlowNC.render(DEMO_STATE);
 }
 
+// ===== BIBLIOTECA SEMENTE FANUC E LÓGICA DO EDITOR 2D =====
+const FAMS=[
+  {k:'search',ic:'⌕',name:'Buscar'},
+  {k:'g',ic:'G',name:'Código G'},
+  {k:'m',ic:'M',name:'Código M'},
+  {k:'cf',ic:'CF',name:'Ciclos fixos'},
+  {k:'cab',ic:'CAB',name:'Cabeçalho'},
+  {k:'sr',ic:'SR',name:'Sub-rotinas'},
+  {k:'meus',ic:'★',name:'Meus snippets'}
+];
+const SNIPS={
+  g:[['G00','Posicionamento rápido','G00 X__ Y__ Z__'],['G01','Interpolação linear','G01 X__ Y__ Z__ F__'],['G02','Arco horário','G02 X__ Y__ I__ J__ F__'],['G28','Retorno ao home','G91 G28 Z0.'],['G40','Cancela comp. raio','G40'],['G43','Comp. comprimento','G43 Z__ H__'],['G54','WCS 1','G54'],['G90','Absolutas','G90']],
+  m:[['M03','Spindle CW','S__ M03'],['M05','Para spindle','M05'],['M06','Troca de ferramenta','T__ M06'],['M08','Refrigerante','M08'],['M09','Desliga refrigerante','M09'],['M30','Fim de programa','M30'],['M98','Chama subprograma','M98 P____'],['M99','Fim de subprograma','M99']],
+  cf:[['G81','Furação simples','G98 G81 X__ Y__ Z__ R__ F__'],['G83','Furo profundo (peck)','G98 G83 X__ Y__ Z__ R__ Q__ F__'],['G84','Roscamento','G98 G84 X__ Y__ Z__ R__ F__'],['G80','Cancela ciclo','G80'],['G76','Mandrilamento fino','G98 G76 X__ Y__ Z__ R__ Q__ P__ F__']],
+  cab:[['Inicialização segura','Início do programa','G21 G17 G90 G94 G40 G49 G80 G54'],['Troca de ferramenta','Sequência segura','G49 G40 G80\nG91 G28 Z0.\nT__ M06\nG90 G54\nG43 Z100. H__\nS__ M03 M08\nG00 X__ Y__'],['Encerramento','Fim de programa','G49 G40 G80\nG91 G28 Z0.\nG90\nM05\nM09\nM30']],
+  sr:[['Chamar subprograma','M98','M98 P____'],['Com repetições','M98 … L','M98 P____ L__'],['Esqueleto','O… / M99','O____\n(conteudo)\nM99']],
+  meus:[]
+};
+const FAMNAME={g:'Código G',m:'Código M',cf:'Ciclos fixos',cab:'Cabeçalho',sr:'Sub-rotinas',meus:'Meus snippets'};
+
+let activeEditorFileIdx = null;
+let curFam = 'g';
+let undoStack2D = {};
+let activeTokenSel = null;
+let activeLineIdx = 0;
+let panelOpen = false;
+
+function tokenize2D(s, li, base) {
+  let r = '';
+  let re = /([A-Za-z][-+]?[\d.]*)/g;
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    r += esc(s.slice(last, m.index));
+    const t = m[0], L = t[0].toUpperCase();
+    let c = 'tok ';
+    if (L === 'G') c += 'nc-g';
+    else if (L === 'M') c += 'nc-m';
+    else if ('XYZABCIJKR'.indexOf(L) >= 0) c += 'nc-coord';
+    else if ('FSTDHPQL'.indexOf(L) >= 0) c += 'nc-param';
+    else c += 'nc-plain';
+    r += `<span class="${c}" data-li="${li}" data-s="${base + m.index}" data-t="${esc(t)}">${esc(t)}</span>`;
+    last = m.index + t.length;
+  }
+  r += esc(s.slice(last));
+  return r;
+}
+function hl2D(line, li) {
+  let out = '', last = 0, m;
+  const re = /\([^)]*\)/g;
+  while ((m = re.exec(line))) {
+    out += tokenize2D(line.slice(last, m.index), li, last);
+    out += `<span class="nc-comment">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  out += tokenize2D(line.slice(last), li, last);
+  return out || '&nbsp;';
+}
+function renderEditor2D() {
+  if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
+  const f = files[activeEditorFileIdx];
+  document.getElementById('edFile').textContent = f.name;
+  const content = GC[f.id] || '';
+  const lines = content.split('\n');
+  document.getElementById('gutter').innerHTML = lines.map((_, i) => i + 1).join('<br>');
+  const c = document.getElementById('ecode');
+  c.innerHTML = lines.map((ln, i) => {
+    let html = hl2D(ln, i);
+    if (i === activeLineIdx && !activeTokenSel) {
+      html += '<span class="ins-caret"></span>';
+    }
+    const isCurrent = i === activeLineIdx ? ' current' : '';
+    return `<span class="eline${isCurrent}" data-i="${i}">${html}</span>`;
+  }).join('');
+  c.querySelectorAll('.tok').forEach(el => {
+    el.addEventListener('click', ev => {
+      ev.stopPropagation();
+      selectToken(el);
+    });
+  });
+  c.querySelectorAll('.eline').forEach(el => {
+    el.addEventListener('click', () => {
+      selectLine2D(+el.dataset.i);
+    });
+  });
+  if (activeTokenSel) {
+    const el = c.querySelector(`.tok[data-li="${activeTokenSel.li}"][data-s="${activeTokenSel.s}"]`);
+    if (el) el.classList.add('hit');
+  }
+  renderEditorStatus();
+}
+function renderEditorStatus() {
+  if (activeEditorFileIdx === null) return;
+  const f = files[activeEditorFileIdx];
+  const b = document.getElementById('edStatus');
+  const hasEdits = undoStack2D[f.id] && undoStack2D[f.id].length > 0;
+  if (hasEdits) {
+    b.className = 'badge warn';
+    b.innerHTML = '<span class="dot"></span><span>editado</span>';
+  } else {
+    b.className = 'badge ok';
+    b.innerHTML = '<span class="dot"></span><span>salvo</span>';
+  }
+}
+function guide2D(html) {
+  const hist = document.getElementById('gbHist');
+  const cur = document.getElementById('gbMsg').innerHTML;
+  if (cur) {
+    const d = document.createElement('div');
+    d.innerHTML = cur;
+    hist.prepend(d);
+    while (hist.children.length > 3) hist.lastChild.remove();
+  }
+  document.getElementById('gbMsg').innerHTML = html;
+}
+function toggleGbHist() {
+  document.getElementById('gbHist').classList.toggle('show');
+}
+function selectToken(el) {
+  activeTokenSel = {
+    li: +el.dataset.li,
+    s: +el.dataset.s,
+    t: el.dataset.t
+  };
+  activeLineIdx = activeTokenSel.li;
+  renderEditor2D();
+  guide2D(`Substituir <code>${esc(activeTokenSel.t)}</code> — escolha um snippet ou digite o novo · <span class="kbd">Enter</span> aplica · <span class="kbd">Esc</span> cancela.`);
+}
+function selectLine2D(i) {
+  if (activeTokenSel) return;
+  activeLineIdx = i;
+  renderEditor2D();
+  guide2D(`Inserir aqui — escolha um snippet · <span class="kbd">Enter</span> aplica.`);
+}
+function applySnippet(code, snip) {
+  if (activeEditorFileIdx === null) return;
+  const f = files[activeEditorFileIdx];
+  let content = GC[f.id] || '';
+  let lines = content.split('\n');
+  if (!undoStack2D[f.id]) undoStack2D[f.id] = [];
+  if (activeTokenSel && snip.indexOf('\n') < 0) {
+    const ln = lines[activeTokenSel.li];
+    undoStack2D[f.id].push({
+      type: 'rep',
+      li: activeTokenSel.li,
+      old: ln
+    });
+    lines[activeTokenSel.li] = ln.slice(0, activeTokenSel.s) + snip + ln.slice(activeTokenSel.s + activeTokenSel.t.length);
+    const was = activeTokenSel.t;
+    activeTokenSel = null;
+    GC[f.id] = lines.join('\n');
+    renderEditor2D();
+    guide2D(`✓ <code>${esc(was)}</code> substituído por <code>${esc(snip)}</code>. <span class="kbd">Ctrl+Z</span> desfaz · <span class="kbd">Ctrl+S</span> salva.`);
+  } else {
+    const add = snip.split('\n');
+    const at = activeLineIdx + 1;
+    undoStack2D[f.id].push({
+      type: 'ins',
+      at: at,
+      n: add.length
+    });
+    lines.splice(at, 0, ...add);
+    activeLineIdx = at + add.length - 1;
+    activeTokenSel = null;
+    GC[f.id] = lines.join('\n');
+    renderEditor2D();
+    const c = document.getElementById('ecode');
+    for (let i = at; i < at + add.length; i++) {
+      const e = c.querySelector(`.eline[data-i="${i}"]`);
+      if (e) {
+        e.style.background = 'rgba(232, 93, 4, 0.12)';
+        setTimeout(() => e.style.background = '', 1100);
+      }
+    }
+    guide2D(`✓ <code>${esc(code)}</code> inserido. <span class="kbd">Ctrl+Z</span> desfaz · <span class="kbd">Ctrl+S</span> salva e atualiza o Lote.`);
+  }
+  let hasSub = f.chips.some(c => c.type === 'sub' && c.from === 'Editor 2D');
+  if (!hasSub) {
+    f.chips.push({type: 'sub', from: 'Editor 2D', to: 'Edições locais', conflict: false});
+    renderFiles();
+  }
+  renderEditorStatus();
+}
+function undoEditor() {
+  if (activeEditorFileIdx === null) return;
+  const f = files[activeEditorFileIdx];
+  const stack = undoStack2D[f.id] || [];
+  const u = stack.pop();
+  if (!u) {
+    guide2D('Nada para desfazer.');
+    return;
+  }
+  let lines = (GC[f.id] || '').split('\n');
+  if (u.type === 'ins') {
+    lines.splice(u.at, u.n);
+  } else {
+    lines[u.li] = u.old;
+  }
+  activeTokenSel = null;
+  GC[f.id] = lines.join('\n');
+  renderEditor2D();
+  renderEditorStatus();
+  guide2D('Desfeito.');
+}
+function redoEditor() {
+  guide2D('Refazer — na versão final.');
+}
+function openFolderExplorer() {
+  guide2D('Abrindo a pasta dos programas no Explorer.');
+}
+function saveEditor() {
+  if (activeEditorFileIdx === null) return;
+  const f = files[activeEditorFileIdx];
+  const b = _bridge();
+  if (b && b.saveEditor) {
+    b.saveEditor(f.id, GC[f.id] || '', s => {
+      const r = JSON.parse(s);
+      if (r && r.ok) {
+        undoStack2D[f.id] = [];
+        renderEditorStatus();
+        toast('Salvo com sucesso no disco.');
+        guide2D('✓ Salvo. O Lote já reflete a versão nova.');
+      } else {
+        toast((r && r.error) || 'Erro ao salvar o arquivo no disco.');
+      }
+    });
+  } else {
+    undoStack2D[f.id] = [];
+    renderEditorStatus();
+    toast('Salvo (demonstração)');
+    guide2D('✓ Salvo. O Lote já reflete a versão nova.');
+  }
+}
+function toggleEditor2D(fi) {
+  const loteSc = document.getElementById('sc-lote');
+  if (activeEditorFileIdx === fi && loteSc && loteSc.classList.contains('editing')) {
+    closeEditor2D();
+    return;
+  }
+  activeEditorFileIdx = fi;
+  activeTokenSel = null;
+  activeLineIdx = 0;
+  panelOpen = false;
+  const f = files[fi];
+  goScreen('lote');
+  if (loteSc) loteSc.classList.add('editing');
+  document.getElementById('top-screen').innerHTML = `Editor 2D · <span class="mono">${f.name}</span>`;
+  document.querySelector('.topbar__crumb').textContent = 'Edição';
+  document.querySelectorAll('.sbnav__item').forEach(b => {
+    b.classList.toggle('active', b.dataset.sc === 'editor');
+  });
+  const b = _bridge();
+  if (b && b.openEditor && (!GC[f.id])) {
+    b.openEditor(f.id, s => {
+      const r = JSON.parse(s);
+      if (r && r.ok && r.data) {
+        GC[f.id] = r.data.content;
+        renderEditor2D();
+      } else {
+        toast((r && r.error) || 'Não foi possível ler o arquivo.');
+      }
+    });
+  } else {
+    if (!GC[f.id]) GC[f.id] = '%\nO1000 (DEMO G-CODE)\nG90 G17 G40 G49 G80\nG54\nT01 M06\nS2000 M03\nM30\n%';
+    renderEditor2D();
+  }
+  renderRail();
+  closePanel();
+  guide2D(`Abriu <code>${esc(f.name)}</code> no Editor 2D. Clique num código ou abra a paleta (›).`);
+}
+function closeEditor2D() {
+  const loteSc = document.getElementById('sc-lote');
+  if (loteSc) loteSc.classList.remove('editing');
+  activeEditorFileIdx = null;
+  activeTokenSel = null;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if (loteSc) loteSc.classList.add('active');
+  document.querySelectorAll('.sbnav__item').forEach(b=>b.classList.toggle('active',b.dataset.sc==='lote'));
+  document.getElementById('resumo-bar').style.display='';
+  document.getElementById('top-screen').textContent='Edições em Lote';
+  document.querySelector('.topbar__crumb').textContent='Edição';
+  guide2D('Abriu Edições em Lote.');
+}
+function renderRail() {
+  const r = document.getElementById('toolrail');
+  if (!r) return;
+  r.innerHTML = '';
+  FAMS.forEach(fm => {
+    const b = document.createElement('button');
+    b.className = 'tr-item' + (fm.k === curFam && panelOpen ? ' active' : '');
+    b.textContent = fm.ic;
+    b.title = fm.name;
+    b.setAttribute('aria-label', fm.name);
+    b.addEventListener('click', () => openFam(fm.k));
+    r.appendChild(b);
+    if (fm.k === 'search') {
+      const s = document.createElement('div');
+      s.className = 'tr-sep';
+      r.appendChild(s);
+    }
+  });
+}
+function openFam(k) {
+  if (k === 'search') {
+    curFam = 'g';
+    panelOpen = true;
+    document.getElementById('spSearch').value = '';
+    renderPanel();
+    openPanelShell2D(true);
+    document.getElementById('spSearch').focus();
+    return;
+  }
+  if (panelOpen && k === curFam) {
+    closePanel();
+    return;
+  }
+  curFam = k;
+  panelOpen = true;
+  document.getElementById('spSearch').value = '';
+  renderPanel();
+  openPanelShell2D(true);
+}
+function openPanelShell2D(v) {
+  document.getElementById('snippanel').classList.toggle('open', v);
+  panelOpen = v;
+  renderRail();
+}
+function renderPanel() {
+  document.getElementById('spTitle').textContent = document.getElementById('spSearch').value ? 'Resultados' : FAMNAME[curFam];
+  const list = document.getElementById('spList');
+  list.innerHTML = '';
+  const q = document.getElementById('spSearch').value.trim().toLowerCase();
+  if (q) {
+    let hits = [];
+    for (const k in SNIPS) {
+      SNIPS[k].forEach(it => {
+        if ((it[0] + ' ' + it[1] + ' ' + it[2]).toLowerCase().indexOf(q) >= 0) hits.push([k, it]);
+      });
+    }
+    if (!hits.length) {
+      list.innerHTML = '<div class="sp-empty"><div class="eic">∅</div><div class="et1">Nada encontrado</div><div class="et2">Tente: furação, G81, rosca.</div></div>';
+      return;
+    }
+    hits.forEach(([k, it]) => addSnip(it, FAMS.find(f => f.k === k).ic));
+    return;
+  }
+  const arr = SNIPS[curFam];
+  if (!arr.length) {
+    list.innerHTML = '<div class="sp-empty"><div class="eic">★</div><div class="et1">Crie seu primeiro snippet</div><div class="et2">Guarde blocos que usa direto e reaproveite.</div><button class="btn sec sm" onclick="toast(\'Criar novo snippet (só na versão final)\')">＋ Novo snippet</button></div>';
+    return;
+  }
+  arr.forEach(it => addSnip(it));
+}
+function addSnip(it, tag) {
+  const prev = it[2].split('\n')[0] + (it[2].indexOf('\n') >= 0 ? ' …' : '');
+  const d = document.createElement('div');
+  d.className = 'snip';
+  d.tabIndex = 0;
+  d.title = it[1];
+  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${tag ? `<span class="tag">${tag}</span>` : ''}</div><div class="d">${esc(it[1])}</div><div class="p">${esc(prev)}</div>`;
+  d.addEventListener('click', () => applySnippet(it[0], it[2]));
+  d.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      applySnippet(it[0], it[2]);
+    }
+  });
+  document.getElementById('spList').appendChild(d);
+}
+function toggleDialect(e) {
+  e.stopPropagation();
+  let m = document.getElementById('dialect-menu');
+  if (m) {
+    m.remove();
+    return;
+  }
+  m = document.createElement('div');
+  m.id = 'dialect-menu';
+  m.className = 'ctx-menu';
+  m.style.top = '36px';
+  m.style.left = '0';
+  m.innerHTML = '<div class="ctx-item on">Fanuc</div><div class="ctx-item dis">Haas <span class="soon">Em breve</span></div><div class="ctx-item dis">Siemens <span class="soon">Em breve</span></div><div class="ctx-item dis">Mazak <span class="soon">Em breve</span></div>';
+  document.getElementById('dialect').appendChild(m);
+  m.querySelectorAll('.dis').forEach(d => {
+    d.addEventListener('click', ev => {
+      ev.stopPropagation();
+      guide2D(`${d.textContent.split(' ')[0]} chega em breve — por enquanto a edição é Fanuc.`);
+    });
+  });
+  setTimeout(() => {
+    document.addEventListener('click', function h() {
+      if (m.parentNode) m.remove();
+      document.removeEventListener('click', h);
+    });
+  }, 0);
+}
+
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
 document.addEventListener('keydown',e=>{
-  // Enter/Espaço ativam itens focáveis personalizados (chips e caixas de seleção).
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.chip-more,.chk,.rx')){
     e.preventDefault();e.target.click();return;
   }
-  // Esc fecha o que estiver aberto, do topo para a base: dropdown → modal → gaveta.
+  const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
   if(e.key==='Escape'){
     if(document.querySelector('.cc.open')){closeCombos();return;}
+    if(typeof panelOpen !== 'undefined' && panelOpen){closePanel();return;}
+    if(typeof activeTokenSel !== 'undefined' && activeTokenSel){activeTokenSel=null;renderEditor2D();guide2D('Cancelado.');return;}
     const modal=document.querySelector('.modal-overlay.on:not(#modal-progress)');
     if(modal){modal.classList.remove('on');return;}
+    if(isEditing2D){closeEditor2D();return;}
     if(document.getElementById('side-panel').classList.contains('open')){closePanel();}
     return;
   }
-  // Atalhos com Ctrl (números/letras não-digitáveis: seguros mesmo com foco em campo).
   if(e.ctrlKey||e.metaKey){
     const sp=document.getElementById('side-panel');
     const panelEdit=sp.classList.contains('open')&&document.getElementById('tab-edit').classList.contains('active');
-    switch(e.key){
-      case 'b': case 'B': e.preventDefault();toggleNav();break;
+    switch(e.key.toLowerCase()){
+      case 'b': e.preventDefault();toggleNav();break;
       case '1': e.preventDefault();goScreen('lote');break;
       case '2': e.preventDefault();goScreen('editor');break;
       case '3': e.preventDefault();openVerifier();break;
       case '0': e.preventDefault();goScreen('dash');break;
-      case 'f': case 'F': if(panelEdit){e.preventDefault();const fq=document.getElementById('find-q');fq.focus();fq.select();}break;
-      case 's': case 'S': e.preventDefault();if(panelEdit)savePanel();break;
+      case 'f': if(panelEdit){e.preventDefault();const fq=document.getElementById('find-q');fq.focus();fq.select();}break;
+      case 's':
+        e.preventDefault();
+        if(isEditing2D) saveEditor();
+        else if(panelEdit) savePanel();
+        break;
+      case 'z':
+        if(isEditing2D){
+          e.preventDefault();
+          undoEditor();
+        }
+        break;
     }
   }
 });

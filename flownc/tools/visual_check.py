@@ -26,7 +26,7 @@ from PySide6.QtWidgets import QApplication
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / "docs" / "_canonico" / "01-PAINEL-CONTRATO-VISUAL.html"
-BASELINE_DIR = ROOT / "openspec" / "changes" / "usar-html-contrato-como-ui-real" / "baseline"
+BASELINE_DIR = ROOT / "_descarte" / "openspec-changes" / "usar-html-contrato-como-ui-real" / "baseline"
 VIEWPORT = (1180, 720)
 
 _FOLDER = "C:\\CNC\\FUROS\\"

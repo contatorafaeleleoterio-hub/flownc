@@ -1,6 +1,8 @@
 # DESIGN SYSTEM — FlowNC
 
-**Versão: 1.2.2** · Criado: 2026-06-19 · Atualizado: 2026-06-23
+**Versão: 2.1.0** · Criado: 2026-06-19 · Atualizado: 2026-06-28
+> **2.1.0 (2026-06-28):** Inclusão oficial dos 6 componentes do Editor 2D (Fase 2): painel deslizante `.editwrap`, barra-guia instrutiva `.guidebar`, tira de ícones de ferramenta `.toolrail`, painel de snippets deslizante `.snippanel`, itens de snippet `.snip`, realce de token `.tok.hit` com cursor inteligente `.ins-caret`, e colapsabilidade de chips para `.chipdot` na visualização estreitada.
+>
 > **1.2.2 (2026-06-23):** Caminhos de fontes locais `@font-face` foram corrigidos para o diretório físico (`../../flownc/assets/fonts/`); estilos legados de marcas textuais em CSS foram eliminados para priorizar o uso estrito do ativo oficial da marca; a acessibilidade visual foi estendida com pseudo-classes `:focus-visible` nativas de teclado em botões, abas, select, spin e linkbtn; correção no layout responsivo da tabela Explorer ocultando a coluna Modificado (`.dt`) abaixo de 1080px; eliminação de estilos inline nos chips e botões compactos substituídos por novas classes (`.rmchip` semânticos e `.btn.iconly.sm`); e acréscimo de tags semânticas ARIA no modal.
 >
 > **1.2.1 (2026-06-20):** demos legadas da área App foram alinhadas ao padrão aprovado de ícones funcionais **nomeados e monocromáticos**; o shell de navegação/contexto deixou de usar glifos antigos, a ação auxiliar do combo virou botão semântico (`.linkbtn`), a área de proteção da marca passou a usar classe específica (`.brand-clearspace`) e o `scrollTo` foi normalizado para `behavior: auto`.
@@ -99,6 +101,14 @@
 - As demos antigas do App também passam a usar siglas funcionais nomeadas em mono (`GO`, `SR`, `CL`, `PV`, `NX`, `CF`, `SV`, `FC`, etc.) no lugar de glifos soltos.
 - Os blocos adicionados nesta rodada já exibem **foco visível** consistente com anel azul.
 - Componentes de erro/atenção/info/sucesso novos sempre carregam rótulo e/ou ícone junto do tom cromático.
+
+### 4.6 Componentes do Editor 2D (Fase 2)
+- **Editor Deslizante (`.editwrap`)** — painel que entra deslizando por `transform: none` e `opacity: 1` quando `.editing` está ativa no contêiner pai.
+- **Barra-guia (`.guidebar`)** — rodapé fixo sob o editor que fornece instruções contextuais curtas com verbo no início e atalhos na direita (ícone, mensagem e botão de histórico expansível).
+- **Tira de Ícones (`.toolrail`)** — barra lateral estreita para ferramentas rápidas do editor (busca e famílias de snippets). Ativo recebe `--brand-blue` estrutural.
+- **Painel de Snippets (`.snippanel` / `.snip`)** — gaveta lateral interna do editor contendo busca global e cartões de snippets (G, M, Ciclos, Cabeçalhos e Sub-rotinas).
+- **Token Highlight (`.tok.hit`) e Caret (`.ins-caret`)** — marcações do cursor inteligente: fundo laranja suave com borda `--accent-bd` no token ativo (modo substituir) e cursor vertical piscante azul no espaço vazio (modo inserir).
+- **Ficha-Letra Colapsada (`.chipdot`)** — versão compacta e minimalista dos chips de edições no explorer estreitado, colapsando o rótulo para apenas uma letra semântica correspondente (S, I, R, X) com fundo e bordas de sua cor original.
 
 ---
 

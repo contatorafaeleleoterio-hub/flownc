@@ -703,6 +703,86 @@
     stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .gcode{font:600 10px/1 var(--mono);color:var(--tx-3);letter-spacing:.04em;
     border:1px solid var(--border);border-radius:var(--radius-sm);padding:3px 5px;}
+
+  /* ===== COMPONENTES DO EDITOR 2D ===== */
+  .editwrap {
+    flex: 1; min-width: 0; display: flex; position: relative; background: var(--bg);
+    opacity: 0; transform: translateX(26px); pointer-events: none;
+    transition: opacity var(--t) ease, transform var(--t-slow) var(--ease);
+  }
+  .editing .editwrap {
+    opacity: 1; transform: none; pointer-events: auto;
+  }
+  .editor-col {
+    flex: 1; min-width: 0; display: flex; flex-direction: column;
+  }
+  .ed-top {
+    height: 46px; flex: none; display: flex; align-items: center; gap: var(--sp-12);
+    padding: 0 var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .ed-file { font: 700 13px/1 var(--mono); }
+  .ed-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .ed-body { flex: 1; overflow: auto; padding: var(--sp-16) var(--sp-24); min-height: 0; }
+  .tok { cursor: pointer; border-radius: var(--radius-xs); padding: 0 1px; transition: var(--t-fast); }
+  .tok:hover { background: var(--sec-tint); }
+  .tok.hit { background: rgba(232, 93, 4, 0.18); box-shadow: 0 0 0 1.5px var(--accent-bd); }
+  .ins-caret { display: inline-block; width: 2px; height: 1.05em; background: var(--brand-blue); vertical-align: text-bottom; margin: 0 1px; animation: blink 1.05s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Barra-guia (rodapé instrutivo) */
+  .guidebar { flex: none; min-height: var(--h-bottom); background: var(--surface-2); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+  .gb-cur { display: flex; align-items: center; gap: 10px; }
+  .gb-ic { width: 24px; height: 24px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--mono); color: var(--tx-2); flex: none; }
+  .gb-msg { font: 600 12.5px/1.35 var(--sans); color: var(--tx-1); }
+  .gb-msg code { font: 600 12px/1 var(--mono); color: var(--info); background: var(--info-bg); border: 1px solid var(--info-bd); padding: 1px 5px; border-radius: var(--radius-xs); }
+  .gb-msg .kbd { font: 700 11px/1 var(--mono); color: var(--tx-2); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-xs); padding: 2px 5px; }
+  .gb-more { margin-left: auto; font: 600 11px/1 var(--sans); color: var(--tx-3); background: none; border: 0; cursor: pointer; }
+  .gb-more:hover { color: var(--tx-1); text-decoration: underline; }
+  .gb-hist { display: none; flex-direction: column; gap: 2px; padding-left: 34px; }
+  .gb-hist.show { display: flex; }
+  .gb-hist div { font: 500 11.5px/1.4 var(--sans); color: var(--tx-3); }
+
+  /* Tira de ícones de ferramenta (tool-rail / paleta colapsável) */
+  .toolrail { width: 52px; flex: none; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; }
+  .tr-item { width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font: 700 10px/1 var(--mono); color: var(--tx-3); cursor: pointer; border: 1px solid transparent; background: transparent; transition: var(--t-fast); }
+  .tr-item:hover { background: var(--sec-tint); color: var(--tx-1); }
+  .tr-item:focus-visible { outline: none; box-shadow: var(--ring); }
+  .tr-item.active { background: var(--surface-2); color: var(--tx-1); border-color: var(--border); box-shadow: inset 2px 0 0 var(--brand-blue); }
+  .tr-sep { width: 24px; height: 1px; background: var(--border); margin: 2px 0; }
+
+  /* Painel de snippets deslizante */
+  .snippanel { position: absolute; top: 0; right: 52px; bottom: 0; width: 300px; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-2); display: flex; flex-direction: column; transform: translateX(16px); opacity: 0; pointer-events: none; transition: transform var(--t), opacity var(--t); z-index: 60; }
+  .snippanel.open { transform: none; opacity: 1; pointer-events: auto; }
+  .sp-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px; }
+  .sp-title { font: 700 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--tx-2); flex: 1; }
+  .sp-search { padding: 0 12px 10px; }
+  .sp-search input { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 10px; font: 600 12px/1 var(--sans); outline: none; }
+  .sp-search input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
+  .sp-list { flex: 1; overflow-y: auto; padding: 4px 8px 12px; }
+
+  /* Item de snippet */
+  .snip { padding: 9px 10px; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid transparent; transition: var(--t-fast); }
+  .snip:hover { background: var(--sec-tint); border-color: var(--border); }
+  .snip:focus-visible { outline: none; box-shadow: var(--ring); }
+  .snip .t { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .snip .t b { font: 700 12.5px/1.2 var(--sans); color: var(--tx-1); }
+  .snip .t .tag { font: 600 9px/1 var(--sans); text-transform: uppercase; color: var(--tx-3); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 2px 6px; }
+  .snip .d { font: 500 11px/1.3 var(--sans); color: var(--tx-3); margin-top: 2px; }
+  .snip .p { font: 500 11px/1.4 var(--mono); color: var(--tx-3); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Vazio Meus Snippets */
+  .sp-empty { padding: 30px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--surface-2); margin: 8px; }
+  .sp-empty .eic { width: 46px; height: 46px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--tx-2); font: 700 18px/1 var(--sans); }
+  .sp-empty .et1 { font: 700 13px/1.2 var(--sans); color: var(--tx-1); }
+  .sp-empty .et2 { font: 400 12px/1.5 var(--sans); color: var(--tx-2); max-width: 200px; }
+
+  /* Ficha-letra de edição colapsada */
+  .chipdot { display: inline-flex; width: 18px; height: 18px; border-radius: var(--radius-xs); font: 700 10px/1 var(--mono); align-items: center; justify-content: center; border: 1px solid transparent; }
+  .chipdot.sub { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent-ac); }
+  .chipdot.ins { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
+  .chipdot.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
+  .chipdot.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
+
   /* Breakpoints do contrato (docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html): 1500 · 1280 · 1080 */
   @media (max-width:1280px){
     .exphead,.exprow{grid-template-columns:32px minmax(0,1fr) 132px 40px;}
@@ -1354,6 +1434,70 @@
             </div>
           </div>
           <p class="hint" style="margin:0"><strong>await-import:</strong> quando a fila está vazia, o corpo do Editor de Lote vai a <code>opacity:.5; pointer-events:none</code> e exibe a dica âmbar acima.</p>
+        </div>
+
+        <div class="foundlabel">Novos Componentes do Editor 2D (Fase 2)</div>
+        <p class="hint">Elementos estruturais e de interface do Editor 2D: barra-guia, tira de ferramentas, painel de snippets, realce de token, cursor inteligente e ficha-letra colapsada.</p>
+        
+        <div style="display:flex; flex-direction:column; gap:20px; border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; background:var(--bg)">
+          
+          <!-- Tira de ferramentas + snippets (simulação lado a lado) -->
+          <div style="display:flex; height:280px; position:relative; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; background:var(--surface)">
+            
+            <div style="flex:1; padding:12px; display:flex; flex-direction:column; justify-content:space-between">
+              <div>
+                <span class="ed-file" style="font-family:var(--mono)">O1002.NC</span>
+                <div style="margin-top:10px; font-family:var(--mono); font-size:13px; line-height:1.6">
+                  <span>N101 <span class="nc-g">G00</span> <span class="tok hit">G54</span> X0 Y0</span><br>
+                  <span>N102 T02 <span class="nc-m">M06</span> <span class="ins-caret"></span></span>
+                </div>
+              </div>
+              
+              <!-- Barra-guia -->
+              <div class="guidebar" style="margin:-12px; margin-top:20px">
+                <div class="gb-cur">
+                  <span class="gb-ic">⌨</span>
+                  <span class="gb-msg">Substituir <code>G54</code> — escolha um snippet na paleta ou digite o novo.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tira de ferramentas (toolrail) -->
+            <div class="toolrail">
+              <button class="tr-item active" title="Buscar">⌕</button>
+              <div class="tr-sep"></div>
+              <button class="tr-item" title="Código G">G</button>
+              <button class="tr-item" title="Código M">M</button>
+            </div>
+
+            <!-- Painel de snippets (snippanel) -->
+            <div class="snippanel open" style="position:relative; right:0; border-left:1px solid var(--border); height:100%">
+              <div class="sp-head">
+                <span class="sp-title">Código G</span>
+                <button class="btn quiet iconly sm" title="Fechar">✕</button>
+              </div>
+              <div class="sp-search">
+                <input type="text" placeholder="Buscar..." value="G54" readonly style="pointer-events:none">
+              </div>
+              <div class="sp-list">
+                <div class="snip">
+                  <div class="t"><b>G54</b><span class="tag">G</span></div>
+                  <div class="d">Origem do sistema de coordenadas 1</div>
+                  <div class="p">G54</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fichas colapsadas -->
+          <div style="display:flex; gap:10px; align-items:center">
+            <span class="glabel">Fichas de edição colapsadas na lista estreitada:</span>
+            <span class="chipdot sub" title="Substituir">S</span>
+            <span class="chipdot ins" title="Inserir">I</span>
+            <span class="chipdot ren" title="Renomear">R</span>
+            <span class="chipdot rem" title="Remover">X</span>
+          </div>
+
         </div>
       </section>
 
