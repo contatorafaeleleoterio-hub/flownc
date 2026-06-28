@@ -193,7 +193,7 @@ def run() -> Report:
         rep.bug("Inicialização", "Exceção ao inspecionar o boot", repr(e), "Abrir o app", "ALTO")
 
     # ===== FLUXO 2: Navegação básica =====
-    for sc, nome in [("dash", "Painel"), ("editor", "Editor 2D"),
+    for sc, nome in [("dash", "Painel"),
                      ("verify", "Verificador em Lote"), ("lote", "Edições em Lote")]:
         try:
             h.js(f"goScreen('{sc}')")
@@ -248,6 +248,20 @@ def run() -> Report:
                     f"file-entry={n_ws}", "Importar pasta e adicionar à área", "CRÍTICO", s2)
     except Exception as e:  # noqa: BLE001
         rep.bug("Importar", "Exceção no fluxo de importação", repr(e), "Importar pasta", "ALTO")
+
+    # ===== FLUXO 3c: Navegação do Editor 2D =====
+    try:
+        h.js("goScreen('editor')")
+        ok = h.wait_for("document.getElementById('sc-lote').classList.contains('editing')", 3000)
+        s_edit = h.shot("03c_editor_2d_aberto")
+        h.js("closeEditor2D()")
+        if ok:
+            rep.ok("Navegação", "Tela 'Editor 2D' abriu com sucesso (modo editing ativado no Lote).", s_edit)
+        else:
+            rep.bug("Navegação", "Tela 'Editor 2D' não ativou", "classe .editing ausente em sc-lote",
+                    "Chamar goScreen('editor')", "MÉDIO", s_edit)
+    except Exception as e:  # noqa: BLE001
+        rep.bug("Navegação", "Exceção ao abrir 'Editor 2D'", repr(e), "Abrir Editor 2D", "MÉDIO")
 
     # ===== FLUXO 4: Fluxo principal — substituir + conferir + publicar =====
     try:
