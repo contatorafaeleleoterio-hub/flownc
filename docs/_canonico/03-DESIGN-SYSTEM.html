@@ -114,6 +114,8 @@
     box-shadow:inset 0 0 0 2px rgba(33,19,10,.18);}
   .cta:hover{background:var(--accent-hv);}
   .cta:active{background:var(--accent-ac);}
+  /* CTA porte 44px (ação principal de cartão/modal, sem contorno interno) — reserva o 56px só p/ Executar terminal */
+  .cta.md{height:var(--h-btn);padding:0 18px;font-size:13px;box-shadow:none;}
   .sec{background:var(--sec);color:var(--on-sec);}
   .sec:hover{background:var(--sec-hv);}
   .ghost{background:transparent;border-color:var(--border-strong);color:var(--tx-1);height:var(--h-ghost);}
@@ -130,6 +132,8 @@
   .btn.iconly:hover{background:var(--sec-tint);}
   .btn.iconly.foc{border-color:var(--sec);box-shadow:var(--ring);}
   .btn.iconly.sm{width:32px;height:32px;padding:0;justify-content:center;}
+  /* fantasma compacto (28px) — fechar/dispensar inline em espaço denso (ex.: detalhe de chip) */
+  .btn.ghost.xs{height:28px;padding:0 12px;font-size:11px;}
   .cta.two{height:auto;padding:12px 22px;gap:12px;}
   .cta.two .col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
   .cta.two .t1{font:700 15px/1.1 var(--sans);}
@@ -937,6 +941,7 @@
         <p class="hint">Cantos arredondados (8px), ícone + rótulo, peso único. Uma ação principal por contexto.</p>
         <div class="btnrow">
           <button class="btn cta"><span class="ic">GO</span> Ação principal</button>
+          <button class="btn cta md">Primária 44px</button>
           <button class="btn sec">Secundário</button>
           <button class="btn ghost"><span class="ic">+</span> Fantasma</button>
           <button class="btn danger">Destrutivo</button>
@@ -958,6 +963,7 @@
           <button class="btn iconly foc" title="Mesmo botão-ícone com foco de teclado"><span class="ic">ED</span></button>
           <button class="btn tgl on">Quebra de linha</button>
           <button class="btn tgl">Quebra de linha</button>
+          <button class="btn ghost xs">Fechar</button>
           <div class="split">
             <button class="btn sec">Exportar</button>
             <button class="btn sec"><span class="ic">CV</span></button>
@@ -979,7 +985,7 @@
             <button class="btn-rowdel" title="Remover da área de trabalho" aria-label="Excluir"><span class="ic"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10M12 2L2 12"/></svg></span></button>
           </span>
         </div>
-        <p class="hint" style="margin:12px 0 0"><strong>Editar / Excluir</strong> = par 32px só-ícone fixo no fim de cada linha de programa; mesma borda neutra, hover azul (info) para editar e âmbar (warn) para excluir. Use sempre o par junto, nessa ordem. · Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · <strong>Executar</strong> = CTA terminal 56px (única ação que grava). <strong>FAB descontinuado</strong> — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").</p>
+        <p class="hint" style="margin:12px 0 0"><strong>Editar / Excluir</strong> = par 32px só-ícone fixo no fim de cada linha de programa; mesma borda neutra, hover azul (info) para editar e âmbar (warn) para excluir. Use sempre o par junto, nessa ordem. · Texto-vermelho = perigo leve ao lado de uma ação neutra · botão-ícone = ação repetida sem espaço pra rótulo · alternável fica laranja quando ligado · dividido = ação + caret de menu · <strong>Executar</strong> = CTA terminal 56px (única ação que grava). <strong>FAB descontinuado</strong> — não usar no painel (substituído pelo botão-fantasma "Adicionar programas"). · <strong>Primária 44px</strong> (<code>.cta.md</code>) = ação principal de um cartão/modal (ex.: "Adicionar edição", "Confirmar e executar"); o <strong>CTA 56px</strong> (<code>.cta</code>) fica só para o <strong>Executar</strong> terminal que grava. · <strong>Fantasma compacto</strong> (<code>.ghost.xs</code>, 28px) = fechar/dispensar inline em espaço denso (ex.: "Fechar" do detalhe de chip).</p>
       </section>
 
       <section>

@@ -76,6 +76,38 @@ button{font-family:inherit;}
 .tb-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round;}
 
+/* ===== BOTÕES — catálogo do Design System (espelho de 03-DESIGN-SYSTEM.html §Botões; DS = fonte da verdade) ===== */
+.btn{font:600 13px/1 var(--sans);border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;
+  height:var(--h-btn);padding:0 18px;display:inline-flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap;}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.btn .ic{width:15px;height:15px;display:inline-block;}
+.btn:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;border-color:transparent;}
+.btn:focus-visible{outline:none;border-color:var(--sec);box-shadow:var(--ring);}
+.cta{background:var(--accent);color:var(--on-accent);height:var(--h-cta);padding:0 22px;font-size:15px;
+  box-shadow:inset 0 0 0 2px rgba(33,19,10,.18);}
+.cta:hover:not(:disabled){background:var(--accent-hv);}
+.cta:active{background:var(--accent-ac);}
+.cta.md{height:var(--h-btn);padding:0 18px;font-size:13px;box-shadow:none;}
+.sec{background:var(--sec);color:var(--on-sec);}
+.sec:hover:not(:disabled){background:var(--sec-hv);}
+.ghost{background:transparent;border-color:var(--border-strong);color:var(--tx-1);height:var(--h-ghost);}
+.ghost:hover:not(:disabled){background:var(--sec-tint);}
+.ghost.xs{height:28px;padding:0 12px;font-size:11px;}
+.danger{background:var(--err);color:var(--on-err);}
+.btn.iconly{width:var(--h-btn);padding:0;justify-content:center;background:transparent;
+  border-color:var(--border-strong);color:var(--tx-1);}
+.btn.iconly:hover{background:var(--sec-tint);}
+.btn.iconly.sm{width:32px;height:32px;padding:0;justify-content:center;}
+/* Ações de linha — par canônico Editar/Excluir (.btn-rowedit/.btn-rowdel) */
+.btn-rowedit,.btn-rowdel{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+  background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;}
+.btn-rowedit{color:var(--tx-1);}
+.btn-rowdel{color:var(--tx-2);}
+.btn-rowedit svg,.btn-rowdel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.btn-rowedit:hover{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
+.btn-rowdel:hover{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd);}
+.btn-rowedit:focus-visible,.btn-rowdel:focus-visible{outline:none;box-shadow:var(--ring);}
+
 /* ----- BODY (sidebar + conteúdo) ----- */
 .app-body{flex:1;display:flex;min-height:0;position:relative;padding-right:72px;}/* reserva o trilho de gavetas */
 
@@ -190,11 +222,6 @@ button{font-family:inherit;}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23647289' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 11px center;}
 .model-select:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
-.btn-ghost-sm{height:34px;padding:0 13px;font:600 12px/1 var(--sans);background:var(--surface);
-  color:var(--tx-1);border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  cursor:pointer;transition:background var(--t);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
-.btn-ghost-sm:hover{background:var(--sec-tint);}
-.btn-ghost-sm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
 .lote-editor__body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-14);}
 .lote-editor__fields{display:flex;gap:var(--sp-12);align-items:flex-end;width:100%;flex-wrap:wrap;
@@ -256,12 +283,6 @@ button{font-family:inherit;}
 .tooltip-wrap .tip::after{content:"";position:absolute;top:100%;left:14px;border:5px solid transparent;border-top-color:var(--sec);}
 .tooltip-wrap:hover .tip{opacity:1;}
 
-.btn-add{height:44px;padding:0 18px;font:700 13px/1 var(--sans);background:var(--accent);
-  color:var(--on-accent);border:none;border-radius:var(--radius-md);cursor:pointer;
-  white-space:nowrap;transition:background var(--t),box-shadow var(--t);display:inline-flex;align-items:center;gap:7px;}
-.btn-add svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.btn-add:hover:not(:disabled){background:var(--accent-hv);}
-.btn-add:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;}
 
 /* ===== ÁREA DE TRABALHO ===== */
 .lote-work{flex:1;overflow:hidden;background:var(--bg);display:flex;flex-direction:row;min-height:0;position:relative;}
@@ -270,24 +291,10 @@ button{font-family:inherit;}
   padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
 .work-toolbar__label{font:600 13px/1 var(--sans);color:var(--tx-2);}
 .work-toolbar__label .mono{font:600 13px/1 var(--mono);color:var(--tx-1);}
-.btn-addprog{height:34px;padding:0 14px;font:600 13px/1 var(--sans);background:var(--surface);
-  color:var(--tx-1);border:1px solid var(--border-strong);border-radius:var(--radius-md);cursor:pointer;
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  transition:background var(--t),border-color var(--t);}
-.btn-addprog:hover{background:var(--sec-tint);border-color:var(--tx-3);}
-.btn-addprog:focus-visible{outline:none;box-shadow:var(--ring);}
-.btn-addprog svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .sel-count{font:600 12px/1 var(--sans);color:var(--accent-ac);background:var(--accent-bg);
   border:1px solid var(--accent-bd);border-radius:var(--radius-pill);padding:4px 10px;text-transform:none;letter-spacing:0;}
 .sel-count.none{color:var(--tx-3);background:var(--surface-2);border-color:var(--border);}
 
-.btn-sm{height:34px;padding:0 14px;font:600 12px/1 var(--sans);background:var(--surface);
-  color:var(--tx-1);border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  cursor:pointer;transition:background var(--t);display:flex;align-items:center;gap:7px;white-space:nowrap;}
-.btn-sm:hover{background:var(--sec-tint);}
-.btn-sm.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;}
-.btn-sm.primary:hover{background:var(--accent-hv);}
-.btn-sm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
 .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:var(--sp-16);color:var(--tx-3);padding:var(--sp-48);}
@@ -296,11 +303,6 @@ button{font-family:inherit;}
 .empty-state .ei svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
 .empty-state h3{font:700 16px/1.2 var(--sans);color:var(--tx-2);}
 .empty-state p{font:400 13px/1.5 var(--sans);color:var(--tx-3);text-align:center;max-width:320px;}
-.btn-cta{height:44px;padding:0 22px;font:700 14px/1 var(--sans);background:var(--accent);
-  color:var(--on-accent);border:none;border-radius:var(--radius-md);cursor:pointer;
-  display:flex;align-items:center;gap:9px;transition:background var(--t);}
-.btn-cta:hover{background:var(--accent-hv);}
-.btn-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 
 .file-list-wrap{display:flex;flex-direction:column;flex:none;width:100%;overflow:hidden;padding-block:var(--sp-16);padding-inline:var(--gutter);min-height:0;transition:width var(--t-slow) var(--ease),padding var(--t-slow) var(--ease);}
 .work-card{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);
@@ -407,22 +409,7 @@ button{font-family:inherit;}
 .detail-warn{font:500 12px/1.3 var(--sans);color:var(--warn);display:flex;align-items:center;gap:5px;}
 .detail-warn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;}
 
-/* Par canônico Editar/Excluir da lista — ver Design System (.btn-rowedit/.btn-rowdel) */
-.btn-edit{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
-  background:var(--surface);color:var(--tx-1);display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);}
-.btn-edit svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.btn-edit:hover{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
-.btn-del{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
-  background:var(--surface);color:var(--tx-2);display:inline-flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);}
-.btn-del svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.btn-del:hover{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd);}
 
-.close-detail{height:28px;padding:0 12px;font:600 11px/1 var(--sans);background:var(--surface);
-  color:var(--tx-2);border:1px solid var(--border-strong);border-radius:var(--radius-sm);
-  cursor:pointer;transition:background var(--t-fast);margin-left:auto;}
-.close-detail:hover{background:var(--sec-tint);}
 
 /* ===== RESUMO BAR (rodapé fixo) ===== */
 .resumo-bar{flex:none;height:var(--h-bottom);background:var(--zone);border-top:1px solid var(--border-strong);
@@ -434,20 +421,8 @@ button{font-family:inherit;}
 .resumo-stat .num.warn-num{color:var(--warn);}
 .resumo-stat.warn-stat{color:var(--warn);}
 .resumo-sep{color:var(--tx-3);font-size:14px;}
-.btn-verif{height:44px;padding:0 16px;font:600 13px/1 var(--sans);background:var(--surface);
-  color:var(--tx-1);border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  cursor:pointer;transition:background var(--t),color var(--t);display:inline-flex;align-items:center;gap:7px;}
-.btn-verif svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.btn-verif:hover{background:var(--sec-tint);}
 /* afasta o "Abrir no Verificador" do "Executar" para evitar clique acidental */
 .exec-gap{width:var(--sp-24);flex:none;}
-.btn-exec{height:56px;padding:0 32px;font:700 15px/1 var(--sans);background:var(--accent);
-  color:var(--on-accent);border:none;border-radius:var(--radius-md);cursor:pointer;
-  transition:background var(--t),box-shadow var(--t);display:inline-flex;align-items:center;gap:9px;
-  box-shadow:inset 0 0 0 2px rgba(33,19,10,.22),var(--shadow);}
-.btn-exec svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.btn-exec:hover:not(:disabled){background:var(--accent-hv);}
-.btn-exec:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;}
 
 /* ===== GAVETAS LATERAIS (trilho de abas + painel deslizante, sem scrim) ===== */
 /* scrim mantido só para MODAIS (confirmar/progresso/relatório/salvar), não para gavetas */
@@ -486,13 +461,6 @@ button{font-family:inherit;}
 .sp-title{font:700 14px/1.2 var(--sans);color:var(--tx-1);}
 .sp-sub{font:400 12px/1.3 var(--sans);color:var(--tx-2);margin-top:2px;}
 .sp-sub .mono{font:600 12px/1 var(--mono);color:var(--tx-2);}
-/* "Voltar" do cabeçalho da gaveta — estilo .ghost do Design System (rotulado) */
-.btn-close{height:var(--h-ghost);padding:0 14px;font:600 13px/1 var(--sans);
-  border-radius:var(--radius-md);border:1px solid var(--border-strong);
-  background:transparent;color:var(--tx-1);display:inline-flex;align-items:center;gap:7px;
-  cursor:pointer;transition:background var(--t-fast),color var(--t-fast);margin-left:auto;flex:none;}
-.btn-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.btn-close:hover{background:var(--sec-tint);}
 
 .sp-mode{display:none;flex-direction:column;flex:1;min-height:0;}
 .sp-mode.on{display:flex;}
@@ -522,11 +490,6 @@ button{font-family:inherit;}
 .find-inp:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
 .find-sep{color:var(--tx-3);font:600 12px/1 var(--mono);}
 .find-count{font:600 11px/1 var(--mono);color:var(--tx-3);min-width:30px;text-align:center;}
-.fbtn{width:32px;height:32px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);
-  background:var(--surface);color:var(--tx-2);display:flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:background var(--t-fast);flex:none;}
-.fbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.fbtn:hover{background:var(--sec-tint);color:var(--tx-1);}
 .gcode-area{flex:1;overflow-y:auto;padding:var(--sp-12) var(--sp-16);background:var(--code-bg);min-height:0;}
 .gcode-area::-webkit-scrollbar{width:8px;}
 .gcode-area::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
@@ -541,11 +504,6 @@ button{font-family:inherit;}
 .g-o{color:var(--brand-blue);font-weight:700;}
 .sp-foot{display:flex;align-items:center;gap:var(--sp-10);padding:var(--sp-12) var(--sp-16);
   border-top:1px solid var(--border);background:var(--surface);flex:none;}
-.btn-save{height:44px;padding:0 18px;font:700 13px/1 var(--sans);background:var(--accent);
-  color:var(--on-accent);border:none;border-radius:var(--radius-md);cursor:pointer;
-  transition:background var(--t);display:inline-flex;align-items:center;gap:7px;}
-.btn-save svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.btn-save:hover{background:var(--accent-hv);}
 .save-fb{font:600 12px/1 var(--sans);color:var(--ok);opacity:0;transition:opacity var(--t-slow);display:flex;align-items:center;gap:5px;}
 .save-fb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;}
 .save-fb.on{opacity:1;}
@@ -595,14 +553,6 @@ button{font-family:inherit;}
 .ms-lbl{font:600 12px/1 var(--sans);color:var(--tx-3);text-transform:uppercase;letter-spacing:.04em;}
 .modal-divider{width:1px;background:var(--border);}
 .modal-actions{display:flex;gap:var(--sp-10);justify-content:flex-end;}
-.btn-cancel{height:40px;padding:0 18px;font:600 13px/1 var(--sans);background:transparent;
-  color:var(--tx-1);border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  cursor:pointer;transition:background var(--t);}
-.btn-cancel:hover{background:var(--sec-tint);}
-.btn-confirm{height:44px;padding:0 22px;font:700 13px/1 var(--sans);background:var(--accent);
-  color:var(--on-accent);border:none;border-radius:var(--radius-md);cursor:pointer;
-  transition:background var(--t);}
-.btn-confirm:hover{background:var(--accent-hv);}
 .modal-input{width:100%;height:42px;border:1px solid var(--border-strong);border-radius:var(--radius-md);
   background:var(--bg);color:var(--tx-1);padding:0 12px;font:600 14px/1 var(--sans);outline:none;
   margin-bottom:var(--sp-20);transition:border-color var(--t),box-shadow var(--t);}
@@ -660,11 +610,8 @@ button{font-family:inherit;}
 .toast svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 
 /* ===== ACESSIBILIDADE — foco visível consistente em todos os interativos ===== */
-.btn-edit:focus-visible,.btn-close:focus-visible,.fbtn:focus-visible,.close-detail:focus-visible,
-.btn-save:focus-visible,.btn-cancel:focus-visible,.btn-confirm:focus-visible,.cc-caret:focus-visible,
-.btn-add:focus-visible,.btn-exec:focus-visible,.btn-verif:focus-visible,.btn-cta:focus-visible,
-.btn-ghost-sm:focus-visible,.btn-sm:focus-visible,.imp-link:focus-visible,.chip:focus-visible,
-.chip-more:focus-visible,.rmchip .rx:focus-visible,.btn-del:focus-visible{outline:none;box-shadow:var(--ring);}
+.cc-caret:focus-visible,.imp-link:focus-visible,.chip:focus-visible,
+.chip-more:focus-visible,.rmchip .rx:focus-visible{outline:none;box-shadow:var(--ring);}
 
 /* ===== RESPONSIVO (telas comuns) ===== */
 @media(max-width:1500px){
@@ -881,7 +828,7 @@ button{font-family:inherit;}
 .btn-act:hover { background: var(--accent-hv); }
 .btn-act:active { background: var(--accent-ac); }
 .btn-act:focus-visible { outline: none; box-shadow: var(--ring); }
-/* espelho do DS .btn-save / topo do editor à esquerda */
+/* espelho do DS .ed-save / topo do editor à esquerda */
 .ed-actions-main { display: flex; align-items: center; gap: 6px; }
 .ed-sep { width: 1px; height: 22px; background: var(--border); flex: none; }
 .ed-save { height: 34px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--tx-2); font: 700 12px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background var(--t-fast), color var(--t-fast); }
@@ -1062,7 +1009,7 @@ button{font-family:inherit;}
               <select class="model-select" id="model-select" onchange="applyModel()" title="Modelos salvos">
                 <option value="">Modelos salvos…</option>
               </select>
-              <button class="btn-ghost-sm" onclick="saveModel()" title="Salvar configuração atual como modelo">
+              <button class="btn ghost" onclick="saveModel()" title="Salvar configuração atual como modelo">
                 <svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/><path d="M6 15v-4h6v4"/></svg>
                 Salvar modelo
               </button>
@@ -1132,7 +1079,7 @@ button{font-family:inherit;}
             </div>
             <div class="lote-editor__action">
               <div class="tooltip-wrap">
-                <button class="btn-add" id="btn-add" onclick="addEdit()" disabled>
+                <button class="btn cta md" id="btn-add" onclick="addEdit()" disabled>
                   <svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>
                   Adicionar edição aos arquivos
                 </button>
@@ -1151,7 +1098,7 @@ button{font-family:inherit;}
             <div class="ei"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></div>
             <h3>Nenhum programa na área de trabalho</h3>
             <p>Adicione uma pasta-fonte para escolher os programas CNC e montar edições em lote.</p>
-            <button class="btn-cta" onclick="openImporter()">
+            <button class="btn cta md" onclick="openImporter()">
               <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H16a1 1 0 011 1V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10l2 2 2-2"/></svg>
               Adicionar Programas ao Editor
             </button>
@@ -1163,7 +1110,7 @@ button{font-family:inherit;}
               <!-- Toolbar: adicionar programas (substitui o FAB flutuante) -->
               <div class="work-toolbar">
                 <span class="work-toolbar__label"><span class="mono" id="wt-count">0</span> programas na área de trabalho</span>
-                <button class="btn-addprog" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
+                <button class="btn ghost" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
                   <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V13a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10h4"/></svg>
                   Adicionar programas
                 </button>
@@ -1195,7 +1142,7 @@ button{font-family:inherit;}
           <section class="editwrap" id="editwrap" aria-label="Editor 2D">
             <div class="editor-col">
               <div class="ed-top">
-                <button class="btn-sm" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
+                <button class="btn ghost" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
                 <div class="ed-actions-main">
                   <button class="ed-save" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)">Salvar</button>
                   <button class="tb-ic" id="undoBtn" onclick="undoEditor()" title="Desfazer (Ctrl+Z)" style="width:34px;height:34px">
@@ -1210,7 +1157,7 @@ button{font-family:inherit;}
                 <span class="ed-file" id="edFile">—</span>
                 <span class="badge" id="edStatus"><span class="dot"></span><span>—</span></span>
                 <div class="ed-actions" style="margin-left:auto">
-                  <button class="btn-sm" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
+                  <button class="btn ghost" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
                   <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
                 </div>
               </div>
@@ -1243,7 +1190,7 @@ button{font-family:inherit;}
               <h2>Verificador em Lote</h2>
               <p class="vsub">Relatório de presença de códigos por programa, antes de publicar. Use "Abrir no Verificador" na barra inferior do Lote para herdar a fila importada.</p>
             </div>
-            <div style="margin-left:auto"><button class="btn-sm" onclick="goScreen('lote')">← Voltar ao Lote</button></div>
+            <div style="margin-left:auto"><button class="btn ghost" onclick="goScreen('lote')">← Voltar ao Lote</button></div>
           </div>
           <div class="vt">
             <div class="vt-hd"><div>Programa</div><div>G54</div><div>M08</div><div>G41</div><div>T01</div></div>
@@ -1287,12 +1234,12 @@ button{font-family:inherit;}
       <span class="resumo-sep">·</span>
       <div class="resumo-stat warn-stat"><span class="num warn-num" id="s-warns">0</span> avisos</div>
     </div>
-    <button class="btn-verif" onclick="openVerifier()" title="Abrir a tela de verificação em lote">
+    <button class="btn ghost" onclick="openVerifier()" title="Abrir a tela de verificação em lote">
       <svg viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1.5"/><path d="M6 8l2 2 4-4"/></svg>
       Abrir no Verificador
     </button>
     <span class="exec-gap" aria-hidden="true"></span>
-    <button class="btn-exec" id="btn-exec" onclick="openConfirm()" disabled>
+    <button class="btn cta" id="btn-exec" onclick="openConfirm()" disabled>
       <svg viewBox="0 0 18 18"><path d="M4 3l11 6-11 6V3z"/></svg>
       Executar
     </button>
@@ -1322,7 +1269,7 @@ button{font-family:inherit;}
       <div class="sp-title" id="sp-title">Editar rápido</div>
       <div class="sp-sub" id="sp-sub">Salvar grava imediatamente</div>
     </div>
-    <button class="btn-close" onclick="closePanel()" aria-label="Voltar"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg> Voltar</button>
+    <button class="btn ghost" style="margin-left:auto;flex:none" onclick="closePanel()" aria-label="Voltar"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg> Voltar</button>
   </div>
 
   <!-- Modo EDITAR (G-code) — lista de programas + editor -->
@@ -1335,13 +1282,13 @@ button{font-family:inherit;}
       <span class="find-sep">→</span>
       <input class="find-inp" id="rep-q" placeholder="Substituir por…">
       <span class="find-count" id="find-ct">—</span>
-      <button class="fbtn" onclick="doReplace()" title="Substituir ocorrências"><svg viewBox="0 0 18 18"><path d="M4 7a5 5 0 019-3M14 4v3h-3"/><path d="M14 11a5 5 0 01-9 3M4 14v-3h3"/></svg></button>
+      <button class="btn iconly sm" style="flex:none" onclick="doReplace()" title="Substituir ocorrências"><svg viewBox="0 0 18 18"><path d="M4 7a5 5 0 019-3M14 4v3h-3"/><path d="M14 11a5 5 0 01-9 3M4 14v-3h3"/></svg></button>
     </div>
     <div class="gcode-area" id="gcode-area"></div>
     <div class="sp-foot">
-      <button class="btn-save" onclick="savePanel()"><svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/></svg> Salvar</button>
+      <button class="btn cta md" onclick="savePanel()"><svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/></svg> Salvar</button>
       <span class="save-fb" id="save-fb"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg> Salvo</span>
-      <button class="btn-cancel" style="margin-left:auto" onclick="closePanel()">Voltar</button>
+      <button class="btn ghost" style="margin-left:auto" onclick="closePanel()">Voltar</button>
     </div>
     </div><!-- /edit-main -->
    </div><!-- /edit-split -->
@@ -1355,8 +1302,8 @@ button{font-family:inherit;}
     </div>
     <div class="imp-list" id="imp-list"></div>
     <div class="sp-foot">
-      <button class="btn-save" id="imp-add" onclick="addImportedToWorkspace()" disabled><svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho</button>
-      <button class="btn-cancel" style="margin-left:auto" onclick="closePanel()">Voltar</button>
+      <button class="btn cta md" id="imp-add" onclick="addImportedToWorkspace()" disabled><svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho</button>
+      <button class="btn ghost" style="margin-left:auto" onclick="closePanel()">Voltar</button>
     </div>
   </div>
 </aside>
@@ -1369,8 +1316,8 @@ button{font-family:inherit;}
     <div class="modal-sub">As alterações planejadas serão aplicadas e os arquivos originais sobrescritos. Esta ação não pode ser desfeita.</div>
     <div class="modal-stats" id="modal-stats"></div>
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeConfirm()">Cancelar</button>
-      <button class="btn-confirm" onclick="executeAll()">Confirmar e executar</button>
+      <button class="btn ghost" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn cta md" onclick="executeAll()">Confirmar e executar</button>
     </div>
   </div>
 </div>
@@ -1393,7 +1340,7 @@ button{font-family:inherit;}
     <div class="modal-sub" id="report-sub"></div>
     <div class="report-list" id="report-list"></div>
     <div class="modal-actions">
-      <button class="btn-confirm" onclick="closeReport()">Fechar</button>
+      <button class="btn cta md" onclick="closeReport()">Fechar</button>
     </div>
   </div>
 </div>
@@ -1407,8 +1354,8 @@ button{font-family:inherit;}
     <input class="modal-input" id="savemodel-name" placeholder="Nome do modelo" autocomplete="off"
       onkeydown="if(event.key==='Enter')confirmSaveModel();if(event.key==='Escape')closeSaveModel();">
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeSaveModel()">Cancelar</button>
-      <button class="btn-confirm" onclick="confirmSaveModel()">Salvar</button>
+      <button class="btn ghost" onclick="closeSaveModel()">Cancelar</button>
+      <button class="btn cta md" onclick="confirmSaveModel()">Salvar</button>
     </div>
   </div>
 </div>
@@ -1851,7 +1798,7 @@ function renderFiles(){
         <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
-        <div class="act"><button class="btn-edit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-del" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+        <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       </div>`;
     if(f.expanded!==null&&f.chips[f.expanded]){
       const c=f.chips[f.expanded];
@@ -1860,7 +1807,7 @@ function renderFiles(){
       detail.innerHTML=`
         <div class="exp-head">
           <span class="exp-title"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h7"/></svg> Detalhe da edição · ${f.name}.cnc</span>
-          <button class="close-detail" onclick="collapseChip(${fi})">Fechar</button>
+          <button class="btn ghost xs" style="margin-left:auto" onclick="collapseChip(${fi})">Fechar</button>
         </div>
         <div class="exp-body">
           <span class="rmchip ${chipCls(c)}"><span class="ci">${chipIcon(c)}</span> ${CHIP_LABEL[c.type]}: ${chipDetail(c)}
@@ -2584,7 +2531,7 @@ function renderPanel() {
   }
   const arr = SNIPS[curFam];
   if (curFam === 'meus') {
-    list.innerHTML = '<div class="sp-add"><input id="meus-inp" placeholder="ex: Z50." onkeydown="if(event.key===&quot;Enter&quot;)saveMeu()"><button class="btn-sm" onclick="saveMeu()">Salvar</button></div>';
+    list.innerHTML = '<div class="sp-add"><input id="meus-inp" placeholder="ex: Z50." onkeydown="if(event.key===&quot;Enter&quot;)saveMeu()"><button class="btn ghost" onclick="saveMeu()">Salvar</button></div>';
     if (!arr.length) {
       list.innerHTML += '<div class="sp-hint2">Salve códigos que você usa direto (ex.: <code>Z50.</code>) e copie rápido depois.</div>';
     } else {

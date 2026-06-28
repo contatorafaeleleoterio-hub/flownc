@@ -1,6 +1,8 @@
 # DESIGN SYSTEM — FlowNC
 
-**Versão: 2.2.0** · Criado: 2026-06-19 · Atualizado: 2026-06-28
+**Versão: 2.3.0** · Criado: 2026-06-19 · Atualizado: 2026-06-28
+> **2.3.0 (2026-06-28):** Padronização de botões do painel contra o DS. Duas variantes aditivas para fechar lacunas do contrato `01`: **CTA porte 44px** `.cta.md` (ação principal de cartão/modal — laranja sem contorno interno; reserva o 56px `.cta` só para o **Executar** terminal) e **fantasma compacto** `.ghost.xs` (28px, fechar/dispensar inline). Mapeamento contrato→DS consolidado: `.btn-add`/`.btn-confirm`/`.btn-cta`→`.cta.md`, `.btn-exec`→`.cta`, `.btn-sm`/`.btn-addprog`/`.btn-ghost-sm`/`.btn-close`/`.btn-cancel`/`.btn-verif`→`.ghost`, `.btn-edit`/`.btn-del`→`.btn-rowedit`/`.btn-rowdel`, `.fbtn`→`.iconly.sm`, `.tb-ic`→`.iconly`, `.btn-save`→`.ed-save`, `.close-detail`→`.ghost.xs`. DS = fonte da verdade; o painel passa a usar exclusivamente estas classes.
+>
 > **2.2.0 (2026-06-28):** Componentes de **ação/ergonomia** do Editor 2D: **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir, usado na barra-guia ao copiar um código), **botão Salvar** `.ed-save` com estado `.dirty` (aceso/laranja quando há edição), **item de snippet** estado `.copied` (clique copia, não insere), campo *salvar código* `.sp-add`, **indicador de menu deslizante** `#navInd`, e **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo). Contrato `01` **espelha** essas classes (DS = fonte da verdade).
 >
 > **2.1.0 (2026-06-28):** Inclusão oficial dos 6 componentes do Editor 2D (Fase 2): painel deslizante `.editwrap`, barra-guia instrutiva `.guidebar`, tira de ícones de ferramenta `.toolrail`, painel de snippets deslizante `.snippanel`, itens de snippet `.snip`, realce de token `.tok.hit` com cursor inteligente `.ins-caret`, e colapsabilidade de chips para `.chipdot` na visualização estreitada.
@@ -117,6 +119,8 @@
 - **Par Editar/Excluir (`.btn-rowedit` / `.btn-rowdel`)** — dupla canônica de ações por linha de programa: dois botões 32px só-ícone, borda neutra, raio `md`. Hover azul (info) em Editar, âmbar (warn) em Excluir. Usar sempre juntos, nessa ordem, ao fim da linha. No contrato correspondem a `.btn-edit`/`.btn-del`.
 - **Aba de trilho lateral (`.railtab`)** — aba do trilho fixo das gavetas com **rótulo sempre horizontal** (ícone em cima, texto embaixo) — nunca vertical. Variante `.railtab.iconly` (só-ícone, rótulo no `title`/`aria-label`) para espaço crítico. Ativa = realce azul (info). **Regra:** esconder a aba cuja ação não existe no estado atual (ex.: "Editor" quando não há programas na área de trabalho — resta só "Adicionar pasta"). No contrato corresponde a `.drawer-tab`/`.dt-lbl`.
 - **Controle segmentado responsivo (`.seg`/`.segb`)** — as 4 opções de edição em lote (Substituir/Inserir/Renomear/Remover) nunca somem: a barra (`.zone-hd`) quebra linha e o segmentado ocupa a largura cheia em telas médias; em mobile (≤640px) vira grade 2×2 com todos os itens visíveis.
+- **Primária 44px (`.cta.md`)** — variante laranja de 44px **sem** contorno interno, para a ação principal de um cartão ou modal (ex.: "Adicionar edição aos arquivos", "Confirmar e executar", "Salvar modelo"). O CTA 56px (`.cta`) fica reservado só para o **Executar** terminal que grava na pasta. No contrato correspondem a `.btn-add`/`.btn-confirm`/`.btn-cta`.
+- **Fantasma compacto (`.ghost.xs`)** — botão-fantasma de 28px para fechar/dispensar inline em espaço denso (ex.: "Fechar" do detalhe de chip expandido). No contrato corresponde a `.close-detail`.
 
 ---
 
