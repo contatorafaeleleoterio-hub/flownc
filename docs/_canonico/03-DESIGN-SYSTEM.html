@@ -210,14 +210,15 @@
   .tabs-wrap .twtab:focus-visible{outline:none;box-shadow:var(--ring);}
   .tabs-wrap .twtab.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 
-  /* C3 — Botão recolher menu composto (ícone + rótulo dinâmico) */
-  .sbnav-toggle-composite{display:inline-flex;align-items:center;gap:8px;height:34px;
-    border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);
-    color:var(--tx-2);padding:0 12px;font:600 12px/1 var(--sans);cursor:pointer;transition:var(--t-fast);}
-  .sbnav-toggle-composite .ic{width:15px;height:15px;transition:transform var(--t-fast);}
-  .sbnav-toggle-composite:hover{background:var(--sec-tint);color:var(--tx-1);}
-  .sbnav-toggle-composite:focus-visible{outline:none;box-shadow:var(--ring);}
-  .sbnav-toggle-composite.is-collapsed .ic{transform:rotate(180deg);}
+  /* C3 — Botão recolher menu: só-seta, circular (override do Mestre 2026-06-29; antes era composto c/ rótulo).
+     No painel fica fixo na borda direita da sidebar, centralizado na vertical (top:50%). */
+  .sbnav-toggle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;
+    border:1px solid var(--border-strong);border-radius:50%;background:var(--surface);box-shadow:var(--shadow);
+    color:var(--tx-2);cursor:pointer;transition:background var(--t),color var(--t);}
+  .sbnav-toggle svg{width:14px;height:14px;transition:transform var(--t);}
+  .sbnav-toggle:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .sbnav-toggle:focus-visible{outline:none;box-shadow:var(--ring);}
+  .sbnav-toggle.is-collapsed svg{transform:rotate(180deg);}
 
   /* C4 — Par Editar/Excluir com rótulo (ícone + texto) */
   .btn-rowedit.lbl,.btn-rowdel.lbl{width:auto;gap:7px;padding:0 12px;height:32px;font:600 12px/1 var(--sans);}
@@ -1781,10 +1782,10 @@
           <button class="twtab" type="button">Remover</button>
         </div>
 
-        <div class="foundlabel">C3 · Recolher menu composto (.sbnav-toggle-composite)</div>
+        <div class="foundlabel">C3 · Recolher menu — só-seta circular (.sbnav-toggle)</div>
         <div class="btnrow">
-          <button class="sbnav-toggle-composite" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span> Recolher menu</button>
-          <button class="sbnav-toggle-composite is-collapsed" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span> Expandir menu</button>
+          <button class="sbnav-toggle" type="button" title="Recolher menu" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="sbnav-toggle is-collapsed" type="button" title="Expandir menu" aria-label="Expandir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
 
         <div class="foundlabel">C4 · Par Editar/Excluir com rótulo (.btn-rowedit.lbl / .btn-rowdel.lbl)</div>

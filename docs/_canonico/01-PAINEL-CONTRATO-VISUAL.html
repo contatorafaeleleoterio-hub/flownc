@@ -200,18 +200,16 @@ button{font-family:inherit;}
 .app.nav-col .sbnav__foot{justify-content:center;padding:12px 0 6px;}
 .app.nav-col .sbnav__finfo{opacity:0;visibility:hidden;width:0;pointer-events:none;}
 
-.sbnav-toggle-composite{position:absolute;top:14px;left:148px;z-index:25;
-  display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;
-  background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  box-shadow:var(--shadow);color:var(--tx-2);font:600 12px/1 var(--sans);cursor:pointer;
+.sbnav-toggle{position:absolute;top:50%;left:218px;transform:translateY(-50%);z-index:25;
+  width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0;
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:50%;box-shadow:var(--shadow);
+  color:var(--tx-2);cursor:pointer;
   transition:left var(--t-slow) cubic-bezier(.4,0,.2,1),background var(--t),color var(--t);}
-.sbnav-toggle-composite .ic{display:inline-flex;}
-.sbnav-toggle-composite .ic svg{width:15px;height:15px;transition:transform var(--t);}
-.sbnav-toggle-composite__lbl{white-space:nowrap;}
-.sbnav-toggle-composite:hover{background:var(--sec-tint);color:var(--tx-1);}
-.sbnav-toggle-composite:focus-visible{outline:none;box-shadow:var(--ring);}
-.sbnav-toggle-composite.is-collapsed{left:56px;}
-.sbnav-toggle-composite.is-collapsed .ic svg{transform:rotate(180deg);}
+.sbnav-toggle svg{width:14px;height:14px;transition:transform var(--t);}
+.sbnav-toggle:hover{background:var(--sec-tint);color:var(--tx-1);}
+.sbnav-toggle:focus-visible{outline:none;box-shadow:var(--ring);}
+.app.nav-col .sbnav-toggle,.sbnav-toggle.is-collapsed{left:46px;}
+.sbnav-toggle.is-collapsed svg{transform:rotate(180deg);}
 
 /* ===== CONTENT COLUMN ===== */
 .content{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
@@ -1081,9 +1079,8 @@ button{font-family:inherit;}
         </span>
       </footer>
     </nav>
-    <button class="sbnav-toggle-composite" id="sbnav-toggle" onclick="toggleNav()" aria-label="Recolher menu" type="button">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
-      <span class="sbnav-toggle-composite__lbl">Recolher menu</span>
+    <button class="sbnav-toggle" id="sbnav-toggle" onclick="toggleNav()" aria-label="Recolher menu" title="Recolher menu" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
     </button>
 
     <!-- ===== CONTENT ===== -->
@@ -1731,9 +1728,9 @@ function toggleNav(){
   const tgl=document.getElementById('sbnav-toggle');
   if(tgl){
     tgl.classList.toggle('is-collapsed',navCollapsed);
-    const lbl=tgl.querySelector('.sbnav-toggle-composite__lbl');
-    if(lbl)lbl.textContent=navCollapsed?'Expandir menu':'Recolher menu';
-    tgl.setAttribute('aria-label',navCollapsed?'Expandir menu':'Recolher menu');
+    const _lbl=navCollapsed?'Expandir menu':'Recolher menu';
+    tgl.setAttribute('aria-label',_lbl);
+    tgl.setAttribute('title',_lbl);
   }
   const activeBtn = document.querySelector('.sbnav__item.active');
   if (activeBtn) {
