@@ -54,6 +54,7 @@ button{font-family:inherit;}
 /* ----- TOPBAR (cabeçalho) ----- */
 .topbar{flex:none;height:var(--h-top);display:flex;align-items:center;gap:var(--sp-16);
   padding:0 var(--sp-20);background:var(--surface);border-bottom:1px solid var(--border);
+  border-top:3px solid var(--brand-blue);
   box-shadow:0 1px 0 rgba(20,28,38,.02);z-index:30;}
 .topbar__brand{display:flex;align-items:center;gap:var(--sp-12);flex:none;}
 .topbar__logo{height:24px;width:auto;display:block;}
@@ -163,7 +164,7 @@ button{font-family:inherit;}
 
 .sbnav__foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px 6px;
   border-top:1px solid var(--border);}
-.sbnav__avatar{width:34px;height:34px;border-radius:50%;background:var(--sec);flex:none;
+.sbnav__avatar{width:34px;height:34px;border-radius:50%;background:var(--brand-blue);flex:none;
   display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--mono);color:var(--on-sec);}
 .sbnav__finfo{display:flex;flex-direction:column;gap:2px;overflow:hidden;transition:opacity var(--t),visibility var(--t);}
 .sbnav__fname{font:600 12px/1 var(--sans);color:var(--tx-1);white-space:nowrap;}
@@ -198,7 +199,7 @@ button{font-family:inherit;}
 .zone-hd{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-14);flex-wrap:wrap;}
 .zone-label{display:flex;align-items:center;gap:8px;font:700 12px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-2);}
-.zone-label .zi{color:var(--accent);display:flex;}
+.zone-label .zi{color:var(--brand-blue);display:flex;}
 .zone-label .zi svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round;}
 .zone-spacer{flex:1;}
@@ -242,7 +243,7 @@ button{font-family:inherit;}
 .fin-hint{font:400 12px/1.35 var(--sans);color:var(--tx-2);display:flex;align-items:center;height:40px;
   border:1px dashed var(--border);border-radius:var(--radius-sm);background:var(--surface-2);
   padding:0 11px;min-width:230px;max-width:320px;}
-.arrow-sep{font:600 18px/1 var(--mono);color:var(--accent);align-self:flex-end;padding-bottom:9px;}
+.arrow-sep{font:600 18px/1 var(--mono);color:var(--brand-blue);align-self:flex-end;padding-bottom:9px;}
 
 /* Combo editável (padrão CodeCombo: digitável + lista de salvos) */
 .cc{position:relative;display:inline-flex;flex-direction:column;}
@@ -316,6 +317,12 @@ button{font-family:inherit;}
   justify-content:center;font:700 14px/1 var(--sans);flex:none;}
 .blocker-banner .btitle{font:700 13px/1.2 var(--sans);color:var(--err);margin-bottom:3px;}
 .blocker-banner .bdesc{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
+
+.file-search-wrap{padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface-2);flex:none;display:flex;align-items:center;}
+.file-search-wrap input{width:100%;height:32px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--bg);color:var(--tx-1);padding:0 10px;font:600 12px/1 var(--sans);outline:none;
+  transition:border-color var(--t),box-shadow var(--t);}
+.file-search-wrap input:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
 
 /* Explorer table */
 .explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:var(--sp-8);}
@@ -456,7 +463,7 @@ button{font-family:inherit;}
 .sp-hd .sp-ic{width:34px;height:34px;border-radius:var(--radius-md);display:flex;align-items:center;
   justify-content:center;flex:none;}
 .sp-hd .sp-ic.edit{background:var(--info-bg);color:var(--info);}
-.sp-hd .sp-ic.imp{background:var(--accent-bg);color:var(--accent);}
+.sp-hd .sp-ic.imp{background:var(--info-bg);color:var(--brand-blue);}
 .sp-hd .sp-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .sp-title{font:700 14px/1.2 var(--sans);color:var(--tx-1);}
 .sp-sub{font:400 12px/1.3 var(--sans);color:var(--tx-2);margin-top:2px;}
@@ -767,6 +774,11 @@ button{font-family:inherit;}
   padding: 0 var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
 }
 .ed-file { font: 700 13px/1 var(--mono); }
+.ed-goto-line { display: flex; align-items: center; }
+.ed-goto-line input { width: 95px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 8px; font: 600 11px var(--sans); outline: none; transition: border-color var(--t), box-shadow var(--t); }
+.ed-goto-line input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
+.ed-goto-line input::-webkit-outer-spin-button, .ed-goto-line input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ed-goto-line input[type=number] { -moz-appearance: textfield; }
 .ed-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .ed-body { flex: 1; overflow: auto; padding: var(--sp-16) var(--sp-24); min-height: 0; }
 .editor-shell { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); min-height: 100%; box-shadow: var(--shadow); }
@@ -919,10 +931,10 @@ button{font-family:inherit;}
               <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></span>
               <span class="sbnav__lbl">Editor 2D</span>
             </button></li>
-            <li><button class="sbnav__item" data-sc="verify" onclick="openVerifier()" title="Verificador em Lote">
+            <li><span class="sbnav__item soon" tabindex="-1" aria-disabled="true" title="Verificador em Lote — em breve">
               <span class="sbnav__ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 11l3 3 5-6"/></svg></span>
-              <span class="sbnav__lbl">Verificador em Lote</span>
-            </button></li>
+              <span class="sbnav__lbl">Verificador em Lote</span><span class="sbnav__soon-badge">Em breve</span>
+            </span></li>
           </ul>
         </li>
 
@@ -1124,6 +1136,11 @@ button{font-family:inherit;}
                 </div>
               </div>
 
+              <!-- Barra de Pesquisa Rápida de Arquivos -->
+              <div class="file-search-wrap" id="file-search-wrap">
+                <input type="text" id="file-search-input" placeholder="Pesquisar programa..." oninput="renderFiles()" autocomplete="off">
+              </div>
+
               <!-- Explorer -->
               <div class="explorer-wrap" id="explorer-wrap">
                 <div class="exphead">
@@ -1156,6 +1173,10 @@ button{font-family:inherit;}
                 <div class="select" id="dialect" onclick="toggleDialect(event)">Fanuc <span class="chev">▾</span></div>
                 <span class="ed-file" id="edFile">—</span>
                 <span class="badge" id="edStatus"><span class="dot"></span><span>—</span></span>
+                <span class="ed-sep"></span>
+                <div class="ed-goto-line">
+                  <input type="number" id="gotoLineInput" placeholder="Ir para linha..." onkeydown="onGotoLineKeydown(event)" min="1" title="Digite o número da linha e aperte Enter (Atalho: Ctrl+G)">
+                </div>
                 <div class="ed-actions" style="margin-left:auto">
                   <button class="btn ghost" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
                   <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
@@ -1171,7 +1192,7 @@ button{font-family:inherit;}
             </div>
             <div class="toolrail" id="toolrail"></div>
             <div class="snippanel" id="snippanel">
-              <div class="sp-head"><span class="sp-title" id="spTitle">Código G</span><button class="tb-ic" id="spClose" onclick="closePanel()" title="Fechar paleta" style="width:30px;height:30px">✕</button></div>
+              <div class="sp-head"><span class="sp-title" id="spTitle">Código G</span><button class="tb-ic" id="spClose" onclick="openPanelShell2D(false)" title="Fechar paleta" style="width:30px;height:30px">✕</button></div>
               <div class="sp-search"><input id="spSearch" type="text" placeholder="Buscar em todas as famílias…" oninput="renderPanel()"></div>
               <div class="sp-list" id="spList"></div>
             </div>
@@ -1234,7 +1255,7 @@ button{font-family:inherit;}
       <span class="resumo-sep">·</span>
       <div class="resumo-stat warn-stat"><span class="num warn-num" id="s-warns">0</span> avisos</div>
     </div>
-    <button class="btn ghost" onclick="openVerifier()" title="Abrir a tela de verificação em lote">
+    <button class="btn ghost" disabled aria-disabled="true" title="Verificador em Lote — em breve">
       <svg viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1.5"/><path d="M6 8l2 2 4-4"/></svg>
       Abrir no Verificador
     </button>
@@ -1774,7 +1795,11 @@ function renderFiles(){
   checkBlocker();
   const container=document.getElementById('file-rows');
   container.innerHTML='';
+  const query = (document.getElementById('file-search-input')?.value || '').toLowerCase().trim();
   files.forEach((f,fi)=>{
+    if (query && !f.name.toLowerCase().includes(query)) {
+      return;
+    }
     const entry=document.createElement('div');
     entry.className='file-entry';
     let chipsHtml='';
@@ -2227,6 +2252,39 @@ function renderEditorStatus() {
   }
   renderFiles();
 }
+function onGotoLineKeydown(e) {
+  if (e.key === 'Enter') {
+    const val = parseInt(e.target.value, 10);
+    if (!isNaN(val) && val > 0) {
+      goToLine(val - 1);
+      e.target.blur();
+    }
+  } else if (e.key === 'Escape') {
+    e.target.blur();
+    e.stopPropagation();
+  }
+}
+function goToLine(lineIdx) {
+  if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
+  const f = files[activeEditorFileIdx];
+  const content = GC[f.id] || '';
+  const lines = content.split('\n');
+  if (lineIdx >= 0 && lineIdx < lines.length) {
+    activeLineIdx = lineIdx;
+    activeTokenSel = null;
+    renderEditor2D();
+    
+    const lineEl = document.querySelector(`.eline[data-i="${lineIdx}"]`);
+    if (lineEl) {
+      lineEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      lineEl.style.background = 'rgba(232, 93, 4, 0.2)';
+      setTimeout(() => { lineEl.style.background = ''; }, 1000);
+    }
+    guide2D(`Ir para linha: linha ${lineIdx + 1} selecionada.`);
+  } else {
+    guide2D(`Linha ${lineIdx + 1} fora do limite do arquivo (1 a ${lines.length}).`);
+  }
+}
 function guide2D(html) {
   const hist = document.getElementById('gbHist');
   const cur = document.getElementById('gbMsg').innerHTML;
@@ -2404,6 +2462,8 @@ function toggleEditor2D(fi) {
     closeEditor2D();
     return;
   }
+  const gi = document.getElementById('gotoLineInput');
+  if (gi) gi.value = '';
   activeEditorFileIdx = fi;
   activeTokenSel = null;
   activeLineIdx = 0;
@@ -2617,7 +2677,7 @@ document.addEventListener('keydown',e=>{
       case 'b': e.preventDefault();toggleNav();break;
       case '1': e.preventDefault();goScreen('lote');break;
       case '2': e.preventDefault();goScreen('editor');break;
-      case '3': e.preventDefault();openVerifier();break;
+      /* case '3': Verificador desativado — em breve (nada decidido ainda) */
       case '0': e.preventDefault();goScreen('dash');break;
       case 'f': if(panelEdit){e.preventDefault();const fq=document.getElementById('find-q');fq.focus();fq.select();}break;
       case 's':
@@ -2629,6 +2689,13 @@ document.addEventListener('keydown',e=>{
         if(isEditing2D){
           e.preventDefault();
           undoEditor();
+        }
+        break;
+      case 'g':
+        if(isEditing2D){
+          e.preventDefault();
+          const gi = document.getElementById('gotoLineInput');
+          if(gi){ gi.focus(); gi.select(); }
         }
         break;
     }
