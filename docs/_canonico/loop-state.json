@@ -1,0 +1,32 @@
+{
+  "ciclo_atual": 1,
+  "fase_atual": 0,
+  "ultimo_estado": "nao_iniciado",
+  "fases": {
+    "fase_0": { "status": "pendente", "tentativas": 0 },
+    "fase_1": {
+      "status": "pendente",
+      "tentativas": 0,
+      "itens": {
+        "item_1":  { "status": "pendente", "tentativas": 0 },
+        "item_2":  { "status": "pendente", "tentativas": 0 },
+        "item_3":  { "status": "pendente", "tentativas": 0 },
+        "item_4":  { "status": "pendente", "tentativas": 0 },
+        "item_5":  { "status": "pendente", "tentativas": 0 },
+        "item_6":  { "status": "pendente", "tentativas": 0 },
+        "item_7":  { "status": "pendente", "tentativas": 0 },
+        "item_8":  { "status": "pendente", "tentativas": 0 },
+        "item_9":  { "status": "pendente", "tentativas": 0 },
+        "item_10": { "status": "pendente", "tentativas": 0 },
+        "item_11": { "status": "pendente", "tentativas": 0 },
+        "item_12": { "status": "pendente", "tentativas": 0 },
+        "item_13": { "status": "pendente", "tentativas": 0 }
+      }
+    },
+    "fase_2": { "status": "pendente", "tentativas": 0 },
+    "fase_3": { "status": "pendente", "tentativas": 0 }
+  },
+  "historico": [],
+  "erros_conhecidos": [],
+  "decisoes_tomadas": []
+}

@@ -1,20 +1,18 @@
 # Handoff — FlowNC — 29/06/2026
 
-Status: **Planejamento / encerramento** — o plano externo foi revisado após correção por outro agente, mas ainda **não está pronto para executar**.
+Status: **Pronto para execução** — o protocolo de loop e o arquivo de estado inicial foram criados e o plano está pronto para execução no Claude Code.
 
 Feito nesta sessão:
-- Reaberto e validado o plano `C:\Users\USUARIO\.claude\plans\liste-todos-os-itens-rustling-kahn.md`.
-- Confirmado que o plano está 85-90% pronto: separa visual de backend e inclui revisão/refinamento do Design System.
-- Identificadas 6 lacunas finais antes da execução: caminho OpenSpec, escopo de `web_bridge.py`, `visual_check.py`, fallback via git, critérios mensuráveis e revisão DS ↔ contrato.
+- Revisado e aprimorado o protocolo de execução em loop para mitigar inconsistências na suite de QA (especialmente o comportamento de imagens no `visual_check.py` e comandos do venv no Windows).
+- Criado o arquivo de estado do loop `docs/_canonico/loop-state.json` inicial com status "pendente".
+- Salvo o protocolo de execução em loop aprimorado em `docs/operacional/PROTOCOLO-EXECUCAO-LOOP.md`.
+- Gerado o prompt de execução direcionado para o Claude Code iniciar o trabalho.
 
 Onde parou:
-- Nenhuma implementação visual foi feita.
-- Não iniciar a Fase 0 ainda.
+- Pronto para iniciar a Fase 0 no Claude Code usando o prompt fornecido.
 
 Próximo passo:
-- Corrigir o plano externo com as 6 lacunas acima.
-- Validar que ficou executável por qualquer agente.
-- Só então iniciar a Fase 0: revisão/refinamento do Design System (`03`/`04`).
+- O usuário deve rodar o prompt no Claude Code para executar o loop do protocolo.
 
-Blockers: nenhum técnico; falta apenas corrigir o plano.
+Blockers: Nenhum.
 Retomar com: "continuar".
