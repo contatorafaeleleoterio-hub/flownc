@@ -1,15 +1,17 @@
 # Handoff — FlowNC — 29/06/2026
 
-Status: Implementação, validação e commit das funcionalidades de Pesquisa de Arquivos e Ir para Linha concluídas.
+Status: Ajustes visuais e de comportamento aplicados no contrato `01` (mockup primeiro). App ainda não sincronizado.
 
 Feito nesta sessão:
-- **Pesquisa de Arquivos & Ir para Linha**:
-  - Validada a implementação física no arquivo canônico `01-PAINEL-CONTRATO-VISUAL.html` carregado pelo QWebEngine.
-  - O campo de busca de arquivos e o "Ir para Linha" via `Ctrl+G` (com destaque visual e aviso de limites) funcionam 100% no lado do cliente.
-- **Validação e Testes**:
-  - Executados os 215 testes unitários (`pytest`), todos verdes e sem regressões.
-  - Regenerada e validada com sucesso a baseline do `visual_check.py` para acomodar o novo design e evitar falhas de pixels.
-- **Versionamento**:
-  - Commits criados no Git englobando as atualizações do HTML canônico e das baselines visuais.
+- **Cor azul da marca** distribuída no contrato `01`: barra de marca (3px) na topbar, ícones de seção, setinha `→`, avatar do menu.
+- **Realce de G-code**: adicionado o bloco `.nc-*` em `01` (faltava) espelhando o DS `03` — Editor 2D agora colore (G azul, M laranja, coord verde, param âmbar, comentário cinza).
+- **Cores autodidáticas**: famílias da lateral (G/CF azul, M/SR laranja), título da paleta e linhas de exemplo dos snippets (`hlNC()`). Título/descrição descritivos ficam SEM cor (correção pós-feedback).
+- **Busca no Importar**: campo de pesquisa + "Selecionar visíveis" no painel da pasta (cenário 300–500 programas).
+- **Bugs/UX**: ✕ da paleta corrigido (`openPanelShell2D(false)`); seção Verificador desativada ("Em breve") em menu, barra inferior e atalho 3.
+- **Plano** salvo: `PLANO-REFACTOR-PALETA-BOTOES.md` (8 tarefas; 5,6,7,8 feitas).
 
-Próximo passo: Continuar com a refatoração visual e a padronização dos botões da Web UI, seguindo o `PLAN.md`.
+Onde parou: terminado o ciclo de cores + busca no importar; feedback do título descritivo corrigido.
+Próximo passo: executar tarefas pendentes do plano — T1 (paleta -30%), T2 (fechar paleta após copiar), T3 (restaurar `--h-btn/--h-cta/--h-ghost` no `01`), T4 (já incluso). Depois sincronizar o app.
+Blockers: nenhum.
+Arquivos tocados: `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`, `PLANO-REFACTOR-PALETA-BOTOES.md`.
+Retomar com: "continuar"

@@ -520,6 +520,15 @@ button{font-family:inherit;}
   border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
 .imp-toolbar .imp-count{font:600 12px/1 var(--sans);color:var(--tx-2);margin-left:auto;}
 .imp-link{font:600 12px/1 var(--sans);color:var(--info);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;}
+.imp-search-wrap{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);
+  background:var(--surface-2);flex:none;}
+.imp-search-wrap .imp-search-ic{width:16px;height:16px;flex:none;stroke:var(--brand-blue);fill:none;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.imp-search-wrap input{flex:1;min-width:0;height:32px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--bg);color:var(--tx-1);padding:0 10px;font:600 12px/1 var(--sans);outline:none;
+  transition:border-color var(--t),box-shadow var(--t);}
+.imp-search-wrap input:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
+.imp-empty{padding:24px 12px;text-align:center;font:600 12px/1.4 var(--sans);color:var(--tx-3);}
 .imp-list{flex:1;overflow-y:auto;padding:var(--sp-8);background:var(--surface);min-height:0;}
 .imp-list::-webkit-scrollbar{width:8px;}
 .imp-list::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
@@ -791,6 +800,15 @@ button{font-family:inherit;}
 .tok { cursor: pointer; border-radius: var(--radius-xs); padding: 0 1px; transition: var(--t-fast); }
 .tok:hover { background: var(--sec-tint); }
 .tok.hit { background: rgba(232, 93, 4, 0.18); box-shadow: 0 0 0 1.5px var(--accent-bd); }
+/* Família da lateral mantém a cor do tipo mesmo quando ativa (reforço autodidático) */
+.tr-item.active.nc-g { color: var(--info); }
+.tr-item.active.nc-m { color: var(--accent); }
+/* Realce de sintaxe do G-code no Editor 2D — espelho do DS 03 §Editor (nc-*) */
+.nc-g { color: var(--info); font-weight: 600; }        /* G (Preparatórios) - Azul */
+.nc-m { color: var(--accent); font-weight: 600; }      /* M (Auxiliares) - Laranja */
+.nc-coord { color: var(--ok); }                        /* Coordenadas (X, Y, Z, A, B, C) - Verde */
+.nc-param { color: var(--warn); }                      /* Parâmetros (F, S, T, D, H) - Dourado/Âmbar */
+.nc-comment { color: var(--tx-3); font-style: italic; }/* Comentários - Cinza */
 .ins-caret { display: inline-block; width: 2px; height: 1.05em; background: var(--brand-blue); vertical-align: text-bottom; margin: 0 1px; animation: blink 1.05s step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -1321,6 +1339,11 @@ button{font-family:inherit;}
       <button class="imp-link" onclick="repickFolder()">Trocar pasta…</button>
       <span class="imp-count" id="imp-count">0 selecionados</span>
     </div>
+    <div class="imp-search-wrap">
+      <svg class="imp-search-ic" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
+      <input type="text" id="imp-search-input" placeholder="Pesquisar programa na pasta…" oninput="renderImporter()" autocomplete="off">
+      <button class="imp-link" id="imp-selvis" onclick="selectVisibleImports()" title="Selecionar todos os programas que aparecem na busca">Selecionar visíveis</button>
+    </div>
     <div class="imp-list" id="imp-list"></div>
     <div class="sp-foot">
       <button class="btn cta md" id="imp-add" onclick="addImportedToWorkspace()" disabled><svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho</button>
@@ -1705,6 +1728,7 @@ function _openImportDrawer(path){
   panelMode='import';importSel={};setPanelMode();
   document.getElementById('sp-title').textContent='Importar de pasta';
   document.getElementById('sp-sub').innerHTML='Selecione os programas · <span class="mono">'+(path||'')+'</span>';
+  const _si=document.getElementById('imp-search-input');if(_si)_si.value='';
   renderImporter();
   openPanelShell();
 }
@@ -1724,23 +1748,42 @@ function pickFolderIntoDrawer(){
   _openImportDrawer(FOLDER.path);
 }
 function repickFolder(){pickFolderIntoDrawer();}
+// Programas da pasta que batem com a busca atual (case-insensitive, por nome).
+function _impFiltered(){
+  const q=(document.getElementById('imp-search-input')?.value||'').toLowerCase().trim();
+  const _src=(rememberedFolder||FOLDER).programs;
+  return q?_src.filter(p=>p.id.toLowerCase().includes(q)):_src;
+}
 function renderImporter(){
   const inWs=new Set(files.map(f=>f.id));
-  const _src=(rememberedFolder||FOLDER).programs;
-  document.getElementById('imp-list').innerHTML=_src.map(p=>{
-    const already=inWs.has(p.id);
-    const sel=!!importSel[p.id];
-    return `<div class="imp-row ${already?'dis':''} ${sel?'sel':''}" ${already?'':`onclick="toggleImport('${p.id}')"`}>
-      <div class="chk ${sel?'on':''}">${sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-      <span class="imp-nm">${p.id}</span>
-      <span class="imp-meta">${p.mod} · ${p.size}</span>
-      ${already?'<span class="imp-in">Na área</span>':''}
-    </div>`;
-  }).join('');
+  const _src=_impFiltered();
+  const list=document.getElementById('imp-list');
+  if(!_src.length){
+    list.innerHTML='<div class="imp-empty">Nenhum programa encontrado para essa busca.</div>';
+  }else{
+    list.innerHTML=_src.map(p=>{
+      const already=inWs.has(p.id);
+      const sel=!!importSel[p.id];
+      return `<div class="imp-row ${already?'dis':''} ${sel?'sel':''}" ${already?'':`onclick="toggleImport('${p.id}')"`}>
+        <div class="chk ${sel?'on':''}">${sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
+        <span class="imp-nm">${p.id}</span>
+        <span class="imp-meta">${p.mod} · ${p.size}</span>
+        ${already?'<span class="imp-in">Na área</span>':''}
+      </div>`;
+    }).join('');
+  }
   const n=Object.keys(importSel).length;
-  document.getElementById('imp-count').textContent=`${n} selecionado${n!==1?'s':''}`;
+  const total=(rememberedFolder||FOLDER).programs.length;
+  const cnt=document.getElementById('imp-count');
+  cnt.textContent=_src.length<total?`${n} selecionado${n!==1?'s':''} · ${_src.length} de ${total}`:`${n} selecionado${n!==1?'s':''}`;
   document.getElementById('imp-add').disabled=n===0;
   document.getElementById('imp-add').innerHTML=`<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho${n?` (${n})`:''}`;
+}
+// Marca todos os programas atualmente visíveis na busca (que ainda não estão na área).
+function selectVisibleImports(){
+  const inWs=new Set(files.map(f=>f.id));
+  _impFiltered().forEach(p=>{if(!inWs.has(p.id))importSel[p.id]=true;});
+  renderImporter();
 }
 function toggleImport(id){importSel[id]=!importSel[id];if(!importSel[id])delete importSel[id];renderImporter();}
 function addImportedToWorkspace(){
@@ -2530,9 +2573,13 @@ function renderRail() {
   const r = document.getElementById('toolrail');
   if (!r) return;
   r.innerHTML = '';
+  // Cor autodidática: o ícone da família herda a cor do tipo de código (espelho do realce nc-*).
+  // G e Ciclos fixos = azul (nc-g) · M e Sub-rotinas = laranja (nc-m) · demais = neutro.
+  const FAMCOL = { g:'nc-g', cf:'nc-g', m:'nc-m', sr:'nc-m' };
   FAMS.forEach(fm => {
     const b = document.createElement('button');
-    b.className = 'tr-item' + (fm.k === curFam && panelOpen ? ' active' : '');
+    const col = FAMCOL[fm.k] ? ' ' + FAMCOL[fm.k] : '';
+    b.className = 'tr-item' + col + (fm.k === curFam && panelOpen ? ' active' : '');
     b.textContent = fm.ic;
     b.title = fm.name;
     b.setAttribute('aria-label', fm.name);
@@ -2571,7 +2618,12 @@ function openPanelShell2D(v) {
   renderRail();
 }
 function renderPanel() {
-  document.getElementById('spTitle').textContent = document.getElementById('spSearch').value ? 'Resultados' : FAMNAME[curFam];
+  const _spt = document.getElementById('spTitle');
+  const _busca = document.getElementById('spSearch').value;
+  _spt.textContent = _busca ? 'Resultados' : FAMNAME[curFam];
+  // Título herda a cor do tipo (autodidático): G/Ciclos=azul, M/Sub-rotinas=laranja, demais=padrão.
+  const _tcol = { g:'var(--info)', cf:'var(--info)', m:'var(--accent)', sr:'var(--accent)' };
+  _spt.style.color = (!_busca && _tcol[curFam]) ? _tcol[curFam] : '';
   const list = document.getElementById('spList');
   list.innerHTML = '';
   const q = document.getElementById('spSearch').value.trim().toLowerCase();
@@ -2605,6 +2657,16 @@ function renderPanel() {
   }
   arr.forEach(it => addSnip(it));
 }
+// Realce leve de G-code (sem interação) p/ títulos e exemplos da paleta — mesmo padrão nc-* do editor.
+function hlNC(s) {
+  return esc(s).replace(/\([^)]*\)|([A-Za-z])([-+]?[\d._]*)/g, (m, L) => {
+    if (m[0] === '(') return `<span class="nc-comment">${m}</span>`;
+    const u = L.toUpperCase();
+    const c = (u === 'G' || u === 'N') ? 'nc-g' : u === 'M' ? 'nc-m'
+      : 'XYZABCIJKR'.includes(u) ? 'nc-coord' : 'FSTDHPQL'.includes(u) ? 'nc-param' : '';
+    return c ? `<span class="${c}">${m}</span>` : m;
+  });
+}
 function addSnip(it, tag) {
   const prev = it[2].split('\n')[0] + (it[2].indexOf('\n') >= 0 ? ' …' : '');
   const isCopied = pendingCode && pendingCode.snip === it[2];
@@ -2612,7 +2674,7 @@ function addSnip(it, tag) {
   d.className = 'snip' + (isCopied ? ' copied' : '');
   d.tabIndex = 0;
   d.title = it[1];
-  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${isCopied ? '<span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span>' : (tag ? `<span class="tag">${tag}</span>` : '')}</div><div class="d">${esc(it[1])}</div><div class="p">${esc(prev)}</div>`;
+  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${isCopied ? '<span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span>' : (tag ? `<span class="tag">${tag}</span>` : '')}</div><div class="d">${esc(it[1])}</div><div class="p">${hlNC(prev)}</div>`;
   d.addEventListener('click', () => copyCode(it[0], it[2]));
   d.addEventListener('keydown', ev => {
     if (ev.key === 'Enter' || ev.key === ' ') {

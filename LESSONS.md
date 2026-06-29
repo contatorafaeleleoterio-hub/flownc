@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-06-29 — Dívidas de sincronia DS↔contrato e realce só onde é código
+- **Tokens do DS faltando no contrato `01`:** `--h-btn/--h-cta/--h-ghost` (44/56/34px) estão definidos no DS `03` mas NÃO no `01` → botões colapsam para a altura do conteúdo. Mesmo padrão com `.nc-*` (realce de G-code): classes aplicadas no JS do `01`, mas as regras de cor só existiam no DS → Editor 2D ficava sem cor. Regra: ao ver algo visual "errado" no app, conferir se o token/classe existe no `01` (o contrato é espelho do DS, não herda dele em runtime).
+- **Realce de sintaxe só na linha de código, nunca no texto livre.** Apliquei `hlNC()` no título do snippet e ele pintou letras soltas de "Inicialização segura". Título/descrição são texto humano; só a linha de exemplo (`.p`) é G-code. Colorizador genérico que casa `[A-Za-z]` precisa ser restrito ao conteúdo que é realmente código.
+- **Recurso "já existe" antes de implementar:** o Mestre pediu busca de arquivos + "ir para linha"; ambos já existiam (`#file-search-input`, `#gotoLineInput`/Ctrl+G) mas eram contextuais. O que faltava era busca no painel **Importar** (a pasta-fonte com 300–500 programas). `grep` dos ids/funções antes de recriar.
+
 ## 2026-06-28 (Editor 2D no contrato) — DS-primeiro/espelho, colisão de classe e reconciliar trabalho paralelo
 - **DS é a fonte da verdade; painel é espelho.** Botões/componentes criados ad-hoc direto no contrato `01` (ex.: `.gb-ok` do Confirmar; `.btn-save` do editor) são dívida — o certo é desenhar no DS (`03`/`04`) seguindo as regras de marca e o painel usar a MESMA classe. Toda alteração visual nasce no DS e espelha no painel (e vice-versa).
 - **Classe nova pode colidir com existente (reforço de 2026-06-20).** Criei `.btn-save` p/ o Salvar do editor, mas já existia `.btn-save` no `01` (botão accent de painel/importar) → o meu sobrescreveu e quebrou os outros. Renomeei o do editor p/ `.ed-save`. Antes de criar classe em CSS grande, `grep` o nome; usar nome específico.

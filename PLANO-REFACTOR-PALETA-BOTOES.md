@@ -61,6 +61,39 @@ Obs.: a tela `#sc-verify` e a função `openVerifier()` permanecem no código, s
 
 **Verificação:** menu mostra "Verificador em Lote" esmaecido com "Em breve"; botão inferior desabilitado; tecla 3 não navega.
 
+## Tarefa 6 — Busca no painel Importar (pasta com 300–500 programas) ✅ FEITO
+
+Cenário: operador abre a pasta, a gaveta lista TODOS os programas; precisa achar/selecionar ~10.
+Antes: o painel Importar (`#mode-import`) não tinha busca — só a lista `imp-list`.
+Implementado em `01`:
+1. Barra de busca `.imp-search-wrap` com ícone (lupa azul) + input "Pesquisar programa na pasta…" (`#imp-search-input`, `oninput=renderImporter()`).
+2. Botão **"Selecionar visíveis"** (`selectVisibleImports()`) — marca de uma vez todos os que aparecem na busca.
+3. `renderImporter()` filtra por nome (case-insensitive), mostra "N de TOTAL" no contador e estado vazio `.imp-empty`.
+4. Busca é limpa toda vez que a gaveta abre (`_openImportDrawer`).
+Obs.: a "Pesquisa de arquivos" (`#file-search-input`) e o "Ir para linha" (`#gotoLineInput`, Ctrl+G) já existiam — esta tarefa cobre o lugar que faltava (a pasta-fonte).
+
+## Tarefa 7 — Realce de cores do código no Editor 2D ✅ FEITO
+
+Padrão JÁ definido no DS `03:708-713` (Syntax Highlighting do G-code):
+`.nc-g`=Azul(info) · `.nc-m`=Laranja(accent) · `.nc-coord`=Verde(ok) · `.nc-param`=Âmbar(warn) · `.nc-comment`=Cinza itálico.
+Causa do problema: o Editor 2D do contrato `01` aplicava as classes `nc-*` no JS (`tokenize2D`), mas **o `01` não tinha as regras CSS** → código aparecia sem cor. (O painel Substituir usa classes paralelas `.g-*`, que já tinham cor.)
+Correção: adicionado o bloco `.nc-*` em `01` (após `.tok.hit`), espelho exato do DS `03`. Dívida de sincronia DS↔contrato quitada.
+
+**Verificação:** abrir um programa no Editor 2D → G/N em azul, M em laranja, X/Y/Z em verde, F/S/T em âmbar, comentários em cinza itálico.
+
+## Tarefa 8 — Cores autodidáticas nas famílias da lateral ✅ FEITO
+
+Objetivo: a lateral ensina a associação cor↔tipo, igual ao realce do código.
+Mapa (espelho de `nc-*`): **G** e **Ciclos fixos** = azul (info) · **M** e **Sub-rotinas** = laranja (accent) · Buscar/Cabeçalho/Meus = neutro (evita ensinar associação errada).
+Implementado em `01`:
+1. `renderRail()` aplica classe de cor (`nc-g`/`nc-m`) ao ícone de cada família via mapa `FAMCOL`.
+2. CSS `.tr-item.active.nc-g/.nc-m` mantém a cor mesmo com a família selecionada.
+3. `renderPanel()` colore o título da paleta (ex.: "Código G" em azul) conforme a família aberta.
+
+**Verificação:** no trilho lateral, o "G" aparece azul e o "M" laranja; ao abrir cada família, o título da paleta sai na mesma cor.
+
+Complemento (FEITO): apenas as **linhas de exemplo de código** da paleta ("G98 G81 X__ Y__ Z__ R__ F__") recebem realce, via `hlNC()` na `.p` de `addSnip()`. Título e descrição (texto livre, ex.: "Inicialização segura") permanecem SEM cor — colorir o título pintava letras soltas do texto descritivo (corrigido).
+
 ---
 
 ## Ordem sugerida e fechamento
