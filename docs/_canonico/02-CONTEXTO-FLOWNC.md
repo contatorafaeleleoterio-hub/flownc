@@ -268,6 +268,8 @@ O **mockup (`01-PAINEL-CONTRATO-VISUAL.html`)** + o **design system (`03-DESIGN-
 ### 17.3 Estado atual de distribuição (provisório)
 Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no PC e facilitando testes de campo (pen drive, instalação rápida). **Esse formato é provisório** para a fase atual de desenvolvimento/validação. Depois de estabilizar o produto e concluir as funções principais, será avaliada a **melhor forma de distribuição desktop**, priorizando desempenho, facilidade de instalação e atualização, estabilidade e melhor experiência do usuário final. O formato definitivo ainda **não está decidido** — o desenvolvimento segue em EXE até o sistema amadurecer.
 
+**Build do EXE validado (29/06/2026):** `flownc/build_exe.ps1` (PyInstaller via `FlowNC.spec`, PySide6 6.x com QtWebEngine) gera `flownc/dist/FlowNC/` (onedir, ≈559 MB) com exit 0 — sem hook/coleta extra. Copiar a **pasta inteira** para o pendrive (o `.exe` depende da subpasta `_internal/` ao lado); a subpasta `data/` (perfis/biblioteca) fica editável ao lado do exe. O contrato atualizado foi validado no app real antes do build via `qa_agent_test.py` (17/17 fluxos) + 225 testes pytest. O "Logging error" que o PyInstaller imprime no meio do log é **benigno** (aviso cosmético de plugin QML opcional ausente) — confirmar pelo `Build complete!`/exit 0. Protocolo em `docs/operacional/PROTOCOLO-BUILD-EXE.md`.
+
 ---
 
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
