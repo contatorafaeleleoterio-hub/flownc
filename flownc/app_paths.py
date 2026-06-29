@@ -27,7 +27,8 @@ def base_dir() -> Path:
 
 
 def presets_dir() -> Path:
-    return base_dir() / "data" / "presets"
+    from core.machine_store import get_active_machine_id
+    return base_dir() / "data" / "maquinas" / get_active_machine_id() / "presets"
 
 
 def configs_dir() -> Path:
@@ -36,11 +37,13 @@ def configs_dir() -> Path:
 
 
 def library_path() -> Path:
-    return base_dir() / "data" / "library.json"
+    from core.machine_store import get_active_machine_id
+    return base_dir() / "data" / "maquinas" / get_active_machine_id() / "library.json"
 
 
 def settings_path() -> Path:
-    return base_dir() / "data" / "settings.json"
+    from core.machine_store import get_active_machine_id
+    return base_dir() / "data" / "maquinas" / get_active_machine_id() / "settings.json"
 
 
 def history_path() -> Path:

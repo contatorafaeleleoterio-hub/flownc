@@ -20,6 +20,7 @@
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --radius-xs:2px;--radius-sm:4px;--radius-md:8px;--radius-lg:14px;--radius-pill:999px;
   --h-top:54px;--h-bottom:72px;
+  --h-cta:56px;--h-btn:44px;/* alturas do DS: CTA terminal 56px (Executar) · botão padrão 44px (Item 9) */
   --maxw:1240px;--gutter:max(20px,calc((100% - 1240px)/2));
   --t-fast:.12s;--t:.18s;--t-slow:.3s;--ease:cubic-bezier(.4,0,.2,1);
   --brand-blue:#2E6BE6;--brand-orange:#E85D04;--brand-bg-dark:#0A0E1A;
@@ -77,6 +78,32 @@ button{font-family:inherit;}
 .tb-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round;}
 
+/* ===== Seletor de Máquina (espelho DS v2.4.0 .machine-select) ===== */
+.machine-select{position:relative;display:inline-block;}
+.machine-select__btn{display:inline-flex;align-items:center;gap:10px;height:36px;
+  border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);
+  color:var(--tx-1);padding:0 12px;font:600 13px/1 var(--sans);cursor:pointer;transition:.15s;}
+.machine-select__btn svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.machine-select__btn .ic svg{width:16px;height:16px;color:var(--tx-3);}
+.machine-select__btn .chev{margin-left:2px;color:var(--tx-3);display:inline-flex;transition:transform var(--t);}
+.machine-select__btn:hover{background:var(--sec-tint);border-color:var(--border-strong);}
+.machine-select__btn:focus-visible{outline:none;border-color:var(--brand-blue);box-shadow:var(--ring);}
+.machine-select.open .machine-select__btn{border-color:var(--brand-blue);box-shadow:var(--ring);}
+.machine-select.open .machine-select__btn .chev{transform:rotate(180deg);}
+.machine-select__menu{position:absolute;top:calc(100% + 6px);right:0;min-width:230px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+  box-shadow:var(--shadow-2);padding:6px;z-index:80;display:none;}
+.machine-select.open .machine-select__menu{display:block;}
+.machine-select__opt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;
+  text-align:left;padding:9px 10px;border-radius:var(--radius-sm);cursor:pointer;
+  font:600 13px/1 var(--sans);color:var(--tx-1);transition:.12s;}
+.machine-select__opt svg{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.machine-select__opt:hover{background:var(--sec-tint);}
+.machine-select__opt.sel{color:var(--info);background:var(--info-bg);}
+.machine-select__opt .ck{margin-left:auto;color:var(--info);display:inline-flex;}
+.machine-select__add{border-top:1px solid var(--border);margin-top:4px;padding-top:10px;color:var(--accent-ac);font-weight:700;}
+.machine-select__add:hover{background:var(--accent-bg);}
+
 /* ===== BOTÕES — catálogo do Design System (espelho de 03-DESIGN-SYSTEM.html §Botões; DS = fonte da verdade) ===== */
 .btn{font:600 13px/1 var(--sans);border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;
   height:var(--h-btn);padding:0 18px;display:inline-flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap;}
@@ -108,6 +135,7 @@ button{font-family:inherit;}
 .btn-rowedit:hover{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
 .btn-rowdel:hover{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd);}
 .btn-rowedit:focus-visible,.btn-rowdel:focus-visible{outline:none;box-shadow:var(--ring);}
+.btn-rowedit.lbl,.btn-rowdel.lbl{width:auto;gap:7px;padding:0 12px;font:600 12px/1 var(--sans);}
 
 /* ----- BODY (sidebar + conteúdo) ----- */
 .app-body{flex:1;display:flex;min-height:0;position:relative;padding-right:72px;}/* reserva o trilho de gavetas */
@@ -172,15 +200,18 @@ button{font-family:inherit;}
 .app.nav-col .sbnav__foot{justify-content:center;padding:12px 0 6px;}
 .app.nav-col .sbnav__finfo{opacity:0;visibility:hidden;width:0;pointer-events:none;}
 
-.sbnav-toggle{position:absolute;top:18px;left:220px;z-index:25;
-  width:20px;height:20px;background:var(--surface);border:1px solid var(--border-strong);
-  border-radius:50%;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;
-  cursor:pointer;padding:0;transition:left var(--t-slow) cubic-bezier(.4,0,.2,1),background var(--t);}
-.sbnav-toggle:hover{background:var(--sec-tint);}
-.sbnav-toggle:focus-visible{outline:none;box-shadow:var(--ring);}
-.sbnav-toggle::before{content:"◄";font:700 8px/1 var(--mono);color:var(--tx-2);}
-.app.nav-col .sbnav-toggle{left:48px;}
-.app.nav-col .sbnav-toggle::before{content:"►";}
+.sbnav-toggle-composite{position:absolute;top:14px;left:148px;z-index:25;
+  display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
+  box-shadow:var(--shadow);color:var(--tx-2);font:600 12px/1 var(--sans);cursor:pointer;
+  transition:left var(--t-slow) cubic-bezier(.4,0,.2,1),background var(--t),color var(--t);}
+.sbnav-toggle-composite .ic{display:inline-flex;}
+.sbnav-toggle-composite .ic svg{width:15px;height:15px;transition:transform var(--t);}
+.sbnav-toggle-composite__lbl{white-space:nowrap;}
+.sbnav-toggle-composite:hover{background:var(--sec-tint);color:var(--tx-1);}
+.sbnav-toggle-composite:focus-visible{outline:none;box-shadow:var(--ring);}
+.sbnav-toggle-composite.is-collapsed{left:56px;}
+.sbnav-toggle-composite.is-collapsed .ic svg{transform:rotate(180deg);}
 
 /* ===== CONTENT COLUMN ===== */
 .content{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
@@ -214,6 +245,14 @@ button{font-family:inherit;}
 .segb:hover{background:var(--sec-tint);color:var(--tx-1);}
 .segb.on{background:var(--accent);color:var(--on-accent);}
 .segb:focus-visible{outline:none;box-shadow:var(--ring);position:relative;z-index:1;}
+
+/* Abas independentes com quebra de linha (espelho DS v2.4.0 .tabs-wrap) */
+.tabs-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+.tabs-wrap .twtab{font:600 13px/1 var(--sans);background:var(--surface);color:var(--tx-2);
+  border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:9px 16px;cursor:pointer;transition:.12s;}
+.tabs-wrap .twtab:hover{background:var(--sec-tint);color:var(--tx-1);}
+.tabs-wrap .twtab:focus-visible{outline:none;box-shadow:var(--ring);}
+.tabs-wrap .twtab.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 
 /* Modelos salvos (presets) */
 .model-wrap{display:flex;align-items:center;gap:var(--sp-8);}
@@ -328,8 +367,8 @@ button{font-family:inherit;}
 .explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:var(--sp-8);}
 .explorer-wrap::-webkit-scrollbar{width:8px;}
 .explorer-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-.exphead{display:grid;grid-template-columns:32px minmax(0,1fr) 132px 80px 40px;
-  gap:14px;align-items:center;padding:9px var(--sp-16);background:var(--zone);
+.exphead{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
+  gap:10px;align-items:center;padding:9px var(--sp-16);background:var(--zone);
   border-bottom:1px solid var(--border-strong);font:700 11px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);position:sticky;top:0;z-index:2;}
 .exphead-main{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;}
@@ -337,8 +376,8 @@ button{font-family:inherit;}
 
 .file-entry{border-bottom:1px solid var(--border);}
 .file-entry:last-child{border-bottom:0;}
-.exprow{display:grid;grid-template-columns:32px minmax(0,1fr) 132px 80px 40px;
-  gap:14px;align-items:center;padding:8px var(--sp-16);font:600 13px/1 var(--sans);
+.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
+  gap:10px;align-items:center;padding:8px var(--sp-16);font:600 13px/1 var(--sans);
   color:var(--tx-1);transition:background var(--t-fast);cursor:default;}
 .exprow:hover{background:var(--sec-tint);}
 .exprow.sel{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);}
@@ -443,11 +482,12 @@ button{font-family:inherit;}
   display:flex;flex-direction:column;gap:var(--sp-8);padding:var(--sp-12) var(--sp-8);align-items:stretch;
   box-shadow:-2px 0 10px rgba(20,28,38,.05);}
 .drawer-tab{width:100%;border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  background:var(--surface);color:var(--tx-2);cursor:pointer;padding:8px 6px;
+  background:var(--surface);color:var(--tx-2);cursor:pointer;padding:10px 6px;
   display:flex;flex-direction:column;align-items:center;gap:6px;
   transition:background var(--t),color var(--t),border-color var(--t);}
-.drawer-tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.drawer-tab .dt-lbl{font:600 11px/1 var(--sans);letter-spacing:.02em;text-align:center;}
+.drawer-tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+/* Item 4 — rail direito apenas com ícones; rótulo continua acessível via title/aria-label */
+.drawer-tab .dt-lbl{display:none;}
 .drawer-tab:hover{background:var(--sec-tint);color:var(--tx-1);}
 .drawer-tab:focus-visible{outline:none;box-shadow:var(--ring);}
 .drawer-tab.active{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
@@ -636,12 +676,12 @@ button{font-family:inherit;}
   .resumo-bar,.topbar{padding:0 var(--sp-16);}
 }
 @media(max-width:1280px){
-  .exphead,.exprow{grid-template-columns:32px minmax(0,1fr) 132px 40px;}
+  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 116px 176px;}
   .exphead .col-sz,.exprow .sz{display:none;}
   .topbar__folder{max-width:200px;}
 }
 @media(max-width:1080px){
-  .exphead,.exprow{grid-template-columns:30px minmax(0,1fr) 40px;}
+  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 176px;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
   /* segmentado das 4 opções: ocupa a linha inteira quando a barra quebra */
@@ -832,6 +872,22 @@ button{font-family:inherit;}
 .tr-item:focus-visible { outline: none; box-shadow: var(--ring); }
 .tr-item.active { background: var(--surface-2); color: var(--tx-1); border-color: var(--border); box-shadow: inset 2px 0 0 var(--brand-blue); }
 .tr-sep { width: 24px; height: 1px; background: var(--border); margin: 2px 0; }
+.tr-gear { margin-top: auto; }
+.tr-item.gear-on { background: var(--info-bg); color: var(--info); border-color: var(--info-bd); box-shadow: inset 2px 0 0 var(--info); }
+
+/* Item 12 — gerenciar paleta de snippets (espelho DS v2.4.0 .snippanel.managing) */
+.snip-addbtn { display: none; align-items: center; justify-content: center; gap: 6px; margin: 0 8px 8px;
+  font: 600 12px/1 var(--sans); color: var(--accent-ac); background: var(--accent-bg);
+  border: 1px solid var(--accent-bd); border-radius: var(--radius-sm); padding: 8px 10px; cursor: pointer; }
+.snippanel.managing .snip-addbtn { display: inline-flex; }
+.snip-mng { display: none; gap: 6px; margin-left: auto; }
+.snippanel.managing .snip .snip-mng { display: inline-flex; }
+.snip-mng .smbtn { width: 26px; height: 26px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--tx-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--t-fast); }
+.snip-mng .smbtn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.snip-mng .smbtn.edit:hover { background: var(--info-bg); color: var(--info); border-color: var(--info-bd); }
+.snip-mng .smbtn.del:hover { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+.snippanel.managing .snip { cursor: default; }
 
 /* Painel de snippets deslizante */
 .snippanel { position: absolute; top: 0; right: 52px; bottom: 0; width: 300px; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-2); display: flex; flex-direction: column; transform: translateX(16px); opacity: 0; pointer-events: none; transition: transform var(--t), opacity var(--t); z-index: 60; }
@@ -914,12 +970,25 @@ button{font-family:inherit;}
       <span class="topbar__screen" id="top-screen">Edições em Lote</span>
     </div>
     <div class="topbar__spacer"></div>
-    <div class="topbar__folder empty" id="top-folder" title="Pasta-fonte lembrada">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4a1 1 0 011-1h3l1.5 1.5h5a1 1 0 011 1v6a1 1 0 01-1 1h-10a1 1 0 01-1-1V4z"/></svg>
-      <span class="mono" id="top-folder-txt">Nenhuma pasta</span>
+    <div class="machine-select" id="machine-select">
+      <button class="machine-select__btn" type="button" onclick="toggleMachineSelect(event)" aria-haspopup="listbox" aria-expanded="false" title="Máquina ativa">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg></span>
+        <span id="machine-active">Torno Nardini</span>
+        <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div class="machine-select__menu" role="listbox" aria-label="Selecionar máquina">
+        <button class="machine-select__opt sel" type="button" role="option" aria-selected="true" onclick="pickMachine(this,'Torno Nardini')">Torno Nardini <span class="ck"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="machine-select__opt" type="button" role="option" aria-selected="false" onclick="pickMachine(this,'Centro Romi D800')">Centro Romi D800</button>
+        <button class="machine-select__opt machine-select__add" type="button" onclick="addMachineStub(event)">+ Adicionar máquina</button>
+      </div>
     </div>
+    <!-- Stub oculto: pasta-fonte lembrada (preservado para a ponte JS; exibida no importador) -->
+    <div class="topbar__folder empty" id="top-folder" hidden aria-hidden="true"><span class="mono" id="top-folder-txt">Nenhuma pasta</span></div>
     <button class="tb-ic" title="Ajuda" aria-label="Ajuda">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .2c0 1.8-2.5 2-2.5 3.8"/><path d="M12 17h.01"/></svg>
+    </button>
+    <button class="tb-ic" title="Em breve" aria-label="Relatar bug" id="btn-bug" onclick="event.preventDefault()">
+      <svg viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0M5 11h14M12 8v11M9 11v8M15 11v8M6 14H3M6 18l-3 1M18 14h3M18 18l3 1M6 9 3 7M18 9l3-2"/></svg>
     </button>
   </header>
 
@@ -1012,7 +1081,10 @@ button{font-family:inherit;}
         </span>
       </footer>
     </nav>
-    <button class="sbnav-toggle" onclick="toggleNav()" aria-label="Recolher menu"></button>
+    <button class="sbnav-toggle-composite" id="sbnav-toggle" onclick="toggleNav()" aria-label="Recolher menu" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+      <span class="sbnav-toggle-composite__lbl">Recolher menu</span>
+    </button>
 
     <!-- ===== CONTENT ===== -->
     <div class="content">
@@ -1023,27 +1095,14 @@ button{font-family:inherit;}
         <!-- Editor de Lote (cartão topo) -->
         <section class="lote-editor await-import" id="lote-editor" aria-label="Editor de Lote">
           <div class="zone-hd">
-            <span class="zone-label">
-              <span class="zi"><svg viewBox="0 0 18 18"><path d="M3 3h12v4H3zM3 10h7v5H3zM12 10h3v5h-3z"/></svg></span>
-              Editor de Lote
-            </span>
-            <div class="seg" role="tablist" aria-label="Tipo de edição">
-              <button class="segb on" onclick="switchTab('sub')" id="t-sub" role="tab">Substituir</button>
-              <button class="segb" onclick="switchTab('ins')" id="t-ins" role="tab">Inserir</button>
-              <button class="segb" onclick="switchTab('ren')" id="t-ren" role="tab">Renomear</button>
-              <button class="segb" onclick="switchTab('rem')" id="t-rem" role="tab">Remover</button>
+            <div class="tabs-wrap" role="tablist" aria-label="Tipo de edição">
+              <button class="twtab on" onclick="switchTab('sub')" id="t-sub" role="tab">Substituir</button>
+              <button class="twtab" onclick="switchTab('ins')" id="t-ins" role="tab">Inserir</button>
+              <button class="twtab" onclick="switchTab('ren')" id="t-ren" role="tab">Renomear</button>
+              <button class="twtab" onclick="switchTab('rem')" id="t-rem" role="tab">Remover</button>
             </div>
             <div class="zone-spacer"></div>
             <span class="editor-hint"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg> Importe programas para começar</span>
-            <div class="model-wrap">
-              <select class="model-select" id="model-select" onchange="applyModel()" title="Modelos salvos">
-                <option value="">Modelos salvos…</option>
-              </select>
-              <button class="btn ghost" onclick="saveModel()" title="Salvar configuração atual como modelo">
-                <svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/><path d="M6 15v-4h6v4"/></svg>
-                Salvar modelo
-              </button>
-            </div>
           </div>
 
           <div class="lote-editor__body">
@@ -1070,11 +1129,15 @@ button{font-family:inherit;}
                 </div>
                 <div class="fld">
                   <label class="flbl">Posição</label>
-                  <select class="fin" id="ins-pos" style="min-width:150px;cursor:pointer;-webkit-appearance:none;padding-right:28px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23647289' stroke-width='1.5' fill='none'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 10px center">
+                  <select class="fin" id="ins-pos" onchange="onInsPosChange()" style="min-width:150px;cursor:pointer;-webkit-appearance:none;padding-right:28px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23647289' stroke-width='1.5' fill='none'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 10px center">
                     <option value="start">No início do programa</option>
                     <option value="end">No final do programa</option>
                     <option value="after">Após um código</option>
                   </select>
+                </div>
+                <div class="fld" id="fld-ins-anchor" style="display:none">
+                  <label class="flbl">Após qual código?</label>
+                  <div class="cc" data-codes="all" style="min-width:140px"><div class="cc-field"><input class="cc-inp" id="ins-anchor" placeholder="ex: G54" autocomplete="off"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
                 </div>
               </div>
 
@@ -1106,6 +1169,15 @@ button{font-family:inherit;}
                 </div>
               </div>
 
+            </div>
+            <div class="model-wrap" id="model-wrap">
+              <select class="model-select" id="model-select" onchange="applyModel()" title="Modelos salvos">
+                <option value="">Modelos salvos…</option>
+              </select>
+              <button class="btn ghost" onclick="saveModel()" title="Salvar configuração atual como modelo">
+                <svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/><path d="M6 15v-4h6v4"/></svg>
+                Salvar modelo
+              </button>
             </div>
             <div class="lote-editor__action">
               <div class="tooltip-wrap">
@@ -1139,7 +1211,7 @@ button{font-family:inherit;}
             <div class="work-card">
               <!-- Toolbar: adicionar programas (substitui o FAB flutuante) -->
               <div class="work-toolbar">
-                <span class="work-toolbar__label"><span class="mono" id="wt-count">0</span> programas na área de trabalho</span>
+                <span class="work-toolbar__label">Área de trabalho</span>
                 <button class="btn ghost" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
                   <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V13a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10h4"/></svg>
                   Adicionar programas
@@ -1212,6 +1284,7 @@ button{font-family:inherit;}
             <div class="snippanel" id="snippanel">
               <div class="sp-head"><span class="sp-title" id="spTitle">Código G</span><button class="tb-ic" id="spClose" onclick="openPanelShell2D(false)" title="Fechar paleta" style="width:30px;height:30px">✕</button></div>
               <div class="sp-search"><input id="spSearch" type="text" placeholder="Buscar em todas as famílias…" oninput="renderPanel()"></div>
+              <button class="snip-addbtn" id="snipAddBtn" type="button" onclick="addSnippetStub()">+ Adicionar snippet</button>
               <div class="sp-list" id="spList"></div>
             </div>
           </section>
@@ -1267,6 +1340,8 @@ button{font-family:inherit;}
   <!-- ===== RESUMO BAR (rodapé) ===== -->
   <footer class="resumo-bar" id="resumo-bar">
     <div class="resumo-stats">
+      <div class="resumo-stat resumo-stat--count"><span class="num" id="wt-count">0</span> programas na área</div>
+      <span class="resumo-sep">·</span>
       <div class="resumo-stat"><span class="num" id="s-progs">0</span> programas com edição</div>
       <span class="resumo-sep">·</span>
       <div class="resumo-stat"><span class="num" id="s-edits">0</span> alterações planejadas</div>
@@ -1291,10 +1366,10 @@ button{font-family:inherit;}
 
 <!-- Trilho de abas recolhidas (borda direita) -->
 <div class="drawer-rail" id="drawer-rail">
-  <button class="drawer-tab" id="tab-edit" onclick="openEditorTab()" title="Editor de G-code">
+  <button class="drawer-tab" id="tab-edit" onclick="openEditorTab()" title="Editor de G-code" aria-label="Editor de G-code">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg>
     <span class="dt-lbl">Editor</span></button>
-  <button class="drawer-tab" id="tab-imp" onclick="openImporter()" title="Importar programas de uma pasta">
+  <button class="drawer-tab" id="tab-imp" onclick="openImporter()" title="Adicionar programas" aria-label="Adicionar programas">
     <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
     <span class="dt-lbl">Adicionar pasta</span></button>
 </div>
@@ -1317,9 +1392,9 @@ button{font-family:inherit;}
     <div class="edit-list" id="edit-list"></div>
     <div class="edit-main">
     <div class="findbar">
-      <input class="find-inp" id="find-q" placeholder="Buscar código…" oninput="doFind()">
+      <div class="cc" data-codes="all" style="flex:1"><div class="cc-field"><input class="cc-inp find-inp" id="find-q" placeholder="Buscar código…" autocomplete="off" oninput="doFind()"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
       <span class="find-sep">→</span>
-      <input class="find-inp" id="rep-q" placeholder="Substituir por…">
+      <div class="cc" data-codes="all" style="flex:1"><div class="cc-field"><input class="cc-inp find-inp" id="rep-q" placeholder="Substituir por…" autocomplete="off"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
       <span class="find-count" id="find-ct">—</span>
       <button class="btn iconly sm" style="flex:none" onclick="doReplace()" title="Substituir ocorrências"><svg viewBox="0 0 18 18"><path d="M4 7a5 5 0 019-3M14 4v3h-3"/><path d="M14 11a5 5 0 01-9 3M4 14v-3h3"/></svg></button>
     </div>
@@ -1400,6 +1475,67 @@ button{font-family:inherit;}
     <div class="modal-actions">
       <button class="btn ghost" onclick="closeSaveModel()">Cancelar</button>
       <button class="btn cta md" onclick="confirmSaveModel()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adicionar maquina modal -->
+<div class="modal-overlay" id="modal-addmachine">
+  <div class="modal-box">
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg></div>
+    <div class="modal-title">Adicionar máquina</div>
+    <div class="modal-sub">Digite o nome da nova máquina CNC.</div>
+    <input class="modal-input" id="addmachine-name" placeholder="Ex: Torno Nardini II" autocomplete="off"
+      onkeydown="if(event.key==='Enter')confirmAddMachine();if(event.key==='Escape')closeAddMachine();">
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeAddMachine()">Cancelar</button>
+      <button class="btn cta md" onclick="confirmAddMachine()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adicionar/Editar snippet modal -->
+<div class="modal-overlay" id="modal-snippet">
+  <div class="modal-box" style="max-width:400px">
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+    <div class="modal-title" id="snippet-modal-title">Adicionar snippet</div>
+    <div class="modal-form" style="display:flex;flex-direction:column;gap:12px;width:100%;margin-top:10px;text-align:left">
+      <div class="fld">
+        <label class="flbl" style="color:var(--tx-2)">Código / Snippet G-code</label>
+        <textarea class="modal-input" id="snippet-code" placeholder="ex: G54 ou M08" style="margin:0;width:100%;height:60px;font-family:var(--mono);resize:vertical" autocomplete="off"></textarea>
+      </div>
+      <div class="fld">
+        <label class="flbl" style="color:var(--tx-2)">Descrição / Rótulo</label>
+        <input class="modal-input" id="snippet-desc" placeholder="ex: Offset peça 1" style="margin:0;width:100%" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label class="flbl" style="color:var(--tx-2)">Família</label>
+        <select class="fin" id="snippet-family" style="width:100%;cursor:pointer;-webkit-appearance:none;padding-right:28px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23647289' stroke-width='1.5' fill='none'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 10px center;background-color:var(--bg);border:1px solid var(--border);color:var(--tx-1)">
+          <option value="g">Código G</option>
+          <option value="m">Código M</option>
+          <option value="cf">Ciclos fixos</option>
+          <option value="cab">Cabeçalho</option>
+          <option value="sr">Sub-rotinas</option>
+          <option value="meus">Meus snippets</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="btn ghost" onclick="closeSnippetModal()">Cancelar</button>
+      <button class="btn cta md" onclick="confirmSaveSnippet()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmar exclusão de snippet modal -->
+<div class="modal-overlay" id="modal-delete-snippet">
+  <div class="modal-box">
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+    <div class="modal-title">Excluir snippet</div>
+    <div class="modal-sub">Tem certeza que deseja excluir o snippet <b id="delete-snippet-title"></b> da biblioteca da máquina ativa?</div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeDeleteSnippet()">Cancelar</button>
+      <button class="btn cta md" id="btn-confirm-delete-snippet" onclick="confirmDeleteSnippet()">Excluir</button>
     </div>
   </div>
 </div>
@@ -1509,6 +1645,31 @@ window.FlowNC.render = function render(state){
   files = (state.programs||[]).map(p=>normalizeProgram(p,state));
   if(state.verify)renderVerify(state.verify);
   if(state.screen)goScreen(state.screen);
+
+  // Chaveamento dinâmico de máquina no seletor do topo
+  if (state.machines && state.activeMachineId) {
+    const active = state.machines.find(m => m.id === state.activeMachineId);
+    if (active) {
+      const activeEl = document.getElementById('machine-active');
+      if (activeEl) activeEl.textContent = active.name;
+    }
+    const menu = document.querySelector('#machine-select .machine-select__menu');
+    if (menu) {
+      let html = '';
+      state.machines.forEach(m => {
+        const isSel = m.id === state.activeMachineId;
+        html += `<button class="machine-select__opt${isSel ? ' sel' : ''}" type="button" role="option" aria-selected="${isSel ? 'true' : 'false'}" onclick="pickMachineReal('${m.id}')">${m.name}${isSel ? ' <span class="ck"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>' : ''}</button>`;
+      });
+      html += `<button class="machine-select__opt machine-select__add" type="button" onclick="addMachineReal(event)">+ Adicionar máquina</button>`;
+      menu.innerHTML = html;
+    }
+  }
+
+  // Atualiza CODE_LIB e SNIPS a partir do library do estado
+  if (state.library) {
+    updateLibraryFromState(state.library);
+  }
+
   refreshEmpty();
   renderFiles();
   updateStats();
@@ -1567,12 +1728,46 @@ window.FlowNC.connectBridge = function connectBridge(){
 function toggleNav(){
   navCollapsed=!navCollapsed;
   document.getElementById('app').classList.toggle('nav-col',navCollapsed);
+  const tgl=document.getElementById('sbnav-toggle');
+  if(tgl){
+    tgl.classList.toggle('is-collapsed',navCollapsed);
+    const lbl=tgl.querySelector('.sbnav-toggle-composite__lbl');
+    if(lbl)lbl.textContent=navCollapsed?'Expandir menu':'Recolher menu';
+    tgl.setAttribute('aria-label',navCollapsed?'Expandir menu':'Recolher menu');
+  }
   const activeBtn = document.querySelector('.sbnav__item.active');
   if (activeBtn) {
     moveNavTo(activeBtn);
     requestAnimationFrame(() => moveNavTo(activeBtn));
   }
 }
+// ===== Seletor de Máquina (stub visual — sem troca real de perfil) =====
+function toggleMachineSelect(ev){
+  ev.stopPropagation();
+  const el=document.getElementById('machine-select');
+  const open=el.classList.toggle('open');
+  el.querySelector('.machine-select__btn').setAttribute('aria-expanded',open);
+}
+function pickMachine(btn,name){
+  const el=document.getElementById('machine-select');
+  el.querySelectorAll('.machine-select__opt').forEach(o=>{
+    o.classList.remove('sel');o.setAttribute('aria-selected','false');
+    const ck=o.querySelector('.ck');if(ck)ck.remove();
+  });
+  if(!btn.classList.contains('machine-select__add')){
+    btn.classList.add('sel');btn.setAttribute('aria-selected','true');
+    if(!btn.querySelector('.ck')){
+      const ck=document.createElement('span');ck.className='ck';
+      ck.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+      btn.appendChild(ck);
+    }
+    document.getElementById('machine-active').textContent=name;
+  }
+  el.classList.remove('open');
+  el.querySelector('.machine-select__btn').setAttribute('aria-expanded','false');
+}
+function addMachineStub(ev){ev.stopPropagation();toast('Adicionar máquina — disponível em breve');document.getElementById('machine-select').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#machine-select')){const m=document.getElementById('machine-select');if(m){m.classList.remove('open');const b=m.querySelector('.machine-select__btn');if(b)b.setAttribute('aria-expanded','false');}}});
 function toggleSub(btn,id){
   const open=btn.getAttribute('aria-expanded')==='true';
   btn.setAttribute('aria-expanded',!open);
@@ -1665,8 +1860,10 @@ function renderComboList(cc){
 function pickCombo(e,code){
   e.preventDefault();
   const cc=e.target.closest('.cc');
-  cc.querySelector('.cc-inp').value=code;
+  const inp=cc.querySelector('.cc-inp');
+  inp.value=code;
   cc.classList.remove('open');
+  if(inp.id==='find-q' && typeof doFind==='function') doFind();
 }
 
 // ===== MODELOS SALVOS =====
@@ -1866,7 +2063,7 @@ function renderFiles(){
         <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
-        <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+        <div class="act"><button class="btn-rowedit lbl" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg><span class="lbltx">Editar</span></button><button class="btn-rowdel lbl" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg><span class="lbltx">Excluir</span></button></div>
       </div>`;
     if(f.expanded!==null&&f.chips[f.expanded]){
       const c=f.chips[f.expanded];
@@ -1928,7 +2125,16 @@ function rowEdit(fi, event){
 // ===== ADD EDIT =====
 function _editPayload(){
   if(activeTab==='sub'){const from=val('sub-from'),to=val('sub-to');if(!from||!to){toast('Preencha "De" e "Para"');return null;}return {type:'sub',from,to};}
-  if(activeTab==='ins'){const block=val('ins-block'),pos=document.getElementById('ins-pos').value;if(!block){toast('Preencha o bloco');return null;}return {type:'ins',block,pos};}
+  if(activeTab==='ins'){
+    const block=val('ins-block'),pos=document.getElementById('ins-pos').value;
+    if(!block){toast('Preencha o bloco');return null;}
+    if(pos==='after'){
+      const anchor=val('ins-anchor');
+      if(!anchor){toast('Preencha o código âncora');return null;}
+      return {type:'ins',block,pos,anchor};
+    }
+    return {type:'ins',block,pos};
+  }
   if(activeTab==='ren'){const prefix=val('ren-prefix'),num=parseInt(document.getElementById('ren-num').value)||1;if(!prefix){toast('Preencha o prefixo');return null;}const bad=_nomeInvalido(prefix);if(bad){toast(bad);return null;}return {type:'ren',prefix,num};}
   if(activeTab==='rem'){const code=val('rem-code');if(!code){toast('Preencha o código');return null;}return {type:'rem',code};}
   return null;
@@ -2591,7 +2797,25 @@ function renderRail() {
       r.appendChild(s);
     }
   });
+  // Engrenagem (rodapé): alterna o modo "gerenciar paleta" (.managing) — stubs visuais.
+  const gear = document.createElement('button');
+  const managing = document.getElementById('snippanel').classList.contains('managing');
+  gear.className = 'tr-item tr-gear' + (managing ? ' gear-on' : '');
+  gear.textContent = '⚙';
+  gear.title = 'Gerenciar paleta de snippets';
+  gear.setAttribute('aria-label', 'Gerenciar paleta de snippets');
+  gear.setAttribute('aria-pressed', managing ? 'true' : 'false');
+  gear.addEventListener('click', toggleManaging);
+  r.appendChild(gear);
 }
+function toggleManaging() {
+  const p = document.getElementById('snippanel');
+  const on = p.classList.toggle('managing');
+  if (on && !panelOpen) openPanelShell2D(true);
+  renderRail();
+  toast(on ? 'Modo gerenciar paleta ativado' : 'Gerenciar paleta encerrado');
+}
+function addSnippetStub() { openSnippetModal(); }
 function openFam(k) {
   if (k === 'search') {
     curFam = 'g';
@@ -2674,11 +2898,41 @@ function addSnip(it, tag) {
   d.className = 'snip' + (isCopied ? ' copied' : '');
   d.tabIndex = 0;
   d.title = it[1];
-  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${isCopied ? '<span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span>' : (tag ? `<span class="tag">${tag}</span>` : '')}</div><div class="d">${esc(it[1])}</div><div class="p">${hlNC(prev)}</div>`;
-  d.addEventListener('click', () => copyCode(it[0], it[2]));
+  d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${isCopied ? '<span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span>' : (tag ? `<span class="tag">${tag}</span>` : '')}<span class="snip-mng"></span></div><div class="d">${esc(it[1])}</div><div class="p">${hlNC(prev)}</div>`;
+  
+  const mngSpan = d.querySelector('.snip-mng');
+  if (mngSpan) {
+    const editBtn = document.createElement('button');
+    editBtn.className = 'smbtn edit';
+    editBtn.type = 'button';
+    editBtn.title = 'Editar';
+    editBtn.setAttribute('aria-label', 'Editar snippet');
+    editBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg>`;
+    editBtn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      editSnipReal(ev, it[0], it[2], curFam);
+    });
+    
+    const delBtn = document.createElement('button');
+    delBtn.className = 'smbtn del';
+    delBtn.type = 'button';
+    delBtn.title = 'Excluir';
+    delBtn.setAttribute('aria-label', 'Excluir snippet');
+    delBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M3 5h12M7 5V3h4v2M6 5l1 10h4l1-10"/></svg>`;
+    delBtn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      delSnipReal(ev, it[0], it[2]);
+    });
+    
+    mngSpan.appendChild(editBtn);
+    mngSpan.appendChild(delBtn);
+  }
+
+  d.addEventListener('click', () => { if (document.getElementById('snippanel').classList.contains('managing')) return; copyCode(it[0], it[2]); });
   d.addEventListener('keydown', ev => {
     if (ev.key === 'Enter' || ev.key === ' ') {
       ev.preventDefault();
+      if (document.getElementById('snippanel').classList.contains('managing')) return;
       copyCode(it[0], it[2]);
     }
   });
@@ -2763,6 +3017,220 @@ document.addEventListener('keydown',e=>{
     }
   }
 });
+
+// ===== FUNÇÕES DE PERFIS DE MÁQUINA E CRUD DE SNIPPETS REAIS =====
+function pickMachineReal(id) {
+  const b = _bridge();
+  if (b && b.selectMachine) {
+    b.selectMachine(id, s => {
+      const r = JSON.parse(s);
+      if (r && r.ok === false) {
+        toast(r.error || 'Erro ao selecionar máquina');
+      } else {
+        window.FlowNC.render(r);
+        toast(`Máquina alterada`);
+      }
+    });
+  }
+}
+
+function addMachineReal(e) {
+  e.stopPropagation();
+  openAddMachineModal();
+}
+
+function openAddMachineModal() {
+  const m = document.getElementById('modal-addmachine');
+  if (m) {
+    m.classList.add('on');
+    const inp = document.getElementById('addmachine-name');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+  }
+}
+
+function closeAddMachine() {
+  const m = document.getElementById('modal-addmachine');
+  if (m) m.classList.remove('on');
+}
+
+function confirmAddMachine() {
+  const inp = document.getElementById('addmachine-name');
+  if (!inp) return;
+  const name = inp.value.trim();
+  if (!name) return toast('Digite o nome da máquina');
+  const b = _bridge();
+  if (b && b.createMachine) {
+    b.createMachine(name, s => {
+      const r = JSON.parse(s);
+      if (r && r.ok === false) {
+        toast(r.error || 'Erro ao criar máquina');
+      } else {
+        window.FlowNC.render(r);
+        closeAddMachine();
+        toast(`Máquina "${name}" adicionada e selecionada`);
+      }
+    });
+  }
+}
+
+function onInsPosChange() {
+  const pos = document.getElementById('ins-pos').value;
+  const fld = document.getElementById('fld-ins-anchor');
+  if (fld) {
+    fld.style.display = (pos === 'after') ? '' : 'none';
+  }
+}
+
+function updateLibraryFromState(library) {
+  if (!library) return;
+  CODE_LIB.all = [];
+  CODE_LIB.block = [];
+  SNIPS.g = [];
+  SNIPS.m = [];
+  SNIPS.cf = [];
+  SNIPS.cab = [];
+  SNIPS.sr = [];
+  SNIPS.meus = [];
+
+  library.forEach(entry => {
+    const code = entry.find;
+    const desc = entry.label || '';
+    const replaceVal = entry.replace || '';
+    const tags = entry.tags || [];
+
+    const snipItem = [code, desc, code];
+    let addedToFam = false;
+
+    tags.forEach(t => {
+      const tl = t.toLowerCase();
+      if (tl === 'g') { SNIPS.g.push(snipItem); addedToFam = true; }
+      else if (tl === 'm') { SNIPS.m.push(snipItem); addedToFam = true; }
+      else if (tl === 'cf' || tl === 'ciclo' || tl === 'ciclos') { SNIPS.cf.push(snipItem); addedToFam = true; }
+      else if (tl === 'cab' || tl === 'cabeçalho' || tl === 'cabeçalhos') { SNIPS.cab.push(snipItem); addedToFam = true; }
+      else if (tl === 'sr' || tl === 'sub-rotina' || tl === 'sub-rotinas') { SNIPS.sr.push(snipItem); addedToFam = true; }
+      else if (tl === 'meus' || tl === 'star' || tl === 'favorito') { SNIPS.meus.push(snipItem); addedToFam = true; }
+    });
+
+    if (!addedToFam) {
+      SNIPS.meus.push(snipItem);
+    }
+
+    const isBlock = code.includes('\n') || tags.some(t => ['block', 'cab', 'cabeçalho', 'cf', 'ciclo', 'sr', 'sub-rotina'].includes(t.toLowerCase()));
+    if (isBlock) {
+      CODE_LIB.block.push({ c: code, d: desc });
+    } else {
+      CODE_LIB.all.push({ c: code, d: desc });
+    }
+  });
+
+  for (const k in SNIPS) {
+    SNIPS[k].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true, sensitivity: 'base' }));
+  }
+
+  // Se o painel de snippets estiver aberto, re-renderiza o painel
+  if (typeof panelOpen !== 'undefined' && panelOpen && typeof renderPanel === 'function') {
+    renderPanel();
+  }
+}
+
+let snippetToEdit = null;
+function openSnippetModal(editItem = null) {
+  snippetToEdit = editItem;
+  const titleEl = document.getElementById('snippet-modal-title');
+  const codeInp = document.getElementById('snippet-code');
+  const descInp = document.getElementById('snippet-desc');
+  const tagSel = document.getElementById('snippet-family');
+
+  if (editItem) {
+    titleEl.textContent = 'Editar snippet';
+    codeInp.value = editItem.code;
+    descInp.value = editItem.desc;
+    tagSel.value = editItem.family;
+  } else {
+    titleEl.textContent = 'Adicionar snippet';
+    codeInp.value = '';
+    descInp.value = '';
+    tagSel.value = curFam === 'search' ? 'g' : curFam;
+  }
+  document.getElementById('modal-snippet').classList.add('on');
+  codeInp.focus();
+}
+
+function closeSnippetModal() {
+  document.getElementById('modal-snippet').classList.remove('on');
+  snippetToEdit = null;
+}
+
+function confirmSaveSnippet() {
+  const code = document.getElementById('snippet-code').value.trim();
+  const desc = document.getElementById('snippet-desc').value.trim();
+  const family = document.getElementById('snippet-family').value;
+
+  if (!code) return toast('Preencha o código/snippet');
+  if (!desc) return toast('Preencha a descrição');
+
+  const b = _bridge();
+  if (b && b.saveSnippet) {
+    const payload = {
+      code: code,
+      desc: desc,
+      family: family,
+      originalCode: snippetToEdit ? snippetToEdit.code : null
+    };
+    b.saveSnippet(JSON.stringify(payload), s => {
+      const r = JSON.parse(s);
+      if (r && r.ok === false) {
+        toast(r.error || 'Erro ao salvar snippet');
+      } else {
+        window.FlowNC.render(r);
+        closeSnippetModal();
+        toast(snippetToEdit ? 'Snippet atualizado' : 'Snippet adicionado');
+      }
+    });
+  }
+}
+
+function editSnipReal(ev, title, code, family) {
+  ev.stopPropagation();
+  openSnippetModal({ code: code, desc: title, family: family });
+}
+
+function delSnipReal(ev, title, code) {
+  ev.stopPropagation();
+  openDeleteSnippetModal(title, code);
+}
+
+let snippetToDelete = null;
+function openDeleteSnippetModal(title, code) {
+  snippetToDelete = { title, code };
+  document.getElementById('delete-snippet-title').textContent = `${title} (${code})`;
+  document.getElementById('modal-delete-snippet').classList.add('on');
+}
+
+function closeDeleteSnippet() {
+  document.getElementById('modal-delete-snippet').classList.remove('on');
+  snippetToDelete = null;
+}
+
+function confirmDeleteSnippet() {
+  if (!snippetToDelete) return;
+  const b = _bridge();
+  if (b && b.deleteSnippet) {
+    b.deleteSnippet(snippetToDelete.code, snippetToDelete.title, s => {
+      const r = JSON.parse(s);
+      if (r && r.ok === false) {
+        toast(r.error || 'Erro ao excluir snippet');
+      } else {
+        window.FlowNC.render(r);
+        closeDeleteSnippet();
+        toast('Snippet excluído da máquina ativa');
+      }
+    });
+  }
+}
 
 // ===== INIT =====
 setupCombos();

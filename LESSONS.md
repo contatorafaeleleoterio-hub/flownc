@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-06-29 (loop em ambiente Cowork) — plano fora das pastas + exec de python/git bloqueado
+- **Plano do loop vivia fora das pastas acessíveis.** O prompt apontava para `C:\Users\USUARIO\.claude\plans\liste-todos-os-itens-rustling-kahn.md`, que NÃO está na pasta do projeto conectada — o Read não alcança. Solução: copiar para dentro do repo (`docs/_canonico/PLANO-REFAT-VISUAL.md`) via PowerShell-Tool (que alcança ambos os caminhos) e ler de lá. Regra: arquivos de instrução de loop devem morar DENTRO do repo, senão a próxima sessão trava na largada.
+- **`python.exe` e `git.exe` não retornam saída pela PowerShell-Tool desta sessão.** Mesmo com o binário existindo (venv 3.13.1) e exit 0 em operações de arquivo, qualquer subprocesso de console (python --version, git log, até redirecionado p/ arquivo) volta vazio — captura de stdout de child process falha nesse ambiente. Impacto: Fase 3 (pytest/mypy/ruff/abrir app) e `git restore`/commit indisponíveis pela tool. Mitigação: backups físicos `.bak.ciclo-N-tentativa-M` como rede de segurança; QA e commit rodados manualmente pelo Mestre. Edições de arquivo (Read/Edit/Write das Fases 0–2) funcionam normais.
+
 ## 2026-06-29 — Plano executável precisa validar caminhos reais do workflow
 - **OpenSpec não usa `openspec/proposals/` neste repo.** Antes de declarar uma etapa OpenSpec em plano executável, conferir a estrutura real do projeto. O padrão aqui é `openspec/changes/<change-id>/proposal.md`, `design.md`, `tasks.md` e specs dentro da própria change. Um caminho inventado deixa o agente seguinte sem saber onde criar a proposta.
 - **Plano visual só vira executável quando os critérios são mensuráveis.** Trocar termos como "perfeitamente" por checks concretos: sem erro de console, sem overflow em larguras definidas, estados hover/focus/open visíveis, classes do contrato existentes no DS e validação visual automatizada quando houver baseline.

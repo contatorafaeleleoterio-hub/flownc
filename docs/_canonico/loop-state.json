@@ -1,32 +1,43 @@
 {
   "ciclo_atual": 1,
-  "fase_atual": 0,
-  "ultimo_estado": "nao_iniciado",
+  "fase_atual": 3,
+  "ultimo_estado": "fase_2_concluida",
   "fases": {
-    "fase_0": { "status": "pendente", "tentativas": 0 },
+    "fase_0": { "status": "aprovado", "tentativas": 1 },
     "fase_1": {
-      "status": "pendente",
-      "tentativas": 0,
+      "status": "aprovado",
+      "tentativas": 1,
       "itens": {
-        "item_1":  { "status": "pendente", "tentativas": 0 },
-        "item_2":  { "status": "pendente", "tentativas": 0 },
-        "item_3":  { "status": "pendente", "tentativas": 0 },
-        "item_4":  { "status": "pendente", "tentativas": 0 },
-        "item_5":  { "status": "pendente", "tentativas": 0 },
-        "item_6":  { "status": "pendente", "tentativas": 0 },
-        "item_7":  { "status": "pendente", "tentativas": 0 },
-        "item_8":  { "status": "pendente", "tentativas": 0 },
-        "item_9":  { "status": "pendente", "tentativas": 0 },
-        "item_10": { "status": "pendente", "tentativas": 0 },
-        "item_11": { "status": "pendente", "tentativas": 0 },
-        "item_12": { "status": "pendente", "tentativas": 0 },
-        "item_13": { "status": "pendente", "tentativas": 0 }
+        "item_1":  { "status": "aprovado", "tentativas": 1 },
+        "item_2":  { "status": "aprovado", "tentativas": 1 },
+        "item_3":  { "status": "aprovado", "tentativas": 1 },
+        "item_4":  { "status": "aprovado", "tentativas": 1 },
+        "item_5":  { "status": "aprovado", "tentativas": 1 },
+        "item_6":  { "status": "aprovado", "tentativas": 1 },
+        "item_7":  { "status": "aprovado", "tentativas": 1 },
+        "item_8":  { "status": "aprovado", "tentativas": 1 },
+        "item_9":  { "status": "aprovado", "tentativas": 1 },
+        "item_10": { "status": "aprovado", "tentativas": 1 },
+        "item_11": { "status": "aprovado", "tentativas": 1 },
+        "item_12": { "status": "aprovado", "tentativas": 1 },
+        "item_13": { "status": "aprovado", "tentativas": 1 }
       }
     },
-    "fase_2": { "status": "pendente", "tentativas": 0 },
+    "fase_2": { "status": "aprovado", "tentativas": 1 },
     "fase_3": { "status": "pendente", "tentativas": 0 }
   },
-  "historico": [],
+  "historico": [
+    "[C:1][F:0][I:fase] OK | feito: pre-condicoes: backups .bak.ciclo-1-tentativa-1 criados (01/03/04), plano copiado p/ docs/_canonico/PLANO-REFAT-VISUAL.md, gap DS mapeado | pendente: editar DS (C1-C9) | erro: null",
+    "[C:1][F:0][I:fase] PAUSA | feito: analise concluida, nada editado nos canonicos | pendente: retomar Fase 0 edicoes (C1-C9) com 'continuar' | erro: exec python/git bloqueado p/ Fase 3",
+    "[C:1][F:3][I:baseline] OK | feito: blocker exec RESOLVIDO via Bash tool (python 3.13.1, git ok); baseline-qa.txt capturada (pytest 215 pass, ruff clean, 33 mypy pre-existentes em tools/tests) | pendente: Fase 1 | erro: null",
+    "[C:1][F:0][I:fase] OK | feito: DS v2.4.0 - CSS C1-C8 + secao demo + grid C7 em 03; changelog+catalogo 4.8 em 04; HTML 20/20 sections, classes presentes | pendente: Fase 1 itens 1-13 | erro: null",
+    "[C:1][F:1][I:itens-1-13] OK | feito: contrato visual atualizado para os 13 itens e validado pelo agente anterior (pytest 215, ruff/mypy sem mudanca Python, visual_check/probe sem console errors) | pendente: Fase 2 OpenSpec | erro: null",
+    "[C:1][F:2][I:openspec] OK | feito: openspec/changes/seletor-maquina-backend com proposal, design, tasks e specs delta | pendente: Fase 3 QA/validacao formal quando openspec CLI estiver acessivel | erro: openspec CLI indisponivel no PATH desta sessao"
+  ],
   "erros_conhecidos": [],
-  "decisoes_tomadas": []
+  "decisoes_tomadas": [
+    "backups fisicos .bak.ciclo-1-tentativa-1 usados como rede de seguranca",
+    "exec python/git via ferramenta Bash (Git Bash) funciona; PowerShell-Tool que falhava na captura de console. QA Fase 3 viavel.",
+    "mypy baseline = 33 erros pre-existentes em flownc/tools e flownc/tests (fora de escopo, nao corrigir)"
+  ]
 }

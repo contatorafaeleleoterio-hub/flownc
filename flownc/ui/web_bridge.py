@@ -46,6 +46,20 @@ def _is_cnc_file(path: Path) -> bool:
 
 def initial_web_state() -> dict[str, Any]:
     """Estado minimo versionado que a Web UI entende."""
+    from core.machine_store import list_machines, get_active_machine_id, ensure_machine_store_initialized
+    from core.library_store import load_library
+    import app_paths
+
+    ensure_machine_store_initialized()
+    machines = list_machines()
+    active_id = get_active_machine_id()
+    library = load_library(app_paths.library_path())
+    
+    lib_data = [
+        {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
+        for e in library
+    ]
+
     return {
         "version": 1,
         "screen": "lote",
@@ -60,6 +74,9 @@ def initial_web_state() -> dict[str, Any]:
             "warnings": 0,
         },
         "modal": None,
+        "machines": machines,
+        "activeMachineId": active_id,
+        "library": lib_data,
     }
 
 
@@ -106,6 +123,8 @@ class FlowNCBridge(QObject):
 
     def __init__(self, state: dict[str, Any] | None = None) -> None:
         super().__init__()
+        from core.machine_store import ensure_machine_store_initialized
+        ensure_machine_store_initialized()
         self._state = state or initial_web_state()
         # Caminhos reais por id (id == basename), fonte de verdade dos arquivos.
         self._paths: dict[str, Path] = {}
@@ -220,6 +239,140 @@ class FlowNCBridge(QObject):
         self._recompute_summary()
         return self.getState()
 
+    # ----- contexto de maquina e snippets -----
+    @Slot(result=str)
+    def listMachines(self) -> str:
+        from core.machine_store import list_machines
+        return json.dumps(list_machines(), ensure_ascii=False)
+
+    @Slot(str, result=str)
+    def selectMachine(self, machine_id: str) -> str:
+        # Se houver programas na area de trabalho ou edicoes pendentes, recusa!
+        if self._state.get("programs") or self._edits:
+            return self._err("Limpe as edições e programas pendentes antes de alternar o perfil de máquina.")
+
+        from core.machine_store import set_active_machine_id, get_active_machine_id, list_machines
+        from core.library_store import load_library
+        import app_paths
+
+        try:
+            set_active_machine_id(machine_id)
+        except Exception as exc:
+            return self._err(str(exc))
+
+        # Atualiza a maquina ativa e a biblioteca correspondente no estado
+        self._state["activeMachineId"] = get_active_machine_id()
+        self._state["machines"] = list_machines()
+
+        library = load_library(app_paths.library_path())
+        self._state["library"] = [
+            {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
+            for e in library
+        ]
+
+        self.stateChanged.emit(self.getState())
+        return self.getState()
+
+    @Slot(str, result=str)
+    def createMachine(self, name: str) -> str:
+        # Recusa se houver programas ou edicoes pendentes
+        if self._state.get("programs") or self._edits:
+            return self._err("Limpe as edições e programas pendentes antes de criar uma nova máquina.")
+
+        from core.machine_store import create_machine, get_active_machine_id, list_machines
+        from core.library_store import load_library
+        import app_paths
+
+        try:
+            create_machine(name)
+        except Exception as exc:
+            return self._err(str(exc))
+
+        # Atualiza a maquina ativa e a biblioteca correspondente no estado
+        self._state["activeMachineId"] = get_active_machine_id()
+        self._state["machines"] = list_machines()
+
+        library = load_library(app_paths.library_path())
+        self._state["library"] = [
+            {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
+            for e in library
+        ]
+
+        self.stateChanged.emit(self.getState())
+        return self.getState()
+
+    @Slot(str, result=str)
+    def saveSnippet(self, payload_json: str) -> str:
+        try:
+            payload = json.loads(payload_json)
+        except (TypeError, ValueError):
+            return self._err("Payload de snippet invalido")
+
+        code = str(payload.get("code", "")).strip()
+        desc = str(payload.get("desc", "")).strip()
+        family = str(payload.get("family", "g")).strip()
+        original_code = payload.get("originalCode")
+
+        if not code or not desc:
+            return self._err("Preencha o código e a descrição")
+
+        from core.library_store import load_library, save_library, CodeEntry
+        import app_paths
+
+        try:
+            lib_path = app_paths.library_path()
+            entries = load_library(lib_path)
+
+            # Se for edicao
+            if original_code:
+                # Remove o antigo
+                entries = [e for e in entries if e.find != original_code]
+
+            # Remove se ja existia um com o mesmo find
+            entries = [e for e in entries if e.find != code]
+
+            # Adiciona o novo
+            tag = family.upper()
+            entries.append(CodeEntry(find=code, replace="", label=desc, tags=[tag]))
+
+            save_library(lib_path, entries)
+
+            # Recarrega a biblioteca no estado
+            library = load_library(lib_path)
+            self._state["library"] = [
+                {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
+                for e in library
+            ]
+            self.stateChanged.emit(self.getState())
+            return self.getState()
+        except Exception as exc:
+            return self._err(f"Erro ao salvar snippet: {exc}")
+
+    @Slot(str, str, result=str)
+    def deleteSnippet(self, code: str, label: str) -> str:
+        from core.library_store import load_library, save_library
+        import app_paths
+
+        try:
+            lib_path = app_paths.library_path()
+            entries = load_library(lib_path)
+
+            # Filtra removendo o item que casa com code
+            entries = [e for e in entries if e.find != code]
+
+            save_library(lib_path, entries)
+
+            # Recarrega a biblioteca no estado
+            library = load_library(lib_path)
+            self._state["library"] = [
+                {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
+                for e in library
+            ]
+            self.stateChanged.emit(self.getState())
+            return self.getState()
+        except Exception as exc:
+            return self._err(f"Erro ao deletar snippet: {exc}")
+
     # ----- edicoes do lote -----
     @Slot(str, result=str)
     def createEdit(self, payload_json: str) -> str:
@@ -286,6 +439,11 @@ class FlowNCBridge(QObject):
             if not bloco:
                 raise ValueError("Preencha o bloco a inserir")
             pos = p.get("pos") or "start"
+            if pos == "after":
+                ancora = (p.get("anchor") or "").strip()
+                if not ancora:
+                    raise ValueError("Preencha o código âncora para a inserção")
+                return Edicao(tipo="ins", texto=bloco, modo="code", codigo=ancora, programas=paths)
             return Edicao(tipo="ins", texto=bloco, modo="line", linha=0 if pos == "start" else 10**9, programas=paths)
         if tipo == "ren":
             prefix = (p.get("prefix") or "").strip()
@@ -519,7 +677,8 @@ class FlowNCBridge(QObject):
                         "editId": eid,
                         "type": "ins",
                         "block": ed.texto,
-                        "pos": "start" if ed.linha == 0 else "end",
+                        "pos": "after" if ed.modo == "code" else ("start" if ed.linha == 0 else "end"),
+                        "anchor": ed.codigo if ed.modo == "code" else "",
                         "conflict": n == 0,
                     })
                 elif ed.tipo == "rename":
@@ -545,7 +704,8 @@ class FlowNCBridge(QObject):
         if ed.tipo == "swap":
             return f"Remover {ed.origem}" if not ed.destino else f"{ed.origem}→{ed.destino}"
         if ed.tipo == "ins":
-            return f"Inserir {ed.texto}"
+            pos_label = f"após {ed.codigo}" if ed.modo == "code" else ("no início" if ed.linha == 0 else "no final")
+            return f"Inserir {ed.texto} {pos_label}"
         if ed.tipo == "rename":
             return f"Renomear {ed.novo_nome}"
         return ed.tipo

@@ -1,0 +1,138 @@
+# DESIGN SYSTEM — FlowNC
+
+**Versão: 2.3.0** · Criado: 2026-06-19 · Atualizado: 2026-06-28
+> **2.3.0 (2026-06-28):** Padronização de botões do painel contra o DS. Duas variantes aditivas para fechar lacunas do contrato `01`: **CTA porte 44px** `.cta.md` (ação principal de cartão/modal — laranja sem contorno interno; reserva o 56px `.cta` só para o **Executar** terminal) e **fantasma compacto** `.ghost.xs` (28px, fechar/dispensar inline). Mapeamento contrato→DS consolidado: `.btn-add`/`.btn-confirm`/`.btn-cta`→`.cta.md`, `.btn-exec`→`.cta`, `.btn-sm`/`.btn-addprog`/`.btn-ghost-sm`/`.btn-close`/`.btn-cancel`/`.btn-verif`→`.ghost`, `.btn-edit`/`.btn-del`→`.btn-rowedit`/`.btn-rowdel`, `.fbtn`→`.iconly.sm`, `.tb-ic`→`.iconly`, `.btn-save`→`.ed-save`, `.close-detail`→`.ghost.xs`. DS = fonte da verdade; o painel passa a usar exclusivamente estas classes.
+>
+> **2.2.0 (2026-06-28):** Componentes de **ação/ergonomia** do Editor 2D: **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir, usado na barra-guia ao copiar um código), **botão Salvar** `.ed-save` com estado `.dirty` (aceso/laranja quando há edição), **item de snippet** estado `.copied` (clique copia, não insere), campo *salvar código* `.sp-add`, **indicador de menu deslizante** `#navInd`, e **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo). Contrato `01` **espelha** essas classes (DS = fonte da verdade).
+>
+> **2.1.0 (2026-06-28):** Inclusão oficial dos 6 componentes do Editor 2D (Fase 2): painel deslizante `.editwrap`, barra-guia instrutiva `.guidebar`, tira de ícones de ferramenta `.toolrail`, painel de snippets deslizante `.snippanel`, itens de snippet `.snip`, realce de token `.tok.hit` com cursor inteligente `.ins-caret`, e colapsabilidade de chips para `.chipdot` na visualização estreitada.
+>
+> **1.2.2 (2026-06-23):** Caminhos de fontes locais `@font-face` foram corrigidos para o diretório físico (`../../flownc/assets/fonts/`); estilos legados de marcas textuais em CSS foram eliminados para priorizar o uso estrito do ativo oficial da marca; a acessibilidade visual foi estendida com pseudo-classes `:focus-visible` nativas de teclado em botões, abas, select, spin e linkbtn; correção no layout responsivo da tabela Explorer ocultando a coluna Modificado (`.dt`) abaixo de 1080px; eliminação de estilos inline nos chips e botões compactos substituídos por novas classes (`.rmchip` semânticos e `.btn.iconly.sm`); e acréscimo de tags semânticas ARIA no modal.
+>
+> **1.2.1 (2026-06-20):** demos legadas da área App foram alinhadas ao padrão aprovado de ícones funcionais **nomeados e monocromáticos**; o shell de navegação/contexto deixou de usar glifos antigos, a ação auxiliar do combo virou botão semântico (`.linkbtn`), a área de proteção da marca passou a usar classe específica (`.brand-clearspace`) e o `scrollTo` foi normalizado para `behavior: auto`.
+>
+> Documento derivado do contrato `docs/_canonico/03-DESIGN-SYSTEM.html`. Em caso de divergência, o HTML vence.
+
+---
+
+## 1. Princípio central
+- **Laranja = única cor de ação.**
+- **Azul/slate = estrutura, foco e apoio.**
+- Tudo nasce de token existente; não há medida “no olho”.
+- O contrato agora prioriza **componentes visualmente estáveis** e prováveis no redesign, não detalhes presos à dinâmica atual do app.
+- Estados críticos precisam ser lidos por **forma + texto/ícone**, não só por cor.
+
+---
+
+## 2. Tokens e fundações
+
+### Cor
+- Marca fixa: `--brand-blue`, `--brand-blue-lt`, `--brand-orange`, `--brand-orange-lt`, `--brand-bg-dark`.
+- Texto sobre cor: `--on-accent`, `--on-sec`, `--on-err`.
+- Semânticos por tema: sucesso, atenção, erro e info com tríades próprias.
+- `--scrim` existe por tema e agora é demonstrado dentro do modal.
+
+### Espaçamento
+- Escala oficial: `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64`.
+
+### Raio
+- `2 · 4 · 8 · 14 · pill`.
+
+### Elevação
+- `0` plano.
+- `1` cartão flutuante (`--shadow`).
+- `2` modal/menu (`--shadow-2`).
+
+### Movimento
+- `--t-fast .12s` · `--t .18s` · `--t-slow .3s`.
+
+### Alturas
+- CTA `56px`.
+- Botão padrão `44px`.
+- Fantasma compacto `34px`.
+- Campo padrão `40px`.
+
+### Regra de proporção
+- Campo padrão = **190px** de largura.
+- Conteúdo pode ter tamanho próprio; moldura/painel tende a ocupar largura cheia.
+- Repetir medidas existentes é regra; inventar novo número é exceção.
+
+---
+
+## 3. Componentes-base mantidos
+- Botões: CTA, secundário, fantasma, destrutivo, desabilitado, foco, perigo leve, ícone, toggle, split, CTA de 2 linhas. **FAB descontinuado** — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").
+- Campos: formulário, busca, número, combo pesquisável.
+- Seleção: radio, checkbox, chip removível.
+- Navegação: rail simples, gaveta retrátil, top bar, abas sublinhadas, menu de contexto.
+- Estados rápidos: badge, pill, progresso, toast.
+- Marca e área comercial permanecem válidas sem mudança estrutural.
+
+---
+
+## 4. Novos blocos estáveis do contrato
+
+### 4.1 Listas e cartões
+- **Tabela Explorer** — grid de **5 colunas** do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+chips inline · modificado · tamanho · ação). Os **chips de ação vivem inline no nome** (sem coluna "Alterações" separada).
+- Responsivo: abaixo de **1280px** esconde Tamanho; abaixo de **1080px** esconde Modificado também.
+- Estados de linha explicitados: padrão, hover, selecionado e foco.
+- **Cartão genérico** com quatro estados estáveis: normal, editando, atenção/órfão e perigo.
+- **Cartão de resumo/registro** com índice, conteúdo read-only, escopo e barra de ações.
+
+### 4.2 Feedback e estados de tela
+- **Toast** em quatro variantes: sucesso, atenção, erro e info.
+- **Banner inline** para avisos persistentes com CTA(s).
+- **Modal/dialog shell** com cabeçalho, corpo, rodapé e scrim no contexto real.
+- **Estado vazio** com ícone, título, apoio e CTA.
+- **Drop zone** com repouso, arrasto e soltando.
+- **Tooltip** curto e multilinha.
+
+### 4.3 Editor e utilitários
+- **Faixa lateral de arquivos** com hover, ativo, foco e dirty.
+- **Editor monoespaçado** com gutter.
+- **Realce de ocorrência** em dois níveis: ocorrência comum e atual.
+- **Separador** de 1px como utilitário explícito.
+- **Estados nomeados do Editor de Lote** (contrato do refinado): `await-import` (fila vazia → corpo a `opacity:.5; pointer-events:none` + dica âmbar `.ds-editor-hint`); `.ds-blocker-banner` (colisão de Renomear — sinaliza sem descartar a linha).
+- **Ações e ergonomia do Editor 2D:** **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir — primário ~34px, na barra-guia); **botão Salvar** `.ed-save` (estado `.dirty` = aceso/laranja quando há edição não salva); **item de snippet** estado `.copied` (clique = copiar, aplica só após escolher local + confirmar); campo *salvar código* `.sp-add` (Meus snippets); **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo) p/ a lista como navegador; **indicador de menu deslizante** `#navInd`. **Regra:** laranja só em ação; seleção/ativo = azul/slate; estado por forma+texto.
+
+### 4.5 Tokens de layout do painel
+- `--h-top: 54px`, `--h-bottom: 72px`, `--maxw: 1240px`, `--gutter: max(20px, calc((100% - 1240px)/2))`.
+- Sidebar: `--sidebar-w: 232px` / `--sidebar-w-collapsed: 60px`; painel direito `--sidepanel-w: clamp(560px, 50vw, 980px)` (máx 94vw).
+- Escala de espaçamento **autoritativa** = 4·8·12·16·24·32·40·48·64. `sp-2/6/10/14/20` são **apelidos remapeados** ao vizinho válido, não novos passos.
+- Breakpoints do contrato: **1500 · 1280 · 1080**. Colapso do menu: `width .3s cubic-bezier(.4,0,.2,1)`.
+- Chip **Substituir** usa texto `--accent-ac (#A8430A)` sobre `--accent-bg` (contraste). Botão **Executar** = CTA terminal 56px com contorno interno de ação. **Tema claro = tema do contrato**; escuro é camada aditiva.
+
+### 4.4 Ícones e acessibilidade visual
+- **Sistema mínimo de ícones** com nomes estáveis para o redesign: flowmark, lote/grid, editor, códigos/tag, histórico/clock, pasta, caret, aviso, duplicar, excluir e fechar.
+- As demos antigas do App também passam a usar siglas funcionais nomeadas em mono (`GO`, `SR`, `CL`, `PV`, `NX`, `CF`, `SV`, `FC`, etc.) no lugar de glifos soltos.
+- Os blocos adicionados nesta rodada já exibem **foco visível** consistente com anel azul.
+- Componentes de erro/atenção/info/sucesso novos sempre carregam rótulo e/ou ícone junto do tom cromático.
+
+### 4.6 Componentes do Editor 2D (Fase 2)
+- **Editor Deslizante (`.editwrap`)** — painel que entra deslizando por `transform: none` e `opacity: 1` quando `.editing` está ativa no contêiner pai.
+- **Barra-guia (`.guidebar`)** — rodapé fixo sob o editor que fornece instruções contextuais curtas com verbo no início e atalhos na direita (ícone, mensagem e botão de histórico expansível).
+- **Tira de Ícones (`.toolrail`)** — barra lateral estreita para ferramentas rápidas do editor (busca e famílias de snippets). Ativo recebe `--brand-blue` estrutural.
+- **Painel de Snippets (`.snippanel` / `.snip`)** — gaveta lateral interna do editor contendo busca global e cartões de snippets (G, M, Ciclos, Cabeçalhos e Sub-rotinas).
+- **Token Highlight (`.tok.hit`) e Caret (`.ins-caret`)** — marcações do cursor inteligente: fundo laranja suave com borda `--accent-bd` no token ativo (modo substituir) e cursor vertical piscante azul no espaço vazio (modo inserir).
+- **Ficha-Letra Colapsada (`.chipdot`)** — versão compacta e minimalista dos chips de edições no explorer estreitado, colapsando o rótulo para apenas uma letra semântica correspondente (S, I, R, X) com fundo e bordas de sua cor original.
+
+### 4.7 Ações de linha e trilho lateral (responsividade/padronização)
+- **Par Editar/Excluir (`.btn-rowedit` / `.btn-rowdel`)** — dupla canônica de ações por linha de programa: dois botões 32px só-ícone, borda neutra, raio `md`. Hover azul (info) em Editar, âmbar (warn) em Excluir. Usar sempre juntos, nessa ordem, ao fim da linha. No contrato correspondem a `.btn-edit`/`.btn-del`.
+- **Aba de trilho lateral (`.railtab`)** — aba do trilho fixo das gavetas com **rótulo sempre horizontal** (ícone em cima, texto embaixo) — nunca vertical. Variante `.railtab.iconly` (só-ícone, rótulo no `title`/`aria-label`) para espaço crítico. Ativa = realce azul (info). **Regra:** esconder a aba cuja ação não existe no estado atual (ex.: "Editor" quando não há programas na área de trabalho — resta só "Adicionar pasta"). No contrato corresponde a `.drawer-tab`/`.dt-lbl`.
+- **Controle segmentado responsivo (`.seg`/`.segb`)** — as 4 opções de edição em lote (Substituir/Inserir/Renomear/Remover) nunca somem: a barra (`.zone-hd`) quebra linha e o segmentado ocupa a largura cheia em telas médias; em mobile (≤640px) vira grade 2×2 com todos os itens visíveis.
+- **Primária 44px (`.cta.md`)** — variante laranja de 44px **sem** contorno interno, para a ação principal de um cartão ou modal (ex.: "Adicionar edição aos arquivos", "Confirmar e executar", "Salvar modelo"). O CTA 56px (`.cta`) fica reservado só para o **Executar** terminal que grava na pasta. No contrato correspondem a `.btn-add`/`.btn-confirm`/`.btn-cta`.
+- **Fantasma compacto (`.ghost.xs`)** — botão-fantasma de 28px para fechar/dispensar inline em espaço denso (ex.: "Fechar" do detalhe de chip expandido). No contrato corresponde a `.close-detail`.
+
+---
+
+## 5. Regras de uso
+- Se o componente for estrutural e provavelmente sobreviver ao redesign, ele merece catálogo.
+- Se o componente depender de uma interação específica que ainda pode mudar, ele não entra como contrato ainda.
+- Novas demos devem nascer com estados visíveis e nomes claros.
+- O HTML continua sendo o contrato; `MAPA-ELEMENTOS.md` descreve a ordem e os estados reais.
+
+---
+
+## 6. Fora do escopo por enquanto
+- Componentes muito presos ao fluxo atual do compositor.
+- Padrões visuais ainda não consolidados na proposta nova.
+- Detalhes operacionais de comportamento que não alterem o contrato visual.

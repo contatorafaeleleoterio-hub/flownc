@@ -1,0 +1,24 @@
+=== BASELINE QA Mon Jun 29 05:44:08     2026 ===
+### pytest ###
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+.......................................................................  [100%]
+215 passed in 14.90s
+### mypy ###
+flownc\tools\gera_brand.py:170: error: "float" object is not iterable  [misc]
+flownc\tools\gera_brand.py:228: error: Value of type "float | tuple[int, int]" is not indexable  [index]
+flownc\tests\qa_agent_test.py:28: error: Item "TextIO" of "TextIO | Any" has no attribute "reconfigure"  [union-attr]
+flownc\tests\qa_agent_test.py:29: error: Item "TextIO" of "TextIO | Any" has no attribute "reconfigure"  [union-attr]
+flownc\tests\qa_agent_test.py:64: error: Need type annotation for "box" (hint: "box: dict[<type>, <type>] = ...")  [var-annotated]
+flownc\tests\qa_agent_test.py:65: error: "__setitem__" of "dict" does not return a value (it only ever returns None)  [func-returns-value]
+flownc\tests\qa_agent_test.py:65: error: "quit" of "QEventLoop" does not return a value (it only ever returns None)  [func-returns-value]
+flownc\tests\qa_agent_test.py:77: error: Need type annotation for "box" (hint: "box: dict[<type>, <type>] = ...")  [var-annotated]
+flownc\tests\qa_agent_test.py:79: error: "__setitem__" of "dict" does not return a value (it only ever returns None)  [func-returns-value]
+flownc\tests\qa_agent_test.py:79: error: "quit" of "QEventLoop" does not return a value (it only ever returns None)  [func-returns-value]
+flownc\tests\qa_agent_test.py:170: error: Cannot assign to a type  [misc]
+flownc\tests\qa_agent_test.py:170: note: Error code "misc" not covered by "type: ignore[assignment]" comment
+flownc\tests\qa_agent_test.py:434: error: Item "None" of "QCoreApplication | None" has no attribute "quit"  [union-attr]
+flownc\tests\test_ui_smoke.py:1081: error: Need type annotation for "sinal_recebido" (hint: "sinal_recebido: list[<type>] = ...")  [var-annotated]
+Found 33 errors in 7 files (checked 73 source files)
+### ruff ###
+All checks passed!
