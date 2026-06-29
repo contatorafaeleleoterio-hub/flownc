@@ -1098,8 +1098,17 @@ button{font-family:inherit;}
               <button class="twtab" onclick="switchTab('ren')" id="t-ren" role="tab">Renomear</button>
               <button class="twtab" onclick="switchTab('rem')" id="t-rem" role="tab">Remover</button>
             </div>
-            <div class="zone-spacer"></div>
             <span class="editor-hint"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg> Importe programas para começar</span>
+            <div class="zone-spacer"></div>
+            <div class="model-wrap" id="model-wrap">
+              <select class="model-select" id="model-select" onchange="applyModel()" title="Modelos salvos">
+                <option value="">Modelos salvos…</option>
+              </select>
+              <button class="btn ghost" onclick="saveModel()" title="Salvar configuração atual como modelo">
+                <svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/><path d="M6 15v-4h6v4"/></svg>
+                Salvar modelo
+              </button>
+            </div>
           </div>
 
           <div class="lote-editor__body">
@@ -1166,15 +1175,6 @@ button{font-family:inherit;}
                 </div>
               </div>
 
-            </div>
-            <div class="model-wrap" id="model-wrap">
-              <select class="model-select" id="model-select" onchange="applyModel()" title="Modelos salvos">
-                <option value="">Modelos salvos…</option>
-              </select>
-              <button class="btn ghost" onclick="saveModel()" title="Salvar configuração atual como modelo">
-                <svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/><path d="M6 15v-4h6v4"/></svg>
-                Salvar modelo
-              </button>
             </div>
             <div class="lote-editor__action">
               <div class="tooltip-wrap">
