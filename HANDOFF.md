@@ -1,16 +1,20 @@
 # Handoff — FlowNC — 29/06/2026
 
-Status: **Planejamento** — plano de correções da tela "Edições em Lote" + seletor de máquina criado e aprovado. Nada implementado ainda (sessão foi só planejar).
+Status: **Planejamento / encerramento** — o plano externo foi revisado após correção por outro agente, mas ainda **não está pronto para executar**.
 
 Feito nesta sessão:
-- Levantadas **13 correções de UI** da tela Edições em Lote (a partir de 4 imagens anotadas do Mestre) + mapeadas no contrato `01` (classes/linhas).
-- Definida feature **Seletor de Máquina = perfil isolado por máquina** (biblioteca/modelos/preferências 100% separados — espelha myCNC). Base já existe: `core/preset_store.py` (`Preset`).
-- **Auditoria do Design System** (`03`+`04`): 6 componentes a criar (C1–C6), 1 a alterar (C7), 2 a documentar (C8–C9).
-- Definido **processo obrigatório**: Fase 0 DS → Fase 1 contrato → Fase 2 backend → Fase 3 avaliação UI/UX (skill `claude-design-auditor-skill`).
-- Descoberto: **biblioteca editável é regressão do port HTML** (motor `library_store.py` intacto) — restaurar via item 12.
+- Reaberto e validado o plano `C:\Users\USUARIO\.claude\plans\liste-todos-os-itens-rustling-kahn.md`.
+- Confirmado que o plano está 85-90% pronto: separa visual de backend e inclui revisão/refinamento do Design System.
+- Identificadas 6 lacunas finais antes da execução: caminho OpenSpec, escopo de `web_bridge.py`, `visual_check.py`, fallback via git, critérios mensuráveis e revisão DS ↔ contrato.
 
-Onde parou: plano completo aprovado, salvo em `C:\Users\USUARIO\.claude\plans\liste-todos-os-itens-rustling-kahn.md`. Lista de correções **ainda aberta** (Mestre tinha mais).
-Próximo passo: começar a **Fase 0 (Design System)** — criar C1–C6, alterar C7, documentar C8–C9 no `03`/`04`. NÃO tocar o contrato antes.
-Blockers: nenhum. Confirmar com o Mestre se a lista de correções está fechada antes de iniciar.
-Arquivos tocados: `HANDOFF.md`, `docs/_canonico/02-CONTEXTO-FLOWNC.md` (§13 + §17.2). Nenhum arquivo de produção alterado.
-Retomar com: "continuar"
+Onde parou:
+- Nenhuma implementação visual foi feita.
+- Não iniciar a Fase 0 ainda.
+
+Próximo passo:
+- Corrigir o plano externo com as 6 lacunas acima.
+- Validar que ficou executável por qualquer agente.
+- Só então iniciar a Fase 0: revisão/refinamento do Design System (`03`/`04`).
+
+Blockers: nenhum técnico; falta apenas corrigir o plano.
+Retomar com: "continuar".
