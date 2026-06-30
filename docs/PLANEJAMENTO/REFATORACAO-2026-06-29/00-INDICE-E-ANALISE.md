@@ -43,12 +43,12 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 | 1 | **Performance** (baseline → correções baratas: listener delegado + cache Python + leitura preguiçosa → CodeMirror 6 condicional → lista virtualizada → medir) | Técnico/UI | `ITEM-01-performance.md` | pendente (plano revisado) |
 | 2 | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | `ITEM-02-bug-selecao.md` | pendente (plano revisado) |
 | 3 | **Reset automático após executar** (zera edições + indicadores) | Comportamento | `ITEM-03-reset-pos-execucao.md` | pendente (plano revisado) |
-| 4 | **Botão "Limpar edições"** (reset manual completo) | UI+Comportamento | `ITEM-04-limpar-edicoes.md` | pendente |
-| 5 | **Coluna "Editado"** (indicador ✓ discreto por programa) | UI | `ITEM-05-coluna-editado.md` | pendente |
-| 6 | **Acesso rápido a modelos salvos** (popover) + botão salvar acende | UI/UX | `ITEM-06-modelos-salvos.md` | pendente |
-| 7 | **Config inicial** — 5 máquinas MAQ-01..05 + semear biblioteca de snippets | Dados/Backend | `ITEM-07-config-inicial.md` | pendente |
-| 8 | **Seletor de comando** (Fanuc/Siemens/...) real, ligado à biblioteca/regras por máquina | Backend+UI | `ITEM-08-seletor-comando.md` | pendente |
-| 9 | **Menu do usuário** — remover "Rafael", estado neutro (pré-login) | UI | `ITEM-09-menu-usuario.md` | pendente |
+| 4 | **Botão "Limpar edições"** (reset manual completo) | UI+Comportamento | `ITEM-04-limpar-edicoes.md` | pendente (plano revisado) |
+| 5 | **Coluna "Editado"** (indicador ✓ discreto por programa) | UI | `ITEM-05-coluna-editado.md` | pendente (plano revisado) |
+| 6 | **Acesso rápido a modelos salvos** (popover) + botão salvar acende | UI/UX | `ITEM-06-modelos-salvos.md` | pendente (plano revisado) |
+| 7 | **Config inicial** — 5 máquinas MAQ-01..05 + semear biblioteca de snippets | Dados/Backend | `ITEM-07-config-inicial.md` | pendente (plano revisado) |
+| 8 | **Seletor de comando** (Fanuc/Siemens/...) real, ligado à biblioteca/regras por máquina | Backend+UI | `ITEM-08-seletor-comando.md` | pendente (plano revisado) |
+| 9 | **Menu do usuário** — remover "Rafael", estado neutro (pré-login) | UI | `ITEM-09-menu-usuario.md` | pendente (plano revisado) |
 
 **Ordem recomendada:** começar pelo **1 (performance)** e **2 (bug de seleção)** — são a base e o conserto que melhora todo o resto. Depois 3→4→5 (estado/indicadores andam juntos), 6 (UX modelos), 7→8 (dados e comando, 8 depende de 7), 9 (rápido, independente).
 

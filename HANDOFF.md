@@ -1,17 +1,23 @@
 # Handoff — FlowNC — 30/06/2026
 
-Status: **Refactor do painel — ITEM-01, 02 e 03 refinados.** Nada de código do app alterado.
+Status: **Refactor do painel — TODOS os 9 itens (01–09) refinados pelo protocolo.** Nenhum código do app alterado (só planejamento).
 
 Feito (esta sessão):
-- **ITEM-03 (reset automático após executar) revisado pelo protocolo e reescrito completo** (`docs/PLANEJAMENTO/REFATORACAO-2026-06-29/ITEM-03-reset-pos-execucao.md`): validado no código que os indicadores são **derivados** — basta zerar `self._edits`/`_edit_seq` e chamar `_rebuild_derived()` (web_bridge.py:647). Decisões fechadas: mantém programas (zera só edições/indicadores) e reset só no sucesso pleno (`not erros`). Adicionado passo esquecido: reconciliar `p["id"]/name` após renomear (`_aplicar_renomeacoes:615` atualiza `_paths` mas não o card). Função `_reset_edits()` será reusada pelo ITEM-04. Auditoria 4 lentes embutida + teste/critério mensurável.
-- **Índice `00-INDICE-E-ANALISE.md`**: linha do item 3 → "pendente (plano revisado)".
+- **ITENS 04–09 revisados pelo protocolo e reescritos completos** (`docs/PLANEJAMENTO/REFATORACAO-2026-06-29/`):
+  - **04 (Limpar edições):** só casca de UI sobre `_reset_edits()` do ITEM-03; botão `.ghost` no footer `resumo-bar`, disabled espelhando `#btn-exec`. Sem backend novo.
+  - **05 (Editado):** vira marca discreta ✓ derivada de `f.chips` no `nm-line` (NÃO coluna de grid — custosa/redundante); some sozinha no reset. Coluna física = passo condicional.
+  - **06 (Modelos salvos):** acesso rápido pertence ao compositor (troca `<select>` por marcador+popover), não às setas; "acende" reusa o botão "Salvar modelo" + validação por aba. Exposto: **modelos não persistem hoje** (só a biblioteca de códigos) → persistência por máquina = passo backend condicional.
+  - **07 (Config inicial):** biblioteca já semeada (89 entradas) + herança por máquina já funciona; trabalho = só o seed de install nova (`machine_store.py` 224-230) → MAQ-01..05 herdando a semente + fallbacks "torno-nardini"→"maq-01" + `command:"fanuc"`. Installs existentes intactos pelo guard de idempotência.
+  - **08 (Seletor de comando):** faseado. Fase 1 = seletor real persistindo `command` no perfil (slot `setMachineCommand` espelhando `selectMachine`), Fanuc ligado, demais "Em breve". Fase 2 (gated) = motor de regras por dialeto + unificar `CODE_LIB` (constante JS) com a biblioteca por máquina.
+  - **09 (Menu usuário):** trocar só `sbnav__foot` (1098-1104) por estado neutro "Convidado" + silhueta; **preservar copyright** `© Rafael Eleotério` (1105/1529) — titular ≠ usuário logado.
+- **Índice `00-INDICE-E-ANALISE.md`:** linhas dos itens 4–9 → "pendente (plano revisado)".
 
-Onde parou: planejamento/refino; nenhum item de execução de código iniciado.
+Onde parou: planejamento concluído — os 9 itens com plano completo, auditoria 4-lentes embutida e critério mensurável. Nenhuma execução de código iniciada.
 
-Próximo passo: rodar o protocolo nos itens 04+ (se o Mestre pedir), ou executar ITEM-01 Passo 1 (medir baseline). ITEM-04 reusa `_reset_edits()` do ITEM-03.
+Próximo passo: iniciar execução. Sugestão de ordem por dependência: ITEM-07 (semente) → 08 (comando) precisa do campo `command`; ITEM-03 → 04 (reuso `_reset_edits()`); 05 independente; 01 Passo 1 = medir baseline de perf.
 
 Blockers: nenhum.
 
-Arquivos-chave: `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`, `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/ITEM-03-reset-pos-execucao.md`, `ITEM-04-limpar-edicoes.md`, `00-INDICE-E-ANALISE.md`.
+Arquivos-chave: `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`, `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/ITEM-0{1..9}-*.md`, `00-INDICE-E-ANALISE.md`.
 
-Retomar com: "revisar o plano do item 4".
+Retomar com: "continuar".
