@@ -35,35 +35,69 @@ def detect_eol(text: str) -> str:
     return "\n"
 
 
+_read_cache: dict[Path, tuple[str, EncodingInfo, float]] = {}
+
+
+def invalidate_file_cache(path: Path) -> None:
+    """Invalida explicitamente o cache de um arquivo (usado pos-escrita)."""
+    p = Path(path).resolve()
+    _read_cache.pop(p, None)
+
+
 def read_file(path: Path) -> tuple[str, EncodingInfo]:
-    """Le e decodifica preservando metadados (PRD secao 9.1)."""
-    raw = path.read_bytes()
+    """Le e decodifica preservando metadados (PRD secao 9.1) com cache de mtime."""
+    p = Path(path).resolve()
+    try:
+        mtime = p.stat().st_mtime
+    except Exception:
+        mtime = 0.0
+
+    if p in _read_cache:
+        cached_text, cached_info, cached_mtime = _read_cache[p]
+        if cached_mtime == mtime and mtime != 0.0:
+            return cached_text, cached_info
+
+    # Caso nao esteja no cache ou mtime mudou, faz a leitura real
+    raw = p.read_bytes()
     if not raw:
-        return "", EncodingInfo("utf-8", False, "\n", "alta")
+        res = "", EncodingInfo("utf-8", False, "\n", "alta")
+        _read_cache[p] = (res[0], res[1], mtime)
+        return res
 
     if raw.startswith(_BOM_UTF8):
         text = raw[len(_BOM_UTF8):].decode("utf-8")
-        return text, EncodingInfo("utf-8-sig", True, detect_eol(text), "alta")
+        res = text, EncodingInfo("utf-8-sig", True, detect_eol(text), "alta")
+        _read_cache[p] = (res[0], res[1], mtime)
+        return res
     if raw.startswith(_BOM_UTF16_LE):
         text = raw[len(_BOM_UTF16_LE):].decode("utf-16-le")
-        return text, EncodingInfo("utf-16-le", True, detect_eol(text), "alta")
+        res = text, EncodingInfo("utf-16-le", True, detect_eol(text), "alta")
+        _read_cache[p] = (res[0], res[1], mtime)
+        return res
     if raw.startswith(_BOM_UTF16_BE):
         text = raw[len(_BOM_UTF16_BE):].decode("utf-16-be")
-        return text, EncodingInfo("utf-16-be", True, detect_eol(text), "alta")
+        res = text, EncodingInfo("utf-16-be", True, detect_eol(text), "alta")
+        _read_cache[p] = (res[0], res[1], mtime)
+        return res
 
     # Sem BOM: bytes nulos indicam binario ou utf-16 sem BOM (rejeitado).
     if b"\x00" in raw:
-        raise BinaryFileError(f"{path.name}: arquivo nao textual (bytes nulos)")
+        raise BinaryFileError(f"{p.name}: arquivo nao textual (bytes nulos)")
 
     for encoding, confidence in (("utf-8", "alta"), ("cp1252", "media")):
         try:
             text = raw.decode(encoding)
-            return text, EncodingInfo(encoding, False, detect_eol(text), confidence)
+            res = text, EncodingInfo(encoding, False, detect_eol(text), confidence)
+            _read_cache[p] = (res[0], res[1], mtime)
+            return res
         except UnicodeDecodeError:
             continue
+
     # latin-1 nunca falha (PRD secao 9.1, passo 4).
     text = raw.decode("latin-1")
-    return text, EncodingInfo("latin-1", False, detect_eol(text), "baixa")
+    res = text, EncodingInfo("latin-1", False, detect_eol(text), "baixa")
+    _read_cache[p] = (res[0], res[1], mtime)
+    return res
 
 
 def encode_text(text: str, info: EncodingInfo) -> bytes:
@@ -86,6 +120,7 @@ def _write_bytes_atomic(out_path: Path, data: bytes) -> None:
             fh.flush()
             os.fsync(fh.fileno())
         os.replace(tmp, out_path)
+        invalidate_file_cache(out_path)
     except Exception:
         if tmp.exists():
             tmp.unlink(missing_ok=True)

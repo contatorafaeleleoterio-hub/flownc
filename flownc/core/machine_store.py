@@ -11,8 +11,16 @@ import shutil
 import unicodedata
 from pathlib import Path
 
+DEFAULT_MACHINES: list[dict[str, str]] = [
+    {"id": "maq-01", "name": "MAQ-01", "command": "fanuc"},
+    {"id": "maq-02", "name": "MAQ-02", "command": "fanuc"},
+    {"id": "maq-03", "name": "MAQ-03", "command": "fanuc"},
+    {"id": "maq-04", "name": "MAQ-04", "command": "fanuc"},
+    {"id": "maq-05", "name": "MAQ-05", "command": "fanuc"},
+]
+
 # Variavel global em memoria com a maquina ativa corrente
-_active_machine_id: str = "torno-nardini"
+_active_machine_id: str = "maq-01"
 
 log = logging.getLogger(__name__)
 
@@ -65,17 +73,58 @@ def set_active_machine_id(machine_id: str) -> None:
     log.info("maquina ativa alterada para: %s", machine_id)
 
 
+def set_machine_command(machine_id: str, command: str) -> None:
+    """Atualiza o comando (dialeto) de uma maquina e grava no index.json."""
+    machine_id = machine_id.strip()
+    command = command.strip().lower()
+    
+    if not machine_id:
+        raise MachineError("ID de maquina invalido")
+        
+    if command not in ["fanuc", "siemens", "haas", "mazak"]:
+        raise MachineError(f"Comando '{command}' invalido")
+        
+    if command != "fanuc":
+        raise MachineError(f"Comando '{command}' em breve")
+        
+    index_path = _get_index_path()
+    if not index_path.exists():
+        raise MachineError("Indice de maquinas nao inicializado")
+        
+    try:
+        with index_path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as exc:
+        raise MachineError(f"Erro ao ler indice de maquinas: {exc}")
+        
+    # Verifica se maquina existe
+    machines = data.get("machines", [])
+    found = False
+    for m in machines:
+        if m.get("id") == machine_id:
+            m["command"] = command
+            found = True
+            break
+            
+    if not found:
+        raise MachineError(f"Maquina '{machine_id}' nao cadastrada no indice")
+        
+    # Grava de forma atomica
+    _write_index_atomic(index_path, data)
+    log.info("comando da maquina '%s' alterado para: %s", machine_id, command)
+
+
 def list_machines() -> list[dict[str, str]]:
     """Lista as maquinas cadastradas no indice."""
     index_path = _get_index_path()
     if not index_path.exists():
-        return [{"id": "torno-nardini", "name": "Torno Nardini"}]
+        return DEFAULT_MACHINES
     try:
         with index_path.open("r", encoding="utf-8") as f:
             data = json.load(f)
         return data.get("machines", [])
     except Exception:
-        return [{"id": "torno-nardini", "name": "Torno Nardini"}]
+        return DEFAULT_MACHINES
 
 
 def make_slug(name: str) -> str:
@@ -141,7 +190,7 @@ def create_machine(name: str) -> str:
         shutil.copy2(src_lib, machine_dir / "library.json")
 
     # Adiciona ao indice
-    machines.append({"id": slug, "name": name})
+    machines.append({"id": slug, "name": name, "command": "fanuc"})
     data["machines"] = machines
     data["active_machine_id"] = slug
 
@@ -158,7 +207,7 @@ def ensure_machine_store_initialized() -> None:
     """Inicializa a estrutura de maquinas e faz a migracao dos legados.
 
     Se `data/maquinas/index.json` nao existir, cria e importa os arquivos da
-    raiz de `data/` para o perfil `torno-nardini`.
+    raiz de `data/` para o perfil `maq-01`.
     """
     global _active_machine_id
     import app_paths
@@ -169,24 +218,30 @@ def ensure_machine_store_initialized() -> None:
         try:
             with index_path.open("r", encoding="utf-8") as f:
                 data = json.load(f)
-            _active_machine_id = data.get("active_machine_id", "torno-nardini")
+            _active_machine_id = data.get("active_machine_id", "maq-01")
             log.info("maquina ativa carregada do indice: %s", _active_machine_id)
         except Exception as exc:
-            log.error("erro ao ler index.json de maquinas: %s (mantendo torno-nardini)", exc)
-            _active_machine_id = "torno-nardini"
+            log.error("erro ao ler index.json de maquinas: %s (mantendo maq-01)", exc)
+            _active_machine_id = "maq-01"
         return
 
     # Se nao existe index.json, precisamos inicializar e migrar os legados de data/
     log.info("inicializando machine store e migrando dados legados...")
     
     maquinas_dir = _get_maquinas_dir()
-    nardini_dir = maquinas_dir / "torno-nardini"
-    nardini_dir.mkdir(parents=True, exist_ok=True)
-    (nardini_dir / "presets").mkdir(parents=True, exist_ok=True)
+    
+    # Criamos as 5 pastas padrao
+    for m in DEFAULT_MACHINES:
+        m_dir = maquinas_dir / m["id"]
+        m_dir.mkdir(parents=True, exist_ok=True)
+        (m_dir / "presets").mkdir(parents=True, exist_ok=True)
+
+    # A primeira maquina (maq-01) recebe os legados (se existirem) ou a semente
+    maq01_dir = maquinas_dir / "maq-01"
 
     # 1. Migra library.json da raiz de data/
     legacy_lib = app_paths.base_dir() / "data" / "library.json"
-    dest_lib = nardini_dir / "library.json"
+    dest_lib = maq01_dir / "library.json"
     if legacy_lib.exists() and legacy_lib.is_file():
         try:
             shutil.copy2(legacy_lib, dest_lib)
@@ -201,7 +256,7 @@ def ensure_machine_store_initialized() -> None:
 
     # 2. Migra settings.json da raiz de data/
     legacy_settings = app_paths.base_dir() / "data" / "settings.json"
-    dest_settings = nardini_dir / "settings.json"
+    dest_settings = maq01_dir / "settings.json"
     if legacy_settings.exists() and legacy_settings.is_file():
         try:
             shutil.copy2(legacy_settings, dest_settings)
@@ -211,7 +266,7 @@ def ensure_machine_store_initialized() -> None:
 
     # 3. Migra presets da raiz de data/presets/
     legacy_presets_dir = app_paths.base_dir() / "data" / "presets"
-    dest_presets_dir = nardini_dir / "presets"
+    dest_presets_dir = maq01_dir / "presets"
     if legacy_presets_dir.exists() and legacy_presets_dir.is_dir():
         for preset_file in legacy_presets_dir.glob("*.json"):
             try:
@@ -220,16 +275,20 @@ def ensure_machine_store_initialized() -> None:
             except Exception as exc:
                 log.error("falha ao migrar preset '%s' legado: %s", preset_file.name, exc)
 
+    # Para as demais maquinas (maq-02..05), copiamos a semente library.json
+    src_lib = app_paths.data_default_dir() / "library.json"
+    if src_lib.exists():
+        for m in DEFAULT_MACHINES[1:]:
+            shutil.copy2(src_lib, maquinas_dir / m["id"] / "library.json")
+
     # Cria index.json
     index_data = {
-        "active_machine_id": "torno-nardini",
-        "machines": [
-            {"id": "torno-nardini", "name": "Torno Nardini"}
-        ]
+        "active_machine_id": "maq-01",
+        "machines": DEFAULT_MACHINES
     }
     _write_index_atomic(index_path, index_data)
-    _active_machine_id = "torno-nardini"
-    log.info("inicializacao do machine store completa com perfil torno-nardini")
+    _active_machine_id = "maq-01"
+    log.info("inicializacao do machine store completa com 5 maquinas padrao")
 
 
 # ---------- Helpers Internos ----------

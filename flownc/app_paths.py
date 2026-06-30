@@ -41,6 +41,11 @@ def library_path() -> Path:
     return base_dir() / "data" / "maquinas" / get_active_machine_id() / "library.json"
 
 
+def models_path() -> Path:
+    from core.machine_store import get_active_machine_id
+    return base_dir() / "data" / "maquinas" / get_active_machine_id() / "models.json"
+
+
 def settings_path() -> Path:
     from core.machine_store import get_active_machine_id
     return base_dir() / "data" / "maquinas" / get_active_machine_id() / "settings.json"

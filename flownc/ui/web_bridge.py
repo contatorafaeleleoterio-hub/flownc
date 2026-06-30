@@ -48,17 +48,25 @@ def initial_web_state() -> dict[str, Any]:
     """Estado minimo versionado que a Web UI entende."""
     from core.machine_store import list_machines, get_active_machine_id, ensure_machine_store_initialized
     from core.library_store import load_library
+    from core.models_store import load_models
     import app_paths
 
     ensure_machine_store_initialized()
     machines = list_machines()
     active_id = get_active_machine_id()
     library = load_library(app_paths.library_path())
+    saved_models = load_models(app_paths.models_path())
     
     lib_data = [
         {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
         for e in library
     ]
+
+    active_command = "fanuc"
+    for m in machines:
+        if m.get("id") == active_id:
+            active_command = m.get("command", "fanuc")
+            break
 
     return {
         "version": 1,
@@ -76,7 +84,9 @@ def initial_web_state() -> dict[str, Any]:
         "modal": None,
         "machines": machines,
         "activeMachineId": active_id,
+        "activeMachineCommand": active_command,
         "library": lib_data,
+        "savedModels": saved_models,
     }
 
 
@@ -220,10 +230,24 @@ class FlowNCBridge(QObject):
         sel = list(self._state.get("selectedProgramIds", []))
         if selected and program_id not in sel:
             sel.append(program_id)
+            self._state["selectedProgramIds"] = sel
+            self._recompute_summary()
         elif not selected and program_id in sel:
             sel.remove(program_id)
-        self._state["selectedProgramIds"] = sel
-        self._recompute_summary()
+            self._state["selectedProgramIds"] = sel
+            
+            # Remove o programa do escopo de todas as edições
+            novo: list[tuple[str, Edicao]] = []
+            for eid, ed in self._edits:
+                if ed.programas:
+                    restante = tuple(p for p in ed.programas if Path(p).name != program_id)
+                    if not restante:
+                        continue  # escopo esvaziou: descarta a edicao
+                    ed = replace(ed, programas=restante)
+                novo.append((eid, ed))
+            self._edits = novo
+            self._rebuild_derived()
+            
         return self.getState()
 
     @Slot(str, result=str)
@@ -253,6 +277,7 @@ class FlowNCBridge(QObject):
 
         from core.machine_store import set_active_machine_id, get_active_machine_id, list_machines
         from core.library_store import load_library
+        from core.models_store import load_models
         import app_paths
 
         try:
@@ -264,11 +289,19 @@ class FlowNCBridge(QObject):
         self._state["activeMachineId"] = get_active_machine_id()
         self._state["machines"] = list_machines()
 
+        active_command = "fanuc"
+        for m in self._state["machines"]:
+            if m.get("id") == self._state["activeMachineId"]:
+                active_command = m.get("command", "fanuc")
+                break
+        self._state["activeMachineCommand"] = active_command
+
         library = load_library(app_paths.library_path())
         self._state["library"] = [
             {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
             for e in library
         ]
+        self._state["savedModels"] = load_models(app_paths.models_path())
 
         self.stateChanged.emit(self.getState())
         return self.getState()
@@ -281,6 +314,7 @@ class FlowNCBridge(QObject):
 
         from core.machine_store import create_machine, get_active_machine_id, list_machines
         from core.library_store import load_library
+        from core.models_store import load_models
         import app_paths
 
         try:
@@ -292,11 +326,51 @@ class FlowNCBridge(QObject):
         self._state["activeMachineId"] = get_active_machine_id()
         self._state["machines"] = list_machines()
 
+        active_command = "fanuc"
+        for m in self._state["machines"]:
+            if m.get("id") == self._state["activeMachineId"]:
+                active_command = m.get("command", "fanuc")
+                break
+        self._state["activeMachineCommand"] = active_command
+
         library = load_library(app_paths.library_path())
         self._state["library"] = [
             {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
             for e in library
         ]
+        self._state["savedModels"] = load_models(app_paths.models_path())
+
+        self.stateChanged.emit(self.getState())
+        return self.getState()
+
+    @Slot(str, result=str)
+    def saveModels(self, models_json: str) -> str:
+        """Salva a lista completa de setups de modelos da máquina ativa."""
+        from core.models_store import save_models
+        import app_paths
+        try:
+            models = json.loads(models_json)
+            save_models(app_paths.models_path(), models)
+            self._state["savedModels"] = models
+            self.stateChanged.emit(self.getState())
+            return self.getState()
+        except Exception as exc:
+            return self._err(f"Erro ao salvar modelos: {exc}")
+
+    @Slot(str, str, result=str)
+    def setMachineCommand(self, machine_id: str, command: str) -> str:
+        from core.machine_store import set_machine_command, list_machines
+        try:
+            set_machine_command(machine_id, command)
+        except Exception as exc:
+            return self._err(str(exc))
+
+        # Atualiza a lista de maquinas no estado
+        self._state["machines"] = list_machines()
+
+        # Se for o comando da maquina ativa, atualiza activeMachineCommand
+        if machine_id == self._state.get("activeMachineId"):
+            self._state["activeMachineCommand"] = command
 
         self.stateChanged.emit(self.getState())
         return self.getState()
@@ -561,6 +635,25 @@ class FlowNCBridge(QObject):
             if real is not None and real.exists():
                 fresh = _program_from_path(real)
                 p["mod"], p["size"] = fresh["mod"], fresh["size"]
+
+        if not erros:
+            self._reset_edits()
+        else:
+            self._rebuild_derived()
+
+        return self.getState()
+
+    def _reset_edits(self) -> None:
+        """Limpa todas as edicoes planejadas e atualiza o estado derivado."""
+        self._edits = []
+        self._edit_seq = 0
+        self._rebuild_derived()
+
+    @Slot(result=str)
+    def clearEdits(self) -> str:
+        """Limpa manualmente todas as edicoes do lote."""
+        self._reset_edits()
+        self.stateChanged.emit(self.getState())
         return self.getState()
 
     @Slot(str, result=str)
@@ -626,15 +719,39 @@ class FlowNCBridge(QObject):
                 erros.append(f"{origem.name}: {res.mensagem}")
             elif res.novo_path is not None and res.novo_path.name != origem.name:
                 renomeados += 1
+                origem_name = origem.name
+                novo_name = res.novo_path.name
                 # mantem o mapa de paths coerente com o novo nome no disco
-                self._paths.pop(origem.name, None)
-                self._paths[res.novo_path.name] = res.novo_path
+                self._paths.pop(origem_name, None)
+                self._paths[novo_name] = res.novo_path
+                
+                # Atualiza o id/name do programa correspondente no estado
+                for p in self._state["programs"]:
+                    if p["id"] == origem_name:
+                        p["id"] = novo_name
+                        p["name"] = novo_name
+                        break
+                        
+                # Atualiza também a lista de selecionados se necessário
+                sel = self._state.get("selectedProgramIds", [])
+                if origem_name in sel:
+                    sel = [novo_name if x == origem_name else x for x in sel]
+                    self._state["selectedProgramIds"] = sel
         return renomeados
 
     def _scan_lote(self) -> Any:
         programas: dict[str, str] = {}
+        edicoes = [e for (_i, e) in self._edits]
+        if not edicoes:
+            return scan_lote([], {})
+
         for p in self._state["programs"]:
-            path = self._paths.get(p["id"])
+            name = p["id"]
+            # Apenas lê e analisa se o programa estiver no escopo de alguma edição planejada
+            if not any(no_escopo(ed, name) for ed in edicoes):
+                continue
+
+            path = self._paths.get(name)
             if path is None:
                 continue
             try:
@@ -642,7 +759,7 @@ class FlowNCBridge(QObject):
             except Exception:  # noqa: BLE001 — programa ilegivel sai da conferencia
                 continue
             programas[path.name] = texto.replace("\r\n", "\n").replace("\r", "\n")
-        return scan_lote([e for (_i, e) in self._edits], programas)
+        return scan_lote(edicoes, programas)
 
     def _rebuild_derived(self) -> None:
         """Reconstroi chips por programa e o espelho de edicoes a partir do scan."""

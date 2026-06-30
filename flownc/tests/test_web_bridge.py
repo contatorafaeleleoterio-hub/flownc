@@ -200,3 +200,184 @@ def test_save_editor_erro(app, tmp_path) -> None:
     res = json.loads(res_str)
     assert res["ok"] is False
     assert "nao encontrado" in res["error"].lower() or "não encontrado" in res["error"].lower()
+
+
+def test_deselect_program_removes_from_edits(app, tmp_path) -> None:
+    import json
+    from pathlib import Path
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    b = tmp_path / "B.nc"
+    b.write_text("M9\nN20 G54\n", encoding="utf-8")
+    
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a, "B.nc": b}
+    bridge._state["programs"] = [_program_from_path(a), _program_from_path(b)]
+    bridge._state["selectedProgramIds"] = ["A.nc", "B.nc"]
+    
+    # Cria uma edição para substituir G54 por G55
+    bridge.createEdit(json.dumps({
+        "type": "sub",
+        "from": "G54",
+        "to": "G55",
+        "targets": ["A.nc", "B.nc"]
+    }))
+    
+    assert len(bridge._edits) == 1
+    assert len(bridge._edits[0][1].programas) == 2
+    
+    # Ambos os programas devem ter o chip de edição
+    prog_a = next(p for p in bridge._state["programs"] if p["id"] == "A.nc")
+    prog_b = next(p for p in bridge._state["programs"] if p["id"] == "B.nc")
+    assert len(prog_a["chips"]) == 1
+    assert len(prog_b["chips"]) == 1
+    
+    # Desmarca A.nc
+    bridge.selectProgram("A.nc", False)
+    
+    # A.nc não deve estar selecionado
+    assert "A.nc" not in bridge._state["selectedProgramIds"]
+    
+    # A.nc deve ter tido seu chip de edição removido
+    prog_a = next(p for p in bridge._state["programs"] if p["id"] == "A.nc")
+    prog_b = next(p for p in bridge._state["programs"] if p["id"] == "B.nc")
+    assert len(prog_a["chips"]) == 0
+    assert len(prog_b["chips"]) == 1
+    
+    # O escopo da edição deve conter apenas B.nc
+    assert len(bridge._edits) == 1
+    assert len(bridge._edits[0][1].programas) == 1
+    assert Path(bridge._edits[0][1].programas[0]).name == "B.nc"
+    
+    # Desmarca B.nc (o último programa da edição)
+    bridge.selectProgram("B.nc", False)
+    
+    # Como o escopo esvaziou, a edição inteira deve ter sido descartada
+    assert len(bridge._edits) == 0
+    
+    # Os chips de B.nc também devem ter sido removidos
+    prog_b = next(p for p in bridge._state["programs"] if p["id"] == "B.nc")
+    assert len(prog_b["chips"]) == 0
+
+
+def test_publish_resets_edits_on_success(app, tmp_path) -> None:
+    import json
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    b = tmp_path / "B.nc"
+    b.write_text("M9\nN20 G54\n", encoding="utf-8")
+    
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a, "B.nc": b}
+    bridge._state["programs"] = [_program_from_path(a), _program_from_path(b)]
+    bridge._state["selectedProgramIds"] = ["A.nc", "B.nc"]
+    
+    # Cria uma edicao de swap
+    bridge.createEdit(json.dumps({
+        "type": "sub",
+        "from": "G54",
+        "to": "G55",
+        "targets": ["A.nc", "B.nc"]
+    }))
+    
+    assert len(bridge._edits) == 1
+    assert len(bridge._state["programs"][0]["chips"]) == 1
+    
+    # Publica
+    res_str = bridge.publish()
+    res = json.loads(res_str)
+    
+    # Valida sucesso
+    assert res["modal"]["kind"] == "resultado"
+    assert res["modal"]["ok"] is True
+    assert res["modal"]["gravados"] == 2
+    assert len(res["modal"]["erros"]) == 0
+    
+    # As edicoes devem ter sido limpas
+    assert bridge._edits == []
+    assert bridge._edit_seq == 0
+    assert res["edits"] == []
+    
+    # Os chips devem ter sido limpos
+    assert len(res["programs"][0]["chips"]) == 0
+    assert len(res["programs"][1]["chips"]) == 0
+    
+    # Os programas importados devem permanecer
+    assert len(res["programs"]) == 2
+    assert {p["id"] for p in res["programs"]} == {"A.nc", "B.nc"}
+    
+    # Os contadores devem ter sido limpos
+    assert res["summary"]["programsWithEdits"] == 0
+    assert res["summary"]["plannedEdits"] == 0
+
+
+def test_publish_rename_reconciles_names(app, tmp_path) -> None:
+    import json
+    a = tmp_path / "O0001.nc"
+    a.write_text("O0001\nM8\n", encoding="utf-8")
+    
+    bridge = FlowNCBridge()
+    bridge._paths = {"O0001.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._state["selectedProgramIds"] = ["O0001.nc"]
+    
+    # Cria edicao de rename
+    bridge.createEdit(json.dumps({
+        "type": "ren",
+        "prefix": "FURO_",
+        "num": 1,
+        "targets": ["O0001.nc"]
+    }))
+    
+    # Publica
+    res_str = bridge.publish()
+    res = json.loads(res_str)
+    
+    # Valida sucesso
+    assert res["modal"]["ok"] is True
+    assert res["modal"]["renomeados"] == 1
+    
+    # O programa no estado deve ter sido atualizado
+    novo_id = "FURO_001.nc"
+    assert res["programs"][0]["id"] == novo_id
+    assert res["programs"][0]["name"] == novo_id
+    
+    # Os caminhos na bridge devem ter sido atualizados
+    assert novo_id in bridge._paths
+    assert "O0001.nc" not in bridge._paths
+    assert bridge._paths[novo_id].exists()
+
+
+def test_clear_edits_manual(app, tmp_path) -> None:
+    import json
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._state["selectedProgramIds"] = ["A.nc"]
+    
+    # Cria edicao
+    bridge.createEdit(json.dumps({
+        "type": "sub",
+        "from": "G54",
+        "to": "G55",
+        "targets": ["A.nc"]
+    }))
+    
+    assert len(bridge._edits) == 1
+    assert len(bridge._state["programs"][0]["chips"]) == 1
+    
+    # Limpa manualmente
+    res_str = bridge.clearEdits()
+    res = json.loads(res_str)
+    
+    # Edicoes e chips limpos
+    assert bridge._edits == []
+    assert res["edits"] == []
+    assert len(res["programs"][0]["chips"]) == 0
+    
+    # Programas mantidos
+    assert len(res["programs"]) == 1
+    assert res["programs"][0]["id"] == "A.nc"

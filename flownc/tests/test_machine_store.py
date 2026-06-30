@@ -10,6 +10,7 @@ from core.machine_store import (
     make_slug,
     get_active_machine_id,
     set_active_machine_id,
+    set_machine_command,
     list_machines,
     create_machine,
     ensure_machine_store_initialized,
@@ -49,13 +50,14 @@ def test_ensure_machine_store_initialized_cria_perfil_padrao():
     with index_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
     
-    assert data["active_machine_id"] == "torno-nardini"
-    assert len(data["machines"]) == 1
-    assert data["machines"][0]["id"] == "torno-nardini"
-    assert data["machines"][0]["name"] == "Torno Nardini"
+    assert data["active_machine_id"] == "maq-01"
+    assert len(data["machines"]) == 5
+    assert data["machines"][0]["id"] == "maq-01"
+    assert data["machines"][0]["name"] == "MAQ-01"
+    assert data["machines"][0]["command"] == "fanuc"
     
     # Verifica biblioteca padrao copiada
-    lib_path = _get_maquinas_dir() / "torno-nardini" / "library.json"
+    lib_path = _get_maquinas_dir() / "maq-01" / "library.json"
     assert lib_path.exists()
     with lib_path.open("r", encoding="utf-8") as f:
         lib_data = json.load(f)
@@ -84,14 +86,14 @@ def test_ensure_machine_store_initialized_migra_legados(monkeypatch):
     
     ensure_machine_store_initialized()
     
-    # Verifica que copiou para a pasta torno-nardini
-    nardini_dir = _get_maquinas_dir() / "torno-nardini"
-    assert (nardini_dir / "library.json").exists()
-    assert (nardini_dir / "settings.json").exists()
-    assert (nardini_dir / "presets" / "PerfilMock.json").exists()
+    # Verifica que copiou para a pasta maq-01
+    maq01_dir = _get_maquinas_dir() / "maq-01"
+    assert (maq01_dir / "library.json").exists()
+    assert (maq01_dir / "settings.json").exists()
+    assert (maq01_dir / "presets" / "PerfilMock.json").exists()
     
     # Confere dados da biblioteca migrada
-    with (nardini_dir / "library.json").open("r", encoding="utf-8") as f:
+    with (maq01_dir / "library.json").open("r", encoding="utf-8") as f:
         lib_data = json.load(f)
     assert lib_data[0]["find"] == "G54"
 
@@ -109,9 +111,9 @@ def test_create_machine_sucesso():
     
     # Lista de maquinas
     maquinas = list_machines()
-    assert len(maquinas) == 2
-    assert maquinas[0]["id"] == "torno-nardini"
-    assert maquinas[1]["id"] == "centro-romi-d800"
+    assert len(maquinas) == 6
+    assert maquinas[0]["id"] == "maq-01"
+    assert maquinas[-1]["id"] == "centro-romi-d800"
 
 
 def test_create_machine_erros():
@@ -137,8 +139,36 @@ def test_set_active_machine_id():
     
     assert get_active_machine_id() == "centro-romi"
     
-    set_active_machine_id("torno-nardini")
-    assert get_active_machine_id() == "torno-nardini"
+    set_active_machine_id("maq-01")
+    assert get_active_machine_id() == "maq-01"
     
     with pytest.raises(MachineError):
         set_active_machine_id("nao-existe")
+
+
+def test_set_machine_command():
+    ensure_machine_store_initialized()
+    
+    # Valida comando inicial (fanuc)
+    machines = list_machines()
+    assert machines[0]["id"] == "maq-01"
+    assert machines[0]["command"] == "fanuc"
+    
+    # Tenta setar fanuc (no-op de sucesso)
+    set_machine_command("maq-01", "fanuc")
+    machines = list_machines()
+    assert machines[0]["command"] == "fanuc"
+    
+    # Tenta setar comando invalido
+    with pytest.raises(MachineError) as exc:
+        set_machine_command("maq-01", "invalido")
+    assert "invalido" in str(exc.value)
+    
+    # Tenta setar comando "em breve" (siemens, haas, mazak)
+    with pytest.raises(MachineError) as exc:
+        set_machine_command("maq-01", "siemens")
+    assert "em breve" in str(exc.value)
+    
+    # Tenta setar para maquina inexistente
+    with pytest.raises(MachineError):
+        set_machine_command("nao-existe", "fanuc")

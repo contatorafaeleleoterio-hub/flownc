@@ -121,6 +121,25 @@ button{font-family:inherit;}
 .machine-select__add{border-top:1px solid var(--border);margin-top:4px;padding-top:10px;color:var(--accent-ac);font-weight:700;}
 .machine-select__add:hover{background:var(--accent-bg);}
 
+/* ===== Menu de Contexto (espelho DS v2.4.0 .ctx) ===== */
+.ctx{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
+  box-shadow:var(--shadow-2);min-width:210px;padding:4px 0;display:inline-block;position:absolute;z-index:80;}
+.ctx-item{display:flex;align-items:center;gap:10px;padding:10px 14px;
+  min-height:40px;font:600 13px/1.2 var(--sans);color:var(--tx-1);cursor:pointer;transition:.1s;}
+.ctx-ic{width:20px;text-align:center;color:var(--tx-3);flex:none;font:700 10px/1 var(--mono);letter-spacing:.04em;}
+.ctx-short{margin-left:auto;font:600 11px/1 var(--mono);color:var(--tx-3);}
+.ctx-item:hover{background:var(--sec-tint);}
+.ctx-item.on{color:var(--info);background:var(--info-bg);font-weight:700;}
+.ctx-item.danger{color:var(--err);background:var(--err-bg);}
+.ctx-item.danger .ctx-ic{color:var(--err);}
+.ctx-item.danger:hover{background:#f7d8d4;}
+.ctx-item.dis{color:var(--tx-3);cursor:not-allowed;}
+.ctx-item.dis:hover{background:transparent;}
+.ctx-sep{height:1px;background:var(--border);margin:4px 0;}
+.soon{font:600 9px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
+  color:var(--tx-3);background:var(--sec-tint);border:1px solid var(--border);
+  border-radius:var(--radius-pill);padding:2px 6px;margin-left:auto;display:inline-block;}
+
 /* ===== BOTÕES — catálogo do Design System (espelho de 03-DESIGN-SYSTEM.html §Botões; DS = fonte da verdade) ===== */
 .btn{font:600 13px/1 var(--sans);border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;
   height:var(--h-btn);padding:0 18px;display:inline-flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap;}
@@ -938,6 +957,7 @@ button{font-family:inherit;}
 /* espelho do DS — linha de programa aberta / não-salva (lista como navegador) */
 .exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
 .edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; margin-right: 6px; }
+.edited-mark { display: inline-flex; align-items: center; justify-content: center; color: var(--ok); font-size: 13px; font-weight: 700; margin-left: 6px; flex: none; line-height: 1; user-select: none; }
 .sp-add { display: flex; gap: 6px; padding: 0 8px 8px; }
 .sp-add input { flex: 1; height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 9px; font: 600 12px/1 var(--mono); outline: none; }
 .sp-add input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
@@ -1096,10 +1116,12 @@ button{font-family:inherit;}
       </ul>
 
       <footer class="sbnav__foot">
-        <span class="sbnav__avatar" role="img" aria-label="Avatar">RF</span>
+        <span class="sbnav__avatar" role="img" aria-label="Usuário não conectado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
         <span class="sbnav__finfo">
-          <span class="sbnav__fname">Rafael</span>
-          <span class="sbnav__frole">Operador CNC</span>
+          <span class="sbnav__fname">Convidado</span>
+          <span class="sbnav__frole">Não conectado</span>
         </span>
       </footer>
       <div class="sbnav__legal">&copy; 2026 Rafael Eleot&eacute;rio &middot; Todos os direitos reservados</div>
@@ -1125,11 +1147,12 @@ button{font-family:inherit;}
             </div>
             <span class="editor-hint"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg> Importe programas para começar</span>
             <div class="zone-spacer"></div>
-            <div class="model-wrap" id="model-wrap">
-              <select class="model-select" id="model-select" onchange="applyModel()" title="Modelos salvos">
-                <option value="">Modelos salvos…</option>
-              </select>
-              <button class="btn ghost" onclick="saveModel()" title="Salvar configuração atual como modelo">
+            <div class="model-wrap" id="model-wrap" style="position: relative;">
+              <button class="btn ghost" id="btn-models" onclick="toggleModelsPopover(event)" title="Modelos setups salvos">
+                <svg viewBox="0 0 18 18"><path d="M15 2H3a1 1 0 0 0-1 1v13.5c0 .4.4.7.8.5l5.2-3 5.2 3c.4.2.8-.1.8-.5V3a1 1 0 0 0-1-1z"/></svg>
+                Modelos salvos
+              </button>
+              <button class="btn ghost" id="btn-save-model" onclick="saveModel()" title="Salvar configuração atual como modelo" disabled>
                 <svg viewBox="0 0 18 18"><path d="M3 3h9l3 3v9H3z"/><path d="M6 3v4h6"/><path d="M6 15v-4h6v4"/></svg>
                 Salvar modelo
               </button>
@@ -1370,6 +1393,10 @@ button{font-family:inherit;}
       <span class="resumo-sep">·</span>
       <div class="resumo-stat warn-stat"><span class="num warn-num" id="s-warns">0</span> avisos</div>
     </div>
+    <button class="btn ghost" id="btn-clear" onclick="clearEdits()" disabled>
+      <svg viewBox="0 0 18 18"><line x1="15" y1="3" x2="3" y2="15"></line><line x1="3" y1="3" x2="15" y2="15"></line></svg>
+      Limpar edições
+    </button>
     <button class="btn ghost" disabled aria-disabled="true" title="Verificador em Lote — em breve">
       <svg viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1.5"/><path d="M6 8l2 2 4-4"/></svg>
       Abrir no Verificador
@@ -1673,6 +1700,7 @@ function normalizeProgram(p,state){
 
 window.FlowNC.render = function render(state){
   if(!state||state.version!==1)return;
+  window.FlowNC.lastState = state;
   if(state.importFolder){rememberedFolder = state.importFolder;}
   else{rememberedFolder = state.folder ? {path: state.folder, programs: FOLDER.programs} : null;}
   const folderEl = document.getElementById('top-folder');
@@ -1684,6 +1712,14 @@ window.FlowNC.render = function render(state){
   files = (state.programs||[]).map(p=>normalizeProgram(p,state));
   if(state.verify)renderVerify(state.verify);
   if(state.screen)goScreen(state.screen);
+
+  if (state.activeMachineCommand) {
+    const dialectEl = document.getElementById('dialect');
+    if (dialectEl) {
+      const cmdName = state.activeMachineCommand.charAt(0).toUpperCase() + state.activeMachineCommand.slice(1);
+      dialectEl.innerHTML = `${cmdName} <span class="chev">▾</span>`;
+    }
+  }
 
   // Chaveamento dinâmico de máquina no seletor do topo
   if (state.machines && state.activeMachineId) {
@@ -1709,10 +1745,15 @@ window.FlowNC.render = function render(state){
     updateLibraryFromState(state.library);
   }
 
+  if (state.savedModels) {
+    savedModels = state.savedModels;
+  }
+
   refreshEmpty();
   renderFiles();
   updateStats();
   updateRenPreview();
+  if (typeof refreshSaveDirty === 'function') refreshSaveDirty();
 };
 
 // Posiciona o indicador do menu no item ativo (sem deslizar no load) + reposiciona após carregar fontes.
@@ -1844,6 +1885,7 @@ function switchTab(t){
     document.getElementById('t-'+x).classList.toggle('on',x===t);
     document.getElementById('p-'+x).classList.toggle('on',x===t);
   });
+  if (typeof refreshSaveDirty === 'function') refreshSaveDirty();
 }
 // Caracteres proibidos em nome de arquivo no Windows (espelha core/rename_file.py
 // CARACTERES_INVALIDOS). Avisa o operador na hora, antes de virar edição.
@@ -1906,21 +1948,92 @@ function pickCombo(e,code){
 }
 
 // ===== MODELOS SALVOS =====
-function refreshModels(){
-  const sel=document.getElementById('model-select');
-  sel.innerHTML='<option value="">Modelos salvos…</option>'+savedModels.map((m,i)=>`<option value="${i}">${m.name}</option>`).join('');
+// ===== MODELOS SALVOS =====
+function refreshModels() {
+  // Stub vazio para compatibilidade, o select foi removido
 }
-function applyModel(){
-  const i=document.getElementById('model-select').value;
-  if(i==='')return;
-  const m=savedModels[+i];
+function toggleModelsPopover(e) {
+  e.stopPropagation();
+  let m = document.getElementById('models-popover');
+  if (m) {
+    m.remove();
+    return;
+  }
+  
+  m = document.createElement('div');
+  m.id = 'models-popover';
+  m.className = 'ctx';
+  m.style.top = '36px';
+  m.style.right = '120px';
+  m.style.minWidth = '200px';
+  
+  if (savedModels.length === 0) {
+    m.innerHTML = '<div class="ctx-item dis">Nenhum modelo salvo</div>';
+  } else {
+    let html = '';
+    savedModels.forEach((model, idx) => {
+      html += `<div class="ctx-item" onclick="applyModelByIndex(${idx})">${model.name}</div>`;
+    });
+    m.innerHTML = html;
+  }
+  
+  document.getElementById('model-wrap').appendChild(m);
+  
+  setTimeout(() => {
+    document.addEventListener('click', function h() {
+      if (m.parentNode) m.remove();
+      document.removeEventListener('click', h);
+    });
+  }, 0);
+}
+function applyModelByIndex(idx) {
+  const m = savedModels[idx];
+  if (!m) return;
   switchTab(m.tab);
-  if(m.tab==='sub'){document.getElementById('sub-from').value=m.data.from;document.getElementById('sub-to').value=m.data.to;}
-  else if(m.tab==='ins'){document.getElementById('ins-block').value=m.data.block;document.getElementById('ins-pos').value=m.data.pos;}
-  else if(m.tab==='ren'){document.getElementById('ren-prefix').value=m.data.prefix;document.getElementById('ren-num').value=m.data.num;updateRenPreview();}
-  else if(m.tab==='rem'){document.getElementById('rem-code').value=m.data.code;}
+  if(m.tab==='sub'){
+    document.getElementById('sub-from').value=m.data.from;
+    document.getElementById('sub-to').value=m.data.to;
+  }
+  else if(m.tab==='ins'){
+    document.getElementById('ins-block').value=m.data.block;
+    document.getElementById('ins-pos').value=m.data.pos;
+  }
+  else if(m.tab==='ren'){
+    document.getElementById('ren-prefix').value=m.data.prefix;
+    document.getElementById('ren-num').value=m.data.num || '1';
+    updateRenPreview();
+  }
+  else if(m.tab==='rem'){
+    document.getElementById('rem-code').value=m.data.code;
+  }
   toast(`Modelo "${m.name}" aplicado`);
-  document.getElementById('model-select').value='';
+  refreshSaveDirty();
+}
+function refreshSaveDirty() {
+  let valid = false;
+  if (activeTab === 'sub') {
+    valid = val('sub-from') !== '' && val('sub-to') !== '';
+  } else if (activeTab === 'ins') {
+    valid = val('ins-block') !== '';
+  } else if (activeTab === 'ren') {
+    valid = val('ren-prefix') !== '';
+  } else if (activeTab === 'rem') {
+    valid = val('rem-code') !== '';
+  }
+  
+  const btn = document.getElementById('btn-save-model');
+  if (!btn) return;
+  if (valid) {
+    btn.classList.remove('ghost');
+    btn.classList.add('cta');
+    btn.removeAttribute('disabled');
+    btn.removeAttribute('aria-disabled');
+  } else {
+    btn.classList.remove('cta');
+    btn.classList.add('ghost');
+    btn.setAttribute('disabled', 'true');
+    btn.setAttribute('aria-disabled', 'true');
+  }
 }
 function saveModel(){
   let data,label;
@@ -1943,7 +2056,13 @@ function confirmSaveModel(){
   const name=document.getElementById('savemodel-name').value.trim();
   if(!name){toast('Dê um nome ao modelo');return;}
   savedModels.push({name,tab:_pendingModel.tab,data:_pendingModel.data});
-  refreshModels();
+  
+  const b = _bridge();
+  if (b && b.saveModels) {
+    b.saveModels(JSON.stringify(savedModels), _applyState);
+  } else {
+    refreshModels();
+  }
   toast(`Modelo "${name}" salvo`);
   closeSaveModel();
 }
@@ -2101,7 +2220,7 @@ function renderFiles(){
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span><div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${f.chips.length>0?'<span class="edited-mark" title="Tem edição planejada" aria-label="Tem edição planejada">✓</span>':''}<div class="chips-cell" id="cc-${fi}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
         <div class="act"><button class="btn-rowedit lbl" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg><span class="lbltx">Editar</span></button><button class="btn-rowdel lbl" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg><span class="lbltx">Excluir</span></button></div>
@@ -2234,6 +2353,7 @@ function checkBlocker(){
   document.getElementById('blocker-banner').style.display=blocker?'':'none';
   const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
   document.getElementById('btn-exec').disabled=totalEdits===0||blocker;
+  document.getElementById('btn-clear').disabled=totalEdits===0;
 }
 // ===== STATS =====
 function updateStats(){
@@ -2244,6 +2364,7 @@ function updateStats(){
   document.getElementById('s-edits').textContent=totalEdits;
   document.getElementById('s-warns').textContent=warns;
   document.getElementById('btn-exec').disabled=totalEdits===0||hasBlocker;
+  document.getElementById('btn-clear').disabled=totalEdits===0;
 }
 
 // ===== PAINEL (shell + modos) =====
@@ -2502,17 +2623,6 @@ function renderEditor2D() {
     const isCurrent = i === activeLineIdx ? ' current' : '';
     return `<span class="eline${isCurrent}" data-i="${i}">${html}</span>`;
   }).join('');
-  c.querySelectorAll('.tok').forEach(el => {
-    el.addEventListener('click', ev => {
-      ev.stopPropagation();
-      selectToken(el);
-    });
-  });
-  c.querySelectorAll('.eline').forEach(el => {
-    el.addEventListener('click', () => {
-      selectLine2D(+el.dataset.i);
-    });
-  });
   if (activeTokenSel) {
     const el = c.querySelector(`.tok[data-li="${activeTokenSel.li}"][data-s="${activeTokenSel.s}"]`);
     if (el) el.classList.add('hit');
@@ -2986,25 +3096,80 @@ function toggleDialect(e) {
     m.remove();
     return;
   }
+  
+  const state = window.FlowNC.lastState || {};
+  const activeCmd = state.activeMachineCommand || 'fanuc';
+
   m = document.createElement('div');
   m.id = 'dialect-menu';
-  m.className = 'ctx-menu';
+  m.className = 'ctx';
   m.style.top = '36px';
   m.style.left = '0';
-  m.innerHTML = '<div class="ctx-item on">Fanuc</div><div class="ctx-item dis">Haas <span class="soon">Em breve</span></div><div class="ctx-item dis">Siemens <span class="soon">Em breve</span></div><div class="ctx-item dis">Mazak <span class="soon">Em breve</span></div>';
+  
+  const cmdList = [
+    { id: 'fanuc', name: 'Fanuc', soon: false },
+    { id: 'haas', name: 'Haas', soon: true },
+    { id: 'siemens', name: 'Siemens', soon: true },
+    { id: 'mazak', name: 'Mazak', soon: true }
+  ];
+
+  let html = '';
+  cmdList.forEach(cmd => {
+    const isAct = cmd.id === activeCmd;
+    if (cmd.soon) {
+      html += `<div class="ctx-item dis" data-cmd="${cmd.id}">${cmd.name} <span class="soon">Em breve</span></div>`;
+    } else {
+      html += `<div class="ctx-item${isAct ? ' on' : ''}" data-cmd="${cmd.id}">${cmd.name}</div>`;
+    }
+  });
+
+  m.innerHTML = html;
   document.getElementById('dialect').appendChild(m);
+
   m.querySelectorAll('.dis').forEach(d => {
     d.addEventListener('click', ev => {
       ev.stopPropagation();
       guide2D(`${d.textContent.split(' ')[0]} chega em breve — por enquanto a edição é Fanuc.`);
     });
   });
+
+  m.querySelectorAll('.ctx-item:not(.dis)').forEach(item => {
+    item.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const cmd = item.getAttribute('data-cmd');
+      const activeMacId = state.activeMachineId;
+      if (cmd && activeMacId) {
+        const b = _bridge();
+        if (b && b.setMachineCommand) {
+          b.setMachineCommand(activeMacId, cmd);
+        }
+      }
+      m.remove();
+    });
+  });
+
   setTimeout(() => {
     document.addEventListener('click', function h() {
       if (m.parentNode) m.remove();
       document.removeEventListener('click', h);
     });
   }, 0);
+}
+function clearEdits() {
+  const b = _bridge();
+  if (b && b.clearEdits) {
+    b.clearEdits(_applyState);
+    toast('Edições limpas');
+    return;
+  }
+  // Fallback para mock
+  files.forEach(f => {
+    f.chips = [];
+    f.expanded = null;
+  });
+  renderFiles();
+  updateStats();
+  toast('Edições limpas');
 }
 
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
@@ -3274,8 +3439,35 @@ function confirmDeleteSnippet() {
 }
 
 // ===== INIT =====
+function setupModelsEvents() {
+  document.querySelectorAll('#lote-editor input, #lote-editor select').forEach(el => {
+    el.addEventListener('input', refreshSaveDirty);
+    el.addEventListener('change', refreshSaveDirty);
+    el.addEventListener('keyup', refreshSaveDirty);
+  });
+  if (typeof refreshSaveDirty === 'function') refreshSaveDirty();
+}
+
+function setupEditorDelegatedListeners() {
+  const c = document.getElementById('ecode');
+  if (!c) return;
+  c.addEventListener('click', ev => {
+    const tok = ev.target.closest('.tok');
+    if (tok) {
+      ev.stopPropagation();
+      selectToken(tok);
+      return;
+    }
+    const eline = ev.target.closest('.eline');
+    if (eline) {
+      selectLine2D(+eline.dataset.i);
+    }
+  });
+}
+
 setupCombos();
-refreshModels();
+setupModelsEvents();
+setupEditorDelegatedListeners();
 seedDemo();
 window.FlowNC.connectBridge();
 </script>

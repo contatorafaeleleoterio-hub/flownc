@@ -911,6 +911,7 @@
   /* Linha de programa: aberto / com edição não salva (lista como navegador no Editor 2D) */
   .exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
   .edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+  .edited-mark { display: inline-flex; align-items: center; justify-content: center; color: var(--ok); font-size: 13px; font-weight: 700; margin-left: 6px; flex: none; line-height: 1; user-select: none; }
 
   /* Breakpoints do contrato (docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html): 1500 · 1280 · 1080 */
   @media (max-width:1280px){
@@ -1307,10 +1308,12 @@
             </ul>
 
             <footer class="sbnav__foot">
-              <span class="sbnav__avatar" role="img" aria-label="Avatar do usuário">PF</span>
+              <span class="sbnav__avatar" role="img" aria-label="Usuário não conectado">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
               <span class="sbnav__finfo">
-                <span class="sbnav__fname">Operador CNC</span>
-                <span class="sbnav__frole">Conta gratuita</span>
+                <span class="sbnav__fname">Convidado</span>
+                <span class="sbnav__frole">Não conectado</span>
               </span>
             </footer>
           </aside>

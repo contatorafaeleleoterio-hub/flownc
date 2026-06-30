@@ -30,11 +30,14 @@ def test_initial_state_contains_machine_and_library():
     state = initial_web_state()
     assert "machines" in state
     assert "activeMachineId" in state
+    assert "activeMachineCommand" in state
     assert "library" in state
     
-    assert state["activeMachineId"] == "torno-nardini"
-    assert len(state["machines"]) == 1
-    assert state["machines"][0]["id"] == "torno-nardini"
+    assert state["activeMachineId"] == "maq-01"
+    assert state["activeMachineCommand"] == "fanuc"
+    assert len(state["machines"]) == 5
+    assert state["machines"][0]["id"] == "maq-01"
+    assert state["machines"][0]["command"] == "fanuc"
     
     # Verifica que carregou a biblioteca da maquina ativa padrao
     lib = state["library"]
@@ -49,19 +52,23 @@ def test_bridge_slots_machine():
     # Listar
     machines_json = bridge.listMachines()
     machines = json.loads(machines_json)
-    assert len(machines) == 1
-    assert machines[0]["id"] == "torno-nardini"
+    assert len(machines) == 5
+    assert machines[0]["id"] == "maq-01"
+    assert machines[0]["command"] == "fanuc"
     
     # Criar maquina
     res_json = bridge.createMachine("Centro Romi")
     res = json.loads(res_json)
     assert res["activeMachineId"] == "centro-romi"
-    assert len(res["machines"]) == 2
+    assert res["activeMachineCommand"] == "fanuc"
+    assert len(res["machines"]) == 6
+    assert res["machines"][-1]["command"] == "fanuc"
     
     # Alternar maquina
-    res_json = bridge.selectMachine("torno-nardini")
+    res_json = bridge.selectMachine("maq-01")
     res = json.loads(res_json)
-    assert res["activeMachineId"] == "torno-nardini"
+    assert res["activeMachineId"] == "maq-01"
+    assert res["activeMachineCommand"] == "fanuc"
 
 
 def test_select_machine_rejeita_com_lote_pendente():
@@ -70,10 +77,25 @@ def test_select_machine_rejeita_com_lote_pendente():
     # Forca ter programas no estado
     bridge._state["programs"] = [{"id": "O1000", "chips": []}]
     
-    res_json = bridge.selectMachine("torno-nardini")
+    res_json = bridge.selectMachine("maq-01")
     res = json.loads(res_json)
     assert res["ok"] is False
     assert "Limpe as edições" in res["error"]
+
+
+def test_bridge_set_machine_command():
+    bridge = FlowNCBridge()
+    
+    # Setar Fanuc (disponível)
+    res_json = bridge.setMachineCommand("maq-01", "fanuc")
+    res = json.loads(res_json)
+    assert res["activeMachineCommand"] == "fanuc"
+    
+    # Setar Siemens (em breve - deve retornar erro)
+    res_json = bridge.setMachineCommand("maq-01", "siemens")
+    res = json.loads(res_json)
+    assert res["ok"] is False
+    assert "em breve" in res["error"]
 
 
 def test_crud_snippets():
@@ -115,3 +137,45 @@ def test_crud_snippets():
     res = json.loads(res_json)
     lib = res["library"]
     assert not any(e["find"] == "G68 X0 Y0 R90" for e in lib)
+
+
+def test_saved_models_persistence_per_machine():
+    bridge = FlowNCBridge()
+    
+    # 1. Estado inicial sem modelos salvos
+    state = initial_web_state()
+    assert "savedModels" in state
+    assert state["savedModels"] == []
+    
+    # 2. Salva modelos na maquina ativa atual (maq-01)
+    modelos_payload = [
+        {"name": "Setup Furos", "tab": "ren", "data": {"prefix": "FURO_", "num": 1}},
+        {"name": "M08 start", "tab": "ins", "data": {"block": "M08", "pos": "start"}}
+    ]
+    res_json = bridge.saveModels(json.dumps(modelos_payload))
+    res = json.loads(res_json)
+    assert res["savedModels"] == modelos_payload
+    
+    # 3. Cria e muda para uma nova maquina (nova-maq)
+    res_json = bridge.createMachine("Nova Maq")
+    res = json.loads(res_json)
+    assert res["activeMachineId"] == "nova-maq"
+    
+    # Nova maquina nao deve ter os modelos salvos da maq-01 (deve estar vazia)
+    assert res["savedModels"] == []
+    
+    # 4. Salva um modelo diferente na nova-maq
+    modelos_payload_nova = [
+        {"name": "Setup Siemens", "tab": "sub", "data": {"from": "G54", "to": "G55"}}
+    ]
+    res_json = bridge.saveModels(json.dumps(modelos_payload_nova))
+    res = json.loads(res_json)
+    assert res["savedModels"] == modelos_payload_nova
+    
+    # 5. Volta para a maq-01
+    res_json = bridge.selectMachine("maq-01")
+    res = json.loads(res_json)
+    assert res["activeMachineId"] == "maq-01"
+    
+    # Os modelos originais da maq-01 devem ter sido restaurados!
+    assert res["savedModels"] == modelos_payload

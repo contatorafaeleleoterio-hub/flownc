@@ -42,15 +42,15 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 
 | Ordem | ID (arquivo) | Item | Tipo | Fase | Status |
 |---|---|------|------|------|--------|
-| **1** | `ITEM-07` | **Config inicial** — 5 máquinas MAQ-01..05 + campo `command` + biblioteca semeada | Dados/Backend | A — Fundação | pendente (plano revisado) |
-| **2** | `ITEM-08` | **Seletor de comando** real (Fase 1: persistir `command` no perfil; Fanuc ligado) | Backend+UI | A — Fundação | pendente (plano revisado) |
-| **3** | `ITEM-02` | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | B — Estado | pendente (plano revisado) |
-| **4** | `ITEM-03` | **Reset automático após executar** — cria `_reset_edits()` | Comportamento | B — Estado | pendente (plano revisado) |
-| **5** | `ITEM-04` | **Botão "Limpar edições"** — reusa `_reset_edits()` | UI+Comportamento | B — Estado | pendente (plano revisado) |
-| **6** | `ITEM-05` | **Marca "Editado"** (✓ discreto, derivado de chips) | UI | C — UI/UX | pendente (plano revisado) |
-| **7** | `ITEM-06` | **Modelos salvos** (popover + salvar acende) + persistência por máquina | UI/UX | C — UI/UX | pendente (plano revisado) |
-| **8** | `ITEM-09` | **Menu do usuário** — estado neutro (pré-login) | UI | C — UI/UX | pendente (plano revisado) |
-| **9** | `ITEM-01` | **Performance** (baseline → correções baratas → pesado condicional) | Técnico/UI | D — Perf | pendente (plano revisado) |
+| **1** | `ITEM-07` | **Config inicial** — 5 máquinas MAQ-01..05 + campo `command` + biblioteca semeada | Dados/Backend | A — Fundação | concluído |
+| **2** | `ITEM-08` | **Seletor de comando** real (Fase 1: persistir `command` no perfil; Fanuc ligado) | Backend+UI | A — Fundação | concluído |
+| **3** | `ITEM-02` | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | B — Estado | concluído |
+| **4** | `ITEM-03` | **Reset automático após executar** — cria `_reset_edits()` | Comportamento | B — Estado | concluído |
+| **5** | `ITEM-04` | **Botão "Limpar edições"** — reusa `_reset_edits()` | UI+Comportamento | B — Estado | concluído |
+| **6** | `ITEM-05` | **Marca "Editado"** (✓ discreto, derivado de chips) | UI | C — UI/UX | concluído |
+| **7** | `ITEM-06` | **Modelos salvos** (popover + salvar acende) + persistência por máquina | UI/UX | C — UI/UX | concluído |
+| **8** | `ITEM-09` | **Menu do usuário** — estado neutro (pré-login) | UI | C — UI/UX | concluído |
+| **9** | `ITEM-01` | **Performance** (baseline → correções baratas → pesado condicional) | Técnico/UI | D — Perf | concluído |
 
 **Por que esta ordem:**
 - **Fase A (fundação de dados, sem UI): 07 → 08.** O ITEM-07 cria as 5 máquinas e o campo `command`; o ITEM-08 (Fase 1) **depende** desse campo. Backend primeiro reduz retrabalho.
