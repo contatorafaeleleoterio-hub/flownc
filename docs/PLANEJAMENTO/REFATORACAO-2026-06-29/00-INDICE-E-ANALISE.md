@@ -42,7 +42,7 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 |---|------|------|-------|--------|
 | 1 | **Performance** (baseline → correções baratas: listener delegado + cache Python + leitura preguiçosa → CodeMirror 6 condicional → lista virtualizada → medir) | Técnico/UI | `ITEM-01-performance.md` | pendente (plano revisado) |
 | 2 | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | `ITEM-02-bug-selecao.md` | pendente (plano revisado) |
-| 3 | **Reset automático após executar** (zera edições + indicadores) | Comportamento | `ITEM-03-reset-pos-execucao.md` | pendente |
+| 3 | **Reset automático após executar** (zera edições + indicadores) | Comportamento | `ITEM-03-reset-pos-execucao.md` | pendente (plano revisado) |
 | 4 | **Botão "Limpar edições"** (reset manual completo) | UI+Comportamento | `ITEM-04-limpar-edicoes.md` | pendente |
 | 5 | **Coluna "Editado"** (indicador ✓ discreto por programa) | UI | `ITEM-05-coluna-editado.md` | pendente |
 | 6 | **Acesso rápido a modelos salvos** (popover) + botão salvar acende | UI/UX | `ITEM-06-modelos-salvos.md` | pendente |
