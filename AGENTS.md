@@ -16,7 +16,7 @@
 - `flownc/ui/` — interface. **A UI real é o HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` carregado no app via QWebEngine; corrigir/mudar a UI = editar esse HTML.** Shell: `web_shell.py` (carrega o HTML em `QWebEngineView`); ponte: `web_bridge.py` (`FlowNCBridge`, métodos `@Slot` que ligam os cliques à lógica Python). A UI Qt antiga (`main_window.py` + `screens/` + `components/`) é **fallback** (`FLOWNC_WEB_UI=0`), em remoção no Gate 7. Contrato da ponte: `docs/_canonico/07-ARQUITETURA.md`.
 - `flownc/core/` — lógica estável (`inplace_save.py`, matcher, etc.).
 - `docs/_canonico/` — **contratos protegidos** (não mudar sem autorização), numerados por importância: **`01-PAINEL-CONTRATO-VISUAL.html` ★ contrato visual**, **`02-CONTEXTO-FLOWNC.md` ★ fonte de verdade única**, `03-DESIGN-SYSTEM.html` + `04-DESIGN-SYSTEM.md` + `05-MAPA-ELEMENTOS.md`, `06-PRD.md`, `07-ARQUITETURA.md`, `08-DECISOES.md`, `09-GUIA-INTERACOES.md`. Ver `docs/_canonico/00-LEIA-ME.md`.
-- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`, `PROTOCOLO-DE-TESTES.md`, `PROTOCOLO-DE-LIMPEZA.md`, `PLANO-EXECUCAO-HTML-COMO-UI-REAL.md`. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
+- `docs/operacional/` — vivos: `HISTORICO-VERSOES.md`, `PROTOCOLO-DE-TESTES.md`, `PROTOCOLO-DE-LIMPEZA.md`, `PROTOCOLO-DE-REVISAO-DE-PLANO.md`, `PROTOCOLO-BUILD-EXE.md`. **Plano vivo: `PLAN.md` (raiz)** · estado: `HANDOFF.md` (raiz) · `CONTRIBUTING.md` (raiz). Índice geral: `docs/README.md`.
 - `docs/` — apoio/referência (não-contrato) e `docs/operacional/` (vivos). Material antigo em `_descarte/`.
 - `openspec/` — fluxo OpenSpec (propose → apply → archive).
 

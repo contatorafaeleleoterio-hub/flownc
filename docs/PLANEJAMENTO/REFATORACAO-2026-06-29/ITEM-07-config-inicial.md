@@ -1,7 +1,7 @@
 # ITEM 07 — Configuração inicial do sistema
 
 **Status:** pendente (plano revisado e completo) · **Tipo:** dados/backend · **Prioridade:** 7 · **Depende de:** — (coordena com ITEM 08: campo "comando" do perfil)
-**Revisado em 2026-06-30** após auditoria de código (`machine_store.py`: seed/init 157-232, `create_machine` 93-154, fallbacks "torno-nardini" 15/72/78/172/176/225/231; `data_default/library.json` = **89 entradas já semeadas**; `EDITOR-2D-BIBLIOTECA-FANUC.md` = semente milling do Editor 2D).
+**Revisado em 2026-06-30** após auditoria de código (`machine_store.py`: seed/init 157-232, `create_machine` 93-154, fallbacks "torno-nardini" 15/72/78/172/176/225/231; `data_default/library.json` = **89 entradas já semeadas**; `_arquivo/2026-06-30/editor-2d/EDITOR-2D-BIBLIOTECA-FANUC.md` = semente milling do Editor 2D).
 
 ## Objetivo
 Instalação nova já nasce com:
@@ -15,7 +15,7 @@ Em instalação limpa (sem `data/maquinas/index.json`): `list_machines()` retorn
 - **MAQ-01..05 só na instalação NOVA; existentes coexistem por inércia.** A migração já é guardada por `if index_path.exists()` (167): instalação antiga só **carrega** o índice e nunca é re-semeada → trocar a semente afeta apenas quem instala do zero. Quem já tem `torno-nardini` mantém. Não apagar nem injetar à força (isso seria migração separada e arriscada — Passo 5 condicional, só se o Mestre pedir). Resolve o "substitui ou convive": **novo = só MAQ-01..05; existente = mantém o seu**.
 - **"Banco já preenchido" já existe — não recriar.** `data_default/library.json` tem 89 entradas e tanto `create_machine` (139-141) quanto o init (198-200) já copiam essa semente por máquina. O trabalho é fazer o **seed das 5 máquinas herdar** a semente, não escrever biblioteca nova.
 - **Cada máquina nasce com `command:"fanuc"`.** Único comando real (ITEM 08); semear o campo agora evita migração depois. Demais comandos "em breve".
-- **NÃO reseed a biblioteca a partir do doc Fanuc agora.** `EDITOR-2D-BIBLIOTECA-FANUC.md` é semente **milling do Editor 2D** (escopo diferente da `library.json` atual). Regenerar `data_default/library.json` com o set milling é passo condicional (Passo 6), fora do escopo "5 máquinas".
+- **NÃO reseed a biblioteca a partir do doc Fanuc agora.** `_arquivo/2026-06-30/editor-2d/EDITOR-2D-BIBLIOTECA-FANUC.md` é semente **milling do Editor 2D** (escopo diferente da `library.json` atual). Regenerar `data_default/library.json` com o set milling é passo condicional (Passo 6), fora do escopo "5 máquinas".
 
 ## Causa raiz (validada no código)
 Feature de inicialização; estado atual confirmado:
@@ -30,7 +30,7 @@ Passo 2 — **Reescrever o seed do init** (224-230): em vez do índice fixo `tor
 Passo 3 — **Trocar os fallbacks "torno-nardini"** (15/72/78/172/176/225/231) para `"maq-01"` (e `list_machines` default → as 5 ou 1ª). *Verifica:* nenhum literal "torno-nardini" como default de runtime; testes existentes ajustados.
 Passo 4 — **Migração idempotente preservada:** confirmar que `index.exists()` (167) ainda curto-circuita para installs antigos (não re-semeia, não duplica). *Verifica:* teste "index pré-existente com torno-nardini → permanece igual".
 Passo 5 — **(Condicional) Injetar MAQ-01..05 em installs existentes** só se o Mestre pedir: migração aditiva (não destrutiva) que adiciona máquinas faltantes ao índice sem remover as do usuário. Gate: pedido explícito.
-Passo 6 — **(Condicional) Reseed da biblioteca milling** a partir de `EDITOR-2D-BIBLIOTECA-FANUC.md` para `data_default/library.json`. Gate: decisão do Mestre sobre torno×milling.
+Passo 6 — **(Condicional) Reseed da biblioteca milling** a partir de `_arquivo/2026-06-30/editor-2d/EDITOR-2D-BIBLIOTECA-FANUC.md` para `data_default/library.json`. Gate: decisão do Mestre sobre torno×milling.
 Passo 7 — **Testes** em `flownc/tests/`: app novo (5 máquinas + lib), install antigo intacto, campo `command` presente.
 
 ## Auditoria (dentro do plano)
@@ -64,5 +64,5 @@ Backend puro (dados/inicialização). Sem UI/contrato. Coordena com ITEM 08 (cam
 - `flownc/data_default/library.json` — semente compartilhada (89 entradas) herdada por cada máquina.
 - `flownc/app_paths.py` — `data_default_dir()` / `base_dir()` / `library_path()` por máquina (escopo).
 - `flownc/FlowNC.spec` — conferir `datas` inclui `data_default/` (semente no EXE).
-- `docs/PLANEJAMENTO/EDITOR-2D-BIBLIOTECA-FANUC.md` — fonte só do reseed milling condicional (Passo 6).
+- `_arquivo/2026-06-30/editor-2d/EDITOR-2D-BIBLIOTECA-FANUC.md` — fonte só do reseed milling condicional (Passo 6).
 - `flownc/tests/` — testes de inicialização (app novo / install antigo / campo command).

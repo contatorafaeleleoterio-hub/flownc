@@ -14,6 +14,8 @@
   - `web_bridge.py` — **a ponte** `FlowNCBridge` (`QObject`): expõe ao JavaScript, via `@Slot`, os métodos que rodam a lógica real (escolher pasta, importar, montar edição, conferir, publicar, verificar, editar G-code). Ver "Contrato da ponte" abaixo.
   - `lote_scan.py` — varredura em cadeia (aplica as edições do lote a cada programa); usada pela ponte.
   - **Fallback Qt (legado, em remoção no Gate 7):** a UI antiga em widgets, acessível só com `FLOWNC_WEB_UI=0` (ver `main.py`). Mantida só como rede de segurança e coberta por testes de fumaça; **não recebe novas features**. Inclui `main_window.py` (`QStackedWidget`), `theme.py`+`style.qss`, `icons.py`, `editor_panel.py`, `components/` (`rail.py`, `top_bar.py`, `compositor_v4.py`, `program_list_v4.py`, `code_combo.py`), `screens/` (`lote/editor/codigos/historico`), `modals/`. Toda evolução de UI vai para o HTML + a ponte.
+> **Status da migração "HTML contrato como UI real":** estratégia **concluída** (Gates 0–6 — o app já roda o HTML no QWebEngine). Falta só o **Gate 7** = remover o fallback Qt acima. O plano original foi arquivado em `_arquivo/2026-06-30/html-ui-real/` (não é mais frente de trabalho ativa; não confundir com os 9 itens da refatoração viva).
+
 - `docs/_canonico/` — contratos protegidos. O **contrato visual** é o mockup `01-PAINEL-CONTRATO-VISUAL.html`; tokens/componentes em `03-DESIGN-SYSTEM.html`. Material visual anterior vive em `_descarte/` e não é contrato (ver CONTEXTO §12).
 - `docs/` — documentação (contexto, guias, referência).
 - `openspec/` — fluxo spec-driven (propose → apply → archive).

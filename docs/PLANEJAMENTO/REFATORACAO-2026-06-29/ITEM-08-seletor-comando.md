@@ -59,4 +59,4 @@ UI+Backend → **DS (seletor de comando, estados) → contrato `01` (`dialect`/`
 - `flownc/ui/web_bridge.py` — `selectMachine`/reload library (249-274, molde); `listMachines`/estado `machines`/`activeMachineId` (77-78, 244-293); adicionar `setMachineCommand` + `command` no estado.
 - `flownc/core/machine_store.py` — entrada de perfil (add `command`, vem do ITEM 07); `set_active_machine_id` (37-65, molde de gravação atômica) → análogo `set_machine_command`.
 - `flownc/core/library_store.py` / `app_paths.py` — biblioteca por máquina (base da Fase 2: biblioteca por comando).
-- `docs/PLANEJAMENTO/EDITOR-2D-BIBLIOTECA-FANUC.md` — fonte das regras/códigos Fanuc para a Fase 2.
+- `_arquivo/2026-06-30/editor-2d/EDITOR-2D-BIBLIOTECA-FANUC.md` — fonte das regras/códigos Fanuc para a Fase 2.

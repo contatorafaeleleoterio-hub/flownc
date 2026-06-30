@@ -1,8 +1,14 @@
 # Handoff — FlowNC — 30/06/2026
 
-Status: **Refactor do painel — TODOS os 9 itens (01–09) refinados pelo protocolo.** Nenhum código do app alterado (só planejamento).
+Status: **Projeto organizado para os 9 itens + planos anteriores arquivados.** Refactor do painel: TODOS os 9 itens (01–09) refinados pelo protocolo. Nenhum código do app alterado.
 
-Feito (esta sessão):
+Feito (organização — 30/06 tarde):
+- Arquivado em `_arquivo/2026-06-30/` (git mv, com `MANIFESTO.md`): plano anterior do Seletor de Máquina (`PLANO-REFAT-VISUAL.md`, 3 relatórios/protocolo de loop, change OpenSpec `seletor-maquina-backend`, `loop-state.json`); Editor 2D (7 arquivos de `docs/PLANEJAMENTO/`); `PLANO-EXECUCAO-HTML-COMO-UI-REAL.md` (estratégia concluída) + change vazia removida; pasta `pesquisa-mercado/`.
+- "HTML como UI real" documentado como **arquitetura adotada** (Gates 0–6 feitos, falta Gate 7) em `07-ARQUITETURA.md`.
+- Corrigidos índices/links: `AGENTS.md`, `07-ARQUITETURA.md`, ITEM-07/08 (caminho da biblioteca Fanuc → `_arquivo/`).
+- Resultado: `docs/PLANEJAMENTO/` contém só o plano vivo dos 9 itens; OpenSpec sem changes ativas.
+
+Feito (sessão anterior — planejamento):
 - **ITENS 04–09 revisados pelo protocolo e reescritos completos** (`docs/PLANEJAMENTO/REFATORACAO-2026-06-29/`):
   - **04 (Limpar edições):** só casca de UI sobre `_reset_edits()` do ITEM-03; botão `.ghost` no footer `resumo-bar`, disabled espelhando `#btn-exec`. Sem backend novo.
   - **05 (Editado):** vira marca discreta ✓ derivada de `f.chips` no `nm-line` (NÃO coluna de grid — custosa/redundante); some sozinha no reset. Coluna física = passo condicional.
