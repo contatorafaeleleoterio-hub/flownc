@@ -11,6 +11,8 @@
 
 > **Regra de versão:** o v4 é o único alvo. Material antigo está em `_descarte/` e não se menciona mais (ver memória `arquivar-obsoleto-versao-antiga`).
 
+> **Regra anti-histórico (NÃO IGNORAR):** a verdade do que fazer está SOMENTE em `HANDOFF.md` + `PLAN.md` + `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/`. **Proibido reconstruir tarefas a partir do histórico do git** ou de mockups/changes fora de `docs/_canonico/` — `mockups/painel_final_aprovado.html`, a change `mockup-redesign-lote` e planos antigos de "Editor 2D" estão **superados**. Em dúvida, perguntar ao Mestre — nunca inventar item a partir de commits antigos.
+
 > **Regra de processo — MOCKUP PRIMEIRO:** o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` é o **contrato** de design (refinado aprovado em 24/06/2026 — material anterior em `_descarte/`, não consultar). Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
 
 > **★ REGRA DE FIDELIDADE VISUAL (inegociável — vale para QUALQUER nova implementação, a qualquer momento):** todo código da parte visual e toda edição de design devem ser **fiéis ao contrato** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` **e às regras do Design System** `docs/_canonico/03-DESIGN-SYSTEM.html` (+ `04-DESIGN-SYSTEM.md`). **Proibido "port aproximado":** se o código divergir do contrato/DS em layout, espaçamento, cor, tipografia, componente, estado ou comportamento, isso é **defeito a corrigir** — não uma variação aceitável. Antes de fechar qualquer tarefa visual, conferir **item a item** contra o contrato + DS. Quem mudou o contrato e não re-sincronizou o app deixou dívida; quem implementa UI re-verifica a fidelidade sempre.

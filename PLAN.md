@@ -1,45 +1,42 @@
-# PLAN — Integração e Validação do Editor 2D (Python/Backend)
+# PLAN — FlowNC (plano vivo)
 
-Status: pronto para execução · última revisão: 2026-06-28
+Status: **ativo** · última revisão: 2026-06-29
 
-> **Histórico:** A ergonomia, a coreografia e o comportamento visual do Editor 2D foram consolidados no Mockup Canônico (`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`) e no Design System. Este plano visa garantir a ponte estável (Python WebBridge) ligando a UI às operações físicas de leitura e gravação segura de G-code, com testes unitários e sincronia automática de estados.
+> **★ PLANO ATUAL = Refatoração do Painel (9 itens).**
+> O plano vivo agora é o conjunto em **`docs/PLANEJAMENTO/REFATORACAO-2026-06-29/`**.
+> Comece sempre por **`docs/PLANEJAMENTO/REFATORACAO-2026-06-29/00-INDICE-E-ANALISE.md`**
+> (mapa dos 9 itens, ordem, dependências, decisões fechadas). Trabalhe **um item por vez**,
+> abrindo só o `ITEM-0X-*.md` correspondente.
 
-## Contexto e Objetivos
-1. **Ponte de Leitura/Escrita**: Validar e ajustar os slots de `openEditor` e `saveEditor` em `web_bridge.py` para utilizar as lógicas robustas de arquivos CNC (`core/file_handler.py` e `core/inplace_save.py`), retornando o formato JSON estrito esperado.
-2. **Sincronia Automática**: Fazer o backend notificar o JS quando o arquivo for gravado com sucesso no disco para atualizar os metadados do programa (data de modificação, tamanho) de forma transparente.
-3. **Escuta de Mudança de Estado**: Ligar a conexão do sinal `stateChanged` da bridge no JavaScript do HTML canônico (`connectBridge`) para garantir reatividade automática.
-4. **Testes Automatizados**: Escrever testes no pytest e garantir ruff/mypy sem nenhuma regressão.
+## Onde estamos
+Próximo passo: **ITEM-01 (performance)** — medir o baseline primeiro. Ordem sugerida: 1→2→3→4→5→6→7→8→9.
+Nada de código alterado ainda nesta frente; sessão anterior foi de mapeamento/planejamento.
+
+## Itens (resumo — detalhe em cada `ITEM-0X-*.md`)
+1. **Performance** — CodeMirror 6 + cache no Python + lista virtualizada + medição antes/depois.
+2. **Bug de seleção** — desmarcar continua "editando"; auditoria de estado.
+3. **Reset automático após executar** — zera edições + indicadores.
+4. **Botão "Limpar edições"** — reset manual completo.
+5. **Coluna "Editado"** — indicador ✓ discreto por programa.
+6. **Acesso rápido a modelos salvos** — popover; botão salvar acende em laranja.
+7. **Config inicial** — 5 máquinas MAQ-01..05 + semear biblioteca de snippets.
+8. **Seletor de comando** — Fanuc/Siemens/Haas/Mazak real, ligado à biblioteca/regras por máquina (depende do 7).
+9. **Menu do usuário** — remover "Rafael", estado neutro pré-login.
+
+## Regras de processo (não rediscutir)
+- **MOCKUP/CONTRATO PRIMEIRO:** toda mudança visual nasce no DS (`03`/`04`) → contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` → app (`flownc/`). Sem "port aproximado"; conferir fidelidade item a item.
+- **UI real = HTML no QWebEngine** (`flownc/ui/web_shell.py`); lógica em `flownc/ui/web_bridge.py`.
+- **Pausar a cada etapa** e esperar "pode seguir" do Mestre.
+- **Verificar sem regressão:** testes pelo venv `flownc/.venv` (PySide6 6.11.1).
+
+## ⚠️ Material que NÃO vale mais (ignorar no histórico do git e em _descarte/)
+- `mockups/painel_final_aprovado.html` e quaisquer mockups fora de `docs/_canonico/` → **descartados**.
+- Change OpenSpec `mockup-redesign-lote` e planos antigos de "Editor 2D" / "Integração Editor 2D" → **superados** por esta refatoração.
+- **Nunca** reconstruir tarefas a partir do histórico do git; a verdade está em `HANDOFF.md` + este PLAN + a pasta `REFATORACAO-2026-06-29/`.
 
 ---
 
-## Ordem de Execução e Fases
-
-### Fase 1 — Sincronia de Estado no Front (HTML Canônico)
-- **F1.1 — Modificar** a função `window.FlowNC.connectBridge` em `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` para escutar e conectar o sinal `stateChanged` do `flowNCBridge`, chamando `window.FlowNC.render` com o JSON atualizado.
-  → ✔ Concluído quando: o trecho contendo `bridge.stateChanged.connect` estiver integrated.
-  → ✖ Se falhar: reverter o arquivo de contrato HTML.
-
-### Fase 2 — Ponte Python (Leitura, Escrita e Atualização)
-- **F2.1 — Ajustar** o slot `saveEditor(program_id, content)` em `flownc/ui/web_bridge.py`:
-  - Após `salvar_no_lugar` com sucesso, atualizar `p["mod"]` e `p["size"]` do programa correspondente em `self._state["programs"]` através do `_program_from_path(path)`.
-  - Chamar `self.stateChanged.emit(self.getState())`.
-  - Garantir o retorno do JSON com a estrutura contendo `{"ok": true, "saved": true}` na raiz e na chave `data`.
-  → ✔ Concluído quando: salvar arquivo físico atualiza o `self._state` e emite o sinal.
-  → ✖ Se falhar: reverter `web_bridge.py`.
-
-### Fase 3 — Testes Unitários e Qualidade
-- **F3.1 — Adicionar** testes em `flownc/tests/test_web_bridge.py`:
-  - `test_open_editor_sucesso`: mocka o arquivo no disco, chama `openEditor` e valida o retorno.
-  - `test_open_editor_erro`: valida o retorno de erro de leitura de arquivo inexistente.
-  - `test_save_editor_sucesso_atualiza_metadados`: mocka o arquivo, chama `saveEditor` com modificação e garante que `self._state` e metadados de modificação são atualizados.
-  - `test_save_editor_erro`: simula falha ao gravar e valida retorno de erro amigável.
-- **F3.2 — Executar** a suíte de testes inteira com `pytest`.
-- **F3.3 — Executar** linter `ruff check .` e verificador de tipo `mypy`.
-  → ✔ Concluído quando: testes verdes e sem erros no linter/type-checker.
-
-### Fase 4 — Validação de Ponta a Ponta (Manual)
-- **F4.1 — Rodar** o aplicativo real (`python main.py` na pasta `flownc`).
-- **F4.2 — Abrir** um arquivo CNC no Editor 2D a partir da lista lateral de programas.
-- **F4.3 — Realizar modificações** (ex.: copiar e colar um snippet, ver o botão Salvar acender em laranja `.dirty` e a bolinha lateral aparecer).
-- **F4.4 — Clicar em Salvar** e certificar-se de que a gravação física ocorreu (mtime alterado), o status dirty sumiu, a bolinha sumiu e a data/tamanho na lista se atualizou automaticamente.
-  → ✔ Concluído quando: todos os critérios manuais forem verificados.
+### Arquivado: plano anterior (Editor 2D — concluído/superado)
+O plano de "Integração e Validação do Editor 2D (Python/Backend)" foi consolidado no contrato canônico
+e está superado por esta refatoração. Se houver pendência real de ponte `openEditor`/`saveEditor`, ela
+reaparece dentro do **ITEM-01/ITEM-02**; não tratar como frente separada.
