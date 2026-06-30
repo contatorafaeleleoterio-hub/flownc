@@ -12,12 +12,14 @@ Feito (esta sessão):
   - **09 (Menu usuário):** trocar só `sbnav__foot` (1098-1104) por estado neutro "Convidado" + silhueta; **preservar copyright** `© Rafael Eleotério` (1105/1529) — titular ≠ usuário logado.
 - **Índice `00-INDICE-E-ANALISE.md`:** linhas dos itens 4–9 → "pendente (plano revisado)".
 
-Onde parou: planejamento concluído — os 9 itens com plano completo, auditoria 4-lentes embutida e critério mensurável. Nenhuma execução de código iniciada.
+- **Índice reorganizado em ORDEM DE EXECUÇÃO** (seção B do `00-INDICE-E-ANALISE.md`): tabela agora lista a sequência 1→9 por dependência/risco, em 4 fases. IDs dos arquivos (`ITEM-0N`) ficam estáveis. Seção D ajustada para mandar começar pela Ordem 1.
 
-Próximo passo: iniciar execução. Sugestão de ordem por dependência: ITEM-07 (semente) → 08 (comando) precisa do campo `command`; ITEM-03 → 04 (reuso `_reset_edits()`); 05 independente; 01 Passo 1 = medir baseline de perf.
+Onde parou: planejamento concluído — os 9 itens com plano completo, auditoria 4-lentes embutida e critério mensurável. Índice em ordem de execução. Nenhuma execução de código iniciada.
+
+Próximo passo: **iniciar execução pela Ordem 1 = `ITEM-07` (config inicial)**. Sequência: A) 07→08 · B) 02→03→04 · C) 05→06→09 · D) 01. Dependências duras: 08⟵07, 04⟵03, 06(persist)⟵07, 05⟵03/04.
 
 Blockers: nenhum.
 
 Arquivos-chave: `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`, `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/ITEM-0{1..9}-*.md`, `00-INDICE-E-ANALISE.md`.
 
-Retomar com: "continuar".
+Retomar com: "continuar" (executa a Ordem 1 = ITEM-07).

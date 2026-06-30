@@ -36,23 +36,29 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 
 ---
 
-## B. Mapa dos itens (ordem sugerida + dependências)
+## B. Mapa dos itens — **ORDEM DE EXECUÇÃO** (por dependência/risco)
 
-| # | Item | Tipo | Plano | Status |
-|---|------|------|-------|--------|
-| 1 | **Performance** (baseline → correções baratas: listener delegado + cache Python + leitura preguiçosa → CodeMirror 6 condicional → lista virtualizada → medir) | Técnico/UI | `ITEM-01-performance.md` | pendente (plano revisado) |
-| 2 | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | `ITEM-02-bug-selecao.md` | pendente (plano revisado) |
-| 3 | **Reset automático após executar** (zera edições + indicadores) | Comportamento | `ITEM-03-reset-pos-execucao.md` | pendente (plano revisado) |
-| 4 | **Botão "Limpar edições"** (reset manual completo) | UI+Comportamento | `ITEM-04-limpar-edicoes.md` | pendente (plano revisado) |
-| 5 | **Coluna "Editado"** (indicador ✓ discreto por programa) | UI | `ITEM-05-coluna-editado.md` | pendente (plano revisado) |
-| 6 | **Acesso rápido a modelos salvos** (popover) + botão salvar acende | UI/UX | `ITEM-06-modelos-salvos.md` | pendente (plano revisado) |
-| 7 | **Config inicial** — 5 máquinas MAQ-01..05 + semear biblioteca de snippets | Dados/Backend | `ITEM-07-config-inicial.md` | pendente (plano revisado) |
-| 8 | **Seletor de comando** (Fanuc/Siemens/...) real, ligado à biblioteca/regras por máquina | Backend+UI | `ITEM-08-seletor-comando.md` | pendente (plano revisado) |
-| 9 | **Menu do usuário** — remover "Rafael", estado neutro (pré-login) | UI | `ITEM-09-menu-usuario.md` | pendente (plano revisado) |
+> O número do arquivo (`ITEM-0N`) é o **ID estável** — não muda. A coluna **Ordem** abaixo é a **sequência de execução**. Execute de cima para baixo.
 
-**Ordem recomendada:** começar pelo **1 (performance)** e **2 (bug de seleção)** — são a base e o conserto que melhora todo o resto. Depois 3→4→5 (estado/indicadores andam juntos), 6 (UX modelos), 7→8 (dados e comando, 8 depende de 7), 9 (rápido, independente).
+| Ordem | ID (arquivo) | Item | Tipo | Fase | Status |
+|---|---|------|------|------|--------|
+| **1** | `ITEM-07` | **Config inicial** — 5 máquinas MAQ-01..05 + campo `command` + biblioteca semeada | Dados/Backend | A — Fundação | pendente (plano revisado) |
+| **2** | `ITEM-08` | **Seletor de comando** real (Fase 1: persistir `command` no perfil; Fanuc ligado) | Backend+UI | A — Fundação | pendente (plano revisado) |
+| **3** | `ITEM-02` | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | B — Estado | pendente (plano revisado) |
+| **4** | `ITEM-03` | **Reset automático após executar** — cria `_reset_edits()` | Comportamento | B — Estado | pendente (plano revisado) |
+| **5** | `ITEM-04` | **Botão "Limpar edições"** — reusa `_reset_edits()` | UI+Comportamento | B — Estado | pendente (plano revisado) |
+| **6** | `ITEM-05` | **Marca "Editado"** (✓ discreto, derivado de chips) | UI | C — UI/UX | pendente (plano revisado) |
+| **7** | `ITEM-06` | **Modelos salvos** (popover + salvar acende) + persistência por máquina | UI/UX | C — UI/UX | pendente (plano revisado) |
+| **8** | `ITEM-09` | **Menu do usuário** — estado neutro (pré-login) | UI | C — UI/UX | pendente (plano revisado) |
+| **9** | `ITEM-01` | **Performance** (baseline → correções baratas → pesado condicional) | Técnico/UI | D — Perf | pendente (plano revisado) |
 
-**Dependências:** 4 reaproveita o reset do 3. 8 depende de 7 (biblioteca por máquina semeada). 5 e 3/4 compartilham a noção de "programa editado".
+**Por que esta ordem:**
+- **Fase A (fundação de dados, sem UI): 07 → 08.** O ITEM-07 cria as 5 máquinas e o campo `command`; o ITEM-08 (Fase 1) **depende** desse campo. Backend primeiro reduz retrabalho.
+- **Fase B (estado/comportamento): 02 → 03 → 04.** O ITEM-02 corrige o estado base; o ITEM-03 cria `_reset_edits()`; o ITEM-04 **reusa** essa função. Ordem dura.
+- **Fase C (UI/UX): 05 → 06 → 09.** O ITEM-05 deriva da noção "editado" (chips) já estável após B; o ITEM-06 usa o store de máquina da Fase A para persistir modelos; o ITEM-09 é UI rápida e independente (pode ir a qualquer momento da Fase C).
+- **Fase D (performance): 01 por último.** Medir baseline e otimizar **depois** que o HTML/bridge pararam de mudar — senão a medição vira alvo móvel. A parte pesada (CodeMirror/virtualização) é condicional ao gate de medição.
+
+**Dependências duras:** `ITEM-08` ⟵ `ITEM-07` (campo `command`); `ITEM-04` ⟵ `ITEM-03` (`_reset_edits()`); `ITEM-06` (persistência) ⟵ `ITEM-07` (store por máquina); `ITEM-05` ⟵ `ITEM-03/04` (noção "editado" estável).
 
 ---
 
@@ -65,7 +71,7 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 
 ## D. Orientações para o próximo agente
 1. **Leia primeiro:** `CLAUDE.md` + `docs/_canonico/02-CONTEXTO-FLOWNC.md` + `HANDOFF.md` + **este índice**.
-2. **Trabalhe um item por vez.** Abra só o `ITEM-0X-*.md` do item escolhido; detalhe o plano dele (se ainda for stub) antes de codar.
+2. **Siga a ORDEM DE EXECUÇÃO da seção B (1→9).** Comece pela **Ordem 1 = `ITEM-07`**. Não pule fases: a Fase A (07, 08) é fundação de dados e desbloqueia as demais. Abra só o `ITEM` da vez; o plano já está revisado e completo (não é mais stub).
 3. **Regra de ouro visual:** toda mudança de UI nasce no **DS** → depois **contrato `01`** → depois **app**. Nada de "port aproximado". Conferir fidelidade item a item.
 4. **Pausar a cada etapa** e esperar "pode seguir" do Mestre (override do Mestre).
 5. **UI real = HTML no QWebEngine.** Corrigir UI = editar `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`; lógica de backend em `flownc/ui/web_bridge.py`.
