@@ -36,6 +36,9 @@ Ler **apenas** este `CLAUDE.md` (automático) + **`docs/_canonico/02-CONTEXTO-FL
 ### Limpeza / arquivamento (gatilho: "limpar o projeto", "limpeza de arquivos", "arquivar documentos antigos", "organizar a documentação")
 **Só então** abrir **`docs/operacional/PROTOCOLO-DE-LIMPEZA.md`** (fora desse pedido, não ler). Resumo: varrer docs candidatos a obsoletos, **propor a lista com motivos e esperar aprovação**, e só então **mover** (nunca apagar) para `_arquivo/AAAA-MM-DD/` com `git mv` + `MANIFESTO.md`. Lista de protegidos (canônicos, guias vivos, código) é sagrada.
 
+### Revisão/refinamento de plano (gatilho: "revisar/refinar o plano do item N", "rodar o protocolo de revisão no item N")
+**Só então** abrir **`docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`** (fora desse pedido, não ler). Ele diz exatamente o que ler (só os *Arquivos-chave* do item, ≤6 leituras), as 5 ações de impacto, o template de saída e o que descartar. Resultado: o `ITEM-0N-*.md` reescrito completo e salvo, sem relatório nem feedback — o Mestre abre e confere. Token mínimo, retorno máximo.
+
 ### Fim de sessão (gatilho: "fim de sessão" ou "encerrar sessão")
 1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo passo).
 2. **Consolidar** em `docs/_canonico/02-CONTEXTO-FLOWNC.md` o que mudou de duradouro (decisões, padrões, aprendizados, o-que-não-fazer) — enxuto, sem duplicar.

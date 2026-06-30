@@ -1,19 +1,18 @@
-# Handoff — FlowNC — 29/06/2026
+# Handoff — FlowNC — 30/06/2026
 
-Status: **Sessão de mapeamento/planejamento concluída.** Refactor do painel mapeado em 9 itens com planos isolados. Nada de código alterado.
+Status: **Refactor do painel — ITEM-01 refinado + protocolo de revisão de planos criado.** Nada de código do app alterado.
 
 Feito (esta sessão):
-- **Diagnóstico de performance (lentidão geral):** causa raiz não é a tecnologia — é o código. (1) Editor desenha o arquivo inteiro de uma vez + ouvinte de clique por código/linha, sem virtualização (`renderEditor2D`, contrato ~2489); (2) cada clique relê todos os arquivos do disco (`_rebuild_derived`/`_scan_lote`, `web_bridge.py`), sem cache; (3) lista redesenhada inteira. **Veredito: manter QWebEngine.** Solução: **CodeMirror 6** (MIT, gratuito, offline) no editor + cache no Python + lista virtualizada + medir antes/depois.
-- **Clarificações do Mestre:** item 6.3 = **seletor de comando** (Fanuc/Siemens/Haas/Mazak) ligado ao perfil de máquina (define códigos/regras/significado). Item 5 (UX) decidido: disquete=salvar (acende laranja com conteúdo), marcador=abrir modelos via popover.
-- **Documentação criada** em `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/`: `00-INDICE-E-ANALISE.md` (análise + mapa dos 9 itens + decisões + orientações p/ próximo agente) e `ITEM-01..09-*.md` (plano isolado por item).
-- **Processo decidido:** modelo híbrido (índice central + 1 arquivo por item), trabalhar um item por vez.
+- **ITEM-01 (performance) auditado contra o código e reescrito como doc único completo** (`docs/PLANEJAMENTO/REFATORACAO-2026-06-29/ITEM-01-performance.md`): causas validadas (correção: marcar checkbox NÃO lê disco; I/O roda na thread da GUI), plano reordenado (baratas primeiro: listener delegado + cache `(texto,EncodingInfo)` + leitura preguiçosa → **CodeMirror vira condicional** atrás de gate de medição), auditoria (4 lentes) embutida no plano.
+- **Índice `00-INDICE-E-ANALISE.md` alinhado** (seção A reescrita, tabela B e decisões C ajustadas: CodeMirror = condicional).
+- **Criado protocolo reutilizável** `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md` (token-mínimo: ≤6 leituras guiadas pelos *Arquivos-chave* do item, sem relatório/feedback separado, auditoria dentro do plano, reordenar por risco/custo). **Gatilho registrado no `CLAUDE.md`** ("revisar/refinar o plano do item N").
 
-Onde parou: planejamento documentado; nenhum item de execução iniciado.
+Onde parou: planejamento/refino; nenhum item de execução de código iniciado.
 
-Próximo passo: detalhar e executar o **ITEM-01 (performance)** — começar medindo o baseline. Ordem sugerida: 1→2→3→4→5→6→7→8→9.
+Próximo passo: **rodar o protocolo de revisão no ITEM-02** (bug de seleção). Depois, executar ITEM-01 Passo 1 (medir baseline).
 
-Blockers: nenhum. Vários itens têm pontos "confirmar com o Mestre" (marcados nos planos) a resolver no início de cada execução.
+Blockers: nenhum.
 
-Arquivos-chave: `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/00-INDICE-E-ANALISE.md`, `flownc/ui/web_bridge.py`, `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`.
+Arquivos-chave: `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`, `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/ITEM-01-performance.md`, `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/00-INDICE-E-ANALISE.md`.
 
-Retomar com: "continuar".
+Retomar com: "revisar o plano do item 2".

@@ -16,19 +16,23 @@ Modelo **híbrido** (boa prática p/ este projeto, que usa OpenSpec uma-mudança
 
 Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa tela** sem responder; abrir pasta com **muitos programas** demora a listar. O Mestre pediu diagnóstico e, se fosse limitação de tecnologia, decidir a troca.
 
-**Causa raiz (não é a tecnologia — é o código):**
+**Causa raiz (validada no código — auditoria 30/06/2026):**
 
-1. **Editor desenha o arquivo inteiro de uma vez, sem virtualização.** `renderEditor2D` (contrato `01`, ~linha 2489) cria uma caixinha HTML **por linha**, pinta **cada código** com regex, e depois **prega um ouvinte de clique em cada `.tok` e cada `.eline`** (linhas ~2505–2515). Programa de 2.000 linhas ⇒ dezenas de milhares de nós + ouvintes criados de uma vez, **síncrono** → editor lento e travamento.
-2. **Cada clique relê TODOS os arquivos do disco.** No Python, `_rebuild_derived` → `_scan_lote` (`flownc/ui/web_bridge.py`) abre e lê todos os programas a cada marcação/edição e devolve o estado inteiro. Sem cache. Custo O(N) por clique.
-3. **Lista de programas redesenhada inteira** (`renderFiles`/`renderImporter`) — mesmo problema, em menor grau.
+1. **Listeners por nó no editor.** `renderEditor2D` (contrato `01`, ~linha 2489) reconstrói o arquivo inteiro e **prega um `addEventListener` em cada `.tok` e cada `.eline`** (~2505–2515). Programa de 2.000 linhas ⇒ dezenas de milhares de nós + ouvintes de uma vez, **síncrono** → editor lento e travamento.
+2. **Releitura de disco nas EDIÇÕES — não na seleção.** `_rebuild_derived` → `_scan_lote` (`web_bridge.py`:634-649) relê **todos** os programas a cada `createEdit`/`removeEdit`/`importPrograms`/`removeProgramEdit`, sem cache. **Correção:** marcar checkbox (`selectProgram`, `web_bridge.py`:217) **não** lê disco — só `_recompute_summary`. O custo de marcar está no round-trip de estado inteiro + `renderFiles` total, não em I/O.
+3. **I/O na thread da GUI.** Os `@Slot` da bridge rodam na thread principal (`web_shell.py`:46-49); ler arquivos em `openEditor`/`_scan_lote`/`publish` **bloqueia a UI** — provável "trava na tela" em pastas grandes.
+4. **Lista redesenhada inteira** (`renderFiles`/`renderImporter`, `01`:2075) a cada interação e a cada `render` de estado.
 
-**Veredito:** **NÃO trocar a tecnologia (QWebEngine).** O motor é pesado só pra iniciar/empacotar (~559 MB), mas a lentidão **durante o uso** vem dos 3 pontos acima, todos corrigíveis.
+**Veredito:** **NÃO trocar a tecnologia (QWebEngine).** O motor é pesado só pra iniciar/empacotar (~559 MB), mas a lentidão **durante o uso** vem dos pontos acima, todos corrigíveis.
 
-**Solução recomendada (boas práticas):**
-- **Editor:** adotar **CodeMirror 6** (gratuito, licença **MIT**, comercial liberado, **offline**, embarcado) no lugar do editor montado à mão. Virtualização e realce de sintaxe nativos; mantém coloração por famílias de código. Mata abertura lenta e travamento. (Monaco/VS Code é parente mais pesado; CodeMirror é o ponto certo p/ "bloco de notas de G-code".)
-- **Python:** **cache de leitura** — ler cada arquivo uma vez, guardar em memória, reprocessar só o que muda; evitar devolver o estado inteiro a cada clique.
-- **Lista de programas:** virtualizar/renderizar em pedaços.
-- **Medir antes e depois** (tempo de abrir editor; tempo de carregar ~500 arquivos) p/ provar o ganho.
+**Solução recomendada (ordem revisada — baratas primeiro, CodeMirror condicional):**
+- **Medir baseline** com fixtures reais (G-code grande + pasta ~500) antes de tudo.
+- **Correções baratas primeiro + re-medir:** (a) **listener delegado** único no editor (mata o gargalo dos ouvintes por nó); (b) **cache de leitura** no Python guardando `(texto, EncodingInfo)`, com invalidação em save/publish/rename e por `mtime`; (c) **leitura preguiçosa** — ler só os programas no escopo da edição, não todos.
+- **CodeMirror 6 = passo condicional**, só se as correções baratas não baterem a meta. (Gratuito, MIT, offline; bundle **IIFE** por causa do `file://`.) Atenção: o Editor 2D atual é também a **superfície de interação** (clicar token→substituir, clicar linha→inserir, `undoStack2D`) — trocar exige reimplementar essa UX, é a maior fatia de risco.
+- **Lista de programas:** renderização incremental/virtualizada; avaliar deltas em vez de `getState()` inteiro.
+- **Medir depois** p/ provar o ganho.
+
+> Detalhe completo da auditoria em `C:\Users\USUARIO\.claude\plans\auditoria-e-refinamento-wise-rocket.md`.
 
 ---
 
@@ -36,7 +40,7 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 
 | # | Item | Tipo | Plano | Status |
 |---|------|------|-------|--------|
-| 1 | **Performance** (CodeMirror 6 + cache Python + lista virtualizada + medição) | Técnico/UI | `ITEM-01-performance.md` | pendente |
+| 1 | **Performance** (baseline → correções baratas: listener delegado + cache Python + leitura preguiçosa → CodeMirror 6 condicional → lista virtualizada → medir) | Técnico/UI | `ITEM-01-performance.md` | pendente (plano revisado) |
 | 2 | **Bug de seleção** (desmarcar continua "editando") + auditoria de estado | Bugfix | `ITEM-02-bug-selecao.md` | pendente |
 | 3 | **Reset automático após executar** (zera edições + indicadores) | Comportamento | `ITEM-03-reset-pos-execucao.md` | pendente |
 | 4 | **Botão "Limpar edições"** (reset manual completo) | UI+Comportamento | `ITEM-04-limpar-edicoes.md` | pendente |
@@ -55,7 +59,7 @@ Sintomas relatados pelo Mestre: editor demora a abrir; às vezes **trava numa te
 ## C. Decisões já fechadas (não rediscutir)
 - **Item 6 (UX):** ícone de **salvar** = salvar (acende em laranja quando há texto digitado); **abrir modelos salvos** = botão separado com ícone de **marcador/estrela** → popover. Botões de salvar atuais permanecem.
 - **Item 8 (comando):** "comando" = controle/linguagem da máquina (Fanuc, Siemens, Haas, Mazak). Define quais códigos existem, regras de inserção e o **significado** de cada código (mesmo código pode mudar de função entre comandos). Amarrar ao **perfil de máquina** já existente (cada máquina guarda seu comando + sua biblioteca). Hoje existe só um menu visual ("Fanuc" ativo, demais "Em breve", contrato ~linha 2994) — tornar real.
-- **Performance:** manter QWebEngine; adotar CodeMirror 6.
+- **Performance:** manter QWebEngine. CodeMirror 6 deixou de ser premissa → vira **condicional** (só se as correções baratas + medição não baterem a meta). Decisão final da troca depende do gate de re-medição (ver `ITEM-01`).
 
 ---
 
