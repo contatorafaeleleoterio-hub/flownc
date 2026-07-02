@@ -2293,6 +2293,7 @@ function refreshEmpty(){
   if(ed)ed.classList.toggle('await-import',!has);
 }
 function renderFiles(){
+  if(files.every(f=>!f.sel)){lastSelectedFi=null;}
   checkBlocker();
   const container=document.getElementById('file-rows');
   container.innerHTML='';
@@ -2539,6 +2540,7 @@ function popExpandChip(e, fi, ci) {
 
 // ===== SELECT =====
 function toggleSel(fi){
+  lastSelectedFi = fi;
   const b=_bridge();
   if(b&&b.selectProgram){b.selectProgram(files[fi].id,!files[fi].sel,_applyState);updateRenPreview();return;}
   files[fi].sel=!files[fi].sel;renderFiles();updateStats();updateRenPreview();
@@ -2558,7 +2560,30 @@ function rowEdit(fi, event){
   if(event.target.closest('.chk') || event.target.closest('.act') || event.target.closest('.chip') || event.target.closest('.chip-more') || event.target.closest('.exprow-expand')){
     return;
   }
-  openEditor(fi);
+  if (activeEditorFileIdx !== null) {
+    openEditor(fi);
+  } else {
+    if (event.shiftKey && lastSelectedFi !== null) {
+      const start = Math.min(lastSelectedFi, fi);
+      const end = Math.max(lastSelectedFi, fi);
+      const targetState = true;
+      const b = _bridge();
+      for (let i = start; i <= end; i++) {
+        if (b && b.selectProgram) {
+          b.selectProgram(files[i].id, targetState, _applyState);
+        } else {
+          files[i].sel = targetState;
+        }
+      }
+      if (!b || !b.selectProgram) {
+        renderFiles();
+        updateStats();
+        updateRenPreview();
+      }
+    } else {
+      toggleSel(fi);
+    }
+  }
 }
 
 // ===== ADD EDIT =====
@@ -2873,6 +2898,7 @@ const SNIPS={
 const FAMNAME={g:'Código G',m:'Código M',cf:'Ciclos fixos',cab:'Cabeçalho',sr:'Sub-rotinas',meus:'Meus snippets'};
 
 let activeEditorFileIdx = null;
+let lastSelectedFi = null;
 let curFam = 'g';
 let undoStack2D = {};
 let activeTokenSel = null;

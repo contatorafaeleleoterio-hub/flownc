@@ -55,7 +55,7 @@ O contrato `01` tem ~3600 linhas: **nunca** o leia inteiro nem o reescreva. Sequ
 
 > Fluxo completo por item = **6 passos** (cópia→aprova→DS→contrato→OpenSpec→implementa). Itens de **fundação** (13/11/10) pulam passos 1–4 (sem visual); itens **visuais** (01, 03, 05, 12…) fazem todos.
 
-> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ · **ITEM-03** ✅ · **ITEM-05** ✅ · **ITEM-06** ✅ · **ITEM-12** ✅ · **ITEM-02** ✅ (P0 completa + P1 completa + 2 P2). **Próximo: ITEM-04** (seleção por clique na linha). 250 testes verdes.
+> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ · **ITEM-03** ✅ · **ITEM-05** ✅ · **ITEM-06** ✅ · **ITEM-12** ✅ · **ITEM-02** ✅ · **ITEM-04** ✅ (P0 completa + P1 completa + 3 P2). **Próximo: ITEM-07** (reposicionar botão Limpar). 250 testes verdes.
 
 ## ⚡ Playbook ULTRA-enxuto v2 (meta: metade dos tokens — validado no ITEM-05)
 Aplicar SEMPRE. Cada regra abaixo corta leitura/etapa redundante:
@@ -80,4 +80,4 @@ Para todo item com parte visual, seguir nesta ordem: **Design System (`03`/`04`)
    - **Manter a gaveta de detalhe** (clicar no corpo do chip expande os detalhes completos). Boa prática de UI/UX: chip mostra o resumo essencial na hora, detalhe completo fica a um clique (resumo → detalhe sob demanda). O ✕ e o ✎ vivem no próprio chip (com `stopPropagation`); o clique no corpo continua abrindo a gaveta.
 
 ## Próximo passo
-P0 + P1 + 2 P2 concluídos (13/11/10/01/03/05/06/12/02). **Próximo: ITEM-04** (seleção por clique na linha), seguindo o **Playbook ULTRA-enxuto v2** acima. Só ao receber ordem explícita do Mestre.
+P0 + P1 + 3 P2 concluídos (13/11/10/01/03/05/06/12/02/04). **Próximo: ITEM-07** (reposicionar botão Limpar), seguindo o **Playbook ULTRA-enxuto v2** acima. Só ao receber ordem explícita do Mestre.
