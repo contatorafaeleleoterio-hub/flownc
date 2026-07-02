@@ -363,6 +363,7 @@ button{font-family:inherit;}
 /* Botão secundário "Adicionar programas" na toolbar do cartão (substitui o antigo FAB flutuante) */
 .work-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);
   padding:var(--sp-6) var(--sp-16);border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
+.work-toolbar__actions{display:flex;align-items:center;gap:var(--sp-16);}
 .work-toolbar__label{font:600 13px/1 var(--sans);color:var(--tx-2);}
 .work-toolbar__label .mono{font:600 13px/1 var(--mono);color:var(--tx-1);}
 .sel-count{font:600 12px/1 var(--sans);color:var(--accent-ac);background:var(--accent-bg);
@@ -1322,10 +1323,16 @@ button{font-family:inherit;}
               <!-- Toolbar: adicionar programas (substitui o FAB flutuante) -->
               <div class="work-toolbar">
                 <span class="work-toolbar__label">Área de trabalho</span>
-                <button class="btn ghost" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
-                  <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V13a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10h4"/></svg>
-                  Adicionar programas
-                </button>
+                <div class="work-toolbar__actions">
+                  <button class="btn ghost" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
+                    <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V13a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10h4"/></svg>
+                    Adicionar programas
+                  </button>
+                  <button class="btn ghost" id="btn-clear" onclick="clearEdits()" disabled>
+                    <svg viewBox="0 0 18 18"><line x1="15" y1="3" x2="3" y2="15"></line><line x1="3" y1="3" x2="15" y2="15"></line></svg>
+                    Limpar edições
+                  </button>
+                </div>
               </div>
               <!-- Blocker banner -->
               <div class="blocker-banner" id="blocker-banner" style="display:none">
@@ -1458,10 +1465,6 @@ button{font-family:inherit;}
       <span class="resumo-sep">·</span>
       <div class="resumo-stat warn-stat"><span class="num warn-num" id="s-warns">0</span> avisos</div>
     </div>
-    <button class="btn ghost" id="btn-clear" onclick="clearEdits()" disabled>
-      <svg viewBox="0 0 18 18"><line x1="15" y1="3" x2="3" y2="15"></line><line x1="3" y1="3" x2="15" y2="15"></line></svg>
-      Limpar edições
-    </button>
     <button class="btn ghost" disabled aria-disabled="true" title="Verificador em Lote — em breve">
       <svg viewBox="0 0 18 18"><rect x="3" y="2" width="12" height="14" rx="1.5"/><path d="M6 8l2 2 4-4"/></svg>
       Abrir no Verificador
@@ -1540,6 +1543,19 @@ button{font-family:inherit;}
     </div>
   </div>
 </aside>
+
+<!-- Clear confirm modal -->
+<div class="modal-overlay" id="modal-clear-confirm">
+  <div class="modal-box">
+    <div class="modal-icon" style="background:var(--warn-bg);color:var(--warn)"><svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/></svg></div>
+    <div class="modal-title">Limpar todas as edições?</div>
+    <div class="modal-sub">Esta ação removerá todas as edições planejadas do painel de lote e não pode ser desfeita.</div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeClearConfirm()">Cancelar</button>
+      <button class="btn cta md" onclick="confirmClearEdits()">Limpar edições</button>
+    </div>
+  </div>
+</div>
 
 <!-- Confirm modal -->
 <div class="modal-overlay" id="modal-confirm">
@@ -3544,7 +3560,14 @@ function toggleDialect(e) {
     });
   }, 0);
 }
-function clearEdits() {
+function openClearConfirm() {
+  document.getElementById('modal-clear-confirm').classList.add('on');
+}
+function closeClearConfirm() {
+  document.getElementById('modal-clear-confirm').classList.remove('on');
+}
+function confirmClearEdits() {
+  closeClearConfirm();
   const b = _bridge();
   if (b && b.clearEdits) {
     b.clearEdits(_applyState);
@@ -3559,6 +3582,14 @@ function clearEdits() {
   renderFiles();
   updateStats();
   toast('Edições limpas');
+}
+function clearEdits() {
+  const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
+  if (totalEdits > 0) {
+    openClearConfirm();
+  } else {
+    confirmClearEdits();
+  }
 }
 
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
