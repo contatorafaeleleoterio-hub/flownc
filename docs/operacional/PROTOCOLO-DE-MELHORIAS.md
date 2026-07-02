@@ -58,13 +58,24 @@ Para cada uma das melhorias propostas, detalhar no planejamento:
 ## 3. Fase 2: Implementação Ordenada (Modo de Escrita)
 Após a autorização, a implementação deve ocorrer de forma sistemática e rigorosa, respeitando a sequência estabelecida na Fase 1.
 
-### A. Fluxo de Trabalho (Ordem de Componentização)
-Para cada melhoria a ser implementada, seguir a ordem lógica do fluxo de desenvolvimento do FlowNC:
-1. **Design System:** Se houver novos componentes ou alterações visuais, criá-los ou editá-los primeiro em `docs/_canonico/03-DESIGN-SYSTEM.html` (e registrar em `04-DESIGN-SYSTEM.md`).
-2. **Contrato Visual:** Implementar a alteração no mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` garantindo a conformidade e integridade com o Design System.
-3. **Ponte de Comunicação (Bridge):** Atualizar `flownc/ui/web_bridge.py` adicionando slots, validadores ou métodos `@Slot` conforme definido em `07-ARQUITETURA.md` se houver necessidade de tráfego de dados.
-4. **Lógica de Core / Backend:** Implementar no backend (`flownc/core/`) as alterações de estados, processamento e manipulação de arquivos necessários.
-5. **Front-end do App:** Sincronizar o Javascript e o HTML de interface no app real.
+### A. Ciclo por item com portão de aprovação (refinado 02/07/2026 — validado no ITEM-13)
+Cada item passa por **6 passos**, nesta ordem. Nada avança sem o passo anterior fechado. Este ciclo é o padrão canônico; o documento vivo por lote é `00-ORDEM-DE-EXECUCAO.md`.
+
+1. **Cópia do contrato + edição na cópia.** `cp docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html docs/PLANEJAMENTO/<pasta>/SUGESTAO-ITEM-NN-<slug>.html` e aplicar a nova UI **na cópia**. O contrato oficial `01` **não** é tocado aqui. Para itens de fundação (dados), a "UI" é um **bloco de referência autocontido** (legenda viva) no topo da cópia com estilos escopados — **não** rewire do app inteiro.
+2. **Aprovação do Mestre** sobre a cópia (portão). Só com "sim" segue.
+3. **Design System.** Se o componente — e suas **interações e regras de animação** — não existir no DS, criar em `03-DESIGN-SYSTEM.html` + registrar em `04-DESIGN-SYSTEM.md` (bump de versão). DS ↔ painel são espelhos.
+4. **Contrato oficial `01`.** Passar o componente reutilizável para o contrato (a legenda/gallery fica só no DS/planejamento).
+5. **Plano de execução (OpenSpec).** `openspec new change` → `proposal`/`design`/`specs`/`tasks` → `openspec validate`. Só então implementar.
+6. **Implementação Bridge → Core → App + verificação** (ordem de componentização abaixo), marcando tasks `[x]`.
+
+> **Fundação vs. sintoma:** itens de fundação (ex.: modelo de dados) são majoritariamente Bridge/Core; o visual é só a legenda de referência. **Religar** a UI aos dados é trabalho dos itens de interface que vêm depois — não fazer no item de fundação.
+
+**Ordem de componentização (passo 6):**
+1. **Ponte de Comunicação (Bridge):** Atualizar `flownc/ui/web_bridge.py` adicionando slots, validadores ou métodos `@Slot` conforme `07-ARQUITETURA.md`.
+2. **Lógica de Core / Backend:** Implementar em `flownc/core/` os estados, processamento e manipulação de arquivos. Preferir **enum tipado no core** (mypy strict) consumido pela ponte.
+3. **Front-end do App:** Sincronizar JS/HTML no app real (só quando o item religa a UI).
+
+> **Regra anti-regressão:** mudanças de schema devem ser **aditivas** — manter sinais legados **derivados** do novo estado (ex.: `conflict` derivado de `status`) para o render atual não quebrar enquanto os itens de UI migram.
 
 ---
 
@@ -96,6 +107,20 @@ Para cada alteração realizada, validar de forma presencial e minuciosa:
 - **NÃO** esquecer as referências de código (todas as decisões, análises e implementações devem referenciar as linhas exatas envolvidas).
 - **NÃO** deixar de rodar os testes após cada item (isso previne acúmulo de bugs difíceis de rastrear).
 - **NÃO** utilizar modais ou popups nativos do Chromium que quebrem os padrões visuais do Design System.
+
+---
+
+## 5.1 Eficiência — economia de tokens (aprendizados 02/07/2026, ciclo ITEM-13)
+Estas regras cortam leitura redundante e retrabalho. Seguir à risca acelera muito os próximos itens.
+
+- **Confie no `ITEM-NN`, mas verifique o símbolo.** Os `arquivo:linha` do doc do item são o mapa — não re-explore o repo. Porém **nomes derivam**: valide o símbolo real com um `grep -n` pontual antes de editar (no ITEM-13, o doc citava `_rebuild_chips`, mas o método real é `_rebuild_derived`). Um grep barato evita um Edit que falha.
+- **Leia por range, nunca o arquivo inteiro.** Abrir só a função-alvo (`Read offset/limit`) e os tokens/CSS uma vez (`grep` dos valores de `--var`). Reaproveitar valores já lidos.
+- **Baseline de testes antes de escrever teste.** Rodar `pytest` uma vez **antes** de adicionar testes novos confirma "zero regressão" com evidência e separa o que você quebrou do que já estava. Depois some os testes do item.
+- **Cópia = `cp` + bloco escopado.** Não reescrever o HTML de 190 KB: copiar inteiro e inserir um bloco autocontido no topo, com `<style>` escopado por classe própria (`.i13ref`). Zero risco de colidir com o app.
+- **Mudança aditiva + sinal derivado.** Nunca remover campo que o render usa; adicionar o novo e derivar o antigo. Isso mantém a suíte verde sem tocar no front-end.
+- **Fundação ≠ religar UI.** Não gaste tokens religando chips/avisos no item de fundação; isso é escopo dos itens de interface. Feche a fundação com testes de estado (JSON), não de render.
+- **OpenSpec em 3 comandos.** `openspec new change` → escrever os 4 artefatos → `openspec validate`. Usar `openspec status --change <n> --json` e `openspec instructions <artefato> --change <n> --json` para não adivinhar formato.
+- **Achado transversal já registrado:** a seleção **já** vive separada do domínio (`web_bridge.py:78,144`) — não re-investigar a "regressão do selecionado dentro do Programa"; ela não existe.
 
 ---
 

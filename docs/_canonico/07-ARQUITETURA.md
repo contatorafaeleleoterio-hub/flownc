@@ -40,9 +40,9 @@
 | `screen` | tela ativa (`lote`/`editor`/`verify`/`dash`) |
 | `folder` | pasta lembrada (origem dos programas) |
 | `importFolder` | candidatos da gaveta de importação (antes de entrar na área) |
-| `programs` | programas na área de trabalho (`id`, `name`, `path`, `mod`, `size`, `chips`) |
+| `programs` | programas na área de trabalho (`id`, `name`, `path`, `mod`, `size`, `chips`, `execucao`); cada chip tem `status` (5 situações) + `conflict` derivado |
 | `selectedProgramIds` | ids marcados (escopo de edição e de verificação, compartilhado) |
-| `edits` | edições do lote (resumo: `id`, tipo, `label`) |
+| `edits` | edições do lote (resumo: `id`, tipo, `label`, `status`) |
 | `summary` | contadores reais (`programsWithEdits`, `plannedEdits`, `warnings`) |
 | `modal` | modal ativo (confirmação/progresso/relatório) ou `null` |
 | `verify` | resultado do verificador (tabela código × programa), quando aplicável |
@@ -100,13 +100,18 @@
 ### Gravação atômica e verificada (sem backup)
 `ler → editar em memória → hash do conteúdo pretendido → escrever .tmp → fsync → renomear sobre o original → reler e conferir SHA-256`. **Sem backup** (fonte de verdade = PC do programador). Divergência/falha mantém o original e reporta por arquivo (falha parcial nunca silenciada).
 
-### Estados da alteração
-| Estado | Significado | Publica? |
-|--------|-------------|----------|
-| Rascunho | parâmetros incompletos | ❌ |
-| Válida | parâmetros completos + escopo associado | ✅ |
-| Órfã | sem programa no escopo | ❌ (bloqueia o lote) |
-| Conflito | mesmo código com destinos divergentes no mesmo programa | ❌ (bloqueia o lote) |
+### Estados da alteração (5 situações — ITEM-13, decisão 02/07/2026)
+Enum único `StatusAlteracao` em `flownc/core/models.py` (`pendente/aplicada/nao_encontrada/conflito/orfa`). Fonte única de render dos itens 1/3/5/12. "Rascunho" descartado (no FlowNC a alteração só entra completa).
+
+| `status` | Significado | Sinal | Publica? |
+|----------|-------------|-------|----------|
+| `pendente` | montei, ainda não executei | chip na cor do tipo | ✅ |
+| `aplicada` | executou e deu certo | chip verde ✓ | — (já feita) |
+| `nao_encontrada` | código ausente naquele programa | aviso ⚠ âmbar | ✅ (0 ocorrência) |
+| `conflito` | mesmo código com destinos divergentes no mesmo programa | aviso ⚠ vermelho | ❌ bloqueia |
+| `orfa` | alteração sem programa marcado | aviso ⚠ âmbar | ❌ bloqueia |
+
+Mapeamento com a lista antiga: `Válida→pendente`, `Órfã→orfa`, `Conflito→conflito`; acrescidos `aplicada` e `nao_encontrada` (execução). **Retrocompat:** o sinal legado `conflict:bool` é derivado de `status` (`true` para `nao_encontrada/conflito/orfa`), preservando o render atual. **Execução por programa:** `execucao = {aplicadas, total, quando} | null`, preenchido por `publish`.
 
 ### Máquina de estado do lote (cadeia de alterações)
 ```

@@ -39,6 +39,38 @@ class Severity(str, Enum):
     CRITICAL = "critical"  # vermelho (bloqueia salvar)
 
 
+class StatusAlteracao(str, Enum):
+    """As 5 situacoes de uma alteracao do lote (ITEM-13, decisao 02/07/2026).
+
+    Fonte unica de render dos itens de interface 1/3/5/12. Mapeia a tabela de
+    'Estados da alteracao' de 07-ARQUITETURA.md: Valida->PENDENTE, Orfa->ORFA,
+    Conflito->CONFLITO; acrescidos APLICADA e NAO_ENCONTRADA (execucao).
+    """
+
+    PENDENTE = "pendente"              # montei, ainda nao executei — chip normal, publica
+    APLICADA = "aplicada"             # executou e deu certo — chip verde, sem acao
+    NAO_ENCONTRADA = "nao_encontrada"  # codigo ausente no programa — aviso ambar, publica (0)
+    CONFLITO = "conflito"             # mesmo codigo com dois destinos — aviso vermelho, bloqueia
+    ORFA = "orfa"                     # alteracao sem programa marcado — aviso ambar, bloqueia
+
+    @property
+    def bloqueia(self) -> bool:
+        """True quando a situacao impede a execucao (conflito/orfa)."""
+        return self in (StatusAlteracao.CONFLITO, StatusAlteracao.ORFA)
+
+    @property
+    def conflict_legado(self) -> bool:
+        """Sinal legado `conflict:bool` derivado (retrocompat do render atual).
+
+        Verdadeiro para nao_encontrada/conflito/orfa — preserva o ambar de hoje.
+        """
+        return self in (
+            StatusAlteracao.NAO_ENCONTRADA,
+            StatusAlteracao.CONFLITO,
+            StatusAlteracao.ORFA,
+        )
+
+
 @dataclass(frozen=True)
 class Rule:
     """Regra de substituicao (PRD secao 7.2)."""

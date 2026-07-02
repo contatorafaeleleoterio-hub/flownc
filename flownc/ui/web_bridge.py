@@ -18,7 +18,7 @@ from PySide6.QtWidgets import QFileDialog
 from core.file_handler import read_file
 from core.inplace_save import salvar_no_lugar
 from core.matcher import find_spans
-from core.models import Mode
+from core.models import Mode, StatusAlteracao
 from core.rename_file import nome_invalido, renomear_em_duas_fases
 from ui.components.compositor_v4 import Edicao
 from ui.lote_scan import aplicar_edicoes_no_programa, no_escopo, scan_lote, track_renomeacoes
@@ -600,11 +600,17 @@ class FlowNCBridge(QObject):
     @Slot(result=str)
     def publish(self) -> str:
         """Publica de verdade: gravacao in-place atomica + renomeacao em 2 fases."""
+        bloqueio = self._bloqueio_execucao()
+        if bloqueio:
+            return self._err(bloqueio)
         erros: list[str] = []
         gravados = 0
         edicoes = [e for (_i, e) in self._edits]
+        quando = datetime.now().strftime("%d/%m %H:%M")
+        prog_por_id = {p["id"]: p for p in self._state["programs"]}
         for program_id, path in list(self._paths.items()):
-            if not any(p["id"] == program_id for p in self._state["programs"]):
+            prog = prog_por_id.get(program_id)
+            if prog is None:
                 continue
             try:
                 texto, info = read_file(path)
@@ -619,6 +625,7 @@ class FlowNCBridge(QObject):
             res = salvar_no_lugar(path, out, info)
             if res.ok:
                 gravados += 1
+                prog["execucao"] = self._resultado_execucao(prog, quando)
             else:
                 erros.append(f"{path.name}: {res.mensagem}")
         renomeados = self._aplicar_renomeacoes(edicoes, erros)
@@ -775,46 +782,111 @@ class FlowNCBridge(QObject):
         for p in self._state["programs"]:
             chips: list[dict[str, Any]] = []
             name = p["id"]
+            # Programa ja executado nesta sessao? (execucao gravada por publish)
+            executado = bool(p.get("execucao"))
             for idx, (eid, ed) in enumerate(self._edits):
                 if not no_escopo(ed, name):
                     continue
                 n = n_lookup.get((idx, name), 0)
                 if ed.tipo == "swap":
-                    chips.append({
+                    status = self._status_por_ocorrencia(n, executado)
+                    chips.append(self._com_status({
                         "editId": eid,
                         "type": "rem" if not ed.destino else "sub",
                         "from": ed.origem,
                         "to": ed.destino or "(remover)",
                         "code": ed.origem,
-                        "conflict": n == 0,
                         "conflictMsg": f"{ed.origem} nao encontrado em {name}" if n == 0 else "",
-                    })
+                    }, status))
                 elif ed.tipo == "ins":
-                    chips.append({
+                    status = self._status_por_ocorrencia(n, executado)
+                    chips.append(self._com_status({
                         "editId": eid,
                         "type": "ins",
                         "block": ed.texto,
                         "pos": "after" if ed.modo == "code" else ("start" if ed.linha == 0 else "end"),
                         "anchor": ed.codigo if ed.modo == "code" else "",
-                        "conflict": n == 0,
-                    })
+                    }, status))
                 elif ed.tipo == "rename":
                     r = ren_por_origem.get(name)
-                    conflict = bool(r and (r.duplicado or r.colide_disco))
-                    chips.append({
+                    if r and (r.duplicado or r.colide_disco):
+                        status = StatusAlteracao.CONFLITO
+                    else:
+                        status = StatusAlteracao.APLICADA if executado else StatusAlteracao.PENDENTE
+                    chips.append(self._com_status({
                         "editId": eid,
                         "type": "ren",
                         "prefix": ed.novo_nome,
                         "newName": r.novo if r else ed.novo_nome,
-                        "conflict": conflict,
-                    })
+                    }, status))
             p["chips"] = chips
 
+        nomes_programas = [p["id"] for p in self._state["programs"]]
         self._state["edits"] = [
-            {"id": eid, "type": ed.tipo, "label": self._edit_label(ed)}
+            {
+                "id": eid,
+                "type": ed.tipo,
+                "label": self._edit_label(ed),
+                "status": self._status_edicao(ed, nomes_programas).value,
+            }
             for (eid, ed) in self._edits
         ]
         self._recompute_summary()
+
+    @staticmethod
+    def _resultado_execucao(prog: dict[str, Any], quando: str) -> dict[str, Any]:
+        """Resultado de execucao por programa: aplicadas / total / quando.
+
+        `total` = alteracoes no escopo do programa; `aplicadas` = as que tinham
+        onde agir (exclui nao_encontrada/conflito/orfa). Derivado dos chips atuais.
+        """
+        chips = prog.get("chips", [])
+        total = len(chips)
+        aplicadas = sum(
+            1 for c in chips
+            if c.get("status") not in (
+                StatusAlteracao.NAO_ENCONTRADA.value,
+                StatusAlteracao.CONFLITO.value,
+                StatusAlteracao.ORFA.value,
+            )
+        )
+        return {"aplicadas": aplicadas, "total": total, "quando": quando}
+
+    def _bloqueio_execucao(self) -> str:
+        """Mensagem de bloqueio se houver alteracao em conflito/orfa; senao ''."""
+        for e in self._state.get("edits", []):
+            if e.get("status") == StatusAlteracao.ORFA.value:
+                return "Ha alteracao sem programa marcado — marque um programa ou remova a alteracao."
+        for p in self._state.get("programs", []):
+            for c in p.get("chips", []):
+                if c.get("status") == StatusAlteracao.CONFLITO.value:
+                    return "Ha conflito entre alteracoes — resolva antes de executar."
+        return ""
+
+    @staticmethod
+    def _status_por_ocorrencia(n: int, executado: bool) -> StatusAlteracao:
+        """Situacao de um chip swap/ins a partir da contagem de ocorrencias.
+
+        n==0 -> nao encontrada (publica, 0 ocorrencia). Caso contrario, aplicada
+        se o programa ja foi executado nesta sessao, senao pendente.
+        """
+        if n == 0:
+            return StatusAlteracao.NAO_ENCONTRADA
+        return StatusAlteracao.APLICADA if executado else StatusAlteracao.PENDENTE
+
+    @staticmethod
+    def _com_status(chip: dict[str, Any], status: StatusAlteracao) -> dict[str, Any]:
+        """Anexa `status` e o `conflict` legado derivado (retrocompat do render)."""
+        chip["status"] = status.value
+        chip["conflict"] = status.conflict_legado
+        return chip
+
+    @staticmethod
+    def _status_edicao(ed: Edicao, nomes_programas: list[str]) -> StatusAlteracao:
+        """Situacao da edicao no nivel do lote — detecta `orfa` (sem programa)."""
+        if not any(no_escopo(ed, nome) for nome in nomes_programas):
+            return StatusAlteracao.ORFA
+        return StatusAlteracao.PENDENTE
 
     @staticmethod
     def _edit_label(ed: Edicao) -> str:

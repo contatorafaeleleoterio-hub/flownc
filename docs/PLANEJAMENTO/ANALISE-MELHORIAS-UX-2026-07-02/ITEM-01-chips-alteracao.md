@@ -36,6 +36,7 @@ Nenhuma. Primeiro no DS (novo anatomia do chip), depois contrato.
 ## 10. Melhorias adicionais
 Truncar resumo a 20 chars com ellipsis + tooltip completo. Altura fixa 24px reforça a linha compacta do item 2.
 
-## 11. Validar com o Mestre
-- Manter a gaveta de detalhe inline (`.exprow-expand`) como visualização opcional, com ✎/✕ passando a viver **no próprio chip**?
-- ✎ do chip abre "editar a alteração" — existe fluxo de edição de alteração hoje? (hoje só remove). Confirmar escopo.
+## 11. Decidido com o Mestre (02/07/2026)
+- **Gaveta de detalhe: MANTER.** Clicar no corpo do chip expande os detalhes completos (`.exprow-expand`). Boa prática UI/UX: chip mostra resumo essencial na hora; detalhe completo a um clique (resumo→detalhe sob demanda). ✕ e ✎ vivem no próprio chip com `stopPropagation`; corpo abre a gaveta.
+- **✎ (lápis) no chip: APROVADO.** Serve para **corrigir os dados daquela alteração** (ex.: "M03→M04" ⇒ "M03→M05"). **Não** é o Editor 2D (ITEM-08) nem abre o editor de código — são coisas distintas. É fluxo novo (hoje só remove); implementar junto ao padrão do chip.
+- **Ordem:** este item é **P1**, entra depois da fundação (ITEM-13→11→10). Ver `00-ORDEM-DE-EXECUCAO.md`.

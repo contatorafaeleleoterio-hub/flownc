@@ -689,6 +689,14 @@
   .chip.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
   .chip.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
 
+  /* Aviso — estados de atenção da alteração (ITEM-13): não encontrada / conflito / órfã.
+     Distinto do chip: o chip diz o que VAI acontecer (pendente/aplicada); o aviso pede ATENÇÃO. */
+  .aviso{display:inline-flex;align-items:center;gap:6px;padding:4px var(--sp-8);border-radius:var(--radius-sm);
+    font:600 12px/1 var(--sans);border:1px solid transparent;white-space:nowrap;}
+  .aviso .ai{font:700 12px/1 var(--sans);}
+  .aviso.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);} /* nao_encontrada, orfa */
+  .aviso.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}      /* conflito — bloqueia */
+
   /* Estados nomeados do Editor de Lote (contrato do refinado) */
   .ds-editor-hint{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--sans);color:var(--warn);
     background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--radius-pill);padding:6px 12px;width:fit-content;}
@@ -1861,6 +1869,25 @@
         <div class="hint" style="margin:8px 0 0">64% · 8 de 12 processados</div>
         <div style="height:18px"></div>
         <div class="toast"><span class="ic">OK</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
+
+        <div style="height:22px"></div>
+        <h2 style="margin-top:0">Estados da alteração — 5 situações (ITEM-13)</h2>
+        <p class="hint">Fonte única de render (itens 1/3/5/12). <b>Chip</b> = o que vai acontecer (pendente/aplicada). <b>Aviso ⚠</b> = algo que precisa de atenção (não encontrada/conflito/órfã).</p>
+        <div class="btnrow" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="chip sub"><span class="ci">⇄</span> M03 → M04</span>
+          <span class="chip applied"><span class="ci">✓</span> M03 → M04</span>
+          <span class="aviso warn"><span class="ai">⚠</span> M03 não encontrado</span>
+          <span class="aviso err"><span class="ai">⚠</span> M03 com 2 destinos</span>
+          <span class="aviso warn"><span class="ai">⚠</span> sem programa marcado</span>
+        </div>
+        <ul class="hint" style="margin:6px 0 0;padding-left:18px;line-height:1.7">
+          <li><b>pendente</b> — chip na cor do tipo (substituir/inserir/renomear/remover). Publica ✅</li>
+          <li><b>aplicada</b> — chip verde com ✓; sem ação (já feita)</li>
+          <li><b>não encontrada</b> — aviso âmbar; publica ✅ (0 ocorrência)</li>
+          <li><b>conflito</b> — aviso vermelho; bloqueia executar ❌</li>
+          <li><b>órfã</b> — aviso âmbar; bloqueia executar ❌</li>
+        </ul>
+        <p class="hint" style="margin-top:10px"><b>Interação:</b> chip pendente tem ✎ (corrigir a alteração) e ✕ (remover) on-hover, e clique no corpo abre a gaveta de detalhe (`stopPropagation`); avisos não têm ação inline. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
       </section>
 
       <section>

@@ -466,6 +466,14 @@ button{font-family:inherit;}
 .chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
 .chip.applied{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);cursor:default;}
 
+/* Aviso — estados de atenção da alteração (ITEM-13): não encontrada / conflito / órfã.
+   Distinto do chip (que diz o que VAI acontecer). Espelha o DS 03/04. */
+.aviso{display:inline-flex;align-items:center;gap:6px;padding:4px var(--sp-8);border-radius:var(--radius-sm);
+  font:600 12px/1 var(--sans);border:1px solid transparent;white-space:nowrap;}
+.aviso .ai{font:700 12px/1 var(--sans);}
+.aviso.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);} /* nao_encontrada, orfa */
+.aviso.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}      /* conflito — bloqueia */
+
 .chip-more{display:inline-flex;align-items:center;padding:4px 9px;border-radius:var(--radius-sm);
   font:600 12px/1 var(--sans);background:var(--sec-tint);border:1px solid var(--border);
   color:var(--tx-2);cursor:pointer;}

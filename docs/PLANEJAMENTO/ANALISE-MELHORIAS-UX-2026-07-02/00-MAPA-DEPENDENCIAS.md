@@ -1,5 +1,8 @@
 # Análise de Melhorias UX — FlowNC — Mapa de Dependências e Sequência
 
+> **⚠️ ORDEM DE EXECUÇÃO: ler `00-ORDEM-DE-EXECUCAO.md` PRIMEIRO.** O número do `ITEM-NN` é só etiqueta, não a ordem de fazer. A ordem correta começa pela fundação (ITEM-13 → 11 → 10).
+
+
 > **Protocolo:** `docs/operacional/PROTOCOLO-DE-MELHORIAS.md` — **Fase 1 (Diagnóstico, somente leitura)**.
 > **Entrada:** 13 melhorias (Área de Trabalho + Editor), formato EARS onde aplicável.
 > **Saída:** 1 documento de análise por item (`ITEM-01`…`ITEM-13`) + este mapa.
