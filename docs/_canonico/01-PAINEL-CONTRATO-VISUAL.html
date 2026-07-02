@@ -490,6 +490,20 @@ button{font-family:inherit;}
 .aviso .ai{font:700 12px/1 var(--sans);}
 .aviso.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);} /* nao_encontrada, orfa */
 .aviso.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}      /* conflito — bloqueia */
+/* ITEM-03 — aviso herda a anatomia do chip (altura, acoes on-hover, tooltip 500ms) */
+.aviso{position:relative;height:24px;cursor:pointer;transition:filter var(--t-fast);}
+.aviso:hover{filter:brightness(.97);}
+.aviso .chip-tx{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.aviso .chip-acts{display:none;align-items:center;gap:2px;margin-left:2px;}
+.aviso:hover .chip-acts,.aviso:focus-within .chip-acts,.aviso.kbd .chip-acts{display:inline-flex;}
+.aviso .chip-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:none;background:transparent;color:currentColor;cursor:pointer;border-radius:3px;opacity:.75;}
+.aviso .chip-btn:hover{opacity:1;background:rgba(0,0,0,.10);}
+.aviso .chip-btn:focus-visible{opacity:1;outline:2px solid var(--focus,#2563eb);outline-offset:1px;}
+.aviso .chip-btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.aviso[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;z-index:40;background:var(--tx-1);color:#fff;font:600 11px/1.3 var(--sans);white-space:nowrap;padding:5px 8px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(2px);pointer-events:none;transition:opacity .12s;transition-delay:0s;}
+.aviso[data-tip]:hover::after,.aviso[data-tip]:focus-visible::after{opacity:1;transform:translateY(0);transition-delay:.5s;}
+@media(prefers-reduced-motion:reduce){.aviso[data-tip]::after{transition:none;}}
+.rmchip.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}
 
 .chip-more{display:inline-flex;align-items:center;padding:4px 9px;border-radius:var(--radius-sm);
   font:600 12px/1 var(--sans);background:var(--sec-tint);border:1px solid var(--border);
@@ -1702,8 +1716,8 @@ const DEMO_STATE = {
     {id:'O2501',name:'O2501.cnc',path:FOLDER.path,mod:'20/06 11:15',size:'1,8 KB',
      chips:[{type:'sub',from:'M09',to:'M08',conflict:false},{type:'ren',prefix:'FURO_',newName:'FURO_001',conflict:false}]},
     {id:'O2502',name:'O2502.cnc',path:FOLDER.path,mod:'19/06 09:00',size:'2,4 KB',
-     chips:[{type:'ins',block:'M08',pos:'start',conflict:false},{type:'sub',from:'G54',to:'G55',conflict:true,conflictMsg:'G54 não encontrado em O2502 — usa G55'}]},
-    {id:'O2503',name:'O2503.cnc',path:FOLDER.path,mod:'18/06 16:45',size:'1,6 KB',chips:[]}
+     chips:[{type:'ins',block:'M08',pos:'start',conflict:false},{type:'sub',from:'G54',to:'G55',conflict:true,status:'nao_encontrada',conflictMsg:'G54 não encontrado em O2502'}]},
+    {id:'O2503',name:'O2503.cnc',path:FOLDER.path,mod:'18/06 16:45',size:'1,6 KB',chips:[{type:'ren',prefix:'PEÇA_',newName:'PEÇA_001',conflict:true,status:'conflito',conflictMsg:'Dois programas receberiam o nome PEÇA_001'}]}
   ],
   edits: [],
   selectedProgramIds: [],
@@ -2196,9 +2210,14 @@ function addImportedToWorkspace(){
 // ===== RENDER FILE LIST =====
 const CHIP_LABEL={sub:'Substituir',ins:'Inserir',ren:'Renomear',rem:'Remover'};
 const CHIP_ICON={sub:'⇄',ins:'+',ren:'Aa',rem:'−'};
-function chipCls(c){if(executed&&!c.conflict)return'applied';if(c.conflict)return'warn';return c.type;}
-function chipIcon(c){return c.conflict?'⚠':CHIP_ICON[c.type];}
-function chipText(c){if(executed&&!c.conflict)return'✓ Aplicado';if(c.conflict)return'⚠ '+CHIP_LABEL[c.type];return CHIP_LABEL[c.type];}
+const AVISO_CLS={nao_encontrada:'warn',orfa:'warn',conflito:'err'};
+const AVISO_LABEL={nao_encontrada:'não encontrado',orfa:'programa removido',conflito:'conflito'};
+function alterStatus(c){return c.status||(c.conflict?'nao_encontrada':(executed?'aplicada':'pendente'));}
+function isAviso(c){return !!AVISO_CLS[alterStatus(c)];}
+function avisoCls(c){return AVISO_CLS[alterStatus(c)]||'warn';}
+function chipCls(c){if(isAviso(c))return avisoCls(c);if(alterStatus(c)==='aplicada')return'applied';return c.type;}
+function chipIcon(c){return isAviso(c)?'⚠':CHIP_ICON[c.type];}
+function chipText(c){if(alterStatus(c)==='aplicada')return'✓ Aplicado';if(isAviso(c))return'⚠ '+CHIP_LABEL[c.type];return CHIP_LABEL[c.type];}
 function chipDetail(c){
   if(c.type==='sub')return`${c.from} → ${c.to}`;
   if(c.type==='ins')return`${c.block} · ${({start:'no início',end:'no final',after:'após código'})[c.pos]||c.pos}`;
@@ -2238,7 +2257,7 @@ function renderFiles(){
       const shown=new Set();const order=[];
       chips.forEach((c,i)=>{if(order.length<2){order.push(i);shown.add(i);}});
       chips.forEach((c,i)=>{if(c.conflict&&!shown.has(i)){order.push(i);shown.add(i);}});
-      order.forEach(ci=>{const c=chips[ci];const _d=chipDetail(c);const _full=(CHIP_LABEL[c.type]||'')+': '+_d;const _ic=(executed&&!c.conflict)?'✓':chipIcon(c);chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>`;});
+      order.forEach(ci=>{const c=chips[ci];const _d=chipDetail(c);const _full=(CHIP_LABEL[c.type]||'')+': '+_d;const _acts=`<span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;if(isAviso(c)){const _tip=c.conflictMsg||('⚠ '+_full);chipsHtml+=`<span class="aviso ${avisoCls(c)}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;}else{const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;}});
       const extra=chips.length-shown.size;
       if(extra>0){const firstHidden=chips.findIndex((c,i)=>!shown.has(i));chipsHtml+=`<span class="chip-more" tabindex="0" role="button" onclick="expandChip(${fi},${firstHidden})">+${extra}</span>`;}
     }

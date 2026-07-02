@@ -1,17 +1,17 @@
 # Handoff — FlowNC — 02/07/2026
 
-Status: **P0 (fundação) COMPLETA + 1º item P1 fechado.** ITEM-13, 11, 10 e 01 implementados e arquivados. 248 testes verdes, ruff limpo.
+Status: **P1 em andamento — ITEM-03 fechado.** P0 (13/11/10) + P1 (01, 03) implementados. 248 testes verdes, ruff limpo.
 
 Feito nesta sessão:
-- **ITEM-11** (4 dimensões ortogonais de estado): matriz documentada em `07-ARQUITETURA.md`; regras (avisos derivados, "executando" só-visual, "parcial" derivado); 5 testes de ortogonalidade (`test_dimensoes_estado.py`). Change arquivada; spec `dimensoes-estado-lote`.
-- **ITEM-10** (acúmulo independe da seleção): `selectProgram` deixou de podar `_edits` ao desmarcar (decisão do Mestre: alteração fica; remove só pelo ✕). Teste antigo reescrito + 3 regressões. Princípio 6 no `02-CONTEXTO §10`. Change arquivada; spec `acumulo-alteracoes-por-programa`.
-- **ITEM-01** (anatomia do chip): ícone + resumo ≤20 + ✎/✕ on-hover + tooltip 500ms + teclado. DS `03/04` v2.6.0 (CSS + 2 demos: "Estados" e "Listas e cartões") → contrato `01` idêntico à cópia aprovada. Sem mudança de backend (✎ reusa `switchTab`+`removeProgramEdit`). Change arquivada; spec `chip-alteracao`.
-- **Playbook para itens VISUAIS** criado em `00-ORDEM-DE-EXECUCAO.md` (script Python p/ editar o HTML gigante sem lê-lo; DS→contrato idênticos; reuso > backend; só pytest p/ regressão).
+- **ITEM-03** (exclusão mútua chip × aviso): render por tabela única `status → chip | aviso`. `pendente`/`aplicada` = chip; `nao_encontrada`/`orfa`/`conflito` = aviso ⚠ (nunca coexistem). Dois tons: `.aviso.warn` âmbar / `.aviso.err` vermelho. Aviso herda a anatomia do chip (resumo, ✎/✕, tooltip 500ms, gaveta) + `.rmchip.err`. Helpers `alterStatus/isAviso/avisoCls` no `01`; `chipCls/chipIcon/chipText` viraram status-driven.
+- **Backend intocado** — `web_bridge` já entrega `chip.status` desde o ITEM-13; front deriva.
+- DS `03` + `04` (v2.7.0) sincronizados; contrato `01` idêntico à cópia aprovada. Change OpenSpec `chip-vs-aviso` criada e **validada** (4/4).
+- Cópia aprovada: `docs/PLANEJAMENTO/ANALISE-MELHORIAS-UX-2026-07-02/SUGESTAO-ITEM-03-chip-vs-aviso.html`.
 
-Onde parou: ITEM-01 fechado e arquivado. Nenhuma change OpenSpec ativa. Nada commitado ainda (fazer no commit de fim de sessão).
+Onde parou: ITEM-03 implementado e validado no OpenSpec (falta só `/opsx:archive`, quando o Mestre pedir). Pendência do ciclo: **task 4.2 — revisão visual app↔contrato** (não executada — o Mestre optou por encerrar).
 
-Próximo passo: **ITEM-03** (diferenciar chip × aviso) — item VISUAL, seguir os 6 passos + playbook visual. Ler `00-ORDEM-DE-EXECUCAO.md` primeiro.
+Próximo passo: **ITEM-05** (estado de "execução concluída") — P1, passo 6 na ordem. Item visual → seguir os 6 passos + playbook visual. Antes, se quiser, rodar a revisão visual pendente do ITEM-03.
 
 Blockers: nenhum.
 
-Retomar com: "continuar"
+Retomar com: "continuar ITEM-05"

@@ -55,7 +55,7 @@ O contrato `01` tem ~3600 linhas: **nunca** o leia inteiro nem o reescreva. Sequ
 
 > Fluxo completo por item = **6 passos** (cópia→aprova→DS→contrato→OpenSpec→implementa). Itens de **fundação** (13/11/10) pulam passos 1–4 (sem visual); itens **visuais** (01, 03, 05, 12…) fazem todos.
 
-> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ (P0 completa + 1º P1). **Próximo: ITEM-03** (diferenciar chip × aviso). 248 testes verdes.
+> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ · **ITEM-03** ✅ (P0 completa + 2 P1). **Próximo: ITEM-05** (estado de "execução concluída"). 248 testes verdes. ITEM-03: change `chip-vs-aviso` validada (falta `/opsx:archive`); revisão visual 4.2 pendente.
 
 ## Fluxo de implementação de cada item (inegociável)
 Para todo item com parte visual, seguir nesta ordem: **Design System (`03`/`04`) → Contrato Visual (`01`) → Bridge (`web_bridge.py`) → Core (`flownc/core/`) → JS/HTML do app**. DS ↔ painel são espelhos; nada de "port aproximado".

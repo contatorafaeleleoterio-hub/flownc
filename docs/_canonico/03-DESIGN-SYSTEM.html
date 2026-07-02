@@ -718,6 +718,20 @@
   .aviso .ai{font:700 12px/1 var(--sans);}
   .aviso.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);} /* nao_encontrada, orfa */
   .aviso.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}      /* conflito — bloqueia */
+  /* ITEM-03 — aviso herda a anatomia do chip (altura, acoes on-hover, tooltip 500ms) */
+  .aviso{position:relative;height:24px;cursor:pointer;transition:filter var(--t-fast);}
+  .aviso:hover{filter:brightness(.97);}
+  .aviso .chip-tx{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .aviso .chip-acts{display:none;align-items:center;gap:2px;margin-left:2px;}
+  .aviso:hover .chip-acts,.aviso:focus-within .chip-acts,.aviso.kbd .chip-acts{display:inline-flex;}
+  .aviso .chip-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:none;background:transparent;color:currentColor;cursor:pointer;border-radius:3px;opacity:.75;}
+  .aviso .chip-btn:hover{opacity:1;background:rgba(0,0,0,.10);}
+  .aviso .chip-btn:focus-visible{opacity:1;outline:2px solid var(--focus,#2563eb);outline-offset:1px;}
+  .aviso .chip-btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .aviso[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;z-index:40;background:var(--tx-1);color:#fff;font:600 11px/1.3 var(--sans);white-space:nowrap;padding:5px 8px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(2px);pointer-events:none;transition:opacity .12s;transition-delay:0s;}
+  .aviso[data-tip]:hover::after,.aviso[data-tip]:focus-visible::after{opacity:1;transform:translateY(0);transition-delay:.5s;}
+  @media (prefers-reduced-motion: reduce) { .aviso[data-tip]::after { transition: none; } }
+  .rmchip.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}
 
   /* Estados nomeados do Editor de Lote (contrato do refinado) */
   .ds-editor-hint{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--sans);color:var(--warn);
@@ -1898,9 +1912,9 @@
         <div class="btnrow" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
           <span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: M03 → M04" aria-label="Substituir: M03 → M04"><span class="ci">⇄</span><span class="chip-tx">M03 → M04</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
           <span class="chip applied" tabindex="0" role="listitem" data-tip="Aplicada: M03 → M04" aria-label="Aplicada: M03 → M04"><span class="ci">✓</span><span class="chip-tx">M03 → M04</span></span>
-          <span class="aviso warn"><span class="ai">⚠</span> M03 não encontrado</span>
-          <span class="aviso err"><span class="ai">⚠</span> M03 com 2 destinos</span>
-          <span class="aviso warn"><span class="ai">⚠</span> sem programa marcado</span>
+          <span class="aviso warn" tabindex="0" role="listitem" data-tip="M03 não encontrado no programa" aria-label="Aviso: M03 não encontrado"><span class="ai">⚠</span><span class="chip-tx">M03 não encontrado</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
+          <span class="aviso err" tabindex="0" role="listitem" data-tip="M03 com 2 destinos — resolva o conflito" aria-label="Aviso: M03 com 2 destinos"><span class="ai">⚠</span><span class="chip-tx">M03 com 2 destinos</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
+          <span class="aviso warn" tabindex="0" role="listitem" data-tip="Programa removido da área — alteração órfã" aria-label="Aviso: sem programa marcado"><span class="ai">⚠</span><span class="chip-tx">sem programa marcado</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
         </div>
         <ul class="hint" style="margin:6px 0 0;padding-left:18px;line-height:1.7">
           <li><b>pendente</b> — chip na cor do tipo (substituir/inserir/renomear/remover). Publica ✅</li>
@@ -1909,7 +1923,7 @@
           <li><b>conflito</b> — aviso vermelho; bloqueia executar ❌</li>
           <li><b>órfã</b> — aviso âmbar; bloqueia executar ❌</li>
         </ul>
-        <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`); avisos não têm ação inline. <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco (útil quando o resumo foi cortado). <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; `role="listitem"` dentro de lista com `aria-label`; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
+        <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`). <b>Aviso (ITEM-03):</b> herda a MESMA anatomia do chip — resumo truncado, ✎/✕ on-hover/foco, tooltip com a mensagem da falha e gaveta no clique. Nunca coexiste com um chip para a mesma alteração (render por tabela única `status → chip | aviso`): âmbar `.aviso.warn` para <b>não encontrada</b>/<b>órfã</b>, vermelho `.aviso.err` para <b>conflito</b> (bloqueia). <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco (útil quando o resumo foi cortado). <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; `role="listitem"` dentro de lista com `aria-label`; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
       </section>
 
       <section>
