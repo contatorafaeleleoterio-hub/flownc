@@ -8,11 +8,13 @@ a = Analysis(
         ('ui/style.qss', 'ui'),
         ('assets/fonts', 'assets/fonts'),
         ('assets/logo', 'assets/logo'),
+        ('assets/js', 'assets/js'),
         ('data_default', 'data_default'),
         # UI real (HTML) carregada pelo web_shell + recursos que o HTML referencia
         # por caminho relativo: fontes em ../../flownc/assets/fonts e logo em ../logo.
         ('../docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html', 'docs/_canonico'),
         ('assets/fonts', 'flownc/assets/fonts'),
+        ('assets/js', 'flownc/assets/js'),
         ('../docs/logo', 'docs/logo'),
     ],
     hiddenimports=[],

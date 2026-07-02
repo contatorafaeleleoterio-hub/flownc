@@ -862,6 +862,52 @@
   .nc-param { color: var(--warn); }                      /* Parâmetros (F, S, T, D, H) - Dourado/Âmbar */
   .nc-comment { color: var(--tx-3); font-style: italic; } /* Comentários - Cinza */
 
+  /* Customização do CodeMirror 6 para o tema FlowNC */
+  .cm-editor {
+    height: 100%;
+    font-family: var(--mono) !important;
+    font-size: 13px !important;
+    background: var(--code-bg) !important;
+    color: var(--tx-1) !important;
+  }
+  .cm-editor .cm-scroller {
+    font-family: var(--mono) !important;
+    line-height: 2em !important;
+    outline: none !important;
+  }
+  .cm-editor .cm-content {
+    padding: 16px 18px !important;
+  }
+  .cm-editor .cm-gutters {
+    background: var(--surface-2) !important;
+    border-right: 1px solid var(--border) !important;
+    color: var(--tx-3) !important;
+    padding: 16px 0 !important;
+    user-select: none !important;
+  }
+  .cm-editor .cm-gutterElement {
+    padding: 0 10px !important;
+    text-align: right !important;
+  }
+  .cm-editor .cm-activeLine {
+    background: rgba(46, 107, 230, 0.10) !important;
+  }
+  .cm-editor .cm-activeLineGutter {
+    background: rgba(46, 107, 230, 0.15) !important;
+    color: var(--tx-1) !important;
+  }
+  .cm-editor .cm-cursor {
+    border-left: 2px solid var(--brand-blue) !important;
+  }
+
+  /* Tokens de realce de sintaxe do G-code mapeados do StreamLanguage */
+  .cm-g-code-g { color: var(--info) !important; font-weight: 600 !important; }
+  .cm-g-code-m { color: var(--accent) !important; font-weight: 600 !important; }
+  .cm-g-code-coord { color: var(--ok) !important; }
+  .cm-g-code-param { color: var(--warn) !important; }
+  .cm-g-code-comment { color: var(--tx-3) !important; font-style: italic !important; }
+  .cm-g-code-plain { color: var(--tx-1) !important; }
+
   .stripdemo{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start;}
   .strip{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:10px;}
   .striprow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:var(--tx-2);cursor:pointer;transition:var(--t-fast);}

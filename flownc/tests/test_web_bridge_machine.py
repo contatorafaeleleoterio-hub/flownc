@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import json
 import pytest
-from pathlib import Path
 
 from ui.web_bridge import FlowNCBridge, initial_web_state
-from ui.components.compositor_v4 import Edicao
 import app_paths
 
 

@@ -1045,6 +1045,62 @@ button{font-family:inherit;}
   .snippanel { display: none !important; }
 }
 </style>
+<script>
+  // Carrega dinamicamente o CodeMirror com base na URL para suportar tanto o canônico quanto sugestões de planejamento
+  (function() {
+    const script = document.createElement('script');
+    const isPlanning = window.location.pathname.includes('/PLANEJAMENTO/');
+    script.src = isPlanning ? '../../../flownc/assets/js/codemirror.bundle.js' : '../../flownc/assets/js/codemirror.bundle.js';
+    document.write(script.outerHTML);
+  })();
+</script>
+<style>
+/* Customização do CodeMirror 6 para o tema FlowNC */
+.cm-editor {
+  height: 100%;
+  font-family: var(--mono) !important;
+  font-size: 13px !important;
+  background: var(--code-bg) !important;
+  color: var(--tx-1) !important;
+}
+.cm-editor .cm-scroller {
+  font-family: var(--mono) !important;
+  line-height: 2em !important;
+  outline: none !important;
+}
+.cm-editor .cm-content {
+  padding: 16px 18px !important;
+}
+.cm-editor .cm-gutters {
+  background: var(--surface-2) !important;
+  border-right: 1px solid var(--border) !important;
+  color: var(--tx-3) !important;
+  padding: 16px 0 !important;
+  user-select: none !important;
+}
+.cm-editor .cm-gutterElement {
+  padding: 0 10px !important;
+  text-align: right !important;
+}
+.cm-editor .cm-activeLine {
+  background: rgba(46, 107, 230, 0.10) !important;
+}
+.cm-editor .cm-activeLineGutter {
+  background: rgba(46, 107, 230, 0.15) !important;
+  color: var(--tx-1) !important;
+}
+.cm-editor .cm-cursor {
+  border-left: 2px solid var(--brand-blue) !important;
+}
+
+/* Tokens de realce de sintaxe do G-code mapeados do StreamLanguage */
+.cm-g-code-g { color: var(--info) !important; font-weight: 600 !important; }
+.cm-g-code-m { color: var(--accent) !important; font-weight: 600 !important; }
+.cm-g-code-coord { color: var(--ok) !important; }
+.cm-g-code-param { color: var(--warn) !important; }
+.cm-g-code-comment { color: var(--tx-3) !important; font-style: italic !important; }
+.cm-g-code-plain { color: var(--tx-1) !important; }
+</style>
 </head>
 <body>
 <!--
@@ -1389,9 +1445,7 @@ button{font-family:inherit;}
                   <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
                 </div>
               </div>
-              <div class="ed-body" id="edBody"><div class="editor-shell"><div class="editor-main">
-                <div class="gutter" id="gutter"></div><div class="ecode" id="ecode"></div>
-              </div></div></div>
+              <div class="ed-body" id="edBody"><div class="editor-shell" id="editor-shell"></div></div>
               <div class="guidebar">
                 <div class="gb-cur"><span class="gb-ic">⌨</span><span class="gb-msg" id="gbMsg">Clique num código para substituir, ou abra a paleta (›).</span><button class="gb-more" id="gbMore" onclick="toggleGbHist()">histórico</button></div>
                 <div class="gb-hist" id="gbHist"></div>
@@ -2953,91 +3007,168 @@ function hl2D(line, li) {
   out += tokenize2D(line.slice(last), li, last);
   return out || '&nbsp;';
 }
-// ===== Virtualização do editor: só as linhas visíveis vão ao DOM =====
-const _EDITOR_OVERSCAN = 14; // linhas de folga acima/abaixo do viewport
-let _edLineH = 0;
-function _measureLineH() {
-  if (_edLineH) return _edLineH;
-  const c = document.getElementById('ecode');
-  if (!c) return 26;
-  const probe = document.createElement('span');
-  probe.className = 'eline';
-  probe.textContent = '0';
-  probe.style.visibility = 'hidden';
-  c.appendChild(probe);
-  _edLineH = Math.round(probe.getBoundingClientRect().height) || 26;
-  c.removeChild(probe);
-  return _edLineH;
-}
-function _codeContentTop() {
-  // Offset (em coordenadas de scroll) da 1ª linha de código dentro do scroller.
-  const scroller = document.getElementById('edBody');
-  const c = document.getElementById('ecode');
-  if (!scroller || !c) return 0;
-  const sb = scroller.getBoundingClientRect();
-  const cb = c.getBoundingClientRect();
-  return (cb.top - sb.top) + scroller.scrollTop + 16; // 16 = padding-top do .ecode
-}
-function _scrollEditorToLine(idx, center) {
-  const scroller = document.getElementById('edBody');
-  if (!scroller) return;
-  const LH = _measureLineH();
-  const top = _codeContentTop() + idx * LH;
-  scroller.scrollTop = Math.max(0, center ? (top - scroller.clientHeight / 2 + LH / 2) : top - LH);
-}
-function _paintEditorWindow() {
-  // Pinta apenas a faixa visível de linhas (gutter + código). Sem mexer no estado/lista.
-  if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
-  const f = files[activeEditorFileIdx];
-  const content = GC[f.id] || '';
-  const lines = content.split('\n');
-  const total = lines.length;
-  const c = document.getElementById('ecode');
-  const g = document.getElementById('gutter');
-  const scroller = document.getElementById('edBody');
-  const LH = _measureLineH();
-  let first = 0, last = total - 1;
-  if (scroller) {
-    const codeTop = _codeContentTop();
-    const st = scroller.scrollTop;
-    const vh = scroller.clientHeight || 600;
-    first = Math.max(0, Math.floor((st - codeTop) / LH) - _EDITOR_OVERSCAN);
-    last = Math.min(total - 1, Math.ceil((st + vh - codeTop) / LH) + _EDITOR_OVERSCAN);
-    if (last < first) last = first;
+// ===== Editor de Código Livre: CodeMirror 6 =====
+let cmEditorView = null;
+let originalGC = {}; // Snapshot original dos arquivos para controle de dirty (editado)
+
+// StreamLanguage para colorir G-code baseando-se no CSS semântico do DS
+const gCodeLanguage = CodeMirror.StreamLanguage.define({
+  token(stream) {
+    if (stream.eatSpace()) return null;
+    
+    // Comentários: iniciados por parênteses (como (COMENTARIO))
+    if (stream.peek() === '(') {
+      stream.skipTo(')');
+      if (!stream.eol()) stream.next(); // Consome o ')'
+      return "g-code-comment";
+    }
+    
+    // Palavra de código (ex: G90, X-10.5, M03)
+    let m = stream.match(/^[A-Za-z][-+]?[\d.]*/);
+    if (m) {
+      const word = m[0];
+      const L = word[0].toUpperCase();
+      if (L === 'G') return "g-code-g";
+      if (L === 'M') return "g-code-m";
+      if ('XYZABCIJKR'.indexOf(L) >= 0) return "g-code-coord";
+      if ('FSTDHPQL'.indexOf(L) >= 0) return "g-code-param";
+      return "g-code-plain";
+    }
+    
+    stream.next();
+    return null;
   }
-  const topPad = first * LH;
-  const botPad = (total - 1 - last) * LH;
-  let codeHtml = `<div class="vspace" style="height:${topPad}px"></div>`;
-  let gutHtml = `<div class="vspace" style="height:${topPad}px"></div>`;
-  for (let i = first; i <= last; i++) {
-    let html = hl2D(lines[i], i);
-    if (i === activeLineIdx && !activeTokenSel) html += '<span class="ins-caret"></span>';
-    const isCurrent = i === activeLineIdx ? ' current' : '';
-    codeHtml += `<span class="eline${isCurrent}" data-i="${i}">${html}</span>`;
-    gutHtml += `<div class="gnum" style="height:${LH}px">${i + 1}</div>`;
+});
+
+// Manipula cliques dentro do CodeMirror para manter a mecânica de clicar na palavra/linha
+function onEditorClick(event, view) {
+  const pos = view.posAtCoords({ x: event.clientX, y: event.clientY });
+  if (pos === null) return;
+  
+  const lineObj = view.state.doc.lineAt(pos);
+  const lineText = lineObj.text;
+  const lineIdx = lineObj.number - 1; // 0-indexed
+  const offsetInLine = pos - lineObj.from;
+  
+  // Acha a palavra CNC sob o clique
+  const re = /([A-Za-z][-+]?[\d.]*)/g;
+  let match, foundToken = null;
+  while ((match = re.exec(lineText))) {
+    const start = match.index;
+    const end = start + match[0].length;
+    if (offsetInLine >= start && offsetInLine <= end) {
+      foundToken = {
+        li: lineIdx,
+        s: start,
+        t: match[0]
+      };
+      break;
+    }
   }
-  codeHtml += `<div class="vspace" style="height:${botPad}px"></div>`;
-  gutHtml += `<div class="vspace" style="height:${botPad}px"></div>`;
-  c.innerHTML = codeHtml;
-  g.innerHTML = gutHtml;
-  if (activeTokenSel) {
-    const el = c.querySelector(`.tok[data-li="${activeTokenSel.li}"][data-s="${activeTokenSel.s}"]`);
-    if (el) el.classList.add('hit');
+  
+  if (pendingCode) {
+    // Modo de aplicação de snippet interativo
+    event.preventDefault();
+    if (foundToken) {
+      activeTokenSel = {
+        li: foundToken.li,
+        s: foundToken.s,
+        t: foundToken.t
+      };
+      activeLineIdx = foundToken.li;
+      
+      const single = !/\s|\n/.test(pendingCode.snip);
+      if (single) {
+        pendingAction = { kind: 'rep' };
+        guide2D(`Substituir <code>${esc(foundToken.t)}</code> por <code>${esc(pendingCode.code)}</code>? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
+      } else {
+        activeTokenSel = null;
+        pendingAction = { kind: 'ins', at: foundToken.li };
+        guide2D(`Inserir <code>${esc(pendingCode.code)}</code> abaixo desta linha? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
+      }
+    } else {
+      activeLineIdx = lineIdx;
+      activeTokenSel = null;
+      pendingAction = { kind: 'ins', at: lineIdx };
+      guide2D(`Inserir <code>${esc(pendingCode.code)}</code> abaixo da linha ${lineIdx + 1}? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
+    }
+  } else {
+    // Modo livre normal
+    activeLineIdx = lineIdx;
+    activeTokenSel = null;
+    pendingAction = null;
   }
 }
+
 function renderEditor2D() {
   if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
   const f = files[activeEditorFileIdx];
   document.getElementById('edFile').textContent = f.name;
-  _paintEditorWindow();
+  
+  const content = GC[f.id] || '';
+  
+  if (cmEditorView) {
+    const currentDoc = cmEditorView.state.doc.toString();
+    if (currentDoc !== content) {
+      const state = CodeMirror.EditorState.create({
+        doc: content,
+        extensions: [
+          CodeMirror.basicSetup,
+          gCodeLanguage,
+          CodeMirror.EditorView.updateListener.of(update => {
+            if (update.docChanged) {
+              const newContent = update.state.doc.toString();
+              GC[f.id] = newContent;
+              renderEditorStatus();
+            }
+          }),
+          CodeMirror.EditorView.domEventHandlers({
+            click(event, view) {
+              onEditorClick(event, view);
+            }
+          })
+        ]
+      });
+      cmEditorView.setState(state);
+    }
+  } else {
+    const state = CodeMirror.EditorState.create({
+      doc: content,
+      extensions: [
+        CodeMirror.basicSetup,
+        gCodeLanguage,
+        CodeMirror.EditorView.updateListener.of(update => {
+          if (update.docChanged) {
+            const newContent = update.state.doc.toString();
+            GC[f.id] = newContent;
+            renderEditorStatus();
+          }
+        }),
+        CodeMirror.EditorView.domEventHandlers({
+          click(event, view) {
+            onEditorClick(event, view);
+          }
+        })
+      ]
+    });
+    cmEditorView = new CodeMirror.EditorView({
+      state: state,
+      parent: document.getElementById('editor-shell')
+    });
+  }
+  
   renderEditorStatus();
 }
+
 function renderEditorStatus() {
   if (activeEditorFileIdx === null) return;
   const f = files[activeEditorFileIdx];
   const b = document.getElementById('edStatus');
   const saveBtn = document.getElementById('saveBtn');
-  const hasEdits = undoStack2D[f.id] && undoStack2D[f.id].length > 0;
+  
+  const hasEdits = originalGC[f.id] !== undefined && (GC[f.id] || '') !== originalGC[f.id];
+  f.dirty = hasEdits;
+  
   if (hasEdits) {
     b.className = 'badge warn';
     b.innerHTML = '<span class="dot"></span><span>editado</span>';
@@ -3053,8 +3184,22 @@ function renderEditorStatus() {
       saveBtn.textContent = 'Salvo ✓';
     }
   }
+  
+  const subIdx = f.chips.findIndex(c => c.type === 'sub' && c.from === 'Editor 2D');
+  if (f.dirty) {
+    if (subIdx < 0) {
+      f.chips.push({ type: 'sub', from: 'Editor 2D', to: 'Edição direta no arquivo', conflict: false });
+    }
+  } else {
+    if (subIdx >= 0) {
+      f.chips.splice(subIdx, 1);
+    }
+  }
+  
   renderFiles();
+  updateStats();
 }
+
 function onGotoLineKeydown(e) {
   if (e.key === 'Enter') {
     const val = parseInt(e.target.value, 10);
@@ -3067,27 +3212,39 @@ function onGotoLineKeydown(e) {
     e.stopPropagation();
   }
 }
+
 function goToLine(lineIdx) {
   if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
-  const f = files[activeEditorFileIdx];
-  const content = GC[f.id] || '';
-  const lines = content.split('\n');
-  if (lineIdx >= 0 && lineIdx < lines.length) {
+  if (!cmEditorView) return;
+  const doc = cmEditorView.state.doc;
+  const lineCount = doc.lines;
+  
+  if (lineIdx >= 0 && lineIdx < lineCount) {
+    const lineObj = doc.line(lineIdx + 1);
+    cmEditorView.dispatch({
+      selection: { anchor: lineObj.from },
+      scrollIntoView: true
+    });
+    cmEditorView.focus();
+    
+    setTimeout(() => {
+      const lines = cmEditorView.dom.querySelectorAll('.cm-line');
+      const lineEl = lines[lineIdx];
+      if (lineEl) {
+        lineEl.style.background = 'rgba(232, 93, 4, 0.2)';
+        lineEl.style.transition = 'background 0.5s ease';
+        setTimeout(() => { lineEl.style.background = ''; }, 1000);
+      }
+    }, 50);
+    
     activeLineIdx = lineIdx;
     activeTokenSel = null;
-    _scrollEditorToLine(lineIdx, true);
-    renderEditor2D();
-
-    const lineEl = document.querySelector(`.eline[data-i="${lineIdx}"]`);
-    if (lineEl) {
-      lineEl.style.background = 'rgba(232, 93, 4, 0.2)';
-      setTimeout(() => { lineEl.style.background = ''; }, 1000);
-    }
     guide2D(`Ir para linha: linha ${lineIdx + 1} selecionada.`);
   } else {
-    guide2D(`Linha ${lineIdx + 1} fora do limite do arquivo (1 a ${lines.length}).`);
+    guide2D(`Linha ${lineIdx + 1} fora do limite do arquivo (1 a ${lineCount}).`);
   }
 }
+
 function guide2D(html) {
   const hist = document.getElementById('gbHist');
   const cur = document.getElementById('gbMsg').innerHTML;
@@ -3099,42 +3256,17 @@ function guide2D(html) {
   }
   document.getElementById('gbMsg').innerHTML = html;
 }
+
 function toggleGbHist() {
   document.getElementById('gbHist').classList.toggle('show');
 }
+
 function selectToken(el) {
-  const li = +el.dataset.li, s = +el.dataset.s, t = el.dataset.t;
-  activeTokenSel = { li, s, t };
-  activeLineIdx = li;
-  renderEditor2D();
-  if (!pendingCode) {
-    // Sem código copiado: só seleciona (exploração) — NUNCA insere sozinho.
-    pendingAction = null;
-    guide2D(`<code>${esc(t)}</code> selecionado. Copie um código na paleta para substituí-lo, ou clique numa linha para inserir.`);
-    return;
-  }
-  const single = !/\s|\n/.test(pendingCode.snip);
-  if (single) {
-    pendingAction = { kind: 'rep' };
-    guide2D(`Substituir <code>${esc(t)}</code> por <code>${esc(pendingCode.code)}</code>? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
-  } else {
-    activeTokenSel = null; renderEditor2D();
-    pendingAction = { kind: 'ins', at: li };
-    guide2D(`Inserir <code>${esc(pendingCode.code)}</code> abaixo desta linha? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
-  }
 }
+
 function selectLine2D(i) {
-  activeLineIdx = i;
-  activeTokenSel = null;
-  renderEditor2D();
-  if (!pendingCode) {
-    pendingAction = null;
-    guide2D(`Linha ${i + 1} selecionada. Copie um código na paleta para inserir aqui.`);
-    return;
-  }
-  pendingAction = { kind: 'ins', at: i };
-  guide2D(`Inserir <code>${esc(pendingCode.code)}</code> abaixo da linha ${i + 1}? <button class="btn-act" onclick="confirmAction()">✓ Confirmar</button> <span class="kbd">Enter</span> · <span class="kbd">Esc</span> cancela`);
 }
+
 function copyCode(code, snip) {
   pendingCode = { code: code, snip: snip };
   pendingAction = null;
@@ -3144,6 +3276,7 @@ function copyCode(code, snip) {
   const single = !/\s|\n/.test(snip);
   guide2D(`Copiado <code>${esc(code)}</code> — no editor: ${single ? 'clique num <b>código</b> para SUBSTITUIR, ou numa <b>linha</b> para INSERIR' : 'clique numa <b>linha</b> para INSERIR o bloco'} abaixo. <span class="kbd">Esc</span> cancela.`);
 }
+
 function confirmAction() {
   if (!pendingCode || !pendingAction) return;
   applySnippet(pendingCode.code, pendingCode.snip);
@@ -3151,6 +3284,7 @@ function confirmAction() {
   pendingAction = null;
   renderPanel();
 }
+
 function saveMeu() {
   const inp = document.getElementById('meus-inp');
   if (!inp) return;
@@ -3160,91 +3294,78 @@ function saveMeu() {
   renderPanel();
   guide2D(`✓ <code>${esc(v)}</code> salvo em Meus snippets. Clique nele para copiar.`);
 }
+
 function applySnippet(code, snip) {
-  if (activeEditorFileIdx === null) return;
-  const f = files[activeEditorFileIdx];
-  let content = GC[f.id] || '';
-  let lines = content.split('\n');
-  if (!undoStack2D[f.id]) undoStack2D[f.id] = [];
+  if (activeEditorFileIdx === null || !cmEditorView) return;
+  
   if (activeTokenSel && snip.indexOf('\n') < 0) {
-    const ln = lines[activeTokenSel.li];
-    undoStack2D[f.id].push({
-      type: 'rep',
-      li: activeTokenSel.li,
-      old: ln
+    const lineObj = cmEditorView.state.doc.line(activeTokenSel.li + 1);
+    const fromPos = lineObj.from + activeTokenSel.s;
+    const toPos = fromPos + activeTokenSel.t.length;
+    
+    cmEditorView.dispatch({
+      changes: { from: fromPos, to: toPos, insert: snip },
+      selection: { anchor: fromPos + snip.length }
     });
-    lines[activeTokenSel.li] = ln.slice(0, activeTokenSel.s) + snip + ln.slice(activeTokenSel.s + activeTokenSel.t.length);
     const was = activeTokenSel.t;
     activeTokenSel = null;
-    GC[f.id] = lines.join('\n');
-    renderEditor2D();
+    cmEditorView.focus();
     guide2D(`✓ <code>${esc(was)}</code> substituído por <code>${esc(snip)}</code>. <span class="kbd">Ctrl+Z</span> desfaz · <span class="kbd">Ctrl+S</span> salva.`);
   } else {
-    const add = snip.split('\n');
-    const at = activeLineIdx + 1;
-    undoStack2D[f.id].push({
-      type: 'ins',
-      at: at,
-      n: add.length
+    const lineObj = cmEditorView.state.doc.line(activeLineIdx + 1);
+    const insertPos = lineObj.to;
+    
+    cmEditorView.dispatch({
+      changes: { from: insertPos, insert: '\n' + snip }
     });
-    lines.splice(at, 0, ...add);
-    activeLineIdx = at + add.length - 1;
     activeTokenSel = null;
-    GC[f.id] = lines.join('\n');
-    renderEditor2D();
-    const c = document.getElementById('ecode');
-    for (let i = at; i < at + add.length; i++) {
-      const e = c.querySelector(`.eline[data-i="${i}"]`);
-      if (e) {
-        e.style.background = 'rgba(232, 93, 4, 0.12)';
-        setTimeout(() => e.style.background = '', 1100);
+    cmEditorView.focus();
+    
+    const addedLines = snip.split('\n').length;
+    const firstAddedLine = activeLineIdx + 1;
+    setTimeout(() => {
+      for (let i = 0; i < addedLines; i++) {
+        const lines = cmEditorView.dom.querySelectorAll('.cm-line');
+        const lineEl = lines[firstAddedLine + i];
+        if (lineEl) {
+          lineEl.style.background = 'rgba(232, 93, 4, 0.12)';
+          lineEl.style.transition = 'background 0.5s ease';
+          setTimeout(() => { lineEl.style.background = ''; }, 1100);
+        }
       }
-    }
+    }, 50);
+    
     guide2D(`✓ <code>${esc(code)}</code> inserido. <span class="kbd">Ctrl+Z</span> desfaz · <span class="kbd">Ctrl+S</span> salva e atualiza o Lote.`);
   }
-  let hasSub = f.chips.some(c => c.type === 'sub' && c.from === 'Editor 2D');
-  if (!hasSub) {
-    f.chips.push({type: 'sub', from: 'Editor 2D', to: 'Edições locais', conflict: false});
-    renderFiles();
-  }
   renderEditorStatus();
 }
+
 function undoEditor() {
-  if (activeEditorFileIdx === null) return;
-  const f = files[activeEditorFileIdx];
-  const stack = undoStack2D[f.id] || [];
-  const u = stack.pop();
-  if (!u) {
-    guide2D('Nada para desfazer.');
-    return;
+  if (cmEditorView) {
+    CodeMirror.undo(cmEditorView);
   }
-  let lines = (GC[f.id] || '').split('\n');
-  if (u.type === 'ins') {
-    lines.splice(u.at, u.n);
-  } else {
-    lines[u.li] = u.old;
-  }
-  activeTokenSel = null;
-  GC[f.id] = lines.join('\n');
-  renderEditor2D();
-  renderEditorStatus();
-  guide2D('Desfeito.');
 }
+
 function redoEditor() {
-  guide2D('Refazer — na versão final.');
+  if (cmEditorView) {
+    CodeMirror.redo(cmEditorView);
+  }
 }
+
 function openFolderExplorer() {
   guide2D('Abrindo a pasta dos programas no Explorer.');
 }
+
 function saveEditor() {
   if (activeEditorFileIdx === null) return;
   const f = files[activeEditorFileIdx];
   const b = _bridge();
+  const content = cmEditorView ? cmEditorView.state.doc.toString() : (GC[f.id] || '');
   if (b && b.saveEditor) {
-    b.saveEditor(f.id, GC[f.id] || '', s => {
+    b.saveEditor(f.id, content, s => {
       const r = JSON.parse(s);
       if (r && r.ok) {
-        undoStack2D[f.id] = [];
+        originalGC[f.id] = content;
         renderEditorStatus();
         toast('Salvo com sucesso no disco.');
         guide2D('✓ Salvo. O Lote já reflete a versão nova.');
@@ -3253,12 +3374,13 @@ function saveEditor() {
       }
     });
   } else {
-    undoStack2D[f.id] = [];
+    originalGC[f.id] = content;
     renderEditorStatus();
     toast('Salvo (demonstração)');
     guide2D('✓ Salvo. O Lote já reflete a versão nova.');
   }
 }
+
 function toggleEditor2D(fi) {
   const loteSc = document.getElementById('sc-lote');
   if (activeEditorFileIdx === fi && loteSc && loteSc.classList.contains('editing')) {
@@ -3270,9 +3392,6 @@ function toggleEditor2D(fi) {
   activeEditorFileIdx = fi;
   activeTokenSel = null;
   activeLineIdx = 0;
-  const _edBody = document.getElementById('edBody');
-  if (_edBody) _edBody.scrollTop = 0;
-  panelOpen = false;
   
   // Resets de ergonomia:
   pendingCode = null;
@@ -3295,13 +3414,19 @@ function toggleEditor2D(fi) {
       const r = JSON.parse(s);
       if (r && r.ok && r.data) {
         GC[f.id] = r.data.content;
+        originalGC[f.id] = r.data.content;
         renderEditor2D();
       } else {
         toast((r && r.error) || 'Não foi possível ler o arquivo.');
       }
     });
   } else {
-    if (!GC[f.id]) GC[f.id] = '%\nO1000 (DEMO G-CODE)\nG90 G17 G40 G49 G80\nG54\nT01 M06\nS2000 M03\nM30\n%';
+    if (!GC[f.id]) {
+      GC[f.id] = '%\nO1000 (DEMO G-CODE)\nG90 G17 G40 G49 G80\nG54\nT01 M06\nS2000 M03\nM30\n%';
+    }
+    if (originalGC[f.id] === undefined) {
+      originalGC[f.id] = GC[f.id];
+    }
     renderEditor2D();
   }
   renderRail();
@@ -3310,6 +3435,7 @@ function toggleEditor2D(fi) {
   renderFiles();
   guide2D(`Abriu <code>${esc(f.name)}</code> no Editor 2D. Clique num código ou abra a paleta (›).`);
 }
+
 function closeEditor2D() {
   const loteSc = document.getElementById('sc-lote');
   if (loteSc) loteSc.classList.remove('editing');
