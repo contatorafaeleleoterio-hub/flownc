@@ -695,7 +695,31 @@
   .chip.applied { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
 
   /* Contêiner dos chips na linha do programa (espelha o contrato 01). */
-  .chips-cell { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
+  .chips-cell { display: inline-flex; flex-wrap: nowrap; gap: 5px; align-items: center; min-width: 0; overflow: hidden; }
+
+  /* ITEM-02 — overflow de chips (+N) e popover flutuante */
+  .chip-more{display:inline-flex;align-items:center;padding:4px 9px;border-radius:var(--radius-sm);
+    font:600 12px/1 var(--sans);background:var(--sec-tint);border:1px solid var(--border);
+    color:var(--tx-2);cursor:pointer;}
+  .chip-more:hover{background:var(--border);}
+  .chips-popover {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-2);
+    position: absolute;
+    z-index: 350;
+  }
+  .chips-popover .chip, .chips-popover .aviso {
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
 
   /* ITEM-01 — anatomia padronizada do chip: ícone + resumo (<=20, ellipsis) + ações on-hover + tooltip 500ms.
      1 alteração = 1 chip. Altura fixa 24px. ✎ corrige os dados; ✕ remove; corpo abre a gaveta (stopPropagation). */
@@ -1443,7 +1467,7 @@
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0012.NC"><span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: G54 → G55" aria-label="Substituir: G54 → G55"><span class="ci">⇄</span><span class="chip-tx">G54 → G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span><span class="chip ins" tabindex="0" role="listitem" data-tip="Inserir: M08 · no final" aria-label="Inserir: M08 · no final"><span class="ci">+</span><span class="chip-tx">M08 · no final</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span></span></span>
+            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0012.NC"><span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: G54 → G55" aria-label="Substituir: G54 → G55"><span class="ci">⇄</span><span class="chip-tx">G54 → G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span><span class="chip ins" tabindex="0" role="listitem" data-tip="Inserir: M08 · no final" aria-label="Inserir: M08 · no final"><span class="ci">+</span><span class="chip-tx">M08 · no final</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span><span class="chip-more" tabindex="0" role="button">+1</span></span></span>
             <span class="dt">20/06/2026 09:48</span>
             <span class="sz">22.1 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1950,7 +1974,7 @@
         </ul>
         <p class="hint" style="margin:8px 0 0"><b>Fonte de dados:</b> deriva do `status` dos chips (ITEM-13) — aplicadas = chips sem aviso; o horário (HH:MM) é capturado no front ao disparar "Executar" (a gravação `publish` é síncrona). Substitui o ✓ verde único, que antes aparecia já no planejamento (ambiguidade "planejado × executado").</p>
         <div style="height:18px"></div>
-        <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`). <b>Aviso (ITEM-03):</b> herda a MESMA anatomia do chip — resumo truncado, ✎/✕ on-hover/foco, tooltip com a mensagem da falha e gaveta no clique. Nunca coexiste com um chip para a mesma alteração (render por tabela única `status → chip | aviso`): âmbar `.aviso.warn` para <b>não encontrada</b>/<b>órfã</b>, vermelho `.aviso.err` para <b>conflito</b> (bloqueia). <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco (útil quando o resumo foi cortado). <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; `role="listitem"` dentro de lista com `aria-label`; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
+        <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`). <b>Aviso (ITEM-03):</b> herda a MESMA anatomia do chip — resumo truncado, ✎/✕ on-hover/foco, tooltip com a mensagem da falha e gaveta no clique. Nunca coexiste com um chip para a mesma alteração (render por tabela única `status → chip | aviso`): âmbar `.aviso.warn` para <b>não encontrada</b>/<b>órfã</b>, vermelho `.aviso.err` para <b>conflito</b> (bloqueia). <b>Overflow de Chips (+N) (ITEM-02):</b> Se as alterações normais transbordarem a largura disponível (calculada via ResizeObserver no contêiner da lista), elas são ocultadas do final para o começo e um botão <code>+N</code> é adicionado. Cliques no <code>+N</code> abrem um popover flutuante vertical contendo os chips ocultados com suas interações e ações completas (✎/✕). Avisos e conflitos críticos NUNCA são ocultados. <b>Compactação de Layout:</b> Para visualização de pelo menos 10 programas simultâneos, reduzimos espaçamentos verticais de cartões, formulários e listagens (altura da linha do explorer reduzida de ~48px para ~40px). <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco. <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
       </section>
 
       <section>

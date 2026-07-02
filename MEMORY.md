@@ -38,6 +38,7 @@
 - **Protocolo de UX e ciclo de melhorias atualizados (02/07/2026):** o antigo protocolo de análise arquitetural de UX foi generalizado para 1 ou N itens e evoluído para cobrir o ciclo de vida completo (Análise, Implementação e Verificação de Regressões/Fidelidade Visual), sendo salvo oficialmente em `docs/operacional/PROTOCOLO-DE-MELHORIAS.md`. O arquivo `CLAUDE.md` foi sincronizado.
 - **P1 (ITEM-06 Concluído — 02/07/2026):** Reset automático da seleção de programas (após Adicionar e após Executar) e Desfazer (undo) em lote implementado com sucesso na Bridge + Web UI. A suíte de testes agora conta com 250 testes unitários verdes.
 - **P2 (ITEM-12 Concluído — 02/07/2026):** Reordenação linear de indicadores na `.exprow` (F-pattern), incluindo o novo `.warn-badge` para contagem de avisos e a simplificação das ações do programa para só-ícone (✎/✕ discretos de 32px), com atualização no Design System (v2.10.0).
+- **P2 (ITEM-02 Concluído — 02/07/2026):** Overflow controlado de chips com ResizeObserver nativo (acoplando o contêiner `.chips-cell` reativo) e portal flutuante `.chips-popover` para chips ocultados com ações ✎/✕ funcionais. Integra compactação agressiva de espaçamentos verticais em toda a tela (altura da exprow reduzida de ~48px para ~40px e paddings encolhidos), permitindo a visualização simultânea de no mínimo 10 programas na área de trabalho. Design System atualizado (v2.11.0).
 
 ## Nota
 

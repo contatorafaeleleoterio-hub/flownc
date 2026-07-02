@@ -260,8 +260,8 @@ button{font-family:inherit;}
 .lote-editor.await-import .editor-hint{display:inline-flex;}
 .editor-hint svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .lote-editor{flex:none;background:var(--surface);border-bottom:1px solid var(--border-strong);
-  padding-block:var(--sp-16);padding-inline:var(--gutter);box-shadow:0 1px 0 rgba(20,28,38,.02);}
-.zone-hd{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-14);flex-wrap:wrap;}
+  padding-block:var(--sp-8);padding-inline:var(--gutter);box-shadow:0 1px 0 rgba(20,28,38,.02);}
+.zone-hd{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-8);flex-wrap:wrap;}
 .zone-label{display:flex;align-items:center;gap:8px;font:700 12px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-2);}
 .zone-label .zi{color:var(--brand-blue);display:flex;}
@@ -297,12 +297,12 @@ button{font-family:inherit;}
   background-repeat:no-repeat;background-position:right 11px center;}
 .model-select:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
 
-.lote-editor__body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-14);}
+.lote-editor__body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-8);}
 .lote-editor__fields{display:flex;gap:var(--sp-12);align-items:flex-end;width:100%;flex-wrap:wrap;
   min-height:58px;}
 /* Linha de ação: separa a montagem dos campos da ação primária */
 .lote-editor__action{display:flex;align-items:center;gap:var(--sp-14);width:100%;
-  padding-top:var(--sp-12);border-top:1px dashed var(--border);}
+  padding-top:var(--sp-8);border-top:1px dashed var(--border);}
 .action-hint{font:400 12px/1.4 var(--sans);color:var(--tx-3);}
 
 .tab-panel{display:none;}
@@ -362,7 +362,7 @@ button{font-family:inherit;}
 .lote-work{flex:1;overflow:hidden;background:var(--bg);display:flex;flex-direction:row;min-height:0;position:relative;}
 /* Botão secundário "Adicionar programas" na toolbar do cartão (substitui o antigo FAB flutuante) */
 .work-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);
-  padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
+  padding:var(--sp-6) var(--sp-16);border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
 .work-toolbar__label{font:600 13px/1 var(--sans);color:var(--tx-2);}
 .work-toolbar__label .mono{font:600 13px/1 var(--mono);color:var(--tx-1);}
 .sel-count{font:600 12px/1 var(--sans);color:var(--accent-ac);background:var(--accent-bg);
@@ -378,7 +378,7 @@ button{font-family:inherit;}
 .empty-state h3{font:700 16px/1.2 var(--sans);color:var(--tx-2);}
 .empty-state p{font:400 13px/1.5 var(--sans);color:var(--tx-3);text-align:center;max-width:320px;}
 
-.file-list-wrap{display:flex;flex-direction:column;flex:none;width:100%;overflow:hidden;padding-block:var(--sp-16);padding-inline:var(--gutter);min-height:0;transition:width var(--t-slow) var(--ease),padding var(--t-slow) var(--ease);}
+.file-list-wrap{display:flex;flex-direction:column;flex:none;width:100%;overflow:hidden;padding-block:var(--sp-8);padding-inline:var(--gutter);min-height:0;transition:width var(--t-slow) var(--ease),padding var(--t-slow) var(--ease);}
 .work-card{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);min-height:0;}
 
@@ -391,7 +391,7 @@ button{font-family:inherit;}
 .blocker-banner .btitle{font:700 13px/1.2 var(--sans);color:var(--err);margin-bottom:3px;}
 .blocker-banner .bdesc{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
 
-.file-search-wrap{padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface-2);flex:none;display:flex;align-items:center;}
+.file-search-wrap{padding:4px 12px;border-bottom:1px solid var(--border);background:var(--surface-2);flex:none;display:flex;align-items:center;}
 .file-search-wrap input{width:100%;height:32px;border:1px solid var(--border);border-radius:var(--radius-sm);
   background:var(--bg);color:var(--tx-1);padding:0 10px;font:600 12px/1 var(--sans);outline:none;
   transition:border-color var(--t),box-shadow var(--t);}
@@ -402,7 +402,7 @@ button{font-family:inherit;}
 .explorer-wrap::-webkit-scrollbar{width:8px;}
 .explorer-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
 .exphead{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
-  gap:10px;align-items:center;padding:9px var(--sp-16);background:var(--zone);
+  gap:10px;align-items:center;padding:6px var(--sp-16);background:var(--zone);
   border-bottom:1px solid var(--border-strong);font:700 11px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);position:sticky;top:0;z-index:2;}
 .exphead-main{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;}
@@ -411,7 +411,7 @@ button{font-family:inherit;}
 .file-entry{border-bottom:1px solid var(--border);}
 .file-entry:last-child{border-bottom:0;}
 .exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
-  gap:10px;align-items:center;padding:8px var(--sp-16);font:600 13px/1 var(--sans);
+  gap:10px;align-items:center;padding:4px var(--sp-16);font:600 13px/1.2 var(--sans);
   color:var(--tx-1);transition:background var(--t-fast);cursor:default;}
 .exprow:hover{background:var(--sec-tint);}
 .exprow.sel{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);}
@@ -509,6 +509,22 @@ button{font-family:inherit;}
   font:600 12px/1 var(--sans);background:var(--sec-tint);border:1px solid var(--border);
   color:var(--tx-2);cursor:pointer;}
 .chip-more:hover{background:var(--border);}
+.chips-popover {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+}
+.chips-popover .chip, .chips-popover .aviso {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
 .chip-none{color:var(--tx-2);font:400 12px/1 var(--sans);}
 
 /* rmchip (detalhe inline) */
@@ -2291,16 +2307,21 @@ function renderFiles(){
     const chips=f.chips;
     if(chips.length===0){chipsHtml='<span class="chip-none">—</span>';}
     else{
-      // Mostra os 2 primeiros chips e SEMPRE promove qualquer chip de conflito a visível,
-      // independente da posição (regra §8: chips colapsados nunca escondem aviso âmbar).
-      const shown=new Set();const order=[];
-      chips.forEach((c,i)=>{if(order.length<2){order.push(i);shown.add(i);}});
-      chips.forEach((c,i)=>{if(c.conflict&&!shown.has(i)){order.push(i);shown.add(i);}});
-      order.forEach(ci=>{const c=chips[ci];const _d=chipDetail(c);const _full=(CHIP_LABEL[c.type]||'')+': '+_d;const _acts=`<span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;if(isAviso(c)){const _tip=c.conflictMsg||('⚠ '+_full);chipsHtml+=`<span class="aviso ${avisoCls(c)}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;}else{const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;}});
-      const extra=chips.length-shown.size;
-      if(extra>0){const firstHidden=chips.findIndex((c,i)=>!shown.has(i));chipsHtml+=`<span class="chip-more" tabindex="0" role="button" onclick="expandChip(${fi},${firstHidden})">+${extra}</span>`;}
+      chips.forEach((c,ci)=>{
+        const _d=chipDetail(c);
+        const _full=(CHIP_LABEL[c.type]||'')+': '+_d;
+        const _acts=`<span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
+        if(isAviso(c)){
+          const _tip=c.conflictMsg||('⚠ '+_full);
+          chipsHtml+=`<span class="aviso ${avisoCls(c)}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+        }else{
+          const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);
+          chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+        }
+      });
+      chipsHtml+=`<span class="chip-more" tabindex="0" role="button" style="display:none" onclick="openChipsPopover(event,${fi})">+0</span>`;
     }
-    const _open=(activeEditorFileIdx===fi);
+        const _open=(activeEditorFileIdx===fi);
     const _dirty=undoStack2D[f.id]&&undoStack2D[f.id].length>0;
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
@@ -2341,6 +2362,179 @@ function renderFiles(){
   document.getElementById('btn-add').disabled=selN===0;
   const ah=document.getElementById('action-hint');
   if(ah)ah.textContent=selN>0?`Será aplicada aos ${selN} programa${selN>1?'s':''} marcado${selN>1?'s':''}.`:'Marque programas na lista para aplicar a edição montada acima.';
+  ajustaOverflow();
+}
+
+// ===== ITEM-02: Overflow e Popover dos chips ocultados =====
+function ajustaOverflow() {
+  const cells = document.querySelectorAll('.chips-cell');
+  cells.forEach(cell => {
+    const chips = Array.from(cell.querySelectorAll('.chip, .aviso'));
+    const more = cell.querySelector('.chip-more');
+    if (!more) return;
+    
+    chips.forEach(c => c.style.display = '');
+    more.style.display = 'none';
+    
+    const cellWidth = cell.clientWidth;
+    if (cellWidth <= 0) return;
+    
+    let totalWidth = 0;
+    const gap = 5;
+    
+    const widths = chips.map(c => c.offsetWidth);
+    const moreWidth = 38;
+    
+    totalWidth = widths.reduce((sum, w) => sum + w + gap, 0) - gap;
+    if (totalWidth <= cellWidth) return;
+    
+    const candidates = chips.map((c, idx) => ({
+      el: c,
+      width: widths[idx],
+      isAviso: c.classList.contains('aviso'),
+      visible: true
+    }));
+    
+    for (let i = candidates.length - 1; i >= 0; i--) {
+      let currentTotal = 0;
+      let hasHidden = false;
+      candidates.forEach(cand => {
+        if (cand.visible) {
+          currentTotal += cand.width + gap;
+        } else {
+          hasHidden = true;
+        }
+      });
+      if (hasHidden) currentTotal += moreWidth + gap;
+      currentTotal -= gap;
+      
+      if (currentTotal <= cellWidth) break;
+      
+      if (!candidates[i].isAviso) {
+        candidates[i].visible = false;
+      }
+    }
+    
+    let finalHiddenCount = 0;
+    candidates.forEach(cand => {
+      if (!cand.visible) {
+        cand.el.style.display = 'none';
+        finalHiddenCount++;
+      }
+    });
+    
+    if (finalHiddenCount > 0) {
+      more.textContent = `+${finalHiddenCount}`;
+      more.style.display = '';
+    }
+  });
+}
+
+function openChipsPopover(e, fi) {
+  e.stopPropagation();
+  closeChipsPopover();
+  
+  const more = e.currentTarget;
+  const f = files[fi];
+  if (!f) return;
+  
+  const cell = document.getElementById('cc-' + fi);
+  if (!cell) return;
+  
+  const chips = Array.from(cell.querySelectorAll('.chip, .aviso'));
+  const hiddenChipsData = [];
+  
+  chips.forEach((c, idx) => {
+    if (c.style.display === 'none') {
+      hiddenChipsData.push({ chip: f.chips[idx], ci: idx });
+    }
+  });
+  
+  if (hiddenChipsData.length === 0) return;
+  
+  const pop = document.createElement('div');
+  pop.id = 'chips-popover';
+  pop.className = 'ctx chips-popover';
+  pop.style.position = 'absolute';
+  pop.style.display = 'flex';
+  pop.style.flexDirection = 'column';
+  pop.style.gap = '6px';
+  pop.style.padding = '8px';
+  pop.style.minWidth = '180px';
+  pop.style.zIndex = '350';
+  
+  let html = '';
+  hiddenChipsData.forEach(item => {
+    const c = item.chip;
+    const ci = item.ci;
+    const _d = chipDetail(c);
+    const _full = (CHIP_LABEL[c.type]||'') + ': ' + _d;
+    const _acts = `<span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="popEditChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="popDelChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
+    
+    if (isAviso(c)) {
+      const _tip = c.conflictMsg || ('⚠ ' + _full);
+      html += `<span class="aviso ${avisoCls(c)}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="popExpandChip(event,${fi},${ci})"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+    } else {
+      const _ic = (alterStatus(c)==='aplicada') ? '✓' : chipIcon(c);
+      html += `<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="popExpandChip(event,${fi},${ci})"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+    }
+  });
+  
+  pop.innerHTML = html;
+  document.body.appendChild(pop);
+  
+  const rect = more.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  
+  let top = rect.bottom + window.scrollY + 6;
+  let left = rect.left + window.scrollX;
+  
+  if (left + popRect.width > window.innerWidth) {
+    left = rect.right + window.scrollX - popRect.width;
+  }
+  if (rect.bottom + popRect.height > window.innerHeight) {
+    top = rect.top + window.scrollY - popRect.height - 6;
+  }
+  
+  pop.style.top = top + 'px';
+  pop.style.left = left + 'px';
+  
+  setTimeout(() => {
+    document.addEventListener('click', handleBodyClickForChipsPopover);
+  }, 10);
+}
+
+function handleBodyClickForChipsPopover(e) {
+  const pop = document.getElementById('chips-popover');
+  if (pop && !pop.contains(e.target)) {
+    closeChipsPopover();
+  }
+}
+
+// listener para o Esc fechar o popover
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeChipsPopover();
+});
+
+function closeChipsPopover() {
+  const pop = document.getElementById('chips-popover');
+  if (pop) {
+    pop.remove();
+    document.removeEventListener('click', handleBodyClickForChipsPopover);
+  }
+}
+
+function popEditChip(e, fi, ci) {
+  closeChipsPopover();
+  editChip(e, fi, ci);
+}
+function popDelChip(e, fi, ci) {
+  closeChipsPopover();
+  delChip(e, fi, ci);
+}
+function popExpandChip(e, fi, ci) {
+  closeChipsPopover();
+  expandChip(fi, ci);
 }
 
 // ===== SELECT =====
@@ -3649,6 +3843,16 @@ function setupEditorDelegatedListeners() {
 setupCombos();
 setupModelsEvents();
 setupEditorDelegatedListeners();
+let overflowTimeout;
+const observer = new ResizeObserver(entries => {
+  cancelAnimationFrame(overflowTimeout);
+  overflowTimeout = requestAnimationFrame(() => {
+    ajustaOverflow();
+  });
+});
+const wrapper = document.getElementById('file-list-wrap');
+if (wrapper) observer.observe(wrapper);
+
 seedDemo();
 window.FlowNC.connectBridge();
 </script>
