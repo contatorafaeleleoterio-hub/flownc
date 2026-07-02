@@ -1,20 +1,17 @@
 # Handoff — FlowNC — 02/07/2026
 
-Status: **ITEM-13 (fundação de dados) IMPLEMENTADO e ARQUIVADO.** Ciclo de 6 passos por item criado e validado. 240 testes verdes, ruff/mypy ok.
+Status: **P0 (fundação) COMPLETA + 1º item P1 fechado.** ITEM-13, 11, 10 e 01 implementados e arquivados. 248 testes verdes, ruff limpo.
 
 Feito nesta sessão:
-- Criado o **ciclo de 6 passos por item** (cópia do contrato→aprova→DS→contrato→plano OpenSpec→implementa) e o doc `docs/PLANEJAMENTO/ANALISE-MELHORIAS-UX-2026-07-02/00-ORDEM-DE-EXECUCAO.md` (LER PRIMEIRO — nº do ITEM ≠ ordem; executar 13→11→10→1→3→5→6→12→2→4→7→8→9).
-- **ITEM-13:** enum `StatusAlteracao` (5 situações) em `core/models.py`; `status` por chip + `execucao` por programa + bloqueio conflito/órfã em `web_bridge.py`; `conflict` legado derivado (sem regressão). 8 testes novos (`test_estados_alteracao.py`).
-- Componente `aviso` + 5 estados no DS (`03`/`04` v2.5.0) e no contrato `01`. Tabelas do `07-ARQUITETURA.md` atualizadas.
-- Change OpenSpec `item-13-modelo-estados` (4/4 artefatos) → **arquivada** em `openspec/changes/archive/2026-07-02-item-13-modelo-estados/`; spec `modelo-estados-alteracao` sincronizada.
-- Protocolo `PROTOCOLO-DE-MELHORIAS.md` §3A (ciclo de 6 passos) + §5.1 (economia de tokens). Lição em `LESSONS.md` + memória.
+- **ITEM-11** (4 dimensões ortogonais de estado): matriz documentada em `07-ARQUITETURA.md`; regras (avisos derivados, "executando" só-visual, "parcial" derivado); 5 testes de ortogonalidade (`test_dimensoes_estado.py`). Change arquivada; spec `dimensoes-estado-lote`.
+- **ITEM-10** (acúmulo independe da seleção): `selectProgram` deixou de podar `_edits` ao desmarcar (decisão do Mestre: alteração fica; remove só pelo ✕). Teste antigo reescrito + 3 regressões. Princípio 6 no `02-CONTEXTO §10`. Change arquivada; spec `acumulo-alteracoes-por-programa`.
+- **ITEM-01** (anatomia do chip): ícone + resumo ≤20 + ✎/✕ on-hover + tooltip 500ms + teclado. DS `03/04` v2.6.0 (CSS + 2 demos: "Estados" e "Listas e cartões") → contrato `01` idêntico à cópia aprovada. Sem mudança de backend (✎ reusa `switchTab`+`removeProgramEdit`). Change arquivada; spec `chip-alteracao`.
+- **Playbook para itens VISUAIS** criado em `00-ORDEM-DE-EXECUCAO.md` (script Python p/ editar o HTML gigante sem lê-lo; DS→contrato idênticos; reuso > backend; só pytest p/ regressão).
 
-Onde parou: ITEM-13 fechado e commitado (sem push). Nenhuma change OpenSpec ativa.
+Onde parou: ITEM-01 fechado e arquivado. Nenhuma change OpenSpec ativa. Nada commitado ainda (fazer no commit de fim de sessão).
 
-Próximo passo: **ITEM-11** (formalizar/testar as 4 dimensões de estado) seguindo o mesmo ciclo de 6 passos. Só ao receber ordem.
+Próximo passo: **ITEM-03** (diferenciar chip × aviso) — item VISUAL, seguir os 6 passos + playbook visual. Ler `00-ORDEM-DE-EXECUCAO.md` primeiro.
 
 Blockers: nenhum.
-
-Arquivos tocados: `flownc/core/models.py`, `flownc/ui/web_bridge.py`, `flownc/tests/test_estados_alteracao.py`, `docs/_canonico/{01,03,04,07}`, `docs/PLANEJAMENTO/ANALISE-MELHORIAS-UX-2026-07-02/*`, `docs/operacional/PROTOCOLO-DE-MELHORIAS.md`, `openspec/*`, `LESSONS.md`.
 
 Retomar com: "continuar"

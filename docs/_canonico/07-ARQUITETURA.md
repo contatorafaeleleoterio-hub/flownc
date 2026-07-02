@@ -113,6 +113,22 @@ Enum único `StatusAlteracao` em `flownc/core/models.py` (`pendente/aplicada/nao
 
 Mapeamento com a lista antiga: `Válida→pendente`, `Órfã→orfa`, `Conflito→conflito`; acrescidos `aplicada` e `nao_encontrada` (execução). **Retrocompat:** o sinal legado `conflict:bool` é derivado de `status` (`true` para `nao_encontrada/conflito/orfa`), preservando o render atual. **Execução por programa:** `execucao = {aplicadas, total, quando} | null`, preenchido por `publish`.
 
+### Quatro dimensões ortogonais de estado (ITEM-11, decisão 02/07/2026)
+A tela de Lote carrega quatro informações de estado ao mesmo tempo. Elas são **ortogonais** — cada uma muda independente das outras e nenhum indicador representa mais de uma:
+
+| Dimensão | Fonte de verdade | Indicador |
+|----------|------------------|-----------|
+| **Seleção** | `selectedProgramIds` (só UI) — `web_bridge.py:78` | checkbox + highlight `.exprow.sel` |
+| **Alterações** | derivado de `chips.length` (vazio/possui) | chips na linha |
+| **Execução** | `programs[].execucao = {aplicadas, total, quando} \| null` (domínio) | ✓ / spinner (só-visual) / `n de m ✓` (derivado) |
+| **Validação** | `chips[].status` por alteração (domínio, ver tabela acima) | ⚠ por alteração |
+
+**Regras firmadas:**
+- **"Possui avisos?" no nível do programa é sempre derivado** — contagem na hora dos `status` de atenção (`nao_encontrada`/`conflito`/`orfa`); **nunca** um campo armazenado. `summary.warnings` (`_recompute_summary`) segue essa regra. Guardar um agregado criaria segunda fonte de verdade (proibido).
+- **"Executando" é transição só-visual** — o `publish` é síncrono no backend (quando retorna, já gravou); a barra enchendo/spinner é efeito visual mantido no JS para percepção de progresso. Não há estado `executando` no domínio.
+- **"Parcial" é derivado** — `execucao.aplicadas < execucao.total`; sem enum/campo dedicado.
+- **Exceção intencional:** desmarcar um programa remove-o do escopo das alterações (`selectProgram`) — consequência de domínio (alteração sem programa vira `orfa`), não um indicador servindo a duas dimensões.
+
 ### Máquina de estado do lote (cadeia de alterações)
 ```
 [Configurando] --(toda alteração válida)--> [Conferível]

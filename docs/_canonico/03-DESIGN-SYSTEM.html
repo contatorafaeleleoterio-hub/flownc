@@ -688,6 +688,28 @@
   .chip.ren { background: var(--info-bg); border-color: var(--info-bd); color: var(--info); }
   .chip.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
   .chip.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
+  .chip.applied { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
+
+  /* Contêiner dos chips na linha do programa (espelha o contrato 01). */
+  .chips-cell { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
+
+  /* ITEM-01 — anatomia padronizada do chip: ícone + resumo (<=20, ellipsis) + ações on-hover + tooltip 500ms.
+     1 alteração = 1 chip. Altura fixa 24px. ✎ corrige os dados; ✕ remove; corpo abre a gaveta (stopPropagation). */
+  .chip { position: relative; height: 24px; padding: 0 var(--sp-8); cursor: pointer; }
+  .chip .chip-tx { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip .chip-acts { display: none; align-items: center; gap: 2px; margin-left: 2px; }
+  .chip:hover .chip-acts, .chip:focus-within .chip-acts, .chip.kbd .chip-acts { display: inline-flex; }
+  .chip .chip-btn { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px;
+    padding: 0; border: none; background: transparent; color: currentColor; cursor: pointer; border-radius: 3px; opacity: .75; }
+  .chip .chip-btn:hover { opacity: 1; background: rgba(0,0,0,.10); }
+  .chip .chip-btn:focus-visible { opacity: 1; outline: 2px solid var(--focus, #2563eb); outline-offset: 1px; }
+  .chip .chip-btn svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chip[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 40;
+    background: var(--tx-1); color: #fff; font: 600 11px/1.3 var(--sans); white-space: nowrap;
+    padding: 5px 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    opacity: 0; transform: translateY(2px); pointer-events: none; transition: opacity .12s; transition-delay: 0s; }
+  .chip[data-tip]:hover::after, .chip[data-tip]:focus-visible::after { opacity: 1; transform: translateY(0); transition-delay: .5s; }
+  @media (prefers-reduced-motion: reduce) { .chip[data-tip]::after { transition: none; } }
 
   /* Aviso — estados de atenção da alteração (ITEM-13): não encontrada / conflito / órfã.
      Distinto do chip: o chip diz o que VAI acontecer (pendente/aplicada); o aviso pede ATENÇÃO. */
@@ -1392,14 +1414,14 @@
           <div class="exphead"><span></span><span>Nome</span><span class="dt">Modificado</span><span class="sz" style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
           <div class="exprow">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0008.NC</span><span class="chip sub">Substituir</span></span>
+            <span class="nm"><span class="mono">PROG_0008.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0008.NC"><span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: G54 → G55" aria-label="Substituir: G54 → G55"><span class="ci">⇄</span><span class="chip-tx">G54 → G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span></span></span>
             <span class="dt">20/06/2026 09:41</span>
             <span class="sz">18.4 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chip sub">Substituir</span><span class="chip ins">Inserir</span></span>
+            <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0012.NC"><span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: G54 → G55" aria-label="Substituir: G54 → G55"><span class="ci">⇄</span><span class="chip-tx">G54 → G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span><span class="chip ins" tabindex="0" role="listitem" data-tip="Inserir: M08 · no final" aria-label="Inserir: M08 · no final"><span class="ci">+</span><span class="chip-tx">M08 · no final</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span></span></span>
             <span class="dt">20/06/2026 09:48</span>
             <span class="sz">22.1 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1415,14 +1437,14 @@
           </div>
           <div class="exprow foc">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0042.NC</span><span class="chip warn">Aviso G54</span></span>
+            <span class="nm"><span class="mono">PROG_0042.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0042.NC"><span class="aviso warn"><span class="ai">⚠</span> G54 não encontrado</span></span></span>
             <span class="dt">20/06/2026 10:03</span>
             <span class="sz">17.9 KB</span>
             <span class="act"><button class="btn iconly sm foc focusdemo" title="Editar">✎</button></span>
           </div>
           <div class="exprow">
             <span class="chk on">✓</span>
-            <span class="nm"><span class="mono">PROG_0110.NC</span><span class="chip rem">Remover</span></span>
+            <span class="nm"><span class="mono">PROG_0110.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0110.NC"><span class="chip rem" tabindex="0" role="listitem" data-tip="Remover: M09" aria-label="Remover: M09"><span class="ci">−</span><span class="chip-tx">M09</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span></span></span>
             <span class="dt">20/06/2026 10:11</span>
             <span class="sz">9.7 KB</span>
             <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
@@ -1874,8 +1896,8 @@
         <h2 style="margin-top:0">Estados da alteração — 5 situações (ITEM-13)</h2>
         <p class="hint">Fonte única de render (itens 1/3/5/12). <b>Chip</b> = o que vai acontecer (pendente/aplicada). <b>Aviso ⚠</b> = algo que precisa de atenção (não encontrada/conflito/órfã).</p>
         <div class="btnrow" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <span class="chip sub"><span class="ci">⇄</span> M03 → M04</span>
-          <span class="chip applied"><span class="ci">✓</span> M03 → M04</span>
+          <span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: M03 → M04" aria-label="Substituir: M03 → M04"><span class="ci">⇄</span><span class="chip-tx">M03 → M04</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
+          <span class="chip applied" tabindex="0" role="listitem" data-tip="Aplicada: M03 → M04" aria-label="Aplicada: M03 → M04"><span class="ci">✓</span><span class="chip-tx">M03 → M04</span></span>
           <span class="aviso warn"><span class="ai">⚠</span> M03 não encontrado</span>
           <span class="aviso err"><span class="ai">⚠</span> M03 com 2 destinos</span>
           <span class="aviso warn"><span class="ai">⚠</span> sem programa marcado</span>
@@ -1887,7 +1909,7 @@
           <li><b>conflito</b> — aviso vermelho; bloqueia executar ❌</li>
           <li><b>órfã</b> — aviso âmbar; bloqueia executar ❌</li>
         </ul>
-        <p class="hint" style="margin-top:10px"><b>Interação:</b> chip pendente tem ✎ (corrigir a alteração) e ✕ (remover) on-hover, e clique no corpo abre a gaveta de detalhe (`stopPropagation`); avisos não têm ação inline. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
+        <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`); avisos não têm ação inline. <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco (útil quando o resumo foi cortado). <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; `role="listitem"` dentro de lista com `aria-label`; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
       </section>
 
       <section>

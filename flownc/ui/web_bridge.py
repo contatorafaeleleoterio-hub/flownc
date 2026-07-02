@@ -226,7 +226,13 @@ class FlowNCBridge(QObject):
 
     @Slot(str, bool, result=str)
     def selectProgram(self, program_id: str, selected: bool) -> str:
-        """Marca/desmarca um programa, atualizando selecao e contadores."""
+        """Marca/desmarca um programa — dimensao selecao, so UI (ITEM-10/11).
+
+        Responsabilidade unica: manter `selectedProgramIds`. NAO toca `self._edits`
+        nem os chips — a colecao de alteracoes de cada programa independe da
+        selecao (decisao do Mestre 02/07/2026). Remocao de alteracao e sempre
+        explicita (`removeProgramEdit`/`removeEdit`).
+        """
         sel = list(self._state.get("selectedProgramIds", []))
         if selected and program_id not in sel:
             sel.append(program_id)
@@ -235,19 +241,7 @@ class FlowNCBridge(QObject):
         elif not selected and program_id in sel:
             sel.remove(program_id)
             self._state["selectedProgramIds"] = sel
-            
-            # Remove o programa do escopo de todas as edições
-            novo: list[tuple[str, Edicao]] = []
-            for eid, ed in self._edits:
-                if ed.programas:
-                    restante = tuple(p for p in ed.programas if Path(p).name != program_id)
-                    if not restante:
-                        continue  # escopo esvaziou: descarta a edicao
-                    ed = replace(ed, programas=restante)
-                novo.append((eid, ed))
-            self._edits = novo
-            self._rebuild_derived()
-            
+            self._recompute_summary()
         return self.getState()
 
     @Slot(str, result=str)

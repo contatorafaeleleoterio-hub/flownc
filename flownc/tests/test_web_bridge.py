@@ -202,62 +202,51 @@ def test_save_editor_erro(app, tmp_path) -> None:
     assert "nao encontrado" in res["error"].lower() or "não encontrado" in res["error"].lower()
 
 
-def test_deselect_program_removes_from_edits(app, tmp_path) -> None:
+def test_deselect_program_keeps_edits(app, tmp_path) -> None:
+    """ITEM-10: desmarcar NAO apaga alteracao — selecao e alteracoes sao
+    independentes (decisao do Mestre 02/07/2026). Remocao so pelo ✕ do chip.
+    """
     import json
     from pathlib import Path
     a = tmp_path / "A.nc"
     a.write_text("M8\nN10 G54\n", encoding="utf-8")
     b = tmp_path / "B.nc"
     b.write_text("M9\nN20 G54\n", encoding="utf-8")
-    
+
     bridge = FlowNCBridge()
     bridge._paths = {"A.nc": a, "B.nc": b}
     bridge._state["programs"] = [_program_from_path(a), _program_from_path(b)]
     bridge._state["selectedProgramIds"] = ["A.nc", "B.nc"]
-    
-    # Cria uma edição para substituir G54 por G55
+
     bridge.createEdit(json.dumps({
-        "type": "sub",
-        "from": "G54",
-        "to": "G55",
-        "targets": ["A.nc", "B.nc"]
+        "type": "sub", "from": "G54", "to": "G55", "targets": ["A.nc", "B.nc"],
     }))
-    
+
     assert len(bridge._edits) == 1
     assert len(bridge._edits[0][1].programas) == 2
-    
-    # Ambos os programas devem ter o chip de edição
-    prog_a = next(p for p in bridge._state["programs"] if p["id"] == "A.nc")
-    prog_b = next(p for p in bridge._state["programs"] if p["id"] == "B.nc")
-    assert len(prog_a["chips"]) == 1
-    assert len(prog_b["chips"]) == 1
-    
-    # Desmarca A.nc
+
+    # Desmarca A.nc — a alteracao e o chip PERMANECEM
     bridge.selectProgram("A.nc", False)
-    
-    # A.nc não deve estar selecionado
+
     assert "A.nc" not in bridge._state["selectedProgramIds"]
-    
-    # A.nc deve ter tido seu chip de edição removido
     prog_a = next(p for p in bridge._state["programs"] if p["id"] == "A.nc")
     prog_b = next(p for p in bridge._state["programs"] if p["id"] == "B.nc")
-    assert len(prog_a["chips"]) == 0
+    assert len(prog_a["chips"]) == 1  # chip continua
     assert len(prog_b["chips"]) == 1
-    
-    # O escopo da edição deve conter apenas B.nc
     assert len(bridge._edits) == 1
-    assert len(bridge._edits[0][1].programas) == 1
-    assert Path(bridge._edits[0][1].programas[0]).name == "B.nc"
-    
-    # Desmarca B.nc (o último programa da edição)
+    assert len(bridge._edits[0][1].programas) == 2  # escopo intacto
+
+    # Desmarca B.nc — nada some
     bridge.selectProgram("B.nc", False)
-    
-    # Como o escopo esvaziou, a edição inteira deve ter sido descartada
-    assert len(bridge._edits) == 0
-    
-    # Os chips de B.nc também devem ter sido removidos
-    prog_b = next(p for p in bridge._state["programs"] if p["id"] == "B.nc")
-    assert len(prog_b["chips"]) == 0
+    assert len(bridge._edits) == 1
+    assert len(bridge._edits[0][1].programas) == 2
+
+    # Remocao explicita pelo ✕ do chip tira A.nc do escopo
+    bridge.removeProgramEdit("A.nc", bridge._edits[0][0])
+    prog_a = next(p for p in bridge._state["programs"] if p["id"] == "A.nc")
+    assert len(prog_a["chips"]) == 0
+    assert len(bridge._edits) == 1
+    assert [Path(p).name for p in bridge._edits[0][1].programas] == ["B.nc"]
 
 
 def test_publish_resets_edits_on_success(app, tmp_path) -> None:

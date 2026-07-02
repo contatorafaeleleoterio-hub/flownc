@@ -42,7 +42,20 @@ Sequência enxuta que evita leitura redundante e retrabalho (detalhe em `PROTOCO
 - **Baseline de `pytest` antes** de escrever testes novos; depois some os do item.
 - **Fundação já quase pronta:** seleção já separada do domínio (`web_bridge.py:78,144`) — não re-investigar.
 
-> Início do workflow: **ITEM-13** ✅ **CONCLUÍDO** (change `item-13-modelo-estados`, 240 testes verdes, ruff/mypy ok). Próximo: **ITEM-11**.
+## Playbook para itens VISUAIS (validado no ITEM-01 — máxima economia de token)
+O contrato `01` tem ~3600 linhas: **nunca** o leia inteiro nem o reescreva. Sequência:
+1. **Não use a tool Edit na cópia** (exigiria ler o arquivo gigante). Em vez disso: escreva **um script Python no scratchpad** que lê o `01`, aplica `str.replace` com `assert count==1` por troca, e grava a cópia `SUGESTAO-ITEM-NN-*.html`. Rode com o venv. Barato e verificável.
+2. **Descubra os alvos por `Grep -n -C`** (CSS do componente, função de render, helpers) — só os ranges necessários, nunca o arquivo todo. Confirme nomes de função/variável antes (`switchTab`, `val`, `chipDetail`, `renderFiles`).
+3. **Mostre a cópia ao Mestre** (só o caminho em bloco de código) e espere o GATE.
+4. **Após aprovado, aplique as MESMAS trocas** — agora com a tool Edit (as strings antigas são únicas e curtas) — em: `03-DESIGN-SYSTEM.html` (CSS+demo), `04-DESIGN-SYSTEM.md` (bump de versão) e `01-…html`. Contrato deve ficar **idêntico** à cópia (confirme com `diff`; diferença só de CRLF/LF é OK).
+5. **Reuso > backend novo:** confira se o bridge já entrega os campos que o front precisa (`_rebuild_derived` monta `from/to/block/pos/prefix/code/editId`). Fluxos novos (ex.: ✎ corrigir) costumam ser religáveis com funções JS existentes (`switchTab`+`removeProgramEdit`) — **sem** método de bridge novo.
+6. **Item visual não muda backend → só rode `pytest` para provar zero regressão**; a validação de fidelidade é a **revisão visual** (o Mestre aprova a cópia = revisão feita). Não escreva teste de render em pytest.
+7. **Atualize TODA demo do componente no DS**, não só uma: o chip aparece na seção "Estados da alteração" **e** em "Listas e cartões". Um `Grep 'class="chip'` no DS lista todas.
+8. **`.chips-cell` e afins:** ao reusar um contêiner do contrato no DS, cheque se a classe existe no DS (senão o layout colapsa) — espelhe a regra do `01`.
+
+> Fluxo completo por item = **6 passos** (cópia→aprova→DS→contrato→OpenSpec→implementa). Itens de **fundação** (13/11/10) pulam passos 1–4 (sem visual); itens **visuais** (01, 03, 05, 12…) fazem todos.
+
+> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ (P0 completa + 1º P1). **Próximo: ITEM-03** (diferenciar chip × aviso). 248 testes verdes.
 
 ## Fluxo de implementação de cada item (inegociável)
 Para todo item com parte visual, seguir nesta ordem: **Design System (`03`/`04`) → Contrato Visual (`01`) → Bridge (`web_bridge.py`) → Core (`flownc/core/`) → JS/HTML do app**. DS ↔ painel são espelhos; nada de "port aproximado".
