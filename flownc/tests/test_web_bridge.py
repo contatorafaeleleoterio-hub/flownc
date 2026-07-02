@@ -370,3 +370,50 @@ def test_clear_edits_manual(app, tmp_path) -> None:
     # Programas mantidos
     assert len(res["programs"]) == 1
     assert res["programs"][0]["id"] == "A.nc"
+
+
+def test_clear_selection(app) -> None:
+    import json
+    bridge = FlowNCBridge()
+    bridge._state["selectedProgramIds"] = ["A.nc", "B.nc"]
+    
+    res_str = bridge.clearSelection()
+    res = json.loads(res_str)
+    
+    assert bridge._state["selectedProgramIds"] == []
+    assert res["selectedProgramIds"] == []
+
+
+def test_create_edit_last_id_and_remove_edit(app, tmp_path) -> None:
+    import json
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._state["selectedProgramIds"] = ["A.nc"]
+    
+    # Cria edicao
+    res_str = bridge.createEdit(json.dumps({
+        "type": "sub",
+        "from": "G54",
+        "to": "G55",
+        "targets": ["A.nc"]
+    }))
+    res = json.loads(res_str)
+    
+    # Deve conter o ID da ultima edicao criada
+    last_id = res.get("lastCreatedEditId")
+    assert last_id is not None
+    assert len(bridge._edits) == 1
+    assert len(res["programs"][0]["chips"]) == 1
+    
+    # Agora remove pelo ID (desfazer)
+    res_str2 = bridge.removeEdit(last_id)
+    res2 = json.loads(res_str2)
+    
+    # Deve estar limpo de novo
+    assert bridge._edits == []
+    assert len(res2["programs"][0]["chips"]) == 0
+

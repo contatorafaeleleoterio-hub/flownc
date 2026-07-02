@@ -244,6 +244,17 @@ class FlowNCBridge(QObject):
             self._recompute_summary()
         return self.getState()
 
+    @Slot(result=str)
+    def clearSelection(self) -> str:
+        """Zera a selecao de programas (ITEM-06: reset apos Adicionar/Executar).
+
+        Dimensao selecao apenas: NAO toca `self._edits` nem os chips.
+        """
+        if self._state.get("selectedProgramIds"):
+            self._state["selectedProgramIds"] = []
+            self._recompute_summary()
+        return self.getState()
+
     @Slot(str, result=str)
     def removeProgram(self, program_id: str) -> str:
         """Remove um programa da area de trabalho (nao mexe no disco)."""
@@ -461,9 +472,14 @@ class FlowNCBridge(QObject):
         except ValueError as exc:
             return self._err(str(exc))
         self._edit_seq += 1
-        self._edits.append((f"e{self._edit_seq}", ed))
+        new_id = f"e{self._edit_seq}"
+        self._edits.append((new_id, ed))
         self._rebuild_derived()
-        return self.getState()
+        # ITEM-06: expoe o id da leva recem-criada para o "Desfazer" do front
+        # remover exatamente esta leva (removeEdit), sem tocar nas anteriores.
+        st = json.loads(self.getState())
+        st["lastCreatedEditId"] = new_id
+        return json.dumps(st, ensure_ascii=False)
 
     @Slot(str, result=str)
     def removeEdit(self, edit_id: str) -> str:
