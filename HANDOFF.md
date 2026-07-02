@@ -1,22 +1,17 @@
-# Handoff — FlowNC — 30/06/2026
+# Handoff — FlowNC — 02/07/2026
 
-Status: **Refatoração e Otimização do Painel Concluídas.** Todos os 9 itens (01–09) foram totalmente implementados e testados, com 232 testes automatizados verdes e zero regressões.
+Status: **Protocolos de UX e ciclo de melhorias atualizados.** O protocolo de análise de UX foi reestruturado para ser um fluxo completo de ciclo de vida (Análise ➔ Implementação ➔ Verificação) e generalizado para qualquer quantidade de melhorias sugeridas.
 
 Feito:
-- **[x] ITEM-07 & ITEM-08 (Fase A — Máquinas & Comandos):** Configuração de 5 máquinas padrão e seletor de dialeto persistido no backend e frontend por máquina ativa. Snippets CRUD associados ao dialeto da máquina ativa.
-- **[x] ITEM-02 & ITEM-03 & ITEM-04 (Fase B — Estado & Edição):** Contador de edições pendentes integrado no CTA "Conferir", descarte manual ("Limpar edições") e reset automático de modificações após publicação/cancelamento.
-- **[x] ITEM-05 & ITEM-06 & ITEM-09 (Fase C — UI/UX & Modelos):** Marca verde/laranja discreta "Editado" baseada no estado dos chips, popover inteligente de setups e salvamento de modelos isolados por máquina com botão "Salvar modelo" dinâmico (acende quando há conteúdo e se desabilita se vazio), e menu lateral com avatar/nome neutro "Convidado".
-- **[x] ITEM-01 (Fase D — Performance):** Delegamento de ouvintes de clique no editor (`#ecode`), cache em memória de leituras no Python baseado em `mtime` e leituras preguiçosas que varrem apenas arquivos em escopo de edições no scan de lote.
+- **[x] PROTOCOLO-DE-MELHORIAS.md:** Criado o novo arquivo de protocolo contendo o ciclo completo ordenado de diagnóstico arquitetural, plano, implementação sequencial e verificação integrada.
+- **[x] CLAUDE.md:** Sincronizado para apontar para o novo arquivo e conter os gatilhos corretos.
+- **[x] PROTOCOLO-DE-REVISAO-VISUAL.md:** refinado e movido para `docs/operacional/` (pós-implementação; o agente deve sugerir a execução ao fim de toda tarefa visual) + gatilho no CLAUDE.md.
+- **[x] Limpeza 2026-07-02:** 4 itens arquivados em `_arquivo/2026-07-02/` (protocolo de build duplicado, pasta `REFATORACAO-2026-06-29/` concluída, 2 planos executados da raiz) com `MANIFESTO.md`; referências religadas (CLAUDE.md, docs/README.md).
+- **[x] Novo plano pendente:** `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` — auditar item a item se os 9 itens da refatoração foram entregues conforme o pedido (executar antes do lançamento).
 
 Próximo passo:
-- Prosseguir com a documentação do lançamento do FlowNC e preparação final para o empacotamento em executável portátil (`FlowNC.exe`) via PyInstaller.
-
-Blockers:
-- Nenhum.
+- Executar `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` (auditoria de conformidade dos 9 itens); depois prosseguir com a documentação do lançamento do FlowNC e preparação final para o empacotamento em executável portátil (`FlowNC.exe`) via PyInstaller.
 
 Arquivos-chave:
-- `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`
-- `flownc/ui/web_bridge.py`
-- `flownc/core/file_handler.py`
-- `flownc/core/machine_store.py`
-- `flownc/core/models_store.py`
+- `docs/operacional/PROTOCOLO-DE-MELHORIAS.md`
+- `CLAUDE.md`

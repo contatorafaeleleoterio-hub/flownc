@@ -107,6 +107,7 @@ original. Como o histórico foi preservado, `git log --follow` mostra a vida int
 ---
 
 ## 8. Histórico de limpezas
+- **2026-07-02** — 4 itens arquivados (protocolo de build duplicado; pasta `REFATORACAO-2026-06-29/` concluída — auditoria pendente em `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md`; 2 planos executados da raiz). `PROTOCOLO-REVISAO-VISUAL` refinado e movido para `docs/operacional/`. Manifesto: `_arquivo/2026-07-02/MANIFESTO.md`.
 - **2026-06-27** — 3 arquivos arquivados (missão Lote por port manual, superada pela UI-HTML): `MISAO-SISTEMA-FIEL-AO-CONTRATO.md` + `PROTOCOLO-EXECUCAO-MISSAO-LOTE.md` + `Protocolos/README.md`. Manifesto: `_arquivo/2026-06-27/MANIFESTO.md`.
 
 ---

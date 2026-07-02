@@ -874,6 +874,8 @@ button{font-family:inherit;}
 .tok { cursor: pointer; border-radius: var(--radius-xs); padding: 0 1px; transition: var(--t-fast); }
 .tok:hover { background: var(--sec-tint); }
 .tok.hit { background: rgba(232, 93, 4, 0.18); box-shadow: 0 0 0 1.5px var(--accent-bd); }
+.vspace { display: block; }
+.gnum { display: block; }
 /* Família da lateral mantém a cor do tipo mesmo quando ativa (reforço autodidático) */
 .tr-item.active.nc-g { color: var(--info); }
 .tr-item.active.nc-m { color: var(--accent); }
@@ -1317,7 +1319,7 @@ button{font-family:inherit;}
                   <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
                 </div>
               </div>
-              <div class="ed-body"><div class="editor-shell"><div class="editor-main">
+              <div class="ed-body" id="edBody"><div class="editor-shell"><div class="editor-main">
                 <div class="gutter" id="gutter"></div><div class="ecode" id="ecode"></div>
               </div></div></div>
               <div class="guidebar">
@@ -2607,26 +2609,83 @@ function hl2D(line, li) {
   out += tokenize2D(line.slice(last), li, last);
   return out || '&nbsp;';
 }
-function renderEditor2D() {
+// ===== Virtualização do editor: só as linhas visíveis vão ao DOM =====
+const _EDITOR_OVERSCAN = 14; // linhas de folga acima/abaixo do viewport
+let _edLineH = 0;
+function _measureLineH() {
+  if (_edLineH) return _edLineH;
+  const c = document.getElementById('ecode');
+  if (!c) return 26;
+  const probe = document.createElement('span');
+  probe.className = 'eline';
+  probe.textContent = '0';
+  probe.style.visibility = 'hidden';
+  c.appendChild(probe);
+  _edLineH = Math.round(probe.getBoundingClientRect().height) || 26;
+  c.removeChild(probe);
+  return _edLineH;
+}
+function _codeContentTop() {
+  // Offset (em coordenadas de scroll) da 1ª linha de código dentro do scroller.
+  const scroller = document.getElementById('edBody');
+  const c = document.getElementById('ecode');
+  if (!scroller || !c) return 0;
+  const sb = scroller.getBoundingClientRect();
+  const cb = c.getBoundingClientRect();
+  return (cb.top - sb.top) + scroller.scrollTop + 16; // 16 = padding-top do .ecode
+}
+function _scrollEditorToLine(idx, center) {
+  const scroller = document.getElementById('edBody');
+  if (!scroller) return;
+  const LH = _measureLineH();
+  const top = _codeContentTop() + idx * LH;
+  scroller.scrollTop = Math.max(0, center ? (top - scroller.clientHeight / 2 + LH / 2) : top - LH);
+}
+function _paintEditorWindow() {
+  // Pinta apenas a faixa visível de linhas (gutter + código). Sem mexer no estado/lista.
   if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
   const f = files[activeEditorFileIdx];
-  document.getElementById('edFile').textContent = f.name;
   const content = GC[f.id] || '';
   const lines = content.split('\n');
-  document.getElementById('gutter').innerHTML = lines.map((_, i) => i + 1).join('<br>');
+  const total = lines.length;
   const c = document.getElementById('ecode');
-  c.innerHTML = lines.map((ln, i) => {
-    let html = hl2D(ln, i);
-    if (i === activeLineIdx && !activeTokenSel) {
-      html += '<span class="ins-caret"></span>';
-    }
+  const g = document.getElementById('gutter');
+  const scroller = document.getElementById('edBody');
+  const LH = _measureLineH();
+  let first = 0, last = total - 1;
+  if (scroller) {
+    const codeTop = _codeContentTop();
+    const st = scroller.scrollTop;
+    const vh = scroller.clientHeight || 600;
+    first = Math.max(0, Math.floor((st - codeTop) / LH) - _EDITOR_OVERSCAN);
+    last = Math.min(total - 1, Math.ceil((st + vh - codeTop) / LH) + _EDITOR_OVERSCAN);
+    if (last < first) last = first;
+  }
+  const topPad = first * LH;
+  const botPad = (total - 1 - last) * LH;
+  let codeHtml = `<div class="vspace" style="height:${topPad}px"></div>`;
+  let gutHtml = `<div class="vspace" style="height:${topPad}px"></div>`;
+  for (let i = first; i <= last; i++) {
+    let html = hl2D(lines[i], i);
+    if (i === activeLineIdx && !activeTokenSel) html += '<span class="ins-caret"></span>';
     const isCurrent = i === activeLineIdx ? ' current' : '';
-    return `<span class="eline${isCurrent}" data-i="${i}">${html}</span>`;
-  }).join('');
+    codeHtml += `<span class="eline${isCurrent}" data-i="${i}">${html}</span>`;
+    gutHtml += `<div class="gnum" style="height:${LH}px">${i + 1}</div>`;
+  }
+  codeHtml += `<div class="vspace" style="height:${botPad}px"></div>`;
+  gutHtml += `<div class="vspace" style="height:${botPad}px"></div>`;
+  c.innerHTML = codeHtml;
+  g.innerHTML = gutHtml;
   if (activeTokenSel) {
     const el = c.querySelector(`.tok[data-li="${activeTokenSel.li}"][data-s="${activeTokenSel.s}"]`);
     if (el) el.classList.add('hit');
   }
+}
+function renderEditor2D() {
+  if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
+  const f = files[activeEditorFileIdx];
+  document.getElementById('edFile').textContent = f.name;
+  _paintEditorWindow();
   renderEditorStatus();
 }
 function renderEditorStatus() {
@@ -2672,11 +2731,11 @@ function goToLine(lineIdx) {
   if (lineIdx >= 0 && lineIdx < lines.length) {
     activeLineIdx = lineIdx;
     activeTokenSel = null;
+    _scrollEditorToLine(lineIdx, true);
     renderEditor2D();
-    
+
     const lineEl = document.querySelector(`.eline[data-i="${lineIdx}"]`);
     if (lineEl) {
-      lineEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
       lineEl.style.background = 'rgba(232, 93, 4, 0.2)';
       setTimeout(() => { lineEl.style.background = ''; }, 1000);
     }
@@ -2867,6 +2926,8 @@ function toggleEditor2D(fi) {
   activeEditorFileIdx = fi;
   activeTokenSel = null;
   activeLineIdx = 0;
+  const _edBody = document.getElementById('edBody');
+  if (_edBody) _edBody.scrollTop = 0;
   panelOpen = false;
   
   // Resets de ergonomia:
@@ -3463,6 +3524,18 @@ function setupEditorDelegatedListeners() {
       selectLine2D(+eline.dataset.i);
     }
   });
+  // Re-pinta a janela de linhas visíveis ao rolar (virtualização).
+  const body = document.getElementById('edBody');
+  if (body) {
+    let raf = 0;
+    body.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (activeEditorFileIdx !== null) _paintEditorWindow();
+      });
+    });
+  }
 }
 
 setupCombos();

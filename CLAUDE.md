@@ -11,7 +11,7 @@
 
 > **Regra de versão:** o v4 é o único alvo. Material antigo está em `_descarte/` e não se menciona mais (ver memória `arquivar-obsoleto-versao-antiga`).
 
-> **Regra anti-histórico (NÃO IGNORAR):** a verdade do que fazer está SOMENTE em `HANDOFF.md` + `PLAN.md` + `docs/PLANEJAMENTO/REFATORACAO-2026-06-29/`. **Proibido reconstruir tarefas a partir do histórico do git** ou de mockups/changes fora de `docs/_canonico/` — `mockups/painel_final_aprovado.html`, a change `mockup-redesign-lote` e planos antigos de "Editor 2D" estão **superados**. Em dúvida, perguntar ao Mestre — nunca inventar item a partir de commits antigos.
+> **Regra anti-histórico (NÃO IGNORAR):** a verdade do que fazer está SOMENTE em `HANDOFF.md` + `PLAN.md` + `docs/PLANEJAMENTO/` (planos pendentes, ex.: `PLANO-VERIFICACAO-REFATORACAO.md`). **Proibido reconstruir tarefas a partir do histórico do git** ou de mockups/changes fora de `docs/_canonico/` — `mockups/painel_final_aprovado.html`, a change `mockup-redesign-lote` e planos antigos de "Editor 2D" estão **superados**. Em dúvida, perguntar ao Mestre — nunca inventar item a partir de commits antigos.
 
 > **Regra de processo — MOCKUP PRIMEIRO:** o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` é o **contrato** de design (refinado aprovado em 24/06/2026 — material anterior em `_descarte/`, não consultar). Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
 
@@ -38,6 +38,15 @@ Ler **apenas** este `CLAUDE.md` (automático) + **`docs/_canonico/02-CONTEXTO-FL
 
 ### Revisão/refinamento de plano (gatilho: "revisar/refinar o plano do item N", "rodar o protocolo de revisão no item N")
 **Só então** abrir **`docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`** (fora desse pedido, não ler). Ele diz exatamente o que ler (só os *Arquivos-chave* do item, ≤6 leituras), as 5 ações de impacto, o template de saída e o que descartar. Resultado: o `ITEM-0N-*.md` reescrito completo e salvo, sem relatório nem feedback — o Mestre abre e confere. Token mínimo, retorno máximo.
+
+### Análise, implementação e verificação de melhorias (gatilho: "analisar e implementar as melhorias...", "executar o protocolo de melhorias de UX...", "diagnóstico e execução de melhorias...")
+**Só então** abrir **`docs/operacional/PROTOCOLO-DE-MELHORIAS.md`** (fora desse pedido, não ler). Resumo: ciclo completo ordenado de diagnóstico arquitetural, planejamento por mapa de dependências, implementação pelo fluxo DS ➔ Contrato ➔ Bridge ➔ Core e verificação contínua (automatizada/manual).
+
+### Revisão visual pós-implementação (gatilho: "rodar a revisão visual", "revisar a fidelidade visual" — e **sugerir sempre ao fim de implementações com componente visual**)
+**Só então** abrir **`docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md`** (fora desse pedido, não ler). Resumo: inspeção lado a lado app↔contrato `01` só nas áreas tocadas; checklists de layout/tokens/interatividade; homologação = ruff+mypy+pytest verdes + comparação validada; reportar em lista simples e **só corrigir divergência após aprovação do Mestre**. Implementação visual não está "pronta" sem esta revisão — o agente deve sugerir a execução ao concluir.
+
+### Atualizar/gerar o .exe (gatilho: "atualizar o exe", "gerar o exe", "buildar", "empacotar")
+**Só então** abrir **`docs/operacional/PROTOCOLO-DE-BUILD-EXE.md`** (fora desse pedido, não ler). Regra de ouro: local **único** de entrega = `flownc/dist/FlowNC/` (proibido `dist/` na raiz, `dist-onefile/` ou cópias soltas). Porteiro obrigatório antes do build: `flownc/.venv/Scripts/python.exe tools/verificar_projeto.py` (bloqueia duplicata de `dist`, contrato não-commitado e HTML embutido desatualizado). Build só a partir de código commitado; conferir HTML embutido pós-build; entregar só o caminho único. Essa mesma verificação é a **camada de organização** a cada ciclo de alterações (planos concluídos ganham `Remover até:` e vão para `docs/_arquivo/`).
 
 ### Fim de sessão (gatilho: "fim de sessão" ou "encerrar sessão")
 1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo passo).

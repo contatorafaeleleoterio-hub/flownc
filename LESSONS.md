@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-07-02 (atualização do protocolo de UX) — generalização e ciclo completo de execução de melhorias
+- **Protocolo de UX evoluído para ciclo completo:** Reestruturado o antigo protocolo focado apenas na Fase 1 (Análise Somente Leitura) para suportar as Fases 1 (Análise), 2 (Implementação) e 3 (Verificação) de forma sequencial, ordenada e genérica para 1 ou N itens. O arquivo foi criado como `docs/operacional/PROTOCOLO-DE-MELHORIAS.md`.
+- **Arquivos locked no Windows:** Em ambientes Windows, processos da IDE ou indexadores do app podem reter locks sobre arquivos de documentação (como `PROTOCOLO-DE-ANALISE-ARQUITETURAL.md`), impedindo escrita ou remoção direta. Para contornar sem interromper a sessão, cria-se o novo arquivo e atualiza-se o apontamento no `CLAUDE.md`, de forma que as sessões futuras utilizem exclusivamente a nova referência oficial.
+
 ## 2026-06-30 (organização para os 9 itens) — plano duplicado vira ruído; "concluído" ≠ "descartável"
 - **Dois planos vivos para a mesma coisa confundem o agente.** Existiam DUAS trilhas do Seletor de Máquina: a nova (ITEM-07/08) e uma anterior (change OpenSpec `seletor-maquina-backend` + `PLANO-REFAT-VISUAL.md` + 3 relatórios de loop). O `PLAN.md` só citava a nova. Regra: quando houver sobreposição, perguntar ao Mestre e **arquivar a superada** (não apagar) — Editor 2D e o plano anterior foram para `_arquivo/2026-06-30/` com `MANIFESTO.md`.
 - **"HTML como UI real" estava sendo lido como plano velho — é a arquitetura adotada.** É a migração que faz o app renderizar o contrato `01` direto no QWebEngine (Gates 0–6 feitos; falta só Gate 7 = remover o Qt legado). Arquivar o *plano* (estratégia entregue) é certo, mas **deixei o status fixado em `07-ARQUITETURA.md`** para ninguém confundir com os 9 itens. Regra: ao arquivar algo concluído, registrar no doc canônico o que ficou pronto e o que ainda falta.
