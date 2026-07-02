@@ -1,17 +1,18 @@
 # Handoff — FlowNC — 02/07/2026
 
-Status: **P1 em andamento — ITEM-03 fechado.** P0 (13/11/10) + P1 (01, 03) implementados. 248 testes verdes, ruff limpo.
+Status: **P1 em andamento — ITEM-05 fechado.** P0 (13/11/10) + P1 (01, 03, 05) implementados. 248 testes verdes, backend intocado.
 
 Feito nesta sessão:
-- **ITEM-03** (exclusão mútua chip × aviso): render por tabela única `status → chip | aviso`. `pendente`/`aplicada` = chip; `nao_encontrada`/`orfa`/`conflito` = aviso ⚠ (nunca coexistem). Dois tons: `.aviso.warn` âmbar / `.aviso.err` vermelho. Aviso herda a anatomia do chip (resumo, ✎/✕, tooltip 500ms, gaveta) + `.rmchip.err`. Helpers `alterStatus/isAviso/avisoCls` no `01`; `chipCls/chipIcon/chipText` viraram status-driven.
-- **Backend intocado** — `web_bridge` já entrega `chip.status` desde o ITEM-13; front deriva.
-- DS `03` + `04` (v2.7.0) sincronizados; contrato `01` idêntico à cópia aprovada. Change OpenSpec `chip-vs-aviso` criada e **validada** (4/4).
-- Cópia aprovada: `docs/PLANEJAMENTO/ANALISE-MELHORIAS-UX-2026-07-02/SUGESTAO-ITEM-03-chip-vs-aviso.html`.
+- **ITEM-05** (indicador de execução concluída): badge `.edited-mark` da linha passa a ter 3 estados — `.planned` (pílula neutra com a contagem, antes de executar), `.done` (✓ verde, tudo aplicado) e `.partial` (`n/m` âmbar, parcial), com horário (HH:MM) no tooltip. Resolve a ambiguidade do ✓ verde que aparecia já no planejamento. Helper `execBadge(f)` deriva tudo do `status` dos chips (ITEM-13) + `executedAt` capturado no front ao disparar "Executar". Barra de progresso global intacta (aprovada pelo Mestre).
+- **Sem backend novo.** DS `03` (CSS + demo/legenda na seção "Estados da alteração") e `04` (v2.8.0) sincronizados; contrato `01` = `cp` da cópia aprovada (`diff` IDENTICOS).
+- **Decisão do Mestre:** OpenSpec formal **dispensado** em item puramente visual/sem backend (economia de token); registro = bump do `04` + status no `00`. Validação visual **pulada** a pedido.
+- **Processo otimizado:** criado o **Playbook ULTRA-enxuto v2** no `00-ORDEM-DE-EXECUCAO.md` (meta: metade dos tokens — leitura de 3 arquivos, alvos num só Grep, `cp` da cópia p/ o `01`, pular OpenSpec/visual em item visual).
+- Cópia aprovada: `docs/PLANEJAMENTO/ANALISE-MELHORIAS-UX-2026-07-02/SUGESTAO-ITEM-05-execucao-concluida.html`.
 
-Onde parou: ITEM-03 implementado e validado no OpenSpec (falta só `/opsx:archive`, quando o Mestre pedir). Pendência do ciclo: **task 4.2 — revisão visual app↔contrato** (não executada — o Mestre optou por encerrar).
+Onde parou: ITEM-05 concluído e sincronizado (DS+contrato+testes verdes).
 
-Próximo passo: **ITEM-05** (estado de "execução concluída") — P1, passo 6 na ordem. Item visual → seguir os 6 passos + playbook visual. Antes, se quiser, rodar a revisão visual pendente do ITEM-03.
+Próximo passo: **ITEM-06** (reset da seleção + desfazer/undo em lote) — P1, passo 7. Seguir o Playbook ULTRA-enxuto v2 do `00-ORDEM-DE-EXECUCAO.md`.
 
 Blockers: nenhum.
 
-Retomar com: "continuar ITEM-05"
+Retomar com: "continuar ITEM-06"

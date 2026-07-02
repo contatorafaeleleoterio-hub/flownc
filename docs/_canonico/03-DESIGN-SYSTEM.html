@@ -955,7 +955,10 @@
   /* Linha de programa: aberto / com edição não salva (lista como navegador no Editor 2D) */
   .exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
   .edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
-  .edited-mark { display: inline-flex; align-items: center; justify-content: center; color: var(--ok); font-size: 13px; font-weight: 700; margin-left: 6px; flex: none; line-height: 1; user-select: none; }
+  .edited-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; }
+  .edited-mark.planned { background: var(--zone); border: 1px solid var(--border); color: var(--tx-3); font-family: var(--mono); }
+  .edited-mark.done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
+  .edited-mark.partial { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-family: var(--mono); }
 
   /* Breakpoints do contrato (docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html): 1500 · 1280 · 1080 */
   @media (max-width:1280px){
@@ -1923,6 +1926,21 @@
           <li><b>conflito</b> — aviso vermelho; bloqueia executar ❌</li>
           <li><b>órfã</b> — aviso âmbar; bloqueia executar ❌</li>
         </ul>
+        <div style="height:18px"></div>
+        <h2 style="margin-top:0">Badge de conclusão por programa (ITEM-05)</h2>
+        <p class="hint">Marca ao lado do nome do programa na lista. Separa o que foi <b>planejado</b> do que foi <b>executado</b> — o ✓ verde só aparece depois de executar com sucesso.</p>
+        <div class="btnrow" style="gap:14px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0008.NC <span class="edited-mark planned" title="3 alteração(ões) planejada(s) — ainda não executada(s)">3</span></span>
+          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0012.NC <span class="edited-mark done" title="Executado às 14:32 · 3 alteração(ões) aplicada(s)">✓</span></span>
+          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0042.NC <span class="edited-mark partial" title="Executado às 14:32 · 2 de 3 aplicada(s), 1 com aviso">2/3</span></span>
+        </div>
+        <ul class="hint" style="margin:6px 0 0;padding-left:18px;line-height:1.7">
+          <li><b>planejado</b> — pílula neutra (`.planned`) com a contagem de alterações; nada foi gravado ainda</li>
+          <li><b>executado</b> — ✓ verde (`.done`); todas aplicadas com sucesso; tooltip mostra o horário</li>
+          <li><b>parcial</b> — `n/m` âmbar (`.partial`); parte aplicada, parte com aviso; tooltip com horário e detalhe</li>
+        </ul>
+        <p class="hint" style="margin:8px 0 0"><b>Fonte de dados:</b> deriva do `status` dos chips (ITEM-13) — aplicadas = chips sem aviso; o horário (HH:MM) é capturado no front ao disparar "Executar" (a gravação `publish` é síncrona). Substitui o ✓ verde único, que antes aparecia já no planejamento (ambiguidade "planejado × executado").</p>
+        <div style="height:18px"></div>
         <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`). <b>Aviso (ITEM-03):</b> herda a MESMA anatomia do chip — resumo truncado, ✎/✕ on-hover/foco, tooltip com a mensagem da falha e gaveta no clique. Nunca coexiste com um chip para a mesma alteração (render por tabela única `status → chip | aviso`): âmbar `.aviso.warn` para <b>não encontrada</b>/<b>órfã</b>, vermelho `.aviso.err` para <b>conflito</b> (bloqueia). <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco (útil quando o resumo foi cortado). <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; `role="listitem"` dentro de lista com `aria-label`; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
       </section>
 

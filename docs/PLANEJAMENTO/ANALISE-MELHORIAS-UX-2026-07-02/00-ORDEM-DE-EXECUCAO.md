@@ -55,7 +55,18 @@ O contrato `01` tem ~3600 linhas: **nunca** o leia inteiro nem o reescreva. Sequ
 
 > Fluxo completo por item = **6 passos** (cópia→aprova→DS→contrato→OpenSpec→implementa). Itens de **fundação** (13/11/10) pulam passos 1–4 (sem visual); itens **visuais** (01, 03, 05, 12…) fazem todos.
 
-> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ · **ITEM-03** ✅ (P0 completa + 2 P1). **Próximo: ITEM-05** (estado de "execução concluída"). 248 testes verdes. ITEM-03: change `chip-vs-aviso` validada (falta `/opsx:archive`); revisão visual 4.2 pendente.
+> Início do workflow: **ITEM-13** ✅ · **ITEM-11** ✅ · **ITEM-10** ✅ · **ITEM-01** ✅ · **ITEM-03** ✅ · **ITEM-05** ✅ (P0 completa + 3 P1). **Próximo: ITEM-06** (reset da seleção + desfazer em lote). 248 testes verdes.
+
+## ⚡ Playbook ULTRA-enxuto v2 (meta: metade dos tokens — validado no ITEM-05)
+Aplicar SEMPRE. Cada regra abaixo corta leitura/etapa redundante:
+1. **Leitura de contexto = 3 arquivos e só.** No "continuar": `CLAUDE.md` (auto) + `02-CONTEXTO §17.2` (o resto do doc raramente muda a tarefa) + `HANDOFF.md`. Depois: **este `00`** + o `ITEM-NN` do item. **Nada mais.** Não reabrir `00-MAPA-DEPENDENCIAS`, PRD, arquitetura etc. salvo dúvida real.
+2. **Alvos num único `Grep`.** Junte todos os símbolos do item numa só chamada `Grep -n` (regex com `|`). Depois 1–2 `Read` por *range* (nunca arquivo inteiro). Tokens dos `--var` uma vez.
+3. **Cópia por script `str.replace` + `assert count==1`** no scratchpad (venv). Arquivo CRLF → `newline=""` e use `\r\n` em strings-alvo multi-linha (LF nas inseridas é tolerado — diff só CRLF/LF).
+4. **Contrato `01` = `cp` da cópia aprovada** (não reaplicar os Edits um a um). Confirme com `diff -q` → "IDENTICOS". Garante fidelidade e zera re-leitura do arquivo gigante.
+5. **DS: só CSS + 1 demo/legenda** perto da seção temática (achada por `Grep`), + bump no `04`. Não varrer o DS inteiro.
+6. **PULAR OpenSpec em item puramente visual/sem backend.** Registro formal = o bump do `04` + esta linha de status. `pytest` prova a não-regressão; não criar change nem escrever teste de render. (OpenSpec só quando há mudança real de Bridge/Core.)
+7. **Validação visual só quando o Mestre pedir.** Não sugerir por padrão; a aprovação da cópia (passo 2 do ciclo) já é a revisão de fidelidade.
+8. **Nunca reler arquivo recém-editado** para "conferir" — o Edit/Write falha se não casar.
 
 ## Fluxo de implementação de cada item (inegociável)
 Para todo item com parte visual, seguir nesta ordem: **Design System (`03`/`04`) → Contrato Visual (`01`) → Bridge (`web_bridge.py`) → Core (`flownc/core/`) → JS/HTML do app**. DS ↔ painel são espelhos; nada de "port aproximado".
@@ -69,4 +80,4 @@ Para todo item com parte visual, seguir nesta ordem: **Design System (`03`/`04`)
    - **Manter a gaveta de detalhe** (clicar no corpo do chip expande os detalhes completos). Boa prática de UI/UX: chip mostra o resumo essencial na hora, detalhe completo fica a um clique (resumo → detalhe sob demanda). O ✕ e o ✎ vivem no próprio chip (com `stopPropagation`); o clique no corpo continua abrindo a gaveta.
 
 ## Próximo passo
-ITEM-13 ✅ concluído (falta só `/opsx:archive` da change, quando o Mestre pedir). **Próximo: ITEM-11** (formalizar/testar as 4 dimensões de estado), seguindo o mesmo ciclo de 6 passos. Só ao receber ordem explícita do Mestre.
+P0 + 3 P1 concluídos (13/11/10/01/03/05). **Próximo: ITEM-06** (reset da seleção + desfazer/undo em lote), seguindo o **Playbook ULTRA-enxuto v2** acima. Só ao receber ordem explícita do Mestre.
