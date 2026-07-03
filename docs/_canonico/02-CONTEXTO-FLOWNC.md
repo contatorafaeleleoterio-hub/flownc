@@ -284,6 +284,16 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 ---
 
+**Editor 2D — medição obrigatória do CodeMirror (03/07/2026):** o agendador interno de medição do CodeMirror **não dispara** no nosso bundle; sem `view.measure()` explícito o gutter fica com alturas estimadas (14px vs 26px reais) e a numeração desalinha progressivamente. O contrato `01` tem `medirEditor2D()` (2 ciclos: alturas + compensação do padding), chamada no `renderEditor2D` e 360ms depois. Qualquer novo uso do CodeMirror deve repetir esse padrão. Duplo clique no editor seleciona o código CNC inteiro (handler `onEditorDblClick`).
+
+**Favoritos (03/07/2026):** snippets (`.snip-favbtn`/`.sp-favhead`) e CodeCombo (`.cc-favbtn`/`.cc-grp-fav`) têm estrela SVG (padrão funcional do DS) e bloco "★ Favoritos" fixo no topo; persistência em `localStorage` (`flownc.favSnips` código+conteúdo · `flownc.favCodes` código). A seta do CodeCombo abre **sempre a lista completa** (filtro só ao digitar). DS v2.16.x.
+
+**Boot do EXE à prova de falhas (03/07/2026):** `main.py` testa gravação na pasta do exe logo no início (ZIP não extraído/pasta protegida → aviso "extraia o ZIP" em vez de morte silenciosa) e envolve todo o boot em try/except com MessageBox nativo (ctypes). Regra: nenhuma falha de inicialização pode ser silenciosa — o excepthook do Qt só existe tarde demais.
+
+**SmartScreen — estratégia (03/07/2026):** beta sem assinatura digital → seção de download do site tem guia visual em 3 passos (navegador "Manter" → extrair ZIP → "Mais informações"/"Executar assim mesmo" com simulações da tela azul). No lançamento pago: assinar com **Azure Trusted Signing** (~US$10/mês, exige CNPJ) — decisão registrada; EV/Store descartados por ora.
+
+---
+
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
 Abra **só** o que a tarefa exigir:
 - **Contrato visual do painel (PRINCIPAL):** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (mockup aprovado — fonte única de layout/comportamento).

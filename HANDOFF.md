@@ -1,19 +1,20 @@
-# Handoff — FlowNC — 03/07/2026 (sessão 4)
+# Handoff — FlowNC — 03/07/2026 (sessão 5)
 
-Status: **Correções do Editor 2D/Lote homologadas + boot do exe blindado + build novo entregue.**
+Status: **Ciclo Editor 2D/Lote + EXE + SmartScreen concluído; tudo commitado e consolidado.**
 
-Feito nesta sessão:
-- Verificação geral: Req.1–3 (dblclick seleção inteira, favoritos de snippets, CodeCombo lista completa + favoritos) e itens da sessão 3 confirmados funcionando no navegador.
-- Causa raiz do desalinhamento do gutter: o medidor interno do CodeMirror não dispara no bundle — `medirEditor2D()` (2 ciclos de `view.measure()`) no contrato 01; desvio 0px verificado. DS 04 v2.16.1.
-- Bug do exe "abriu e fechou + já está aberto": boot gravava ao lado do exe antes do tratador de erros (ZIP não extraído/pasta protegida = morte silenciosa). main.py agora testa gravação cedo (aviso "extraia o ZIP") e tem try/except de última linha com mensagem nativa.
-- Commit c2a544f; build novo em `flownc/dist/FlowNC/` (porteiro OK, HTML embutido = contrato por hash).
+Feito nesta sessão (e na anterior, mesma leva):
+- Editor 2D: gutter alinhado em definitivo (`medirEditor2D()`, medição em 2 ciclos — o agendador do CodeMirror não dispara no bundle); duplo clique seleciona o código CNC inteiro.
+- Favoritos (estrela SVG padrão DS + bloco "★ Favoritos" no topo) nos snippets e no CodeCombo; seta do combo abre sempre a lista completa. DS v2.16.1.
+- EXE: boot blindado no `main.py` (teste de gravação cedo + try/except com MessageBox nativo — fim do "abriu e fechou"); build novo entregue em `flownc/dist/FlowNC/` (porteiro OK, HTML embutido = contrato).
+- Site: guia SmartScreen visual na seção de download (3 passos com simulações da tela azul) + refinos de copy do mobile. Commit `6a2638d`.
+- Consolidação: bloco durável da sessão no `02-CONTEXTO` (§ antes do índice), lições no `LESSONS.md`, memória atualizada.
 
-Onde parou: build entregue ao Mestre para teste (inclusive cenário ZIP sem extrair).
+Onde parou: tudo commitado (sem push). Mestre validando o exe novo no cenário real.
 
-Próximo passo: se o exe validar, atualizar o ZIP do site/release (o baixável atual ainda tem o bug). Depois: frente de lançamento (plano de execução da página de vendas).
+Próximo passo: atualizar o ZIP distribuído no site/release com o build novo (o baixável atual ainda tem o bug de boot). Depois: frente de lançamento — plano de execução da página de vendas.
 
-Blockers: Gmail do Mestre pendente (frente de lançamento). Obs.: `site/index.html` modificado e `site/FlowNC-Beta-4.0.1.zip` deletado no working tree — não commitados nesta sessão (não são meus; decidir destino).
+Blockers: Gmail do Mestre pendente (frente de lançamento).
 
-Arquivos tocados: docs/_canonico/01, 04-DESIGN-SYSTEM.md, flownc/main.py, HANDOFF.md.
+Arquivos tocados: contrato 01, DS 03/04, 02-CONTEXTO, flownc/main.py, site/index.html, site/mobile.html, LESSONS.md, HANDOFF.md.
 
 Retomar com: "continuar"
