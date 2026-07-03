@@ -881,7 +881,8 @@ button{font-family:inherit;}
 .screen#sc-lote.editing .sel-count {
   display: none !important;
 }
-.screen#sc-lote.editing .exprow-expand {
+.screen#sc-lote.editing .exprow-expand,
+.screen#sc-lote.editing .chips-cell {
   display: none !important;
 }
 
@@ -934,7 +935,64 @@ button{font-family:inherit;}
   height: 46px; flex: none; display: flex; align-items: center; gap: var(--sp-12);
   padding: 0 var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
 }
-.ed-file { font: 700 13px/1 var(--mono); }
+.ed-active-info {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2px 4px;
+  flex-wrap: nowrap;
+  flex: none;
+}
+.ed-dialect-badge {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  font: 600 11px var(--sans) !important;
+  color: var(--tx-2) !important;
+  padding: 4px 8px !important;
+  border-radius: var(--radius-sm) !important;
+  cursor: pointer;
+  user-select: none;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  position: relative !important;
+}
+.ed-dialect-badge:hover {
+  background: var(--border-light) !important;
+}
+.ed-dialect-badge .lbl {
+  color: var(--tx-3);
+  font-weight: 500;
+}
+.ed-dialect-badge .val {
+  font-weight: 700;
+  color: var(--tx-1);
+}
+.ed-file-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 11px var(--sans);
+  color: var(--tx-2);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  flex: none;
+}
+.ed-file-badge .lbl {
+  color: var(--tx-3);
+  font-weight: 500;
+}
+.ed-file-badge .val {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--tx-1);
+}
 .ed-goto-line { display: flex; align-items: center; }
 .ed-goto-line input { width: 95px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 8px; font: 600 11px var(--sans); outline: none; transition: border-color var(--t), box-shadow var(--t); }
 .ed-goto-line input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
@@ -1046,11 +1104,41 @@ button{font-family:inherit;}
 /* espelho do DS — linha de programa aberta / não-salva (lista como navegador) */
 .exprow.open { background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
 .edit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; margin-right: 6px; }
-.edited-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; }
+.edited-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; position: relative; cursor: pointer; }
 .edited-mark.planned { background: var(--zone); border: 1px solid var(--border); color: var(--tx-3); font-family: var(--mono); }
 .edited-mark.done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
 .edited-mark.partial { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-family: var(--mono); }
-.warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); }
+.warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
+.edited-mark[data-tip]::after,
+.warn-badge[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  z-index: 999;
+  background: var(--tx-1);
+  color: #fff;
+  font: 600 11px/1.3 var(--sans);
+  white-space: pre-wrap;
+  text-align: left;
+  max-width: 250px;
+  min-width: 160px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s, transform .12s;
+  transition-delay: 0.5s;
+}
+.edited-mark[data-tip]:hover::after,
+.edited-mark[data-tip]:focus-visible::after,
+.warn-badge[data-tip]:hover::after,
+.warn-badge[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 .sp-add { display: flex; gap: 6px; padding: 0 8px 8px; }
 .sp-add input { flex: 1; height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 9px; font: 600 12px/1 var(--mono); outline: none; }
 .sp-add input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
@@ -1498,16 +1586,20 @@ button{font-family:inherit;}
                   </button>
                 </div>
                 <span class="ed-sep"></span>
-                <div class="select" id="dialect" onclick="toggleDialect(event)">Fanuc <span class="chev">▾</span></div>
-                <span class="ed-file" id="edFile">—</span>
-                <span class="badge" id="edStatus"><span class="dot"></span><span>—</span></span>
+                <div class="ed-active-info">
+                  <div class="select ed-dialect-badge" id="dialect" onclick="toggleDialect(event)" title="Comando/Dialeto do G-code">
+                    <span class="lbl">Comando:</span> <span class="val">Fanuc</span> <span class="chev">▾</span>
+                  </div>
+                  <div class="ed-file-badge" id="edFileWrap" title="Arquivo sendo editado no momento">
+                    <span class="lbl">Arquivo:</span> <span class="val mono" id="edFile">—</span>
+                  </div>
+                </div>
                 <span class="ed-sep"></span>
                 <div class="ed-goto-line">
                   <input type="number" id="gotoLineInput" placeholder="Ir para linha..." onkeydown="onGotoLineKeydown(event)" min="1" title="Digite o número da linha e aperte Enter (Atalho: Ctrl+G)">
                 </div>
                 <div class="ed-actions" style="margin-left:auto">
                   <button class="btn ghost" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
-                  <button class="tb-ic" id="closeBtn" onclick="closeEditor2D()" title="Fechar (Esc)" style="width:34px;height:34px">✕</button>
                 </div>
               </div>
               <div class="ed-body" id="edBody"><div class="editor-shell" id="editor-shell"></div></div>
@@ -1939,7 +2031,12 @@ window.FlowNC.render = function render(state){
     const dialectEl = document.getElementById('dialect');
     if (dialectEl) {
       const cmdName = state.activeMachineCommand.charAt(0).toUpperCase() + state.activeMachineCommand.slice(1);
-      dialectEl.innerHTML = `${cmdName} <span class="chev">▾</span>`;
+      const valEl = dialectEl.querySelector('.val');
+      if (valEl) {
+        valEl.textContent = cmdName;
+      } else {
+        dialectEl.innerHTML = `<span class="lbl">Comando:</span> <span class="val">${cmdName}</span> <span class="chev">▾</span>`;
+      }
     }
   }
 
@@ -2481,32 +2578,45 @@ function chipDetail(c){
 }
 // ITEM-05: badge de conclusão por programa (planejado x executado x parcial).
 // Deriva do status dos chips (ITEM-13) + horário capturado no front (executedAt).
-function execBadge(f){
+function execBadge(f, fi){
+  const n=f.chips.length;
+  let listTip = '';
+  if (n > 0) {
+    listTip = f.chips.map(c => {
+      const detailStr = chipDetail(c);
+      const label = CHIP_LABEL[c.type] || c.type;
+      return `• ${label}: ${detailStr}`;
+    }).join('\n');
+  }
   const ex=f.execucao;
   if(ex){
     const _w=ex.quando?` às ${ex.quando}`:'';
     if((ex.aplicadas||0)>=(ex.total||0)){
-      return `<span class="edited-mark done" title="Executado${_w} · ${ex.total} alteração(ões) aplicada(s)" aria-label="Executado, ${ex.total} aplicada(s)">✓</span>`;
+      return `<span class="edited-mark done" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="Executado${_w} · ${ex.total} alteração(ões) aplicada(s)" aria-label="Executado, ${ex.total} aplicada(s)">✓</span>`;
     }
-    return `<span class="edited-mark partial" title="Executado${_w} · ${ex.aplicadas} de ${ex.total} aplicada(s)" aria-label="Executado parcial, ${ex.aplicadas} de ${ex.total}">${ex.aplicadas}/${ex.total}</span>`;
+    return `<span class="edited-mark partial" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="Executado${_w} · ${ex.aplicadas} de ${ex.total} aplicada(s)" aria-label="Executado parcial, ${ex.aplicadas} de ${ex.total}">${ex.aplicadas}/${ex.total}</span>`;
   }
-  const n=f.chips.length;
-  if(n===0)return'';
+  if(n===0)return '';
   if(!executed){
-    return `<span class="edited-mark planned" title="${n} altera\u00e7\u00e3o(\u00f5es) planejada(s) \u2014 ainda n\u00e3o executada(s)" aria-label="${n} planejada(s)">${n}</span>`;
+    return `<span class="edited-mark planned" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="${n} alteração(ões) planejada(s) — ainda não executada(s)" aria-label="${n} planejada(s)">${n}</span>`;
   }
   const avisos=f.chips.filter(c=>isAviso(c)).length;
   const aplic=n-avisos;
-  const when=executedAt?` \u00e0s ${executedAt}`:'';
+  const when=executedAt?` às ${executedAt}`:'';
   if(avisos===0){
-    return `<span class="edited-mark done" title="Executado${when} \u00b7 ${aplic} altera\u00e7\u00e3o(\u00f5es) aplicada(s)" aria-label="Executado, ${aplic} aplicada(s)">\u2713</span>`;
+    return `<span class="edited-mark done" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="Executado${when} · ${aplic} alteração(ões) aplicada(s)" aria-label="Executado, ${aplic} aplicada(s)">✓</span>`;
   }
-  return `<span class="edited-mark partial" title="Executado${when} \u00b7 ${aplic} de ${n} aplicada(s), ${avisos} com aviso" aria-label="Executado parcial, ${aplic} de ${n}">${aplic}/${n}</span>`;
+  return `<span class="edited-mark partial" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="Executado${when} · ${aplic} de ${n} aplicada(s), ${avisos} com aviso" aria-label="Executado parcial, ${aplic} de ${n}">${aplic}/${n}</span>`;
 }
-function warnBadge(f){
-  const avisos=f.chips.filter(c=>isAviso(c)).length;
-  if(avisos===0)return '';
-  return `<span class="warn-badge" title="${avisos} aviso(s) neste programa" aria-label="${avisos} aviso(s)">⚠ ${avisos}</span>`;
+function warnBadge(f, fi){
+  const avisos=f.chips.filter(c=>isAviso(c));
+  if(avisos.length===0)return '';
+  const listTip = avisos.map(c => {
+    const detailStr = c.conflictMsg || chipDetail(c);
+    const label = CHIP_LABEL[c.type] || c.type;
+    return `⚠ ${label}: ${detailStr}`;
+  }).join('\n');
+  return `<span class="warn-badge" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="${avisos.length} aviso(s) neste programa" aria-label="${avisos.length} aviso(s)">⚠ ${avisos.length}</span>`;
 }
 function refreshEmpty(){
   const has=files.length>0;
@@ -2555,25 +2665,37 @@ function renderFiles(){
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f)}${warnBadge(f)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
         <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       </div>`;
-    if(f.expanded!==null&&f.chips[f.expanded]){
-      const c=f.chips[f.expanded];
+    if(f.expanded===true){
       const detail=document.createElement('div');
-      detail.className='exprow-expand '+chipCls(c);
+      detail.className='exprow-expand';
+      
+      let itemsHtml = '';
+      f.chips.forEach((c, ci) => {
+        const _d=chipDetail(c);
+        const _full=(CHIP_LABEL[c.type]||'')+': '+_d;
+        const _acts=`<span class="chip-acts" style="display:inline-flex!important;gap:4px;margin-left:auto;"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><rect width="18" height="18" fill="none"/><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><rect width="14" height="14" fill="none"/><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
+        
+        if(isAviso(c)){
+          const _tip=c.conflictMsg||('⚠ '+_full);
+          itemsHtml+=`<div class="exp-item aviso ${avisoCls(c)}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);font:600 11px var(--sans);"><span class="ai" style="margin-right:6px">⚠</span><span class="chip-tx">${_full}</span>${_acts}</div>`;
+        }else{
+          const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);
+          itemsHtml+=`<div class="exp-item chip ${chipCls(c)}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);color:var(--tx-1);font:600 11px var(--sans);"><span class="ci" style="margin-right:6px;color:var(--accent);font-weight:700;">${_ic}</span><span class="chip-tx">${_full}</span>${_acts}</div>`;
+        }
+      });
+
       detail.innerHTML=`
-        <div class="exp-head">
-          <span class="exp-title"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h7"/></svg> Detalhe da edição · ${f.name}.cnc</span>
+        <div class="exp-head" style="padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;">
+          <span class="exp-title" style="font-weight:700;display:flex;align-items:center;gap:6px;color:var(--tx-1);"><svg viewBox="0 0 16 16" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5"><path d="M2 4h12M2 8h12M2 12h7"/></svg> Detalhes das edições · ${f.name}</span>
           <button class="btn ghost xs" style="margin-left:auto" onclick="collapseChip(${fi})">Fechar</button>
         </div>
-        <div class="exp-body">
-          <span class="rmchip ${chipCls(c)}"><span class="ci">${chipIcon(c)}</span> ${CHIP_LABEL[c.type]}: ${chipDetail(c)}
-            <span class="rx" onclick="removeChip(${fi},${f.expanded})" title="Desfazer esta alteração" tabindex="0" role="button" aria-label="Desfazer esta alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>
-          </span>
-          ${c.conflict?`<span class="detail-warn"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg> ${c.conflictMsg||'Código não encontrado neste arquivo'}</span>`:''}
+        <div class="exp-body-list" style="max-height: 200px; overflow-y: auto;">
+          ${itemsHtml}
         </div>`;
       entry.appendChild(detail);
     }
@@ -2876,6 +2998,11 @@ function addEdit(){
 // ===== CHIP EXPAND =====
 function expandChip(fi,ci){files[fi].expanded=(files[fi].expanded===ci?null:ci);renderFiles();}
 function collapseChip(fi){files[fi].expanded=null;renderFiles();}
+function toggleExpandRow(e, fi){
+  e.stopPropagation();
+  files[fi].expanded = (files[fi].expanded === true ? null : true);
+  renderFiles();
+}
 function removeChip(fi,ci){
   const b=_bridge();const chip=files[fi].chips[ci];
   if(b&&b.removeProgramEdit&&chip&&chip.editId){b.removeProgramEdit(files[fi].id,chip.editId,_applyState);return;}
@@ -3419,15 +3546,19 @@ function renderEditorStatus() {
   }
   
   if (hasEdits) {
-    b.className = 'badge warn';
-    b.innerHTML = '<span class="dot"></span><span>editado</span>';
+    if (b) {
+      b.className = 'badge warn';
+      b.innerHTML = '<span class="dot"></span><span>editado</span>';
+    }
     if (saveBtn) {
       saveBtn.classList.add('dirty');
       saveBtn.textContent = 'Salvar';
     }
   } else {
-    b.className = 'badge ok';
-    b.innerHTML = '<span class="dot"></span><span>salvo</span>';
+    if (b) {
+      b.className = 'badge ok';
+      b.innerHTML = '<span class="dot"></span><span>salvo</span>';
+    }
     if (saveBtn) {
       saveBtn.classList.remove('dirty');
       saveBtn.textContent = 'Salvo ✓';
