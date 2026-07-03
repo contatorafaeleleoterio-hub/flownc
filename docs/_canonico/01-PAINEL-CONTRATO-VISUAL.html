@@ -3508,6 +3508,12 @@ function makeEditorState(content, fileId) {
   });
 }
 
+// Mede o CodeMirror em dois ciclos consecutivos (alturas + padding) — ver comentário no renderEditor2D
+function medirEditor2D() {
+  if (!cmEditorView) return;
+  cmEditorView.measure();
+  requestAnimationFrame(() => { if (cmEditorView) cmEditorView.measure(); });
+}
 function renderEditor2D() {
   if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
   const f = files[activeEditorFileIdx];
@@ -3526,6 +3532,13 @@ function renderEditor2D() {
       parent: document.getElementById('editor-shell')
     });
   }
+
+  // O agendador interno de medição do CodeMirror não dispara neste ambiente (bundle);
+  // sem medição explícita o gutter usa alturas estimadas (14px) e a numeração desalinha
+  // das linhas reais (26px). São necessários DOIS ciclos: o 1º corrige as alturas,
+  // o 2º aplica a compensação do padding do conteúdo. Mede ao ficar visível e após a transição.
+  medirEditor2D();
+  setTimeout(medirEditor2D, 360);
 
   renderEditorStatus();
   renderStaleBanner();

@@ -60,9 +60,40 @@ def _instancia_duplicada() -> bool:
     return ctypes.windll.kernel32.GetLastError() == ERROR_ALREADY_EXISTS
 
 
-def main() -> int:
-    import os
+def _msg_nativa(titulo: str, texto: str, icone: int = 0x10) -> None:
+    """Caixa de mensagem do proprio Windows (nao depende do Qt ter subido)."""
+    if sys.platform != "win32":
+        print(f"{titulo}: {texto}", file=sys.stderr)
+        return
+    import ctypes
 
+    ctypes.windll.user32.MessageBoxW(None, texto, titulo, icone)
+
+
+def _pasta_sem_gravacao() -> bool:
+    """True se nao da para gravar ao lado do .exe (ZIP nao extraido, pasta protegida).
+
+    O FlowNC grava seus dados ao lado do executavel (base_dir). Rodando de dentro
+    do ZIP ou de pasta somente-leitura, o boot morria sem mensagem logo apos o
+    splash — o app 'abria e fechava'. Detecta cedo e avisa em vez de morrer.
+    """
+    import os
+    import uuid
+
+    from app_paths import base_dir
+
+    try:
+        pasta = base_dir() / "data"
+        pasta.mkdir(parents=True, exist_ok=True)
+        teste = pasta / f".gravacao-{uuid.uuid4().hex}.tmp"
+        teste.write_bytes(b"ok")
+        os.remove(teste)
+        return False
+    except OSError:
+        return True
+
+
+def main() -> int:
     if _instancia_duplicada():
         _fechar_splash()
         import ctypes
@@ -76,6 +107,35 @@ def main() -> int:
             MB_ICONINFORMATION,
         )
         return 0
+
+    if _pasta_sem_gravacao():
+        _fechar_splash()
+        _msg_nativa(
+            "FlowNC — Pasta sem permissão de gravação",
+            "O FlowNC precisa gravar seus dados na pasta onde o FlowNC.exe está.\n\n"
+            "Se você abriu o programa de DENTRO do arquivo ZIP, feche e extraia o ZIP "
+            "inteiro para uma pasta (ex.: Área de Trabalho ou Documentos) antes de abrir.\n\n"
+            "Se já extraiu, mova a pasta para um local onde você possa salvar arquivos.",
+        )
+        return 1
+
+    try:
+        return _boot()
+    except Exception as exc:  # ultima linha de defesa: nunca morrer sem mensagem
+        _fechar_splash()
+        detalhe = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+        _msg_nativa(
+            "FlowNC — Erro ao abrir",
+            "O FlowNC não conseguiu abrir.\n\n"
+            f"{type(exc).__name__}: {exc}\n\n"
+            f"Detalhe técnico (envie para o suporte):\n{detalhe[-1200:]}",
+        )
+        return 1
+
+
+def _boot() -> int:
+    """Sequencia real de boot (apos trava de instancia e teste de gravacao)."""
+    import os
 
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import QApplication
