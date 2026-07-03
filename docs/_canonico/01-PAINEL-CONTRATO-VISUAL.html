@@ -76,6 +76,15 @@ button{font-family:inherit;}
 .about-r{font:700 11px/1 var(--sans);color:var(--tx-3);vertical-align:super;margin-left:2px;}
 .about-ver{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:var(--sp-12);}
 .about-legal{font:500 12px/1.6 var(--sans);color:var(--tx-3);text-align:center;margin-bottom:var(--sp-16);}
+.about-expiry{font:500 12px/1.6 var(--sans);color:var(--warn);text-align:center;margin-bottom:var(--sp-8);}
+.about-contact{font:500 12px/1.6 var(--sans);color:var(--info);text-align:center;margin-bottom:var(--sp-16);}
+.about-contact a{color:var(--info);text-decoration:underline;}
+/* ── banner de aviso de expiração (últimos 7 dias) ── */
+.beta-banner{display:none;align-items:center;justify-content:center;gap:var(--sp-8);padding:6px var(--sp-16);
+  background:var(--warn-bg);border-bottom:1px solid var(--warn-bd);font:500 12px/1.4 var(--sans);color:var(--warn);z-index:50;}
+.beta-banner.on{display:flex;}
+.beta-banner a{color:var(--warn);text-decoration:underline;}
+.beta-banner__close{background:none;border:0;color:var(--warn);cursor:pointer;padding:2px 6px;font-size:16px;line-height:1;}
 .topbar__divider{width:1px;height:26px;background:var(--border);flex:none;}
 .topbar__title{display:flex;flex-direction:column;gap:1px;min-width:0;}
 .topbar__crumb{font:600 11px/1 var(--sans);color:var(--tx-3);letter-spacing:.02em;}
@@ -344,6 +353,15 @@ button{font-family:inherit;}
 .cc-grp{font:700 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);
   padding:8px 10px 4px;}
 .cc-empty{padding:10px;font:400 12px/1.4 var(--sans);color:var(--tx-3);text-align:center;}
+/* Favoritos do CodeCombo — espelho DS §Favoritos (estrela SVG traço único currentColor) */
+.cc-opt .desc{margin-left:auto;}
+.cc-favbtn{width:20px;height:20px;border:0;background:none;cursor:pointer;color:var(--tx-3);border-radius:var(--radius-xs);flex:none;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:var(--t-fast);}
+.cc-favbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.cc-favbtn:hover{color:var(--accent);background:var(--sec-tint);}
+.cc-favbtn.on{color:var(--accent);}
+.cc-favbtn.on svg{fill:currentColor;}
+.cc-opt.fav{background:var(--accent-bg);}
+.cc-grp-fav{color:var(--accent-ac);}
 
 .ren-preview{font:600 12px/1.4 var(--mono);color:var(--ok);padding:0 12px;height:38px;
   display:flex;align-items:center;gap:6px;border:1px solid var(--ok-bd);border-radius:var(--radius-sm);
@@ -1005,6 +1023,15 @@ button{font-family:inherit;}
 .snip .d { font: 500 11px/1.3 var(--sans); color: var(--tx-3); margin-top: 2px; }
 .snip .p { font: 500 11px/1.4 var(--mono); color: var(--tx-3); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .snip.copied { border-color: var(--accent-bd); background: var(--accent-bg); }
+/* Favoritos de snippet — fixos no topo da lista, em destaque (espelho DS §Favoritos: SVG traço único currentColor) */
+.snip-favbtn { width: 22px; height: 22px; border: 0; background: none; cursor: pointer; color: var(--tx-3); border-radius: var(--radius-xs); flex: none; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: var(--t-fast); }
+.snip-favbtn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.snip-favbtn:hover { color: var(--accent); background: var(--sec-tint); }
+.snip-favbtn.on { color: var(--accent); }
+.snip-favbtn.on svg { fill: currentColor; }
+.snip.fav { background: var(--accent-bg); border-color: var(--accent-bd); }
+.sp-favhead { padding: 8px 10px 4px; font: 700 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--accent-ac); }
+.sp-favsep { height: 1px; background: var(--border); margin: 6px 10px; }
 /* espelho do DS .btn-act (botão de ação compacto da barra-guia) */
 .btn-act { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); font: 700 12px/1 var(--sans); cursor: pointer; box-shadow: inset 0 0 0 2px rgba(33,19,10,.18); transition: background var(--t-fast); vertical-align: middle; }
 .btn-act:hover { background: var(--accent-hv); }
@@ -1075,7 +1102,8 @@ button{font-family:inherit;}
   background: var(--surface-2) !important;
   border-right: 1px solid var(--border) !important;
   color: var(--tx-3) !important;
-  padding: 16px 0 !important;
+  /* Sem padding vertical: o CodeMirror já alinha os números ao padding do conteúdo; padding extra desalinhava a numeração */
+  padding: 0 !important;
   user-select: none !important;
 }
 .cm-editor .cm-gutterElement {
@@ -1144,6 +1172,13 @@ button{font-family:inherit;}
 
 
 <div class="app" id="app">
+
+  <!-- Banner de aviso de expiração do beta (últimos 7 dias) -->
+  <div class="beta-banner" id="beta-banner" role="alert">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span id="beta-banner-text">Sua avaliação termina em breve.</span>
+    <button class="beta-banner__close" onclick="document.getElementById('beta-banner').classList.remove('on')" title="Fechar" aria-label="Fechar aviso">&times;</button>
+  </div>
 
   <!-- ===== TOPBAR (cabeçalho) ===== -->
   <header class="topbar">
@@ -1714,13 +1749,33 @@ button{font-family:inherit;}
     <div class="modal-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div>
     <div class="modal-title">FlowNC<span class="about-r" title="Marca registrada">&reg;</span></div>
     <div class="about-ver">
-      <span class="topbar__ver-num">Vers&atilde;o 4.0</span>
+      <span class="topbar__ver-num" id="about-version">Vers&atilde;o 4.0</span>
       <span class="topbar__ver-trial">Trial</span>
     </div>
     <div class="modal-sub">Vers&atilde;o de avalia&ccedil;&atilde;o &mdash; verificador e editor de programas CNC em lote.</div>
+    <div class="about-expiry" id="about-expiry"></div>
+    <div class="about-contact" id="about-contact"></div>
     <div class="about-legal">&copy; 2026 Rafael Eleot&eacute;rio.<br>Todos os direitos reservados.</div>
     <div class="modal-actions" style="justify-content:center">
       <button class="btn cta md" onclick="closeAbout()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de primeira execução (boas-vindas ao beta) -->
+<div class="modal-overlay" id="modal-firstrun" onclick="if(event.target===this)closeFirstRun()">
+  <div class="modal-box" style="max-width:420px">
+    <div class="modal-icon" style="color:var(--info)"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="modal-title">Bem-vindo ao FlowNC!</div>
+    <div class="modal-sub" style="text-align:left;line-height:1.7">
+      <strong>Versão de avaliação gratuita</strong> — use à vontade até <span id="firstrun-expiry">01/09/2026</span>.<br><br>
+      <strong>Seus dados ficam no seu PC.</strong> Nada sai do seu computador — o FlowNC funciona 100% offline.<br><br>
+      <strong>Trabalhe com backup.</strong> Sempre mantenha uma cópia de segurança da sua pasta de programas antes de fazer alterações em lote.<br><br>
+      Encontrou um problema ou tem sugestão? Fale com a gente:<br>
+      <a href="mailto:contato.flownc@gmail.com" style="color:var(--info)">contato.flownc@gmail.com</a>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn cta md" onclick="closeFirstRun()">Entendi — começar</button>
     </div>
   </div>
 </div>
@@ -1965,6 +2020,27 @@ window.FlowNC.connectBridge = function connectBridge(){
             catch(_err){/* Mantem o estado demo se o backend retornar JSON invalido. */}
           });
         }
+        if(window.FlowNC.bridge.getStartupState){
+          window.FlowNC.bridge.getStartupState(json=>{
+            try{
+              const r=JSON.parse(json);
+              if(!r.ok)return;
+              const st=r.data;
+              if(st.first_run){
+                const m=document.getElementById('modal-firstrun');
+                if(m)m.classList.add('on');
+              }
+              if(st.beta_warning){
+                const b=document.getElementById('beta-banner');
+                const bt=document.getElementById('beta-banner-text');
+                if(b&&bt){
+                  bt.textContent=`Sua avaliação termina em ${st.days_left} dia${st.days_left!=1?'s':''}.`;
+                  b.classList.add('on');
+                }
+              }
+            }catch(_){}
+          });
+        }
       }
     });
   };
@@ -2079,29 +2155,56 @@ function setupCombos(){
     const inp=cc.querySelector('.cc-inp');
     const caret=cc.querySelector('.cc-caret');
     const field=cc.querySelector('.cc-field');
-    const open=()=>{closeCombos(cc);renderComboList(cc);cc.classList.add('open');};
-    caret.addEventListener('click',e=>{e.stopPropagation();cc.classList.contains('open')?cc.classList.remove('open'):open();});
+    const open=(showAll)=>{closeCombos(cc);renderComboList(cc,showAll);cc.classList.add('open');};
+    // Abrir pela seta mostra SEMPRE a lista completa, mesmo com o campo preenchido —
+    // o operador não precisa apagar o código para trocar a seleção. Filtro só enquanto digita.
+    caret.addEventListener('click',e=>{e.stopPropagation();cc.classList.contains('open')?cc.classList.remove('open'):open(true);});
     inp.addEventListener('focus',()=>{field.classList.add('focus');});
     inp.addEventListener('blur',()=>field.classList.remove('focus'));
-    inp.addEventListener('input',()=>{open();});
+    inp.addEventListener('input',()=>{open(false);});
     inp.addEventListener('keydown',e=>{if(e.key==='Escape')cc.classList.remove('open');});
   });
   document.addEventListener('click',e=>{if(!e.target.closest('.cc'))closeCombos();});
 }
 function closeCombos(except){document.querySelectorAll('.cc.open').forEach(c=>{if(c!==except)c.classList.remove('open');});}
-function renderComboList(cc){
+// Favoritos do CodeCombo (persistidos localmente por código) — exibidos sempre no topo da lista
+let favCodes=new Set();
+try{favCodes=new Set(JSON.parse(localStorage.getItem('flownc.favCodes')||'[]'));}catch(e){}
+const CC_STAR='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg>';
+function toggleFavCode(ev,code){
+  ev.preventDefault();ev.stopPropagation();
+  if(favCodes.has(code))favCodes.delete(code);else favCodes.add(code);
+  try{localStorage.setItem('flownc.favCodes',JSON.stringify(Array.from(favCodes)));}catch(e){}
+  const cc=ev.target.closest('.cc');
+  if(cc)renderComboList(cc,cc.dataset.showAll==='1');
+}
+function ccOptHtml(it){
+  const fav=favCodes.has(it.c);
+  const c=it.c.replace(/'/g,"");
+  return `<div class="cc-opt${fav?' fav':''}" onmousedown="pickCombo(event,'${c}')"><span>${it.c}</span><span class="desc">${it.d}</span><button class="cc-favbtn${fav?' on':''}" type="button" tabindex="-1" title="${fav?'Remover dos favoritos':'Favoritar (fixa no topo da lista)'}" aria-pressed="${fav}" onmousedown="toggleFavCode(event,'${c}')">${CC_STAR}</button></div>`;
+}
+function renderComboList(cc,showAll){
   const list=cc.querySelector('.cc-list');
   const inp=cc.querySelector('.cc-inp');
   const lib=CODE_LIB[cc.dataset.codes]||CODE_LIB.all;
-  const q=inp.value.trim().toUpperCase();
+  cc.dataset.showAll=showAll?'1':'';
+  const q=showAll?'':inp.value.trim().toUpperCase();
+  const match=it=>!q||it.c.toUpperCase().startsWith(q);
   let html='',shown=0;
+  // Bloco fixo de favoritos no topo
+  const favs=lib.filter(it=>!it.grp&&favCodes.has(it.c)&&match(it));
+  if(favs.length){
+    html+='<div class="cc-grp cc-grp-fav">★ Favoritos</div>';
+    favs.forEach(it=>{html+=ccOptHtml(it);shown++;});
+  }
+  // Demais opções, sem duplicar favoritos e sem grupo vazio (cabeçalho só sai se tiver opção)
+  let grpPend=null;
   lib.forEach(it=>{
-    if(it.grp){html+=`<div class="cc-grp">${it.grp}</div>`;return;}
-    if(q&&!it.c.toUpperCase().startsWith(q))return;
-    shown++;
-    html+=`<div class="cc-opt" onmousedown="pickCombo(event,'${it.c.replace(/'/g,"")}')"><span>${it.c}</span><span class="desc">${it.d}</span></div>`;
+    if(it.grp){grpPend=`<div class="cc-grp">${it.grp}</div>`;return;}
+    if(favCodes.has(it.c)||!match(it))return;
+    if(grpPend){html+=grpPend;grpPend=null;}
+    html+=ccOptHtml(it);shown++;
   });
-  // remove grupos vazios (sem opção logo após)
   if(!shown)html=`<div class="cc-empty">Sem código salvo com "${inp.value}". Digite para usar mesmo assim.</div>`;
   list.innerHTML=html;
 }
@@ -2216,8 +2319,33 @@ function saveModel(){
 }
 let _pendingModel=null;
 function closeSaveModel(){document.getElementById('modal-savemodel').classList.remove('on');_pendingModel=null;}
-function openAbout(){document.getElementById('modal-about').classList.add('on');}
+function openAbout(){
+  const m=document.getElementById('modal-about');
+  m.classList.add('on');
+  // Preenche dados dinamicos do backend (se disponivel)
+  const b=_bridge();
+  if(b&&b.getAppInfo){
+    b.getAppInfo(json=>{
+      try{
+        const r=JSON.parse(json);
+        if(!r.ok)return;
+        const d=r.data;
+        const verEl=document.getElementById('about-version');
+        if(verEl&&d.version)verEl.textContent='Versão '+d.version;
+        const expEl=document.getElementById('about-expiry');
+        if(expEl&&d.expiryFormatted)expEl.textContent='Avaliação válida até '+d.expiryFormatted;
+        const ctEl=document.getElementById('about-contact');
+        if(ctEl&&d.contactEmail)ctEl.innerHTML='Contato: <a href="mailto:'+d.contactEmail+'">'+d.contactEmail+'</a>';
+      }catch(_){}
+    });
+  }
+}
 function closeAbout(){document.getElementById('modal-about').classList.remove('on');}
+function closeFirstRun(){
+  document.getElementById('modal-firstrun').classList.remove('on');
+  const b=_bridge();
+  if(b&&b.dismissFirstRun)b.dismissFirstRun(()=>{});
+}
 function confirmSaveModel(){
   if(!_pendingModel)return;
   const name=document.getElementById('savemodel-name').value.trim();
@@ -3160,6 +3288,29 @@ function onEditorClick(event, view) {
   }
 }
 
+// Duplo clique: seleciona o código CNC inteiro (ex.: X-10.5, G01), como nos editores comuns —
+// facilita substituir (digitar por cima), apagar (Delete) e copiar (Ctrl+C)
+function onEditorDblClick(event, view) {
+  const pos = view.posAtCoords({ x: event.clientX, y: event.clientY });
+  if (pos === null) return false;
+  const lineObj = view.state.doc.lineAt(pos);
+  const offsetInLine = pos - lineObj.from;
+  const re = /([A-Za-z][-+]?[\d.]*)/g;
+  let match;
+  while ((match = re.exec(lineObj.text))) {
+    const start = match.index;
+    const end = start + match[0].length;
+    if (offsetInLine >= start && offsetInLine <= end) {
+      view.dispatch({
+        selection: { anchor: lineObj.from + start, head: lineObj.from + end }
+      });
+      event.preventDefault();
+      return true; // impede a seleção padrão por "palavra", que quebrava X-10.5 no meio
+    }
+  }
+  return false;
+}
+
 // ===== Sincronia Lote → Editor 2D (versão nova no disco) =====
 function renderStaleBanner() {
   const shell = document.getElementById('editor-shell');
@@ -3221,6 +3372,9 @@ function makeEditorState(content, fileId) {
       CodeMirror.EditorView.domEventHandlers({
         click(event, view) {
           onEditorClick(event, view);
+        },
+        dblclick(event, view) {
+          return onEditorDblClick(event, view);
         }
       })
     ]
@@ -3695,6 +3849,36 @@ function openPanelShell2D(v) {
   panelOpen = v;
   renderRail();
 }
+// ===== Favoritos de snippets (persistidos localmente por código+conteúdo) =====
+let favSnips = new Set();
+try { favSnips = new Set(JSON.parse(localStorage.getItem('flownc.favSnips') || '[]')); } catch (e) {}
+function favKey(it) { return it[0] + '' + it[2]; }
+function isFav(it) { return favSnips.has(favKey(it)); }
+function toggleFav(it) {
+  const k = favKey(it);
+  if (favSnips.has(k)) favSnips.delete(k); else favSnips.add(k);
+  try { localStorage.setItem('flownc.favSnips', JSON.stringify(Array.from(favSnips))); } catch (e) {}
+  renderPanel();
+}
+// Renderiza uma família com os favoritos fixos no topo, em bloco destacado
+function renderSnipList(arr, tagOf) {
+  const list = document.getElementById('spList');
+  const favs = arr.filter(it => isFav(it));
+  const rest = arr.filter(it => !isFav(it));
+  if (favs.length) {
+    const h = document.createElement('div');
+    h.className = 'sp-favhead';
+    h.textContent = '★ Favoritos';
+    list.appendChild(h);
+    favs.forEach(it => addSnip(it, tagOf ? tagOf(it) : undefined));
+    if (rest.length) {
+      const sep = document.createElement('div');
+      sep.className = 'sp-favsep';
+      list.appendChild(sep);
+    }
+  }
+  rest.forEach(it => addSnip(it, tagOf ? tagOf(it) : undefined));
+}
 function renderPanel() {
   const _spt = document.getElementById('spTitle');
   const _busca = document.getElementById('spSearch').value;
@@ -3716,7 +3900,12 @@ function renderPanel() {
       list.innerHTML = '<div class="sp-empty"><div class="eic">∅</div><div class="et1">Nada encontrado</div><div class="et2">Tente: furação, G81, rosca.</div></div>';
       return;
     }
-    hits.forEach(([k, it]) => addSnip(it, FAMS.find(f => f.k === k).ic));
+    // Favoritos primeiro também nos resultados de busca
+    const favHits = hits.filter(([, it]) => isFav(it)).concat(hits.filter(([, it]) => !isFav(it)));
+    renderSnipList(favHits.map(([, it]) => it), it => {
+      const pair = favHits.find(([, x]) => x === it);
+      return FAMS.find(f => f.k === pair[0]).ic;
+    });
     return;
   }
   const arr = SNIPS[curFam];
@@ -3725,7 +3914,7 @@ function renderPanel() {
     if (!arr.length) {
       list.innerHTML += '<div class="sp-hint2">Salve códigos que você usa direto (ex.: <code>Z50.</code>) e copie rápido depois.</div>';
     } else {
-      arr.forEach(it => addSnip(it));
+      renderSnipList(arr);
     }
     return;
   }
@@ -3733,7 +3922,7 @@ function renderPanel() {
     list.innerHTML = '<div class="sp-empty"><div class="eic">★</div><div class="et1">Nada aqui ainda</div><div class="et2">Esta família está vazia.</div></div>';
     return;
   }
-  arr.forEach(it => addSnip(it));
+  renderSnipList(arr);
 }
 // Realce leve de G-code (sem interação) p/ títulos e exemplos da paleta — mesmo padrão nc-* do editor.
 function hlNC(s) {
@@ -3748,12 +3937,24 @@ function hlNC(s) {
 function addSnip(it, tag) {
   const prev = it[2].split('\n')[0] + (it[2].indexOf('\n') >= 0 ? ' …' : '');
   const isCopied = pendingCode && pendingCode.snip === it[2];
+  const fav = isFav(it);
   const d = document.createElement('div');
-  d.className = 'snip' + (isCopied ? ' copied' : '');
+  d.className = 'snip' + (isCopied ? ' copied' : '') + (fav ? ' fav' : '');
   d.tabIndex = 0;
   d.title = it[1];
   d.innerHTML = `<div class="t"><b>${esc(it[0])}</b>${isCopied ? '<span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span>' : (tag ? `<span class="tag">${tag}</span>` : '')}<span class="snip-mng"></span></div><div class="d">${esc(it[1])}</div><div class="p">${hlNC(prev)}</div>`;
   
+  // Botão de favorito (★ fixa no topo da lista)
+  const favBtn = document.createElement('button');
+  favBtn.className = 'snip-favbtn' + (fav ? ' on' : '');
+  favBtn.type = 'button';
+  favBtn.title = fav ? 'Remover dos favoritos' : 'Favoritar (fixa no topo da lista)';
+  favBtn.setAttribute('aria-label', favBtn.title);
+  favBtn.setAttribute('aria-pressed', String(fav));
+  favBtn.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg>';
+  favBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleFav(it); });
+  d.querySelector('.t').insertBefore(favBtn, d.querySelector('.snip-mng'));
+
   const mngSpan = d.querySelector('.snip-mng');
   if (mngSpan) {
     const editBtn = document.createElement('button');

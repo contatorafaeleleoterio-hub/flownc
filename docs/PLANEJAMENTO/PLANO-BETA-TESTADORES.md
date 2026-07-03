@@ -58,7 +58,7 @@ Em paralelo: coleta de depoimentos/fotos dos testadores (vira o bloco de prova s
 
 ## Checklist de execução (ordem)
 
-1. [~] Decisões (2026-07-02/03): expiração = **01/09/2026** ✅ (03/07 + 60 dias; se o build atrasar, recalcular = data do build + 60) · e-mail antes do download = **SIM** (formulário → Cloudflare D1 gratuito, alimenta o painel administrativo — plano em `PLANO-PAINEL-ADMIN.md`) ✅ · canal de feedback = **Gmail** ✅ (⏳ falta o Mestre criar e informar o endereço) · CNPJ fora do escopo por ora ✅.
+1. [~] Decisões (2026-07-02/03): expiração = **01/09/2026** ✅ (03/07 + 60 dias; se o build atrasar, recalcular = data do build + 60) · e-mail antes do download = **SIM** (formulário → Cloudflare D1 gratuito, alimenta o painel administrativo — plano em `PLANO-PAINEL-ADMIN.md`) ✅ · canal de feedback = **Gmail** ✅ (`contato.flownc@gmail.com`) · CNPJ fora do escopo por ora ✅.
 2. [x] Splash + trava de instância única (2026-07-02).
 3. [ ] Implementar trava de expiração + aviso de 7 dias + tela de expirado.
 4. [ ] Atualizar "Sobre" (build, expiração, feedback) + mensagem de primeira execução.

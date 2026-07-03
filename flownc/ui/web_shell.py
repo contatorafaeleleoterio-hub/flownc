@@ -36,14 +36,18 @@ CONTRACT_HTML = PROJECT_ROOT / "docs" / "_canonico" / "01-PAINEL-CONTRATO-VISUAL
 class FlowNCWebShell(QMainWindow):
     """Janela minima para provar o contrato HTML dentro do PySide6."""
 
-    def __init__(self, contract_path: Path = CONTRACT_HTML) -> None:
+    def __init__(
+        self,
+        contract_path: Path = CONTRACT_HTML,
+        startup_flags: dict | None = None,
+    ) -> None:
         super().__init__()
         self.contract_path = contract_path
         self.setWindowTitle("FlowNC - Web UI experimental")
         self.resize(1180, 720)
 
         self.view = QWebEngineView(self)
-        self.bridge = FlowNCBridge()
+        self.bridge = FlowNCBridge(startup_flags=startup_flags)
         self.channel = QWebChannel(self.view.page())
         self.channel.registerObject("flowNCBridge", self.bridge)
         self.view.page().setWebChannel(self.channel)

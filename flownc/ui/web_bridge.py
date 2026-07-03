@@ -131,11 +131,16 @@ class FlowNCBridge(QObject):
 
     stateChanged = Signal(str)
 
-    def __init__(self, state: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self,
+        state: dict[str, Any] | None = None,
+        startup_flags: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__()
         from core.machine_store import ensure_machine_store_initialized
         ensure_machine_store_initialized()
         self._state = state or initial_web_state()
+        self._startup_flags = startup_flags or {}
         # Caminhos reais por id (id == basename), fonte de verdade dos arquivos.
         self._paths: dict[str, Path] = {}
         # Candidatos da gaveta de importacao (id -> Path), antes de entrar na area.
@@ -152,6 +157,34 @@ class FlowNCBridge(QObject):
     @Slot(result=str)
     def ping(self) -> str:
         return self._ok({"message": "FlowNCBridge ativo"})
+
+    # ----- informacoes do app / beta -----
+    @Slot(result=str)
+    def getAppInfo(self) -> str:
+        """Dados para o modal 'Sobre' (versao, expiracao, contato)."""
+        from core.beta_guard import BETA_EXPIRY, CONTACT_EMAIL, PAGE_URL, VERSION
+
+        return self._ok({
+            "version": VERSION,
+            "expiryDate": BETA_EXPIRY.isoformat(),
+            "expiryFormatted": BETA_EXPIRY.strftime("%d/%m/%Y"),
+            "contactEmail": CONTACT_EMAIL,
+            "pageUrl": PAGE_URL,
+        })
+
+    @Slot(result=str)
+    def getStartupState(self) -> str:
+        """Flags de startup: aviso de expiracao e primeira execucao."""
+        return self._ok(self._startup_flags)
+
+    @Slot(result=str)
+    def dismissFirstRun(self) -> str:
+        """Marca a primeira execucao como vista — nao mostra mais."""
+        from core.beta_guard import dismiss_first_run
+
+        dismiss_first_run()
+        self._startup_flags["first_run"] = False
+        return self._ok()
 
     def set_state(self, state: dict[str, Any]) -> None:
         self._state = state

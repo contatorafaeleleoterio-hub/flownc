@@ -57,6 +57,8 @@ def check_dist_duplicado() -> None:
     for d in ROOT.rglob("dist*"):
         if not d.is_dir() or "_arquivado" in str(d):
             continue
+        if any(ignored in d.parts for ignored in ("node_modules", ".venv", ".agents", ".gemini", ".claude", ".git")):
+            continue
         if d.resolve() == (ROOT / "flownc" / "dist").resolve():
             continue
         if d.name == "dist" or d.name.startswith("dist-"):

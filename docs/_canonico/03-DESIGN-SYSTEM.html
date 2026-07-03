@@ -364,6 +364,15 @@
   .cc-grp{font:700 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);
     padding:8px 10px 4px;}
   .cc-empty{padding:10px;font:400 12px/1.4 var(--sans);color:var(--tx-3);text-align:center;}
+  /* Favoritos do CodeCombo — mesma estrela funcional dos snippets (.snip-favbtn), fixa a opção no topo da lista */
+  .cc-opt .desc{margin-left:auto;}
+  .cc-favbtn{width:20px;height:20px;border:0;background:none;cursor:pointer;color:var(--tx-3);border-radius:var(--radius-xs);flex:none;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:var(--t-fast);}
+  .cc-favbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .cc-favbtn:hover{color:var(--accent);background:var(--sec-tint);}
+  .cc-favbtn.on{color:var(--accent);}
+  .cc-favbtn.on svg{fill:currentColor;}
+  .cc-opt.fav{background:var(--accent-bg);}
+  .cc-grp-fav{color:var(--accent-ac);}
   .cc-empty .linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;
     text-decoration:underline;font:inherit;}
   .cc-empty .linkbtn:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-xs);}
@@ -1019,6 +1028,16 @@
   .ed-save:focus-visible { outline: none; box-shadow: var(--ring); }
   /* Item de snippet — estado COPIADO (clique copia, não insere) */
   .snip.copied { border-color: var(--accent-bd); background: var(--accent-bg); }
+  /* Favoritos de snippet — estrela fixa o item no topo da lista, em bloco destacado.
+     Ícone segue o padrão funcional do DS: SVG inline traço único, currentColor (como .smbtn). */
+  .snip-favbtn { width: 22px; height: 22px; border: 0; background: none; cursor: pointer; color: var(--tx-3); border-radius: var(--radius-xs); flex: none; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: var(--t-fast); }
+  .snip-favbtn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .snip-favbtn:hover { color: var(--accent); background: var(--sec-tint); }
+  .snip-favbtn.on { color: var(--accent); }
+  .snip-favbtn.on svg { fill: currentColor; }
+  .snip.fav { background: var(--accent-bg); border-color: var(--accent-bd); }
+  .sp-favhead { padding: 8px 10px 4px; font: 700 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--accent-ac); }
+  .sp-favsep { height: 1px; background: var(--border); margin: 6px 10px; }
   /* Campo "salvar código" (Meus snippets) + dica */
   .sp-add { display: flex; gap: 6px; padding: 0 8px 8px; }
   .sp-add input { flex: 1; height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 9px; font: 600 12px/1 var(--mono); outline: none; }
@@ -1255,12 +1274,13 @@
           <div class="cc open" style="width:240px">
             <div class="cc-field focus"><input class="cc-inp" value="M0"><button class="cc-caret"><svg viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1"/></svg></button></div>
             <div class="cc-list">
+              <div class="cc-grp cc-grp-fav">★ Favoritos</div>
+              <div class="cc-opt fav">M08 <span class="desc">Refrigeração ligada</span><button class="cc-favbtn on" type="button" title="Remover dos favoritos" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg></button></div>
               <div class="cc-grp">Refrigeração</div>
-              <div class="cc-opt hi">M08 <span class="desc">Refrigeração ligada</span></div>
-              <div class="cc-opt">M09 <span class="desc">Refrigeração desligada</span></div>
+              <div class="cc-opt">M09 <span class="desc">Refrigeração desligada</span><button class="cc-favbtn" type="button" title="Favoritar (fixa no topo da lista)" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg></button></div>
               <div class="cc-grp">Programa</div>
-              <div class="cc-opt">M00 <span class="desc">Parada programada</span></div>
-              <div class="cc-opt">M03 <span class="desc">Liga eixo-árvore</span></div>
+              <div class="cc-opt">M00 <span class="desc">Parada programada</span><button class="cc-favbtn" type="button" title="Favoritar (fixa no topo da lista)" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg></button></div>
+              <div class="cc-opt">M03 <span class="desc">Liga eixo-árvore</span><button class="cc-favbtn" type="button" title="Favoritar (fixa no topo da lista)" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg></button></div>
             </div>
           </div>
           <div class="cc open" style="width:240px">
@@ -1796,6 +1816,15 @@
           <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap">
             <div class="snip" style="width:200px"><div class="t"><b>G00</b><span class="tag">G</span></div><div class="d">Posicionamento rápido</div><div class="p">G00</div></div>
             <div class="snip copied" style="width:200px"><div class="t"><b>G00</b><span class="tag" style="color:var(--accent-ac);border-color:var(--accent-bd)">copiado ✓</span></div><div class="d">Posicionamento rápido</div><div class="p">G00</div></div>
+          </div>
+
+          <!-- Favoritos: estrela por item + bloco fixo no topo da lista -->
+          <div class="foundlabel" style="margin-top:16px">Favoritos de snippet (.snip-favbtn / .snip.fav / .sp-favhead)</div>
+          <div style="width:260px">
+            <div class="sp-favhead">★ Favoritos</div>
+            <div class="snip fav"><div class="t"><b>G81</b><button class="snip-favbtn on" type="button" title="Remover dos favoritos" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg></button></div><div class="d">Ciclo de furação simples</div><div class="p">G81</div></div>
+            <div class="sp-favsep"></div>
+            <div class="snip"><div class="t"><b>G00</b><button class="snip-favbtn" type="button" title="Favoritar (fixa no topo da lista)" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5l2 4.1 4.5.6-3.3 3.1.8 4.5L9 12.7l-4 2.1.8-4.5-3.3-3.1 4.5-.6L9 2.5Z"/></svg></button></div><div class="d">Posicionamento rápido</div><div class="p">G00</div></div>
           </div>
 
         </div>

@@ -84,6 +84,39 @@ def main() -> int:
     from core.seed import ensure_seed
 
     ensure_seed()  # garante data/ ao lado do .exe antes de carregar biblioteca/presets
+
+    # ── Verificacao do beta (expiracao, anti-relogio) ──────────────────
+    from core.beta_guard import (
+        BetaResult,
+        check as beta_check,
+        is_first_run,
+        record_run,
+    )
+
+    beta = beta_check()
+    if beta.result == BetaResult.EXPIRED:
+        _fechar_splash()
+        import ctypes
+
+        MB_ICONERROR = 0x10
+        ctypes.windll.user32.MessageBoxW(
+            None,
+            beta.message,
+            "FlowNC — Avaliação encerrada",
+            MB_ICONERROR,
+        )
+        return 1
+
+    record_run()
+
+    # Flags de startup para a Web UI (aviso de expiracao, primeira execucao).
+    startup_flags = {
+        "beta_warning": beta.result == BetaResult.WARNING,
+        "days_left": beta.days_left,
+        "expiry_date": beta.expiry_date,
+        "first_run": is_first_run(),
+    }
+
     app = QApplication(sys.argv)
     app.setApplicationName("FlowNC")
     app.setWindowIcon(QIcon(str(resource_dir() / "assets" / "logo" / "flownc.ico")))
@@ -99,7 +132,7 @@ def main() -> int:
     else:
         from ui.web_shell import FlowNCWebShell
 
-        window = FlowNCWebShell()
+        window = FlowNCWebShell(startup_flags=startup_flags)
     window.show()  # type: ignore[attr-defined]
     _fechar_splash()  # janela visivel: encerra o "Abrindo o FlowNC..."
     return app.exec()

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Guia Rápido — Taste Skills</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0f0f0f;color:#e0e0e0;padding:24px;line-height:1.5}
+h1{font-size:1.6rem;color:#fff;margin-bottom:4px}
+.sub{color:#888;font-size:.85rem;margin-bottom:28px}
+.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:16px 18px;margin-bottom:12px;position:relative}
+.card:hover{border-color:#E85D04}
+.tag{display:inline-block;background:#E85D04;color:#000;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:8px;text-transform:uppercase}
+.tag.img{background:#6366f1}
+.tag.util{background:#22c55e;color:#000}
+.name{font-size:1rem;font-weight:700;color:#fff;margin-bottom:4px}
+.desc{font-size:.82rem;color:#aaa;margin-bottom:10px}
+.cmd{background:#111;border:1px solid #333;border-radius:6px;padding:10px 14px;font-family:'Cascadia Code',Consolas,monospace;font-size:.82rem;color:#f59e0b;cursor:pointer;position:relative;transition:background .15s}
+.cmd:hover{background:#1c1c1c}
+.cmd:active{background:#252525}
+.cmd::after{content:'📋 Copiar';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.7rem;color:#666;font-family:system-ui,sans-serif}
+.cmd.copied::after{content:'✅ Copiado!';color:#22c55e}
+.sep{border:none;border-top:1px solid #222;margin:24px 0}
+.tip{background:#1a1a0a;border:1px solid #333300;border-radius:8px;padding:12px 16px;font-size:.8rem;color:#cca;margin-bottom:20px}
+.tip b{color:#f59e0b}
+</style>
+</head>
+<body>
+
+<h1>⚡ Guia Rápido — Taste Skills</h1>
+<p class="sub">Clique no comando para copiar. Cole no chat do Claude Code e aperte Enter.</p>
+
+<div class="tip"><b>Dica:</b> Você pode combinar skills. Ex.: use <code>imagegen-frontend-web</code> para gerar as referências visuais primeiro, depois <code>design-taste-frontend</code> para implementar.</div>
+
+<!-- LANDING PAGE -->
+<div class="card">
+  <span class="tag">Landing Page</span>
+  <div class="name">design-taste-frontend</div>
+  <div class="desc">Cria landing pages, portfólios e redesigns premium. Anti-genérico. Lê o briefing e entrega UI que não parece template.</div>
+  <div class="cmd" onclick="copiar(this)">/design-taste-frontend Crie a landing page do FlowNC seguindo o planejamento em docs/PLANEJAMENTO/PESQUISA-PAGINA-VENDAS.md</div>
+</div>
+
+<div class="card">
+  <span class="tag">Landing Page</span>
+  <div class="name">design-taste-frontend-v1</div>
+  <div class="desc">Versão original (v1) da skill. Use só se precisar de compatibilidade exata com projetos antigos.</div>
+  <div class="cmd" onclick="copiar(this)">/design-taste-frontend-v1 Crie a landing page seguindo docs/PLANEJAMENTO/PESQUISA-PAGINA-VENDAS.md</div>
+</div>
+
+<hr class="sep">
+
+<!-- VISUAL / DESIGN -->
+<div class="card">
+  <span class="tag">Design</span>
+  <div class="name">high-end-visual-design</div>
+  <div class="desc">Ensina a IA a projetar como agência premium. Define fontes, espaçamentos, sombras, cards e animações de alto nível.</div>
+  <div class="cmd" onclick="copiar(this)">/high-end-visual-design Aplique padrões de design premium na landing page do FlowNC</div>
+</div>
+
+<div class="card">
+  <span class="tag">Design</span>
+  <div class="name">minimalist-ui</div>
+  <div class="desc">Interfaces estilo editorial limpo. Paleta monocromática quente, grids bento flat, pastéis suaves. Sem gradientes pesados.</div>
+  <div class="cmd" onclick="copiar(this)">/minimalist-ui Crie uma interface minimalista editorial para o FlowNC</div>
+</div>
+
+<div class="card">
+  <span class="tag">Design</span>
+  <div class="name">industrial-brutalist-ui</div>
+  <div class="desc">Interfaces mecânicas brutalistas. Grids rígidos, tipografia Swiss, estética de terminal militar. Ideal para dashboards pesados.</div>
+  <div class="cmd" onclick="copiar(this)">/industrial-brutalist-ui Crie uma interface brutalista industrial para o FlowNC</div>
+</div>
+
+<hr class="sep">
+
+<!-- GERAÇÃO DE IMAGEM -->
+<div class="card">
+  <span class="tag img">Imagem</span>
+  <div class="name">imagegen-frontend-web</div>
+  <div class="desc">Gera referências visuais premium para cada seção da página. Uma imagem por seção. Ideal para briefar o dev depois.</div>
+  <div class="cmd" onclick="copiar(this)">/imagegen-frontend-web Gere referências visuais para cada seção da landing page do FlowNC (8 seções)</div>
+</div>
+
+<div class="card">
+  <span class="tag img">Imagem</span>
+  <div class="name">imagegen-frontend-mobile</div>
+  <div class="desc">Gera conceitos premium de telas mobile (iOS/Android). Mockups em iPhone com foco no conteúdo do app.</div>
+  <div class="cmd" onclick="copiar(this)">/imagegen-frontend-mobile Gere telas mobile do FlowNC mostrando as 4 telas principais</div>
+</div>
+
+<div class="card">
+  <span class="tag img">Imagem</span>
+  <div class="name">image-to-code</div>
+  <div class="desc">Transforma imagem de referência em código. Gera a imagem, analisa, e implementa fiel ao design.</div>
+  <div class="cmd" onclick="copiar(this)">/image-to-code Implemente o site do FlowNC baseado nas referências visuais geradas</div>
+</div>
+
+<div class="card">
+  <span class="tag img">Imagem</span>
+  <div class="name">brandkit</div>
+  <div class="desc">Gera boards de identidade visual premium: logo, paleta, tipografia, mockups. Vários estilos (minimalista, tech, luxo).</div>
+  <div class="cmd" onclick="copiar(this)">/brandkit Crie um brand kit do FlowNC: logo wordmark azul, laranja #E85D04 como ação, estilo tech-tool</div>
+</div>
+
+<hr class="sep">
+
+<!-- REDESIGN -->
+<div class="card">
+  <span class="tag util">Redesign</span>
+  <div class="name">redesign-existing-projects</div>
+  <div class="desc">Audita e melhora sites existentes para qualidade premium. Identifica padrões genéricos de IA e corrige.</div>
+  <div class="cmd" onclick="copiar(this)">/redesign-existing-projects Audite e melhore o site atual em site/index.html para padrão premium</div>
+</div>
+
+<div class="card">
+  <span class="tag util">Design System</span>
+  <div class="name">stitch-design-taste</div>
+  <div class="desc">Gera um DESIGN.md com sistema de design semântico: tipografia, cor, layout assimétrico, micro-motion.</div>
+  <div class="cmd" onclick="copiar(this)">/stitch-design-taste Gere um DESIGN.md para o FlowNC com a paleta azul/laranja e estilo ferramenta CNC</div>
+</div>
+
+<hr class="sep">
+
+<!-- UTILITÁRIOS -->
+<div class="card">
+  <span class="tag util">Utilitário</span>
+  <div class="name">full-output-enforcement</div>
+  <div class="desc">Força a IA a gerar código completo sem cortar. Bane placeholders tipo "// resto aqui". Use em tarefas longas.</div>
+  <div class="cmd" onclick="copiar(this)">/full-output-enforcement</div>
+</div>
+
+<div class="card">
+  <span class="tag util">Utilitário</span>
+  <div class="name">gpt-taste</div>
+  <div class="desc">UX/UI avançado + animações GSAP. Tipografia editorial larga, grids bento sem gap, ScrollTriggers com pinning.</div>
+  <div class="cmd" onclick="copiar(this)">/gpt-taste Crie a landing page do FlowNC com animações GSAP e tipografia editorial</div>
+</div>
+
+<script>
+function copiar(el){
+  navigator.clipboard.writeText(el.textContent.replace('📋 Copiar','').replace('✅ Copiado!','').trim());
+  el.classList.add('copied');
+  setTimeout(()=>el.classList.remove('copied'),1500);
+}
+</script>
+
+</body>
+</html>

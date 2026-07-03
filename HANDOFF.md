@@ -1,19 +1,19 @@
-# Handoff — FlowNC — 03/07/2026
+# Handoff — FlowNC — 03/07/2026 (sessão 2)
 
-Status: **Fase 1 concluída + correções pós-Fase 1 feitas + frente de LANÇAMENTO documentada.**
+Status: **3 requisições de UX do Editor concluídas e homologadas (DS v2.16.0).**
 
 Feito nesta sessão:
-- Análise das últimas 20 sessões → relatório de padrões de trabalho/falhas em `docs/PLANEJAMENTO/ANALISE-PADROES-DE-TRABALHO-2026-07-03.md` (cópia na Área de Trabalho). Seção 6 tem bloco pronto para colar no CLAUDE.md global — aguarda decisão do Mestre.
-- Cores do CodeMirror restauradas (tokenTable+HighlightStyle; bundle regerado) e banner de sincronia Lote→Editor 2D (`.stale-banner`). DS v2.14.0. Verificado headless no QWebEngine; 250 testes verdes.
-- Splash de abertura + trava de instância única no exe (main.py + FlowNC.spec + gera_splash.py) — valem do próximo build.
-- Frente de lançamento em `docs/PLANEJAMENTO/`: PESQUISA-PAGINA-VENDAS (3 versões A/B/C, 22 imagens, decisões no Anexo D), PLANO-BETA-TESTADORES (expira 01/09/2026; e-mail antes do download via D1), PLANO-PAINEL-ADMIN, IDEIA-SEQUENCIADOR-DE-PRODUCAO (só ideação), PLANO-OTIMIZACAO-PROCESSOS (aguarda priorização).
+- Req.1 (Editor 2D): numeração de linhas realinhada (removido padding vertical duplicado em `.cm-gutters`); duplo clique agora seleciona o código CNC inteiro (ex.: `X-10.5`) via handler `dblclick` no CodeMirror.
+- Req.2 (Snippets): favoritos com estrela SVG (padrão funcional do DS, `currentColor`); favoritados fixos no topo em bloco "★ Favoritos" (famílias e busca); persistência localStorage por código+conteúdo. DS 03 (CSS+amostra) e 04 (v2.15.0).
+- Req.3 (CodeCombo/Lote): seta reabre SEMPRE a lista completa mesmo com campo preenchido (filtro só ao digitar); favoritos também na gaveta (`.cc-favbtn`/`.cc-grp-fav`, localStorage `flownc.favCodes`); grupo vazio não renderiza. DS 04 v2.16.0.
+- Homologação: ruff limpo, 250 testes verdes, smoke real no Chrome (lista completa com G54 preenchido; G55 favoritado aparece 1º; sem erros de console). Erros de mypy existentes são pré-existentes (tools/tests).
 
-Onde parou: requisitos da página de vendas fechados; falta só o Gmail (Mestre criando).
+Onde parou: as 3 requisições aprovadas pelo Mestre; tudo no contrato 01 + DS 03/04 (nenhum Python tocado).
 
-Próximo passo: escrever o PLANO DE EXECUÇÃO da página de vendas (etapas: trava de expiração do beta → assets → mockups A/B/C → aprovação → site+D1 → publicação). Alternativa se o Mestre pedir: implementar a trava de expiração (checklist item 3 do PLANO-BETA-TESTADORES).
+Próximo passo: gerar novo .exe quando o Mestre pedir (HTML embutido precisa do build para valer no executável). Frente de lançamento continua: plano de execução da página de vendas (ver handoff anterior no git).
 
-Blockers: endereço Gmail pendente (contato + lista de leads).
+Blockers: Gmail do Mestre pendente (frente de lançamento).
 
-Arquivos tocados: contrato 01, DS 04, codemirror.bundle.js (+fonte), main.py, FlowNC.spec, splash.png, gera_splash.py, 5 docs de PLANEJAMENTO, 02-CONTEXTO, MEMORY.
+Arquivos tocados: docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html, 03-DESIGN-SYSTEM.html, 04-DESIGN-SYSTEM.md.
 
-Retomar com: "continuar — plano de execução da página de vendas"
+Retomar com: "continuar"

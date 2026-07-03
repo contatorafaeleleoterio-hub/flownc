@@ -410,4 +410,4 @@ Lista única de produção (referenciada nos blocos da §4):
 2. **Prazo de garantia do lançamento** — documento padronizou **30 dias** de reembolso (o beta de 60 dias não altera isso: beta é grátis, garantia é da compra). Confirmar.
 3. **Programa Beta — contrapartida:** aprovar a troca "acesso beta por depoimento/foto" (necessário para PROVA-01/02 antes do lançamento).
 4. **Condição de lançamento** (preço promocional datado — única "urgência" permitida).
-5. **Entregar quando tiver:** endereço Gmail (contato + lista — em criação). ~~CNPJ~~ (fora do escopo por ora), ~~painel base~~ (✅ fornecido 2026-07-03 — lógica extraída e refinada em `PLANO-PAINEL-ADMIN.md`), ~~data do beta~~ (✅ expiração 01/09/2026).
+5. ~~**Entregar quando tiver:** endereço Gmail~~ → ✅ `contato.flownc@gmail.com` (03/07/2026). ~~CNPJ~~ (fora do escopo por ora), ~~painel base~~ (✅ fornecido 2026-07-03 — lógica extraída e refinada em `PLANO-PAINEL-ADMIN.md`), ~~data do beta~~ (✅ expiração 01/09/2026).
