@@ -29,9 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ── 2. Validação e Mock do Formulário de Download Beta ──
+  // ── 2. Validação e Acionamento de Download do Beta ──
   const betaForm = document.getElementById('betaForm');
   const feedbackEl = document.getElementById('formFeedback');
+  const DOWNLOAD_URL = 'https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip';
 
   if (betaForm) {
     betaForm.addEventListener('submit', (e) => {
@@ -49,21 +50,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Sucesso no client side (simulação de registro)
+      // Sucesso no client side (disparo do download pela CDN segura)
       if (feedbackEl) {
         feedbackEl.className = 'form-feedback success';
         feedbackEl.innerHTML = `Pronto! O download vai começar em instantes.<br>
-          Se não começar, <a href="FlowNC-Beta-4.0.1.zip" download style="color: #60A5FA; text-decoration: underline;">clique aqui para baixar manualmente</a>.`;
+          Se não começar, <a href="${DOWNLOAD_URL}" style="color: #60A5FA; text-decoration: underline;">clique aqui para baixar manualmente</a>.`;
       }
 
-      // Dispara o download automático em 1.5s
+      // Dispara o download em 1.5s
       setTimeout(() => {
-        const a = document.createElement('a');
-        a.href = 'FlowNC-Beta-4.0.1.zip';
-        a.download = 'FlowNC-Beta-4.0.1.zip';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        window.location.href = DOWNLOAD_URL;
       }, 1500);
     });
   }
