@@ -40,6 +40,17 @@ O `verificar_projeto.py` também checa isso ao final.
 
 **6) Entregar o caminho.** Informar ao Mestre **somente** o caminho do passo 0, em bloco de código.
 
+**7) Publicação (se for versão de entrega).** Gerar o `.exe` **não** atualiza o que as pessoas baixam do site. O site aponta para o **GitHub Releases**. Para entregar de verdade: zipar a pasta `flownc\dist\FlowNC` inteira e publicar o zip novo no Releases (`gh release upload` substituindo o asset, ou release nova + atualizar o link em `site/`). Sem esse passo, o site continua distribuindo a versão antiga — **avisar o Mestre explicitamente** quando o build ficar pronto sem publicação.
+
+---
+
+## 1.1 REGRA AUTOMÁTICA — quando sugerir novo build (sem o Mestre pedir)
+O `tools\verificar_projeto.py` agora tem o check **".exe desatualizado"**: ele compara a data do `FlowNC.exe` com os commits que tocaram `flownc\` ou o contrato visual depois do build.
+- **Contrato visual tocado** após o build, ou **≥3 commits** em `flownc\` → o script AVISA sugerindo gerar novo `.exe` + publicar no Releases.
+- 1–2 commits → aviso leve ("acumule o ciclo e builde ao fechar o pacote").
+
+**Dever do agente:** rodar `verificar_projeto.py` ao fim de cada ciclo de alterações e no fim de sessão (já previsto no §2.1). Se o check acusar ".exe desatualizado", **sugerir o build ao Mestre na hora** — não esperar ele lembrar. Cadência recomendada: buildar ao fechar um pacote de mudanças que valha entregar, nunca a cada arquivo; publicar no Releases só em versão estável para o usuário final.
+
 ---
 
 ## 2. Limpeza e organização a cada ciclo

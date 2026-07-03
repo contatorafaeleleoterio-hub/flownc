@@ -54,7 +54,8 @@ Ler **apenas** este `CLAUDE.md` (automático) + **`docs/_canonico/02-CONTEXTO-FL
 3. Registrar lição em `LESSONS.md` se houver erro/correção relevante.
 4. Atualizar `MEMORY.md` se mudou o estado macro.
 5. `git add` + `commit` (sem push, salvo pedido).
-6. Confirmar em 2–3 linhas o que foi salvo.
+6. Rodar `flownc/.venv/Scripts/python.exe tools/verificar_projeto.py` e reportar os avisos — inclusive o radar de **.exe desatualizado** (se acusar, sugerir build+publicação ao Mestre na hora, sem esperar ele lembrar).
+7. Confirmar em 2–3 linhas o que foi salvo.
 
 ## Regras de Entrega de Arquivos / Interação
 - **Localização de Arquivos:** Sempre que o usuário pedir um documento, imagem ou qualquer arquivo, forneça o **caminho absoluto e local exato** formatado obrigatoriamente dentro de um bloco de código (code block: ```). Isso garante que a interface exiba o botão de "Copiar" automático ao lado do texto. Explique que os links `file://` abrem apenas abas internas no chat e não o Windows Explorer diretamente, sendo o caminho no bloco de código a forma ideal para copiar e colar no Explorer do Windows.

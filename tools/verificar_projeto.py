@@ -12,6 +12,9 @@ Checagens:
   2. Contrato visual nao pode estar modificado-sem-commit antes de buildar.
   3. HTML embutido no build = mesmo numero de linhas do contrato fonte.
   4. Documentos de plano CONCLUIDOS com 'Remover ate:' vencido = AVISO p/ arquivar.
+  5. .exe desatualizado: se houver commits novos em flownc/ ou no contrato visual
+     depois da data do FlowNC.exe, AVISA para gerar um novo build (>=3 commits ou
+     contrato tocado = sugestao forte) e lembra de publicar no GitHub Releases.
 """
 from __future__ import annotations
 
@@ -97,6 +100,54 @@ def check_html_embutido() -> None:
         )
 
 
+def check_exe_desatualizado() -> None:
+    """Sugere novo build quando o codigo andou depois do ultimo .exe gerado.
+
+    Regra: conta commits que tocaram flownc/ ou o contrato visual APOS a data
+    do FlowNC.exe. Contrato tocado ou >=3 commits = sugestao forte de build
+    (+ lembrete de publicar o zip novo no GitHub Releases, senao o site
+    continua entregando a versao antiga).
+    """
+    exe = CANONICAL_DIST / "FlowNC.exe"
+    if not exe.exists():
+        return  # sem build ainda; check_html_embutido ja cobre esse caso
+    mtime = _dt.datetime.fromtimestamp(exe.stat().st_mtime).isoformat()
+    try:
+        out = subprocess.run(
+            ["git", "log", "--oneline", f"--since={mtime}",
+             "--", "flownc", "docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+    except Exception as exc:  # noqa: BLE001
+        avisos.append(f"Nao foi possivel checar commits pos-build: {exc}")
+        return
+    commits = [ln for ln in out.splitlines() if ln.strip()]
+    if not commits:
+        return
+    try:
+        contrato_tocado = bool(subprocess.run(
+            ["git", "log", "--oneline", f"--since={mtime}",
+             "--", "docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout.strip())
+    except Exception:  # noqa: BLE001
+        contrato_tocado = False
+    n = len(commits)
+    if contrato_tocado or n >= 3:
+        avisos.append(
+            f".exe DESATUALIZADO: {n} commit(s) em flownc/ ou no contrato apos o build"
+            f"{' (contrato visual tocado!)' if contrato_tocado else ''}.\n"
+            "   -> Sugerido: gerar novo .exe (PROTOCOLO-DE-BUILD-EXE.md) e, se for\n"
+            "      versao de entrega, publicar o zip novo no GitHub Releases —\n"
+            "      senao o site continua distribuindo a versao antiga."
+        )
+    else:
+        avisos.append(
+            f".exe atras do codigo: {n} commit(s) apos o build (limite p/ sugerir = 3).\n"
+            "   -> Sem urgencia; acumule o ciclo e builde ao fechar o pacote."
+        )
+
+
 def check_planos_vencidos() -> None:
     pat = re.compile(r"Remover at[eé]:\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
     alvos = list(ROOT.glob("*.md")) + list((ROOT / "docs" / "PLANEJAMENTO").rglob("*.md"))
@@ -125,6 +176,7 @@ def main() -> int:
     check_dist_duplicado()
     check_contrato_commitado()
     check_html_embutido()
+    check_exe_desatualizado()
     check_planos_vencidos()
 
     print("=" * 60)
