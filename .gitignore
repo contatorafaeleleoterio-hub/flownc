@@ -16,3 +16,7 @@ flownc/FlowNC-portatil.spec
 # Artefatos regerados pelo harness de QA (não versionar — ver docs/operacional/PROTOCOLO-DE-TESTES.md)
 screenshots/
 flownc/tests/_qa_findings.json
+
+# Saidas de preview/deploy web (regeraveis; a demo oficial nascera no plano da pagina de vendas)
+dist-web/
+.wrangler/
