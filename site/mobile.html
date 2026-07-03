@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>FlowNC® Mobile — O editor CNC moderno</title>
   <meta name="description" content="O FlowNC prepara a fila inteira de programas CNC em minutos. Versão otimizada para visualização rápida no celular.">
+  <meta name="theme-color" content="#0A0E1A">
+  <link rel="icon" href="assets/img/flownc.ico">
   <link rel="stylesheet" href="style.css">
   <style>
     /* ── Aprimoramentos Exclusivos Mobile ── */
     :root {
       --sp-pad: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
     
     body {
@@ -269,10 +275,11 @@
 
   <!-- Top Bar Minimalista -->
   <header class="mobile-navbar">
-    <a href="#inicio" class="brand" style="text-decoration:none; color:var(--tx-1-dark); font-weight:700;">
-      FlowNC® <span style="font-size:11px; color:#60A5FA;">Mobile</span>
+    <a href="#inicio" class="brand" style="text-decoration:none; color:var(--tx-1-dark); font-weight:700; display:flex; align-items:center; gap:8px;">
+      <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:26px; width:auto;">
+      <span style="font-size:11px; color:#60A5FA;">Mobile</span>
     </a>
-    <a href="index.html" class="pc-link-badge">🖥️ Versão Desktop</a>
+    <a href="index.html?desktop=1" class="pc-link-badge">🖥️ Versão Desktop</a>
   </header>
 
   <!-- Hero Mobile Otimizado -->
@@ -288,17 +295,17 @@
 
     <!-- Showcase da Imagem no Celular -->
     <div class="hero-showcase" style="margin-bottom: 24px;">
-      <img src="assets/img/hero-lote-completo@2x.png" alt="Tela Edições em Lote FlowNC">
+      <img src="assets/img/hero-lote-completo@2x.png" alt="Tela Edições em Lote FlowNC" fetchpriority="high" decoding="async">
     </div>
 
     <!-- Conversão Mobile Inteligente (Link para PC ou Download Direto) -->
     <div class="m-convert-card" id="baixar">
-      <h3>📩 Receber link para baixar no PC</h3>
-      <p>O FlowNC é um software para Windows (PC). Digite seu e-mail para enviarmos o instalador portátil para você abrir no computador da oficina:</p>
-      
+      <h3>📩 Pegar o link para baixar no PC</h3>
+      <p>O FlowNC é um software para Windows (PC). Digite seu e-mail para participar do Beta gratuito e receber o link do instalador portátil:</p>
+
       <form id="mobileEmailForm" class="m-input-group">
         <input type="email" id="mobileEmail" class="m-input" placeholder="seu@email.com" required>
-        <button type="submit" class="m-btn">Enviar link para meu e-mail →</button>
+        <button type="submit" class="m-btn">Quero o link de download →</button>
         <div id="mobileFeedback" class="form-feedback" style="margin-top:8px;"></div>
       </form>
 
@@ -345,7 +352,7 @@
         <p style="font-size:14px; color:var(--tx-2-light);">Selecione os programas, configure a troca (substituir, inserir ou remover) e veja exatamente o que vai mudar antes de gravar.</p>
       </div>
       <div class="m-pilar-img">
-        <img src="assets/img/hero-lote-completo@2x.png" alt="Edição em lote">
+        <img src="assets/img/hero-lote-completo@2x.png" alt="Edição em lote" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -356,7 +363,7 @@
         <p style="font-size:14px; color:var(--tx-2-light);">O FlowNC avisa com um badge âmbar antes de você executar se houver conflito, e gera relatório linha por linha.</p>
       </div>
       <div class="m-pilar-img">
-        <img src="assets/img/solucao-relatorio-auditoria@2x.png" alt="Relatório">
+        <img src="assets/img/solucao-relatorio-auditoria@2x.png" alt="Relatório" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -367,7 +374,7 @@
         <p style="font-size:14px; color:var(--tx-2-light);">Destaca cada família de código por cor (G em azul, M em laranja), com ir para linha e desfazer imediato.</p>
       </div>
       <div class="m-pilar-img">
-        <img src="assets/img/solucao-editor-2d@2x.png" alt="Editor 2D">
+        <img src="assets/img/solucao-editor-2d@2x.png" alt="Editor 2D" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -378,7 +385,7 @@
         <p style="font-size:14px; color:var(--tx-2-light);">Cada máquina da oficina tem seu perfil no FlowNC, com biblioteca própria de códigos e ciclos fixos.</p>
       </div>
       <div class="m-pilar-img">
-        <img src="assets/img/solucao-perfil-maquina@2x.png" alt="Snippets">
+        <img src="assets/img/solucao-perfil-maquina@2x.png" alt="Snippets" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -473,7 +480,8 @@
 
   <!-- Rodapé Compacto -->
   <footer class="sec-dark" style="padding: 32px var(--sp-pad); text-align:center; font-size:13px; color:var(--tx-2-dark);">
-    <strong style="color:#FFFFFF;">FlowNC® · v4.0 · Beta</strong><br>
+    <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:24px; width:auto; margin-bottom:6px;" loading="lazy"><br>
+    <strong style="color:#FFFFFF;">v4.0 · Beta</strong><br>
     <span>contato.flownc@gmail.com</span><br>
     <div style="margin: 16px 0;">
       <a href="termos.html" style="color:var(--tx-2-dark); margin-right:12px;">Termos</a>
@@ -488,7 +496,7 @@
       <strong>FlowNC Beta v4.0</strong>
       <span>Grátis até 01/09 · Windows</span>
     </div>
-    <a href="#baixar" class="bottom-sticky-btn">Receber no E-mail ↓</a>
+    <a href="#baixar" class="bottom-sticky-btn">Baixar grátis ↓</a>
   </div>
 
   <script src="js/script.js"></script>
@@ -500,10 +508,22 @@
       mForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const mail = document.getElementById('mobileEmail').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(mail)) {
+          if (mFeed) {
+            mFeed.className = 'form-feedback error';
+            mFeed.style.display = 'block';
+            mFeed.innerHTML = 'Confira o endereço de e-mail e tente de novo.';
+          }
+          return;
+        }
         if (mFeed) {
+          const DOWNLOAD_URL = 'https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip';
           mFeed.className = 'form-feedback success';
           mFeed.style.display = 'block';
-          mFeed.innerHTML = `✅ Link enviado para <strong>${mail}</strong>!<br>Abra o e-mail no seu computador para baixar o FlowNC portátil.`;
+          mFeed.innerHTML = `✅ Cadastro recebido! Aqui está o seu link de download:<br>
+            <a href="${DOWNLOAD_URL}" style="color:#60A5FA; text-decoration:underline; word-break:break-all;">Baixar FlowNC Beta (.zip · 211 MB)</a><br>
+            <span style="font-size:12px;">Dica: copie este link e abra no computador da oficina — o FlowNC roda no Windows.</span>`;
         }
       });
     }

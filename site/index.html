@@ -5,7 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FlowNC® — O editor CNC moderno para o chão de fábrica</title>
   <meta name="description" content="Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou.">
+  <link rel="icon" href="assets/img/flownc.ico">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Redireciona celulares para a versão app-native (mobile.html),
+    // a menos que o visitante tenha escolhido explicitamente ver a versão Desktop.
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        if (params.get('desktop') === '1') {
+          sessionStorage.setItem('flownc_prefer_desktop', '1');
+        }
+        var preferDesktop = sessionStorage.getItem('flownc_prefer_desktop') === '1';
+        var isMobile = window.matchMedia('(max-width: 768px)').matches
+          || /Android|iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|Mobile/i.test(navigator.userAgent);
+        if (isMobile && !preferDesktop) {
+          location.replace('mobile.html');
+        }
+      } catch (e) { /* fallback: mantém a versão desktop responsiva */ }
+    })();
+  </script>
 </head>
 <body>
 
@@ -13,7 +32,7 @@
   <header class="navbar">
     <div class="container">
       <a href="#inicio" class="brand">
-        <span>FlowNC®</span>
+        <img src="assets/img/logo_flownc.png" alt="FlowNC">
         <span class="brand-badge">Beta v4.0</span>
       </a>
       <ul class="nav-links">
@@ -586,7 +605,8 @@ N100 M30
       <footer class="footer">
         <div class="footer-grid">
           <div>
-            <strong style="color: #FFFFFF; font-size: 18px;">FlowNC® · v4.0 · Beta</strong><br>
+            <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:28px; width:auto; display:block; margin-bottom:8px;" loading="lazy">
+            <strong style="color: #FFFFFF; font-size: 18px;">v4.0 · Beta</strong><br>
             <span>contato.flownc@gmail.com · Piracicaba, SP — Brasil</span>
           </div>
           <div class="footer-links">
