@@ -1,15 +1,18 @@
-# Handoff — FlowNC — 02/07/2026
+# Handoff — FlowNC — 03/07/2026
 
-Status: **Fase 1 de Melhorias concluída — ITEM-09 fechado.** Todas as 13 melhorias de UX (Fase 1) implementadas e testadas. 250 testes unitários verdes (pytest), ruff limpo e sem regressões.
+Status: **Fase 1 concluída + correções pós-Fase 1 feitas + frente de LANÇAMENTO documentada.**
 
 Feito nesta sessão:
-- **ITEM-08** (Editor de código livre - CodeMirror 6) e **ITEM-09** (Botão Reverter): Editor CodeMirror 6 embarcado de forma offline. Realce de sintaxe robusto para G-code, preservada mecânica de clique interativo de snippets, atalhos globais (Ctrl+S, Ctrl+Z, Ctrl+G), histórico de desfazer nativo, botão "Reverter" com popover leve de confirmação e controle de dirty por snapshot.
-- Contrato `01` e DS `04` (v2.13.0) 100% sincronizados.
+- Cores do CodeMirror restauradas (tokenTable+HighlightStyle; bundle regerado) e banner de sincronia Lote→Editor 2D (`.stale-banner`). DS v2.14.0. Verificado headless no QWebEngine; 250 testes verdes.
+- Splash de abertura + trava de instância única no exe (main.py + FlowNC.spec + gera_splash.py) — valem do próximo build.
+- Frente de lançamento em `docs/PLANEJAMENTO/`: PESQUISA-PAGINA-VENDAS (3 versões A/B/C, 22 imagens, decisões no Anexo D), PLANO-BETA-TESTADORES (expira 01/09/2026; e-mail antes do download via D1), PLANO-PAINEL-ADMIN, IDEIA-SEQUENCIADOR-DE-PRODUCAO (só ideação), PLANO-OTIMIZACAO-PROCESSOS (aguarda priorização).
 
-Onde parou: Todos os 13 itens concluídos e validados.
+Onde parou: requisitos da página de vendas fechados; falta só o Gmail (Mestre criando).
 
-Próximo passo: Validação geral do app real embarcado, empacotamento com o novo build EXE e testes de fumaça.
+Próximo passo: escrever o PLANO DE EXECUÇÃO da página de vendas (etapas: trava de expiração do beta → assets → mockups A/B/C → aprovação → site+D1 → publicação). Alternativa se o Mestre pedir: implementar a trava de expiração (checklist item 3 do PLANO-BETA-TESTADORES).
 
-Blockers: nenhum.
+Blockers: endereço Gmail pendente (contato + lista de leads).
 
-Retomar com: "continuar validação"
+Arquivos tocados: contrato 01, DS 04, codemirror.bundle.js (+fonte), main.py, FlowNC.spec, splash.png, gera_splash.py, 5 docs de PLANEJAMENTO, 02-CONTEXTO, MEMORY.
+
+Retomar com: "continuar — plano de execução da página de vendas"

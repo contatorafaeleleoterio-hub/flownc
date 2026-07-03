@@ -1100,6 +1100,35 @@ button{font-family:inherit;}
 .cm-g-code-param { color: var(--warn) !important; }
 .cm-g-code-comment { color: var(--tx-3) !important; font-style: italic !important; }
 .cm-g-code-plain { color: var(--tx-1) !important; }
+
+/* Banner de sincronia Lote → Editor 2D: versão nova no disco aguardando atualização */
+.stale-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  border-radius: var(--radius-md);
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: var(--tx-1);
+}
+.stale-banner .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--warn); flex: 0 0 auto;
+  animation: stale-pulse 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .stale-banner .dot { animation: none; } }
+@keyframes stale-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.stale-banner__txt { flex: 1 1 auto; }
+.stale-banner__btn {
+  height: 26px; padding: 0 10px; font-size: 11px;
+  background: var(--accent); color: var(--on-accent);
+  border: none; border-radius: var(--radius-sm);
+  font-weight: 700; cursor: pointer;
+}
+.stale-banner__btn:hover { filter: brightness(1.06); }
 </style>
 </head>
 <body>
@@ -2882,6 +2911,8 @@ function buildReport(){
 function executeAll(){
   closeConfirm();
   {const _d=new Date();executedAt=String(_d.getHours()).padStart(2,'0')+':'+String(_d.getMinutes()).padStart(2,'0');}
+  // Programas que serão reescritos no disco: o cache do Editor 2D fica desatualizado
+  files.forEach(f=>{if(f.chips&&f.chips.length>0&&GC[f.id]!==undefined){staleGC[f.id]=true;}});
   const b=_bridge();
   if(b&&b.publish){
     const FILL=700; // animação garantida da barra antes de mostrar o relatório
@@ -3011,9 +3042,37 @@ function hl2D(line, li) {
 // ===== Editor de Código Livre: CodeMirror 6 =====
 let cmEditorView = null;
 let originalGC = {}; // Snapshot original dos arquivos para controle de dirty (editado)
+let staleGC = {}; // Programas alterados pelo Lote (Executar) com versão nova no disco ainda não refletida no Editor 2D
+
+// Tags customizadas do G-code: cada família de código vira uma tag própria,
+// mapeada para as classes CSS do DS via HighlightStyle (cores em .cm-g-code-*)
+const gCodeTags = {
+  g: CodeMirror.Tag.define(),
+  m: CodeMirror.Tag.define(),
+  coord: CodeMirror.Tag.define(),
+  param: CodeMirror.Tag.define(),
+  comment: CodeMirror.Tag.define(),
+  plain: CodeMirror.Tag.define()
+};
+const gCodeHighlight = CodeMirror.syntaxHighlighting(CodeMirror.HighlightStyle.define([
+  { tag: gCodeTags.g, class: 'cm-g-code-g' },
+  { tag: gCodeTags.m, class: 'cm-g-code-m' },
+  { tag: gCodeTags.coord, class: 'cm-g-code-coord' },
+  { tag: gCodeTags.param, class: 'cm-g-code-param' },
+  { tag: gCodeTags.comment, class: 'cm-g-code-comment' },
+  { tag: gCodeTags.plain, class: 'cm-g-code-plain' }
+]));
 
 // StreamLanguage para colorir G-code baseando-se no CSS semântico do DS
 const gCodeLanguage = CodeMirror.StreamLanguage.define({
+  tokenTable: {
+    "g-code-g": gCodeTags.g,
+    "g-code-m": gCodeTags.m,
+    "g-code-coord": gCodeTags.coord,
+    "g-code-param": gCodeTags.param,
+    "g-code-comment": gCodeTags.comment,
+    "g-code-plain": gCodeTags.plain
+  },
   token(stream) {
     if (stream.eatSpace()) return null;
     
@@ -3101,64 +3160,94 @@ function onEditorClick(event, view) {
   }
 }
 
+// ===== Sincronia Lote → Editor 2D (versão nova no disco) =====
+function renderStaleBanner() {
+  const shell = document.getElementById('editor-shell');
+  if (!shell) return;
+  let ban = document.getElementById('stale-banner');
+  const f = activeEditorFileIdx !== null ? files[activeEditorFileIdx] : null;
+  if (!f || !staleGC[f.id]) { if (ban) ban.remove(); return; }
+  if (!ban) {
+    ban = document.createElement('div');
+    ban.id = 'stale-banner';
+    ban.className = 'stale-banner';
+    ban.setAttribute('role', 'status');
+    ban.innerHTML = `<span class="dot"></span><span class="stale-banner__txt">Programa alterado pelo Lote — há uma versão nova na pasta do projeto.</span><button class="btn cta xs stale-banner__btn" type="button" onclick="refreshEditorFromDisk()">Atualizar agora</button>`;
+    shell.parentNode.insertBefore(ban, shell);
+  }
+}
+
+function refreshEditorFromDisk() {
+  if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
+  const f = files[activeEditorFileIdx];
+  const b = _bridge();
+  if (b && b.openEditor) {
+    b.openEditor(f.id, s => {
+      const r = JSON.parse(s);
+      if (r && r.ok && r.data) {
+        GC[f.id] = r.data.content;
+        originalGC[f.id] = r.data.content;
+        delete staleGC[f.id];
+        renderEditor2D();
+        toast('Editor atualizado com a versão do disco.');
+        guide2D('✓ Programa atualizado — o editor agora reflete exatamente o conteúdo salvo na pasta.');
+      } else {
+        toast((r && r.error) || 'Não foi possível reler o arquivo.');
+      }
+    });
+  } else {
+    // Demonstração (sem ponte): aceita a versão em memória como nova base
+    originalGC[f.id] = GC[f.id] || '';
+    delete staleGC[f.id];
+    renderEditor2D();
+    toast('Editor atualizado (demonstração).');
+  }
+}
+
+function makeEditorState(content, fileId) {
+  return CodeMirror.EditorState.create({
+    doc: content,
+    extensions: [
+      CodeMirror.basicSetup,
+      gCodeLanguage,
+      gCodeHighlight,
+      CodeMirror.EditorView.updateListener.of(update => {
+        if (update.docChanged) {
+          const newContent = update.state.doc.toString();
+          GC[fileId] = newContent;
+          renderEditorStatus();
+        }
+      }),
+      CodeMirror.EditorView.domEventHandlers({
+        click(event, view) {
+          onEditorClick(event, view);
+        }
+      })
+    ]
+  });
+}
+
 function renderEditor2D() {
   if (activeEditorFileIdx === null || !files[activeEditorFileIdx]) return;
   const f = files[activeEditorFileIdx];
   document.getElementById('edFile').textContent = f.name;
-  
+
   const content = GC[f.id] || '';
-  
+
   if (cmEditorView) {
     const currentDoc = cmEditorView.state.doc.toString();
     if (currentDoc !== content) {
-      const state = CodeMirror.EditorState.create({
-        doc: content,
-        extensions: [
-          CodeMirror.basicSetup,
-          gCodeLanguage,
-          CodeMirror.EditorView.updateListener.of(update => {
-            if (update.docChanged) {
-              const newContent = update.state.doc.toString();
-              GC[f.id] = newContent;
-              renderEditorStatus();
-            }
-          }),
-          CodeMirror.EditorView.domEventHandlers({
-            click(event, view) {
-              onEditorClick(event, view);
-            }
-          })
-        ]
-      });
-      cmEditorView.setState(state);
+      cmEditorView.setState(makeEditorState(content, f.id));
     }
   } else {
-    const state = CodeMirror.EditorState.create({
-      doc: content,
-      extensions: [
-        CodeMirror.basicSetup,
-        gCodeLanguage,
-        CodeMirror.EditorView.updateListener.of(update => {
-          if (update.docChanged) {
-            const newContent = update.state.doc.toString();
-            GC[f.id] = newContent;
-            renderEditorStatus();
-          }
-        }),
-        CodeMirror.EditorView.domEventHandlers({
-          click(event, view) {
-            onEditorClick(event, view);
-          }
-        })
-      ]
-    });
     cmEditorView = new CodeMirror.EditorView({
-      state: state,
+      state: makeEditorState(content, f.id),
       parent: document.getElementById('editor-shell')
     });
   }
-  
+
   renderEditorStatus();
+  renderStaleBanner();
 }
 
 function renderEditorStatus() {
@@ -3372,6 +3461,8 @@ function saveEditor() {
       const r = JSON.parse(s);
       if (r && r.ok) {
         originalGC[f.id] = content;
+        delete staleGC[f.id]; // o disco agora é a versão do editor
+        renderStaleBanner();
         renderEditorStatus();
         toast('Salvo com sucesso no disco.');
         guide2D('✓ Salvo. O Lote já reflete a versão nova.');
@@ -3381,6 +3472,8 @@ function saveEditor() {
     });
   } else {
     originalGC[f.id] = content;
+    delete staleGC[f.id];
+    renderStaleBanner();
     renderEditorStatus();
     toast('Salvo (demonstração)');
     guide2D('✓ Salvo. O Lote já reflete a versão nova.');
@@ -3483,13 +3576,18 @@ function toggleEditor2D(fi) {
   });
   moveNavTo(document.querySelector('.sbnav__item[data-sc="editor"]'));
   const b = _bridge();
-  if (b && b.openEditor && (!GC[f.id])) {
+  // Recarrega do disco quando: nunca leu OU o Lote reescreveu o arquivo e não há edição não salva aqui
+  const dirtyLocal = GC[f.id] !== undefined && originalGC[f.id] !== undefined && GC[f.id] !== originalGC[f.id];
+  if (b && b.openEditor && (!GC[f.id] || (staleGC[f.id] && !dirtyLocal))) {
+    const wasStale = !!staleGC[f.id];
     b.openEditor(f.id, s => {
       const r = JSON.parse(s);
       if (r && r.ok && r.data) {
         GC[f.id] = r.data.content;
         originalGC[f.id] = r.data.content;
+        delete staleGC[f.id];
         renderEditor2D();
+        if (wasStale) guide2D('✓ Programa atualizado automaticamente — o editor reflete a versão executada na pasta.');
       } else {
         toast((r && r.error) || 'Não foi possível ler o arquivo.');
       }

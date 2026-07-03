@@ -34,8 +34,48 @@ def _install_excepthook() -> None:
     sys.excepthook = hook
 
 
+def _fechar_splash() -> None:
+    """Fecha o splash do bootloader do PyInstaller (existe so no EXE)."""
+    try:
+        import pyi_splash  # type: ignore[import-untyped,import-not-found]
+
+        pyi_splash.close()
+    except Exception:
+        pass
+
+
+def _instancia_duplicada() -> bool:
+    """True se ja existe um FlowNC abrindo/aberto neste Windows.
+
+    O EXE demora varios segundos para carregar e o usuario tende a clicar de
+    novo; sem esta trava, cada clique vira uma janela. O mutex nomeado vive
+    ate o processo terminar (o Windows libera sozinho, mesmo em crash).
+    """
+    if sys.platform != "win32":
+        return False
+    import ctypes
+
+    ERROR_ALREADY_EXISTS = 183
+    ctypes.windll.kernel32.CreateMutexW(None, False, "FlowNC_InstanciaUnica")
+    return ctypes.windll.kernel32.GetLastError() == ERROR_ALREADY_EXISTS
+
+
 def main() -> int:
     import os
+
+    if _instancia_duplicada():
+        _fechar_splash()
+        import ctypes
+
+        MB_ICONINFORMATION = 0x40
+        ctypes.windll.user32.MessageBoxW(
+            None,
+            "O FlowNC já está sendo aberto.\n\n"
+            "Aguarde alguns segundos — a janela vai aparecer sozinha.",
+            "FlowNC",
+            MB_ICONINFORMATION,
+        )
+        return 0
 
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import QApplication
@@ -61,6 +101,7 @@ def main() -> int:
 
         window = FlowNCWebShell()
     window.show()  # type: ignore[attr-defined]
+    _fechar_splash()  # janela visivel: encerra o "Abrindo o FlowNC..."
     return app.exec()
 
 

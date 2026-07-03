@@ -27,9 +27,19 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 
+# Splash do bootloader: aparece IMEDIATAMENTE ao clicar no EXE (antes do
+# Python carregar), evitando cliques repetidos durante a abertura lenta.
+# Imagem gerada por tools/gera_splash.py; fechado em main.py (_fechar_splash).
+splash = Splash(
+    'assets/logo/splash.png',
+    binaries=a.binaries,
+    datas=a.datas,
+)
+
 exe = EXE(
     pyz,
     a.scripts,
+    splash,
     [],
     exclude_binaries=True,
     name='FlowNC',
@@ -47,6 +57,7 @@ exe = EXE(
 )
 coll = COLLECT(
     exe,
+    splash.binaries,
     a.binaries,
     a.datas,
     strip=False,
