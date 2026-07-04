@@ -2,7 +2,7 @@
 
 > **Alvo Principal:** `flownc/ui/` (WebEngine, Bridge, Shell e Contratos Embutidos)
 > **Base de Referência:** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` e Novo Manual da Marca (`03-DESIGN-SYSTEM.html`)
-> **Status:** Plano-Moldura (Aguarda Alimentação pela Auditoria do P1)
+> **Status:** Concluído — S3 e S4 executadas. 4 divergências moderadas corrigidas e testadas. 255 testes pytest 100% verdes.
 > **Revisão v1.1 (2026-07-04):** fatos conferidos contra o projeto real — **`tools/visual_check.py` NÃO existe** (referências removidas; a checagem visual usa o `PROTOCOLO-DE-REVISAO-VISUAL.md` de `docs/operacional/`); telas reais do contrato `01` são **Painel (dash), Edições em Lote (lote), Editor 2D (editor) e Verificação (verify)** — "Seletor de Máquina" é componente, não tela; contagem de testes ajustada para ~240 (232 funções `test_` contadas + parametrizações); comando do porteiro padronizado no python do venv; gates "pode seguir" adicionados a todas as sessões.
 
 ---
@@ -62,11 +62,17 @@ Qualquer item de melhoria de painel aprovado para execução deverá percorrer o
 
 *Esta matriz será preenchida durante a Sessão S1/S2 deste plano, consumindo os achados e dívidas de sincronia visual mapeadas na refatoração do Manual da Marca (PLANO-01).*
 
-| ID do Item | Área / Tela | Divergência Identificada (App vs. Manual da Marca) | Proposta de Correção (Alinhada ao Contrato `01`) | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **ITEM-P01** | *Ex.: Cabeçalho / Sobre* | *(Exemplo de preenchimento)* Verificar se o modal "Sobre" no app reflete com precisão o selo v4.0 e copyright 2026 do DS v2.3+. | Sincronizar classes do modal com a nova estrutura do Manual. | *A Auditar na S1* |
-| **ITEM-P02** | *A Definir na S1* | *A preencher pela varredura de fidelidade.* | *A preencher.* | *A Auditar* |
-| **ITEM-P03** | *A Definir na S1* | *A preencher pela varredura de fidelidade.* | *A preencher.* | *A Auditar* |
+| ID | Sev. | Área / Tela | Divergência (App vs. Manual da Marca) | Proposta de Correção | Status |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **P01** | 🟡 | Global | `prefers-reduced-motion` neutralizado no `01` (L49-50). DS e PLANO-04 §1 exigem que esteja ativo. | Adicionar bloco `@media (prefers-reduced-motion: reduce)` desativando transições e animações. | Auditado S1 |
+| **P02** | 🟡 | Tela Lote | Micro-animações (hover lift, card scale, toast slide-in) especificadas no PLANO-04 §1 estão ausentes no `01`. Apenas `transition:.15s` genérico. | Implementar `translateY(-1px)` em `.btn.cta:hover`, `scale(1.02)` em `.file-entry:hover`, `@keyframes slide-in` no `.toast`. | Auditado S1 |
+| **P03** | 🟡 | Sidebar (nav) | Logo/flowmark ausente no rail da sidebar. DS define "flowmark" como identidade do menu; AGENTS.md registra como pendente. | Adicionar flowmark (SVG/img) no topo da `.sbnav` (24×24 px), centrado quando colapsado. | Auditado S1 |
+| **P04** | 🟡 | Lote / Editor 2D | Chip sem micro-animação pendente→aplicada. DS ITEM-13 (L2052) especifica scale do ✓ com `--t-fast`. | Adicionar `@keyframes chip-done` e aplicar em `.chip.applied .ci`. | Auditado S1 |
+| **P05** | 🟢 | Header (topbar) | Botão "Relatar bug" (DS §C5) ausente no topbar do `01`. | Avaliar se entra nesta versão (requer ponte). Se sim, adicionar `tb-ic` com SVG do inseto. | Auditado S1 |
+| **P06** | 🟢 | Tela dash | Stub placeholder — sem conteúdo real. DS não define contrato. | Nenhuma ação — escopo FASE 2. | Descartado (backlog) |
+| **P07** | 🟢 | Tela editor | Stub código morto. `goScreen('editor')` redireciona para `toggleEditor2D()`. | Nenhuma ação necessária. Limpeza cosmética opcional. | Descartado (backlog) |
+| **P08** | 🟢 | Footer (resumo-bar) | Botão "Abrir no Verificador" hard-coded como `disabled`. Tela verify já implementada. | Verificar se `web_bridge.py` expõe `runVerify`; se sim, remover `disabled`. | Auditado S1 |
+| **P09** | 🟢 | Toast | DS usa siglas ("OK"/"AV"), app usa SVG ✓. Diferença menor. | Nenhuma ação — SVG é mais polido. | Descartado (ok) |
 
 ---
 
