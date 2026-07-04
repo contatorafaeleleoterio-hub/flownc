@@ -1,0 +1,110 @@
+# Plano 04 — Melhorias e Sincronização de Fidelidade do Painel (App)
+
+> **Alvo Principal:** `flownc/ui/` (WebEngine, Bridge, Shell e Contratos Embutidos)
+> **Base de Referência:** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` e Novo Manual da Marca (`03-DESIGN-SYSTEM.html`)
+> **Status:** Plano-Moldura (Aguarda Alimenta&ccedil;&atilde;o pela Auditoria do P1)
+
+---
+
+## 1. Objetivo e Escopo Honesto (Regra Anti-Histórico)
+
+O aplicativo FlowNC v4 já se encontra funcional, estabilizado e testado (4 telas migradas para WebEngine, gravação atômica, fluxo Conferir ➔ Publicar real e 250+ testes pytest 100% verdes). Em estrita conformidade com a **Regra Anti-Histórico e Honradez de Escopo** do projeto, este plano **não inventa tarefas falsas, refatorações especulativas ou melhorias de interface desnecessárias**.
+
+Ele é instituído como um **Plano-Moldura Reativo**. O seu escopo de execução nascerá direta e exclusivamente da **Auditoria de Refino e Refatoração do Manual da Marca (PLANO-01)**. As divergências pontuais de fidelidade visual identificadas entre a interface rodando no app (`flownc/`) e as novas diretrizes do Manual da Marca serão catalogadas aqui, transformando-se em itens de trabalho acionáveis.
+
+### O Fluxo Canônico de Implementação (Inviolável):
+Qualquer item de melhoria de painel aprovado para execução deverá percorrer o seguinte caminho linear e unidirecional:
+
+```
+[1. MANUAL DA MARCA] ➔ [2. CONTRATO VISUAL] ➔ [3. WEB BRIDGE / SHELL] ➔ [4. CORE PYTHON]
+(03-DESIGN-SYSTEM.html)    (01-PAINEL-...html)      (web_bridge.py / shell)      (flownc/core/)
+```
+1. **Design System / Manual da Marca:** O componente ou token nasce e é documentado em `03-DESIGN-SYSTEM.html`.
+2. **Contrato Visual:** A alteração é portada para o HTML de referência canônica (`01-PAINEL-CONTRATO-VISUAL.html`).
+3. **Ponte e Interface (App):** Como o app carrega o HTML por QWebEngineView (`web_shell.py`), atualiza-se o contrato embutido e, se houver nova interatividade, implementa-se o método `@Slot` na ponte `web_bridge.py`.
+4. **Core Python:** Apenas se a melhoria exigir manipulação de domínio (ex.: novo filtro de G-code ou parâmetro de máquina), altera-se a lógica de backend em `flownc/core/`.
+
+---
+
+## 2. Catálogo de Divergências e Itens de Trabalho (A Preencher no P1)
+
+*Esta matriz será preenchida durante a Sessão S1/S2 deste plano, consumindo os achados e dívidas de sincronia visual mapeadas na refatoração do Manual da Marca (PLANO-01).*
+
+| ID do Item | Área / Tela | Divergência Identificada (App vs. Manual da Marca) | Proposta de Correção (Alinhada ao Contrato `01`) | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **ITEM-P01** | *Ex.: Cabeçalho / Sobre* | *(Exemplo de preenchimento)* Verificar se o modal "Sobre" no app reflete com precisão o selo v4.0 e copyright 2026 do DS v2.3+. | Sincronizar classes do modal com a nova estrutura do Manual. | *A Auditar na S1* |
+| **ITEM-P02** | *A Definir na S1* | *A preencher pela varredura de fidelidade.* | *A preencher.* | *A Auditar* |
+| **ITEM-P03** | *A Definir na S1* | *A preencher pela varredura de fidelidade.* | *A preencher.* | *A Auditar* |
+
+---
+
+## 3. Detalhamento das Sessões de Execução (Atômicas)
+
+### Sessão S1 — Varredura de Fidelidade Visual (App vs. Manual da Marca)
+- **Objetivo:** Auditar visual e estruturalmente as 4 telas operacionais do app (Lote, Verificador, Editor 2D, Seletor de Máquina) em comparação com o novo Manual da Marca (PLANO-01) e com o contrato `01-PAINEL-CONTRATO-VISUAL.html`.
+- **Arquivos-chave:** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`, `flownc/ui/web_shell.py`, `flownc/ui/web_bridge.py`.
+- **Ações:**
+  1. Rodar o aplicativo localmente com a Web UI oficial (`pythonw.exe main.py` no diretório `flownc/`).
+  2. Comparar lado a lado os componentes, espaçamentos, tipografia, bordas e estados de hover/foco com os cards documentados no Manual da Marca.
+  3. Mapear rigorosamente qualquer desvio (ex.: botão com raio antigo, cor de foco diferente, padding inconsistente) e popular a tabela da Seção 2 deste plano.
+- **Critério de Conclusão Mensurável:** Tabela de divergências 100% preenchida no relatório da sessão, ancorada em arquivo e linha, sem achados vagos ou genéricos.
+- **Gate de Aprovação:** Submeter a lista de divergências e aguardar aprovação explícita do Mestre ("pode seguir / aprovado itens X, Y, Z") antes de alterar qualquer código.
+
+### Sessão S2 — Triagem e Aprovação de Escopo com o Mestre
+- **Objetivo:** Apresentar o diagnóstico ao Mestre, classificar os itens por severidade (🔴 Crítico, 🟡 Moderado, 🟢 Cosmético) e congelar o escopo de correção.
+- **Arquivos-chave:** `PLANO-04-MELHORIAS-PAINEL.md` (este plano).
+- **Ações:**
+  1. Revisar cada item da matriz com o Mestre, descartando o que for considerado variação aceitável ou desnecessário para o lançamento.
+  2. Atualizar a coluna "Status" para **Aprovado para Execução** ou **Descartado / Backlog Futuro**.
+- **Critério de Conclusão Mensurável:** Escopo congelado com assinatura de aprovação do Mestre para cada item ativo.
+
+### Sessões S3+ — Execução Atômica Item a Item (Um Item por Sessão)
+- **Objetivo:** Corrigir individualmente cada divergência aprovada, respeitando o fluxo canônico (DS ➔ Contrato 01 ➔ Bridge ➔ Core).
+- **Arquivos-chave:** Definidos dinamicamente por item aprovado na S2.
+- **Ações (Para cada sessão de item):**
+  1. Ajustar o HTML/CSS em `01-PAINEL-CONTRATO-VISUAL.html` (que serve a interface real do app via `web_shell.py`).
+  2. Se envolver novo sinal ou evento, atualizar a ponte `FlowNCBridge` em `flownc/ui/web_bridge.py`.
+  3. Executar o app e verificar a correção visual em tempo real.
+- **Critério de Conclusão Mensurável (Por Sessão):** O item visual corrigido é idêntico ao modelo do Manual da Marca. O comportamento do sistema (seleção de arquivos, conferência, publicação) permanece rápido, íntegro e reativo.
+
+### Sessão S-Final — Bateria de Verificação de Qualidade e Lançamento
+- **Objetivo:** Executar a suíte completa de testes de regressão, linting e checagem visual para certificar que o painel do FlowNC v4 está 100% íntegro para o build final de lançamento.
+- **Arquivos-chave:** Todo o projeto `flownc/` e `docs/_canonico/`.
+- **Ações:**
+  1. Executar verificação de formatação e análise estática (ruff + mypy) em todo o código Python.
+  2. Executar a suíte de testes de unidade e integração do pytest no ambiente virtual do projeto (`flownc/.venv`).
+  3. Rodar o script porteiro de integridade canônica (`tools/verificar_projeto.py`).
+  4. Executar o teste de regressão visual e baseline do contrato (`tools/visual_check.py`).
+- **Critério de Conclusão Mensurável:** Todos os comandos de terminal retornam exit code 0, 100% dos testes verdes e nenhuma dívida de sincronia visual ou estrutural restante no projeto.
+- **Gate de Aprovação Final P4:** Entregar relatório final de estabilidade da interface do app e encerrar a frente de redesign do painel.
+
+---
+
+## 4. Plano de Verificação e Definição de Pronto (DoD)
+
+Ao final da execução do Plano 04, o agente deve comprovar a aprovação unânime nos seguintes checkpoints automatizados no terminal do Windows:
+
+1. **Porteiro e Integridade Canônica:**
+   ```powershell
+   python tools/verificar_projeto.py
+   ```
+   *(Deve retornar `[OK]` para todos os contratos, sem alertas de desvio no HTML ou `.exe` desatualizado).*
+
+2. **Análise Estática e Qualidade de Código:**
+   ```powershell
+   & "flownc\.venv\Scripts\ruff.exe" check flownc/
+   & "flownc\.venv\Scripts\mypy.exe" flownc/
+   ```
+   *(Zero erros de linting ou tipagem em todos os módulos alterados).*
+
+3. **Suíte de Testes Unitários e de Integração:**
+   ```powershell
+   & "flownc\.venv\Scripts\pytest.exe" flownc/tests/
+   ```
+   *(Todos os 250+ testes devem passar com `100% GREEN`, confirmando que o core e a bridge estão intactos).*
+
+4. **Verificação de Regressão Visual:**
+   ```powershell
+   python tools/visual_check.py check
+   ```
+   *(Confirmação de que o contrato visual e o app estão sincronizados no baseline canônico).*

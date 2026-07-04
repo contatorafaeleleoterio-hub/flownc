@@ -1,22 +1,18 @@
-# Handoff — FlowNC — 04/07/2026 (sessão 6)
+# Handoff — FlowNC — 04/07/2026 (sessão 7)
 
-Status: **Captura de e-mail NO AR (site publicado no Cloudflare Pages) + painel admin aprovado.**
+Status: **Pasta de Planejamento do Redesign Geral Criada (Manual da Marca + Site v2 + Imagens + Painel).**
 
 Feito nesta sessão:
-- Site: mobile otimizado (redirecionamento automático celular→mobile.html, lazy load, validação), logo oficial + favicon nas páginas, form honesto (link direto, sem "enviado" falso).
-- App: ícone trocado para a marca de velocidade (`docs/logo/flownc.ico`); exe novo buildado em `flownc/dist/FlowNC/` (porteiro OK). **Exe novo NÃO publicado no Releases ainda.**
-- Automação: `verificar_projeto.py` ganhou radar ".exe desatualizado" (sugere build após 3 commits ou contrato tocado); protocolo de build com passo 7 (publicação no Releases).
-- Planos de e-mail refinados (`PLANO-CAPTURA-EMAIL.md` = fonte única; P6/beta/painel sincronizados; correção MailChannels→Resend).
-- **Backend de leads IMPLANTADO:** D1 `flownc_leads` criado, schema aplicado, Pages `flownc-site` publicado — https://flownc-site.pages.dev — testes local+produção OK (válido/inválido/duplicado/honeypot).
-- Painel admin: pesquisa GitHub feita (prontos = complexos ou feios); plano próprio APROVADO; ordem = captura ✅ → v2 do painel.
-- **Marketing canônico:** criada `docs/marketing/` (00-LEIA-ME · 01-COPY-PAGINA ★contrato da copy · 02-DS · 03-SPEC-IMAGENS · 04-PESQUISA · 05-BANCO-DE-COPY); revisão de conversão aplicada no site (13 correções: depoimentos falsos→convite de fundador, FAQ de preço, microcopy). Regra no CLAUDE.md: texto do site só muda via contrato.
+- Criada a pasta **`docs/PLANEJAMENTO/REDESIGN-GERAL/`** com 5 planos de ação atômicos e prontos para execução por sessões:
+  - `00-VISAO-GERAL.md`: Ordem P1 (Manual da Marca) ➔ P3 (Imagens, em paralelo) ➔ P2 (Site v2) ➔ P4 (Painel). Governança com gate "pode seguir".
+  - `PLANO-01-MANUAL-DA-MARCA.md`: Refatorar `03-DESIGN-SYSTEM.html` com menu lateral fixo (padrão 02-DS), fundir `02-DS-PAGINA.html` e unificar ícones/lote.
+  - `PLANO-02-PAGINA-VENDAS-V2.md`: Construir site v2 em sandbox isolado (`site/v2/`), absorvendo sessões M1–M8 (a11y, SVGs, ROI/fuso parado, calculadora JS).
+  - `PLANO-03-IMAGENS.md`: Especificar brief `06-BRIEF-CRIACAO-IMAGENS.md` com prompts prontos p/ ferramenta externa do Mestre (atmosfera industrial).
+  - `PLANO-04-MELHORIAS-PAINEL.md`: Plano-moldura reativo para corrigir divergências de fidelidade visual identificadas no P1 (DS ➔ Contrato 01 ➔ Bridge ➔ Core).
+- Nota de superação ("absorvido pelo P2") adicionada no topo de `PLANO-MELHORIAS-PAGINA-VENDAS.md`. Nenhuma alteração em site/, flownc/ ou _canonico/ feita agora.
 
-Onde parou: tudo commitado (sem push). Site no ar gravando leads.
-
-Próximo passo: v2 do painel admin (`PLANO-PAINEL-ADMIN.md`: casca + Visão geral + Leads + CSV + Cloudflare Access).
-
-Blockers/pendências do Mestre: (a) conta Resend + secret `RESEND_API_KEY` (aviso no Gmail, opcional); (b) teste do formulário pelo celular real; (c) publicar o exe novo no GitHub Releases.
-
-Arquivos tocados: site/* (functions, wrangler.toml, index, mobile, privacidade, js), flownc/assets/logo/flownc.ico, tools/verificar_projeto.py, CLAUDE.md, protocolos, planos PLANEJAMENTO/*.
+Onde parou: Pasta de planejamento entregue e aguardando aprovação p/ iniciar o P1.
+Próximo passo: Iniciar Sessão S1 do **PLANO-01** (estrutura + menu lateral fixo + capa de apresentação em `03-DESIGN-SYSTEM.html`).
+Blockers/pendências: Mestre revisar a pasta e autorizar com "pode seguir" p/ o P1.
 
 Retomar com: "continuar"
