@@ -301,6 +301,8 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 **Calculadora de tráfego/investimento/retorno (04/07/2026):** protótipo HTML funcional (funil de aquisição: visitantes→leads→clientes, ROI, CAC, LTV) registrado como objetivo futuro pós-v4 em `docs/PLANEJAMENTO/CALCULADORA-TRAFEGO-INVESTIMENTO-RETORNO.md`. Tokens visuais compatíveis com o DS; zero dependências; integração futura como tela/gaveta do painel via QWebEngineView.
 
+**Melhorias e micro-animações do Painel (04/07/2026, Sessão S3/S4 do PLANO-04):** implementadas correções visuais moderadas em `01-PAINEL-CONTRATO-VISUAL.html`. 1. Acessibilidade global ativada via `@media (prefers-reduced-motion: reduce)` no topo do CSS para suprimir animações e transições. 2. Adicionado hover lift (`translateY(-1px)`) em botões principais (`.btn.cta`, `.btn.sec`, `.ghost`), scale sutil de `1.005` no hover do explorer (`.exprow`), e slide-in animado (`toast-slide-in`) na entrada de toasts. 3. Símbolo oficial da marca (`marca_velocidade.png`) inserido na sidebar/menu lateral como `.sbnav__brand`, agindo como flowmark unificado e responsivo ao colapso do menu. 4. Criado pop-up elástico de scale no chip aplicado (`.chip.applied`) e no ícone check (`.ci`). Sincronizado com o embutido e validado com 255 testes pytest verdes.
+
 ---
 
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
