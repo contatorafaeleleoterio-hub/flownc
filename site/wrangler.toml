@@ -10,7 +10,7 @@ compatibility_date = "2026-07-03"
 [[d1_databases]]
 binding = "DB"
 database_name = "flownc_leads"
-database_id = "SUBSTITUIR_PELO_ID_DO_PAINEL"
+database_id = "4c6795cf-e0b7-4f14-a719-187be6ab74e5"
 
 # Aviso por e-mail (Passo 4, opcional) — Resend.
 # Definir como secret, NÃO commitar a chave:
