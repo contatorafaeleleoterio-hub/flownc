@@ -46,8 +46,14 @@
 html,body{height:100%;overflow:hidden;font-family:var(--sans);background:var(--bg);color:var(--tx-1);
   font-size:14px;-webkit-font-smoothing:antialiased;}
 button{font-family:inherit;}
-/* prefers-reduced-motion neutralizado: o app mantém suas animações próprias (suaves/rápidas)
-   independente da config de movimento do SO; o Windows do Mestre vinha com MinAnimate=0. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ===== APP SHELL (header em cima · corpo embaixo) ===== */
 .app{display:flex;flex-direction:column;height:100vh;overflow:hidden;background:var(--bg);}
@@ -151,20 +157,22 @@ button{font-family:inherit;}
 
 /* ===== BOTÕES — catálogo do Design System (espelho de 03-DESIGN-SYSTEM.html §Botões; DS = fonte da verdade) ===== */
 .btn{font:600 13px/1 var(--sans);border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;
-  height:var(--h-btn);padding:0 18px;display:inline-flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap;}
+  height:var(--h-btn);padding:0 18px;display:inline-flex;align-items:center;gap:8px;transition:background var(--t) var(--ease), border var(--t) var(--ease), transform var(--t) var(--ease), color var(--t) var(--ease);white-space:nowrap;}
 .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
 .btn .ic{width:15px;height:15px;display:inline-block;}
-.btn:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;border-color:transparent;}
+.btn:disabled{background:var(--sec-tint);color:var(--tx-3);cursor:not-allowed;box-shadow:none;border-color:transparent;transform:none !important;}
 .btn:focus-visible{outline:none;border-color:var(--sec);box-shadow:var(--ring);}
 .cta{background:var(--accent);color:var(--on-accent);height:var(--h-cta);padding:0 22px;font-size:15px;
   box-shadow:inset 0 0 0 2px rgba(33,19,10,.18);}
-.cta:hover:not(:disabled){background:var(--accent-hv);}
-.cta:active{background:var(--accent-ac);}
+.cta:hover:not(:disabled){background:var(--accent-hv);transform:translateY(-1px);}
+.cta:active{background:var(--accent-ac);transform:translateY(0);}
 .cta.md{height:var(--h-btn);padding:0 18px;font-size:13px;box-shadow:none;}
 .sec{background:var(--sec);color:var(--on-sec);}
-.sec:hover:not(:disabled){background:var(--sec-hv);}
+.sec:hover:not(:disabled){background:var(--sec-hv);transform:translateY(-1px);}
+.sec:active{transform:translateY(0);}
 .ghost{background:transparent;border-color:var(--border-strong);color:var(--tx-1);height:var(--h-ghost);}
-.ghost:hover:not(:disabled){background:var(--sec-tint);}
+.ghost:hover:not(:disabled){background:var(--sec-tint);transform:translateY(-1px);}
+.ghost:active{transform:translateY(0);}
 .ghost.xs{height:28px;padding:0 12px;font-size:11px;}
 .danger{background:var(--err);color:var(--on-err);}
 .btn.iconly{width:var(--h-btn);padding:0;justify-content:center;background:transparent;
@@ -192,6 +200,9 @@ button{font-family:inherit;}
 .sbnav::-webkit-scrollbar{width:5px;}
 .sbnav::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
 .app.nav-col .sbnav{width:60px;}
+.sbnav__brand{display:flex;align-items:center;justify-content:flex-start;padding:var(--sp-12) var(--sp-16);margin-bottom:var(--sp-8);flex-none;transition:padding var(--t) var(--ease), justify-content var(--t) var(--ease);}
+.sbnav__logo{height:24px;width:auto;display:block;}
+.app.nav-col .sbnav__brand{justify-content:center;padding:var(--sp-12) 0;}
 
 .sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:1px;}
 .sbnav__grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
@@ -431,8 +442,8 @@ button{font-family:inherit;}
 .file-entry:last-child{border-bottom:0;}
 .exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
   gap:10px;align-items:center;padding:4px var(--sp-16);font:600 13px/1.2 var(--sans);
-  color:var(--tx-1);transition:background var(--t-fast);cursor:default;}
-.exprow:hover{background:var(--sec-tint);}
+  color:var(--tx-1);transition:background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);cursor:default;}
+.exprow:hover{background:var(--sec-tint);transform:scale(1.005);}
 .exprow.sel{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);}
 
 /* Linha única e densa (padrão Explorer do DS) — sem caminho por linha (a pasta está no topo) */
@@ -477,13 +488,22 @@ button{font-family:inherit;}
   font:600 12px/1 var(--sans);border:1px solid transparent;white-space:nowrap;cursor:pointer;
   transition:filter var(--t-fast),transform var(--t-fast);}
 .chip:hover{filter:brightness(.97);}
-.chip .ci{font:700 12px/1 var(--mono);}
+.chip .ci{font:700 12px/1 var(--mono);transition: transform var(--t-fast) var(--ease);}
 .chip.sub{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent-ac);}
 .chip.ins{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);}
 .chip.ren{background:var(--info-bg);border-color:var(--info-bd);color:var(--info);}
 .chip.rem{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);}
 .chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
-.chip.applied{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);cursor:default;}
+.chip.applied{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);cursor:default;animation:chip-applied-pop var(--t) var(--ease) forwards;}
+.chip.applied .ci{animation:check-scale 250ms cubic-bezier(.175, .885, .32, 1.275) forwards;transform-origin:center;}
+@keyframes chip-applied-pop {
+  0% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes check-scale {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
 
 /* ITEM-01 — anatomia padronizada do chip: icone + resumo (<=20) + acoes on-hover + tooltip 500ms */
 .chip{position:relative;height:24px;padding:0 var(--sp-8);}
@@ -769,8 +789,12 @@ button{font-family:inherit;}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);
   background:var(--sec);color:var(--on-sec);font:600 13px/1 var(--sans);padding:12px 20px;
   border-radius:var(--radius-md);box-shadow:var(--shadow-2);z-index:300;display:flex;align-items:center;gap:9px;
-  opacity:0;pointer-events:none;transition:opacity var(--t),transform var(--t);}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+  opacity:0;pointer-events:none;transition:opacity var(--t) var(--ease), transform var(--t) var(--ease);}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);animation:toast-slide-in var(--t) var(--ease) forwards;}
+@keyframes toast-slide-in{
+  from{transform:translateX(-50%) translateY(20px);opacity:0;}
+  to{transform:translateX(-50%) translateY(0);opacity:1;}
+}
 .toast svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
 .toast.snack{pointer-events:auto;}
 .snack-act{background:transparent;border:0;color:var(--accent);font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;padding:4px 6px;margin-left:6px;border-radius:var(--radius-xs);}
@@ -1313,6 +1337,9 @@ button{font-family:inherit;}
 
     <!-- ===== SIDEBAR (menu do Design System) ===== -->
     <nav class="sbnav" id="sbnav" aria-label="Navegação principal">
+      <div class="sbnav__brand">
+        <img class="sbnav__logo" src="../logo/marca_velocidade.png" alt="FlowNC">
+      </div>
       <div id="navInd" aria-hidden="true"></div>
       <ul class="sbnav__list" role="list">
 
