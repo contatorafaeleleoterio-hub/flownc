@@ -12,6 +12,37 @@ O aplicativo FlowNC v4 já se encontra funcional, estabilizado e testado (4 tela
 
 Ele é instituído como um **Plano-Moldura Reativo**. O seu escopo de execução nascerá direta e exclusivamente da **Auditoria de Refino e Refatoração do Manual da Marca (PLANO-01)**. As divergências pontuais de fidelidade visual identificadas entre a interface rodando no app (`flownc/`) e as novas diretrizes do Manual da Marca serão catalogadas aqui, transformando-se em itens de trabalho acionáveis.
 
+### Diretrizes de Micro-Animações Leves (Obrigatórias):
+
+Toda melhoria visual no painel deve seguir estas regras de performance para micro-animações:
+
+| Regra | Critério |
+| :--- | :--- |
+| **Motor** | CSS puro (`transition` e `@keyframes`). **Proibido** usar bibliotecas JS de animação (GSAP, Anime.js, Framer Motion, etc.). |
+| **Propriedades animáveis** | Apenas `transform` e `opacity` (compositáveis na GPU). Proibido animar `width`, `height`, `top`, `left`, `margin`, `padding` ou `box-shadow`. |
+| **Duração** | 150–300ms para hover/foco. 200–400ms para transições de estado. Máx. 600ms para animações de entrada. |
+| **Easing** | `cubic-bezier(0.4, 0, 0.2, 1)` (Material standard) ou `ease-out`. Nunca `linear` para UI. |
+| **`prefers-reduced-motion`** | Obrigatório respeitar. Toda animação deve ser desativada via `@media (prefers-reduced-motion: reduce)`. |
+| **Frame rate** | Manter ≥ 60fps. Verificar via DevTools Performance (sem frames dropped). |
+| **`will-change`** | Aplicar apenas em elementos que realmente animam, com remoção após conclusão via `transitionend`. |
+
+#### Exemplos de Micro-Animações Aprovadas:
+```css
+/* Hover em botões e cards */
+.btn, .card { transition: transform 200ms cubic-bezier(0.4,0,0.2,1), opacity 200ms ease-out; }
+.btn:hover  { transform: translateY(-1px); }
+.card:hover { transform: scale(1.02); opacity: 0.95; }
+
+/* Entrada de toast/notificação */
+@keyframes slide-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.toast { animation: slide-in 300ms cubic-bezier(0.4,0,0.2,1) forwards; }
+
+/* Respeitar preferência do usuário */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+```
+
 ### O Fluxo Canônico de Implementação (Inviolável):
 Qualquer item de melhoria de painel aprovado para execução deverá percorrer o seguinte caminho linear e unidirecional:
 
@@ -59,23 +90,33 @@ Qualquer item de melhoria de painel aprovado para execução deverá percorrer o
 - **Critério de Conclusão Mensurável:** Escopo congelado com assinatura de aprovação do Mestre para cada item ativo.
 
 ### Sessões S3+ — Execução Atômica Item a Item (Um Item por Sessão)
-- **Objetivo:** Corrigir individualmente cada divergência aprovada, respeitando o fluxo canônico (DS ➔ Contrato 01 ➔ Bridge ➔ Core).
+- **Objetivo:** Corrigir individualmente cada divergência aprovada, respeitando o fluxo canônico (DS ➤ Contrato 01 ➤ Bridge ➤ Core). **Aplicar micro-animações leves onde aplicável** (hover em botões, transições de estado em chips, entrada de toasts).
 - **Arquivos-chave:** Definidos dinamicamente por item aprovado na S2.
 - **Ações (Para cada sessão de item):**
   1. Ajustar o HTML/CSS em `01-PAINEL-CONTRATO-VISUAL.html` (que serve a interface real do app via `web_shell.py`).
   2. Se envolver novo sinal ou evento, atualizar a ponte `FlowNCBridge` em `flownc/ui/web_bridge.py`.
   3. Executar o app e verificar a correção visual em tempo real.
-- **Critério de Conclusão Mensurável (Por Sessão):** O item visual corrigido é idêntico ao modelo do Manual da Marca. O comportamento do sistema (seleção de arquivos, conferência, publicação) permanece rápido, íntegro e reativo.
+  4. **Implementar micro-animações CSS** conforme as diretrizes da Seção 1:
+     - Hover lift (`translateY(-1px)`) em botões de ação primária.
+     - Scale sutil (`scale(1.02)`) em cards de programa ao hover.
+     - Fade-in (`opacity 0→1`) em toasts e drawers ao abrir.
+     - Transição de cor suave em chips de alteração ao mudar estado.
+  5. **Verificar `@media (prefers-reduced-motion: reduce)`** está presente e desativa todas as animações.
+  6. **Testar no DevTools Performance:** confirmar 0 frames dropped durante interações animadas.
+- **Critério de Conclusão Mensurável (Por Sessão):** O item visual corrigido é idêntico ao modelo do Manual da Marca. Micro-animações rodam a ≥ 60fps sem jank. O comportamento do sistema (seleção de arquivos, conferência, publicação) permanece rápido, íntegro e reativo.
 
 ### Sessão S-Final — Bateria de Verificação de Qualidade e Lançamento
-- **Objetivo:** Executar a suíte completa de testes de regressão, linting e checagem visual para certificar que o painel do FlowNC v4 está 100% íntegro para o build final de lançamento.
+- **Objetivo:** Executar a suíte completa de testes de regressão, linting, checagem visual e **auditoria de performance de animações** para certificar que o painel do FlowNC v4 está 100% íntegro para o build final de lançamento.
 - **Arquivos-chave:** Todo o projeto `flownc/` e `docs/_canonico/`.
 - **Ações:**
   1. Executar verificação de formatação e análise estática (ruff + mypy) em todo o código Python.
   2. Executar a suíte de testes de unidade e integração do pytest no ambiente virtual do projeto (`flownc/.venv`).
   3. Rodar o script porteiro de integridade canônica (`tools/verificar_projeto.py`).
   4. Executar o teste de regressão visual e baseline do contrato (`tools/visual_check.py`).
-- **Critério de Conclusão Mensurável:** Todos os comandos de terminal retornam exit code 0, 100% dos testes verdes e nenhuma dívida de sincronia visual ou estrutural restante no projeto.
+  5. **Auditoria de micro-animações:** Gravar sessão de interação no DevTools Performance, confirmar 0 frames dropped e ausência de reflows forçados durante hovers e transições.
+  6. **Verificar `prefers-reduced-motion`:** Com a configuração ativada no OS/DevTools, confirmar que todas as animações são suprimidas.
+  7. **Zero dependências de animação:** Confirmar que nenhuma biblioteca JS de animação (GSAP, Anime.js, etc.) foi adicionada ao projeto.
+- **Critério de Conclusão Mensurável:** Todos os comandos de terminal retornam exit code 0, 100% dos testes verdes, animações a ≥ 60fps, nenhuma dependência externa adicionada e nenhuma dívida de sincronia visual ou estrutural restante no projeto.
 - **Gate de Aprovação Final P4:** Entregar relatório final de estabilidade da interface do app e encerrar a frente de redesign do painel.
 
 ---
@@ -108,3 +149,9 @@ Ao final da execução do Plano 04, o agente deve comprovar a aprovação unâni
    python tools/visual_check.py check
    ```
    *(Confirmação de que o contrato visual e o app estão sincronizados no baseline canônico).*
+
+5. **Auditoria de Micro-Animações e Dependências:**
+   - Confirmar que **nenhuma biblioteca JS de animação** foi adicionada ao projeto (grep por `gsap`, `anime`, `framer-motion`, `lottie` nos arquivos HTML/JS).
+   - Confirmar que todas as animações usam exclusivamente `transform` e `opacity` (não animam propriedades de layout).
+   - Confirmar presença de `@media (prefers-reduced-motion: reduce)` desativando animações.
+   - DevTools Performance: 0 frames dropped durante navegação entre telas e interações com hover/foco.

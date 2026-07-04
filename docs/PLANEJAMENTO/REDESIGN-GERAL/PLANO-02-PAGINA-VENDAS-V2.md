@@ -45,7 +45,9 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   1. Estruturar o HTML5 semântico (`<header>`, `<main>`, `<section>`, `<footer>`) com skip-link oculto no topo (`<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>`).
   2. Importar variáveis globais no `:root` de `style.css` (`--vc-primary`, `--brand-blue`, `--cta-orange`, `--surface-dark`, etc.), espelhando o Manual da Marca.
   3. Implementar as classes de botões canônicos (`.btn.cta`, `.btn.ghost`) e badges vetoriais (`.badge-national` com SVG PROVA-03, eliminando emojis em texto).
-- **Critério de Conclusão Mensurável:** Página em branco ou esqueleto base renderiza com tokens aplicados, skip-link focável por teclado (Tab) e sem erros no console ou falhas de validação HTML5.
+  4. **Configurar lazy-loading nativo em todo o esqueleto:** Todas as tags `<img>` e `<iframe>` abaixo do fold devem incluir `loading="lazy"`. Apenas a imagem Hero (above-the-fold) carrega eagerly. Definir atributos `width` e `height` explícitos em cada `<img>` para evitar Layout Shift (CLS ≤ 0.1).
+  5. **Estabelecer orçamento de peso da página:** Desktop ≤ 800 KB total, Mobile ≤ 500 KB. Nenhuma dependência JS externa (jQuery, GSAP, etc.) — toda interatividade em Vanilla JS.
+- **Critério de Conclusão Mensurável:** Página em branco ou esqueleto base renderiza com tokens aplicados, skip-link focável por teclado (Tab), sem erros no console, validação HTML5 limpa e `loading="lazy"` aplicado em todos os slots de imagem abaixo do fold.
 
 ### Sessão S2 — Copy Canônica B2B (Propostas 🔶 no Contrato)
 - **Objetivo:** Atualizar e aprovar no contrato de marketing (`01-COPY-PAGINA.md`) todas as evoluções redacionais focadas no decisor industrial (Dono/Gestor), microcopy de transparência e reestruturação da argumentação de ROI antes de escrever o código das seções.
@@ -62,8 +64,8 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
 - **Ações:**
   1. Montar a barra de navegação com a logo oficial (`logo_flownc.png`), selo `v4.0 Beta` e CTA de header.
   2. Construir o bloco Hero com a headline aprovada, sub-headline de impacto industrial, botão primário com microcopy e selo de garantia de funcionamento offline.
-  3. Configurar o container de mídia do Hero (consumindo a imagem `HERO-01` ou loop em vídeo `HERO-01b` gerados no P3).
-- **Critério de Conclusão Mensurável:** Seção Hero renderiza com acabamento visual de agência premium, responsiva em monitores largos (1440px+), sem overflow horizontal e exibindo perfeitamente a copy canônica aprovada na S2.
+  3. Configurar o container de mídia do Hero (consumindo a imagem `HERO-01` ou loop em vídeo `HERO-01b` gerados no P3). **A imagem Hero é o único asset com `loading="eager"` e deve incluir `<link rel="preload">` no `<head>` para otimizar o LCP.** Formato WebP, peso ≤ 150 KB.
+- **Critério de Conclusão Mensurável:** Seção Hero renderiza com acabamento visual de agência premium, responsiva em monitores largos (1440px+), sem overflow horizontal, LCP ≤ 3 s medido no DevTools (Slow 3G) e exibindo perfeitamente a copy canônica aprovada na S2.
 
 ### Sessão S4 — Seções de Leitura (Dores, Solução, ROI e Imagens)
 - **Objetivo:** Implementar o corpo explicativo da página de vendas (Grade de Dores, Os 3 Pilares da Solução, Tabela/Cards de Economia de ROI e Bloco de Prova/Autoridade), aplicando os SVGs semânticos e slots de imagens especializadas do P3.
@@ -101,7 +103,11 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   1. Verificação semântica e de acessibilidade (a11y): checar skip-links, atributos `aria-*`, contraste de cores em todas as seções e navegação 100% por Tab.
   2. Inspeção de console: garantir zero mensagens de erro, warning ou vazamento de memória nos scripts da calculadora e interações.
   3. Auditoria de ativos: comprovar que todas as imagens servidas estão no formato WebP otimizado (com fallback adequado) e com atributos de dimensões (`width`/`height`) explícitos para evitar Layout Shift (CLS).
-- **Critério de Conclusão Mensurável:** O site em `site/v2/` atinge pontuação máxima em testes visuais locais, sem erros no console, responsivo em todas as resoluções e pronto para substituir a versão antiga.
+  4. **Auditoria de lazy-loading:** Confirmar que `loading="lazy"` está presente em toda `<img>` e `<iframe>` abaixo do fold. Verificar que nenhum asset below-the-fold bloqueia o LCP.
+  5. **Teste de orçamento de peso:** Confirmar via DevTools Network que Desktop ≤ 800 KB e Mobile ≤ 500 KB (total transferido). Nenhuma imagem individual acima de 150 KB (fundos) ou 80 KB (cards).
+  6. **Teste de carregamento:** LCP ≤ 3 s em emulação Slow 3G (Chrome DevTools Performance). CLS ≤ 0.1.
+  7. **Zero dependências externas:** Confirmar que nenhum CDN externo ou biblioteca JS/CSS de terceiros foi incluída.
+- **Critério de Conclusão Mensurável:** O site em `site/v2/` atinge LCP ≤ 3 s, CLS ≤ 0.1, peso dentro do orçamento, zero erros no console, responsivo em todas as resoluções, sem dependências externas e pronto para substituir a versão antiga.
 
 ### Sessão S8 — Gate de Publicação e Troca Atômica
 - **Objetivo:** Apresentar o site v2 concluído para revisão final do Mestre, obter a aprovação formal e executar a substituição limpa em produção.
@@ -123,3 +129,6 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
 3. **Teste de Interatividade:** Calculadora de ROI executando cálculos precisos e responsivos; `<details>` do SmartScreen abrindo e fechando com transição limpa sem alterar a largura da página.
 4. **Verificação de Consumo WebP:** Todas as tags `<img>` apontam para arquivos otimizados gerados no P3, sem imagens pesadas em PNG/JPEG ou duplicações entre seções.
 5. **Auditoria de Console Local:** Zero erros ou alertas em ferramentas de desenvolvedor durante a navegação em Desktop e Mobile.
+6. **Validação de Lazy-loading:** Toda `<img>` below-the-fold contém `loading="lazy"` e atributos `width`/`height` explícitos. Apenas o Hero usa `loading="eager"` com `<link rel="preload">`.
+7. **Orçamento de Peso Aprovado:** Peso total transferido ≤ 800 KB (Desktop) / ≤ 500 KB (Mobile). Nenhuma imagem individual excede 150 KB.
+8. **Zero Dependências Externas:** Nenhuma biblioteca JS/CSS de CDN foi incluída. Toda interatividade em Vanilla JS. Fonte Inter via Google Fonts com `font-display: swap`.

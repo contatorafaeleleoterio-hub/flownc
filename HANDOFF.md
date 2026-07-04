@@ -1,18 +1,23 @@
-# Handoff — FlowNC — 04/07/2026 (sessão 7)
+# Handoff — FlowNC — 04/07/2026 (sessão 8)
 
-Status: **Pasta de Planejamento do Redesign Geral Criada (Manual da Marca + Site v2 + Imagens + Painel).**
+Status: **Planos REDESIGN-GERAL atualizados com metas de performance + SmartScreen redesenhado + Deploy online.**
 
 Feito nesta sessão:
-- Criada a pasta **`docs/PLANEJAMENTO/REDESIGN-GERAL/`** com 5 planos de ação atômicos e prontos para execução por sessões:
-  - `00-VISAO-GERAL.md`: Ordem P1 (Manual da Marca) ➔ P3 (Imagens, em paralelo) ➔ P2 (Site v2) ➔ P4 (Painel). Governança com gate "pode seguir".
-  - `PLANO-01-MANUAL-DA-MARCA.md`: Refatorar `03-DESIGN-SYSTEM.html` com menu lateral fixo (padrão 02-DS), fundir `02-DS-PAGINA.html` e unificar ícones/lote.
-  - `PLANO-02-PAGINA-VENDAS-V2.md`: Construir site v2 em sandbox isolado (`site/v2/`), absorvendo sessões M1–M8 (a11y, SVGs, ROI/fuso parado, calculadora JS).
-  - `PLANO-03-IMAGENS.md`: Especificar brief `06-BRIEF-CRIACAO-IMAGENS.md` com prompts prontos p/ ferramenta externa do Mestre (atmosfera industrial).
-  - `PLANO-04-MELHORIAS-PAINEL.md`: Plano-moldura reativo para corrigir divergências de fidelidade visual identificadas no P1 (DS ➔ Contrato 01 ➔ Bridge ➔ Core).
-- Nota de superação ("absorvido pelo P2") adicionada no topo de `PLANO-MELHORIAS-PAGINA-VENDAS.md`. Nenhuma alteração em site/, flownc/ ou _canonico/ feita agora.
+- **Planos REDESIGN-GERAL atualizados (5 arquivos .md):**
+  - `00-VISAO-GERAL.md`: Tabela de metas de performance (LCP ≤3s, CLS ≤0.1, peso Desktop ≤800KB/Mobile ≤500KB, lazy-loading, zero deps JS, fonte Inter).
+  - `PLANO-01-MANUAL-DA-MARCA.md`: Paleta HSL (6 cores), tipografia Inter substituindo IBM Plex Sans, escala 12–48px.
+  - `PLANO-02-PAGINA-VENDAS-V2.md`: Lazy-loading nativo, `<link rel="preload">` no Hero, orçamento de peso, zero CDNs.
+  - `PLANO-03-IMAGENS.md`: 5 fichas completas (ATM-01/02/03, MKT-01/02) com Resolução, Tamanho máximo, Formato (WebP q80), Prompts detalhados.
+  - `PLANO-04-MELHORIAS-PAINEL.md`: Diretrizes de micro-animações CSS leves (transform/opacity, prefers-reduced-motion), exemplos de código.
+- **Calculadora de tráfego/investimento/retorno:** Criado doc `docs/PLANEJAMENTO/CALCULADORA-TRAFEGO-INVESTIMENTO-RETORNO.md` (objetivo futuro, pós-v4).
+- **SmartScreen redesenhado no site ao ar** (`site/index.html`, `site/style.css`, `site/js/script.js`):
+  - Timeline vertical com step-cards, numeração circular, hover effects.
+  - Formulário transforma após download: ícone ✓ verde + botão laranja "⚠️ Instruções importantes" que rola até `#instrucoes`.
+  - Simulações do SmartScreen com hover lift e pulse nos outlines.
+- **Deploy** em https://flownc-site.pages.dev.
 
-Onde parou: Pasta de planejamento entregue e aguardando aprovação p/ iniciar o P1.
-Próximo passo: Iniciar Sessão S1 do **PLANO-01** (estrutura + menu lateral fixo + capa de apresentação em `03-DESIGN-SYSTEM.html`).
-Blockers/pendências: Mestre revisar a pasta e autorizar com "pode seguir" p/ o P1.
+Onde parou: Deploy do site com SmartScreen redesenhado finalizado.
+Próximo passo: Iniciar Sessão S1 do **PLANO-01** (menu lateral fixo + capa de apresentação em `03-DESIGN-SYSTEM.html`).
+Blockers: Mestre revisar os planos REDESIGN-GERAL e autorizar com "pode seguir" p/ P1.
 
 Retomar com: "continuar"

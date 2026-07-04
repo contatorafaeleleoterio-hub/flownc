@@ -32,12 +32,70 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 - **ROI-01 / ROI-02:** Gráficos de barra CSS e ícone de spindle/fresa.
 
 ### Categoria B — Artes e Fotos de Atmosfera (Geradas pelo Mestre via IA/External Tool)
-*Estas mídias recebem fichas completas com proporção, resolução e prompt pronto para copiar e colar, seguindo as diretrizes de luz fria, contraste e overlay do Design System.*
-- **ATM-01 (Fundo Hero Industrial):** Textura escura de interior de fábrica moderna com luz de LED azul/cinza no fundo, máquinas CNC desfocadas, atmosfera limpa e de alta tecnologia.
-- **ATM-02 (Banda de Transição — Cavaco & Metal):** Macrofotografia de cavacos metálicos recém-cortados, brilho em aço inox/alumínio, feixe de luz azul/laranja sutil, transmitindo precisão milimétrica.
-- **ATM-03 (Fechamento / "Máquina Rodando"):** Spindle de centro de usinagem trabalhando em peça metálica com jato de fluído de corte (refrigeração), alta rotação, dinamismo industrial sem pessoas na cena.
-- **MKT-01 (OG Image Canônica — 1200x630px):** Capa oficial para compartilhamento de links no WhatsApp, LinkedIn e redes sociais, mesclando fundo industrial escuro com a logo do FlowNC em alta definição.
-- **MKT-02 (Criativos de Anúncio — Ângulo ★):** Set de imagens conceituais focadas no ângulo *"Máquina rodando sem parar enquanto a oficina dorme"*.
+*Estas mídias recebem fichas completas com proporção, resolução, **tamanho máximo**, **formato de saída** e prompt pronto para copiar e colar, seguindo as diretrizes de luz fria, contraste e overlay do Design System.*
+
+---
+
+#### ATM-01 — Fundo Hero Industrial
+- **Seção de Destino:** `site/v2/index.html` (Background da Seção Hero)
+- **Proporção:** 16:9
+- **Resolução:** 1920×1080 (@1x) · 2560×1440 (@2x)
+- **Tamanho máximo:** 150 KB (@1x) · 250 KB (@2x)
+- **Formato:** WebP (qualidade 80)
+- **Diretriz de Estilo (DS §06):** Luz fria (5000K–6500K), paleta dominada por cinzas-ardósia e azuis escuros, contraste elevado, preparado para receber overlay escuro (`rgba(15,23,42,0.85)`).
+- **Limitação de Uso (Honestidade):** Fundo puramente atmosférico. Proibida a exibição de painéis, telas ou textos simulados.
+- **Prompt:**
+  > `"Cinematic wide shot of a modern, ultra-clean CNC machine shop interior, high-tech industrial manufacturing facility, dark slate and deep blue ambient lighting (hsl(217,91%,60%) accent), precision metalworking machines softly blurred in the background, cool 6000K LED overhead lights casting crisp shadows, sleek brushed-metal surfaces, no humans, no text, no screens, professional architectural photography, 8K resolution, photorealistic, atmospheric depth of field, shallow focus on foreground machine bed. --ar 16:9 --style raw --v 6.0"`
+
+---
+
+#### ATM-02 — Banda de Transição (Cavaco & Metal)
+- **Seção de Destino:** `site/v2/index.html` (Divider entre seções Dores → Solução)
+- **Proporção:** 21:9 (ultrawide strip)
+- **Resolução:** 1920×480 (@1x) · 2560×640 (@2x)
+- **Tamanho máximo:** 100 KB (@1x) · 180 KB (@2x)
+- **Formato:** WebP (qualidade 80)
+- **Diretriz de Estilo:** Macro industrial, foco em textura metálica, brilho em aço inox/alumínio, sem elementos humanos.
+- **Prompt:**
+  > `"Extreme close-up macro photography of freshly machined aluminum metal shavings and spiral chips on a CNC lathe bed, sharp metallic curls catching cool blue-orange accent light (hsl(25,95%,53%) highlights), shallow depth of field, brushed steel surface texture, industrial precision atmosphere, no humans, no text, professional product photography, 8K resolution, photorealistic, clean background. --ar 21:9 --style raw --v 6.0"`
+
+---
+
+#### ATM-03 — Fechamento / "Máquina Rodando"
+- **Seção de Destino:** `site/v2/index.html` (Background do Bloco de CTA Final / Fechamento)
+- **Proporção:** 16:9
+- **Resolução:** 1920×1080 (@1x) · 2560×1440 (@2x)
+- **Tamanho máximo:** 150 KB (@1x) · 250 KB (@2x)
+- **Formato:** WebP (qualidade 80)
+- **Diretriz de Estilo:** Dinamismo industrial em alta rotação, jato de refrigerante, movimento congelado, sem pessoas.
+- **Prompt:**
+  > `"Dynamic close-up of a CNC machining center spindle at high RPM cutting into a solid steel workpiece, coolant fluid jet spraying in a precise stream, frozen motion photography, sparks and mist illuminated by cool workshop LED lights (6000K color temperature), dark industrial background hsl(222,47%,11%), no humans visible, ultra-sharp focus on cutting tool engagement point, professional industrial photography, 8K resolution, photorealistic. --ar 16:9 --style raw --v 6.0"`
+
+---
+
+#### MKT-01 — OG Image Canônica (Redes Sociais)
+- **Seção de Destino:** Meta tag `og:image` no `<head>` de `site/v2/index.html`
+- **Proporção:** ~1.91:1 (padrão Open Graph)
+- **Resolução:** 1200×630
+- **Tamanho máximo:** 80 KB
+- **Formato:** WebP (qualidade 80) com fallback JPEG para plataformas sem suporte WebP
+- **Diretriz de Estilo:** Fundo industrial escuro com logo FlowNC centralizada, tipografia Inter Bold, gradiente sutil de profundidade.
+- **Prompt:**
+  > `"Professional Open Graph social media card, dark industrial background (hsl(222,47%,11%) to hsl(217,91%,20%) gradient), centered minimalist software logo in white and blue (hsl(217,91%,60%)), clean Inter Bold typography saying 'FlowNC' beneath logo, subtle metallic texture overlay, premium tech branding feel, no humans, no screenshots, sharp vector-like quality, 1200x630 pixels exact, editorial design. --ar 1.91:1 --style raw --v 6.0"`
+
+---
+
+#### MKT-02 — Criativos de Anúncio ("Máquina Rodando Sem Parar")
+- **Seção de Destino:** Campanhas LinkedIn Ads / Google Ads (não integrado ao site)
+- **Proporção:** 1:1 (feed social) e 4:5 (stories/vertical)
+- **Resolução:** 1080×1080 (1:1) · 1080×1350 (4:5)
+- **Tamanho máximo:** 120 KB por peça
+- **Formato:** WebP (qualidade 80) para web · JPEG (qualidade 85) para upload em plataformas sem suporte WebP
+- **Diretriz de Estilo:** Angulo editorial "o turno acabou, a máquina continua", composição cinematográfica, hierarquia tipográfica clara.
+- **Prompt (1:1 Feed):**
+  > `"Cinematic aerial view of a modern CNC factory floor at night, machines running autonomously with green status lights, empty operator stations, warm-cool contrast lighting (blue LEDs hsl(217,91%,60%) + orange safety lamps hsl(25,95%,53%)), sense of automated precision and reliability, no humans, clean organized workshop, professional industrial photography, moody atmospheric, 8K resolution, photorealistic. --ar 1:1 --style raw --v 6.0"`
+- **Prompt (4:5 Vertical):**
+  > `"Vertical portrait composition of a lone CNC vertical machining center running in a dimly lit modern factory at night, green power indicators glowing, coolant system active, deep blue ambient lighting hsl(217,91%,60%), dramatic chiaroscuro shadows, sense of unattended overnight production, no humans, premium industrial photography, 8K resolution, photorealistic, cinematic mood. --ar 4:5 --style raw --v 6.0"`
 
 ---
 
@@ -46,15 +104,32 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 Cada imagem da Categoria B será apresentada no brief no seguinte formato padronizado:
 
 ```markdown
-### [ID DA FICHA: ex. ATM-01] — Fundo Hero Industrial
-- **Seção de Destino:** `site/v2/index.html` (Background da Seção Hero)
-- **Proporção e Resolução:** 16:9 (mínimo 2560x1440px)
-- **Diretriz de Estilo (DS §06):** Luz fria (5000K–6500K), paleta dominada por cinzas-ardósia e azuis escuros, contraste elevado, preparado para receber overlay escuro (`rgba(15,23,42,0.85)`).
-- **Limitação de Uso (Honestidade):** Fundo puramente atmosférico. Proibida a exibição de painéis, telas ou textos simulados.
+### [ID DA FICHA: ex. ATM-01] — Título Descritivo da Imagem
+- **Seção de Destino:** `site/v2/index.html` (Background da Seção X)
+- **Proporção:** 16:9
+- **Resolução:** 1920×1080 (@1x) · 2560×1440 (@2x)
+- **Tamanho máximo:** 150 KB (@1x) · 250 KB (@2x)
+- **Formato:** WebP (qualidade 80)
+- **Diretriz de Estilo (DS §06):** Luz fria (5000K–6500K), paleta dominada por
+  cinzas-ardósia e azuis escuros, contraste elevado, preparado para receber
+  overlay escuro (`rgba(15,23,42,0.85)`).
+- **Limitação de Uso (Honestidade):** Fundo puramente atmosférico. Proibida
+  a exibição de painéis, telas ou textos simulados.
 
 #### 📋 Prompt Pronto para Copiar (Midjourney / Flux / DALL-E 3):
-`cinematic wide shot of a modern, ultra-clean CNC machine shop interior, high-tech industrial manufacturing facility, dark slate and deep blue ambient lighting, precision metalworking machines softly blurred in the background, cool 6000K LED lights, sleek metallic surfaces, no humans, professional architectural photography, 8k resolution, photorealistic, atmospheric depth, --ar 16:9 --style raw --v 6.0`
+> `"Hero banner com fundo gradiente azul escuro hsl(222,47%,11%),
+> tipografia Inter Bold, CTA centralizada, ...descritivo completo...
+> --ar 16:9 --style raw --v 6.0"`
+
+#### ⚙️ Processamento Pós-Geração:
+1. Converter para WebP qualidade 80 via Pillow/CLI.
+2. Gerar versão @1x (1920×1080) e @2x (2560×1440).
+3. Validar peso: @1x ≤ 150 KB, @2x ≤ 250 KB.
+4. Nomear: `fundo-hero-industrial@1x.webp`, `fundo-hero-industrial@2x.webp`.
+5. Destino: `site/v2/assets/img/`.
 ```
+
+> **Regra de Performance:** Nenhuma imagem será aceita no Gate de aprovação se exceder o tamanho máximo definido na ficha. Em caso de estouro, recomprimir com qualidade 75 ou reduzir resolução em 10% até atingir o limite.
 
 ---
 
@@ -81,13 +156,22 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
 - **Gate de Aprovação:** Entregar o arquivo para o Mestre gerar as imagens em sua ferramenta preferida e aguardar o retorno ("imagens geradas / pode seguir").
 
 ### Sessão S3 — Recebimento, Processamento e Otimização WebP
-- **Objetivo:** Receber os arquivos brutos gerados pelo Mestre e as capturas de tela reais, convertendo-os para o padrão WebP de alta performance nas resoluções canônicas (@2x e @1x).
+- **Objetivo:** Receber os arquivos brutos gerados pelo Mestre e as capturas de tela reais, convertendo-os para o padrão WebP de alta performance nas resoluções canônicas (@2x e @1x), validando que **todos atendem ao orçamento de peso por ficha**.
 - **Arquivos-chave:** Pasta local temporária ou de recebimento de ativos, `site/assets/img/` (ou `site/v2/assets/img/`).
 - **Ações:**
   1. Conferir se as imagens recebidas cumprem os critérios de iluminação e honestidade (sem textos deformados ou telas falsas).
   2. Renomear os arquivos seguindo a convenção estrita: `fundo-hero-industrial@2x.webp`, `fundo-hero-industrial@1x.webp`, `og-image-flownc.webp`, etc.
-  3. Converter e comprimir via ferramentas locais/Python (PIL/Pillow ou CLI) para formato `.webp` com qualidade de compressão 80–82%, garantindo peso <150KB para fundos e <80KB para cards.
-- **Critério de Conclusão Mensurável:** Todos os pares de imagem (@2x e @1x) estão salvos no diretório de ativos do site, com pesos otimizados, qualidade visual impecável e sem artefatos de compressão agressiva.
+  3. Converter e comprimir via ferramentas locais/Python (PIL/Pillow ou CLI `cwebp`) para formato `.webp` com qualidade de compressão 80%, validando os limites:
+     | Tipo | @1x Máximo | @2x Máximo |
+     | :--- | :--- | :--- |
+     | Background (ATM-01/03) | 150 KB | 250 KB |
+     | Banda/Strip (ATM-02) | 100 KB | 180 KB |
+     | OG Image (MKT-01) | 80 KB | N/A |
+     | Criativos (MKT-02) | 120 KB | N/A |
+     | Cards e Ilustrações | 80 KB | 120 KB |
+  4. Se a imagem exceder o limite após compressão a qualidade 80, reduzir para qualidade 75 e/ou diminuir resolução em 10% iterativamente.
+  5. Gerar versão JPEG fallback (qualidade 85) apenas para `MKT-01` (OG Image), pois algumas plataformas sociais não suportam WebP.
+- **Critério de Conclusão Mensurável:** Todos os pares de imagem (@2x e @1x) estão salvos no diretório de ativos do site, com pesos dentro do orçamento definido nas fichas, qualidade visual impecável e sem artefatos de compressão agressiva.
 
 ### Sessão S4 — Integração no Site v2 e Atualização de Contratos
 - **Objetivo:** Injetar os caminhos dos novos ativos otimizados no código da Página de Vendas v2 (`site/v2/index.html` e `mobile.html`) e registrar a conclusão da produção em `03-SPEC-IMAGENS.md`.
@@ -104,6 +188,18 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
 ## 5. Plano de Verificação e Definição de Pronto (DoD)
 
 1. **Conferência de Separação de Categorias:** Garantir que nenhuma imagem gerada por IA (Categoria B) esteja sendo exibida em slots destinados a capturas funcionais do software (Categoria A).
-2. **Auditoria de Nitidez e Peso:** Inspecionar a pasta de imagens para confirmar que 100% dos arquivos web estão em formato `.webp`, com peso individual abaixo do teto estabelecido (150KB para backgrounds, 80KB para ilustrações).
+2. **Auditoria de Formato e Peso:**
+   | Verificação | Critério de Aceitação |
+   | :--- | :--- |
+   | Formato | 100% dos arquivos web em `.webp` (exceto fallback JPEG para OG Image). |
+   | Peso — Backgrounds (@1x) | ≤ 150 KB por arquivo. |
+   | Peso — Backgrounds (@2x) | ≤ 250 KB por arquivo. |
+   | Peso — Bandas/Strips (@1x) | ≤ 100 KB por arquivo. |
+   | Peso — OG Image | ≤ 80 KB (WebP) + fallback JPEG ≤ 100 KB. |
+   | Peso — Criativos de anúncio | ≤ 120 KB por peça. |
+   | Peso — Cards e ilustrações | ≤ 80 KB por arquivo. |
+   | Qualidade de compressão | WebP qualidade 80 (reduzir para 75 se necessário). |
 3. **Teste de Responsividade e Retina:** Verificar no navegador se o atributo `srcset` serve a versão `@1x` para telas normais e `@2x` para monitores high-DPI/Retina de forma automática.
 4. **Inspeção Visual de Overlay:** Confirmar que fundos industriais aplicados no Hero ou no Fechamento possuem camada de contraste escura suficiente (`rgba(15,23,42,0.85)` ou superior) para garantir leitura de texto com razão WCAG ≥4.9:1.
+5. **Validação de Prompt vs. Resultado:** Cada imagem recebida deve ser comparada visualmente com o prompt da ficha para confirmar aderência à diretriz de estilo (iluminação, ausência de pessoas, ausência de telas/textos falsos).
+6. **Consistência de Nomenclatura:** Todos os arquivos seguem o padrão `[descritivo-kebab-case]@[escala].webp` sem caracteres especiais, acentos ou espaços.

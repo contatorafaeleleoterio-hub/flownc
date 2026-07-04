@@ -292,7 +292,11 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 **Boot do EXE à prova de falhas (03/07/2026):** `main.py` testa gravação na pasta do exe logo no início (ZIP não extraído/pasta protegida → aviso "extraia o ZIP" em vez de morte silenciosa) e envolve todo o boot em try/except com MessageBox nativo (ctypes). Regra: nenhuma falha de inicialização pode ser silenciosa — o excepthook do Qt só existe tarde demais.
 
-**SmartScreen — estratégia (03/07/2026):** beta sem assinatura digital → seção de download do site tem guia visual em 3 passos (navegador "Manter" → extrair ZIP → "Mais informações"/"Executar assim mesmo" com simulações da tela azul). No lançamento pago: assinar com **Azure Trusted Signing** (~US$10/mês, exige CNPJ) — decisão registrada; EV/Store descartados por ora.
+**SmartScreen — estratégia (03–04/07/2026):** beta sem assinatura digital → seção de download do site tem guia visual redesenhado em 3 passos: timeline vertical com step-cards numerados, hover interativo e simulações visuais da tela azul do Windows. Após clicar em "Baixar", formulário transforma: campos somem, ícone ✓ verde aparece + botão laranja em destaque "⚠️ Instruções importantes para a instalação" que rola suavemente até a seção `#instrucoes`. No lançamento pago: assinar com **Azure Trusted Signing** (~US$10/mês, exige CNPJ) — decisão registrada; EV/Store descartados por ora.
+
+**Planos REDESIGN-GERAL atualizados (04/07/2026):** 5 planos em `docs/PLANEJAMENTO/REDESIGN-GERAL/` agora incluem: metas quantitativas de performance (LCP ≤ 3s, CLS ≤ 0.1, peso Desktop ≤ 800KB), paleta HSL com 6 cores, tipografia Inter (substitui IBM Plex Sans — marcada 🔶 p/ aprovação), lazy-loading obrigatório, prompts detalhados de geração de imagem com resolução/tamanho máximo/formato (WebP q80), e diretrizes de micro-animações CSS leves (só transform/opacity, prefers-reduced-motion, ≥ 60fps, zero libs JS).
+
+**Calculadora de tráfego/investimento/retorno (04/07/2026):** protótipo HTML funcional (funil de aquisição: visitantes→leads→clientes, ROI, CAC, LTV) registrado como objetivo futuro pós-v4 em `docs/PLANEJAMENTO/CALCULADORA-TRAFEGO-INVESTIMENTO-RETORNO.md`. Tokens visuais compatíveis com o DS; zero dependências; integração futura como tela/gaveta do painel via QWebEngineView.
 
 ---
 

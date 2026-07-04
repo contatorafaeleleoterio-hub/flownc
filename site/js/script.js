@@ -64,11 +64,41 @@ document.addEventListener('DOMContentLoaded', () => {
         })
       }).catch(() => {}); // falha silenciosa — download continua
 
-      // Sucesso no client side (disparo do download pela CDN segura)
+      // ── Transformação visual do formulário ──
+      // Esconde os campos do formulário
+      var formGroups = betaForm.querySelectorAll('.form-group');
+      formGroups.forEach(function(g) { g.style.display = 'none'; });
+      var submitBtn = betaForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.style.display = 'none';
+      var microText = betaForm.querySelector('.micro-text');
+      if (microText) microText.style.display = 'none';
+
+      // Mostra o feedback de sucesso transformado
       if (feedbackEl) {
-        feedbackEl.className = 'form-feedback success';
-        feedbackEl.innerHTML = `Pronto! O download vai começar em instantes.<br>
-          Se não começar, <a href="${DOWNLOAD_URL}" style="color: #60A5FA; text-decoration: underline;">clique aqui para baixar manualmente</a>.`;
+        feedbackEl.className = 'form-feedback success-transformed';
+        feedbackEl.innerHTML =
+          '<div class="download-success">' +
+            '<div class="download-success__icon">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+            '</div>' +
+            '<h4 class="download-success__title">Download iniciado!</h4>' +
+            '<p class="download-success__text">O arquivo <strong>FlowNC-Beta-4.0.1.zip</strong> está sendo baixado.<br>' +
+              'Se não começar, <a href="' + DOWNLOAD_URL + '" style="color: #60A5FA; text-decoration: underline;">clique aqui para baixar manualmente</a>.</p>' +
+            '<a href="#instrucoes" class="btn-instrucoes" onclick="document.getElementById(\'instrucoes\').scrollIntoView({behavior:\'smooth\',block:\'start\'});return false;">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+              '⚠️ Instruções importantes para a instalação' +
+            '</a>' +
+            '<p class="download-success__hint">Primeira vez? O Windows pode mostrar avisos — veja como liberar em 3 passos rápidos.</p>' +
+          '</div>';
+      }
+
+      // Destaca visualmente a seção de instruções
+      var instrBox = document.getElementById('instrucoes');
+      if (instrBox) {
+        instrBox.classList.add('smartscreen-box--pulse');
+        setTimeout(function() {
+          instrBox.classList.remove('smartscreen-box--pulse');
+        }, 4000);
       }
 
       // Dispara o download em 1.5s

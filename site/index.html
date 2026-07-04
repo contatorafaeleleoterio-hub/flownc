@@ -452,46 +452,78 @@ N100 M30
       </div>
 
       <!-- SmartScreen Guide -->
-      <div class="smartscreen-box max-w-800" style="max-width: 800px; margin: 0 auto;">
-        <h4>Primeira vez abrindo? O Windows pode mostrar avisos — é normal. Siga os 3 passos.</h4>
-        <p style="color: var(--tx-2-dark); font-size: var(--f-sm);">O FlowNC Beta ainda não tem assinatura digital (ela entra no lançamento oficial). Por isso o navegador e o Windows podem desconfiar de um programa que ainda não conhecem. Nada foi bloqueado de verdade — é só confirmar que você quer prosseguir:</p>
-        <ul class="steps-list">
-          <li class="step-item">
-            <span class="step-num">PASSO 1 — no navegador</span>
-            <p style="font-size: var(--f-sm); color: var(--tx-1-dark);">Se o Chrome/Edge segurar o download com "arquivo não é baixado com frequência":<br>→ clique nos <strong>três pontinhos (⋯)</strong> ao lado do download e em <strong>"Manter"</strong> (ou "Manter assim mesmo").</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num">PASSO 2 — extraia o ZIP (não pule!)</span>
-            <p style="font-size: var(--f-sm); color: var(--tx-1-dark);">Clique com o botão direito no ZIP baixado → <strong>"Extrair Tudo…"</strong> → escolha uma pasta (ex.: Área de Trabalho).<br><strong>Não</strong> execute o FlowNC.exe de dentro do ZIP — assim ele não consegue salvar seus dados e não abre.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num">PASSO 3 — no aviso azul do Windows</span>
-            <p style="font-size: var(--f-sm); color: var(--tx-1-dark);">Ao abrir o <strong>FlowNC.exe</strong>, pode aparecer a tela azul "O Windows protegeu o computador":<br>→ clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>. Só na primeira vez.</p>
-            <div aria-hidden="true" style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
-              <!-- Simulação 1: tela do SmartScreen com "Mais informações" -->
-              <div style="flex: 1 1 240px; max-width: 320px; background: #0B5394; border-radius: 6px; padding: 18px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.35);">
-                <div style="font: 700 14px/1.3 var(--sans, sans-serif); color: #fff;">O Windows protegeu o computador</div>
-                <div style="font: 400 11px/1.5 var(--sans, sans-serif); color: rgba(255,255,255,.85); margin-top: 8px;">O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido…</div>
-                <div style="display: inline-block; margin-top: 10px; font: 600 11.5px/1 var(--sans, sans-serif); color: #fff; text-decoration: underline; outline: 2px solid #E85D04; outline-offset: 4px; border-radius: 2px;">Mais informações</div>
-                <div style="margin-top: 16px; text-align: right;">
-                  <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px;">Não executar</span>
+      <div id="instrucoes" class="smartscreen-box" style="max-width: 860px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 28px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(232,93,4,0.12); color: #E85D04; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(232,93,4,0.25);">🛡️ Guia de primeiro uso</span>
+          <h4 style="font-size: var(--f-h3); margin: 16px 0 8px; color: #fff;">Primeira vez? O Windows pode mostrar avisos.<br>É normal — siga os 3 passos abaixo.</h4>
+          <p style="color: var(--tx-2-dark); font-size: var(--f-sm); max-width: 60ch; margin: 0 auto;">O FlowNC Beta ainda não tem assinatura digital (entra no lançamento oficial). O navegador e o Windows podem desconfiar — mas nada foi bloqueado de verdade.</p>
+        </div>
+
+        <div class="steps-timeline">
+          <!-- PASSO 1 -->
+          <div class="step-card" tabindex="0">
+            <div class="step-card__number">1</div>
+            <div class="step-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="step-card__body">
+              <h5 class="step-card__title">No navegador</h5>
+              <p>Se o Chrome/Edge segurar o download com <em>"arquivo não é baixado com frequência"</em>:</p>
+              <p>→ clique nos <strong>três pontinhos (⋯)</strong> ao lado do download e em <strong>"Manter"</strong> (ou "Manter assim mesmo").</p>
+            </div>
+          </div>
+
+          <!-- PASSO 2 -->
+          <div class="step-card" tabindex="0">
+            <div class="step-card__number">2</div>
+            <div class="step-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="step-card__body">
+              <h5 class="step-card__title">Extraia o ZIP <span style="color: #E85D04;">(não pule!)</span></h5>
+              <p>Botão direito no ZIP baixado → <strong>"Extrair Tudo…"</strong> → escolha uma pasta (ex.: Área de Trabalho).</p>
+              <p style="margin-top: 6px;"><strong style="color: #F87171;">Não</strong> execute o FlowNC.exe de dentro do ZIP — assim ele não salva seus dados e não abre.</p>
+            </div>
+          </div>
+
+          <!-- PASSO 3 -->
+          <div class="step-card step-card--highlight" tabindex="0">
+            <div class="step-card__number">3</div>
+            <div class="step-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div class="step-card__body">
+              <h5 class="step-card__title">No aviso azul do Windows</h5>
+              <p>Ao abrir o <strong>FlowNC.exe</strong>, pode aparecer a tela <em>"O Windows protegeu o computador"</em>:</p>
+              <p>→ clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>. Só na primeira vez.</p>
+              <div aria-hidden="true" style="margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap;">
+                <!-- Simulação 1: SmartScreen com "Mais informações" -->
+                <div style="flex: 1 1 240px; max-width: 320px; background: #0B5394; border-radius: 8px; padding: 18px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: transform 200ms ease, box-shadow 200ms ease;" onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 32px rgba(0,0,0,.55)';" onmouseleave="this.style.transform='';this.style.boxShadow='';">
+                  <div style="font: 700 14px/1.3 var(--sans, sans-serif); color: #fff;">O Windows protegeu o computador</div>
+                  <div style="font: 400 11px/1.5 var(--sans, sans-serif); color: rgba(255,255,255,.85); margin-top: 8px;">O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido…</div>
+                  <div style="display: inline-block; margin-top: 10px; font: 600 11.5px/1 var(--sans, sans-serif); color: #fff; text-decoration: underline; outline: 2px solid #E85D04; outline-offset: 4px; border-radius: 2px; animation: pulse-outline 2s infinite;">Mais informações</div>
+                  <div style="margin-top: 16px; text-align: right;">
+                    <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px;">Não executar</span>
+                  </div>
+                  <div style="margin-top: 10px; font: 700 10px/1 var(--sans, sans-serif); color: #E85D04;">1º clique aqui ↑ (texto sublinhado)</div>
                 </div>
-                <div style="margin-top: 10px; font: 700 10px/1 var(--sans, sans-serif); color: #E85D04;">1º clique aqui ↑ (texto sublinhado)</div>
-              </div>
-              <!-- Simulação 2: botão "Executar assim mesmo" liberado -->
-              <div style="flex: 1 1 240px; max-width: 320px; background: #0B5394; border-radius: 6px; padding: 18px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.35);">
-                <div style="font: 700 14px/1.3 var(--sans, sans-serif); color: #fff;">O Windows protegeu o computador</div>
-                <div style="font: 400 11px/1.5 var(--sans, sans-serif); color: rgba(255,255,255,.85); margin-top: 8px;">Aplicativo: FlowNC.exe<br>Fornecedor: Fornecedor desconhecido</div>
-                <div style="margin-top: 16px; text-align: right;">
-                  <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px; outline: 2px solid #E85D04; outline-offset: 3px;">Executar assim mesmo</span>
-                  <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px; margin-left: 8px;">Não executar</span>
+                <!-- Simulação 2: botão "Executar assim mesmo" -->
+                <div style="flex: 1 1 240px; max-width: 320px; background: #0B5394; border-radius: 8px; padding: 18px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: transform 200ms ease, box-shadow 200ms ease;" onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 32px rgba(0,0,0,.55)';" onmouseleave="this.style.transform='';this.style.boxShadow='';">
+                  <div style="font: 700 14px/1.3 var(--sans, sans-serif); color: #fff;">O Windows protegeu o computador</div>
+                  <div style="font: 400 11px/1.5 var(--sans, sans-serif); color: rgba(255,255,255,.85); margin-top: 8px;">Aplicativo: FlowNC.exe<br>Fornecedor: Fornecedor desconhecido</div>
+                  <div style="margin-top: 16px; text-align: right;">
+                    <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px; outline: 2px solid #E85D04; outline-offset: 3px; animation: pulse-outline 2s infinite;">Executar assim mesmo</span>
+                    <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px; margin-left: 8px;">Não executar</span>
+                  </div>
+                  <div style="margin-top: 10px; font: 700 10px/1 var(--sans, sans-serif); color: #E85D04; text-align: right;">2º clique aqui ↑ e pronto ✓</div>
                 </div>
-                <div style="margin-top: 10px; font: 700 10px/1 var(--sans, sans-serif); color: #E85D04; text-align: right;">2º clique aqui ↑ e pronto</div>
               </div>
             </div>
-          </li>
-        </ul>
-        <div style="margin-top: 24px; padding: 16px; background: rgba(96, 165, 250, 0.1); border-radius: var(--radius-sm); font-family: var(--mono); font-size: var(--f-xs); color: #60A5FA;">
+          </div>
+        </div>
+
+        <div style="margin-top: 28px; padding: 16px 20px; background: rgba(96, 165, 250, 0.08); border: 1px solid rgba(96, 165, 250, 0.15); border-radius: var(--radius-md); font-family: var(--mono); font-size: var(--f-xs); color: #60A5FA; display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.5" width="20" height="20" style="flex-shrink: 0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           O FlowNC não acessa a internet, não coleta dados e não altera nada fora da pasta que você escolher. Seu PC, suas regras.
         </div>
       </div>

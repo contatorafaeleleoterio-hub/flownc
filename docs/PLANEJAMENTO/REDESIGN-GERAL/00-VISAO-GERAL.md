@@ -9,11 +9,27 @@
 
 Esta frente de trabalho orquestra a evolução integrada da identidade visual e do ecossistema de produtos do FlowNC para o lançamento comercial da versão v4.0. Em vez de tratar o site, o aplicativo e os manuais como frentes isoladas, consolida-se uma **Fonte de Verdade Visual Única**: o **Manual da Marca FlowNC** (evolução de `03-DESIGN-SYSTEM.html`).
 
+### Metas de Performance (Obrigatórias em Todas as Frentes):
+
+| Métrica | Alvo | Observação |
+| :--- | :--- | :--- |
+| **Largest Contentful Paint (LCP)** | ≤ 3 s | Medido em conexão 3G simulada (Slow 3G no DevTools). |
+| **Cumulative Layout Shift (CLS)** | ≤ 0.1 | Atributos `width`/`height` em toda `<img>`. |
+| **Peso total da página (Desktop)** | ≤ 800 KB | Inclui HTML + CSS + JS + fontes + imagens above-the-fold. |
+| **Peso total da página (Mobile)** | ≤ 500 KB | Imagens menores servidas via `srcset`. |
+| **Peso máximo por imagem de fundo** | ≤ 150 KB | Formato WebP, qualidade 80. |
+| **Peso máximo por imagem de card** | ≤ 80 KB | Formato WebP, qualidade 80. |
+| **Dependências JS externas** | 0 | Nenhuma biblioteca de terceiros (ex.: jQuery, GSAP). Calculadora de ROI em Vanilla JS. |
+| **Fontes web externas** | 1 família (Inter) | Carregamento via `font-display: swap`, subset `latin-ext`. |
+| **Lazy-loading** | Obrigatório | `loading="lazy"` em toda `<img>` e `<iframe>` abaixo do fold. |
+
+> **Regra:** Toda imagem e ativo gerado pela frente P3 ou consumido pelo P2/P4 deve cumprir estes limites. Divergências bloqueiam o Gate de aprovação da sessão correspondente.
+
 ### Objetivos Principais:
 1. **Evoluir o Design System (`03-DESIGN-SYSTEM.html`) em Manual da Marca Completo:** Integrar capa institucional de apresentação da marca, navegação por menu lateral fixo (padrão `02-DS-PAGINA.html`), unificar tokens de temas (Claro/Escuro/Vendas/App), eliminar redundâncias históricas e projetar peças futuras (e-mail, social, anúncios).
 2. **Construir a Página de Vendas v2 (`site/v2/`):** Desenvolver a nova versão do site (desktop e mobile) em ambiente isolado, absorvendo integralmente o plano de melhorias existente (acessibilidade, copy B2B com foco em hora-máquina parada, calculadora interativa de ROI, SVGs semânticos e remoção de barreiras no SmartScreen). A substituição em produção ocorre somente após aprovação e teste no gate final.
-3. **Gerar e Integrar Ativos Visuais e Imagens:** Elaborar um brief acionável (`06-BRIEF-CRIACAO-IMAGENS.md`) com prompts prontos para geração em ferramenta externa (fotos industriais, luz fria, usinagem em operação), separando capturas reais do app de artes conceituais, mantendo honestidade absoluta (zero mockups falsos de produto).
-4. **Sincronizar e Refinar o Painel (`flownc/`):** Corrigir dívidas de sincronia visual entre o aplicativo Qt/WebEngine e o contrato visual (`01-PAINEL-CONTRATO-VISUAL.html`), nascidas da refatoração e auditoria do Manual da Marca.
+3. **Gerar e Integrar Ativos Visuais e Imagens:** Elaborar um brief acionável (`06-BRIEF-CRIACAO-IMAGENS.md`) com prompts prontos para geração em ferramenta externa (fotos industriais, luz fria, usinagem em operação), separando capturas reais do app de artes conceituais, mantendo honestidade absoluta (zero mockups falsos de produto). **Todas as imagens devem atender ao orçamento de peso e formato definido nas metas de performance.**
+4. **Sincronizar e Refinar o Painel (`flownc/`):** Corrigir dívidas de sincronia visual entre o aplicativo Qt/WebEngine e o contrato visual (`01-PAINEL-CONTRATO-VISUAL.html`), nascidas da refatoração e auditoria do Manual da Marca. **Micro-animações devem ser leves (CSS puro, ≤ 60fps, sem bibliotecas externas).**
 
 ---
 

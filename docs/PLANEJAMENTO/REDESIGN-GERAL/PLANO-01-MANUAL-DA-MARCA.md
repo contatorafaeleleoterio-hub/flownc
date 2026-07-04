@@ -31,7 +31,20 @@ A navegação por 4 botões no cabeçalho será substituída por um **Menu Later
 
 [01–03] FUNDAMENTOS VISUAIS
      ├── 01. Cores e Temas (Toggle dinâmico Claro ↔ Escuro ↔ Vendas VC)
-     ├── 02. Tipografia (IBM Plex Sans & Mono, escalas e hierarquia)
+     │        Paleta definida em HSL para composição algorítmica:
+     │        • Brand Blue:   hsl(217, 91%, 60%)  — #3B82F6
+     │        • CTA Orange:   hsl(25, 95%, 53%)   — #F97316
+     │        • Surface Dark: hsl(222, 47%, 11%)   — #0F172A
+     │        • Surface Light: hsl(210, 40%, 98%)  — #F8FAFC
+     │        • Accent Teal:  hsl(172, 66%, 50%)   — #2DD4BF
+     │        • Danger Red:   hsl(0, 84%, 60%)     — #EF4444
+     │        Regra: novos tokens derivados por rotação de hue ou ajuste de lightness.
+     ├── 02. Tipografia (Inter — substitui IBM Plex Sans em todas as frentes)
+     │        • Família primária: Inter (Google Fonts, subset latin-ext)
+     │        • Família mono: JetBrains Mono (editor de G-code)
+     │        • Carregamento: font-display: swap, preload dos pesos 400/500/700
+     │        • Escala: 12 · 14 · 16 (base) · 20 · 24 · 32 · 40 · 48 px
+     │        • Line-height: 1.5 (corpo) · 1.2 (títulos) · 1.0 (badges)
      └── 03. Espaçamento, Raios, Sombras e Micro-movimento
 
 [04+] COMPONENTES DO APLICATIVO (UI Desktop / WebEngine)
@@ -95,11 +108,12 @@ O refatoramento executará a limpeza sistemática dos seguintes itens mapeados e
 - **Objetivo:** Organizar a seção `[01–03] Fundamentos Visuais`, implementando um seletor dinâmico de tema (Toggle na barra superior da área de conteúdo) que alterna as variáveis CSS globais em tempo real para auditoria visual.
 - **Arquivos-chave:** `03-DESIGN-SYSTEM.html` (bloco de tokens `:root`, linhas 40–180).
 - **Ações:**
-  1. Consolidar as tabelas de cores em cards visuais interativos (exibindo swatch, HEX, RGB e razão de contraste WCAG).
+  1. Consolidar as tabelas de cores em cards visuais interativos (exibindo swatch, **HSL**, HEX, RGB e razão de contraste WCAG). Todas as cores devem ser documentadas primariamente em HSL para facilitar derivação algorítmica de variantes.
   2. Criar o botão de Toggle de Temas no cabeçalho do conteúdo (`[ ☀️ App Claro ] [ 🌙 App Escuro ] [ 🎨 Site VC ]`), injetando a classe no `<body>` (`.theme-dark`, `.theme-light`, `.theme-vc`).
   3. Auditar e marcar com 🔶 qualquer alias de espaçamento (`--sp-X`) candidato a remoção.
-  4. Documentar tipografia (IBM Plex Sans/Mono) e escalas de respiro/sombra.
-- **Critério de Conclusão Mensurável:** Alternância entre os 3 temas muda instantaneamente as cores de fundo, borda e texto de todas as tabelas e exemplos demonstrativos na tela sem reload. Contraste WCAG ≥4.9:1 preservado e exibido nos cards.
+  4. **Migrar a tipografia para Inter (Google Fonts).** Documentar a escala tipográfica completa (12–48px), pesos (400/500/700), `font-display: swap` e subset `latin-ext`. Manter JetBrains Mono apenas para o editor de G-code (CodeMirror 6). Registrar a decisão de substituição de IBM Plex Sans → Inter como item 🔶 para aprovação do Mestre.
+  5. Documentar escalas de espaçamento (4px grid) e sombras com valores concretos.
+- **Critério de Conclusão Mensurável:** Alternância entre os 3 temas muda instantaneamente as cores de fundo, borda e texto de todas as tabelas e exemplos demonstrativos na tela sem reload. Contraste WCAG ≥4.9:1 preservado e exibido nos cards. Tipografia Inter renderizada corretamente em todos os temas.
 
 ### Sessão S3 — Componentes do App e Dedup de Ícones/Lote
 - **Objetivo:** Reorganizar a documentação de componentes de UI do aplicativo desktop (`[04+]`), eliminando as duplicações de ícones e integrando os blocos históricos dispersos de edições em lote e UX.
