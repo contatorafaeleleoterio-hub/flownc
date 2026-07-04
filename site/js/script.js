@@ -50,6 +50,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      // Grava o lead (dispara e esquece — o download não depende disso)
+      const nameInput = document.getElementById('betaName');
+      const hp = document.getElementById('betaSiteUrl');
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: emailVal,
+          nome: nameInput ? nameInput.value.trim() : '',
+          origem: 'desktop',
+          site_url: hp ? hp.value : ''
+        })
+      }).catch(() => {}); // falha silenciosa — download continua
+
       // Sucesso no client side (disparo do download pela CDN segura)
       if (feedbackEl) {
         feedbackEl.className = 'form-feedback success';

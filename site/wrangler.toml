@@ -1,0 +1,20 @@
+# Configuração do Cloudflare Pages + Functions do site do FlowNC.
+# Usado por `wrangler pages dev site` (teste local) e pelo deploy.
+name = "flownc-site"
+pages_build_output_dir = "."
+compatibility_date = "2026-07-03"
+
+# Banco de leads (D1). O database_id sai do painel Cloudflare ao criar o banco:
+#   wrangler d1 create flownc_leads
+# Cole o id gerado abaixo. O binding DB é o que a função lead.js usa (env.DB).
+[[d1_databases]]
+binding = "DB"
+database_name = "flownc_leads"
+database_id = "SUBSTITUIR_PELO_ID_DO_PAINEL"
+
+# Aviso por e-mail (Passo 4, opcional) — Resend.
+# Definir como secret, NÃO commitar a chave:
+#   wrangler pages secret put RESEND_API_KEY
+# Se RESEND_API_KEY não existir, a função só grava no D1 e não tenta enviar.
+[vars]
+LEAD_NOTIFY_TO = "contato.flownc@gmail.com"
