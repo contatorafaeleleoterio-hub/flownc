@@ -96,14 +96,9 @@ P1 e P3 são independentes entre si e do trilho APP — podem rodar em qualquer 
 ### Sessão P6 — Backend de captura de e-mail (depende de P5) — REFINADO 2026-07-03
 - **Retomar com:** "continuar — sessão P6 (backend de leads)".
 - **Estado real hoje (não rediscutir):** a página existe em `site/` (desktop `index.html` + mobile `mobile.html`, com redirecionamento automático). O download **já é o GitHub Releases** (`FlowNC-Beta-4.0.1.zip`, 211MB) — R2/upload de ZIP **saiu do escopo**. Os DOIS formulários são mock: validam o e-mail e mostram o link direto, **sem gravar nada**. Não há envio de e-mail transacional — o link aparece na tela (decisão: manter assim na v1; envio real de e-mail = v2 opcional, se necessário via MailChannels/Resend grátis).
-- **Pré-requisito P6.0 — amarrar o deploy:** confirmar/conectar o repo ao **Cloudflare Pages** (build = pasta `site/`, sem framework). Functions + D1 só funcionam com a página servida pelo Pages. Criar `wrangler.toml` versionado (nome do projeto, binding `DB` do D1) para o deploy ser reprodutível e o `wrangler pages dev` funcionar local.
-- **Fazer:**
-  1. **D1:** banco `flownc-leads` com o schema do `PLANO-PAINEL-ADMIN.md` §3, com 2 ajustes já decididos: campo `versao` fica (valor fixo `C` — página única no beta) e entra o campo **`origem` (`desktop`|`mobile`)** em `leads` e `eventos`, pois há duas páginas. Migration SQL versionada em `site/functions/schema.sql`.
-  2. **`POST /api/lead`** (Pages Function): valida e-mail no servidor (regex + tamanho), normaliza (trim+minúsculo), **upsert** (duplicado não conta 2×), grava `origem`, devolve `{ok, download_url}` com a URL do GitHub Releases. Anti-spam mínimo: campo honeypot oculto + rejeitar POST sem `Origin` próprio. Erros devolvem JSON com mensagem amigável (o front mostra no `form-feedback`).
-  3. **`POST /api/evento`**: grava `visita` (beacon no load, sem cookie — LGPD ok), `download` (no clique confirmado) e `demo` (quando existir), sempre com `origem`.
-  4. **Front:** trocar o mock dos DOIS formulários — `betaForm` em `site/js/script.js` (desktop) e `mobileEmailForm` em `site/mobile.html` — para `fetch('/api/lead')`; só mostrar/disparar o download com `ok=true`. **Fallback obrigatório:** se a API falhar (rede/D1 fora), liberar o link direto mesmo assim — captura de lead nunca pode bloquear o download no beta.
-  5. **Não fazer:** autenticação, painel (fica no `PLANO-PAINEL-ADMIN.md` v2), envio de e-mail, rate-limit sofisticado.
-- **Pronto quando:** `wrangler pages dev site` local: preencher (desktop E mobile) → linha no D1 → link liberado; e-mail inválido e API derrubada tratados; visita/download aparecendo em `eventos`.
+- **Fazer:** executar o **`PLANO-CAPTURA-EMAIL.md`** (fonte única do detalhe desta sessão: D1 + `/api/lead` + ligar os dois formulários + honeypot + fallback de download + teste local com `wrangler pages dev`). Extra desta sessão, fora daquele plano: **`POST /api/evento`** gravando `visita` (beacon no load, sem cookie) e `download` (clique confirmado), sempre com `origem` — schema do `PLANO-PAINEL-ADMIN.md` §3.
+- **Não fazer:** autenticação, painel visual (v2 do `PLANO-PAINEL-ADMIN.md`), rate-limit sofisticado.
+- **Pronto quando:** critérios do Passo 6 do `PLANO-CAPTURA-EMAIL.md` + eventos de visita/download aparecendo no D1.
 
 ### Sessão P7 — Deploy + teste final (depende de A2+P6)
 - **Retomar com:** "continuar — sessão P7 (deploy da página)".

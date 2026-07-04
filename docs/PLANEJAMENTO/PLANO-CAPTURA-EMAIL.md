@@ -49,22 +49,25 @@ Formulário (index.html / mobile.html)
   CREATE TABLE IF NOT EXISTS leads (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT NOT NULL UNIQUE,
-    versao TEXT,           -- A/B/C (origem do teste, se houver)
-    origem TEXT,           -- 'desktop' | 'mobile'
-    criado_em TEXT NOT NULL,
+    nome TEXT,              -- opcional (espelho do schema do painel §3)
+    versao TEXT DEFAULT 'C',-- página única no beta = 'C' fixo (teste A/B só pós-tráfego)
+    origem TEXT,            -- 'desktop' | 'mobile'
+    criado_em TEXT NOT NULL DEFAULT (datetime('now')),
     status TEXT DEFAULT 'novo'
   );
   ```
-- No projeto Cloudflare Pages, vincular o D1 com o binding `DB` (Settings → Functions → D1 bindings).
+- Guardar esse SQL versionado em `site/functions/schema.sql` (migration reprodutível, não só clicada no painel).
+- No projeto Cloudflare Pages, vincular o D1 com o binding `DB` (Settings → Functions → D1 bindings). Criar também um `wrangler.toml` versionado (nome do projeto + binding) — é o que faz `wrangler pages dev` funcionar localmente no Passo 6.
 
 ### Passo 2 — Pages Function `POST /api/lead`
 - Criar `site/functions/api/lead.js` (estrutura de Pages Functions: a pasta `functions/` vira rota automática).
 - Lógica:
-  1. Aceitar só `POST` com JSON `{ email, versao?, origem? }`.
-  2. Validar/normalizar o e-mail (minúsculo, `trim`, regex simples).
-  3. `INSERT ... ON CONFLICT(email) DO NOTHING` (upsert — duplicado não conta duas vezes, regra do §4.2 do plano do painel).
-  4. Responder `200 {ok:true}` sempre que válido; `400` se e-mail inválido.
-  5. Nunca devolver erro que trave o front — o front baixa mesmo se der 500.
+  1. Aceitar só `POST` com JSON `{ email, nome?, versao?, origem?, site_url? }`.
+  2. Validar/normalizar o e-mail no servidor (minúsculo, `trim`, regex simples, tamanho máx. 254) — nunca confiar só na validação do navegador.
+  3. Anti-spam mínimo: campo **honeypot** (`site_url`, input oculto que humano não preenche — se vier preenchido, responder `200 {ok:true}` e descartar em silêncio) — barato e suficiente para beta.
+  4. `INSERT ... ON CONFLICT(email) DO NOTHING` (upsert — duplicado não conta duas vezes, regra do §4.2 do plano do painel).
+  5. Responder `200 {ok:true}` sempre que válido; `400` se e-mail inválido.
+  6. Nunca devolver erro que trave o front — o front baixa mesmo se der 500.
 - CORS: como a função e a página vivem no mesmo domínio Cloudflare Pages, não precisa CORS. Se hospedar em domínio diferente, adicionar cabeçalhos.
 
 ### Passo 3 — Ligar os formulários ao endpoint
@@ -82,17 +85,20 @@ Formulário (index.html / mobile.html)
 
 ### Passo 4 — (Opcional recomendado) aviso no Gmail do Mestre
 - Dentro da `lead.js`, após gravar, disparar um e-mail para `contato.flownc@gmail.com` com o lead novo.
-- Cloudflare Functions não manda e-mail sozinho; usar um serviço gratuito de envio via API (ex.: Resend/MailChannels) com uma chave guardada como variável de ambiente (secret) no Pages. Detalhe de qual serviço = decisão técnica na hora de implementar.
+- Cloudflare Functions não manda e-mail sozinho; usar o **Resend** (plano gratuito: 100 e-mails/dia, sobra para leads de beta) com a chave de API guardada como variável de ambiente (secret) no Pages. *Correção:* o MailChannels, citado em rascunhos antigos, **encerrou a integração gratuita com o Cloudflare em 2024** — não usar.
+- O envio é "dispara e esquece" dentro da função: se o Resend falhar, o lead já está salvo no D1 — nunca devolver erro por causa do aviso.
 - Se o Mestre preferir simplicidade agora, **pular o Passo 4** e conferir os leads pelo export CSV/painel — a coleta no D1 já resolve o essencial.
 
 ### Passo 5 — Alinhar a página de privacidade
 - Confirmar que o texto do item 5 de `site/privacidade.html` bate com o que foi implementado (D1, acesso só do Mestre). Ajustar a redação se o Passo 4 (envio ao Gmail) entrar, para citar o uso do e-mail.
 
 ### Passo 6 — Teste ponta a ponta
-1. Publicar no Cloudflare Pages (com o binding D1 ativo).
-2. Enviar um e-mail de teste pelo desktop e outro pelo mobile.
-3. Conferir no D1 (console do Cloudflare) que os dois registros entraram, com `origem` certa e sem duplicar ao reenviar o mesmo e-mail.
-4. Confirmar que, com o backend fora do ar (simular erro), o **download ainda acontece**.
+1. **Local primeiro:** `wrangler pages dev site` (com D1 local) — testar os dois formulários, e-mail inválido, duplicado e honeypot antes de publicar.
+2. Publicar no Cloudflare Pages (com o binding D1 ativo).
+3. Enviar um e-mail de teste pelo desktop e outro pelo mobile (celular real).
+4. Conferir no D1 (console do Cloudflare) que os dois registros entraram, com `origem` certa e sem duplicar ao reenviar o mesmo e-mail.
+5. Confirmar que, com o backend fora do ar (simular erro), o **download ainda acontece**.
+6. Se o Passo 4 entrou: conferir o aviso chegando no Gmail.
 
 ## 5. Fora de escopo deste plano
 - Painel administrativo visual (leads, gráficos) → `PLANO-PAINEL-ADMIN.md` (v2 em diante).
