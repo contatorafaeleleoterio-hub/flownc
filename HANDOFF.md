@@ -9,6 +9,7 @@ Feito nesta sessão:
 - Planos de e-mail refinados (`PLANO-CAPTURA-EMAIL.md` = fonte única; P6/beta/painel sincronizados; correção MailChannels→Resend).
 - **Backend de leads IMPLANTADO:** D1 `flownc_leads` criado, schema aplicado, Pages `flownc-site` publicado — https://flownc-site.pages.dev — testes local+produção OK (válido/inválido/duplicado/honeypot).
 - Painel admin: pesquisa GitHub feita (prontos = complexos ou feios); plano próprio APROVADO; ordem = captura ✅ → v2 do painel.
+- **Marketing canônico:** criada `docs/marketing/` (00-LEIA-ME · 01-COPY-PAGINA ★contrato da copy · 02-DS · 03-SPEC-IMAGENS · 04-PESQUISA · 05-BANCO-DE-COPY); revisão de conversão aplicada no site (13 correções: depoimentos falsos→convite de fundador, FAQ de preço, microcopy). Regra no CLAUDE.md: texto do site só muda via contrato.
 
 Onde parou: tudo commitado (sem push). Site no ar gravando leads.
 
