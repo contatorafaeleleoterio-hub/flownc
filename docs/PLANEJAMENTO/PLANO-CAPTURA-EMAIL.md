@@ -1,6 +1,8 @@
 # Plano de Implementação — Captura de e-mail da página de vendas
 
-> Criado: 2026-07-03 · Status: **a implementar** (só descrição; nada foi codado ainda).
+> Criado: 2026-07-03 · Status: **IMPLEMENTADO E NO AR (2026-07-04)** · Remover até: 2026-07-18.
+> Executado: código (`site/functions/api/lead.js` + `schema.sql` + `wrangler.toml`) commitado; banco D1 `flownc_leads` criado (id `4c6795cf`); schema aplicado local+remoto; testes locais OK (válido/inválido/duplicado/honeypot); projeto Pages `flownc-site` criado e publicado — **https://flownc-site.pages.dev** — lead de teste gravado em produção.
+> ⏳ Pendências do Mestre: (a) Passo 4 opcional — criar conta Resend + `wrangler pages secret put RESEND_API_KEY --project-name flownc-site` para o aviso chegar no Gmail; (b) teste real pelo celular; (c) apagar o lead de teste `teste-producao@exemplo.com` quando quiser (`wrangler d1 execute flownc_leads --remote --command "DELETE FROM leads WHERE email LIKE 'teste%'"`).
 > Objetivo: fazer o e-mail que o visitante digita antes de baixar o FlowNC **realmente ser salvo** e chegar ao Mestre, em vez de ser descartado como hoje.
 > Alinhado com: `PLANO-BETA-TESTADORES.md` (e-mail antes do download = SIM, via Cloudflare D1) e `PLANO-PAINEL-ADMIN.md` (§3 arquitetura de dados, §4 regras). Este documento é a parte que **falta** desses planos: ligar o formulário ao backend.
 
