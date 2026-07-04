@@ -41,8 +41,8 @@ Problema identificado: o .exe demora vários segundos para abrir (característic
 - **Formato:** ZIP da pasta `flownc/dist/FlowNC/` (local único oficial do build). O testador extrai e dá dois cliques no `FlowNC.exe` — sem instalador, sem pedir admin (resolve a objeção "TI não deixa instalar"). Instalador (Inno Setup) fica para o lançamento.
 - **Nome do arquivo:** `FlowNC-Beta-<versão>.zip` (ex.: `FlowNC-Beta-4.0.1.zip`) — rastreia qual build cada testador tem.
 - **SmartScreen:** o exe não é assinado; o Windows mostrará "editor desconhecido". Mitigação no beta: instrução ilustrada na página de download ("Mais informações → Executar assim mesmo"). Assinatura de código (~US$100–400/ano) fica para o lançamento pago.
-- **Hospedagem:** preferência pelo **próprio site** (Cloudflare Pages; se o ZIP passar de ~25MB, Cloudflare R2). Google Drive só como plano B (às vezes bloqueia ZIP com exe e passa imagem amadora). Link no site = contagem de downloads.
-- ⏳ Decisão pendente: download com **e-mail antes** (recomendado — vira lista de lançamento) ou link direto.
+- **Hospedagem:** ✅ DECIDIDO E IMPLEMENTADO (2026-07-03) — **GitHub Releases** (`FlowNC-Beta-4.0.1.zip`, 211MB; CDN gratuita, sem limite dos 25MB do Pages). R2/Drive descartados. Contagem de downloads: evento `download` no D1 (Sessão P6 do `PLANO-EXECUCAO-PAGINA-VENDAS.md`) + estatística nativa do GitHub.
+- ✅ Decidido: download com **e-mail antes** (formulário → D1). Detalhe importante: no beta o e-mail é *portão suave* — o link do Releases é público e o formulário nunca bloqueia o download se a API falhar. Sem envio de e-mail transacional na v1 (o link aparece na tela).
 
 ## Etapa 5 — Fluxo completo do testador
 

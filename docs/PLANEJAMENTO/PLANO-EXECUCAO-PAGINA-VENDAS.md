@@ -93,14 +93,21 @@ P1 e P3 são independentes entre si e do trilho APP — podem rodar em qualquer 
 - **Fazer:** página única long-scroll em `site/` (HTML + CSS + JS mínimo, sem framework): 9 blocos com a copy colada sem alteração, tokens do DS, capturas do P4, SVGs 🎨 criados inline conforme spec, sticky CTA, âncoras, acordeão FAQ, formulário (mock por enquanto), páginas `termos.html`/`privacidade.html` com o texto do P1.
 - **Pronto quando:** lê bem em desktop e mobile (testar 380px), zero texto placeholder, zero imagem faltando, Lighthouse local ok. Sugerir revisão visual do Mestre antes do P6.
 
-### Sessão P6 — Backend de captura (depende de P5)
+### Sessão P6 — Backend de captura de e-mail (depende de P5) — REFINADO 2026-07-03
 - **Retomar com:** "continuar — sessão P6 (backend de leads)".
-- **Fazer:** banco D1 + Pages Function `/api/lead` (grava e-mail, nome opcional, versão da página, data → libera link do ZIP) + contadores de download/visita no D1 (schema já pensado para o `PLANO-PAINEL-ADMIN.md` só ler).
-- **Pronto quando:** teste end-to-end local (`wrangler pages dev`): preencher → gravar → baixar; erro tratado no mobile.
+- **Estado real hoje (não rediscutir):** a página existe em `site/` (desktop `index.html` + mobile `mobile.html`, com redirecionamento automático). O download **já é o GitHub Releases** (`FlowNC-Beta-4.0.1.zip`, 211MB) — R2/upload de ZIP **saiu do escopo**. Os DOIS formulários são mock: validam o e-mail e mostram o link direto, **sem gravar nada**. Não há envio de e-mail transacional — o link aparece na tela (decisão: manter assim na v1; envio real de e-mail = v2 opcional, se necessário via MailChannels/Resend grátis).
+- **Pré-requisito P6.0 — amarrar o deploy:** confirmar/conectar o repo ao **Cloudflare Pages** (build = pasta `site/`, sem framework). Functions + D1 só funcionam com a página servida pelo Pages. Criar `wrangler.toml` versionado (nome do projeto, binding `DB` do D1) para o deploy ser reprodutível e o `wrangler pages dev` funcionar local.
+- **Fazer:**
+  1. **D1:** banco `flownc-leads` com o schema do `PLANO-PAINEL-ADMIN.md` §3, com 2 ajustes já decididos: campo `versao` fica (valor fixo `C` — página única no beta) e entra o campo **`origem` (`desktop`|`mobile`)** em `leads` e `eventos`, pois há duas páginas. Migration SQL versionada em `site/functions/schema.sql`.
+  2. **`POST /api/lead`** (Pages Function): valida e-mail no servidor (regex + tamanho), normaliza (trim+minúsculo), **upsert** (duplicado não conta 2×), grava `origem`, devolve `{ok, download_url}` com a URL do GitHub Releases. Anti-spam mínimo: campo honeypot oculto + rejeitar POST sem `Origin` próprio. Erros devolvem JSON com mensagem amigável (o front mostra no `form-feedback`).
+  3. **`POST /api/evento`**: grava `visita` (beacon no load, sem cookie — LGPD ok), `download` (no clique confirmado) e `demo` (quando existir), sempre com `origem`.
+  4. **Front:** trocar o mock dos DOIS formulários — `betaForm` em `site/js/script.js` (desktop) e `mobileEmailForm` em `site/mobile.html` — para `fetch('/api/lead')`; só mostrar/disparar o download com `ok=true`. **Fallback obrigatório:** se a API falhar (rede/D1 fora), liberar o link direto mesmo assim — captura de lead nunca pode bloquear o download no beta.
+  5. **Não fazer:** autenticação, painel (fica no `PLANO-PAINEL-ADMIN.md` v2), envio de e-mail, rate-limit sofisticado.
+- **Pronto quando:** `wrangler pages dev site` local: preencher (desktop E mobile) → linha no D1 → link liberado; e-mail inválido e API derrubada tratados; visita/download aparecendo em `eventos`.
 
 ### Sessão P7 — Deploy + teste final (depende de A2+P6)
 - **Retomar com:** "continuar — sessão P7 (deploy da página)".
-- **Fazer:** deploy no Cloudflare Pages; upload do ZIP (R2 se >25MB); Cloudflare Web Analytics; teste do fluxo completo visitante → e-mail → download → abre → funciona → expira (data adiantada).
+- **Fazer:** deploy no Cloudflare Pages (projeto amarrado no P6.0); ZIP continua no **GitHub Releases** (já publicado — sem R2; ao gerar exe novo, subir o zip novo na release, ver passo 7 do `PROTOCOLO-DE-BUILD-EXE.md`); Cloudflare Web Analytics; teste do fluxo completo visitante → e-mail → download → abre → funciona → expira (data adiantada).
 - **Pronto quando:** URL pública no ar com tudo funcionando.
 
 ### Sessão P8 — Página /demo + fechamento (depende de P7)

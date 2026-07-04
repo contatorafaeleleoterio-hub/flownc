@@ -8,18 +8,13 @@
   <link rel="icon" href="assets/img/flownc.ico">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Redireciona celulares para a versão app-native (mobile.html),
-    // a menos que o visitante tenha escolhido explicitamente ver a versão Desktop.
+    // Detecção automática de dispositivo: celular vai para a versão
+    // app-native (mobile.html); desktop permanece nesta página.
     (function () {
       try {
-        var params = new URLSearchParams(location.search);
-        if (params.get('desktop') === '1') {
-          sessionStorage.setItem('flownc_prefer_desktop', '1');
-        }
-        var preferDesktop = sessionStorage.getItem('flownc_prefer_desktop') === '1';
         var isMobile = window.matchMedia('(max-width: 768px)').matches
           || /Android|iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|Mobile/i.test(navigator.userAgent);
-        if (isMobile && !preferDesktop) {
+        if (isMobile) {
           location.replace('mobile.html');
         }
       } catch (e) { /* fallback: mantém a versão desktop responsiva */ }
@@ -92,7 +87,7 @@ N100 M30
         <h2 class="sec-title">A rotina que trava o chão de fábrica</h2>
       </div>
       <div class="storytelling-box">
-        <p>Toda oficina conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho — e tanto medo de deixar passar erro — que o operador empurra pra depois. Resultado: um equipamento de centenas de milhares de reais parado, esperando texto.</p>
+        <p>Toda fábrica conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho — e tanto medo de deixar passar erro — que o operador empurra pra depois. Resultado: um equipamento de centenas de milhares de reais parado, esperando texto.</p>
       </div>
       <div class="pain-grid">
         <!-- Card 1 -->
@@ -196,7 +191,7 @@ N100 M30
         <div class="pilar-text">
           <span class="pilar-badge">BIBLIOTECA POR MÁQUINA</span>
           <h3>Seus cabeçalhos, ciclos e sub-rotinas a um clique — organizados por máquina.</h3>
-          <p>Cada máquina da oficina tem seu perfil no FlowNC, com biblioteca própria de códigos e snippets. Salvou uma vez, usa sempre. Troca de máquina no seletor do topo e o FlowNC carrega a biblioteca certa.</p>
+          <p>Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e snippets. Salvou uma vez, usa sempre. Troca de máquina no seletor do topo e o FlowNC carrega a biblioteca certa.</p>
           <div class="pilar-proof">
             <strong>Na prática:</strong> troque do torno para o centro no seletor do topo e a biblioteca certa carrega na hora — comando de Fanuc não vai parar no programa da Siemens.
           </div>
@@ -226,7 +221,7 @@ N100 M30
       <div class="sec-header">
         <span class="sec-scanner">Faça a conta: 5 horas de edição manual viram minutos — e cada hora de fuso parado custa mais que meses de FlowNC.</span>
         <h2 class="sec-title">Mais horas de fuso girando, com a mesma equipe.</h2>
-        <p class="sec-subtitle">Cenário real de uma oficina com 30 programas para ajustar:</p>
+        <p class="sec-subtitle">Cenário real de uma fábrica com 30 programas para ajustar:</p>
       </div>
 
       <div class="roi-table-wrap">
@@ -275,7 +270,7 @@ N100 M30
       <div class="roi-cards-row">
         <div class="roi-card">
           <h4>Hora-máquina parada</h4>
-          <p>Uma hora de máquina parada custa entre R$150 e R$250 na maioria das oficinas brasileiras. Uma fresa de topo quebrada por código errado custa de R$150 a R$600. O FlowNC custa menos que um inserto.</p>
+          <p>Uma hora de máquina parada custa entre R$150 e R$250 na maioria das fábricas brasileiras. Uma fresa de topo quebrada por código errado custa de R$150 a R$600. O FlowNC custa menos que um inserto.</p>
         </div>
         <div class="roi-card">
           <h4>Utilização por turno</h4>
@@ -392,7 +387,7 @@ N100 M30
   <section id="depoimentos" class="sec-surface section-pad">
     <div class="container">
       <div class="sec-header">
-        <span class="sec-scanner">Feito no Brasil, em português, por quem entende a rotina da oficina.</span>
+        <span class="sec-scanner">Feito no Brasil, em português, por quem entende a rotina da usinagem.</span>
         <h2 class="sec-title">Seja um dos primeiros a testar</h2>
       </div>
       <div class="storytelling-box">
@@ -558,7 +553,7 @@ N100 M30
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="accordion-content">
-            <div class="accordion-body">O preço de lançamento será anunciado antes do fim do beta — em reais, com Pix e nota fiscal, pensado pra caber no orçamento de oficina (a referência: menos que uma fresa de topo). Quem participa do beta é avisado primeiro e garante condição especial de lançamento.</div>
+            <div class="accordion-body">O preço de lançamento será anunciado antes do fim do beta — em reais, com Pix e nota fiscal, pensado pra caber no orçamento de fábrica (a referência: menos que uma fresa de topo). Quem participa do beta é avisado primeiro e garante condição especial de lançamento.</div>
           </div>
         </div>
         <!-- FAQ 5 -->

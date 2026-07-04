@@ -54,9 +54,15 @@ Página de vendas (A/B/C)                    Painel administrativo (/admin)
         │                                              │
         ▼                                              ▼
    Cloudflare D1 (SQLite gerenciado, plano gratuito)
-   ├─ leads(id, email, nome, versao, criado_em, status)
-   ├─ eventos(id, tipo: visita|demo|download, versao, build, criado_em)
+   ├─ leads(id, email, nome, versao, origem, criado_em, status)
+   ├─ eventos(id, tipo: visita|demo|download, versao, origem, build, criado_em)
    └─ builds(id, arquivo_zip, data_build, expira_em)
+
+   Ajuste 2026-07-03: no beta a página é UMA só (decisão "C híbrida") — `versao`
+   grava 'C' fixo e o campo novo `origem` ('desktop'|'mobile') diferencia as duas
+   páginas reais (`index.html`/`mobile.html`). Os filtros A/B/C do painel viram
+   filtros por `origem` até existir teste A/B de verdade. O ZIP fica no GitHub
+   Releases (não em R2).
 ```
 
 - **Tudo no plano gratuito do Cloudflare** (Pages + Functions + D1) — decisão do Mestre de custo zero mantida.

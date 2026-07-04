@@ -7,6 +7,19 @@
   <meta name="description" content="O FlowNC prepara a fila inteira de programas CNC em minutos. Versão otimizada para visualização rápida no celular.">
   <meta name="theme-color" content="#0A0E1A">
   <link rel="icon" href="assets/img/flownc.ico">
+  <script>
+    // Detecção automática de dispositivo: desktop volta para a versão
+    // completa (index.html); celular permanece nesta página.
+    (function () {
+      try {
+        var isMobile = window.matchMedia('(max-width: 768px)').matches
+          || /Android|iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|Mobile/i.test(navigator.userAgent);
+        if (!isMobile) {
+          location.replace('index.html');
+        }
+      } catch (e) { /* fallback: mantém a versão mobile */ }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <style>
     /* ── Aprimoramentos Exclusivos Mobile ── */
@@ -39,19 +52,6 @@
 
     .mobile-navbar .brand {
       font-size: 18px;
-    }
-
-    .pc-link-badge {
-      font-size: 11px;
-      color: #94A3B8;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255,255,255,0.05);
-      padding: 6px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-dark);
     }
 
     /* Hero Mobile */
@@ -279,7 +279,6 @@
       <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:26px; width:auto;">
       <span style="font-size:11px; color:#60A5FA;">Mobile</span>
     </a>
-    <a href="index.html?desktop=1" class="pc-link-badge">🖥️ Versão Desktop</a>
   </header>
 
   <!-- Hero Mobile Otimizado -->
@@ -319,9 +318,9 @@
   <!-- Dor (O Problema) Compacto -->
   <section id="problema" class="sec-light m-section">
     <span class="sec-scanner">O gargalo não é a sua máquina</span>
-    <h2 class="sec-title" style="font-size:24px;">A rotina que trava a oficina</h2>
+    <h2 class="sec-title" style="font-size:24px;">A rotina que trava a fábrica</h2>
     <p style="color:var(--tx-2-light); font-size:15px; margin-bottom:24px; line-height:1.6;">
-      Toda oficina conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho que o operador empurra pra depois.
+      Toda fábrica conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho que o operador empurra pra depois.
     </p>
 
     <div class="m-card">
@@ -383,7 +382,7 @@
       <div class="m-pilar-body">
         <span class="pilar-badge">BIBLIOTECA POR MÁQUINA</span>
         <h3 style="font-size:18px; margin: 8px 0;">Perfis e Snippets por máquina</h3>
-        <p style="font-size:14px; color:var(--tx-2-light);">Cada máquina da oficina tem seu perfil no FlowNC, com biblioteca própria de códigos e ciclos fixos.</p>
+        <p style="font-size:14px; color:var(--tx-2-light);">Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e ciclos fixos.</p>
       </div>
       <div class="m-pilar-img">
         <img src="assets/img/solucao-perfil-maquina@2x.png" alt="Snippets" loading="lazy" decoding="async">
@@ -532,7 +531,7 @@
           mFeed.style.display = 'block';
           mFeed.innerHTML = `✅ Cadastro recebido! Aqui está o seu link de download:<br>
             <a href="${DOWNLOAD_URL}" style="color:#60A5FA; text-decoration:underline; word-break:break-all;">Baixar FlowNC Beta (.zip · 211 MB)</a><br>
-            <span style="font-size:12px;">Dica: copie este link e abra no computador da oficina — o FlowNC roda no Windows.</span>`;
+            <span style="font-size:12px;">Dica: copie este link e abra no computador da fábrica — o FlowNC roda no Windows.</span>`;
         }
       });
     }
