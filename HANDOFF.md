@@ -14,7 +14,7 @@ Onde parou: tudo commitado (sem push). Site no ar gravando leads.
 
 Próximo passo: v2 do painel admin (`PLANO-PAINEL-ADMIN.md`: casca + Visão geral + Leads + CSV + Cloudflare Access).
 
-Blockers/pendências do Mestre: (a) conta Resend + secret `RESEND_API_KEY` (aviso no Gmail, opcional); (b) teste do formulário pelo celular real; (c) publicar o exe novo no GitHub Releases; (d) confirmar o que seria "inglês/espanhol" ditado na última mensagem (tradução da página? não executado — aguardando esclarecimento).
+Blockers/pendências do Mestre: (a) conta Resend + secret `RESEND_API_KEY` (aviso no Gmail, opcional); (b) teste do formulário pelo celular real; (c) publicar o exe novo no GitHub Releases.
 
 Arquivos tocados: site/* (functions, wrangler.toml, index, mobile, privacidade, js), flownc/assets/logo/flownc.ico, tools/verificar_projeto.py, CLAUDE.md, protocolos, planos PLANEJAMENTO/*.
 
