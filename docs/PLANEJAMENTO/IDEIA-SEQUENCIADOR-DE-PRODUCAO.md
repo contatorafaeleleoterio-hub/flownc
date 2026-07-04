@@ -2,7 +2,7 @@
 
 > Status: **ESBOÇO / IDEAÇÃO** — não é plano de execução. Registrado em 2026-07-02 a partir de ideia do Mestre.
 > Trabalhar depois: quando for priorizado, vira proposta formal (OpenSpec) com mockup primeiro.
-> Conexão estratégica: é a materialização em PRODUTO do ângulo de vendas ★ "máquina rodando sem parar" (`PESQUISA-PAGINA-VENDAS.md` §3 e Versão C) — hoje o FlowNC *prepara* os programas; com esta função, ele *monta o turno*.
+> Conexão estratégica: é a materialização em PRODUTO do ângulo de vendas ★ "máquina rodando sem parar" (`docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` §3 e Versão C) — hoje o FlowNC *prepara* os programas; com esta função, ele *monta o turno*.
 
 ## Nome (a decidir)
 

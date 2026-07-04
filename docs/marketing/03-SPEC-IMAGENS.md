@@ -2,7 +2,7 @@
 
 > **Versão:** 1.0 · 2026-07-03
 > **Estratégia:** Versão C Híbrida — Ângulo ★ "Máquina rodando sem parar" + Visual Moderno (Editor 2D / Estabilidade).
-> **Objetivo:** Ficha técnica executável para cada recurso visual da landing page v1, conectando o texto final (`COPY-PAGINA.md`) aos tokens do Design System (`DS-PAGINA.md`).
+> **Objetivo:** Ficha técnica executável para cada recurso visual da landing page v1, conectando o texto final (`01-COPY-PAGINA.md`) aos tokens do Design System (`02-DS-PAGINA.md`).
 
 ---
 

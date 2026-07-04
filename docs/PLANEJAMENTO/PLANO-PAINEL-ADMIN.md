@@ -3,7 +3,7 @@
 > Criado: 2026-07-03 · Status: **APROVADO pelo Mestre (2026-07-03)** — pesquisa de alternativas prontas feita (Directus/NocoDB = servidor pago/complexo; d1-manager/FlareBase = cara de ferramenta técnica); decisão: painel próprio deste plano.
 > Ordem aprovada: v1 backend gravando ✅ CONCLUÍDA (2026-07-04 — `PLANO-CAPTURA-EMAIL.md`, página no ar em https://flownc-site.pages.dev com leads no D1) → **próximo passo = v2** (casca + Visão geral + Leads + Exportar CSV + Cloudflare Access).
 > Base fornecida pelo Mestre: `flownc_dev_dashboard.html` (painel de gestão de desenvolvimento já feito). Este documento **extrai a lógica e a dinâmica** dessa base, refina e define o painel administrativo da operação de vendas/beta.
-> Relação: consome os dados que a página de vendas grava (leads, downloads, visitas por versão — ver `PESQUISA-PAGINA-VENDAS.md` Anexo D) e o calendário do beta (`PLANO-BETA-TESTADORES.md`).
+> Relação: consome os dados que a página de vendas grava (leads, downloads, visitas por versão — ver `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` Anexo D) e o calendário do beta (`PLANO-BETA-TESTADORES.md`).
 
 ## 1. O que foi extraído da base do Mestre (e será mantido)
 

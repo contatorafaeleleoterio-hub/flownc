@@ -1,0 +1,25 @@
+# docs/marketing/ — Documentos CANÔNICOS de vendas e marketing do FlowNC
+
+> **Toda execução relacionada à página de vendas, marketing ou atualização da página passa por esta pasta.** Assim como `docs/_canonico/` é a verdade do PRODUTO, esta pasta é a verdade do MARKETING. Não editar texto/visual do site sem passar pelos contratos daqui.
+
+## Papéis (numerados por importância)
+
+| Doc | Papel | Regra |
+|---|---|---|
+| **`01-COPY-PAGINA.md`** ★ | **CONTRATO da copy** — todo texto que está NO AR em `site/index.html` e `site/mobile.html` | Mudança de texto: propor no doc → Mestre aprova → aplicar no HTML. Proibido editar HTML direto. |
+| **`02-DS-PAGINA.md`** | **CONTRATO visual da página** — tokens, tipografia, componentes, efeitos, regras responsivas do site | Mudança visual do site nasce aqui (espelho do que `03-DESIGN-SYSTEM.html` é para o app). |
+| **`03-SPEC-IMAGENS.md`** | **CONTRATO das imagens** — ficha de produção de cada captura/SVG da página | Imagem nova ou refeita = ficha atualizada aqui primeiro. |
+| `04-PESQUISA-PAGINA-VENDAS.md` | **Estratégia-mãe** (referência) — mercado, concorrentes, ângulos, princípios de CRO, testes A/B | Consulta; não muda sem nova pesquisa. Fundamenta os contratos. |
+| `05-BANCO-DE-COPY.md` | **Repositório de textos** — headlines, dores, ganchos, CTAs, objeções DISPONÍVEIS (usados e não usados) | Celeiro de opções para refino e anúncios. Nada daqui está "no ar" só por estar aqui. |
+
+## O que NÃO mora aqui
+
+- **Planos de execução** (coisas a fazer): `docs/PLANEJAMENTO/PLANO-EXECUCAO-PAGINA-VENDAS.md`, `PLANO-BETA-TESTADORES.md`, `PLANO-PAINEL-ADMIN.md`, `PLANO-CAPTURA-EMAIL.md`.
+- **O site em si:** `site/` (HTML/CSS/JS e imagens).
+- Contratos do produto/app: `docs/_canonico/`.
+
+## Fluxo padrão de uma alteração na página
+
+1. Texto → propor em `01-COPY-PAGINA.md` (marca `🔶 PROPOSTA`) · Visual → `02-DS-PAGINA.md` · Imagem → `03-SPEC-IMAGENS.md`.
+2. Mestre revisa e aprova.
+3. Aplicar em `site/` (desktop E mobile), remover a marca, registrar no changelog do doc.

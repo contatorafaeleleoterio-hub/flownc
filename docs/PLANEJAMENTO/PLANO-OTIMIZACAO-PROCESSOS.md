@@ -47,7 +47,7 @@ O processo já é maduro: contrato visual único, DS espelhado, protocolos com g
 
 ### 8. Descontinuar formalmente o material de vendas v1 (P)
 - **Problema:** `site/` (copy v1) e docs antigos de monetização coexistem com a nova pesquisa (3 versões A/B/C) — risco de um agente implementar a copy superada (mesmo padrão do "mockup superado" que já causou regra anti-histórico).
-- **Mudança:** na próxima limpeza, arquivar a copy v1 e marcar `PESQUISA-PAGINA-VENDAS.md` como fonte única da página; `site/` novo nasce do zero no plano de execução.
+- **Mudança:** na próxima limpeza, arquivar a copy v1 e marcar `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` como fonte única da página; `site/` novo nasce do zero no plano de execução.
 - **Onde:** protocolo de limpeza (aguarda gatilho do Mestre).
 
 ### 9. Build em um comando (M — conforto, depois do beta)

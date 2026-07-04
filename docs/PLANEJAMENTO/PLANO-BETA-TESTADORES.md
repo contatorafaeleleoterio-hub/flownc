@@ -2,7 +2,7 @@
 
 > Criado: 2026-07-02 · Status: **aprovado em conceito pelo Mestre** — pendências marcadas com ⏳.
 > Objetivo: colocar o FlowNC (.exe atual) nas mãos de testadores reais o quanto antes, com download pela página de vendas, sem risco de a versão de avaliação circular para sempre.
-> Relação com outros docs: alimenta `PESQUISA-PAGINA-VENDAS.md` (botão de download do beta na página) e usa o `PROTOCOLO-DE-BUILD-EXE.md` na hora de gerar o pacote.
+> Relação com outros docs: alimenta `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` (botão de download do beta na página) e usa o `PROTOCOLO-DE-BUILD-EXE.md` na hora de gerar o pacote.
 
 ## Objetivo
 
@@ -54,7 +54,7 @@ Página de vendas → botão "Baixar o FlowNC Beta (grátis)"
   → expirou: tela com link de volta à página → nova versão ou compra
 ```
 
-Em paralelo: coleta de depoimentos/fotos dos testadores (vira o bloco de prova social da página — ver `PESQUISA-PAGINA-VENDAS.md`, PROVA-01/02).
+Em paralelo: coleta de depoimentos/fotos dos testadores (vira o bloco de prova social da página — ver `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md`, PROVA-01/02).
 
 ## Checklist de execução (ordem)
 

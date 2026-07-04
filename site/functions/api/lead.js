@@ -49,21 +49,67 @@ export async function onRequestPost({ request, env }) {
     return json(200, { ok: true, avisado: false });
   }
 
-  // Passo 4 (opcional): aviso por e-mail. Dispara e esquece.
+  // E-mails via Resend (dispara e esquece — nunca travam a resposta).
+  // FROM: enquanto não houver domínio verificado no Resend, usar o padrão
+  // onboarding@resend.dev (só entrega para o dono da conta — o aviso interno
+  // funciona; o de boas-vindas ao lead NÃO sai). Com domínio verificado,
+  // definir LEAD_FROM (ex.: "FlowNC <contato@flownc.com.br>") e os dois saem.
   if (env.RESEND_API_KEY) {
-    try {
-      await fetch('https://api.resend.com/emails', {
+    const FROM = env.LEAD_FROM || 'FlowNC <onboarding@resend.dev>';
+    const REPLY_TO = env.LEAD_NOTIFY_TO || 'contato.flownc@gmail.com';
+    const DOWNLOAD_URL =
+      env.DOWNLOAD_URL ||
+      'https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip';
+
+    const enviar = (payload) =>
+      fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          from: 'FlowNC <onboarding@resend.dev>',
-          to: [env.LEAD_NOTIFY_TO || 'contato.flownc@gmail.com'],
-          subject: `Novo lead FlowNC: ${email}`,
-          text: `E-mail: ${email}\nNome: ${nome || '-'}\nOrigem: ${origem}\nVersao: ${versao}`,
-        }),
+        body: JSON.stringify(payload),
+      });
+
+    // 1) Boas-vindas ao lead (relacionamento + link + instrução SmartScreen).
+    //    Reply-To = Gmail do Mestre: o testador responde e abre o canal direto.
+    try {
+      const tratamento = nome ? `Olá, ${nome}!` : 'Olá!';
+      await enviar({
+        from: FROM,
+        to: [email],
+        reply_to: REPLY_TO,
+        subject: 'Seu download do FlowNC Beta — obrigado pela confiança',
+        text:
+`${tratamento}
+
+Obrigado por se cadastrar para testar o FlowNC — o editor CNC em português que monta a fila inteira de programas em minutos.
+
+Seu link de download (Windows, .zip, ~211 MB):
+${DOWNLOAD_URL}
+
+Como abrir (leva 1 minuto):
+1. Extraia o ZIP em qualquer pasta do PC.
+2. Dê dois cliques em FlowNC.exe.
+3. Se o Windows mostrar o aviso azul "O Windows protegeu o computador" (SmartScreen), clique em "Mais informações" e depois em "Executar assim mesmo". O aviso aparece porque o beta ainda não tem assinatura digital paga — o programa roda 100% offline e não mexe em nada além das pastas que você escolher.
+
+O beta é gratuito até 01/09/2026. Em troca, pedimos só uma coisa: seu feedback. Achou um problema, sentiu falta de algo ou quer sugerir uma melhoria? É só RESPONDER este e-mail — cai direto comigo.
+
+Abraço,
+Rafael Eleotério
+FlowNC — contato.flownc@gmail.com`,
+      });
+    } catch (e) {
+      console.error('lead: falha ao enviar boas-vindas Resend', e);
+    }
+
+    // 2) Aviso interno ao Mestre.
+    try {
+      await enviar({
+        from: FROM,
+        to: [REPLY_TO],
+        subject: `Novo lead FlowNC: ${email}`,
+        text: `E-mail: ${email}\nNome: ${nome || '-'}\nOrigem: ${origem}\nVersao: ${versao}`,
       });
     } catch (e) {
       console.error('lead: falha ao enviar aviso Resend', e);

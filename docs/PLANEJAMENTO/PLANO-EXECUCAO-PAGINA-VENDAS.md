@@ -1,7 +1,7 @@
 # Plano de Execução — Página de Vendas FlowNC (v2 refinado)
 
 > Refinado: 2026-07-03 · Status: **pronto para execução por sessões**.
-> Fontes: `PESQUISA-PAGINA-VENDAS.md` (estratégia) + `PLANO-BETA-TESTADORES.md` (beta) + `PLANO-PAINEL-ADMIN.md` (painel).
+> Fontes: `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` (estratégia) + `PLANO-BETA-TESTADORES.md` (beta) + `PLANO-PAINEL-ADMIN.md` (painel).
 > E-mail: **contato.flownc@gmail.com** · Expiração beta: **01/09/2026** · Deploy: Cloudflare Pages `*.pages.dev`.
 
 ## Decisões fechadas (2026-07-03 — não rediscutir)
@@ -14,7 +14,7 @@
 
 ## Como executar este plano
 
-**Uma sessão por bloco.** Cada sessão abaixo é autossuficiente: diz o que ler (só isso — economia de tokens), o que produzir e o critério de pronto. Ao fim de cada sessão: reportar e esperar "pode seguir". Os entregáveis intermediários vivem em `docs/PLANEJAMENTO/PAGINA/`.
+**Uma sessão por bloco.** Cada sessão abaixo é autossuficiente: diz o que ler (só isso — economia de tokens), o que produzir e o critério de pronto. Ao fim de cada sessão: reportar e esperar "pode seguir". Os entregáveis intermediários vivem em `docs/marketing/`.
 
 **Mapa de dependências:**
 
@@ -48,7 +48,7 @@ P1 e P3 são independentes entre si e do trilho APP — podem rodar em qualquer 
 
 ### Sessão P1 — COPY (todo o texto final da página)
 - **Retomar com:** "continuar — sessão P1 (copy da página de vendas)".
-- **Ler:** `PESQUISA-PAGINA-VENDAS.md` §§3, 4, 6, 7 + Anexos B e D. **Nada além disso.**
+- **Ler:** `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` §§3, 4, 6, 7 + Anexos B e D. **Nada além disso.**
 - **Fazer:** escrever o texto FINAL e completo de cada bloco na estrutura C híbrida:
   1. **Hero** — headline do ângulo ★ (base: headlines 6–10 da §6), subheadline C, CTA "Baixar o FlowNC Beta (grátis)", microtexto ("Grátis até 01/09 · Windows · Funciona offline · Sem cartão").
   2. **Dor** — storytelling + 4 cards (máquina esperando programa em 1º; retrabalho, Babel, medo como agravantes).
@@ -61,35 +61,35 @@ P1 e P3 são independentes entre si e do trilho APP — podem rodar em qualquer 
   9. **Fechamento** — frase final + CTA + rodapé (contato, cidade, links termos).
   Mais: **âncoras do menu**, títulos-resumo de 1 linha por seção (leitor que escaneia), **Termos de Uso e Privacidade simples** (tudo local, nada sobe pra nuvem, e-mail usado só para o beta).
 - **Regras:** só prometer o que o v4 FAZ; vocabulário BR do Anexo B; zero hype/inglês desnecessário; benefício sempre seguido de prova.
-- **Entregável:** `docs/PLANEJAMENTO/PAGINA/COPY-PAGINA.md` (texto pronto para colar no HTML, bloco a bloco).
+- **Entregável:** `docs/marketing/01-COPY-PAGINA.md` (texto pronto para colar no HTML, bloco a bloco).
 - **Pronto quando:** todos os 9 blocos + FAQ + termos escritos, sem placeholder de texto.
 
 ### Sessão P3 — DESIGN SYSTEM da página (visual, efeitos, interações, regras)
 - **Retomar com:** "continuar — sessão P3 (design system da página de vendas)".
-- **Ler:** `PESQUISA-PAGINA-VENDAS.md` §5 + tokens de cor/tipografia do `docs/_canonico/03-DESIGN-SYSTEM.html` (só a seção de tokens — não o arquivo inteiro).
+- **Ler:** `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` §5 + tokens de cor/tipografia do `docs/_canonico/03-DESIGN-SYSTEM.html` (só a seção de tokens — não o arquivo inteiro).
 - **Fazer:** DS próprio da landing (derivado da marca, não cópia do DS do app): paleta (azul marca / laranja exclusivo de ação / fundos claro×azul-escuro por seção), tipografia (IBM Plex, corpo ≥16px, escala de títulos), grid e larguras, espaçamento entre seções, componentes (botão primário/fantasma, card, tabela→cards mobile, acordeão FAQ, formulário, sticky CTA, selo), **efeitos e interações** (hover, reveal-on-scroll discreto, `prefers-reduced-motion`, transições ≤200ms), regras responsivas (breakpoints, 1 coluna mobile, CTA de dedo), performance (WebP, SVG inline, lazy-load, LCP <2,5s, sem framework) e **anti-clichê** (sem countdown, sem selo dourado, sem stock photo).
-- **Entregável:** `docs/PLANEJAMENTO/PAGINA/DS-PAGINA.md` com bloco `:root {}` de tokens CSS pronto para o P5.
+- **Entregável:** `docs/marketing/02-DS-PAGINA.md` com bloco `:root {}` de tokens CSS pronto para o P5.
 - **Pronto quando:** qualquer agente consegue construir o HTML no P5 sem inventar decisão visual.
 
 ### Sessão P2 — Especificação das imagens (depende de P1)
 - **Retomar com:** "continuar — sessão P2 (spec de imagens da página)".
-- **Ler:** `COPY-PAGINA.md` + `PESQUISA-PAGINA-VENDAS.md` §9 (inventário) + `DS-PAGINA.md` (se existir; senão, tokens da marca).
+- **Ler:** `01-COPY-PAGINA.md` + `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` §9 (inventário) + `02-DS-PAGINA.md` (se existir; senão, tokens da marca).
 - **Fazer:** para CADA imagem da v1, a ficha de produção amarrada ao texto final que ela ilustra:
   - **📷 Capturas (HERO-01, SOL-02, SOL-03, SOL-04, FIM-01):** o que a tela mostra exatamente (dados demo realistas: `TAMPA-MOLDE-01.nc`, `O4521.nc`, chips montados, badge ✓, aviso ⚠), estado do app a preparar, janela 1600×900 escala 2×, crop, nome do arquivo final.
   - **🎨 SVGs (HERO-03 fundo, DOR-01, DOR-02 ícones, ROI-01/02/03, PROVA-03 selo, FIM-02 logo branca):** composição, textos internos (vêm da copy), cores por token do DS, tamanho.
   - **Ordem de produção** e checklist de otimização (PNG→WebP q82, @1x/@2x).
-- **Entregável:** `docs/PLANEJAMENTO/PAGINA/SPEC-IMAGENS.md`.
+- **Entregável:** `docs/marketing/03-SPEC-IMAGENS.md`.
 - **Pronto quando:** nenhuma imagem da v1 sem ficha; nenhuma ficha dependendo de texto indefinido.
 
 ### Sessão P4 — Produção das capturas (depende de P2)
 - **Retomar com:** "continuar — sessão P4 (capturas da página)".
-- **Ler:** só `SPEC-IMAGENS.md`.
+- **Ler:** só `03-SPEC-IMAGENS.md`.
 - **Fazer:** preparar dados demo no app, capturar as 📷 conforme ficha (o agente roda o app e captura via ferramentas de screenshot; o Mestre valida cada uma), otimizar (WebP q82, @1x/@2x), salvar em `site/assets/img/`.
 - **Pronto quando:** todas as capturas da spec aprovadas pelo Mestre e otimizadas. (Os SVGs 🎨 NÃO são feitos aqui — nascem inline no P5, seguindo a spec.)
 
 ### Sessão P5 — Construção do HTML (depende de P1+P3+P4)
 - **Retomar com:** "continuar — sessão P5 (construir o HTML da página)".
-- **Ler:** `COPY-PAGINA.md` + `DS-PAGINA.md` + `SPEC-IMAGENS.md`. **Não reler a pesquisa.**
+- **Ler:** `01-COPY-PAGINA.md` + `02-DS-PAGINA.md` + `03-SPEC-IMAGENS.md`. **Não reler a pesquisa.**
 - **Fazer:** página única long-scroll em `site/` (HTML + CSS + JS mínimo, sem framework): 9 blocos com a copy colada sem alteração, tokens do DS, capturas do P4, SVGs 🎨 criados inline conforme spec, sticky CTA, âncoras, acordeão FAQ, formulário (mock por enquanto), páginas `termos.html`/`privacidade.html` com o texto do P1.
 - **Pronto quando:** lê bem em desktop e mobile (testar 380px), zero texto placeholder, zero imagem faltando, Lighthouse local ok. Sugerir revisão visual do Mestre antes do P6.
 

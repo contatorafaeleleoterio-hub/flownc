@@ -18,3 +18,6 @@ database_id = "4c6795cf-e0b7-4f14-a719-187be6ab74e5"
 # Se RESEND_API_KEY não existir, a função só grava no D1 e não tenta enviar.
 [vars]
 LEAD_NOTIFY_TO = "contato.flownc@gmail.com"
+# Boas-vindas ao lead: com domínio verificado no Resend, definir o remetente:
+# LEAD_FROM = "FlowNC <contato@SEU-DOMINIO>"
+# DOWNLOAD_URL pode ser sobrescrita quando sair release nova.

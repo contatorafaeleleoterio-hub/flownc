@@ -1,0 +1,275 @@
+# COPY-PAGINA.md — Contrato de Copy da Página de Vendas FlowNC
+
+> **Versão 2.0 · 2026-07-04 — ESTE DOCUMENTO É A FONTE ÚNICA DA VERDADE DOS TEXTOS DO SITE.**
+> Fluxo obrigatório: agente propõe alteração AQUI → Mestre revisa e aprova → só então o texto vai para `site/index.html` / `site/mobile.html`. **Proibido editar texto direto no HTML sem passar por este documento.**
+> Estado: **sincronizado com o site em 2026-07-04** (todo texto abaixo é o que está NO AR). A v1.0 deste arquivo (2026-07-03) foi superada por esta versão.
+> Estratégia-mãe: `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` (§3 ângulos, §6 copywriting, Anexo B glossário).
+
+## Como usar (para agentes de refino)
+
+1. Ler as **Regras de copy** abaixo antes de propor qualquer mudança.
+2. Propor mudança editando a linha do texto e marcando `🔶 PROPOSTA` ao lado, mantendo o texto atual visível — o Mestre compara e aprova.
+3. Após aprovação do Mestre, aplicar no HTML (desktop E mobile quando o texto existir nos dois), remover a marca e registrar no changelog.
+4. Toda copy nova segue os mesmos campos: elemento, texto, contexto/imagem da seção.
+
+## Regras de copy (invioláveis)
+
+- **Honestidade absoluta:** só prometer o que o FlowNC v4 FAZ hoje. Roadmap (linter em tempo real, tradução de dialetos) só na faixa "No roadmap". **Proibido depoimento, número de usuários ou prova social inventada.**
+- **Público:** programador/operador CNC BR (usa) + dono/gestor (paga). Estágio problema-consciente: nomear a dor antes de apresentar a categoria "editor CNC".
+- **Ângulo central (decisão fechada):** ★ "máquina rodando sem parar" (Versão C híbrida) — vender UTILIZAÇÃO para o dono e ALÍVIO para o operador.
+- **Vocabulário:** o do chão de fábrica (rodar programa, quebrar ferramenta, máquina parada, fuso girando, magazine). Zero hype ("revolucionário"), zero inglês desnecessário ("workflow", "features"). Glossário: Anexo B da pesquisa.
+- **Padrão benefício→prova:** toda afirmação vem com número real, captura ou fato concreto ("Na prática:"). Nunca benefício solto.
+- **CTA único:** "Baixar o FlowNC Beta (grátis)" e variações aprovadas ("Quero testar o FlowNC Beta", "Baixar grátis"). Nada de CTAs concorrentes.
+- **Urgência:** só a real (fim do beta 01/09/2026, condição de fundador). Countdown falso/escassez artificial = proibido.
+- **Vocabulário padronizado (2026-07-04):** usar **"fábrica"** no lugar de "oficina" em copy nova (padrão definido pelo Mestre).
+
+---
+
+# PARTE 1 — DESKTOP (`site/index.html`)
+
+## §0. Metadados e navegação
+
+| Elemento | Texto em uso |
+|---|---|
+| `<title>` | FlowNC — O editor CNC moderno para o chão de fábrica |
+| Meta description | Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. |
+| Badge da marca (navbar) | Beta v4.0 |
+| Links do menu | O Problema · Solução · Economia · FAQ |
+| Botão do menu (sticky) | Baixar grátis |
+
+## §1. Hero (Bloco 1 — Atenção)
+
+**Contexto:** fundo azul-escuro com G-code sutil (programa `O1001 USINAGEM BLOCO MOTOR`); imagem = 📷 `hero-lote-completo@2x.png` (tela Edições em Lote com chips laranja e botão Executar).
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker (linha acima do H1) | Editor CNC moderno · 100% em português |
+| H1 | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
+| Subheadline | Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia, sem contratar ninguém. |
+| CTA primário | Baixar o FlowNC Beta (grátis) |
+| Microtexto sob o CTA | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
+| Alt da imagem | Tela Edições em Lote do FlowNC em dark mode com programas e chips de alteração |
+
+## §2. Dor (Bloco 2 — `#problema`)
+
+**Contexto:** seção clara; storytelling + 4 cards com ícones SVG lineares (relógio, setas de repetição, balões de fala, raio).
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | O gargalo não é a sua máquina — é o preparo dos programas. |
+| H2 | A rotina que trava o chão de fábrica |
+| Storytelling | Toda oficina conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho — e tanto medo de deixar passar erro — que o operador empurra pra depois. Resultado: um equipamento de centenas de milhares de reais parado, esperando texto. |
+| Card 1 | **Máquina esperando programa** — O magazine está montado, a máquina podia emendar um programa no outro a noite toda. Mas preparar a fila no bloco de notas dá tanto trabalho que ninguém monta — e o fuso fica parado. |
+| Card 2 | **Retrabalho** — O cliente mudou o inserto e agora são 30 programas pra corrigir. Um por um. A mesma edição, trinta vezes. Quando termina, o turno já acabou. |
+| Card 3 | **Torre de Babel** — Fanuc fala uma língua, Siemens fala outra, Haas fala outra. Usar o código errado na máquina errada é receita pra alarme — ou pior. |
+| Card 4 | **Medo de errar** — Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo. Esse medo trava o operador antes de cada envio. |
+| CTA secundário | Veja como resolver ↓ (âncora para `#solucao`) |
+
+> ⚠ Storytelling ainda usa "oficina" — candidato a padronizar para "fábrica" (pendência 1).
+
+## §3. Solução (Bloco 3 — `#solucao`)
+
+**Contexto:** 4 linhas texto↔imagem alternadas; cada uma com badge de benefício, H3, parágrafo e caixa "Na prática:" (fato concreto — nunca "veja na tela").
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | FlowNC: edite em lote, confira antes de gravar e publique com confiança — tudo em português. |
+| H2 | A fila do dia montada em minutos — não em uma tarde inteira. |
+| Subtítulo | O FlowNC é o editor CNC moderno, em português, que transforma horas de preparo manual em minutos de trabalho conferido — do lote inteiro ao último caractere. |
+
+**Pilar 1 — badge `EDIÇÃO EM LOTE`** · 📷 `hero-lote-completo@2x.png`
+- H3: Monte a alteração uma vez. Aplique na pasta inteira.
+- Parágrafo: Selecione os programas, configure a troca (substituir, inserir bloco, remover comando ou renomear) e veja exatamente o que vai mudar em cada arquivo — antes de gravar qualquer coisa. O que levava uma tarde, termina em minutos.
+- Na prática: monte a troca (ex.: M08 → M07), selecione 30 programas e cada arquivo mostra o seu chip com o que será alterado — nada muda antes de você mandar.
+
+**Pilar 2 — badge `CONFERÊNCIA`** · 📷 `solucao-relatorio-auditoria@2x.png`
+- H3: Conflitos aparecem antes. Resultados aparecem depois.
+- Parágrafo: Se um código não existe no programa ou se há conflito entre alterações, o FlowNC avisa com um badge âmbar **antes** de você executar. Depois, o relatório mostra exatamente o que foi aplicado em cada programa — linha por linha.
+- Na prática: ao final, o relatório confirma "30 de 30 programas alterados", troca por troca, linha por linha — é a sua conferência documentada antes de mandar pra máquina.
+
+**Pilar 3 — badge `EDITOR`** · 📷 `solucao-editor-2d@2x.png` (imagem-vitrine da página)
+- H3: Código colorido, clique interativo, desfazer — dentro do mesmo app.
+- Parágrafo: O editor destaca cada família de código por cor (G em azul, M em laranja, coordenadas em verde, comentários em cinza), com pesquisa rápida, ir para linha (Ctrl+G) e desfazer imediato após salvar. Tudo no mesmo ambiente, sem trocar de programa.
+- Na prática: com cada família numa cor, um comando fora do lugar salta aos olhos na hora — antes de ir pra máquina, não depois do alarme.
+
+**Pilar 4 — badge `BIBLIOTECA POR MÁQUINA`** · 📷 `solucao-perfil-maquina@2x.png`
+- H3: Seus cabeçalhos, ciclos e sub-rotinas a um clique — organizados por máquina.
+- Parágrafo: Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e snippets. Salvou uma vez, usa sempre. Troca de máquina no seletor do topo e o FlowNC carrega a biblioteca certa.
+- Na prática: troque do torno para o centro no seletor do topo e a biblioteca certa carrega na hora — comando de Fanuc não vai parar no programa da Siemens.
+
+| Elemento | Texto em uso |
+|---|---|
+| Faixa roadmap | No roadmap: validação de códigos perigosos em tempo real · tradução automática entre dialetos de controladores. Quando estiver pronto, você será o primeiro a saber. |
+| CTA da seção | Baixar o FlowNC Beta (grátis) + micro "Grátis até 01/09/2026 · Windows · Funciona offline" |
+
+## §4. ROI / Economia (Bloco 4 — `#economia`)
+
+**Contexto:** seção escura; tabela Manual×FlowNC, gráfico de barras (HTML/CSS) e 2 cards de âncora de custo.
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | Faça a conta: 5 horas de edição manual viram minutos — e cada hora de fuso parado custa mais que meses de FlowNC. |
+| H2 | Mais horas de fuso girando, com a mesma equipe. |
+| Subtítulo | Cenário real de uma fábrica com 30 programas para ajustar: |
+| Tabela — Tempo | Na mão: ~10 min por programa × 30 = **~5 horas** · FlowNC: Montar a alteração + executar = **minutos** |
+| Tabela — Custo do operador | Na mão: ~5h × R$20/h = **~R$100 por lote** · FlowNC: Fração do tempo |
+| Tabela — Risco | Na mão: Cada arquivo aberto é uma chance de erro · FlowNC: Pré-visualização + aviso antes de gravar |
+| Disclaimer | (Valores médios de mercado — faça a conta com os seus.) |
+| Gráfico — título | Tempo para alterar 30 programas |
+| Gráfico — barras | "Na mão (bloco de notas) · ~5 horas · ~5h de edição manual cansativa" × "Com o FlowNC · Minutos" |
+| Card 1 | **Hora-máquina parada** — Uma hora de máquina parada custa entre R$150 e R$250 na maioria das fábricas brasileiras. Uma fresa de topo quebrada por código errado custa de R$150 a R$600. O FlowNC custa menos que um inserto. |
+| Card 2 | **Utilização por turno** — Sua máquina só dá lucro com o fuso girando. Programas prontos e conferidos em minutos significam a fila do dia montada cedo — e a máquina emendando um programa no outro, inclusive à noite. Cada hora a mais de fuso por dia é produção que você já estava pagando pra ter, mas não tinha. |
+| CTA da seção | Baixar o FlowNC Beta (grátis) + micro "Grátis até 01/09/2026 · Funciona offline · Sem cartão" |
+
+> ⚠ Valores R$150–250/h e R$150–600 (fresa) são **estimativas a confirmar** (Anexo C da pesquisa). O disclaimer cobre a página, mas não usar em anúncio sem validar.
+
+## §5. Comparativo (Bloco 5 — `#comparativo`)
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | Por que não continuar no grátis? Porque grátis não edita em lote, não avisa conflito, não gera relatório e não fala português. |
+| H2 | FlowNC vs. o que você usa hoje |
+| Colunas | Recurso · FlowNC · Grátis (Notepad++ / NC Viewer) · Editores tradicionais (em inglês) |
+| Linhas (12) | Edição em lote (pasta inteira) · Pré-visualização antes de gravar · Avisos de conflito · Relatório do que mudou · Interface em português (PT-BR) · Suporte em português · Interface moderna (dark mode, 2026) · Perfis por máquina · Snippets editáveis por máquina · Preço em R$ (✓ grátis no beta / Grátis / US$250–575 dólar) · Funciona 100% offline · Pix na compra (pós-beta) |
+| Nota | (Comparação baseada em recursos publicados dos concorrentes em julho/2026.) |
+
+## §6. Prova / Convite de fundador (Bloco 6 — `#depoimentos`)
+
+**Contexto:** SEM depoimentos (regra de honestidade — entram só quando existirem de verdade, com nome/cidade/foto reais). Hoje o bloco é o convite de fundador com 3 cards de benefício.
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | Feito no Brasil, em português, por quem entende a rotina da usinagem. |
+| H2 | Seja um dos primeiros a testar |
+| Storytelling | O FlowNC está em fase beta — e os primeiros testadores estão ajudando a moldar o produto. Se você trabalha com programação CNC no dia a dia, sua opinião vale mais do que qualquer pesquisa de mercado. // Queremos saber: o que funciona, o que falta, o que atrapalha. Em troca, você recebe acesso antecipado e gratuito ao FlowNC completo — enquanto os outros ainda vão estar editando no bloco de notas. |
+| Card 1 | **Acesso completo, grátis** — Todos os recursos liberados até 01/09/2026. Sem versão capada, sem função escondida atrás de cadastro — o FlowNC inteiro, de graça, durante o beta. |
+| Card 2 | **Você molda o produto** — O que os primeiros testadores apontarem — o que funciona, o que falta, o que atrapalha — vira prioridade de desenvolvimento. Seu feedback vai direto pra quem faz o app. |
+| Card 3 | **Condição de fundador** — Quem participa do beta é avisado primeiro do lançamento oficial e garante condição especial de preço — antes de todo mundo. ⚠ *Promessa pública — falta o Mestre formalizar qual será a condição (pendência 2).* |
+| CTA da seção | Quero testar o FlowNC Beta + micro "Grátis até 01/09/2026 · Só pede um e-mail" |
+| Selo | 🇧🇷 Feito no Brasil · Suporte em PT-BR · Dados 100% no seu PC |
+
+## §7. Oferta Beta + download (Bloco 7 — `#baixar`)
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | Sem cartão, sem cadastro longo — só o e-mail pra te avisar das versões novas. |
+| H2 | Grátis durante o beta. Em troca, queremos seu feedback. |
+| Subtítulo | O FlowNC Beta é gratuito até **01/09/2026**. Não precisa de cartão, não precisa de cadastro longo — só um e-mail para avisarmos quando sair versão nova ou quando o lançamento oficial chegar. // Seus arquivos ficam no seu PC. Nada sobe pra nuvem. Nada sai da sua máquina. |
+| Form — label 1 | E-mail * (placeholder: seu@email.com) |
+| Form — label 2 | Nome (opcional) (placeholder: Como podemos te chamar?) |
+| Form — botão | Baixar o FlowNC Beta |
+| Form — microcopy | Download direto em ZIP · Sem spam — só avisos de versão nova e do lançamento · Você sai da lista quando quiser |
+| Form — erro (JS) | Confira o endereço de e-mail e tente de novo. |
+| Form — sucesso (JS) | Pronto! O download vai começar em instantes. Se não começar, clique aqui para baixar manualmente. |
+
+**Guia SmartScreen (3 passos, com 2 simulações visuais da tela azul em HTML/CSS):**
+- Título: Primeira vez abrindo? O Windows pode mostrar avisos — é normal. Siga os 3 passos.
+- Intro: O FlowNC Beta ainda não tem assinatura digital (ela entra no lançamento oficial). Por isso o navegador e o Windows podem desconfiar de um programa que ainda não conhecem. Nada foi bloqueado de verdade — é só confirmar que você quer prosseguir:
+- PASSO 1 — no navegador: Se o Chrome/Edge segurar o download com "arquivo não é baixado com frequência": → clique nos **três pontinhos (⋯)** ao lado do download e em **"Manter"** (ou "Manter assim mesmo").
+- PASSO 2 — extraia o ZIP (não pule!): Clique com o botão direito no ZIP baixado → **"Extrair Tudo…"** → escolha uma pasta (ex.: Área de Trabalho). **Não** execute o FlowNC.exe de dentro do ZIP — assim ele não consegue salvar seus dados e não abre.
+- PASSO 3 — no aviso azul do Windows: Ao abrir o **FlowNC.exe**, pode aparecer a tela azul "O Windows protegeu o computador": → clique em **"Mais informações"** e depois em **"Executar assim mesmo"**. Só na primeira vez.
+- Faixa final: O FlowNC não acessa a internet, não coleta dados e não altera nada fora da pasta que você escolher. Seu PC, suas regras.
+
+## §8. FAQ (Bloco 8 — `#faq`) — 10 perguntas
+
+| # | Pergunta | Resposta (resumo fiel — texto integral no HTML) |
+|---|---|---|
+| 1 | Funciona com a minha máquina? | Se lê G-code (Fanuc, Siemens, Haas, Mazak, Heidenhain…), serve; edita arquivo-texto padrão; perfis evitam misturar comandos. |
+| 2 | Preciso de internet pra usar? | Não; 100% offline; ideal pro chão de fábrica. |
+| 3 | O pessoal de TI precisa liberar alguma coisa? | Executável portátil; extrai o ZIP e roda; sem admin, sem alterar o sistema. |
+| 4 | O que acontece quando o beta acabar em 01/09? | Aviso nos últimos 7 dias; depois tela com link p/ nova versão ou compra; arquivos intactos. |
+| 4b | Quanto vai custar depois do beta? | Preço anunciado antes do fim do beta; em reais, Pix e NF; referência "menos que uma fresa de topo"; beta tester tem condição especial. |
+| 5 | Vai ter nota fiscal? | Sim, no lançamento; beta é gratuito. |
+| 6 | Roda em qual Windows? | Windows 10+ (64 bits), sem hardware especial. |
+| 7 | E pastas grandes, centenas de programas? | Feito pra isso; lote seleciona quantos quiser; lista não trava. |
+| 8 | Vocês veem meus programas? | Não; 100% local, zero telemetria; único dado é o e-mail do formulário, só para avisos. |
+| 9 | Preciso saber programar pra usar? | Não; feito pra operador/preparador/programador; interface em português e visual. |
+
+## §9. Fechamento + rodapé (Bloco 9)
+
+| Elemento | Texto em uso |
+|---|---|
+| Kicker | Volte pra produção. Deixe o retrabalho com o FlowNC. |
+| H2 | O gargalo não é a sua máquina. **É o bloco de notas.** |
+| Subheadline | A fila de programas pronta e conferida em minutos — é isso que separa uma máquina parada de uma máquina rodando sem parar. |
+| CTA terminal | Baixar o FlowNC Beta (grátis) + micro "Grátis até 01/09/2026 · Windows · Offline · Sem cartão · Sem cadastro longo" |
+| Rodapé | v4.0 · Beta · contato.flownc@gmail.com · Piracicaba, SP — Brasil · Termos de Uso · Política de Privacidade · © 2026 Rafael Eleotério · Todos os direitos reservados. |
+
+---
+
+# PARTE 2 — MOBILE (`site/mobile.html`)
+
+**Contexto:** versão compacta app-native; celular é redirecionado para ela automaticamente. Papel do mobile: **capturar o e-mail e mandar o link pro PC** (o FlowNC é software Windows). Só os textos que divergem do desktop:
+
+| Elemento | Texto em uso |
+|---|---|
+| `<title>` | FlowNC Mobile — O editor CNC moderno |
+| Hero | kicker/H1 iguais ao desktop; subheadline SEM a 2ª frase ("A máquina para de esperar…") |
+| Card de conversão — título | 📩 Pegar o link para baixar no PC |
+| Card de conversão — texto | O FlowNC é um software para Windows (PC). Digite seu e-mail para participar do Beta gratuito e receber o link do instalador portátil: |
+| Botão | Quero o link de download → |
+| Microcopy | Sem spam — só avisos de versão nova e do lançamento. |
+| Link direto | Ou baixar o arquivo .zip direto no celular (211 MB) ⚠ *baixa sem e-mail — decisão pendente do Mestre (pendência 4)* |
+| Sucesso (JS) | ✅ Cadastro recebido! Aqui está o seu link de download: Baixar FlowNC Beta (.zip · 211 MB) — Dica: copie este link e abra no computador da fábrica — o FlowNC roda no Windows. |
+| Dor — H2 | A rotina que trava a fábrica (3 cards: Máquina esperando programa · Retrabalho interminável · Medo de quebrar ferramenta) |
+| Solução — kicker | Edite em lote · Confira · Publique |
+| Solução — pilares | mesmos badges do desktop; H3/parágrafos encurtados (texto integral no HTML) |
+| Economia — cards | "NA MÃO: ~5 Horas por lote / Cada arquivo aberto manualmente é uma chance de erro" × "COM O FLOWNC: Minutos / Montagem visual, pré-visualização de chips e gravação atômica" |
+| Comparativo | 4 itens: lote · pré-visualização · avisos+relatório · PT-BR |
+| FAQ | 4 itens: máquina compatível · internet · TI/admin · preço pós-beta |
+| Barra fixa inferior | FlowNC Beta v4.0 · Grátis até 01/09/2026 · Windows · botão "Baixar grátis ↓" |
+
+> ⚠ "gravação atômica" (card Economia) é jargão técnico — candidato a simplificar (pendência 5).
+
+---
+
+# PARTE 3 — Textos legais
+
+- `site/termos.html` — Termos de Uso (versão simples).
+- `site/privacidade.html` — Política de Privacidade (dados locais; e-mail só para avisos; Cloudflare Web Analytics sem cookies; e-mails em D1/KV).
+- Alterações nesses textos também passam por este contrato (adicionar seção aqui quando forem refinados).
+
+# Pendências de copy (fila de refino para agentes)
+
+1. Padronizar "oficina"→"fábrica" nos pontos restantes (storytelling do §2; conferir com o Mestre antes).
+2. Formalizar a **condição de fundador** (§6, card 3) — o que exatamente o beta tester ganha no lançamento.
+3. Confirmar valores de mercado do §4 (hora-máquina R$150–250, fresa R$150–600) antes de usar em anúncio.
+4. Decidir o link direto sem e-mail no mobile (vaza lead × reduz atrito).
+5. Simplificar "gravação atômica" no mobile.
+6. v2 (pós-tráfego): banco de headlines alternativas para teste A/B — §6 da pesquisa (headlines 1–10).
+
+
+---
+
+## Bloco 10 — E-mail de boas-vindas ao lead (transacional)
+
+> Enviado automaticamente pelo `/api/lead` (Resend) quando o visitante se cadastra. Objetivo: relacionamento (agradecer a confiança), reforçar o link de download, desarmar o aviso do SmartScreen e abrir canal direto (Reply-To = Gmail). **Só sai com domínio verificado no Resend.**
+
+**Assunto:** Seu download do FlowNC Beta — obrigado pela confiança
+
+**Corpo (texto):**
+
+Olá, {nome}! *(sem nome: "Olá!")*
+
+Obrigado por se cadastrar para testar o FlowNC — o editor CNC em português que monta a fila inteira de programas em minutos.
+
+Seu link de download (Windows, .zip, ~211 MB):
+{DOWNLOAD_URL}
+
+Como abrir (leva 1 minuto):
+1. Extraia o ZIP em qualquer pasta do PC.
+2. Dê dois cliques em FlowNC.exe.
+3. Se o Windows mostrar o aviso azul "O Windows protegeu o computador" (SmartScreen), clique em "Mais informações" e depois em "Executar assim mesmo". O aviso aparece porque o beta ainda não tem assinatura digital paga — o programa roda 100% offline e não mexe em nada além das pastas que você escolher.
+
+O beta é gratuito até 01/09/2026. Em troca, pedimos só uma coisa: seu feedback. Achou um problema, sentiu falta de algo ou quer sugerir uma melhoria? É só RESPONDER este e-mail — cai direto comigo.
+
+Abraço,
+Rafael Eleotério
+FlowNC — contato.flownc@gmail.com
+
+# Changelog
+
+- **2026-07-03 (v1.0):** copy escrita na sessão P1 e implementada no site.
+- **2026-07-03:** revisão de conversão — 13 correções aplicadas (depoimentos falsos → convite de fundador; "Prova:"→"Na prática:"; PILAR→badges de benefício; FAQ de preço; microcopy anti-spam; kickers sem duplicação; datas com ano; menu enxuto; "Volte pra produção"; sem ®).
+- **2026-07-04 (v2.0):** documento refeito como CONTRATO sincronizado com o site: "fábrica" padronizado pelo Mestre em vários pontos; guia SmartScreen expandido para 3 passos com simulações visuais; honeypot anti-bot nos formulários; envio de lead para `/api/lead` no mobile.
+- **2026-07-04:** Bloco 10 novo — e-mail transacional de boas-vindas ao lead (implementado em `site/functions/api/lead.js`; aguarda domínio verificado no Resend para ativar).
