@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC — Design System da Página de Vendas · v2.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+/* ══════════════════════════════════════════════════════════════
+   TOKENS DO SITE (fonte: 02-DS-PAGINA.md v2.0 · espelho de site/style.css)
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* Marca */
+  --brand-blue: #2E6BE6;
+  --brand-blue-hover: #1D58CD;
+  --brand-blue-lt: #5AA0FF;
+  --brand-dark: #0A0E1A;
+  --brand-surface: #141C26;
+
+  /* Ação / Conversão (exclusivo CTA) */
+  --cta-orange: #E85D04;
+  --cta-orange-hover: #FF7A2F;
+  --cta-orange-active: #D05103;
+
+  /* Seções claras */
+  --bg-light: #F8FAFC;
+  --surface-light: #FFFFFF;
+  --border-light: #E2E8F0;
+  --tx-1-light: #0F172A;
+  --tx-2-light: #334155;
+  --tx-3-light: #64748B;
+
+  /* Seções escuras */
+  --bg-dark: #0A0E1A;
+  --surface-dark: #141C26;
+  --surface-dark-2: #1E2A38;
+  --border-dark: #2A384A;
+  --tx-1-dark: #F8FAFC;
+  --tx-2-dark: #94A3B8;
+  --tx-3-dark: #64748B;
+
+  /* ── TEMA CLARO DO SITE (VC — Versão Clara · NOVO v2.0) ── */
+  --vc-bg: #F4F7FB;
+  --vc-hero-a: #E9EFFA;
+  --vc-hero-b: #F8FAFC;
+  --vc-surface: #FFFFFF;
+  --vc-surface-2: #EDF1F8;
+  --vc-border: #DCE4F0;
+  --vc-border-strong: #B9C6DA;
+  --vc-grid-line: rgba(46,107,230,.07);
+
+  /* Semânticas */
+  --ok: #10B981;  --ok-bg: rgba(16,185,129,.1);
+  --warn: #F59E0B; --warn-bg: rgba(245,158,11,.1);
+  --err: #EF4444;  --err-bg: rgba(239,68,68,.1);
+  --info: #3B82F6;
+
+  /* Tratamento de imagem (NOVO v2.0) */
+  --img-overlay: linear-gradient(180deg, rgba(10,14,26,.35) 0%, rgba(10,14,26,.82) 100%);
+  --img-overlay-lateral: linear-gradient(90deg, rgba(10,14,26,.88) 0%, rgba(10,14,26,.25) 65%, rgba(10,14,26,.05) 100%);
+  --img-filter: saturate(.78) contrast(1.06) brightness(.92);
+
+  /* Tipografia */
+  --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', 'Consolas', monospace;
+  --f-h1: clamp(32px, 5vw, 52px);
+  --f-h2: clamp(26px, 3.5vw, 38px);
+  --f-h3: clamp(20px, 2.5vw, 26px);
+  --f-body: 16px; --f-body-lg: 18px; --f-sm: 14px; --f-xs: 12px;
+
+  /* Espaço / raio / sombra / movimento */
+  --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-24:24px;
+  --sp-32:32px; --sp-48:48px; --sp-64:64px; --sp-80:80px; --sp-120:120px;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-pill:9999px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 32px rgba(10,14,26,.15);
+  --shadow-dark: 0 12px 32px rgba(0,0,0,.4);
+  --t: 180ms cubic-bezier(.16,1,.3,1);
+  --max-w: 1200px; --header-h: 72px;
+
+  /* chrome do próprio documento DS */
+  --doc-nav-w: 264px;
+}
+
+/* ══════════ CHROME DO DOCUMENTO ══════════ */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--sans); background:#EEF2F8; color:var(--tx-1-light);
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms!important; transition-duration:.01ms!important; }
+  html{ scroll-behavior:auto; }
+}
+
+/* ── Menu lateral ── */
+.doc-nav{
+  position:fixed; inset:0 auto 0 0; width:var(--doc-nav-w);
+  background:var(--brand-dark); color:var(--tx-2-dark);
+  display:flex; flex-direction:column; z-index:100;
+  border-right:1px solid var(--border-dark);
+}
+.doc-nav .nav-brand{
+  padding:22px 20px 18px; border-bottom:1px solid var(--border-dark);
+  display:flex; align-items:center; gap:10px;
+}
+.doc-nav .nav-brand img{ height:26px; display:block; }
+.doc-nav .nav-brand .nb-txt{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--tx-3-dark); font-weight:600; margin-top:2px; }
+.doc-nav .nav-scroll{ overflow-y:auto; flex:1; padding:14px 0 24px; }
+.doc-nav .nav-scroll::-webkit-scrollbar{ width:6px; }
+.doc-nav .nav-scroll::-webkit-scrollbar-thumb{ background:var(--border-dark); border-radius:3px; }
+.doc-nav .nav-group{ font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--tx-3-dark); padding:16px 20px 6px; font-weight:600; }
+.doc-nav a{
+  display:flex; align-items:baseline; gap:10px; padding:8px 20px;
+  color:var(--tx-2-dark); text-decoration:none; font-size:13.5px;
+  border-left:3px solid transparent; transition:var(--t);
+}
+.doc-nav a .n{ font-family:var(--mono); font-size:11px; color:var(--tx-3-dark); min-width:20px; }
+.doc-nav a:hover{ color:var(--tx-1-dark); background:rgba(255,255,255,.03); }
+.doc-nav a.active{
+  color:var(--tx-1-dark); border-left-color:var(--cta-orange);
+  background:linear-gradient(90deg, rgba(232,93,4,.12), transparent 70%);
+}
+.doc-nav a.active .n{ color:var(--cta-orange); }
+.doc-nav .nav-foot{ padding:14px 20px; border-top:1px solid var(--border-dark); font-size:11px; color:var(--tx-3-dark); font-family:var(--mono); }
+
+/* ── Área de conteúdo ── */
+.doc-main{ margin-left:var(--doc-nav-w); }
+.doc-sec{ max-width:1060px; margin:0 auto; padding:72px 48px 40px; }
+.doc-sec + .doc-sec{ border-top:1px solid #DCE4F0; }
+.sec-tag{
+  font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.12em;
+  color:var(--cta-orange); text-transform:uppercase; display:flex; align-items:center; gap:10px;
+}
+.sec-tag::after{ content:""; height:1px; width:56px; background:var(--cta-orange); opacity:.5; }
+.doc-sec h2{ font-size:clamp(26px,3vw,34px); font-weight:700; letter-spacing:-.01em; margin:10px 0 6px; }
+.doc-sec .lede{ font-size:16px; color:var(--tx-2-light); max-width:760px; margin-bottom:34px; }
+.doc-sec h3{ font-size:19px; font-weight:700; margin:42px 0 6px; }
+.doc-sec h3 .h3n{ font-family:var(--mono); font-size:12px; color:var(--tx-3-light); margin-right:8px; }
+.doc-sec h4{ font-size:15px; font-weight:600; margin:26px 0 8px; }
+.doc-sec p{ max-width:760px; color:var(--tx-2-light); font-size:14.5px; margin-bottom:10px; }
+.doc-sec code{ font-family:var(--mono); font-size:12.5px; background:#E4EAF3; padding:1px 6px; border-radius:4px; color:#1D3A6E; }
+.hint{ font-size:12.5px; color:var(--tx-3-light); }
+
+/* status pills de governança */
+.st{ display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.05em; padding:2px 9px; border-radius:var(--radius-pill); vertical-align:2px; }
+.st-ar{ background:var(--ok-bg); color:#0B7A54; border:1px solid rgba(16,185,129,.35); }      /* ✅ NO AR */
+.st-ap{ background:rgba(232,93,4,.1); color:#B54903; border:1px solid rgba(232,93,4,.35); }   /* 🔶 APROVAR */
+.st-nv{ background:rgba(46,107,230,.1); color:#1D58CD; border:1px solid rgba(46,107,230,.35);}/* ◆ NOVO v2.0 */
+
+/* painéis de demonstração */
+.demo{ border:1px solid #D8E0EC; border-radius:var(--radius-lg); overflow:hidden; margin:14px 0 6px; box-shadow:var(--shadow-sm); }
+.demo .demo-head{
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--mono); font-size:11px; color:var(--tx-3-light);
+  background:#F2F5FA; padding:7px 14px; border-bottom:1px solid #E2E8F2;
+}
+.demo .demo-body{ padding:30px; }
+.demo .on-dark{ background:var(--bg-dark); }
+.demo .on-surface-dark{ background:var(--surface-dark); }
+.demo .on-light{ background:var(--bg-light); }
+.demo .on-vc{ background:var(--vc-bg); }
+.demo-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:900px){ .demo-grid{ grid-template-columns:1fr; } }
+
+/* tabelas de spec */
+table.spec{ width:100%; border-collapse:collapse; font-size:13px; margin:12px 0 6px; background:#fff; border:1px solid #E2E8F2; border-radius:8px; overflow:hidden; }
+table.spec th{ text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--tx-3-light); background:#F2F5FA; padding:9px 14px; border-bottom:1px solid #E2E8F2; }
+table.spec td{ padding:9px 14px; border-bottom:1px solid #EEF2F7; vertical-align:top; color:var(--tx-2-light); }
+table.spec tr:last-child td{ border-bottom:none; }
+table.spec td:first-child{ font-family:var(--mono); font-size:12px; color:var(--tx-1-light); white-space:nowrap; }
+
+/* swatches */
+.sw-row{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px; margin:14px 0; }
+.sw{ border:1px solid #DDE4EF; border-radius:10px; overflow:hidden; background:#fff; }
+.sw .chip{ height:64px; position:relative; }
+.sw .chip .cx{ position:absolute; right:8px; bottom:6px; font-family:var(--mono); font-size:10px; padding:1px 6px; border-radius:4px; background:rgba(255,255,255,.85); color:#0F172A; }
+.sw .meta{ padding:8px 10px; }
+.sw .meta b{ display:block; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--tx-1-light); }
+.sw .meta span{ font-size:11px; color:var(--tx-3-light); }
+
+/* ══════════ COMPONENTES DO SITE (espelho fiel) ══════════ */
+.btn{ display:inline-flex; align-items:center; justify-content:center; font-family:var(--sans); font-weight:700; border-radius:var(--radius-md); cursor:pointer; text-decoration:none; border:none; transition:var(--t); }
+.btn-primary{ height:56px; padding:0 32px; font-size:18px; background:var(--cta-orange); color:var(--tx-1-dark); box-shadow:var(--shadow-md); }
+.btn-primary:hover{ background:var(--cta-orange-hover); transform:translateY(-2px); }
+.btn-ghost{ height:48px; padding:0 24px; font-size:15px; font-weight:600; background:transparent; border:1px solid var(--border-dark); color:var(--tx-1-dark); }
+.btn-ghost:hover{ background:rgba(255,255,255,.05); }
+.btn-ghost.lgt{ border-color:var(--border-light); color:var(--tx-1-light); }
+.btn-ghost.lgt:hover{ background:rgba(15,23,42,.04); }
+.micro-text{ font-size:13px; color:var(--tx-2-dark); font-family:var(--sans); }
+.micro-text.lgt{ color:var(--tx-3-light); }
+
+.pain-card{ background:var(--surface-light); border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:var(--sp-24); box-shadow:var(--shadow-sm); transition:var(--t); max-width:320px; }
+.pain-card:hover{ transform:translateY(-3px); border-color:var(--brand-blue); }
+.pain-card .card-icon{ width:44px; height:44px; border-radius:10px; background:rgba(46,107,230,.09); color:var(--brand-blue); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.pain-card .card-icon svg{ width:24px; height:24px; }
+.pain-card h5{ font-size:16px; font-weight:700; color:var(--tx-1-light); margin-bottom:6px; }
+.pain-card p{ font-size:13.5px; color:var(--tx-2-light); margin:0; }
+
+.roi-lead{ background:var(--surface-dark-2); border:1px solid rgba(232,93,4,.45); border-radius:var(--radius-lg); padding:28px; max-width:520px; box-shadow:var(--shadow-dark); }
+.roi-lead .roi-ic{ color:var(--cta-orange); margin-bottom:14px; }
+.roi-lead h5{ color:var(--tx-1-dark); font-size:18px; font-weight:700; margin-bottom:4px; }
+.roi-lead .big{ font-family:var(--mono); font-size:30px; font-weight:600; color:var(--cta-orange-hover); letter-spacing:-.01em; }
+.roi-lead p{ color:var(--tx-2-dark); font-size:13.5px; margin:8px 0 0; }
+
+.chip-alt{ display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; font-weight:500; padding:3px 10px; border-radius:var(--radius-pill); background:rgba(232,93,4,.14); border:1px solid rgba(232,93,4,.45); color:var(--cta-orange-hover); }
+.chip-alt .x{ opacity:.65; }
+
+.badge-national{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--tx-2-light); background:var(--surface-light); border:1px solid var(--border-light); border-radius:var(--radius-pill); padding:8px 16px; }
+
+.accordion-item{ border-bottom:1px solid var(--border-light); background:var(--surface-light); }
+.accordion-item:first-child{ border-top:1px solid var(--border-light); }
+.accordion-btn{ width:100%; min-height:56px; display:flex; justify-content:space-between; align-items:center; gap:12px; background:none; border:none; font-family:var(--sans); font-size:15px; font-weight:600; color:var(--tx-1-light); text-align:left; padding:14px 18px; cursor:pointer; }
+.accordion-btn .chev{ transition:var(--t); color:var(--tx-3-light); flex:none; }
+.accordion-item.is-open .chev{ transform:rotate(180deg); }
+.accordion-content{ display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--t); }
+.accordion-item.is-open .accordion-content{ grid-template-rows:1fr; }
+.accordion-content > div{ overflow:hidden; }
+.accordion-body{ padding:0 18px 16px; font-size:13.5px; color:var(--tx-2-light); }
+
+details.smartscreen-details{ max-width:640px; border:1px solid rgba(46,107,230,.4); border-radius:var(--radius-md); background:rgba(46,107,230,.06); }
+details.smartscreen-details summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:14px 18px; font-size:14.5px; font-weight:600; color:var(--tx-1-dark); }
+details.smartscreen-details summary::-webkit-details-marker{ display:none; }
+details.smartscreen-details summary .chev{ margin-left:auto; transition:var(--t); color:var(--tx-2-dark); }
+details.smartscreen-details[open] summary .chev{ transform:rotate(180deg); }
+details.smartscreen-details .ss-body{ padding:0 18px 16px; font-size:13px; color:var(--tx-2-dark); }
+
+.form-input{ width:100%; max-width:360px; height:48px; padding:0 16px; font-family:var(--sans); font-size:15px; background:var(--surface-dark); border:1px solid var(--border-dark); border-radius:var(--radius-md); color:var(--tx-1-dark); outline:none; transition:var(--t); }
+.form-input:focus{ border-color:var(--brand-blue); box-shadow:0 0 0 3px rgba(46,107,230,.3); }
+.form-input::placeholder{ color:var(--tx-3-dark); }
+
+/* blueprint de página */
+.bp{ border:1px solid #D8E0EC; border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm); font-family:var(--mono); font-size:11px; }
+.bp .band{ display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(127,141,163,.18); }
+.bp .band:last-child{ border-bottom:none; }
+.bp .b-dark{ background:var(--bg-dark); color:var(--tx-2-dark); }
+.bp .b-dark b{ color:var(--tx-1-dark); }
+.bp .b-sdark{ background:var(--surface-dark); color:var(--tx-2-dark); }
+.bp .b-sdark b{ color:var(--tx-1-dark); }
+.bp .b-light{ background:var(--bg-light); color:var(--tx-3-light); }
+.bp .b-light b{ color:var(--tx-1-light); }
+.bp .b-white{ background:var(--surface-light); color:var(--tx-3-light); }
+.bp .b-white b{ color:var(--tx-1-light); }
+.bp .b-vc{ background:linear-gradient(180deg,var(--vc-hero-a),var(--vc-hero-b)); color:var(--tx-3-light); }
+.bp .b-vc b{ color:var(--tx-1-light); }
+.bp .band .tag-cta{ color:var(--cta-orange-hover); font-weight:600; }
+.bp-cols{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+@media(max-width:900px){ .bp-cols{ grid-template-columns:1fr; } }
+.bp-title{ font-family:var(--sans); font-size:13px; font-weight:700; margin-bottom:8px; color:var(--tx-1-light); }
+
+/* demos de imagem */
+.img-demo{ border-radius:10px; overflow:hidden; position:relative; height:190px; display:flex; align-items:flex-end; }
+.img-demo .fake-photo{ position:absolute; inset:0; }
+.img-demo .cap{ position:relative; z-index:2; padding:16px; color:var(--tx-1-dark); font-size:13px; font-weight:600; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+.ph-machine{ background:
+  radial-gradient(120px 60px at 70% 35%, rgba(90,160,255,.35), transparent 70%),
+  radial-gradient(200px 120px at 30% 70%, rgba(232,93,4,.22), transparent 70%),
+  linear-gradient(135deg, #232C3B 0%, #10161F 55%, #0A0E1A 100%); }
+.ph-machine::after{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.03) 34px 35px); }
+.frame-shot{ background:var(--bg-dark); border:1px solid var(--border-dark); border-radius:10px; box-shadow:var(--shadow-dark); overflow:hidden; }
+.frame-shot .fs-bar{ display:flex; gap:5px; padding:8px 10px; border-bottom:1px solid var(--border-dark); background:var(--surface-dark); }
+.frame-shot .fs-bar i{ width:9px; height:9px; border-radius:50%; background:var(--border-dark); }
+.frame-shot .fs-body{ padding:14px; font-family:var(--mono); font-size:11.5px; line-height:1.9; color:var(--tx-2-dark); }
+.gcode .g{ color:var(--brand-blue-lt); } .gcode .m{ color:var(--cta-orange-hover); } .gcode .c{ color:var(--ok); } .gcode .k{ color:var(--tx-3-dark); }
+
+/* mini-mockups hero */
+.mini-hero{ border-radius:10px; padding:26px 24px; min-height:190px; }
+.mini-hero .mh-h{ font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.25; max-width:340px; }
+.mini-hero .mh-s{ font-size:12px; margin:8px 0 14px; max-width:330px; }
+.mini-hero .mh-cta{ display:inline-block; background:var(--cta-orange); color:var(--tx-1-dark); font-size:12px; font-weight:700; padding:9px 16px; border-radius:6px; }
+.mini-hero .mh-micro{ display:block; font-size:10px; margin-top:7px; }
+.mh-dark{ background:radial-gradient(420px 200px at 85% 0%, rgba(46,107,230,.18), transparent 70%), var(--bg-dark); }
+.mh-dark .mh-h{ color:var(--tx-1-dark);} .mh-dark .mh-s{ color:var(--tx-2-dark);} .mh-dark .mh-micro{ color:var(--tx-3-dark);}
+.mh-vc{ background:
+  linear-gradient(var(--vc-grid-line) 1px, transparent 1px),
+  linear-gradient(90deg, var(--vc-grid-line) 1px, transparent 1px),
+  linear-gradient(180deg, var(--vc-hero-a), var(--vc-hero-b));
+  background-size:28px 28px, 28px 28px, 100% 100%; border:1px solid var(--vc-border); }
+.mh-vc .mh-h{ color:var(--tx-1-light);} .mh-vc .mh-s{ color:var(--tx-2-light);} .mh-vc .mh-micro{ color:var(--tx-3-light);}
+
+.do-dont{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+@media(max-width:900px){ .do-dont{ grid-template-columns:1fr; } }
+.dd{ border-radius:10px; padding:14px 16px; font-size:13px; }
+.dd b{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; margin-bottom:6px; }
+.dd.yes{ background:var(--ok-bg); border:1px solid rgba(16,185,129,.3); color:#14532D; }
+.dd.yes b{ color:#0B7A54; }
+.dd.no{ background:var(--err-bg); border:1px solid rgba(239,68,68,.3); color:#7F1D1D; }
+.dd.no b{ color:#B91C1C; }
+.dd ul{ margin:0 0 0 16px; } .dd li{ margin:3px 0; }
+
+/* capa de marca */
+.brand-cover{ background:
+  radial-gradient(560px 300px at 80% -10%, rgba(46,107,230,.25), transparent 65%),
+  radial-gradient(420px 260px at 10% 110%, rgba(232,93,4,.14), transparent 65%),
+  var(--brand-dark);
+  border-radius:16px; padding:56px 48px; color:var(--tx-1-dark); position:relative; overflow:hidden; margin-top:22px; }
+.brand-cover::after{ content:"G54 G90 M07 O2583 N010 G01 X12.5 Y-4.2 F800 M03 S2500 G43 H01 Z50. M08 T0101 G28 U0 W0 M30";
+  position:absolute; inset:auto 0 12px 0; font-family:var(--mono); font-size:10px; letter-spacing:.35em; color:rgba(148,163,184,.14); white-space:nowrap; padding-left:48px; }
+.brand-cover img{ height:44px; display:block; margin-bottom:26px; }
+.brand-cover .bc-tag{ font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--brand-blue-lt); margin-bottom:12px; }
+.brand-cover h1{ font-size:clamp(28px,3.6vw,44px); font-weight:700; letter-spacing:-.015em; line-height:1.15; max-width:640px; }
+.brand-cover h1 em{ font-style:normal; color:var(--cta-orange-hover); }
+.brand-cover .bc-sub{ color:var(--tx-2-dark); font-size:15.5px; max-width:600px; margin-top:14px; }
+.pillars{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:34px; }
+.pillar{ background:rgba(20,28,38,.75); border:1px solid var(--border-dark); border-radius:10px; padding:16px; }
+.pillar b{ display:block; font-size:13.5px; color:var(--tx-1-dark); margin-bottom:4px; }
+.pillar span{ font-size:12px; color:var(--tx-2-dark); }
+.pillar .pn{ font-family:var(--mono); font-size:10px; color:var(--cta-orange-hover); display:block; margin-bottom:8px; letter-spacing:.12em; }
+
+.type-spec{ background:#fff; border:1px solid #E2E8F2; border-radius:10px; padding:6px 0; }
+.type-row{ display:flex; align-items:baseline; gap:24px; padding:14px 20px; border-bottom:1px solid #EEF2F7; }
+.type-row:last-child{ border-bottom:none; }
+.type-row .tmeta{ font-family:var(--mono); font-size:11px; color:var(--tx-3-light); min-width:190px; }
+.sp-scale{ display:flex; align-items:flex-end; gap:10px; background:#fff; border:1px solid #E2E8F2; border-radius:10px; padding:20px; }
+.sp-bar{ background:var(--brand-blue); border-radius:3px 3px 0 0; width:34px; position:relative; }
+.sp-bar i{ position:absolute; top:-20px; left:0; right:0; text-align:center; font-family:var(--mono); font-size:9.5px; font-style:normal; color:var(--tx-3-light); }
+
+@media(max-width:960px){
+  .doc-nav{ display:none; }
+  .doc-main{ margin-left:0; }
+  .doc-sec{ padding:56px 22px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ MENU LATERAL ═══════════ -->
+<aside class="doc-nav" aria-label="Navegação do Design System">
+  <div class="nav-brand">
+    <img src="../../site/assets/img/logo_flownc.png" alt="FlowNC">
+    <div>
+      <div class="nb-txt">Design System</div>
+      <div class="nb-txt" style="color:var(--cta-orange)">Página de Vendas</div>
+    </div>
+  </div>
+  <nav class="nav-scroll">
+    <div class="nav-group">Marca</div>
+    <a href="#s00" class="active"><span class="n">00</span> Apresentação da Marca</a>
+    <div class="nav-group">Fundamentos</div>
+    <a href="#s01"><span class="n">01</span> Cores</a>
+    <a href="#s02"><span class="n">02</span> Tipografia</a>
+    <a href="#s03"><span class="n">03</span> Espaço, Raio &amp; Movimento</a>
+    <div class="nav-group">Construção</div>
+    <a href="#s04"><span class="n">04</span> Componentes</a>
+    <a href="#s05"><span class="n">05</span> Modelo de Página (Escuro + Claro)</a>
+    <a href="#s06"><span class="n">06</span> Imagens &amp; Fotografia</a>
+    <div class="nav-group">Qualidade</div>
+    <a href="#s07"><span class="n">07</span> Acessibilidade &amp; Performance</a>
+    <a href="#s08"><span class="n">08</span> Antipadrões</a>
+    <a href="#s09"><span class="n">09</span> Governança &amp; Changelog</a>
+  </nav>
+  <div class="nav-foot">v2.0 · 2026-07-04</div>
+</aside>
+
+<main class="doc-main">
+
+<!-- ═══════════ 00 · MARCA ═══════════ -->
+<section class="doc-sec" id="s00">
+  <div class="sec-tag">00 · Marca</div>
+  <h2>Apresentação da Marca</h2>
+  <p class="lede">O FlowNC é o utilitário que mantém a máquina CNC rodando sem parar. A página de vendas fala com o <b>dono/gestor industrial</b> (quem assina) e com o <b>programador/operador</b> (quem usa) — sempre com honestidade técnica, nunca com estética de infoproduto.</p>
+
+  <div class="brand-cover">
+    <img src="../../site/assets/img/logo_flownc.png" alt="Logo FlowNC">
+    <div class="bc-tag">Ângulo estratégico ★</div>
+    <h1>Sua máquina rodando <em>sem parar</em>.<br>O código certo, na fila inteira, em minutos.</h1>
+    <p class="bc-sub">Editor de G-code em lote, 100% offline, feito no Brasil. Azul é a marca; laranja é a ação — e só a ação.</p>
+    <div class="pillars">
+      <div class="pillar"><span class="pn">PRINCÍPIO 01</span><b>Prova, não promessa</b><span>Screenshot real do app vale mais que qualquer adjetivo. Nada de imagem gerada por IA ou depoimento inventado.</span></div>
+      <div class="pillar"><span class="pn">PRINCÍPIO 02</span><b>Dinheiro do gestor primeiro</b><span>Hora-máquina parada e quebra de ferramenta lideram a argumentação. Tempo de digitação é apoio.</span></div>
+      <div class="pillar"><span class="pn">PRINCÍPIO 03</span><b>Honestidade de chão de fábrica</b><span>Uma verdade por número. Sem countdown falso, sem selo dourado, sem operário de stock sorrindo.</span></div>
+      <div class="pillar"><span class="pn">PRINCÍPIO 04</span><b>Um destino, uma cor</b><span>Todos os CTAs levam a #baixar e só eles vestem laranja. O laranja nunca decora — ele converte.</span></div>
+    </div>
+  </div>
+
+  <h3><span class="h3n">00.1</span>Voz &amp; Tom</h3>
+  <table class="spec">
+    <tr><th>Regra</th><th>Como soa</th></tr>
+    <tr><td>PT-BR direto, técnico e caloroso</td><td>"Extraia o ZIP, dê dois cliques e pronto." — nunca "desbloqueie todo o potencial da sua usinagem".</td></tr>
+    <tr><td>Vocabulário do chão de fábrica</td><td>Fuso, setup, lote, G54/G55, M08→M07, O2583.nc. O leitor reconhece autenticidade em 2 segundos.</td></tr>
+    <tr><td>Números sempre com fonte</td><td>Todo valor (R$150–250/h) tem origem declarada ("valores médios de mercado — faça a conta com os seus").</td></tr>
+    <tr><td>CTA único e literal</td><td>"Baixar o FlowNC Beta (grátis)" — o botão nunca muda de verbo nem esconde a condição (pede e-mail).</td></tr>
+  </table>
+
+  <h3><span class="h3n">00.2</span>Uso da logo</h3>
+  <div class="do-dont">
+    <div class="dd yes"><b>✓ PERMITIDO</b><ul>
+      <li>Wordmark azul oficial sobre fundo escuro (<code>--bg-dark</code>) ou claro (<code>--bg-light</code>/branco).</li>
+      <li>Área de respiro mínima = altura da letra "F" em todos os lados.</li>
+      <li>Altura mínima 22px no site (navbar usa 26–32px).</li>
+    </ul></div>
+    <div class="dd no"><b>✕ PROIBIDO</b><ul>
+      <li>Recolorir a logo de laranja (laranja = ação, nunca identidade).</li>
+      <li>Aplicar sombra, contorno, gradiente ou distorção.</li>
+      <li>Colocar sobre foto sem o overlay escuro da §06.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ═══════════ 01 · CORES ═══════════ -->
+<section class="doc-sec" id="s01">
+  <div class="sec-tag">01 · Fundamentos</div>
+  <h2>Cores</h2>
+  <p class="lede">A paleta do site é derivada do Design System do app (<code>docs/_canonico/03-DESIGN-SYSTEM.html</code>): mesmo azul de marca <code>#2E6BE6</code>, mesmo laranja de ação <code>#E85D04</code>. O site tem 3 climas: <b>escuro</b> (hero, economia, oferta), <b>claro</b> (leitura) e <b>claro VC</b> (novo tema claro completo, §05).</p>
+
+  <h3><span class="h3n">01.1</span>Marca <span class="st st-ar">✅ NO AR</span></h3>
+  <div class="sw-row">
+    <div class="sw"><div class="chip" style="background:#2E6BE6"><span class="cx">#2E6BE6</span></div><div class="meta"><b>--brand-blue</b><span>Identidade, links, foco, destaques FlowNC</span></div></div>
+    <div class="sw"><div class="chip" style="background:#1D58CD"><span class="cx">#1D58CD</span></div><div class="meta"><b>--brand-blue-hover</b><span>Hover de elementos azuis</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5AA0FF"><span class="cx">#5AA0FF</span></div><div class="meta"><b>--brand-blue-lt</b><span>Azul claro p/ fundo escuro (código G, glows)</span></div></div>
+    <div class="sw"><div class="chip" style="background:#0A0E1A"><span class="cx">#0A0E1A</span></div><div class="meta"><b>--brand-dark</b><span>Fundo-mãe das seções escuras</span></div></div>
+  </div>
+
+  <h3><span class="h3n">01.2</span>Ação / Conversão <span class="st st-ar">✅ NO AR</span></h3>
+  <p>Exclusivo de CTA, chips de alteração e do número-líder de ROI. Se um elemento laranja não leva a <code>#baixar</code> nem representa uma alteração do app, ele está errado.</p>
+  <div class="sw-row">
+    <div class="sw"><div class="chip" style="background:#E85D04"><span class="cx">#E85D04</span></div><div class="meta"><b>--cta-orange</b><span>Botão primário, chip de alteração</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FF7A2F"><span class="cx">#FF7A2F</span></div><div class="meta"><b>--cta-orange-hover</b><span>Hover + texto laranja sobre escuro</span></div></div>
+    <div class="sw"><div class="chip" style="background:#D05103"><span class="cx">#D05103</span></div><div class="meta"><b>--cta-orange-active</b><span>Clique/pressed</span></div></div>
+  </div>
+
+  <h3><span class="h3n">01.3</span>Superfícies escuras e claras <span class="st st-ar">✅ NO AR</span></h3>
+  <div class="sw-row">
+    <div class="sw"><div class="chip" style="background:#141C26"><span class="cx">#141C26</span></div><div class="meta"><b>--surface-dark</b><span>Cards sobre fundo escuro</span></div></div>
+    <div class="sw"><div class="chip" style="background:#1E2A38"><span class="cx">#1E2A38</span></div><div class="meta"><b>--surface-dark-2</b><span>Card de oferta, card ROI líder</span></div></div>
+    <div class="sw"><div class="chip" style="background:#2A384A"><span class="cx">#2A384A</span></div><div class="meta"><b>--border-dark</b><span>Bordas no escuro</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="cx">#F8FAFC</span></div><div class="meta"><b>--bg-light</b><span>Fundo das seções de leitura</span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E2E8F0"><span class="cx">#FFFFFF</span></div><div class="meta"><b>--surface-light</b><span>Cards claros</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E2E8F0"><span class="cx">#E2E8F0</span></div><div class="meta"><b>--border-light</b><span>Bordas no claro</span></div></div>
+  </div>
+
+  <h3><span class="h3n">01.4</span>Tema Claro VC (Versão Clara do site) <span class="st st-nv">◆ NOVO v2.0</span></h3>
+  <p>Tokens do novo modelo claro completo (§05.2). O hero claro usa gradiente azul-gelo + grade técnica sutil; o screenshot do app permanece <b>dark</b>, virando o ponto de máximo contraste da dobra.</p>
+  <div class="sw-row">
+    <div class="sw"><div class="chip" style="background:#F4F7FB;border-bottom:1px solid #DCE4F0"><span class="cx">#F4F7FB</span></div><div class="meta"><b>--vc-bg</b><span>Fundo-mãe do tema claro</span></div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(180deg,#E9EFFA,#F8FAFC)"><span class="cx">#E9EFFA→</span></div><div class="meta"><b>--vc-hero-a/b</b><span>Gradiente do hero claro</span></div></div>
+    <div class="sw"><div class="chip" style="background:#EDF1F8"><span class="cx">#EDF1F8</span></div><div class="meta"><b>--vc-surface-2</b><span>Faixas alternadas de leitura</span></div></div>
+    <div class="sw"><div class="chip" style="background:#DCE4F0"><span class="cx">#DCE4F0</span></div><div class="meta"><b>--vc-border</b><span>Bordas do tema claro</span></div></div>
+    <div class="sw"><div class="chip" style="background:#B9C6DA"><span class="cx">#B9C6DA</span></div><div class="meta"><b>--vc-border-strong</b><span>Divisores fortes / tabela</span></div></div>
+  </div>
+
+  <h3><span class="h3n">01.5</span>Semânticas <span class="st st-ar">✅ NO AR</span></h3>
+  <div class="sw-row">
+    <div class="sw"><div class="chip" style="background:#10B981"><span class="cx">#10B981</span></div><div class="meta"><b>--ok</b><span>Sucesso, coordenadas no G-code</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F59E0B"><span class="cx">#F59E0B</span></div><div class="meta"><b>--warn</b><span>Badge de conflito (SOL-02)</span></div></div>
+    <div class="sw"><div class="chip" style="background:#EF4444"><span class="cx">#EF4444</span></div><div class="meta"><b>--err</b><span>Erro de formulário</span></div></div>
+    <div class="sw"><div class="chip" style="background:#3B82F6"><span class="cx">#3B82F6</span></div><div class="meta"><b>--info</b><span>Notas informativas</span></div></div>
+  </div>
+
+  <h3><span class="h3n">01.6</span>Ponte com o app (painel) <span class="st st-nv">◆ NOVO v2.0</span></h3>
+  <p>O site e o app compartilham a identidade, mas não os tokens 1:1 — o app tem tema claro/escuro funcional próprio. Regra: <b>o que é marca é idêntico; o que é interface pode divergir</b>.</p>
+  <table class="spec">
+    <tr><th>Token</th><th>App (painel)</th><th>Site</th><th>Regra</th></tr>
+    <tr><td>Azul marca</td><td>#2E6BE6</td><td>#2E6BE6</td><td>Idêntico, sempre.</td></tr>
+    <tr><td>Laranja ação</td><td>#E85D04 (claro) / #F26511 (escuro)</td><td>#E85D04</td><td>Site usa #E85D04 fixo; nos screenshots o laranja do app dark (#F26511) aparece e é aceito como "cor do produto".</td></tr>
+    <tr><td>Fundo escuro</td><td>#0E1421</td><td>#0A0E1A</td><td>Site é mais profundo de propósito (palco do produto). O frame do screenshot cria a separação.</td></tr>
+    <tr><td>Fontes</td><td>IBM Plex Sans/Mono</td><td>IBM Plex Sans/Mono</td><td>Idêntico, sempre.</td></tr>
+    <tr><td>Chips de alteração</td><td>Componente real do app</td><td>Réplica visual (§04.5)</td><td>No site o chip é decorativo/ilustrativo — nunca simular funcionalidade que o app não tem.</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 02 · TIPOGRAFIA ═══════════ -->
+<section class="doc-sec" id="s02">
+  <div class="sec-tag">02 · Fundamentos</div>
+  <h2>Tipografia</h2>
+  <p class="lede">Duas famílias, nunca mais que isso: <b>IBM Plex Sans</b> para tudo que é humano, <b>IBM Plex Mono</b> para tudo que é máquina — código G, números de ROI, nomes de arquivo, chips.</p>
+
+  <div class="type-spec">
+    <div class="type-row"><span class="tmeta">--f-h1 · clamp(32→52px) · 700</span><span style="font-size:36px;font-weight:700;letter-spacing:-.015em;line-height:1.15">Pare de editar G-code um por um.</span></div>
+    <div class="type-row"><span class="tmeta">--f-h2 · clamp(26→38px) · 700</span><span style="font-size:29px;font-weight:700;letter-spacing:-.01em">Quanto custa sua máquina parada?</span></div>
+    <div class="type-row"><span class="tmeta">--f-h3 · clamp(20→26px) · 700</span><span style="font-size:21px;font-weight:700">Edição em lote com conferência</span></div>
+    <div class="type-row"><span class="tmeta">--f-body-lg · 18px · 400</span><span style="font-size:18px;color:var(--tx-2-light)">Subheadline e parágrafos de abertura de seção.</span></div>
+    <div class="type-row"><span class="tmeta">--f-body · 16px · 400</span><span style="font-size:16px;color:var(--tx-2-light)">Texto corrido padrão de leitura longa.</span></div>
+    <div class="type-row"><span class="tmeta">--f-sm · 14px · 400/600</span><span style="font-size:14px;color:var(--tx-2-light)">Cards, tabelas, FAQ.</span></div>
+    <div class="type-row"><span class="tmeta">--f-xs · 12px · micro-text</span><span style="font-size:12px;color:var(--tx-3-light)">Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline</span></div>
+    <div class="type-row"><span class="tmeta">--mono · números/código</span><span style="font-family:var(--mono);font-size:15px;color:var(--tx-1-light)">R$150–250/h · O2583.nc · M08 → M07 · G54</span></div>
+  </div>
+
+  <table class="spec">
+    <tr><th>Regra</th><th>Detalhe</th></tr>
+    <tr><td>Mono = credencial técnica</td><td>Todo número de dinheiro/ROI e todo termo de G-code renderiza em <code>--mono</code>. É a assinatura visual da página.</td></tr>
+    <tr><td>Headline com 1 destaque</td><td>H1/H2 podem ter <b>uma</b> palavra em <code>--cta-orange-hover</code> (escuro) ou <code>--brand-blue</code> (claro). Nunca duas cores no mesmo título.</td></tr>
+    <tr><td>Largura de leitura</td><td>Parágrafos ≤ 68ch. Subheadline do hero ≤ 56ch.</td></tr>
+    <tr><td>Sem itálico decorativo</td><td>Ênfase é peso (600/700) ou cor — Plex em itálico só em citação real de pessoa (PROVA-04).</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 03 · ESPAÇO ═══════════ -->
+<section class="doc-sec" id="s03">
+  <div class="sec-tag">03 · Fundamentos</div>
+  <h2>Espaço, Raio &amp; Movimento</h2>
+  <p class="lede">Escala 4/8px. Seções respiram 80–120px no desktop e 48–64px no mobile. O movimento é curto e físico: <code>180ms cubic-bezier(.16,1,.3,1)</code> — nada flutua, tudo assenta.</p>
+
+  <div class="sp-scale">
+    <div class="sp-bar" style="height:4px"><i>4</i></div>
+    <div class="sp-bar" style="height:8px"><i>8</i></div>
+    <div class="sp-bar" style="height:12px"><i>12</i></div>
+    <div class="sp-bar" style="height:16px"><i>16</i></div>
+    <div class="sp-bar" style="height:24px"><i>24</i></div>
+    <div class="sp-bar" style="height:32px"><i>32</i></div>
+    <div class="sp-bar" style="height:48px"><i>48</i></div>
+    <div class="sp-bar" style="height:64px"><i>64</i></div>
+    <div class="sp-bar" style="height:80px"><i>80</i></div>
+    <div class="sp-bar" style="height:120px;background:var(--cta-orange)"><i>120</i></div>
+  </div>
+  <p class="hint">80 e 120 são exclusivos de padding vertical de seção. Dentro de componentes, o teto é 48.</p>
+
+  <table class="spec">
+    <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+    <tr><td>--radius-sm / md / lg</td><td>4 / 8 / 12px</td><td>Inputs e badges / botões e frames / cards e seções destacadas</td></tr>
+    <tr><td>--radius-pill</td><td>9999px</td><td>Chips de alteração, badge nacional, micro-selos</td></tr>
+    <tr><td>--shadow-sm → --shadow-dark</td><td>ver :root</td><td>Cards claros sobem 1 nível; frames de screenshot usam --shadow-dark sempre</td></tr>
+    <tr><td>--t</td><td>180ms cubic-bezier(.16,1,.3,1)</td><td>Única curva do site. Hover de card: translateY(-3px); botão: translateY(-2px)</td></tr>
+    <tr><td>--max-w / --header-h</td><td>1200px / 72px</td><td>Container central e navbar sticky</td></tr>
+  </table>
+  <p><b>Regra de animação:</b> só transform/opacity (nunca layout). Toda animação respeita <code>prefers-reduced-motion</code>. Reveal on-scroll: 1 stagger por seção no máximo, 60ms entre irmãos.</p>
+</section>
+
+<!-- ═══════════ 04 · COMPONENTES ═══════════ -->
+<section class="doc-sec" id="s04">
+  <div class="sec-tag">04 · Construção</div>
+  <h2>Componentes</h2>
+  <p class="lede">Espelho fiel das classes de <code>site/style.css</code>. Componentes marcados <span class="st st-ap">🔶 APROVAR</span> vêm do plano de melhorias (<code>PLANO-MELHORIAS-PAGINA-VENDAS.md</code>) e só vão ao ar após o "pode seguir" do Mestre.</p>
+
+  <h3><span class="h3n">04.1</span>Botões &amp; micro-copy de transparência</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.btn-primary · .btn-ghost · .micro-text</span><span>escuro + claro</span></div>
+    <div class="demo-body on-dark" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+      <div style="text-align:center">
+        <a class="btn btn-primary" href="#s04">Baixar o FlowNC Beta (grátis)</a>
+        <span class="micro-text" style="display:block;margin-top:8px">Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão</span>
+      </div>
+      <a class="btn btn-ghost" href="#s04">Veja como resolver ↓</a>
+    </div>
+    <div class="demo-body on-light" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;border-top:1px solid #E2E8F2">
+      <div style="text-align:center">
+        <a class="btn btn-primary" href="#s04">Baixar o FlowNC Beta (grátis)</a>
+        <span class="micro-text lgt" style="display:block;margin-top:8px">Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão</span>
+      </div>
+      <a class="btn btn-ghost lgt" href="#s04">Veja como resolver ↓</a>
+    </div>
+  </div>
+  <table class="spec">
+    <tr><th>Regra</th><th>Detalhe</th></tr>
+    <tr><td>CTA único</td><td>Texto do botão primário nunca varia de verbo ("Baixar…"). Altura 56px, 18px/700, sobe 2px no hover.</td></tr>
+    <tr><td>Micro-copy padronizada <span class="st st-ap">🔶 APROVAR (M4)</span></td><td>Sob TODO botão primário: <b>"Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão"</b>. Declara o e-mail antes do clique — transparência que reduz abandono no form.</td></tr>
+    <tr><td>Ghost nunca compete</td><td>.btn-ghost só para navegação interna (âncoras). Jamais laranja, jamais ao lado do primário com o mesmo verbo.</td></tr>
+  </table>
+
+  <h3><span class="h3n">04.2</span>Card de dor (.pain-card) — com ícone DOR-03 novo</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.pain-card + ícone shuffle/incompatibilidade (ficha 🎨 DOR-03)</span><span class="st st-ap" style="margin:0">🔶 APROVAR (M2)</span></div>
+    <div class="demo-body on-light" style="display:flex;gap:16px;flex-wrap:wrap">
+      <div class="pain-card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22"/><path d="M18 2l4 4-4 4"/><path d="M2 6h1.4c1.3 0 2.5.6 3.3 1.7l.8 1.1"/><path d="M14.5 14.5 16 16.5c.8 1.1 2 1.7 3.3 1.7H22"/><path d="M18 22l4-4-4-4"/></svg></div>
+        <h5>Torre de Babel de dialetos</h5>
+        <p>Fanuc, Siemens e Haas não falam a mesma língua. Um M08 fora do lugar e a máquina para.</p>
+      </div>
+      <div class="pain-card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h5>5 horas de bloco de notas</h5>
+        <p>Trocar um comando em 30 programas na mão consome a tarde inteira do programador.</p>
+      </div>
+    </div>
+  </div>
+  <p>Ícones de card: SVG inline, stroke 2px, <code>linecap/linejoin: round</code>, cor <code>currentColor</code>, contêiner 44px com fundo azul 9%. Sempre <code>aria-hidden="true" focusable="false"</code>.</p>
+
+  <h3><span class="h3n">04.3</span>Card líder de ROI (fuso parado) — hierarquia B2B</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.roi-lead + ícone spindle (ficha 🎨 ROI-02) — abre a seção #economia</span><span class="st st-ap" style="margin:0">🔶 APROVAR (M5)</span></div>
+    <div class="demo-body on-surface-dark">
+      <div class="roi-lead">
+        <div class="roi-ic"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h5>Hora-máquina parada</h5>
+        <div class="big">R$150–250<span style="font-size:16px;color:var(--tx-2-dark)">/hora</span></div>
+        <p>Fuso esperando código é capital sangrando. Some a quebra de fresa (R$150–600) e a conta do retrabalho manual fecha sozinha.</p>
+      </div>
+    </div>
+  </div>
+  <p><b>Regra de hierarquia (M5):</b> em <code>#economia</code>, este card vem <b>antes</b> da tabela de tempo de digitação. O maior número do gestor lidera; a economia do operador apoia. Valor sempre em <code>--mono</code>, laranja <code>--cta-orange-hover</code>, borda laranja 45%.</p>
+
+  <h3><span class="h3n">04.4</span>Chip de alteração (elemento vindo do app)</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.chip-alt — réplica visual do chip real do painel FlowNC</span><span class="st st-nv" style="margin:0">◆ NOVO v2.0</span></div>
+    <div class="demo-body on-dark" style="display:flex;gap:10px;flex-wrap:wrap">
+      <span class="chip-alt">Substituir M08 <span class="x">→</span> M07</span>
+      <span class="chip-alt">Renomear <span class="x">+</span> O4500</span>
+      <span class="chip-alt">Inserir bloco G43 H01</span>
+    </div>
+  </div>
+  <p>Uso: decorativo em fundos escuros (hero, faixas de código) e como legenda de screenshots. Mono 12px, pill, laranja 14% de fundo. <b>Nunca clicável no site</b> — não simular interface funcional.</p>
+
+  <h3><span class="h3n">04.5</span>Badge nacional (sem emoji)</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.badge-national — ficha 🎨 PROVA-03, opções A (pin) e B (escudo)</span><span class="st st-ap" style="margin:0">🔶 APROVAR (M2)</span></div>
+    <div class="demo-body on-light" style="display:flex;gap:14px;flex-wrap:wrap">
+      <span class="badge-national"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:var(--brand-blue)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Feito no Brasil · Suporte em PT-BR · Dados 100% no seu PC</span>
+      <span class="badge-national"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="color:var(--ok)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Feito no Brasil · Suporte em PT-BR · Dados 100% no seu PC</span>
+    </div>
+  </div>
+
+  <h3><span class="h3n">04.6</span>FAQ (accordion) — clique para testar</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.accordion-item / .accordion-btn / .accordion-content (grid-rows 0fr→1fr)</span><span>✅ NO AR + aria (M1)</span></div>
+    <div class="demo-body on-light" style="padding:20px 30px">
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="false" aria-controls="ds-faq-1">Funciona com a minha máquina?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="accordion-content" id="ds-faq-1"><div><div class="accordion-body">Se a sua máquina lê G-code (Fanuc, Siemens, Haas, Mazak, Heidenhain…), o FlowNC serve.</div></div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" aria-expanded="false" aria-controls="ds-faq-2">Preciso de internet?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="accordion-content" id="ds-faq-2"><div><div class="accordion-body">Não. O FlowNC funciona 100% offline — ideal pra chão de fábrica.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <p>Obrigatório (M1): cada botão com <code>aria-expanded</code> + <code>aria-controls</code> apontando para o <code>id</code> do painel. Chevron gira 180° com <code>--t</code>.</p>
+
+  <h3><span class="h3n">04.7</span>Guia SmartScreen colapsado — clique para testar</h3>
+  <div class="demo">
+    <div class="demo-head"><span>details.smartscreen-details — substitui o .smartscreen-box exposto (ficha SMART-01)</span><span class="st st-ap" style="margin:0">🔶 APROVAR (M3)</span></div>
+    <div class="demo-body on-dark">
+      <details class="smartscreen-details">
+        <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue-lt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Primeira vez abrindo no Windows? Veja o que esperar em 3 passos<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ss-body">O Windows SmartScreen pode exibir a tela azul "Windows protegeu o computador". É o comportamento padrão para apps novos sem assinatura EV: clique em <b style="color:var(--tx-1-dark);text-decoration:underline">Mais informações</b> e depois em <b style="color:var(--cta-orange-hover)">Executar assim mesmo</b>. As simulações da tela (HTML/CSS, sem imagem) vivem aqui dentro.</div>
+      </details>
+    </div>
+  </div>
+  <p><b>Regras:</b> fechado por padrão; tom informativo azul (nunca estética de erro); mora <b>abaixo</b> do formulário; o form e o botão ficam com destaque absoluto na dobra de conversão.</p>
+
+  <h3><span class="h3n">04.8</span>Formulário de captura</h3>
+  <div class="demo">
+    <div class="demo-head"><span>.form-input + .btn-primary full — seção #baixar</span><span>✅ NO AR</span></div>
+    <div class="demo-body on-dark" style="display:flex;flex-direction:column;gap:12px">
+      <input class="form-input" type="email" placeholder="seu@email.com" aria-label="Seu e-mail">
+      <input class="form-input" type="text" placeholder="Como podemos te chamar?" aria-label="Seu nome">
+      <a class="btn btn-primary" style="max-width:360px" href="#s04">Baixar o FlowNC Beta</a>
+      <span class="micro-text">Download direto em ZIP · Sem spam — só avisos de versão nova · Você sai quando quiser</span>
+    </div>
+  </div>
+
+  <h3><span class="h3n">04.9</span>Calculadora de ROI (spec — Fase 4 condicional)</h3>
+  <table class="spec">
+    <tr><th>Item</th><th>Especificação</th></tr>
+    <tr><td>Inputs</td><td>3 sliders <code>input[type=range]</code>: máquinas (1–20), programas/semana (10–200), hora-máquina (R$100–500, default 180). Track em <code>--border-dark</code>, thumb 20px <code>--cta-orange</code> com anel de foco azul.</td></tr>
+    <tr><td>Saída</td><td>2 números em <code>--mono</code> 30px: horas/mês ganhas e R$/mês economizados — atualização em tempo real, sem libs.</td></tr>
+    <tr><td>Honestidade</td><td>Fórmulas registradas em <code>01-COPY-PAGINA.md</code> antes do código + disclaimer "estimativa com médias de mercado". Uma verdade por número.</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 05 · MODELO DE PÁGINA ═══════════ -->
+<section class="doc-sec" id="s05">
+  <div class="sec-tag">05 · Construção</div>
+  <h2>Modelo de Página — Escuro (canônico) + Claro VC (novo)</h2>
+  <p class="lede">O site é um sanduíche de contraste: escuro onde há emoção e dinheiro (hero, economia, oferta), claro onde há leitura. A <b>Versão Clara (VC)</b> inverte o hero para claro-técnico mantendo as duas âncoras escuras — pensada para teste A/B, e-mail marketing e materiais impressos.</p>
+
+  <div class="bp-cols">
+    <div>
+      <div class="bp-title">Modelo Escuro — no ar <span class="st st-ar">✅</span></div>
+      <div class="bp">
+        <div class="band b-dark"><b>#inicio · Hero</b><span>bg-dark + código de fundo <span class="tag-cta">CTA</span></span></div>
+        <div class="band b-light"><b>#problema · Dores</b><span>bg-light · 4 pain-cards</span></div>
+        <div class="band b-white"><b>#solucao · 4 Pilares</b><span>surface-light · screenshots</span></div>
+        <div class="band b-sdark"><b>#economia · ROI</b><span>surface-dark · roi-lead 1º <span class="tag-cta">CTA</span></span></div>
+        <div class="band b-light"><b>#comparativo</b><span>bg-light · tabela</span></div>
+        <div class="band b-white"><b>#depoimentos · Prova</b><span>surface-light · badge + PROVA-04</span></div>
+        <div class="band b-dark"><b>#baixar · Oferta Beta</b><span>bg-dark · form + details <span class="tag-cta">CTA</span></span></div>
+        <div class="band b-light"><b>#faq</b><span>bg-light · accordion</span></div>
+        <div class="band b-dark"><b>Fechamento + Footer</b><span>bg-dark <span class="tag-cta">CTA</span></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="bp-title">Modelo Claro VC — novo <span class="st st-nv">◆ v2.0</span></div>
+      <div class="bp">
+        <div class="band b-vc"><b>#inicio · Hero claro</b><span>vc-hero + grade técnica <span class="tag-cta">CTA</span></span></div>
+        <div class="band b-white"><b>#problema · Dores</b><span>vc-surface (branco)</span></div>
+        <div class="band" style="background:var(--vc-surface-2);color:var(--tx-3-light)"><b style="color:var(--tx-1-light)">#solucao · 4 Pilares</b><span>vc-surface-2</span></div>
+        <div class="band b-sdark"><b>#economia · ROI</b><span>ÂNCORA ESCURA mantida <span class="tag-cta">CTA</span></span></div>
+        <div class="band b-white"><b>#comparativo</b><span>vc-surface</span></div>
+        <div class="band" style="background:var(--vc-bg);color:var(--tx-3-light)"><b style="color:var(--tx-1-light)">#depoimentos · Prova</b><span>vc-bg</span></div>
+        <div class="band b-dark"><b>#baixar · Oferta Beta</b><span>ÂNCORA ESCURA mantida <span class="tag-cta">CTA</span></span></div>
+        <div class="band b-white"><b>#faq</b><span>vc-surface</span></div>
+        <div class="band b-dark"><b>Fechamento + Footer</b><span>bg-dark <span class="tag-cta">CTA</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="h3n">05.1</span>Hero lado a lado</h3>
+  <div class="demo-grid">
+    <div class="mini-hero mh-dark">
+      <div class="mh-h">Pare de editar G-code <span style="color:var(--cta-orange-hover)">um por um</span>.</div>
+      <div class="mh-s">Prepare a fila inteira de programas em minutos — offline, com conferência antes de gravar.</div>
+      <span class="mh-cta">Baixar o FlowNC Beta (grátis)</span>
+      <span class="mh-micro">Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline</span>
+    </div>
+    <div class="mini-hero mh-vc">
+      <div class="mh-h">Pare de editar G-code <span style="color:var(--brand-blue)">um por um</span>.</div>
+      <div class="mh-s">Prepare a fila inteira de programas em minutos — offline, com conferência antes de gravar.</div>
+      <span class="mh-cta">Baixar o FlowNC Beta (grátis)</span>
+      <span class="mh-micro">Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline</span>
+    </div>
+  </div>
+  <table class="spec">
+    <tr><th>Regra VC</th><th>Detalhe</th></tr>
+    <tr><td>Destaque do H1</td><td>No claro, a palavra de destaque usa <code>--brand-blue</code> (laranja em texto sobre claro reprova contraste; laranja continua exclusivo do botão).</td></tr>
+    <tr><td>Grade técnica</td><td>Fundo do hero VC recebe grade 28px em <code>--vc-grid-line</code> (azul 7%) — remete a papel milimetrado de programação, sem competir com o texto.</td></tr>
+    <tr><td>Screenshot continua dark</td><td>O frame do app (dark) sobre o hero claro vira o maior contraste da dobra — o produto salta da página.</td></tr>
+    <tr><td>Âncoras escuras intocáveis</td><td>#economia e #baixar permanecem escuras em QUALQUER versão: dinheiro e conversão pedem drama e foco.</td></tr>
+    <tr><td>Navbar VC</td><td>Fundo <code>rgba(248,250,252,.85)</code> + blur 12px + borda <code>--vc-border</code>; logo e links em <code>--tx-1-light</code>.</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 06 · IMAGENS ═══════════ -->
+<section class="doc-sec" id="s06">
+  <div class="sec-tag">06 · Construção</div>
+  <h2>Imagens &amp; Fotografia</h2>
+  <p class="lede">Três famílias de imagem, três papéis que nunca se misturam: <b>screenshot do sistema = prova</b> · <b>fotografia industrial = atmosfera</b> · <b>SVG = sinalização</b>. As fichas de produção individuais vivem em <code>03-SPEC-IMAGENS.md</code>; aqui ficam o estilo e as regras de uso.</p>
+
+  <h3><span class="h3n">06.1</span>Screenshots do sistema (a prova)</h3>
+  <div class="demo">
+    <div class="demo-head"><span>Frame canônico de screenshot — moldura única para HERO-01 e SOL-01…04</span><span>escuro + claro VC</span></div>
+    <div class="demo-body on-dark demo-grid">
+      <div class="frame-shot">
+        <div class="fs-bar"><i></i><i></i><i></i></div>
+        <div class="fs-body gcode">
+          <span class="k">O2583 (TAMPA-MOLDE-01)</span><br>
+          <span class="g">G54 G90 G17</span> <span class="c">X12.5 Y-4.2</span><br>
+          <span class="m">M07</span> <span class="g">G43</span> <span class="k">H01</span> <span class="c">Z50.</span><br>
+          <span style="margin-top:6px;display:inline-block"><span class="chip-alt" style="font-size:10.5px">Substituir M08 → M07</span></span>
+        </div>
+      </div>
+      <div style="align-self:center">
+        <div style="font-size:12.5px;color:var(--tx-2-dark);line-height:1.7">
+          App sempre em <b style="color:var(--tx-1-dark)">dark mode</b> · mesma janela, mesma proporção nos 5 prints do tour · dados industriais reais (O2583.nc, TAMPA-MOLDE-01.nc) · cursor visível sobre a ação · WebP q82 em @2x e @1x.
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="spec">
+    <tr><th>Regra</th><th>Detalhe</th></tr>
+    <tr><td>Moldura única</td><td>Borda 1px <code>--border-dark</code>, raio <code>--radius-md</code>, sombra <code>--shadow-dark</code>. No tema claro VC, ganha 1px extra de borda <code>--vc-border-strong</code> externa (o dark frame "flutua" sobre o claro).</td></tr>
+    <tr><td>Proporções</td><td>HERO-01: 16:9 (1600×900). Pilares SOL-01…04: 3:2 (1200×800), crop fechado no elemento que o texto cita. Sem duplicar crop entre seções (correção M6).</td></tr>
+    <tr><td>Cores do código visíveis</td><td>G azul, M laranja, coordenadas verde, comentário cinza — se o crop não deixa as cores legíveis, o crop está errado (SOL-03).</td></tr>
+    <tr><td>Vídeo-loop (HERO-01b)</td><td>4–8s, mudo, loop, sem controles, &lt;1.5MB, <code>autoplay loop muted playsinline</code>; mesmo frame canônico do print.</td></tr>
+    <tr><td>Proibido</td><td>Mockup "inventado" do app, tela com dados fake (teste123.nc), print com tema claro misturado no tour dark.</td></tr>
+  </table>
+
+  <h3><span class="h3n">06.2</span>Fotografia industrial (a atmosfera) <span class="st st-nv">◆ NOVO v2.0</span></h3>
+  <p>Máquinas CNC, metal sendo usinado, cavacos, fluido de corte, painel de comando. Entra <b>somente</b> como fundo de seção escura ou banda de transição — nunca disputa com um screenshot na mesma seção.</p>
+  <div class="demo">
+    <div class="demo-head"><span>Tratamento canônico: --img-filter + --img-overlay (simulação CSS)</span><span>overlay vertical · overlay lateral</span></div>
+    <div class="demo-body on-dark demo-grid">
+      <div class="img-demo">
+        <div class="fake-photo ph-machine" style="filter:saturate(.78) contrast(1.06) brightness(.92)"></div>
+        <div class="fake-photo" style="background:var(--img-overlay)"></div>
+        <div class="cap">Overlay vertical — texto/CTA na base da foto</div>
+      </div>
+      <div class="img-demo">
+        <div class="fake-photo ph-machine" style="filter:saturate(.78) contrast(1.06) brightness(.92)"></div>
+        <div class="fake-photo" style="background:var(--img-overlay-lateral)"></div>
+        <div class="cap" style="align-self:flex-start">Overlay lateral — texto na esquerda,<br>máquina respirando à direita</div>
+      </div>
+    </div>
+  </div>
+  <table class="spec">
+    <tr><th>Regra</th><th>Detalhe</th></tr>
+    <tr><td>Autenticidade</td><td>Foto real (própria ou licenciada com cara de fábrica de verdade). Proibido: stock de operário sorrindo de capacete limpo, escritório branco, e <b>qualquer imagem gerada por IA</b>.</td></tr>
+    <tr><td>Luz e cor</td><td>Luz fria industrial; faísca/cavaco quente pode aparecer (dialoga com o laranja da ação). Tratamento: <code>filter: saturate(.78) contrast(1.06) brightness(.92)</code> — a foto assenta na paleta em vez de gritar.</td></tr>
+    <tr><td>Overlay obrigatório</td><td>Texto sobre foto exige <code>--img-overlay</code> (vertical) ou <code>--img-overlay-lateral</code>; contraste do texto ≥ 4.5:1 medido sobre a área mais clara da foto.</td></tr>
+    <tr><td>Ponto focal</td><td>Ferramenta/peça/painel — nunca rosto como protagonista (exceção única: PROVA-04, retrato do fundador no chão de fábrica).</td></tr>
+    <tr><td>Formatos</td><td>Full-bleed de seção: 21:9 (2560×1080 @2x). Banda de transição: 1200×420. Sempre WebP q80–82, par @2x/@1x, <code>width/height</code> explícitos.</td></tr>
+    <tr><td>Onde usar</td><td>Candidatas: fundo do fechamento final, banda entre #comparativo e #depoimentos, fundo do PROVA-04. Máximo 2 fotos atmosféricas por página — escassez mantém o impacto.</td></tr>
+  </table>
+
+  <h3><span class="h3n">06.3</span>SVG &amp; iconografia (a sinalização)</h3>
+  <table class="spec">
+    <tr><th>Regra</th><th>Detalhe</th></tr>
+    <tr><td>Um traço só</td><td>Linha 2px, cantos arredondados, grid 24px, <code>currentColor</code>. Nada de ícone preenchido misturado com ícone de linha.</td></tr>
+    <tr><td>Cores por papel</td><td>Dor/estrutura: <code>--brand-blue</code> · ROI/dinheiro: <code>--cta-orange</code> · Confiança/segurança: <code>--ok</code> ou <code>--brand-blue</code>.</td></tr>
+    <tr><td>Zero emoji estrutural</td><td>Emojis (🇧🇷, 🚀…) nunca em selos, botões ou títulos — renderização varia por SO (correção M2). Emoji só em texto corrido informal, se tanto.</td></tr>
+    <tr><td>a11y</td><td>Todo SVG decorativo: <code>aria-hidden="true" focusable="false"</code>. Gráficos com dado (ROI-01) permanecem HTML/CSS com texto real.</td></tr>
+  </table>
+
+  <h3><span class="h3n">06.4</span>Hierarquia por seção (mapa rápido)</h3>
+  <table class="spec">
+    <tr><th>Seção</th><th>Família</th><th>Ativo (ficha)</th></tr>
+    <tr><td>#inicio</td><td>Screenshot + vídeo</td><td>HERO-01 / HERO-01b</td></tr>
+    <tr><td>#problema</td><td>SVG</td><td>DOR-01…04 (03 = shuffle novo)</td></tr>
+    <tr><td>#solucao</td><td>Screenshot (4 crops distintos)</td><td>SOL-01 (novo) · SOL-02 · SOL-03 · SOL-04</td></tr>
+    <tr><td>#economia</td><td>Gráfico HTML/CSS + SVG</td><td>ROI-01 · ROI-02 (novo)</td></tr>
+    <tr><td>#depoimentos</td><td>SVG + foto real</td><td>PROVA-03 (novo) · PROVA-04 (opcional)</td></tr>
+    <tr><td>#baixar</td><td>Mockup HTML/CSS</td><td>SMART-01 (dentro do details)</td></tr>
+    <tr><td>Fechamento</td><td>Fotografia industrial (candidata)</td><td>— overlay vertical §06.2</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 07 · A11Y & PERF ═══════════ -->
+<section class="doc-sec" id="s07">
+  <div class="sec-tag">07 · Qualidade</div>
+  <h2>Acessibilidade &amp; Performance</h2>
+  <p class="lede">Uma página que vende para a indústria precisa abrir rápido em notebook de fábrica com internet ruim — e funcionar por teclado.</p>
+  <table class="spec">
+    <tr><th>Item</th><th>Regra</th></tr>
+    <tr><td>Skip-link (M1)</td><td>Primeiro elemento do <code>&lt;body&gt;</code>: "Pular para o conteúdo principal" → <code>#inicio</code>; invisível até receber foco.</td></tr>
+    <tr><td>Contraste</td><td>Texto de leitura ≥ 4.5:1. Botão laranja: texto 18px/700 (AA large). Micro-text sobre escuro usa <code>--tx-2-dark</code>, nunca <code>--tx-3-dark</code>.</td></tr>
+    <tr><td>Foco visível</td><td>Anel azul <code>0 0 0 3px rgba(46,107,230,.3)</code> em inputs, botões, links e summary — nos dois temas.</td></tr>
+    <tr><td>ARIA</td><td>FAQ com <code>aria-expanded</code> + <code>aria-controls</code>; feedback do form com <code>role="alert"</code>; SVGs decorativos ocultos (§06.3).</td></tr>
+    <tr><td>Fontes</td><td>IBM Plex local via <code>@font-face</code> + <code>font-display: swap</code> (meta de migração — hoje via Google Fonts).</td></tr>
+    <tr><td>Imagens</td><td>WebP/AVIF, <code>width/height</code> explícitos (zero CLS), lazy-load abaixo da dobra, LCP = HERO-01 com <code>fetchpriority="high"</code>.</td></tr>
+    <tr><td>Movimento</td><td><code>prefers-reduced-motion: reduce</code> zera animações e o autoplay do HERO-01b (mostra o poster estático).</td></tr>
+    <tr><td>JS</td><td>Vanilla, sem dependências. Console limpo é critério de pronto (DoD do plano).</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 08 · ANTIPADRÕES ═══════════ -->
+<section class="doc-sec" id="s08">
+  <div class="sec-tag">08 · Qualidade</div>
+  <h2>Antipadrões — o que esta marca nunca faz</h2>
+  <div class="do-dont">
+    <div class="dd no"><b>✕ CONVERSÃO DESONESTA</b><ul>
+      <li>Countdown falso, escassez inventada, "últimas vagas".</li>
+      <li>Selo dourado "Garantia 100%" / estética de infoproduto.</li>
+      <li>Depoimento inventado ou avatar de banco de imagem.</li>
+      <li>Número sem fonte ou duas verdades para o mesmo número.</li>
+    </ul></div>
+    <div class="dd no"><b>✕ VISUAL GENÉRICO</b><ul>
+      <li>Imagem gerada por IA em qualquer ponto do site.</li>
+      <li>Stock photo de operário sorridente/escritório branco.</li>
+      <li>Gradiente em texto, parallax pesado, glassmorphism.</li>
+      <li>Mais de 2 famílias tipográficas; emoji em elemento estrutural.</li>
+    </ul></div>
+    <div class="dd no"><b>✕ QUEBRA DE SISTEMA</b><ul>
+      <li>Laranja fora de CTA/chip/número-líder de ROI.</li>
+      <li>Cor/medida chumbada no CSS em vez de token <code>var(--…)</code>.</li>
+      <li>Editar texto direto no HTML sem passar por <code>01-COPY-PAGINA.md</code>.</li>
+      <li>Screenshot fora da moldura canônica ou duplicado entre seções.</li>
+    </ul></div>
+    <div class="dd yes"><b>✓ NA DÚVIDA</b><ul>
+      <li>Menos elementos, mais respiro (80–120px).</li>
+      <li>Prova visual real &gt; texto persuasivo.</li>
+      <li>Mono para máquina, Sans para gente.</li>
+      <li>Pergunte ao Mestre antes de criar token novo.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ═══════════ 09 · GOVERNANÇA ═══════════ -->
+<section class="doc-sec" id="s09" style="padding-bottom:96px">
+  <div class="sec-tag">09 · Governança</div>
+  <h2>Governança &amp; Changelog</h2>
+  <p class="lede">Este HTML e o <code>02-DS-PAGINA.md</code> são um par espelhado (como <code>03-DESIGN-SYSTEM.html</code> + <code>04-DESIGN-SYSTEM.md</code> no app). O <b>.md é a fonte dos tokens</b>; este HTML é a versão navegável e demonstrável. Divergência entre os dois = dívida a quitar.</p>
+  <table class="spec">
+    <tr><th>Fluxo</th><th>Regra</th></tr>
+    <tr><td>Mudança visual</td><td>Nasce aqui/no .md (marcada 🔶) → Mestre aprova → aplica em <code>site/</code> desktop E mobile → status vira ✅ + changelog.</td></tr>
+    <tr><td>Texto</td><td>Sempre via <code>01-COPY-PAGINA.md</code>. Imagem: ficha em <code>03-SPEC-IMAGENS.md</code>.</td></tr>
+    <tr><td>Itens 🔶 pendentes</td><td>M2 (ícones SVG DOR-03/PROVA-03) · M3 (details SmartScreen) · M4 (micro-copy) · M5 (roi-lead) — execução pelas sessões do <code>PLANO-MELHORIAS-PAGINA-VENDAS.md</code>.</td></tr>
+    <tr><td>Tema Claro VC</td><td>Especificado (§01.4 + §05). Implementação só após decisão do Mestre de rodar A/B ou peça derivada.</td></tr>
+  </table>
+  <h3><span class="h3n">09.1</span>Changelog</h3>
+  <table class="spec">
+    <tr><th>Versão</th><th>Data</th><th>Mudança</th></tr>
+    <tr><td>v2.0</td><td>2026-07-04</td><td>Refatoração completa: documento navegável com menu lateral; capa de apresentação da marca; Tema Claro VC (tokens + modelo de página + hero comparado); seção de Imagens & Fotografia (tratamento industrial, overlays, hierarquia por seção); componentes novos do plano de melhorias (roi-lead, chip-alt, smartscreen-details, badge SVG); ponte de tokens site ↔ painel do app.</td></tr>
+    <tr><td>v1.0</td><td>2026-07-03</td><td>Contrato inicial em Markdown (tokens, componentes básicos, alternância de seções, antipadrões).</td></tr>
+  </table>
+</section>
+
+</main>
+
+<script>
+// FAQ demo
+document.querySelectorAll('.accordion-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.accordion-item');
+    const open=item.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+});
+// Scroll-spy do menu lateral
+const links=[...document.querySelectorAll('.doc-nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-35% 0px -55% 0px'});
+secs.forEach(s=>s&&spy.observe(s));
+</script>
+</body>
+</html>

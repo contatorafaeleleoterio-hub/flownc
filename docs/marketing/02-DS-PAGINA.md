@@ -1,6 +1,7 @@
 # DS-PAGINA.md — Design System da Página de Vendas FlowNC (Versão C Híbrida)
 
-> **Versão:** 1.0 · 2026-07-03
+> **Versão:** 2.0 · 2026-07-04
+> **Par espelhado:** este `.md` é a **fonte dos tokens**; a versão navegável/demonstrável (menu lateral, capa de marca, demos vivas) é **`02-DS-PAGINA.html`** — mesmo modelo do par `03-DESIGN-SYSTEM.html` + `04-DESIGN-SYSTEM.md` do app. Divergência entre os dois = dívida a quitar.
 > **Estratégia:** Versão C Híbrida — design limpo, contraste industrial (escuro no hero/fechamento, claro nas seções de leitura), foco técnico.
 > **Fonte de Verdade:** Baseado nas especificações canônicas em `docs/_canonico/03-DESIGN-SYSTEM.html` e `04-DESIGN-SYSTEM.md`.
 
@@ -84,6 +85,21 @@ Copie este bloco diretamente para o topo do seu arquivo `style.css`:
   --shadow-lg: 0 12px 32px rgba(10,14,26,0.15);
   --shadow-dark: 0 12px 32px rgba(0,0,0,0.4);
 
+  /* ── Tema Claro VC — Versão Clara do site (🔶 NOVO v2.0, não aplicado) ── */
+  --vc-bg: #F4F7FB;
+  --vc-hero-a: #E9EFFA;
+  --vc-hero-b: #F8FAFC;
+  --vc-surface: #FFFFFF;
+  --vc-surface-2: #EDF1F8;
+  --vc-border: #DCE4F0;
+  --vc-border-strong: #B9C6DA;
+  --vc-grid-line: rgba(46,107,230,.07);
+
+  /* ── Tratamento de fotografia industrial (🔶 NOVO v2.0) ── */
+  --img-overlay: linear-gradient(180deg, rgba(10,14,26,.35) 0%, rgba(10,14,26,.82) 100%);
+  --img-overlay-lateral: linear-gradient(90deg, rgba(10,14,26,.88) 0%, rgba(10,14,26,.25) 65%, rgba(10,14,26,.05) 100%);
+  --img-filter: saturate(.78) contrast(1.06) brightness(.92);
+
   /* ── Transições e Layout ── */
   --t: 180ms cubic-bezier(0.16, 1, 0.3, 1);
   --max-w: 1200px;
@@ -154,3 +170,47 @@ Copie este bloco diretamente para o topo do seu arquivo `style.css`:
 - ❌ **Sem fotos de banco de imagem com operários sorrindo de capacete limpo.**
 - ❌ **Sem gradientes complexos no texto ou fundos com parallax pesado.**
 - ❌ **Sem mais de duas famílias tipográficas.**
+- ❌ **Sem imagem gerada por IA em qualquer ponto do site.**
+- ❌ **Sem emoji em elemento estrutural (selos, botões, títulos) — só SVG vetorial.**
+- ❌ **Laranja fora de CTA / chip de alteração / número-líder de ROI.**
+
+---
+
+## 6. Tema Claro VC — Versão Clara do modelo de site (🔶 NOVO v2.0, especificado, não aplicado)
+
+Versão clara completa do site para teste A/B, e-mail marketing e peças derivadas. Tokens `--vc-*` no `:root` acima. Demonstração visual lado a lado em `02-DS-PAGINA.html` §05.
+
+**Mapa de seções (VC):**
+
+| Seção | Fundo VC | Observação |
+|---|---|---|
+| `#inicio` (Hero) | gradiente `--vc-hero-a → --vc-hero-b` + grade técnica 28px em `--vc-grid-line` | Screenshot do app permanece **dark** — vira o maior contraste da dobra. Palavra de destaque do H1 em `--brand-blue` (nunca laranja em texto sobre claro). |
+| `#problema` | `--vc-surface` (branco) | — |
+| `#solucao` | `--vc-surface-2` | — |
+| `#economia` | `--surface-dark` | **ÂNCORA ESCURA mantida** — dinheiro pede drama. |
+| `#comparativo` | `--vc-surface` | — |
+| `#depoimentos` | `--vc-bg` | — |
+| `#baixar` | `--bg-dark` | **ÂNCORA ESCURA mantida** — foco absoluto na conversão. |
+| `#faq` | `--vc-surface` | — |
+| Fechamento/Footer | `--bg-dark` | — |
+
+**Regras fixas:** CTA laranja idêntico nos dois temas; navbar VC = `rgba(248,250,252,.85)` + blur 12px + borda `--vc-border`; âncoras escuras (`#economia`, `#baixar`) são intocáveis em qualquer versão.
+
+---
+
+## 7. Diretrizes de Estilo de Imagem (🔶 NOVO v2.0 — fichas individuais em `03-SPEC-IMAGENS.md`)
+
+Três famílias com papéis que nunca se misturam:
+
+1. **Screenshot do sistema = PROVA.** App sempre dark mode, moldura canônica única (borda 1px `--border-dark`, raio `--radius-md`, sombra `--shadow-dark`), dados industriais reais (`O2583.nc`, `TAMPA-MOLDE-01.nc`), cursor visível sobre a ação, WebP q82 @2x/@1x. Hero 16:9 (1600×900); pilares 3:2 (1200×800) com crop no elemento que o texto cita. Proibido duplicar o mesmo crop em duas seções.
+2. **Fotografia industrial = ATMOSFERA.** Máquinas CNC, metal usinando, cavacos, painel de comando — foto real, nunca IA, nunca stock sorridente. Tratamento canônico: `filter: var(--img-filter)` + overlay obrigatório (`--img-overlay` vertical ou `--img-overlay-lateral`) quando houver texto por cima (contraste ≥ 4.5:1). Ponto focal em ferramenta/peça (rosto só na PROVA-04). Full-bleed 21:9; máximo **2 fotos atmosféricas por página**. Usar somente como fundo de seção escura ou banda de transição — nunca competindo com screenshot na mesma seção.
+3. **SVG = SINALIZAÇÃO.** Linha 2px, grid 24px, cantos arredondados, `currentColor`, `aria-hidden="true" focusable="false"`. Cores por papel: dor/estrutura azul, ROI/dinheiro laranja, confiança verde/azul.
+
+---
+
+## 8. Changelog
+
+| Versão | Data | Mudança |
+|---|---|---|
+| v2.0 | 2026-07-04 | Refatoração: criado o par navegável `02-DS-PAGINA.html` (menu lateral, capa de marca, demos vivas); tokens do Tema Claro VC (§6); tokens e diretrizes de fotografia industrial e estilo de imagem (§7); antipadrões ampliados (IA, emoji estrutural, laranja fora de papel); componentes do plano de melhorias documentados no HTML (roi-lead, chip-alt, smartscreen-details, badge SVG) com status 🔶 até aprovação. |
+| v1.0 | 2026-07-03 | Contrato inicial (tokens, componentes básicos, alternância de seções, antipadrões). |

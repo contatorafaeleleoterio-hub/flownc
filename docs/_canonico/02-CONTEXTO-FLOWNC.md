@@ -296,6 +296,8 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 **Planos REDESIGN-GERAL atualizados (04/07/2026):** 5 planos em `docs/PLANEJAMENTO/REDESIGN-GERAL/` agora incluem: metas quantitativas de performance (LCP ≤ 3s, CLS ≤ 0.1, peso Desktop ≤ 800KB), paleta HSL com 6 cores, tipografia Inter (substitui IBM Plex Sans — marcada 🔶 p/ aprovação), lazy-loading obrigatório, prompts detalhados de geração de imagem com resolução/tamanho máximo/formato (WebP q80), e diretrizes de micro-animações CSS leves (só transform/opacity, prefers-reduced-motion, ≥ 60fps, zero libs JS).
 
+**Revisão dos planos REDESIGN-GERAL (04/07/2026, sessão 9):** processo = revisar **um plano por vez com gate "pode seguir"**. `00-VISAO-GERAL.md` → v1.1: fonte das metas corrigida de Inter para **IBM Plex Sans/Mono** (canônica da marca — Inter é o genérico proibido), removida ferramenta inexistente `visual_check.py` (verificação real: porteiro + pytest + `qa_agent_test.py` + protocolo de revisão visual), LCP ajustado para 2,5s/Fast-3G (3s/Slow-3G era impossível com 800 KB). **Pendente decisão do Mestre no P1:** proposta 🔶 Inter + paleta HSL (recomendação: manter IBM Plex). `02-DS-PAGINA` virou par espelhado `.md` v2.0 (Tema Claro VC + tratamento de fotografia industrial) + `.html` navegável (a fundir no P1 e arquivar).
+
 **Calculadora de tráfego/investimento/retorno (04/07/2026):** protótipo HTML funcional (funil de aquisição: visitantes→leads→clientes, ROI, CAC, LTV) registrado como objetivo futuro pós-v4 em `docs/PLANEJAMENTO/CALCULADORA-TRAFEGO-INVESTIMENTO-RETORNO.md`. Tokens visuais compatíveis com o DS; zero dependências; integração futura como tela/gaveta do painel via QWebEngineView.
 
 ---

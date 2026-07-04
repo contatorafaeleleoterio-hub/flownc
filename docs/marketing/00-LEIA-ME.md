@@ -7,7 +7,7 @@
 | Doc | Papel | Regra |
 |---|---|---|
 | **`01-COPY-PAGINA.md`** ★ | **CONTRATO da copy** — todo texto que está NO AR em `site/index.html` e `site/mobile.html` | Mudança de texto: propor no doc → Mestre aprova → aplicar no HTML. Proibido editar HTML direto. |
-| **`02-DS-PAGINA.md`** | **CONTRATO visual da página** — tokens, tipografia, componentes, efeitos, regras responsivas do site | Mudança visual do site nasce aqui (espelho do que `03-DESIGN-SYSTEM.html` é para o app). |
+| **`02-DS-PAGINA.md`** + **`02-DS-PAGINA.html`** | **CONTRATO visual da página** — o `.md` é a fonte dos tokens; o `.html` é a versão navegável (menu lateral, capa de marca, tema claro VC, componentes demonstrados ao vivo, diretrizes de imagem) | Mudança visual do site nasce aqui (par espelhado, como `03-DESIGN-SYSTEM.html`+`04-DESIGN-SYSTEM.md` no app). Divergência .md ↔ .html = dívida. |
 | **`03-SPEC-IMAGENS.md`** | **CONTRATO das imagens** — ficha de produção de cada captura/SVG da página | Imagem nova ou refeita = ficha atualizada aqui primeiro. |
 | `04-PESQUISA-PAGINA-VENDAS.md` | **Estratégia-mãe** (referência) — mercado, concorrentes, ângulos, princípios de CRO, testes A/B | Consulta; não muda sem nova pesquisa. Fundamenta os contratos. |
 | `05-BANCO-DE-COPY.md` | **Repositório de textos** — headlines, dores, ganchos, CTAs, objeções DISPONÍVEIS (usados e não usados) | Celeiro de opções para refino e anúncios. Nada daqui está "no ar" só por estar aqui. |

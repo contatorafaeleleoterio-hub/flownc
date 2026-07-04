@@ -1,6 +1,7 @@
 # Visão Geral — Frente de Execução: Redesign Geral FlowNC
 
-> **Data:** 2026-07-04 · **Versão Alvo:** v4.0 · **Status:** Planejado / Pronto para Execução
+> **Data:** 2026-07-04 · **Revisão:** v1.1 (revisado/corrigido em 2026-07-04) · **Versão Alvo:** v4.0 · **Status:** Planejado / Pronto para Execução
+> **Correções da revisão v1.1:** fonte da marca corrigida de "Inter" para **IBM Plex Sans/Mono**; meta de LCP ajustada (2,5 s / Fast 3G — Slow 3G era incoerente com 800 KB); removida ferramenta inexistente `visual_check.py` (verificação real: porteiro + pytest + QA agent + protocolo de revisão visual); diagrama Mermaid trocado por fluxo em texto simples (legível em qualquer leitor).
 > **Objetivo:** Orquestrar a evolução do Design System canônico para um Manual da Marca completo, a criação em paralelo da Página de Vendas v2 (absorvendo melhorias de UX/UI), a especificação e integração de imagens profissionais e a sincronização e refino visual do Painel do aplicativo.
 
 ---
@@ -13,14 +14,14 @@ Esta frente de trabalho orquestra a evolução integrada da identidade visual e 
 
 | Métrica | Alvo | Observação |
 | :--- | :--- | :--- |
-| **Largest Contentful Paint (LCP)** | ≤ 3 s | Medido em conexão 3G simulada (Slow 3G no DevTools). |
+| **Largest Contentful Paint (LCP)** | ≤ 2,5 s | Medido no DevTools com throttling "Fast 3G/4G" (Slow 3G é inviável para 800 KB — meta incoerente removida). |
 | **Cumulative Layout Shift (CLS)** | ≤ 0.1 | Atributos `width`/`height` em toda `<img>`. |
 | **Peso total da página (Desktop)** | ≤ 800 KB | Inclui HTML + CSS + JS + fontes + imagens above-the-fold. |
 | **Peso total da página (Mobile)** | ≤ 500 KB | Imagens menores servidas via `srcset`. |
 | **Peso máximo por imagem de fundo** | ≤ 150 KB | Formato WebP, qualidade 80. |
 | **Peso máximo por imagem de card** | ≤ 80 KB | Formato WebP, qualidade 80. |
 | **Dependências JS externas** | 0 | Nenhuma biblioteca de terceiros (ex.: jQuery, GSAP). Calculadora de ROI em Vanilla JS. |
-| **Fontes web externas** | 1 família (Inter) | Carregamento via `font-display: swap`, subset `latin-ext`. |
+| **Fontes web** | 2 famílias: **IBM Plex Sans + IBM Plex Mono** (canônicas da marca — nunca Inter/Roboto) | Migrar de Google Fonts para arquivos locais via `@font-face` + `font-display: swap`, subset latin, só os pesos usados (400/500/600/700 Sans · 400/600 Mono). |
 | **Lazy-loading** | Obrigatório | `loading="lazy"` em toda `<img>` e `<iframe>` abaixo do fold. |
 
 > **Regra:** Toda imagem e ativo gerado pela frente P3 ou consumido pelo P2/P4 deve cumprir estes limites. Divergências bloqueiam o Gate de aprovação da sessão correspondente.
@@ -37,15 +38,13 @@ Esta frente de trabalho orquestra a evolução integrada da identidade visual e 
 
 A execução segue uma cadência estritamente ordenada por valor, dependência arquitetural e segurança de deploy:
 
-```mermaid
-graph TD
-    P1[PLANO-01<br/>Manual da Marca<br/>03-DESIGN-SYSTEM.html] -->|Define Tokens e Padrões| P2[PLANO-02<br/>Página de Vendas v2<br/>site/v2/]
-    P1 -->|Auditoria revela dívidas| P4[PLANO-04<br/>Melhorias do Painel<br/>flownc/ui/]
-    P3[PLANO-03<br/>Brief & Imagens<br/>docs/marketing/] -->|Fornece Ativos WebP| P2
-    
-    subgraph Paralelo [Execução Concorrente / Paralela]
-        P3
-    end
+```
+P1 · Manual da Marca (03-DESIGN-SYSTEM.html)
+ ├─ define tokens e padrões ──────────► P2 · Página de Vendas v2 (site/v2/)
+ └─ auditoria revela dívidas ─────────► P4 · Melhorias do Painel (flownc/ui/)
+
+P3 · Brief & Imagens (docs/marketing/) ─ roda em PARALELO ao P1
+ └─ fornece ativos WebP ──────────────► P2
 ```
 
 ### Cronograma e Sequência:
@@ -67,7 +66,7 @@ graph TD
 
 1. **Sessões Atômicas e Critérios Mensuráveis:** Cada plano está dividido em sessões de trabalho autônomas (Ex.: S1, S2, S3). Cada sessão possui um escopo delimitado, leituras restritas (range de linhas, ≤6 arquivos por vez para economia de tokens) e um **Critério de Conclusão Mensurável (DoD)**.
 2. **Protocolo de Parada ("Pode Seguir"):** O encerramento de cada sessão é marcado pela entrega do relatório de execução e verificação no terminal. O agente **obrigatoriamente aguarda a autorização explícita do Mestre ("pode seguir")** antes de iniciar a sessão seguinte.
-3. **Gate de Aprovação Zero-Regressão:** Nenhuma alteração é publicada no site ao ar (`site/`) nem integrada no build do app (`flownc/dist/`) sem a aprovação formal do Mestre e sem passar nas ferramentas de verificação (`verificar_projeto.py`, `pytest`, `visual_check.py`).
+3. **Gate de Aprovação Zero-Regressão:** Nenhuma alteração é publicada no site ao ar (`site/`) nem integrada no build do app (`flownc/dist/`) sem a aprovação formal do Mestre e sem passar nas verificações reais do projeto: `flownc/.venv/Scripts/python.exe tools/verificar_projeto.py` (porteiro), `pytest` no venv `flownc/.venv`, QA visual via `flownc/tests/qa_agent_test.py` + `docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md`. *(Não existe `visual_check.py` — referência removida.)*
 4. **Mockup e Contrato Primeiro:** Toda mudança visual nasce primeiro no contrato HTML (`01-PAINEL-CONTRATO-VISUAL.html` ou `03-DESIGN-SYSTEM.html`) e no arquivo canônico de copy (`01-COPY-PAGINA.md`). É terminantemente proibido editar texto ou estilo diretamente no código de produção sem aprovação prévia no contrato.
 
 ---
