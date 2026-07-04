@@ -2,13 +2,14 @@
 
 > **Alvo Principal:** `flownc/ui/` (WebEngine, Bridge, Shell e Contratos Embutidos)
 > **Base de Referência:** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` e Novo Manual da Marca (`03-DESIGN-SYSTEM.html`)
-> **Status:** Plano-Moldura (Aguarda Alimenta&ccedil;&atilde;o pela Auditoria do P1)
+> **Status:** Plano-Moldura (Aguarda Alimentação pela Auditoria do P1)
+> **Revisão v1.1 (2026-07-04):** fatos conferidos contra o projeto real — **`tools/visual_check.py` NÃO existe** (referências removidas; a checagem visual usa o `PROTOCOLO-DE-REVISAO-VISUAL.md` de `docs/operacional/`); telas reais do contrato `01` são **Painel (dash), Edições em Lote (lote), Editor 2D (editor) e Verificação (verify)** — "Seletor de Máquina" é componente, não tela; contagem de testes ajustada para ~240 (232 funções `test_` contadas + parametrizações); comando do porteiro padronizado no python do venv; gates "pode seguir" adicionados a todas as sessões.
 
 ---
 
 ## 1. Objetivo e Escopo Honesto (Regra Anti-Histórico)
 
-O aplicativo FlowNC v4 já se encontra funcional, estabilizado e testado (4 telas migradas para WebEngine, gravação atômica, fluxo Conferir ➔ Publicar real e 250+ testes pytest 100% verdes). Em estrita conformidade com a **Regra Anti-Histórico e Honradez de Escopo** do projeto, este plano **não inventa tarefas falsas, refatorações especulativas ou melhorias de interface desnecessárias**.
+O aplicativo FlowNC v4 já se encontra funcional, estabilizado e testado (4 telas migradas para WebEngine, gravação atômica, fluxo Conferir ➔ Publicar real e ~240 testes pytest 100% verdes). Em estrita conformidade com a **Regra Anti-Histórico e Honradez de Escopo** do projeto, este plano **não inventa tarefas falsas, refatorações especulativas ou melhorias de interface desnecessárias**.
 
 Ele é instituído como um **Plano-Moldura Reativo**. O seu escopo de execução nascerá direta e exclusivamente da **Auditoria de Refino e Refatoração do Manual da Marca (PLANO-01)**. As divergências pontuais de fidelidade visual identificadas entre a interface rodando no app (`flownc/`) e as novas diretrizes do Manual da Marca serão catalogadas aqui, transformando-se em itens de trabalho acionáveis.
 
@@ -72,7 +73,7 @@ Qualquer item de melhoria de painel aprovado para execução deverá percorrer o
 ## 3. Detalhamento das Sessões de Execução (Atômicas)
 
 ### Sessão S1 — Varredura de Fidelidade Visual (App vs. Manual da Marca)
-- **Objetivo:** Auditar visual e estruturalmente as 4 telas operacionais do app (Lote, Verificador, Editor 2D, Seletor de Máquina) em comparação com o novo Manual da Marca (PLANO-01) e com o contrato `01-PAINEL-CONTRATO-VISUAL.html`.
+- **Objetivo:** Auditar visual e estruturalmente as 4 telas do app — **Painel (dash), Edições em Lote (lote), Editor 2D (editor) e Verificação (verify)**, conforme o `goScreen()` do contrato — mais os componentes transversais (seletor de máquina, gavetas `.drawer-rail`, modais, toasts), em comparação com o novo Manual da Marca (PLANO-01) e com o contrato `01-PAINEL-CONTRATO-VISUAL.html`.
 - **Arquivos-chave:** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`, `flownc/ui/web_shell.py`, `flownc/ui/web_bridge.py`.
 - **Ações:**
   1. Rodar o aplicativo localmente com a Web UI oficial (`pythonw.exe main.py` no diretório `flownc/`).
@@ -88,6 +89,7 @@ Qualquer item de melhoria de painel aprovado para execução deverá percorrer o
   1. Revisar cada item da matriz com o Mestre, descartando o que for considerado variação aceitável ou desnecessário para o lançamento.
   2. Atualizar a coluna "Status" para **Aprovado para Execução** ou **Descartado / Backlog Futuro**.
 - **Critério de Conclusão Mensurável:** Escopo congelado com assinatura de aprovação do Mestre para cada item ativo.
+- **Gate de Aprovação:** Só iniciar as sessões S3+ após o "pode seguir" do Mestre sobre o escopo congelado.
 
 ### Sessões S3+ — Execução Atômica Item a Item (Um Item por Sessão)
 - **Objetivo:** Corrigir individualmente cada divergência aprovada, respeitando o fluxo canônico (DS ➤ Contrato 01 ➤ Bridge ➤ Core). **Aplicar micro-animações leves onde aplicável** (hover em botões, transições de estado em chips, entrada de toasts).
@@ -104,6 +106,7 @@ Qualquer item de melhoria de painel aprovado para execução deverá percorrer o
   5. **Verificar `@media (prefers-reduced-motion: reduce)`** está presente e desativa todas as animações.
   6. **Testar no DevTools Performance:** confirmar 0 frames dropped durante interações animadas.
 - **Critério de Conclusão Mensurável (Por Sessão):** O item visual corrigido é idêntico ao modelo do Manual da Marca. Micro-animações rodam a ≥ 60fps sem jank. O comportamento do sistema (seleção de arquivos, conferência, publicação) permanece rápido, íntegro e reativo.
+- **Gate de Aprovação (Por Sessão):** Reportar o item concluído e aguardar "pode seguir" do Mestre antes do próximo item.
 
 ### Sessão S-Final — Bateria de Verificação de Qualidade e Lançamento
 - **Objetivo:** Executar a suíte completa de testes de regressão, linting, checagem visual e **auditoria de performance de animações** para certificar que o painel do FlowNC v4 está 100% íntegro para o build final de lançamento.
@@ -111,8 +114,8 @@ Qualquer item de melhoria de painel aprovado para execução deverá percorrer o
 - **Ações:**
   1. Executar verificação de formatação e análise estática (ruff + mypy) em todo o código Python.
   2. Executar a suíte de testes de unidade e integração do pytest no ambiente virtual do projeto (`flownc/.venv`).
-  3. Rodar o script porteiro de integridade canônica (`tools/verificar_projeto.py`).
-  4. Executar o teste de regressão visual e baseline do contrato (`tools/visual_check.py`).
+  3. Rodar o script porteiro de integridade canônica (`flownc/.venv/Scripts/python.exe tools/verificar_projeto.py`).
+  4. Executar a revisão visual pós-implementação conforme **`docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md`** (inspeção lado a lado app ↔ contrato `01` nas áreas tocadas — não existe script `visual_check.py`).
   5. **Auditoria de micro-animações:** Gravar sessão de interação no DevTools Performance, confirmar 0 frames dropped e ausência de reflows forçados durante hovers e transições.
   6. **Verificar `prefers-reduced-motion`:** Com a configuração ativada no OS/DevTools, confirmar que todas as animações são suprimidas.
   7. **Zero dependências de animação:** Confirmar que nenhuma biblioteca JS de animação (GSAP, Anime.js, etc.) foi adicionada ao projeto.
@@ -127,7 +130,7 @@ Ao final da execução do Plano 04, o agente deve comprovar a aprovação unâni
 
 1. **Porteiro e Integridade Canônica:**
    ```powershell
-   python tools/verificar_projeto.py
+   flownc/.venv/Scripts/python.exe tools/verificar_projeto.py
    ```
    *(Deve retornar `[OK]` para todos os contratos, sem alertas de desvio no HTML ou `.exe` desatualizado).*
 
@@ -142,13 +145,9 @@ Ao final da execução do Plano 04, o agente deve comprovar a aprovação unâni
    ```powershell
    & "flownc\.venv\Scripts\pytest.exe" flownc/tests/
    ```
-   *(Todos os 250+ testes devem passar com `100% GREEN`, confirmando que o core e a bridge estão intactos).*
+   *(Todos os ~240 testes devem passar com `100% GREEN`, confirmando que o core e a bridge estão intactos).*
 
-4. **Verificação de Regressão Visual:**
-   ```powershell
-   python tools/visual_check.py check
-   ```
-   *(Confirmação de que o contrato visual e o app estão sincronizados no baseline canônico).*
+4. **Verificação de Regressão Visual:** executar a revisão do **`docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md`** (inspeção lado a lado app ↔ contrato `01` nas áreas tocadas; homologação = ruff+mypy+pytest verdes + comparação validada). *Não existe script `visual_check.py` — a checagem é pelo protocolo.*
 
 5. **Auditoria de Micro-Animações e Dependências:**
    - Confirmar que **nenhuma biblioteca JS de animação** foi adicionada ao projeto (grep por `gsap`, `anime`, `framer-motion`, `lottie` nos arquivos HTML/JS).

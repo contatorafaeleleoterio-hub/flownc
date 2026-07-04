@@ -3,6 +3,7 @@
 > **Alvo Principal:** `site/v2/index.html` (Desktop) e `site/v2/mobile.html` (Mobile)
 > **Contratos Canônicos:** `docs/marketing/01-COPY-PAGINA.md` e `docs/marketing/03-SPEC-IMAGENS.md`
 > **Status:** Pronto para Execução em Ambiente Isolado (Sandbox `site/v2/`)
+> **Revisão v1.1 (2026-07-04):** alinhado à decisão do P1 — **tipografia é IBM Plex Sans/Mono** (a menção a "Inter via Google Fonts" foi removida; o próprio `02-DS-PAGINA.html` já usa IBM Plex). Tokens conferidos por grep no `02-DS-PAGINA.html`: `--vc-primary` **não existe** — os reais são `--brand-blue #2E6BE6`, `--cta-orange #E85D04`, `--surface-dark #141C26` e a família `--vc-bg/--vc-surface/--vc-border`. Fichas de imagem (HERO-01/01b, SOL-01, DOR-03, ROI-02, PROVA-03, PROVA-04) conferidas no `03-SPEC-IMAGENS.md` ✓. Estrutura real do site conferida (`site/index.html`, `mobile.html`, `style.css`, `js/script.js`, `functions/api/lead.js` D1) ✓. Gates "pode seguir" adicionados a todas as sessões.
 
 ---
 
@@ -21,14 +22,14 @@ A nova versão absorve integralmente as 8 sessões de melhoria (M1 a M8) do plan
 
 ## 2. Quadro de Absorção de Melhorias (M1–M8 ➔ S1–S8)
 
-O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas que foram absorvidas e distribuídas na nova arquitetura do site v2:
+O plano anterior (`docs/PLANEJAMENTO/PLANO-MELHORIAS-PAGINA-VENDAS.md` — existe, conferido; após a S8 ganha `Remover até:` e vai para `docs/_arquivo/`) mapeou melhorias críticas que foram absorvidas e distribuídas na nova arquitetura do site v2:
 
 | Melhoria Original (Plano Antigo) | Diagnóstico & Valor B2B | Sessão de Absorção no v2 |
 | :--- | :--- | :--- |
 | **M1: Acessibilidade Semântica (a11y)** | Skip-links, `aria-hidden` em SVGs decorativos e `aria-controls` nos accordions do FAQ. | **S1 (Esqueleto) e S5 (FAQ/Conversão)** |
 | **M2: SVGs Semânticos (DOR-03 / PROVA-03)** | Substituição do emoji texto `🇧🇷` por SVG vetorial de escudo/pin e troca de bolha genérica no card "Torre de Babel". | **S1 (Tokens/Badges) e S4 (Dores)** |
 | **M3: SmartScreen Colapsado (`<details>`)** | Ocultar a simulação visual de erro/tela azul do Windows dentro de um accordion fechado por padrão para reduzir ansiedade no clique. | **S5 (Conversão e Formulário)** |
-| **M4: Microcopy de Transparência nos CTAs** | Padronizar sob todos os botões: *"Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline"*. | **S2 (Copy) e S3/S5 (CTAs)** |
+| **M4: Microcopy de Transparência nos CTAs** | Padronizar sob todos os botões: *"Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão"* (versão única — igual à da S2). | **S2 (Copy) e S3/S5 (CTAs)** |
 | **M5: Hierarquia de ROI (Hora-Máquina Parada)** | Colocar o sangramento financeiro por fuso parado (R$150–250/h) no topo do bloco de economia, falando a língua do Dono/Gestor. | **S2 (Copy 🔶) e S4 (Seção ROI)** |
 | **M6: Imagem Exclusiva no Pilar 1 (SOL-01)** | Eliminar imagem duplicada do Hero, aplicando recorte em zoom focado na montagem de regras e chips no compositor central. | **S4 (Seções de Leitura)** |
 | **M7: Calculadora Interativa de ROI** | Card JS onde o gestor simula sua economia mensal (horas ganhas × valor da hora-máquina). | **S5 (Conversão e ROI Interativo)** |
@@ -43,11 +44,13 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
 - **Arquivos-chave:** `site/v2/index.html` (novo), `site/v2/style.css` (novo), `docs/_canonico/03-DESIGN-SYSTEM.html`.
 - **Ações:**
   1. Estruturar o HTML5 semântico (`<header>`, `<main>`, `<section>`, `<footer>`) com skip-link oculto no topo (`<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>`).
-  2. Importar variáveis globais no `:root` de `style.css` (`--vc-primary`, `--brand-blue`, `--cta-orange`, `--surface-dark`, etc.), espelhando o Manual da Marca.
+  2. Importar variáveis globais no `:root` de `style.css` (`--brand-blue`, `--cta-orange`, `--surface-dark`, família `--vc-*` — nomes reais do `02-DS-PAGINA.html`), espelhando o Manual da Marca (após a fusão do P1, a fonte passa a ser o `03-DESIGN-SYSTEM.html`).
+  2b. **Tipografia IBM Plex Sans/Mono self-hosted** (decisão v1.1): substituir o `@import` do Google Fonts por `@font-face` local (copiar os `.ttf` de `flownc/assets/fonts/`) com `font-display: swap` — cumpre a regra de zero dependências externas e elimina o bloqueio de render do CDN.
   3. Implementar as classes de botões canônicos (`.btn.cta`, `.btn.ghost`) e badges vetoriais (`.badge-national` com SVG PROVA-03, eliminando emojis em texto).
   4. **Configurar lazy-loading nativo em todo o esqueleto:** Todas as tags `<img>` e `<iframe>` abaixo do fold devem incluir `loading="lazy"`. Apenas a imagem Hero (above-the-fold) carrega eagerly. Definir atributos `width` e `height` explícitos em cada `<img>` para evitar Layout Shift (CLS ≤ 0.1).
   5. **Estabelecer orçamento de peso da página:** Desktop ≤ 800 KB total, Mobile ≤ 500 KB. Nenhuma dependência JS externa (jQuery, GSAP, etc.) — toda interatividade em Vanilla JS.
 - **Critério de Conclusão Mensurável:** Página em branco ou esqueleto base renderiza com tokens aplicados, skip-link focável por teclado (Tab), sem erros no console, validação HTML5 limpa e `loading="lazy"` aplicado em todos os slots de imagem abaixo do fold.
+- **Gate de Aprovação:** Reportar resultado e aguardar "pode seguir" do Mestre.
 
 ### Sessão S2 — Copy Canônica B2B (Propostas 🔶 no Contrato)
 - **Objetivo:** Atualizar e aprovar no contrato de marketing (`01-COPY-PAGINA.md`) todas as evoluções redacionais focadas no decisor industrial (Dono/Gestor), microcopy de transparência e reestruturação da argumentação de ROI antes de escrever o código das seções.
@@ -66,6 +69,7 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   2. Construir o bloco Hero com a headline aprovada, sub-headline de impacto industrial, botão primário com microcopy e selo de garantia de funcionamento offline.
   3. Configurar o container de mídia do Hero (consumindo a imagem `HERO-01` ou loop em vídeo `HERO-01b` gerados no P3). **A imagem Hero é o único asset com `loading="eager"` e deve incluir `<link rel="preload">` no `<head>` para otimizar o LCP.** Formato WebP, peso ≤ 150 KB.
 - **Critério de Conclusão Mensurável:** Seção Hero renderiza com acabamento visual de agência premium, responsiva em monitores largos (1440px+), sem overflow horizontal, LCP ≤ 3 s medido no DevTools (Slow 3G) e exibindo perfeitamente a copy canônica aprovada na S2.
+- **Gate de Aprovação:** Reportar resultado e aguardar "pode seguir" do Mestre.
 
 ### Sessão S4 — Seções de Leitura (Dores, Solução, ROI e Imagens)
 - **Objetivo:** Implementar o corpo explicativo da página de vendas (Grade de Dores, Os 3 Pilares da Solução, Tabela/Cards de Economia de ROI e Bloco de Prova/Autoridade), aplicando os SVGs semânticos e slots de imagens especializadas do P3.
@@ -75,7 +79,8 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   2. Montar os 3 Pilares da Solução, inserindo no Pilar 1 a nova imagem de detalhe de edição em lote (`SOL-01`, crop em zoom no compositor central), eliminando a duplicação histórica com o Hero.
   3. Construir a seção de ROI/Economia dando destaque visual absoluto (Callout Box de Liderança) ao custo da Hora-Máquina Parada, ancorado pelo ícone de spindle (**ROI-02**).
   4. Estruturar a área de Autoridade do Fundador com slot preparado para a foto real no chão de fábrica (**PROVA-04**) e citação em 1ª pessoa.
-- **Critério de Conclusão Mensurável:** Todas as seções intermediárias estão implementadas, com hierarquia visual clara, sem duplicação de imagens, com SVGs acessíveis e alinhamento perfeito às dores de gestão financeira da oficina.
+- **Critério de Conclusão Mensurável:** Todas as seções intermediárias estão implementadas, com hierarquia visual clara, sem duplicação de imagens, com SVGs acessíveis e alinhamento perfeito às dores de gestão financeira da fábrica.
+- **Gate de Aprovação:** Reportar resultado e aguardar "pode seguir" do Mestre.
 
 ### Sessão S5 — Módulo de Conversão, SmartScreen e Calculadora JS
 - **Objetivo:** Implementar a zona de conversão de alto impacto no rodapé da página: Formulário de captura de leads honesto, Accordion colapsado do Guia SmartScreen, FAQ acessível e Calculadora Interativa de ROI em tempo real.
@@ -86,6 +91,7 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   3. Implementar a **Calculadora Interativa de ROI** em `js/script.js` (sliders de Nº de Máquinas e Valor da Hora-Máquina), calculando em tempo real a economia financeira mensal e horas salvas.
   4. Vincular os painéis do FAQ via atributos semânticos (`aria-controls="faq-panel-X"`, `id="faq-panel-X"`).
 - **Critério de Conclusão Mensurável:** Calculadora de ROI responde instantaneamente ao arrasto dos sliders com cálculos matemáticos corretos. O bloco SmartScreen inicia recolhido e expande sem quebrar o layout. O formulário e FAQ funcionam com perfeição em acessibilidade por teclado.
+- **Gate de Aprovação:** Reportar resultado e aguardar "pode seguir" do Mestre.
 
 ### Sessão S6 — Versão Mobile Dedicated (`site/v2/mobile.html`)
 - **Objetivo:** Construir e otimizar a experiência móvel em arquivo dedicado (`site/v2/mobile.html`), garantindo carregamento ultrarrápido, navegação adaptada ao toque (touch targets ≥48px) e redirecionamento de tela pequeno.
@@ -95,6 +101,7 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   2. Otimizar tamanhos de fonte, espaçamentos laterais (`padding: 16px`) e garantir que todos os botões e áreas interativas tenham no mínimo 48x48px.
   3. Implementar verificação de viewport em `index.html` para direcionamento transparente de dispositivos móveis para `mobile.html`.
 - **Critério de Conclusão Mensurável:** Teste de emulação mobile no DevTools (360px e 390px de largura) comprova ausência total de rolagem horizontal (`overflow-x: hidden`), textos perfeitamente legíveis sem zoom e botões confortáveis ao toque.
+- **Gate de Aprovação:** Reportar resultado e aguardar "pode seguir" do Mestre.
 
 ### Sessão S7 — QA Integral e Auditoria de Performance
 - **Objetivo:** Executar a bateria final de testes de qualidade no ambiente isolado, verificando o cumprimento de todas as diretrizes do plano antigo e novas especificações de performance.
@@ -108,6 +115,7 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
   6. **Teste de carregamento:** LCP ≤ 3 s em emulação Slow 3G (Chrome DevTools Performance). CLS ≤ 0.1.
   7. **Zero dependências externas:** Confirmar que nenhum CDN externo ou biblioteca JS/CSS de terceiros foi incluída.
 - **Critério de Conclusão Mensurável:** O site em `site/v2/` atinge LCP ≤ 3 s, CLS ≤ 0.1, peso dentro do orçamento, zero erros no console, responsivo em todas as resoluções, sem dependências externas e pronto para substituir a versão antiga.
+- **Gate de Aprovação:** Reportar o relatório de QA e aguardar "pode seguir" do Mestre para entrar na S8.
 
 ### Sessão S8 — Gate de Publicação e Troca Atômica
 - **Objetivo:** Apresentar o site v2 concluído para revisão final do Mestre, obter a aprovação formal e executar a substituição limpa em produção.
@@ -131,4 +139,4 @@ O plano anterior (`PLANO-MELHORIAS-PAGINA-VENDAS.md`) mapeou melhorias críticas
 5. **Auditoria de Console Local:** Zero erros ou alertas em ferramentas de desenvolvedor durante a navegação em Desktop e Mobile.
 6. **Validação de Lazy-loading:** Toda `<img>` below-the-fold contém `loading="lazy"` e atributos `width`/`height` explícitos. Apenas o Hero usa `loading="eager"` com `<link rel="preload">`.
 7. **Orçamento de Peso Aprovado:** Peso total transferido ≤ 800 KB (Desktop) / ≤ 500 KB (Mobile). Nenhuma imagem individual excede 150 KB.
-8. **Zero Dependências Externas:** Nenhuma biblioteca JS/CSS de CDN foi incluída. Toda interatividade em Vanilla JS. Fonte Inter via Google Fonts com `font-display: swap`.
+8. **Zero Dependências Externas:** Nenhuma biblioteca JS/CSS de CDN foi incluída (nem Google Fonts). Toda interatividade em Vanilla JS. Fonte IBM Plex Sans/Mono self-hosted via `@font-face` local com `font-display: swap` (decisão v1.1).

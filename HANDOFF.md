@@ -1,14 +1,16 @@
-# Handoff — FlowNC — 04/07/2026 (sessão 9)
+# Handoff — FlowNC — 04/07/2026 (sessão 10)
 
-Status: **Revisão dos planos REDESIGN-GERAL iniciada (1/5 revisado).**
+Status: **Revisão dos planos REDESIGN-GERAL CONCLUÍDA (5/5, todos v1.1). Pronto para executar o P1.**
 
 Feito nesta sessão:
-- `docs/marketing/02-DS-PAGINA.md` → v2.0 (tokens Tema Claro VC + tratamento de fotografia industrial + changelog) e criado o par navegável `02-DS-PAGINA.html` (menu lateral, capa de marca, demos vivas) — será **fundido no P1** e depois arquivado.
-- Escopo esclarecido com o Mestre: DS canônico (`03-DESIGN-SYSTEM.html`) vira **Manual da Marca completo**; página de vendas = 1 seção. Plano aprovado (pasta REDESIGN-GERAL, revisar plano a plano).
-- **`00-VISAO-GERAL.md` revisado → v1.1:** fonte "Inter" corrigida para **IBM Plex Sans/Mono** (canônica); `visual_check.py` (inexistente) trocado pelas verificações reais (porteiro + pytest + qa_agent_test + protocolo revisão visual); LCP 3s/Slow-3G → 2,5s/Fast-3G; Mermaid → fluxo texto.
+- **Decisão fechada:** manter IBM Plex Sans/Mono + paleta atual (`#2E6BE6`/`#E85D04`); proposta Inter + paleta HSL 6 cores DESCARTADA em todos os planos.
+- **PLANO-01 v1.1:** âncoras de linha do `03-DESIGN-SYSTEM.html` reconferidas por grep (2174 linhas; ícones :1834/:1883, v2.4.0 :1912, ITEM-13 :2020, ITEM-05 :2037, `--sp` :17–20); tokens preservados; gates em S2–S4.
+- **PLANO-02 v1.1:** token `--vc-primary` (inexistente) → nomes reais; DoD "Inter via Google Fonts" → IBM Plex self-hosted (zero CDN); fichas de imagem e estrutura do site conferidas; gates em todas as sessões.
+- **PLANO-03 v1.1:** prompts de IA migrados da paleta descartada para a real (#2E6BE6/#E85D04/#141C26); SOL-04 (faltava) incluído; SOL-02/03 descritos conforme o spec; "DS §06" (fantasma) removido; OG Image = fundo IA + logo real por cima; destino único `site/v2/assets/img/`.
+- **PLANO-04 v1.1:** `visual_check.py` (inexistente) → PROTOCOLO-DE-REVISAO-VISUAL; telas reais (dash/lote/editor/verify); ~240 testes (não 250+); porteiro via venv; gates por item.
 
-Onde parou: aguardando "pode seguir" para revisar `PLANO-01-MANUAL-DA-MARCA.md`.
-Próximo passo: revisar P1 — **atenção:** ele ainda contém a proposta 🔶 "tipografia Inter substitui IBM Plex" + "paleta HSL 6 cores" (sessão 8); Mestre precisa decidir (recomendação: manter IBM Plex, é identidade da marca). Depois revisar P2→P3→P4, um por vez com gate.
-Blockers: decisão do Mestre sobre Inter×IBM Plex e paleta HSL no P1.
-Arquivos tocados: docs/marketing/00-LEIA-ME.md · 02-DS-PAGINA.md · 02-DS-PAGINA.html (novo) · docs/PLANEJAMENTO/REDESIGN-GERAL/00-VISAO-GERAL.md.
+Onde parou: revisão 5/5 encerrada; nada implementado ainda.
+Próximo passo: executar **P1 Sessão S1** (menu lateral fixo + capa de marca no `03-DESIGN-SYSTEM.html`), com gate ao fim.
+Blockers: nenhum.
+Arquivos tocados: docs/PLANEJAMENTO/REDESIGN-GERAL/PLANO-01..04 (v1.1).
 Retomar com: "continuar"

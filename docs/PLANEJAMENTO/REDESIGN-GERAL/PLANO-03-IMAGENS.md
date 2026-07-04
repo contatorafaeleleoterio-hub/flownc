@@ -3,6 +3,7 @@
 > **Alvos Produzidos:** `docs/marketing/06-BRIEF-CRIACAO-IMAGENS.md` e ativos otimizados em `site/assets/img/`
 > **Contrato Base:** `docs/marketing/03-SPEC-IMAGENS.md`
 > **Status:** Pronto para Execução (Em Paralelo às Frentes P1 e P2)
+> **Revisão v1.1 (2026-07-04):** alinhado à decisão do P1 — cores nos prompts e overlays trocadas da paleta HSL descartada (`#3B82F6/#F97316/#0F172A`) para a **paleta real do DS** (azul `#2E6BE6` · laranja `#E85D04` · superfície escura `#141C26`, o `--surface-dark` do `02-DS-PAGINA.html`); tipografia "Inter" → **IBM Plex Sans**. Categoria A corrigida contra o `03-SPEC-IMAGENS.md` real (grep): SOL-02 = relatório de auditoria (Pilar 2), SOL-03 = Editor 2D (Pilar 3), **SOL-04 = seletor de máquina/biblioteca (Pilar 4, faltava no plano)**; ROI-01 é gráfico HTML/CSS inline (não é imagem). Referência fantasma "DS §06" removida. Destino padronizado: `site/v2/assets/img/` (sandbox do P2).
 
 ---
 
@@ -26,10 +27,11 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 ### Categoria A — Capturas Reais do App (Especificadas em `03-SPEC-IMAGENS.md`)
 *Estas mídias não levam prompt de IA. O brief apenas referencia sua obrigatoriedade e linka para a ficha técnica de captura real no Windows.*
 - **HERO-01 / HERO-01b:** Visão geral do Lote e vídeo-loop em movimento do compositor central.
-- **SOL-01:** Recorte em zoom na montagem de regra de substituição e chips interativos (Pilar 1).
-- **SOL-02:** Visão da tela dedicada de Verificação (Pilar 2).
-- **SOL-03:** Visão da biblioteca de códigos e paleta de snippets (Pilar 3).
-- **ROI-01 / ROI-02:** Gráficos de barra CSS e ícone de spindle/fresa.
+- **SOL-01:** Recorte em zoom na montagem de regra de substituição e chips interativos (Pilar 1 — troca `M08 → M07`).
+- **SOL-02:** Relatório de auditoria/conferência com badge âmbar de conflito e texto "30 de 30 programas alterados" legível (Pilar 2).
+- **SOL-03:** Editor 2D com realce de sintaxe por família (G azul, M laranja, coordenadas verde) nítido no crop (Pilar 3).
+- **SOL-04:** Seletor de máquina no topo + biblioteca isolada por máquina visível no frame (Pilar 4).
+- **ROI-01 / ROI-02:** ROI-01 é gráfico de barras em HTML/CSS puro (inline, não é bitmap); ROI-02 é ícone SVG de spindle/engrenagem.
 
 ### Categoria B — Artes e Fotos de Atmosfera (Geradas pelo Mestre via IA/External Tool)
 *Estas mídias recebem fichas completas com proporção, resolução, **tamanho máximo**, **formato de saída** e prompt pronto para copiar e colar, seguindo as diretrizes de luz fria, contraste e overlay do Design System.*
@@ -42,10 +44,10 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 - **Resolução:** 1920×1080 (@1x) · 2560×1440 (@2x)
 - **Tamanho máximo:** 150 KB (@1x) · 250 KB (@2x)
 - **Formato:** WebP (qualidade 80)
-- **Diretriz de Estilo (DS §06):** Luz fria (5000K–6500K), paleta dominada por cinzas-ardósia e azuis escuros, contraste elevado, preparado para receber overlay escuro (`rgba(15,23,42,0.85)`).
+- **Diretriz de Estilo (paleta DS):** Luz fria (5000K–6500K), paleta dominada por cinzas-ardósia e azuis escuros, contraste elevado, preparado para receber overlay escuro (`rgba(20,28,38,0.85)` — derivado de `--surface-dark #141C26`).
 - **Limitação de Uso (Honestidade):** Fundo puramente atmosférico. Proibida a exibição de painéis, telas ou textos simulados.
 - **Prompt:**
-  > `"Cinematic wide shot of a modern, ultra-clean CNC machine shop interior, high-tech industrial manufacturing facility, dark slate and deep blue ambient lighting (hsl(217,91%,60%) accent), precision metalworking machines softly blurred in the background, cool 6000K LED overhead lights casting crisp shadows, sleek brushed-metal surfaces, no humans, no text, no screens, professional architectural photography, 8K resolution, photorealistic, atmospheric depth of field, shallow focus on foreground machine bed. --ar 16:9 --style raw --v 6.0"`
+  > `"Cinematic wide shot of a modern, ultra-clean CNC machine shop interior, high-tech industrial manufacturing facility, dark slate and deep blue ambient lighting (accent color #2E6BE6), precision metalworking machines softly blurred in the background, cool 6000K LED overhead lights casting crisp shadows, sleek brushed-metal surfaces, no humans, no text, no screens, professional architectural photography, 8K resolution, photorealistic, atmospheric depth of field, shallow focus on foreground machine bed. --ar 16:9 --style raw --v 6.0"`
 
 ---
 
@@ -57,7 +59,7 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 - **Formato:** WebP (qualidade 80)
 - **Diretriz de Estilo:** Macro industrial, foco em textura metálica, brilho em aço inox/alumínio, sem elementos humanos.
 - **Prompt:**
-  > `"Extreme close-up macro photography of freshly machined aluminum metal shavings and spiral chips on a CNC lathe bed, sharp metallic curls catching cool blue-orange accent light (hsl(25,95%,53%) highlights), shallow depth of field, brushed steel surface texture, industrial precision atmosphere, no humans, no text, professional product photography, 8K resolution, photorealistic, clean background. --ar 21:9 --style raw --v 6.0"`
+  > `"Extreme close-up macro photography of freshly machined aluminum metal shavings and spiral chips on a CNC lathe bed, sharp metallic curls catching cool blue-orange accent light (#E85D04 highlights), shallow depth of field, brushed steel surface texture, industrial precision atmosphere, no humans, no text, professional product photography, 8K resolution, photorealistic, clean background. --ar 21:9 --style raw --v 6.0"`
 
 ---
 
@@ -69,7 +71,7 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 - **Formato:** WebP (qualidade 80)
 - **Diretriz de Estilo:** Dinamismo industrial em alta rotação, jato de refrigerante, movimento congelado, sem pessoas.
 - **Prompt:**
-  > `"Dynamic close-up of a CNC machining center spindle at high RPM cutting into a solid steel workpiece, coolant fluid jet spraying in a precise stream, frozen motion photography, sparks and mist illuminated by cool workshop LED lights (6000K color temperature), dark industrial background hsl(222,47%,11%), no humans visible, ultra-sharp focus on cutting tool engagement point, professional industrial photography, 8K resolution, photorealistic. --ar 16:9 --style raw --v 6.0"`
+  > `"Dynamic close-up of a CNC machining center spindle at high RPM cutting into a solid steel workpiece, coolant fluid jet spraying in a precise stream, frozen motion photography, sparks and mist illuminated by cool workshop LED lights (6000K color temperature), dark industrial background #141C26, no humans visible, ultra-sharp focus on cutting tool engagement point, professional industrial photography, 8K resolution, photorealistic. --ar 16:9 --style raw --v 6.0"`
 
 ---
 
@@ -79,9 +81,9 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 - **Resolução:** 1200×630
 - **Tamanho máximo:** 80 KB
 - **Formato:** WebP (qualidade 80) com fallback JPEG para plataformas sem suporte WebP
-- **Diretriz de Estilo:** Fundo industrial escuro com logo FlowNC centralizada, tipografia Inter Bold, gradiente sutil de profundidade.
-- **Prompt:**
-  > `"Professional Open Graph social media card, dark industrial background (hsl(222,47%,11%) to hsl(217,91%,20%) gradient), centered minimalist software logo in white and blue (hsl(217,91%,60%)), clean Inter Bold typography saying 'FlowNC' beneath logo, subtle metallic texture overlay, premium tech branding feel, no humans, no screenshots, sharp vector-like quality, 1200x630 pixels exact, editorial design. --ar 1.91:1 --style raw --v 6.0"`
+- **Diretriz de Estilo:** Fundo industrial escuro com logo FlowNC centralizada, tipografia IBM Plex Sans Bold, gradiente sutil de profundidade. **Preferência: montar com a logo real (`site/assets/img/logo_flownc.png`) sobre fundo gerado** — IA não reproduz a wordmark oficial com fidelidade.
+- **Prompt (apenas o fundo; logo e texto aplicados depois em edição):**
+  > `"Professional Open Graph social media card background, dark industrial gradient (#141C26 to #1E2A38), subtle blue accent glow (#2E6BE6), subtle metallic texture overlay, premium tech branding feel, no humans, no screenshots, no text, no logos, sharp quality, 1200x630 pixels exact, editorial design. --ar 1.91:1 --style raw --v 6.0"`
 
 ---
 
@@ -93,9 +95,9 @@ O brief estruturará as mídias em duas categorias diametralmente separadas para
 - **Formato:** WebP (qualidade 80) para web · JPEG (qualidade 85) para upload em plataformas sem suporte WebP
 - **Diretriz de Estilo:** Angulo editorial "o turno acabou, a máquina continua", composição cinematográfica, hierarquia tipográfica clara.
 - **Prompt (1:1 Feed):**
-  > `"Cinematic aerial view of a modern CNC factory floor at night, machines running autonomously with green status lights, empty operator stations, warm-cool contrast lighting (blue LEDs hsl(217,91%,60%) + orange safety lamps hsl(25,95%,53%)), sense of automated precision and reliability, no humans, clean organized workshop, professional industrial photography, moody atmospheric, 8K resolution, photorealistic. --ar 1:1 --style raw --v 6.0"`
+  > `"Cinematic aerial view of a modern CNC factory floor at night, machines running autonomously with green status lights, empty operator stations, warm-cool contrast lighting (blue LEDs #2E6BE6 + orange safety lamps #E85D04), sense of automated precision and reliability, no humans, clean organized workshop, professional industrial photography, moody atmospheric, 8K resolution, photorealistic. --ar 1:1 --style raw --v 6.0"`
 - **Prompt (4:5 Vertical):**
-  > `"Vertical portrait composition of a lone CNC vertical machining center running in a dimly lit modern factory at night, green power indicators glowing, coolant system active, deep blue ambient lighting hsl(217,91%,60%), dramatic chiaroscuro shadows, sense of unattended overnight production, no humans, premium industrial photography, 8K resolution, photorealistic, cinematic mood. --ar 4:5 --style raw --v 6.0"`
+  > `"Vertical portrait composition of a lone CNC vertical machining center running in a dimly lit modern factory at night, green power indicators glowing, coolant system active, deep blue ambient lighting #2E6BE6, dramatic chiaroscuro shadows, sense of unattended overnight production, no humans, premium industrial photography, 8K resolution, photorealistic, cinematic mood. --ar 4:5 --style raw --v 6.0"`
 
 ---
 
@@ -110,15 +112,15 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
 - **Resolução:** 1920×1080 (@1x) · 2560×1440 (@2x)
 - **Tamanho máximo:** 150 KB (@1x) · 250 KB (@2x)
 - **Formato:** WebP (qualidade 80)
-- **Diretriz de Estilo (DS §06):** Luz fria (5000K–6500K), paleta dominada por
+- **Diretriz de Estilo (paleta DS):** Luz fria (5000K–6500K), paleta dominada por
   cinzas-ardósia e azuis escuros, contraste elevado, preparado para receber
-  overlay escuro (`rgba(15,23,42,0.85)`).
+  overlay escuro (`rgba(20,28,38,0.85)` — de `--surface-dark #141C26`).
 - **Limitação de Uso (Honestidade):** Fundo puramente atmosférico. Proibida
   a exibição de painéis, telas ou textos simulados.
 
 #### 📋 Prompt Pronto para Copiar (Midjourney / Flux / DALL-E 3):
-> `"Hero banner com fundo gradiente azul escuro hsl(222,47%,11%),
-> tipografia Inter Bold, CTA centralizada, ...descritivo completo...
+> `"Hero banner com fundo gradiente azul escuro #141C26,
+> acento azul #2E6BE6, sem texto nem telas simuladas, ...descritivo completo...
 > --ar 16:9 --style raw --v 6.0"`
 
 #### ⚙️ Processamento Pós-Geração:
@@ -147,7 +149,7 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
 
 ### Sessão S2 — Redação e Criação do `06-BRIEF-CRIACAO-IMAGENS.md`
 - **Objetivo:** Escrever o documento canônico `docs/marketing/06-BRIEF-CRIACAO-IMAGENS.md` com todas as fichas técnicas e prompts prontos em inglês/português otimizados para os melhores motores de IA atual.
-- **Arquivos-chave:** `docs/marketing/06-BRIEF-CRIACAO-IMAGENS.md` (novo), `docs/_canonico/03-DESIGN-SYSTEM.html` (para paleta e diretrizes §06).
+- **Arquivos-chave:** `docs/marketing/06-BRIEF-CRIACAO-IMAGENS.md` (novo), `docs/_canonico/03-DESIGN-SYSTEM.html` (paleta) e `docs/marketing/03-SPEC-IMAGENS.md` (diretrizes gerais de estilo/moldura).
 - **Ações:**
   1. Redigir o cabeçalho explicativo reforçando a Regra de Honestidade e as duas categorias de produção.
   2. Escrever as fichas técnicas completas para ATM-01, ATM-02, ATM-03, MKT-01 e MKT-02, calibrando os prompts com palavras-chave de iluminação industrial fria, precisão metálica e ausência de elementos falsos.
@@ -157,7 +159,7 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
 
 ### Sessão S3 — Recebimento, Processamento e Otimização WebP
 - **Objetivo:** Receber os arquivos brutos gerados pelo Mestre e as capturas de tela reais, convertendo-os para o padrão WebP de alta performance nas resoluções canônicas (@2x e @1x), validando que **todos atendem ao orçamento de peso por ficha**.
-- **Arquivos-chave:** Pasta local temporária ou de recebimento de ativos, `site/assets/img/` (ou `site/v2/assets/img/`).
+- **Arquivos-chave:** Pasta local temporária de recebimento de ativos, `site/v2/assets/img/` (destino único enquanto o v2 está em sandbox; os ativos vão à raiz junto com a Troca Atômica do P2/S8).
 - **Ações:**
   1. Conferir se as imagens recebidas cumprem os critérios de iluminação e honestidade (sem textos deformados ou telas falsas).
   2. Renomear os arquivos seguindo a convenção estrita: `fundo-hero-industrial@2x.webp`, `fundo-hero-industrial@1x.webp`, `og-image-flownc.webp`, etc.
@@ -172,6 +174,7 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
   4. Se a imagem exceder o limite após compressão a qualidade 80, reduzir para qualidade 75 e/ou diminuir resolução em 10% iterativamente.
   5. Gerar versão JPEG fallback (qualidade 85) apenas para `MKT-01` (OG Image), pois algumas plataformas sociais não suportam WebP.
 - **Critério de Conclusão Mensurável:** Todos os pares de imagem (@2x e @1x) estão salvos no diretório de ativos do site, com pesos dentro do orçamento definido nas fichas, qualidade visual impecável e sem artefatos de compressão agressiva.
+- **Gate de Aprovação:** Reportar tabela de pesos finais e aguardar "pode seguir" do Mestre.
 
 ### Sessão S4 — Integração no Site v2 e Atualização de Contratos
 - **Objetivo:** Injetar os caminhos dos novos ativos otimizados no código da Página de Vendas v2 (`site/v2/index.html` e `mobile.html`) e registrar a conclusão da produção em `03-SPEC-IMAGENS.md`.
@@ -200,6 +203,6 @@ Cada imagem da Categoria B será apresentada no brief no seguinte formato padron
    | Peso — Cards e ilustrações | ≤ 80 KB por arquivo. |
    | Qualidade de compressão | WebP qualidade 80 (reduzir para 75 se necessário). |
 3. **Teste de Responsividade e Retina:** Verificar no navegador se o atributo `srcset` serve a versão `@1x` para telas normais e `@2x` para monitores high-DPI/Retina de forma automática.
-4. **Inspeção Visual de Overlay:** Confirmar que fundos industriais aplicados no Hero ou no Fechamento possuem camada de contraste escura suficiente (`rgba(15,23,42,0.85)` ou superior) para garantir leitura de texto com razão WCAG ≥4.9:1.
+4. **Inspeção Visual de Overlay:** Confirmar que fundos industriais aplicados no Hero ou no Fechamento possuem camada de contraste escura suficiente (`rgba(20,28,38,0.85)` ou superior) para garantir leitura de texto com razão WCAG ≥4.9:1.
 5. **Validação de Prompt vs. Resultado:** Cada imagem recebida deve ser comparada visualmente com o prompt da ficha para confirmar aderência à diretriz de estilo (iluminação, ausência de pessoas, ausência de telas/textos falsos).
 6. **Consistência de Nomenclatura:** Todos os arquivos seguem o padrão `[descritivo-kebab-case]@[escala].webp` sem caracteres especiais, acentos ou espaços.
