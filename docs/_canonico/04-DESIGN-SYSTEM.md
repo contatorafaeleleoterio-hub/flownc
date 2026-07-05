@@ -115,18 +115,41 @@
 
 ## 4. Novos blocos estáveis do contrato
 
-### 4.1 Listas e cartões
-- **Tabela Explorer** — grid de **5 colunas** do contrato `28px minmax(0,1fr) 116px 76px 176px` (caixa · nome+chips inline · modificado · tamanho · ação; ajustado em v2.4.0/C7, antes `32px … 80px 40px`). Os **chips de ação vivem inline no nome** (sem coluna "Alterações" separada); a coluna de ação comporta os botões rotulados Editar/Excluir.
-- Responsivo: abaixo de **1280px** esconde Tamanho; abaixo de **1080px** esconde Modificado também.
-- Estados de linha explicitados: padrão, hover, selecionado e foco.
-- **Cartão genérico** com quatro estados estáveis: normal, editando, atenção/órfão e perigo.
-- **Cartão de resumo/registro** com índice, conteúdo read-only, escopo e barra de ações.
-
-### 4.2 Feedback e estados de tela
-- **Toast** em quatro variantes: sucesso, atenção, erro e info.
 ### 4.1 Listas, Cartões e Tabela Explorer
-- **Tabela Explorer** — Grid estruturado de **5 colunas** (`28px · minmax(0,1fr) · 116px · 76px · 176px`) mapeando (caixa de seleção · nome do programa com chips inline · data modificado · tamanho do arquivo · coluna de ação). A coluna de ação comporta exclusivamente os botões rotulados *Editar/Excluir*.
-- **Responsividade:** Em telas com largura $\le$ 1280px, oculta-se a coluna de Tamanho; $\le$ 1080px, oculta-se também a data de Modificação, mantendo a coluna de ação dimensionada por conteúdo.
+- **Tabela Explorer — Estrutura e Ordem das Colunas (Grid):**
+  A linha do explorer (`.exprow`) e seu cabeçalho (`.exphead`) seguem um grid CSS estruturado com as seguintes larguras fixas por coluna:
+  - Coluna 1 (Seleção): `.chk` — `28px` fixo.
+  - Coluna 2 (Nome, Badges e Chips): `.nm-line` (no contrato `.nm`) — `minmax(0, 1fr)` flexível.
+  - Coluna 3 (Tipo de Arquivo): `.col-tp` — `60px` fixo.
+  - Coluna 4 (Ações Individuais de Linha): `.act` — `80px` fixo.
+  - Coluna 5 (Última Modificação): `.dt` (no cabeçalho `.col-dt`) — `116px` fixo.
+  - Coluna 6 (Tamanho do Arquivo): `.sz` (no cabeçalho `.col-sz`) — `76px` fixo.
+
+  **CSS Grid Oficial:**
+  ```css
+  .exphead, .exprow {
+    display: grid;
+    grid-template-columns: 28px minmax(0,1fr) 60px 80px 116px 76px;
+    gap: 10px;
+    align-items: center;
+  }
+  ```
+
+  **Ordem de Renderização Horizontal (Esquerda para Direita):**
+  `[☑ Caixa de Seleção] [Nome, Badges e Chips] [Tipo] [Ações Rápidas] [Modificado] [Tamanho]`
+
+  **Responsividade (Breakpoints):**
+  - Em telas com largura $\le$ 1280px, a coluna de Tamanho (`.sz`/`.col-sz`) é oculta, aplicando-se: `grid-template-columns: 28px minmax(0,1fr) 60px 80px 116px;`.
+  - Em telas com largura $\le$ 1080px, a coluna de Modificado (`.dt`/`.col-dt`) também é oculta, mantendo o controle essencial e ações: `grid-template-columns: 28px minmax(0,1fr) 60px 80px;`.
+
+- **Anatomia Interna da Célula de Nome/Edições (`.nm-line`):**
+  Estruturada como flexbox (`display: flex; align-items: center; gap: 9px; min-width: 0;`), exibindo seus elementos internos na seguinte ordem:
+  1. **Indicador de Alteração não salva (`.edit-dot`):** Ponto laranja indicando rascunho de código ativo.
+  2. **Avisos do Programa (`.warn-badge`):** Badge circular de avisos/erros (ex: `⚠ 2`) posicionado antes do nome do arquivo para detecção visual imediata.
+  3. **Nome do Arquivo (`.mono`):** Rótulo do arquivo de programa CNC (mínimo `120px` de largura).
+  4. **Badge de Conclusão / Sincronização (`.edited-mark`):** Badges de status da execução (`.planned`, `.done`, `.partial`).
+  5. **Contêiner de Chips (`.chips-cell`):** Renderização horizontal de chips (`.chip` / `.aviso`) com ResizeObserver ativo e botão de overflow (`.chip-more` / `+N`).
+
 - **Cartões:**
   - **Cartão genérico** com quatro estados de conformidade: normal, editando, atenção/órfão e perigo.
   - **Cartão de resumo/registro** com índice, conteúdo somente leitura, escopo e ações rápidas.
@@ -136,7 +159,7 @@
 - **Acessibilidade de Foco:** Todo elemento interativo do aplicativo desktop possui outline visível e contrastante (`--ring`).
 - **Comunicação Multissensorial:** Mensagens e badges de status de sucesso, erro ou atenção sempre combinam tom cromático com ícones específicos e rótulos contextuais, nunca dependendo exclusivamente de cor.
 
-### 4.3 Chips de Lote & Badges de Status (5 Estados)
+### 4.3 Chips de Lote, Badges de Status (5 Estados) & Edição de Chip
 - **Chips de Alteração:** Representam alterações planejadas ou executadas. Altura fixa de 24px, contendo ícone e resumo (truncado em $\le$ 20 caracteres).
 - **Os 5 Estados da Alteração:**
   - **Pendente:** Cor correspondente ao tipo de ação (substituir/inserir/renomear/remover). Revela botões rápidos ✎ (corrigir dados) e ✕ (remover) sob hover/foco.
@@ -150,6 +173,10 @@
   - **Parcial:** Pílula âmbar (`.partial`) indicando que parte das alterações gerou avisos de não-conformidade.
   - **Avisos:** Badge circular `.warn-badge` com a contagem total de avisos daquele programa.
 - **Overflow Controlado (+N):** Se os chips excederem a largura horizontal útil, são ocultados sequencialmente e substituídos por um botão `+N`, que abre um popover vertical contendo os itens ocultados. Avisos e conflitos críticos nunca sofrem colapso.
+- **Papel do Estado de Edição de Chip (`.chip-editing` / `.aviso.chip-editing`):**
+  - **Finalidade:** Identificar qual chip/aviso está sendo editado no Compositor de Lote no topo.
+  - **Comportamento Visual:** O chip original permanece na tela no seu local original para referência do usuário. Ele recebe a classe `.chip-editing`, o que altera sua opacidade para `0.65`, aplica borda tracejada laranja (`border: 1px dashed var(--accent);`) e desabilita interações locais temporariamente (`pointer-events: none`).
+  - **Ciclo de Edição:** Ao clicar em ✎ no chip, ele entra no estado `.chip-editing` e preenche o Compositor. Se o usuário clicar em **Cancelar edicao**, o chip remove o estado `.chip-editing` e retorna ao original intacto. Se clicar em **Salvar alteracoes**, as alterações são gravadas, a classe é removida e a linha se atualiza.
 
 ### 4.4 Componentes do Editor 2D
 - **Editor Deslizante (`.editwrap`):** Painel interativo de edição de código CNC que desliza lateralmente a partir da direita ao ativar a classe `.editing`.

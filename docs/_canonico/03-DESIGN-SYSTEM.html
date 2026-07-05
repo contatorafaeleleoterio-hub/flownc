@@ -807,7 +807,7 @@
   /* ====== B5 · LISTAS, CARTOES, FEEDBACK, EDITOR, ICONES ====== */
   .focusdemo{box-shadow:var(--ring);}
   .explorer{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);}
-  .exphead,.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;gap:10px;align-items:center;padding:12px 14px;}
+  .exphead,.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 60px 80px 116px 76px;gap:10px;align-items:center;padding:12px 14px;}
   .exphead{background:var(--surface-2);border-bottom:1px solid var(--border);font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);}
   .exprow{border-bottom:1px solid var(--border);font:600 13px/1 var(--sans);color:var(--tx-1);transition:var(--t-fast);}
   .exprow:last-child{border-bottom:0;}
@@ -816,9 +816,11 @@
   .exprow.sel{background:var(--accent-bg);}
   .exprow .nm{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;}
   .exprow .nm .mono{font:600 13px/1 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:120px;}
+  .col-tp{font:600 12px/1 var(--mono);color:var(--tx-2);text-transform:uppercase;white-space:nowrap;text-align:center;}
+  .col-act{text-align:right;}
   .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);}
   .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;}
-  .exprow .act{justify-self:end;}
+  .exprow .act{display:flex;justify-content:flex-end;gap:6px;}
   
   /* Chips compactos de ação para o loteamento */
   .chip {
@@ -838,6 +840,13 @@
   .chip.rem { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
   .chip.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
   .chip.applied { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
+  .chip.chip-editing, .aviso.chip-editing {
+    opacity: 0.65;
+    border: 1px dashed var(--accent) !important;
+    background: var(--accent-bg) !important;
+    box-shadow: 0 0 4px rgba(232, 93, 4, 0.15);
+    pointer-events: none;
+  }
 
   /* Contêiner dos chips na linha do programa (espelha o contrato 01). */
   .chips-cell { display: inline-flex; flex-wrap: nowrap; gap: 5px; align-items: center; min-width: 0; overflow: hidden; }
@@ -1192,12 +1201,12 @@
 
   /* Breakpoints do contrato (docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html): 1500 · 1280 · 1080 */
   @media (max-width:1280px){
-    .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 116px 176px;}
-    .exphead .sz, .exprow .sz{display:none;}
+    .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 60px 80px 116px;}
+    .exphead .sz, .exprow .sz, .exphead .col-sz{display:none;}
   }
   @media (max-width:1080px){
-    .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 176px;}
-    .exphead .dt, .exprow .dt{display:none;}
+    .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 60px 80px;}
+    .exphead .dt, .exprow .dt, .exphead .col-dt{display:none;}
   }
   @media (max-width:900px){
     .stripdemo{grid-template-columns:1fr;}
@@ -1911,20 +1920,22 @@
 
         <div class="foundlabel">Tabela estilo Explorer</div>
         <div class="explorer">
-          <div class="exphead"><span></span><span>Nome</span><span class="dt">Modificado</span><span class="sz" style="text-align:right">Tamanho</span><span style="text-align:right">Ação</span></div>
+          <div class="exphead"><span></span><span>Nome</span><span class="col-tp">Tipo</span><span class="col-act" style="text-align:right">Ação</span><span class="col-dt">Modificado</span><span class="col-sz" style="text-align:right">Tamanho</span></div>
           <div class="exprow">
             <span class="chk"></span>
             <span class="nm"><span class="mono">PROG_0008.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0008.NC"><span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: G54 → G55" aria-label="Substituir: G54 → G55"><span class="ci">⇄</span><span class="chip-tx">G54 → G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span></span></span>
-            <span class="dt">20/06/2026 09:41</span>
-            <span class="sz">18.4 KB</span>
-            <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
+            <span class="col-tp">CNC</span>
+            <span class="act"><button class="btn-rowedit" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>
+            <span class="dt col-dt">20/06/2026 09:41</span>
+            <span class="sz col-sz">18.4 KB</span>
           </div>
           <div class="exprow sel">
             <span class="chk on">✓</span>
             <span class="nm"><span class="mono">PROG_0012.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0012.NC"><span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: G54 → G55" aria-label="Substituir: G54 → G55"><span class="ci">⇄</span><span class="chip-tx">G54 → G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span><span class="chip ins" tabindex="0" role="listitem" data-tip="Inserir: M08 · no final" aria-label="Inserir: M08 · no final"><span class="ci">+</span><span class="chip-tx">M08 · no final</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span><span class="chip-more" tabindex="0" role="button">+1</span></span></span>
-            <span class="dt">20/06/2026 09:48</span>
-            <span class="sz">22.1 KB</span>
-            <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
+            <span class="col-tp">CNC</span>
+            <span class="act"><button class="btn-rowedit" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>
+            <span class="dt col-dt">20/06/2026 09:48</span>
+            <span class="sz col-sz">22.1 KB</span>
           </div>
           <!-- EXEMPLO DE EXPANSÃO INLINE PADRONIZADO -->
           <div class="exprow-expand">
@@ -1937,17 +1948,19 @@
           </div>
           <div class="exprow foc">
             <span class="chk"></span>
-            <span class="nm"><span class="mono">PROG_0042.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0042.NC"><span class="aviso warn"><span class="ai">⚠</span> G54 não encontrado</span></span></span>
-            <span class="dt">20/06/2026 10:03</span>
-            <span class="sz">17.9 KB</span>
-            <span class="act"><button class="btn iconly sm foc focusdemo" title="Editar">✎</button></span>
+            <span class="nm"><span class="warn-badge">⚠ 1</span><span class="mono">PROG_0042.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0042.NC"><span class="chip sub chip-editing" tabindex="0" role="listitem" data-tip="[Editando] Substituir: T1 → T2" aria-label="Substituir: T1 → T2"><span class="ci">⇄</span><span class="chip-tx">T1 → T2</span></span><span class="aviso warn"><span class="ai">⚠</span> G54 não encontrado</span></span></span>
+            <span class="col-tp">NC</span>
+            <span class="act"><button class="btn-rowedit" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>
+            <span class="dt col-dt">20/06/2026 10:03</span>
+            <span class="sz col-sz">17.9 KB</span>
           </div>
           <div class="exprow">
             <span class="chk on">✓</span>
             <span class="nm"><span class="mono">PROG_0110.NC</span><span class="chips-cell" role="list" aria-label="Alterações de PROG_0110.NC"><span class="chip rem" tabindex="0" role="listitem" data-tip="Remover: M09" aria-label="Remover: M09"><span class="ci">−</span><span class="chip-tx">M09</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span></span></span>
-            <span class="dt">20/06/2026 10:11</span>
-            <span class="sz">9.7 KB</span>
-            <span class="act"><button class="btn iconly sm" title="Editar">✎</button></span>
+            <span class="col-tp">CNC</span>
+            <span class="act"><button class="btn-rowedit" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>
+            <span class="dt col-dt">20/06/2026 10:11</span>
+            <span class="sz col-sz">9.7 KB</span>
           </div>
         </div>
 
