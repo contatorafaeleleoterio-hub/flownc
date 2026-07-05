@@ -35,7 +35,7 @@ def detect_eol(text: str) -> str:
     return "\n"
 
 
-_read_cache: dict[Path, tuple[str, EncodingInfo, float]] = {}
+_read_cache: dict[Path, tuple[str, EncodingInfo, int]] = {}
 
 
 def invalidate_file_cache(path: Path) -> None:
@@ -48,13 +48,13 @@ def read_file(path: Path) -> tuple[str, EncodingInfo]:
     """Le e decodifica preservando metadados (PRD secao 9.1) com cache de mtime."""
     p = Path(path).resolve()
     try:
-        mtime = p.stat().st_mtime
+        mtime = p.stat().st_mtime_ns
     except Exception:
-        mtime = 0.0
+        mtime = 0
 
     if p in _read_cache:
         cached_text, cached_info, cached_mtime = _read_cache[p]
-        if cached_mtime == mtime and mtime != 0.0:
+        if cached_mtime == mtime and mtime != 0:
             return cached_text, cached_info
 
     # Caso nao esteja no cache ou mtime mudou, faz a leitura real
