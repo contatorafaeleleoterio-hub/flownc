@@ -1,17 +1,15 @@
-# Handoff — FlowNC — 04/07/2026 (sessão 10 - finalização)
+# Handoff - FlowNC - 05/07/2026 (Fase 2 da auditoria pronta)
 
-Status: **PLANO-04 (Melhorias e Micro-Animações do Painel) CONCLUÍDO**
+Status: **Fase 2 (plano de execução) escrita — aguardando aprovação do Mestre item por item**
 
-Feito nesta sessão:
-- **Auditoria S1**: Identificou 9 divergências (0 🔴, 4 🟡, 5 🟢). Triagem S2 aprovou as 4 moderadas.
-- **P01 (Acessibilidade)**: Ativado `@media (prefers-reduced-motion: reduce)` para supressão de movimento.
-- **P02 (Micro-Animações)**: Implementado hover lift em botões (`translateY(-1px)`), card scale nas linhas (`scale(1.005)`) e slide-in vertical na entrada dos toasts.
-- **P03 (Marca na Sidebar)**: Integrada marca de velocidade oficial (`marca_velocidade.png`) no topo do menu lateral (sidebar), responsiva ao colapso do menu.
-- **P04 (Pop no Chip)**: Adicionadas animações `@keyframes` de pop/scale no chip `.applied` e ícone check (`.ci`).
-- **Verificação**: Testes pytest (255/255 verdes), qualidade porteiro (0 erros bloqueantes). HTML atualizado na pasta `dist` e commitado no Git.
+Feito nesta sessao:
+- Li `docs/operacional/REVISAO-FASE-1-AUDITORIA.md` (revisão independente do relatório da Fase 1).
+- Confirmei com grep as duas correções apontadas: `undoLastSave()` é reservado no contrato (`07-ARQUITETURA.md:68`), e `02-CONTEXTO-FLOWNC.md` tem contradição real sobre `visual_check.py` (linha 206 vs 300).
+- Escrevi `docs/PLANEJAMENTO/PLANO-EXECUCAO-AUDITORIA-REFATORACAO.md`: 6 itens (ITEM-01 a ITEM-06), do menor pro maior risco, cada um com escopo exato, o que não é tocado, validação e reversibilidade. Threading de `publish()`/`runCheck()` e refactor grande do motor de lote ficaram fora desta Fase 2 (adiados de propósito).
+- Nenhum código foi alterado — só leitura e planejamento.
 
-Onde parou: Melhorias de fidelidade visual moderadas concluídas, commitadas e validadas.
-Próximo passo: Triagem/execução dos demais planos de melhoria (P1 Manual da Marca, P2 Site v2, P3 Imagens).
-Blockers: nenhum.
-Arquivos tocados: `01-PAINEL-CONTRATO-VISUAL.html`, `MEMORY.md`, `LESSONS.md`, `PLAN.md`, `HANDOFF.md`.
+Onde parou: plano de Fase 2 completo, nenhum item executado ainda.
+Próximo passo: Mestre aprova item por item (ou em lote) → Fase 3 executa um item de cada vez, commit isolado, reportando OK/IMPASSE.
+Blockers: ITEM-02 tem 2 caminhos (arquivar vs restaurar o visual_check.py) — precisa a escolha do Mestre antes de executar.
+Arquivos tocados: `HANDOFF.md`, `docs/PLANEJAMENTO/PLANO-EXECUCAO-AUDITORIA-REFATORACAO.md`.
 Retomar com: "continuar"

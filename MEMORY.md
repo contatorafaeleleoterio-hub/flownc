@@ -43,6 +43,8 @@
 - **Redesign Geral Planejado (04/07/2026):** pasta `docs/PLANEJAMENTO/REDESIGN-GERAL/` criada com 5 planos (Visão Geral, P1 Manual da Marca, P2 Site v2, P3 Imagens, P4 Painel). Absorve M1–M8 de `PLANO-MELHORIAS-PAGINA-VENDAS.md`. Ordem de execução: P1 ➔ P3 (paralelo) ➔ P2 ➔ P4.
 - **PLANO-04 (Melhorias e Micro-Animações do Painel) Concluído (04/07/2026):** Resolvidas as 4 divergências visuais moderadas do painel contra o DS. Ativado `prefers-reduced-motion` no CSS, implementados hovers lift nos botões (`translateY(-1px)`), scale suave de 1.005 nas linhas `.exprow` e slide-in animado nos toasts. Adicionada a marca de velocidade oficial no topo da sidebar como símbolo `.sbnav__brand`. Criada animação pop/scale nos chips aplicados (`.chip.applied`) e no ícone check (`.ci`). Sincronizado com o embutido e validado com 255 testes pytest 100% verdes.
 
+- **Revisao da auditoria Fase 1 (05/07/2026):** `RELATORIO-AUDITORIA.md` foi revisado e aprovado como auditoria de leitura. Orientacao para o proximo agente: ler `docs/operacional/REVISAO-FASE-1-AUDITORIA.md` e preparar a Fase 2 item por item, sem limpeza geral automatica.
+
 ## Nota
 
 O produto se chama FlowNC. A pasta de código é `flownc/`, rodando no venv recriado a partir de `requirements.lock`.

@@ -305,6 +305,8 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 ---
 
+**Revisao da auditoria Fase 1 (05/07/2026):** `RELATORIO-AUDITORIA.md` foi revisado e pode ser aprovado como auditoria de leitura. A orientacao para a Fase 2 esta em `docs/operacional/REVISAO-FASE-1-AUDITORIA.md`: seguir com plano item por item, comecando por limpeza segura do build antigo versionado, resolucao da inconsistencia do `visual_check.py`, revalidacao entre Conferir/Publicar e cache de leitura. Nao usar a auditoria como autorizacao para limpeza geral; itens marcados como "suspeita" dependem de decisao do Mestre.
+
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
 Abra **só** o que a tarefa exigir:
 - **Contrato visual do painel (PRINCIPAL):** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (mockup aprovado — fonte única de layout/comportamento).
