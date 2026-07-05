@@ -454,6 +454,13 @@ button{font-family:inherit;}
 .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;white-space:nowrap;}
 .chips-cell{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;min-width:0;overflow:hidden;}
 .exprow .act{display:flex;justify-content:flex-end;align-items:center;gap:6px;}
+.marquee-box {
+  position: absolute;
+  border: 1px dashed var(--accent);
+  background: rgba(232, 93, 4, 0.08);
+  pointer-events: none;
+  z-index: 100;
+}
 
 /* Gaveta de detalhe da edição — nitidamente aninhada na linha (não é outra linha) */
 .exprow-expand{background:var(--surface-2);margin:2px var(--sp-16) var(--sp-12) 46px;
@@ -2704,7 +2711,7 @@ function renderFiles(){
         const _open=(activeEditorFileIdx===fi);
     const _dirty=undoStack2D[f.id]&&undoStack2D[f.id].length>0;
     entry.innerHTML=`
-      <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
+      <div class="exprow${f.sel?' sel':''}${_open?' open':''}">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
         <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}${warnBadge(f, fi)}<span class="mono">${f.name}</span>${execBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
         <div class="col-tp">${f.type || 'NC'}</div>
@@ -2933,6 +2940,7 @@ function popExpandChip(e, fi, ci) {
 // ===== SELECT =====
 function toggleSel(fi){
   lastSelectedFi = fi;
+  shiftAnchorFi = fi;
   const b=_bridge();
   if(b&&b.selectProgram){b.selectProgram(files[fi].id,!files[fi].sel,_applyState);updateRenPreview();return;}
   files[fi].sel=!files[fi].sel;renderFiles();updateStats();updateRenPreview();
@@ -2940,7 +2948,12 @@ function toggleSel(fi){
 function toggleAll(){
   const any=files.some(f=>!f.sel);
   const b=_bridge();
-  if(b&&b.selectProgram){files.forEach(f=>b.selectProgram(f.id,any,_applyState));updateRenPreview();return;}
+  if(b&&b.selectPrograms){
+    const ids = files.map(f => f.id);
+    b.selectPrograms(JSON.stringify(ids), any, _applyState);
+    updateRenPreview();
+    return;
+  }
   files.forEach(f=>f.sel=any);renderFiles();updateStats();updateRenPreview();
 }
 function removeProgramFromWorkspace(fi){
@@ -2954,27 +2967,48 @@ function rowEdit(fi, event){
   }
   if (activeEditorFileIdx !== null) {
     openEditor(fi);
-  } else {
-    if (event.shiftKey && lastSelectedFi !== null) {
-      const start = Math.min(lastSelectedFi, fi);
-      const end = Math.max(lastSelectedFi, fi);
-      const targetState = true;
-      const b = _bridge();
-      for (let i = start; i <= end; i++) {
-        if (b && b.selectProgram) {
-          b.selectProgram(files[i].id, targetState, _applyState);
-        } else {
-          files[i].sel = targetState;
-        }
-      }
-      if (!b || !b.selectProgram) {
-        renderFiles();
-        updateStats();
-        updateRenPreview();
-      }
+    return;
+  }
+  
+  const b = _bridge();
+  if (event.ctrlKey || event.metaKey) {
+    toggleSel(fi);
+  } else if (event.shiftKey && lastSelectedFi !== null) {
+    const start = Math.min(lastSelectedFi, fi);
+    const end = Math.max(lastSelectedFi, fi);
+    
+    const selectedIds = [];
+    files.forEach((f, idx) => {
+      const shouldSelect = (idx >= start && idx <= end);
+      f.sel = shouldSelect;
+      if (shouldSelect) selectedIds.push(f.id);
+    });
+
+    if (b && b.selectPrograms && b.clearSelection) {
+      b.clearSelection(() => {
+        b.selectPrograms(JSON.stringify(selectedIds), true, _applyState);
+      });
     } else {
-      toggleSel(fi);
+      renderFiles();
+      updateStats();
+      updateRenPreview();
     }
+  } else {
+    files.forEach((f, idx) => {
+      f.sel = (idx === fi);
+    });
+
+    if (b && b.selectPrograms && b.clearSelection) {
+      b.clearSelection(() => {
+        b.selectProgram(files[fi].id, true, _applyState);
+      });
+    } else {
+      renderFiles();
+      updateStats();
+      updateRenPreview();
+    }
+    lastSelectedFi = fi;
+    shiftAnchorFi = fi;
   }
 }
 
@@ -3298,6 +3332,7 @@ const FAMNAME={g:'Código G',m:'Código M',cf:'Ciclos fixos',cab:'Cabeçalho',sr
 
 let activeEditorFileIdx = null;
 let lastSelectedFi = null;
+let shiftAnchorFi = null;
 let curFam = 'g';
 let undoStack2D = {};
 let activeTokenSel = null;
@@ -4279,6 +4314,77 @@ function clearEdits() {
 
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
 document.addEventListener('keydown',e=>{
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const inInput = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.closest('#editwrap') || e.target.closest('.cm-content') || e.target.closest('.cm-editor');
+    const hasModal = document.querySelector('.modal-overlay.on');
+    if (inInput || hasModal) return;
+    if (files.length === 0) return;
+
+    e.preventDefault();
+    let nextFi = lastSelectedFi;
+    if (nextFi === null) {
+      nextFi = (e.key === 'ArrowDown') ? 0 : files.length - 1;
+      shiftAnchorFi = nextFi;
+    } else {
+      if (e.key === 'ArrowUp') {
+        nextFi = Math.max(0, nextFi - 1);
+      } else {
+        nextFi = Math.min(files.length - 1, nextFi + 1);
+      }
+    }
+
+    const b = _bridge();
+    if (e.shiftKey) {
+      if (shiftAnchorFi === null) {
+        shiftAnchorFi = lastSelectedFi !== null ? lastSelectedFi : nextFi;
+      }
+      const start = Math.min(shiftAnchorFi, nextFi);
+      const end = Math.max(shiftAnchorFi, nextFi);
+      
+      const selectedIds = [];
+      files.forEach((f, idx) => {
+        const shouldSelect = (idx >= start && idx <= end);
+        f.sel = shouldSelect;
+        if (shouldSelect) selectedIds.push(f.id);
+      });
+
+      if (b && b.selectPrograms && b.clearSelection) {
+        b.clearSelection(() => {
+          b.selectPrograms(JSON.stringify(selectedIds), true, _applyState);
+        });
+      } else {
+        renderFiles();
+        updateStats();
+        updateRenPreview();
+      }
+    } else {
+      shiftAnchorFi = nextFi;
+      files.forEach((f, idx) => {
+        f.sel = (idx === nextFi);
+      });
+
+      if (b && b.selectPrograms && b.clearSelection) {
+        b.clearSelection(() => {
+          b.selectProgram(files[nextFi].id, true, _applyState);
+        });
+      } else {
+        renderFiles();
+        updateStats();
+        updateRenPreview();
+      }
+    }
+    
+    lastSelectedFi = nextFi;
+
+    setTimeout(() => {
+      const container = document.getElementById('file-rows');
+      if (container && container.children[nextFi]) {
+        const exprow = container.children[nextFi].querySelector('.exprow');
+        if (exprow) exprow.scrollIntoView({ block: 'nearest' });
+      }
+    }, 0);
+    return;
+  }
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.chip-more,.chk,.rx')){
     e.preventDefault();e.target.click();return;
   }
@@ -4582,9 +4688,232 @@ function setupEditorDelegatedListeners() {
   }
 }
 
+function setupExplorerSelection() {
+  const explorerWrap = document.getElementById('explorer-wrap');
+  if (!explorerWrap) return;
+
+  let isMouseDown = false;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let marqueeBox = null;
+  let originalSelections = [];
+  let autoScrollInterval = null;
+  let lastMouseEvent = null;
+
+  function getLocalCoords(e) {
+    const rect = explorerWrap.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left + explorerWrap.scrollLeft,
+      y: e.clientY - rect.top + explorerWrap.scrollTop
+    };
+  }
+
+  function startAutoScroll(direction) {
+    if (autoScrollInterval) return;
+    autoScrollInterval = setInterval(() => {
+      if (direction === 'up') {
+        explorerWrap.scrollTop -= 15;
+      } else if (direction === 'down') {
+        explorerWrap.scrollTop += 15;
+      }
+      if (lastMouseEvent) {
+        updateMarquee(lastMouseEvent);
+      }
+    }, 30);
+  }
+
+  function stopAutoScroll() {
+    if (autoScrollInterval) {
+      clearInterval(autoScrollInterval);
+      autoScrollInterval = null;
+    }
+  }
+
+  function updateMarquee(e) {
+    if (!marqueeBox) return;
+    const coords = getLocalCoords(e);
+    const startX = dragStartX;
+    const startY = dragStartY;
+    const currentX = coords.x;
+    const currentY = coords.y;
+
+    const left = Math.min(startX, currentX);
+    const top = Math.min(startY, currentY);
+    const width = Math.abs(startX - currentX);
+    const height = Math.abs(startY - currentY);
+
+    marqueeBox.style.left = left + 'px';
+    marqueeBox.style.top = top + 'px';
+    marqueeBox.style.width = width + 'px';
+    marqueeBox.style.height = height + 'px';
+
+    const marqueeRect = marqueeBox.getBoundingClientRect();
+    const rowsContainer = document.getElementById('file-rows');
+    if (!rowsContainer) return;
+
+    const children = Array.from(rowsContainer.children);
+    children.forEach((rowEl, idx) => {
+      const exprow = rowEl.querySelector('.exprow');
+      if (!exprow) return;
+
+      const rowRect = exprow.getBoundingClientRect();
+      const isIntersect = !(
+        marqueeRect.right < rowRect.left ||
+        marqueeRect.left > rowRect.right ||
+        marqueeRect.bottom < rowRect.top ||
+        marqueeRect.top > rowRect.bottom
+      );
+
+      let targetSel = isIntersect;
+      if (e.ctrlKey || e.metaKey) {
+        targetSel = originalSelections[idx] || isIntersect;
+      }
+
+      if (files[idx]) {
+        files[idx].sel = targetSel;
+        exprow.classList.toggle('sel', targetSel);
+        const chk = exprow.querySelector('.chk');
+        if (chk) {
+          chk.classList.toggle('on', targetSel);
+          chk.innerHTML = targetSel ? '<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>' : '';
+        }
+      }
+    });
+
+    updateStats();
+    updateRenPreview();
+  }
+
+  explorerWrap.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    if (
+      e.target.closest('.chk') ||
+      e.target.closest('.act') ||
+      e.target.closest('.chip') ||
+      e.target.closest('.chip-more') ||
+      e.target.closest('.exprow-expand') ||
+      e.target.closest('.btn') ||
+      e.target.closest('.exphead')
+    ) {
+      return;
+    }
+
+    const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
+    if (isEditing2D) return;
+
+    isMouseDown = true;
+    isDragging = false;
+    lastMouseEvent = e;
+
+    const coords = getLocalCoords(e);
+    dragStartX = coords.x;
+    dragStartY = coords.y;
+
+    originalSelections = files.map(f => !!f.sel);
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isMouseDown) return;
+    lastMouseEvent = e;
+
+    if (!isDragging) {
+      const coords = getLocalCoords(e);
+      const dist = Math.sqrt(
+        Math.pow(coords.x - dragStartX, 2) + Math.pow(coords.y - dragStartY, 2)
+      );
+      if (dist > 5) {
+        isDragging = true;
+        document.body.style.userSelect = 'none';
+
+        marqueeBox = document.createElement('div');
+        marqueeBox.className = 'marquee-box';
+        explorerWrap.appendChild(marqueeBox);
+      }
+    }
+
+    if (isDragging) {
+      updateMarquee(e);
+
+      const rect = explorerWrap.getBoundingClientRect();
+      if (e.clientY < rect.top + 30) {
+        startAutoScroll('up');
+      } else if (e.clientY > rect.bottom - 30) {
+        startAutoScroll('down');
+      } else {
+        stopAutoScroll();
+      }
+    }
+  });
+
+  window.addEventListener('mouseup', e => {
+    if (!isMouseDown) return;
+    stopAutoScroll();
+
+    if (isDragging) {
+      if (marqueeBox) {
+        marqueeBox.remove();
+        marqueeBox = null;
+      }
+      document.body.style.userSelect = '';
+
+      const b = _bridge();
+      if (b && b.selectPrograms && b.clearSelection) {
+        const selectedIds = files.filter(f => f.sel).map(f => f.id);
+        b.clearSelection(() => {
+          if (selectedIds.length > 0) {
+            b.selectPrograms(JSON.stringify(selectedIds), true, _applyState);
+          } else {
+            if (typeof _applyState === 'function' && typeof state !== 'undefined') _applyState(JSON.stringify(state));
+          }
+        });
+      }
+    } else {
+      const rowEntry = e.target.closest('.file-entry');
+      if (rowEntry) {
+        const rowsContainer = document.getElementById('file-rows');
+        const fi = Array.from(rowsContainer.children).indexOf(rowEntry);
+        if (fi !== -1) {
+          rowEdit(fi, e);
+        }
+      } else {
+        const b = _bridge();
+        files.forEach(f => {
+          f.sel = false;
+        });
+        if (b && b.clearSelection) {
+          b.clearSelection(_applyState);
+        } else {
+          renderFiles();
+          updateStats();
+          updateRenPreview();
+        }
+        lastSelectedFi = null;
+        shiftAnchorFi = null;
+      }
+    }
+
+    isMouseDown = false;
+    isDragging = false;
+    lastMouseEvent = null;
+  });
+
+  explorerWrap.addEventListener('dblclick', e => {
+    const rowEntry = e.target.closest('.file-entry');
+    if (rowEntry) {
+      const rowsContainer = document.getElementById('file-rows');
+      const fi = Array.from(rowsContainer.children).indexOf(rowEntry);
+      if (fi !== -1) {
+        openEditor(fi);
+      }
+    }
+  });
+}
+
 setupCombos();
 setupModelsEvents();
 setupEditorDelegatedListeners();
+setupExplorerSelection();
 let overflowTimeout;
 const observer = new ResizeObserver(entries => {
   cancelAnimationFrame(overflowTimeout);

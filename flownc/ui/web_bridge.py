@@ -303,6 +303,31 @@ class FlowNCBridge(QObject):
             self._recompute_summary()
         return self.getState()
 
+    @Slot(str, bool, result=str)
+    def selectPrograms(self, program_ids_json: str, selected: bool) -> str:
+        """Marca/desmarca múltiplos programas de uma vez (lote) para otimização."""
+        import json
+        try:
+            ids = json.loads(program_ids_json)
+        except Exception:
+            return self.getState()
+            
+        sel = list(self._state.get("selectedProgramIds", []))
+        changed = False
+        for pid in ids:
+            if selected and pid not in sel:
+                sel.append(pid)
+                changed = True
+            elif not selected and pid in sel:
+                sel.remove(pid)
+                changed = True
+                
+        if changed:
+            self._state["selectedProgramIds"] = sel
+            self._recompute_summary()
+            
+        return self.getState()
+
     @Slot(result=str)
     def clearSelection(self) -> str:
         """Zera a selecao de programas (ITEM-06: reset apos Adicionar/Executar).

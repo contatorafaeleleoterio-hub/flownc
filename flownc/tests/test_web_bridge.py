@@ -479,3 +479,27 @@ def test_create_edit_last_id_and_remove_edit(app, tmp_path) -> None:
     assert bridge._edits == []
     assert len(res2["programs"][0]["chips"]) == 0
 
+
+def test_select_programs(app) -> None:
+    import json
+    bridge = FlowNCBridge()
+    bridge._state["programs"] = [
+        {"id": "A.nc", "name": "A.nc", "chips": []},
+        {"id": "B.nc", "name": "B.nc", "chips": []},
+        {"id": "C.nc", "name": "C.nc", "chips": []},
+    ]
+    bridge._state["selectedProgramIds"] = ["A.nc"]
+
+    # Seleciona múltiplos
+    res_str = bridge.selectPrograms(json.dumps(["B.nc", "C.nc"]), True)
+    res = json.loads(res_str)
+    assert set(bridge._state["selectedProgramIds"]) == {"A.nc", "B.nc", "C.nc"}
+    assert set(res["selectedProgramIds"]) == {"A.nc", "B.nc", "C.nc"}
+
+    # Deseleciona múltiplos
+    res_str2 = bridge.selectPrograms(json.dumps(["A.nc", "B.nc"]), False)
+    res2 = json.loads(res_str2)
+    assert bridge._state["selectedProgramIds"] == ["C.nc"]
+    assert res2["selectedProgramIds"] == ["C.nc"]
+
+
