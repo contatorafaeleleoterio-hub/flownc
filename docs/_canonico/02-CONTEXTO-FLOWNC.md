@@ -316,6 +316,8 @@ Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no P
 
 Fora de escopo (adiado de proposito): threading para `publish()`/`runCheck()`; migracao fisica do motor de lote; limpeza cosmetica do fallback Qt (`_repolish` duplicado, `file_row.py`) — so no Gate 7. Itens que continuam exigindo decisao do Mestre antes de qualquer acao: CRUD de presets (`preset_store.py`), `cli.py`, `settings_store.save_settings`, `rename_file.renomear_arquivo` (unitario), duplicidade `gera_brand.py`×`gera_logo_assets.py`. `undoLastSave()` **nao e** codigo morto — reservado em `07-ARQUITETURA.md:68`, nao tocado.
 
+**Plano unificado UX Explorer revisado e granularizado (05/07/2026):** consolidado `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER.md` como plano mestre da frente UX Explorer, ja corrigido contra o estado real do repo (maquinas em estado misto, dependencia do Acesso rapido com o bloco G, criterio de `chip-editing`, pre-condicao da biblioteca tecnica e criterios mensuraveis para bug report, tutorial e microinteracoes). Para execucao por agente com pouco contexto, foi criado o roteiro operacional `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER-EXECUCAO-GRANULAR.md`, que quebra a ordem em etapas curtas (`G0`, `A1a`, `A1b`... `Z1`) com leitura minima, ponto de parada e verificacao por sessao. Ao retomar esta frente, abrir primeiro esses dois arquivos e iniciar por `G0`.
+
 ## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
 Abra **só** o que a tarefa exigir:
 - **Contrato visual do painel (PRINCIPAL):** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (mockup aprovado — fonte única de layout/comportamento).
