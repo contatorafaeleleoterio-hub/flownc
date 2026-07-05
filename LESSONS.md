@@ -389,3 +389,7 @@ Geradores de imagem por IA tendem a ignorar regras mecânicas e proporções rea
 - **Alinhamento da Morsa:** A morsa de precisão azul deve ser montada perpendicularmente aos rasgos de ranhura T da mesa (que correm em X horizontal). Ela deve estender-se ao longo do eixo Y, com a manivela voltada para a frente da máquina (eixo Y-), permitindo o manuseio operacional físico.
 - **Escala Spindle/Fresa:** O diâmetro do nariz do fuso (~100mm) é de 8 a 10 vezes maior do que o diâmetro da fresa de topo cilíndrica (~10-12mm). O comprimento exposto da fresa (stick-out) deve ser curto e rígido (30-60mm).
 - **Regra prática:** Consolidar regras mecânicas em um documento de gabarito técnico (`ESTUDO-ANATOMIA-MAQUINAS.md` + `REQUISITOS-SETOR.md`) com checklists de validação de até 20 critérios antes de submeter as cenas para a IA.
+
+## 2026-07-05 — Captura de telas do app por script
+- `QWidget.grab()` do QWebEngineView pode sair EM BRANCO (composição por GPU) mesmo com o DOM funcionando; rodar capturas com `QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu` resolve. Sempre conferir o tamanho dos PNG (frames em branco saem todos idênticos, ~7,7 KB).
+- O marketing descrevia o app como "dark mode", mas o FlowNC só tem tema claro (dark = roadmap). Corrigido em todos os contratos; lição: specs de imagem devem ser conferidas contra o app real antes de virar promessa de copy.
