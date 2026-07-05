@@ -4,9 +4,11 @@ Data: 2026-07-05 · Base: `RELATORIO-AUDITORIA.md` (Fase 1) + `docs/operacional/
 
 Regra: nenhum item é executado sem aprovação do Mestre — item por item, ou em lote se autorizado explicitamente. Cada item vira **um commit isolado**. Ordem: menor risco → maior risco; limpeza antes de correção funcional; correção funcional antes de refatoração estrutural; performance (threading) fica para depois, fora desta Fase 2.
 
+**Status (05/07/2026): Fase 3 executada — ITEM-01 a ITEM-06 concluídos, todos validados (257 testes pytest verdes, ruff limpo, mypy sem novos erros, `qa_agent_test.py` 17/17), cada um em commit isolado.** ITEM-02 decidido pelo Mestre: arquivar (não restaurar). Nenhuma validação falhou — nenhum impasse.
+
 ---
 
-### ITEM-01 — Remover build antigo versionado do working tree
+### ITEM-01 — Remover build antigo versionado do working tree [OK — commit 08b1e56]
 
 **Escopo exato:** `git rm -r flownc/_arquivado_build_antigo_2026-06-15/` (192 arquivos, ~123MB) + adicionar regra ao `.gitignore` (raiz) para builds arquivados equivalentes no futuro (ex.: `flownc/_arquivado_build_antigo_*/`).
 **O que NÃO será tocado:** `flownc/build/` e `flownc/dist/` (já cobertos corretamente pelo `.gitignore` atual); nenhum arquivo de código-fonte.
@@ -15,7 +17,7 @@ Regra: nenhum item é executado sem aprovação do Mestre — item por item, ou 
 
 ---
 
-### ITEM-02 — Resolver inconsistência do `visual_check.py`
+### ITEM-02 — Resolver inconsistência do `visual_check.py` [OK — commit cc61920 · decisão: arquivar]
 
 **Decisão pendente do Mestre (duas opções, escolher uma antes de executar):**
 - **(a) Arquivar:** mover `flownc/tools/visual_check.py` para `_descarte/` ou `_arquivo/AAAA-MM-DD/` via `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` (git mv + MANIFESTO.md) e corrigir `docs/_canonico/02-CONTEXTO-FLOWNC.md:206` (trocar a frase "trava visual automatizada: `python tools/visual_check.py check`" pela referência real e vigente: `docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md`).
@@ -27,7 +29,7 @@ Regra: nenhum item é executado sem aprovação do Mestre — item por item, ou 
 
 ---
 
-### ITEM-03 — Revalidação entre Conferir e Publicar
+### ITEM-03 — Revalidação entre Conferir e Publicar [OK — commit 09069e3]
 
 **Escopo exato:** `flownc/ui/web_bridge.py` — `runCheck()` passa a capturar um snapshot por arquivo (mtime_ns e/ou hash leve) junto ao resultado da conferência; `publish()` compara esse snapshot com o estado real do disco imediatamente antes de gravar cada arquivo; se divergir, aborta a gravação daquele arquivo com mensagem clara ao operador em vez de sobrescrever.
 **O que NÃO será tocado:** `core/inplace_save.py`, `core/file_handler.py` (a gravação/leitura em si não mudam, só a checagem antes de decidir gravar); `ui/lote_scan.py` (motor de cálculo de conferência não muda).
@@ -36,7 +38,7 @@ Regra: nenhum item é executado sem aprovação do Mestre — item por item, ou 
 
 ---
 
-### ITEM-04 — Cache de leitura com granularidade mais fina
+### ITEM-04 — Cache de leitura com granularidade mais fina [OK — commit 47a50ad]
 
 **Escopo exato:** `flownc/core/file_handler.py` — trocar a chave de invalidação do cache `_read_cache` de `st_mtime` (resolução ~1s) para `st_mtime_ns`.
 **O que NÃO será tocado:** lógica de encoding/EOL, `invalidate_file_cache`, escrita atômica (`_write_bytes_atomic`).
@@ -45,7 +47,7 @@ Regra: nenhum item é executado sem aprovação do Mestre — item por item, ou 
 
 ---
 
-### ITEM-05 — Mapear consolidação do motor de lote (só investigação, sem mover código)
+### ITEM-05 — Mapear consolidação do motor de lote (só investigação, sem mover código) [OK — commit 74fc530, ver `MAPEAMENTO-MOTOR-DE-LOTE.md`]
 
 **Escopo exato:** produzir um documento de mapeamento (não código) listando todos os callers reais de `ui/lote_scan.py`, `core/replacement_plan.py` e `ui/components/program_list_v4.py._verificar_conflito_edicao`, e propor qual vira a fonte única (aparentemente `ui/lote_scan.py`, caminho real de produção, migrando depois para `core/`).
 **O que NÃO será tocado:** nenhum código nesta etapa — é plano, não execução. Mover fisicamente o módulo é uma Fase separada, só depois deste mapeamento aprovado.
@@ -54,7 +56,7 @@ Regra: nenhum item é executado sem aprovação do Mestre — item por item, ou 
 
 ---
 
-### ITEM-06 — Debounce na busca de arquivos/importador
+### ITEM-06 — Debounce na busca de arquivos/importador [OK — commit 8a25221]
 
 **Escopo exato:** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` — `oninput="renderFiles()"` (~linha 1583) e `oninput="renderImporter()"` (~linha 1774) passam a usar um helper `debounce(fn, ms)` com 150–250ms, sem alterar a lógica de filtragem/match em si.
 **O que NÃO será tocado:** a lógica de match dentro de `renderFiles()`/`renderImporter()`; nenhum slot Python.
