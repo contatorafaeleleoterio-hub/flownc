@@ -1133,7 +1133,7 @@ button{font-family:inherit;}
 .edited-mark.planned { background: var(--zone); border: 1px solid var(--border); color: var(--tx-3); font-family: var(--mono); }
 .edited-mark.done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
 .edited-mark.partial { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-family: var(--mono); }
-.warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
+.warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
 .edited-mark[data-tip]::after,
 .warn-badge[data-tip]::after {
   content: attr(data-tip);
@@ -2699,7 +2699,7 @@ function renderFiles(){
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}${warnBadge(f, fi)}<span class="mono">${f.name}</span>${execBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
         <div class="col-tp">${f.type || 'NC'}</div>
         <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
         <div class="dt col-dt">${f.mod}</div>
