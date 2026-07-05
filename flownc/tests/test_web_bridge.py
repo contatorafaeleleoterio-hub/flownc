@@ -18,6 +18,7 @@ pytest.importorskip("PySide6")
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from ui import web_bridge  # noqa: E402
+from ui.components.compositor_v4 import Edicao  # noqa: E402
 from ui.web_bridge import FlowNCBridge, _program_from_path  # noqa: E402
 
 
@@ -298,6 +299,67 @@ def test_publish_resets_edits_on_success(app, tmp_path) -> None:
     # Os contadores devem ter sido limpos
     assert res["summary"]["programsWithEdits"] == 0
     assert res["summary"]["plannedEdits"] == 0
+
+
+def test_publish_detects_file_changed_since_conferencia(app, tmp_path) -> None:
+    import json
+    import time
+
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._state["selectedProgramIds"] = ["A.nc"]
+
+    bridge.createEdit(json.dumps({
+        "type": "sub",
+        "from": "G54",
+        "to": "G55",
+        "targets": ["A.nc"],
+    }))
+
+    # Conferir captura o snapshot do mtime atual do arquivo.
+    bridge.runCheck()
+    assert "A.nc" in bridge._scan_snapshot
+
+    # Arquivo muda no disco (ex.: editor externo) DEPOIS da conferencia.
+    time.sleep(0.01)
+    a.write_text("M8\nN10 G54\nN20 M30\n", encoding="utf-8")
+
+    res_str = bridge.publish()
+    res = json.loads(res_str)
+
+    assert res["modal"]["kind"] == "resultado"
+    assert res["modal"]["ok"] is False
+    assert res["modal"]["gravados"] == 0
+    assert any("mudou desde a ultima" in e for e in res["modal"]["erros"])
+
+    # A edicao NAO deve ter sido aplicada por cima do conteudo alterado por fora.
+    assert a.read_text(encoding="utf-8") == "M8\nN10 G54\nN20 M30\n"
+
+
+def test_publish_sem_snapshot_previo_funciona_normalmente(app, tmp_path) -> None:
+    """Sem snapshot capturado (edicao inserida direto em _edits, sem passar por
+    createEdit/_rebuild_derived), publish() nao bloqueia — a checagem so age
+    quando ha um snapshot de fato para comparar."""
+    import json
+
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._state["selectedProgramIds"] = ["A.nc"]
+    bridge._edits = [("e1", Edicao(tipo="swap", origem="G54", destino="G55", programas=("A.nc",)))]
+
+    assert bridge._scan_snapshot == {}
+    res = json.loads(bridge.publish())
+
+    assert res["modal"]["ok"] is True
+    assert res["modal"]["gravados"] == 1
 
 
 def test_publish_rename_reconciles_names(app, tmp_path) -> None:

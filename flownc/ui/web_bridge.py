@@ -148,6 +148,9 @@ class FlowNCBridge(QObject):
         # Edicoes do lote: (id, Edicao). Edicao e o mesmo dominio testado do app.
         self._edits: list[tuple[str, Edicao]] = []
         self._edit_seq = 0
+        # mtime_ns por id, capturado na ultima Conferencia (_scan_lote). publish()
+        # usa para detectar arquivo alterado no disco entre Conferir e Publicar.
+        self._scan_snapshot: dict[str, int] = {}
 
     # ----- estado -----
     @Slot(result=str)
@@ -655,6 +658,18 @@ class FlowNCBridge(QObject):
             prog = prog_por_id.get(program_id)
             if prog is None:
                 continue
+            snapshot_ns = self._scan_snapshot.get(program_id)
+            if snapshot_ns is not None:
+                try:
+                    atual_ns = path.stat().st_mtime_ns
+                except OSError:
+                    atual_ns = None
+                if atual_ns != snapshot_ns:
+                    erros.append(
+                        f"{path.name}: arquivo mudou desde a ultima conferencia "
+                        "— refaca 'Conferir' antes de publicar"
+                    )
+                    continue
             try:
                 texto, info = read_file(path)
             except Exception as exc:  # noqa: BLE001
@@ -792,6 +807,7 @@ class FlowNCBridge(QObject):
     def _scan_lote(self) -> Any:
         programas: dict[str, str] = {}
         edicoes = [e for (_i, e) in self._edits]
+        self._scan_snapshot = {}
         if not edicoes:
             return scan_lote([], {})
 
@@ -808,6 +824,10 @@ class FlowNCBridge(QObject):
                 texto, _info = read_file(path)
             except Exception:  # noqa: BLE001 — programa ilegivel sai da conferencia
                 continue
+            try:
+                self._scan_snapshot[name] = path.stat().st_mtime_ns
+            except OSError:
+                pass
             programas[path.name] = texto.replace("\r\n", "\n").replace("\r", "\n")
         return scan_lote(edicoes, programas)
 
