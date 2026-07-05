@@ -1580,7 +1580,7 @@ button{font-family:inherit;}
 
               <!-- Barra de Pesquisa Rápida de Arquivos -->
               <div class="file-search-wrap" id="file-search-wrap">
-                <input type="text" id="file-search-input" placeholder="Pesquisar programa..." oninput="renderFiles()" autocomplete="off">
+                <input type="text" id="file-search-input" placeholder="Pesquisar programa..." oninput="renderFilesDebounced()" autocomplete="off">
               </div>
 
               <!-- Explorer -->
@@ -1771,7 +1771,7 @@ button{font-family:inherit;}
     </div>
     <div class="imp-search-wrap">
       <svg class="imp-search-ic" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
-      <input type="text" id="imp-search-input" placeholder="Pesquisar programa na pasta…" oninput="renderImporter()" autocomplete="off">
+      <input type="text" id="imp-search-input" placeholder="Pesquisar programa na pasta…" oninput="renderImporterDebounced()" autocomplete="off">
       <button class="imp-link" id="imp-selvis" onclick="selectVisibleImports()" title="Selecionar todos os programas que aparecem na busca">Selecionar visíveis</button>
     </div>
     <div class="imp-list" id="imp-list"></div>
@@ -1990,6 +1990,12 @@ window.FlowNC = window.FlowNC || {};
 // funcoes caem no comportamento demo local.
 function _bridge(){return window.FlowNC&&window.FlowNC.bridge;}
 function _applyState(s){try{window.FlowNC.render(JSON.parse(s));}catch(_e){}}
+
+// Atrasa a chamada de fn ate ms passarem sem nova invocacao (evita reconstruir
+// a lista inteira do DOM a cada tecla digitada — ver renderFiles/renderImporter).
+function debounce(fn,ms){let t=null;return function(...args){clearTimeout(t);t=setTimeout(()=>fn.apply(this,args),ms);};}
+const renderFilesDebounced=debounce(()=>renderFiles(),200);
+const renderImporterDebounced=debounce(()=>renderImporter(),200);
 
 let savedModels = [
   {name:'Offset G54→G55', tab:'sub', data:{from:'G54',to:'G55'}},
