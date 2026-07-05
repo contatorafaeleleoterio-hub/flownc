@@ -1,15 +1,15 @@
-# Handoff — FlowNC — 05/07/2026 (sessão consolidação do plano UX/Explorer)
+# Handoff — FlowNC — 05/07/2026 (sessão promoção de mkt v2 e loops)
 
-Status: **Plano unificado UX+Explorer criado, aguardando revisão/aprovação do Mestre**
+Status: **Passos 1, 2 e 3 de marketing v2 concluídos; pendente de aprovação do Mestre para a S5.**
 
 Feito nesta sessão:
-- Consolidados `RELATORIO-AUDITORIA-PLANO-REFATORACAO-UX-DESIGN-SYSTEM.md` (base, 14 fases) + `PLANO-REFATORACAO-EDITOR-EM-LOTE-EXPLORER.md` (6 módulos) em **`docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER.md`** — 11 blocos ordenados A→K, matriz de risco, verificação por bloco.
-- Verificado no código: nada dos dois planos implementado; `index.json` de máquinas agora tem torno-nardini + centro-romi.
-- Decisões do Mestre registradas no plano: Fase 11 = migrar p/ MAQ-01..05 (preservando dados); Fase 8 = tutorial reiniciável + bloqueio suave; Fase 13 = bug report offline-first → Worker/D1 → painel admin; Fase 9 = descartada.
-- Docs de origem ainda intactos — cabeçalho SUPERADO só após aprovação.
+- Promovidas as capturas reais e cropadas de `_capturas/` para `site/v2/assets/img/`.
+- Ajustada a proporção do Hero no HTML (`index.html`) para a nova proporção real de 16:9 (`1600x900`).
+- Gerado o loop de vídeo `hero-demo-loop` em MP4 (180.7 KB) e WebM (267.5 KB) com gravação síncrona real do app e `ffmpeg`.
+- Integrado o vídeo com fallback de poster/img estática no Hero do site v2.
+- Implementada a Etapa S4 do `PLANO-02-PAGINA-VENDAS-V2.md` com as seções Dores, Soluções (4 pilares), ROI (Callout Spindle R$150–250 e gráfico CSS), Comparativo completo e Prova (Convite fundador com badge de escudo nacional SVG e retrato slot `PROVA-04`).
+- Fechamento e rodapé acoplados com as diretrizes do Bloco 9 de copy.
+- 257 testes unitários do app pytest rodados e 100% verdes.
 
-Onde parou: plano unificado salvo, pendente de revisão do Mestre.
-Próximo passo: Mestre revisa o plano → aprovando, marcar os 2 docs de origem como SUPERADO e iniciar Bloco A via /opsx:propose+apply (um bloco por vez, gate "pode seguir").
-Pendências da sessão anterior (site v2): aprovar capturas em `site\v2\assets\img\_capturas` → promover; HERO-01b (loop ffmpeg); S4 do PLANO-02. Blocker: PROVA-04 (foto real do Mestre).
-Arquivos tocados: docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER.md, HANDOFF.md.
-Retomar com: "continuar"
+Onde parou: Implementação da S4 do site v2 finalizada.
+Próximo passo: Seguir para a S5 (Módulo de Conversão, SmartScreen colapsado e Calculadora de ROI interativa em Vanilla JS).
