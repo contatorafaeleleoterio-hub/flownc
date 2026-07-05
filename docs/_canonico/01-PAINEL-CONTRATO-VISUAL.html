@@ -431,7 +431,7 @@ button{font-family:inherit;}
 .explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:var(--sp-8);}
 .explorer-wrap::-webkit-scrollbar{width:8px;}
 .explorer-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-.exphead{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
+.exphead{display:grid;grid-template-columns:28px minmax(0,1fr) 60px 80px 116px 76px;
   gap:10px;align-items:center;padding:6px var(--sp-16);background:var(--zone);
   border-bottom:1px solid var(--border-strong);font:700 11px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);position:sticky;top:0;z-index:2;}
@@ -440,9 +440,10 @@ button{font-family:inherit;}
 
 .file-entry{border-bottom:1px solid var(--border);}
 .file-entry:last-child{border-bottom:0;}
-.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
+.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 60px 80px 116px 76px;
   gap:10px;align-items:center;padding:4px var(--sp-16);font:600 13px/1.2 var(--sans);
   color:var(--tx-1);transition:background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);cursor:default;}
+.col-tp{font:600 12px/1 var(--mono);color:var(--tx-2);text-transform:uppercase;white-space:nowrap;text-align:center;}
 .exprow:hover{background:var(--sec-tint);transform:scale(1.005);}
 .exprow.sel{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);}
 
@@ -812,12 +813,12 @@ button{font-family:inherit;}
   .resumo-bar,.topbar{padding:0 var(--sp-16);}
 }
 @media(max-width:1280px){
-  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 116px 176px;}
+  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 60px 80px 116px;}
   .exphead .col-sz,.exprow .sz{display:none;}
   .topbar__folder{max-width:200px;}
 }
 @media(max-width:1080px){
-  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 176px;}
+  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 60px 80px;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
   /* segmentado das 4 opções: ocupa a linha inteira quando a barra quebra */

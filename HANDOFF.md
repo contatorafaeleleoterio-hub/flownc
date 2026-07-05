@@ -2,16 +2,13 @@
 
 status: em_andamento
 frente: plano-ux-explorer-granular
-onde_parou: Concluída etapa A1b (Catalogar os novos componentes do plano)
-proxima_etapa: A2 (Fechar densidade e viewport)
+onde_parou: Concluída etapa A2 (Fechar densidade e viewport)
+proxima_etapa: B1 (Adicionar metadado de Tipo no backend e renderizar a coluna)
 
 ## Feito nesta sessao
-- Concluída a etapa A1b de catalogação dos novos componentes no Design System.
-- Catalogados os estilos CSS, exemplos HTML e descrições no manual para:
-  - Barra de ações do explorer (`.explorer-actions-bar`).
-  - Badge de sincronização de pasta ao vivo (`.folder-sync-status`) com animação de pulso para atualizações externas.
-  - Retângulo de seleção marquee (`.marquee-box`).
-  - Modal de bug report (`#modal-bug-report` / `.modal`) com painel de contexto de diagnóstico do sistema (`.ds-bug-context`) e textarea de descrição.
+- Concluída a etapa A2 de travamento de medidas e densidade para viewport 1366x768.
+- Validada a densidade de linhas `.exprow` (padding 4px, altura de ≈25px), garantindo que 10 programas caibam na lista de exibição sem provocar rolagem vertical na página principal.
+- Atualizado o CSS do grid em [01-PAINEL-CONTRATO-VISUAL.html](file:///C:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html) para alinhar 1:1 com o design system de 6 colunas, incluindo os breakpoints de responsividade.
 
 ## Proximo passo
-- Executar a etapa A2 (Fechar densidade e viewport) do roteiro granular.
+- Executar a etapa B1 (Adicionar metadado de Tipo no backend e renderizar a coluna) do roteiro granular.
