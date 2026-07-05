@@ -2,14 +2,13 @@
 
 status: em_andamento
 frente: plano-ux-explorer-granular
-onde_parou: plano mestre revisado e roteiro granular criado
-proxima_etapa: G0 do `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER-EXECUCAO-GRANULAR.md`
+onde_parou: Concluída etapa G0 (Preparação do ciclo)
+proxima_etapa: A1a (Fechar anatomia da linha do explorer no DS)
 
 ## Feito nesta sessao
-- Revisado e ajustado o plano `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER.md` para refletir o estado real do repo e fechar dependencias vagas.
-- Criado o roteiro operacional `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER-EXECUCAO-GRANULAR.md`, pensado para agente com janela de contexto baixa.
-- Ligado o plano mestre ao roteiro granular com nota explicita de uso para execucao em sessoes curtas.
-- Preparado prompt reutilizavel da proxima sessao em `docs/PLANEJAMENTO/PROMPT-PROXIMA-SESSAO-UX-EXPLORER.md`.
+- Concluída a etapa G0 de preparação do ciclo.
+- Confirmados a ordem, os limites e os arquivos de trabalho.
+- Definido no Handoff o prosseguimento da execução do roteiro granular a partir da etapa A1a.
 
 ## Proximo passo
-- Iniciar pela etapa G0 e seguir uma etapa por sessao, sem pular a ordem A->K expandida no roteiro granular.
+- Executar a etapa A1a (Fechar anatomia da linha do explorer no DS) do roteiro granular.
