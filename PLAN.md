@@ -8,8 +8,10 @@ Status: **ativo** · última revisão: 2026-07-04 (sessão 10 - finalização)
 > (Visão Geral, P1 Manual da Marca, P2 Site v2, P3 Imagens, P4 Painel).
 
 ## Onde estamos
-- **PLANO-04 (Melhorias e Micro-Animações do Painel)**: **CONCLUÍDO** ✅ (4 divergências moderadas P01-P04 integradas, testadas com 255/255 testes pytest verdes e commitadas).
-- Próximo passo: Triagem/execução dos próximos planos de melhoria (P1 Manual da Marca, P2 Site v2, P3 Imagens).
+- **PLANO-01 (Manual da Marca)**: **CONCLUÍDO** ✅ (Sincronizado e validado no porteiro).
+- **PLANO-03 (Imagens e Ativos)**: **CONCLUÍDO** ✅ (100% dos ativos otimizados em WebP na sandbox).
+- **PLANO-04 (Melhorias do Painel)**: **CONCLUÍDO** ✅ (Integrado e testado com 257/257 testes pytest verdes).
+- **Próximo passo:** Triagem/execução do **PLANO-02 (Página de Vendas v2)** em `site/v2/`.
 
 ## Regras de processo (não rediscutir)
 - **MOCKUP/CONTRATO PRIMEIRO:** toda mudança visual nasce no DS (`03`/`04`) → contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` → app (`flownc/`). Sem "port aproximado"; conferir fidelidade item a item.

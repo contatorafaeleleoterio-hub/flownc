@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowNC — Painel Administrativo de Ferramentas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-blue: #2E6BE6;
+      --brand-orange: #E85D04;
+      --bg-dark: #0B0F19;
+      --surface-dark: #141C26;
+      --surface-card: #1E293B;
+      --border-weak: #2D3748;
+      --border-strong: #4A5568;
+      --tx-light: #F7FAFC;
+      --tx-muted: #A0AEC0;
+      --ok: #22C55E;
+      --warn: #E2E8F0;
+      --error: #EF4444;
+      
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-pill: 9999px;
+      
+      --t: 0.2s ease;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+      --shadow-2: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--tx-light);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* Layout Principal: Menu Lateral Fixo */
+    .sidebar {
+      width: 280px;
+      background-color: var(--surface-dark);
+      border-right: 1px solid var(--border-weak);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background-color: var(--brand-orange);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--tx-light);
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--tx-muted);
+      margin-bottom: 16px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      color: var(--tx-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--t);
+      cursor: pointer;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--tx-light);
+      background-color: rgba(46, 107, 230, 0.15);
+      border-left: 3px solid var(--brand-blue);
+    }
+
+    .footer-info {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--tx-muted);
+      border-top: 1px solid var(--border-weak);
+      padding-top: 16px;
+    }
+
+    /* Area de Conteudo Central */
+    .content {
+      margin-left: 280px;
+      flex: 1;
+      padding: 48px;
+      max-width: 1200px;
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--tx-muted);
+      font-size: 16px;
+    }
+
+    /* Grid de Seções do Painel */
+    .panel-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .panel-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card Layouts */
+    .card {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-weak);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-weak);
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Conversor de Imagens Drag & Drop */
+    .converter-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      background-color: rgba(20, 28, 38, 0.5);
+      transition: var(--t);
+      min-height: 300px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--brand-blue);
+      background-color: rgba(46, 107, 230, 0.05);
+    }
+
+    .dropzone svg {
+      color: var(--brand-blue);
+      margin-bottom: 16px;
+      transition: var(--t);
+    }
+
+    .dropzone:hover svg {
+      transform: translateY(-5px);
+    }
+
+    .dropzone p {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .dropzone span {
+      font-size: 13px;
+      color: var(--tx-muted);
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--tx-muted);
+    }
+
+    select, input[type="range"], input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-weak);
+      color: var(--tx-light);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: var(--t);
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--brand-blue);
+    }
+
+    /* Lista de Saídas de Imagem */
+    .output-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .output-item {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-weak);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .output-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .output-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .output-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--tx-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    .badge.ok { background-color: rgba(34, 197, 94, 0.15); color: var(--ok); }
+    .badge.error { background-color: rgba(239, 68, 68, 0.15); color: var(--error); }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--t);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-orange);
+      color: var(--tx-light);
+    }
+
+    .btn-primary:hover {
+      background-color: #f77017;
+      box-shadow: 0 0 12px rgba(232, 93, 4, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-card);
+      color: var(--tx-light);
+      border: 1px solid var(--border-weak);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Grid de Documentação / Ferramentas */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .tool-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-weak);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: var(--t);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-blue);
+    }
+
+    .tool-icon {
+      color: var(--brand-blue);
+      margin-bottom: 16px;
+    }
+
+    .tool-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .tool-desc {
+      font-size: 13px;
+      color: var(--tx-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .tool-cmd {
+      background-color: var(--bg-dark);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--brand-orange);
+      overflow-x: auto;
+      white-space: nowrap;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">F</div>
+      <div class="brand-name">FlowNC Adm</div>
+    </div>
+    
+    <nav>
+      <div class="nav-title">Ferramentas</div>
+      <ul class="nav-menu">
+        <li class="nav-item active" onclick="switchTab('converter')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Conversor de Imagens
+        </li>
+        <li class="nav-item" onclick="switchTab('hub')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          DevTools Project Hub
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="footer-info">
+      <p>Desenvolvedor: FlowNC Co.</p>
+      <p style="font-size: 10px; margin-top: 4px;">v4.0.0 (Lançamento)</p>
+    </div>
+  </aside>
+
+  <!-- Area Central -->
+  <main class="content">
+    <header>
+      <h1 id="page-title">Conversor e Otimizador de Imagens</h1>
+      <p class="subtitle" id="page-subtitle">Converta, redimensione e verifique limites de peso para LCP instantaneamente.</p>
+    </header>
+
+    <!-- ABA 1: Conversor de Imagens -->
+    <section id="tab-converter" class="panel-section active">
+      <div class="card">
+        <h2>
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239a9.005 9.005 0 0112.573 12.574M5.186 6.187a9 9 0 0012.627 12.628L5.186 6.187z"/></svg>
+          Área de Processamento WebP Client-Side
+        </h2>
+        
+        <div class="converter-container">
+          <!-- Coluna Esquerda: Upload e Controles -->
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="img-type">Categoria de Imagem (Orçamento DoD)</label>
+              <select id="img-type" onchange="updateLimits()">
+                <option value="screenshot">Screenshot (Real App) · 1600px | Limite: 120KB / 200KB</option>
+                <option value="background">Background (Hero/Seção) · 2560px | Limite: 150KB / 250KB</option>
+                <option value="banda">Banda (Transição) · 2560px (Crop 21:9) | Limite: 100KB / 180KB</option>
+                <option value="fechamento">Fechamento (CTA Inferior) · 1920px | Limite: 120KB</option>
+                <option value="og-image">OG Image (Social) · 1200x630 | Limite: 80KB</option>
+                <option value="card">Card (Ilustrações) · 800px | Limite: 80KB / 120KB</option>
+              </select>
+            </div>
+            
+            <div class="control-group">
+              <label class="control-label">Qualidade WebP: <span id="val-quality">80</span>%</label>
+              <input type="range" id="img-quality" min="45" max="95" value="80" oninput="document.getElementById('val-quality').textContent=this.value; processActiveFile()">
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <p>Arraste e solte sua imagem aqui</p>
+              <span>ou clique para selecionar do PC (PNG / JPG)</span>
+              <input type="file" id="file-input" style="display: none;" accept="image/png, image/jpeg">
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Resultados de Saida -->
+          <div>
+            <h3 class="control-label">Arquivos Otimizados Gerados:</h3>
+            <div id="output-container" class="output-list">
+              <div style="text-align: center; padding: 40px; color: var(--tx-muted); font-size: 14px;">
+                Nenhum arquivo gerado. Envie uma imagem para começar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: DevTools Project Hub -->
+    <section id="tab-hub" class="panel-section">
+      <div class="card">
+        <h2>
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Resumo de Ferramentas Instaladas (CLI)
+        </h2>
+        
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-name">Porteiro de Organização</div>
+            <div class="tool-desc">Valida integridade do git status do contrato visual, quantidade de linhas embutidas e commits pendentes.</div>
+            <div class="tool-cmd">python tools/verificar_projeto.py</div>
+          </div>
+          
+          <div class="tool-card">
+            <div class="tool-name">Suíte de Testes Pytest</div>
+            <div class="tool-desc">Executa testes de fumaça da GUI PySide6 e lógica do bridge central.</div>
+            <div class="tool-cmd">pytest tests/</div>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-name">Otimizador CLI Python</div>
+            <div class="tool-desc">Utilitário com Pillow para processamento de imagens e compressão automatizada em lote.</div>
+            <div class="tool-cmd">python tools/otimizar_imagens.py</div>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-name">Build PyInstaller Spec</div>
+            <div class="tool-desc">Gera o executável portátil contido no Gate 7 para o instalador local.</div>
+            <div class="tool-cmd">pyinstaller flownc/FlowNC.spec</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Links de Consulta Rápida</h2>
+        <div style="display: flex; gap: 16px;">
+          <a href="../docs/operacional/PROTOCOLO-DE-OTIMIZACAO-IMAGENS.md" class="btn btn-secondary" target="_blank">Protocolo Otimização Imagens</a>
+          <a href="../docs/_canonico/03-DESIGN-SYSTEM.html" class="btn btn-secondary" target="_blank">Manual da Marca (Canônico)</a>
+          <a href="../docs/_canonico/02-CONTEXTO-FLOWNC.md" class="btn btn-secondary" target="_blank">Contexto FlowNC</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Navegação por Abas
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.panel-section').forEach(sec => sec.classList.remove('active'));
+      
+      if (tabId === 'converter') {
+        document.querySelector('.nav-item:nth-child(1)').classList.add('active');
+        document.getElementById('tab-converter').classList.add('active');
+        document.getElementById('page-title').textContent = "Conversor e Otimizador de Imagens";
+        document.getElementById('page-subtitle').textContent = "Converta, redimensione e verifique limites de peso para LCP instantaneamente.";
+      } else {
+        document.querySelector('.nav-item:nth-child(2)').classList.add('active');
+        document.getElementById('tab-hub').classList.add('active');
+        document.getElementById('page-title').textContent = "DevTools Project Hub";
+        document.getElementById('page-subtitle').textContent = "Consulta rápida de documentação e utilitários instalados.";
+      }
+    }
+
+    // Drag and Drop e Input
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    let activeFile = null;
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length > 0) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      if (!file.type.match('image.*')) {
+        alert('Por favor, envie apenas arquivos de imagem PNG ou JPEG.');
+        return;
+      }
+      activeFile = file;
+      processActiveFile();
+    }
+
+    // Processamento e Geração WebP
+    function processActiveFile() {
+      if (!activeFile) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          generateOutputs(img, activeFile.name);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(activeFile);
+    }
+
+    // Limites de Peso por Categoria
+    const limits = {
+      screenshot: { w2x: 1600, w1x: 800, l2x: 200, l1x: 120 },
+      background: { w2x: 2560, w1x: 1920, l2x: 250, l1x: 150 },
+      banda: { w2x: 2560, w1x: 1920, l2x: 180, l1x: 100 },
+      fechamento: { w2x: 1920, w1x: 1920, l2x: 120, l1x: 120 },
+      'og-image': { w2x: 1200, w1x: 1200, l2x: 80, l1x: 80 },
+      card: { w2x: 800, w1x: 400, l2x: 120, l1x: 80 }
+    };
+
+    function updateLimits() {
+      processActiveFile();
+    }
+
+    function generateOutputs(sourceImg, originalName) {
+      const type = document.getElementById('img-type').value;
+      const quality = parseInt(document.getElementById('img-quality').value) / 100;
+      const config = limits[type];
+      
+      const container = document.getElementById('output-container');
+      container.innerHTML = ''; // Limpar anterior
+
+      const baseName = originalName.substring(0, originalName.lastIndexOf('.')) || originalName;
+
+      // Se for OG Image, gerar WebP e JPEG
+      if (type === 'og-image') {
+        createWebP(sourceImg, baseName, 1200, 630, config.l1x, quality, '', container);
+        createJPEG(sourceImg, baseName, 1200, 630, 100, 0.75, container);
+        return;
+      }
+
+      // Se for Fechamento (sem @2x)
+      if (type === 'fechamento') {
+        createWebP(sourceImg, baseName, config.w1x, Math.round(sourceImg.height * (config.w1x / sourceImg.width)), config.l1x, quality, '@1x', container);
+        return;
+      }
+
+      // Se for Banda (Crop 21:9)
+      let finalImg = sourceImg;
+      if (type === 'banda') {
+        const targetH = Math.round(sourceImg.width * (600 / 2560));
+        if (sourceImg.height > targetH) {
+          const canvasCrop = document.createElement('canvas');
+          canvasCrop.width = sourceImg.width;
+          canvasCrop.height = targetH;
+          const ctxCrop = canvasCrop.getContext('2d');
+          ctxCrop.drawImage(sourceImg, 0, (sourceImg.height - targetH) / 2, sourceImg.width, targetH, 0, 0, sourceImg.width, targetH);
+          finalImg = canvasCrop;
+        }
+      }
+
+      // Versões @2x e @1x
+      const h2x = Math.round(finalImg.height * (config.w2x / finalImg.width));
+      const h1x = Math.round(finalImg.height * (config.w1x / finalImg.width));
+      
+      createWebP(finalImg, baseName, config.w2x, h2x, config.l2x, quality, '@2x', container);
+      createWebP(finalImg, baseName, config.w1x, h1x, config.l1x, quality, '@1x', container);
+    }
+
+    function createWebP(source, baseName, w, h, limitKb, quality, suffix, container) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source, 0, 0, w, h);
+      
+      canvas.toBlob((blob) => {
+        const sizeKb = blob.size / 1024;
+        const pass = sizeKb <= limitKb;
+        
+        appendOutputItem(baseName + suffix + '.webp', blob, w, h, sizeKb, limitKb, pass, container);
+      }, 'image/webp', quality);
+    }
+
+    function createJPEG(source, baseName, w, h, limitKb, quality, container) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source, 0, 0, w, h);
+      
+      canvas.toBlob((blob) => {
+        const sizeKb = blob.size / 1024;
+        const pass = sizeKb <= limitKb;
+        
+        appendOutputItem(baseName + '.jpg', blob, w, h, sizeKb, limitKb, pass, container);
+      }, 'image/jpeg', quality);
+    }
+
+    function appendOutputItem(filename, blob, w, h, sizeKb, limitKb, pass, container) {
+      const url = URL.createObjectURL(blob);
+      
+      const item = document.createElement('div');
+      item.className = 'output-item';
+      
+      item.innerHTML = `
+        <div class="output-info">
+          <div class="output-title">${filename}</div>
+          <div class="output-meta">
+            <span>${w}×${h} px</span> · 
+            <span>${sizeKb.toFixed(1)} KB</span>
+            <span class="badge ${pass ? 'ok' : 'error'}">${pass ? 'Pass DoD' : 'Excedeu'}</span>
+          </div>
+        </div>
+        <a href="${url}" download="${filename}" class="btn btn-primary">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Baixar
+        </a>
+      `;
+      
+      container.appendChild(item);
+    }
+  </script>
+</body>
+</html>

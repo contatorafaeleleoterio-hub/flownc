@@ -16,7 +16,7 @@ Numerados por importância (`00`=índice, `01`=contrato visual…):
 
 ## Vivos (mudam na rotina, sem autorização)
 - `docs/operacional/HISTORICO-VERSOES.md` — changelog/versionamento do contexto.
-- `docs/operacional/PROTOCOLO-*.md` — protocolos de sessão (abrir só quando o gatilho do CLAUDE.md pedir): TESTES · LIMPEZA · REVISAO-DE-PLANO · MELHORIAS (diagnóstico→implementação→verificação) · REVISAO-VISUAL (pós-implementação) · BUILD-EXE.
+- `docs/operacional/PROTOCOLO-*.md` — de sessão (abrir sob gatilho): TESTES · LIMPEZA · REVISAO-DE-PLANO · MELHORIAS · REVISAO-VISUAL · BUILD-EXE · OTIMIZACAO-IMAGENS.
 - `docs/PLANEJAMENTO/` — planos pendentes de execução (ex.: `PLANO-VERIFICACAO-REFATORACAO.md`). Planos concluídos vão para `_arquivo/AAAA-MM-DD/`.
 - `PLAN.md` (raiz) — plano de execução vivo. *(Fica na raiz: exigência das skills `plan-*`.)*
 - `HANDOFF.md` (raiz) — estado entre sessões. *(Fica na raiz: lido pelos gatilhos de sessão.)*

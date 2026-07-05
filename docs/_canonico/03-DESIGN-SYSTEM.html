@@ -16,7 +16,7 @@
     /* Escala oficial AUTORITATIVA: 4·8·12·16·24·32·40·48·64 */
     --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px;
     --sp-24:24px; --sp-32:32px; --sp-40:40px; --sp-48:48px; --sp-64:64px;
-    /* Apelidos remapeados ao vizinho válido (NÃO são novos passos da escala) */
+    /* 🔶 ALIASES DE ESPAÇAMENTO CANDIDATOS A REMOÇÃO (Decisão de Auditoria) */
     --sp-2:4px; --sp-6:8px; --sp-10:12px; --sp-14:16px; --sp-20:24px;
     --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -71,21 +71,132 @@
     --shadow-2:0 18px 44px rgba(0,0,0,.58);
   }
 
+  /* ===== TEMA 3 — SITE VC (Vendas & Criativos) ===== */
+  [data-theme="vc"]{
+    --bg:#F4F7FB; --surface:#FFFFFF; --surface-2:#EDF1F8; --rail:#DCE4F0; --zone:#E9EFFA;
+    --border:#DCE4F0; --border-strong:#B9C6DA;
+    --tx-1:#0F172A; --tx-2:#334155; --tx-3:#64748B;
+    --accent:#E85D04; --accent-hv:#FF7A2F; --accent-ac:#D05103; --accent-bg:rgba(46,107,230,.07); --accent-bd:#B9C6DA;
+    --sec:#2E6BE6; --sec-hv:#1D58CD; --sec-tint:#E9EFFA;
+    --ok:#10B981; --ok-bg:rgba(16,185,129,.1); --ok-bd:rgba(16,185,129,.2);
+    --warn:#F59E0B; --warn-bg:rgba(245,158,11,.1); --warn-bd:rgba(245,158,11,.2);
+    --err:#EF4444; --err-bg:rgba(239,68,68,.1); --err-bd:rgba(239,68,68,.2); --on-err:#FFFFFF;
+    --info:#3B82F6; --info-bg:rgba(59,130,246,.1); --info-bd:rgba(59,130,246,.2);
+    --code-bg:#EEF1F7;
+    --scrim:rgba(15,21,33,.50);
+    --ring:0 0 0 3px rgba(46,107,230,.45);
+    --shadow:0 5px 16px rgba(20,28,38,.13);
+    --shadow-2:0 16px 40px rgba(20,28,40,.18);
+  }
+
+
   *{box-sizing:border-box}
   body{margin:0;font-family:var(--sans);background:var(--brand-bg-dark);color:#fff;}
 
-  /* topo de navegação do catálogo */
-  .topnav{position:sticky;top:0;z-index:10;background:var(--brand-bg-dark);border-bottom:1px solid #1c2531;
-    display:flex;align-items:center;gap:var(--sp-16);padding:var(--sp-12) var(--sp-24);flex-wrap:wrap;}
-  .topnav .brandmini{font-weight:800;font-style:italic;font-size:18px;color:#fff;letter-spacing:-.02em;display:flex;align-items:center;}
-  .navbtns{display:flex;gap:var(--sp-8);flex-wrap:wrap;margin-left:auto;}
-  .navbtn{font:600 13px/1 var(--sans);color:#9DAABC;background:#141b25;border:1px solid #232d3a;
-    border-radius:var(--radius-pill);padding:9px 16px;cursor:pointer;transition:.15s;}
-  .navbtn:hover{color:#fff;border-color:#34414f;}
-  .navbtn.on{color:#fff;background:var(--brand-blue);border-color:var(--brand-blue);}
+  /* Layout do Manual da Marca */
+  .layout-root {
+    display: flex;
+    min-height: 100vh;
+  }
 
-  .view{display:none;}
-  .view.on{display:block;}
+  .sidebar-nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 264px;
+    background: var(--brand-bg-dark);
+    color: #9DAABC;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    border-right: 1px solid #1c2531;
+  }
+  .sidebar-nav .nav-brand {
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid #1c2531;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sidebar-nav .nav-brand img {
+    height: 26px;
+    display: block;
+  }
+  .sidebar-nav .nav-brand .nb-txt {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brand-blue-lt);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .sidebar-nav .nav-scroll {
+    overflow-y: auto;
+    flex: 1;
+    padding: 14px 0 24px;
+  }
+  .sidebar-nav .nav-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  .sidebar-nav .nav-scroll::-webkit-scrollbar-thumb {
+    background: #1c2531;
+    border-radius: 3px;
+  }
+  .sidebar-nav .nav-group {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #52637a;
+    padding: 16px 20px 6px;
+    font-weight: 700;
+  }
+  .sidebar-nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 20px;
+    color: #9DAABC;
+    text-decoration: none;
+    font-size: 13.5px;
+    border-left: 3px solid transparent;
+    transition: .15s ease;
+  }
+  .sidebar-nav a .n {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #52637a;
+    min-width: 20px;
+  }
+  .sidebar-nav a:hover {
+    color: #fff;
+    background: rgba(255,255,255,.02);
+  }
+  .sidebar-nav a.active {
+    color: #fff;
+    border-left-color: var(--brand-orange);
+    background: linear-gradient(90deg, rgba(232,93,4,.08), transparent 70%);
+  }
+  .sidebar-nav a.active .n {
+    color: var(--brand-orange);
+  }
+  .sidebar-nav .nav-foot {
+    padding: 14px 20px;
+    border-top: 1px solid #1c2531;
+    font-size: 11px;
+    color: #52637a;
+    font-family: var(--mono);
+  }
+
+  .main-content {
+    margin-left: 264px;
+    flex: 1;
+    background: var(--brand-bg-dark);
+    min-width: 0;
+  }
+
+  .view { display: block; }
+  .view.on { display: block; }
+
 
   /* área temática */
   .stage{background:var(--bg);color:var(--tx-1);padding:var(--sp-32);min-height:80vh;}
@@ -498,6 +609,31 @@
   .vrule.deny h4{color:#FF6A5E;}
   .vrule h4{margin:0 0 8px;font:700 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;}
   .vrule ul{margin:0;padding-left:18px;color:#c5cfdc;font:400 14px/1.7 var(--sans);}
+
+  /* criativos promocionais */
+  .creative-wall { display: flex; gap: 24px; flex-wrap: wrap; max-width: 1120px; margin: 24px auto 0; }
+  .creative-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; width: 100%; max-width: 440px; box-shadow: var(--shadow); }
+  .creative-card h4 { font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--tx-2); margin: 0 0 10px; }
+  .creative-card p { font: 400 12px/1.4 var(--sans); color: var(--tx-3); margin: 0 0 14px; }
+  
+  /* linkedin post (proporcao 1:3 baseada em 1200x628) -> 400px de largura por 210px de altura */
+  .lk-post-mockup { width: 400px; height: 210px; background: #0A0E1A; border: 1px solid #1c2531; border-radius: 6px; overflow: hidden; position: relative; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .lk-post-mockup::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 80% 20%, rgba(46,107,230,0.15) 0%, transparent 60%); pointer-events: none; }
+  .lk-post-kicker { font: 700 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--brand-orange-lt); }
+  .lk-post-title { font: 800 22px/1.1 var(--sans); color: #fff; margin-top: 8px; max-width: 260px; letter-spacing: -.02em; }
+  .lk-post-footer { display: flex; justify-content: space-between; align-items: center; }
+  .lk-post-logo { height: 18px; opacity: 0.85; }
+  .lk-post-cta { background: var(--brand-orange); color: #fff; font: 700 10px/1 var(--sans); border: 0; border-radius: var(--radius-sm); padding: 8px 12px; box-shadow: 0 4px 10px rgba(232,93,4,0.3); cursor: pointer; }
+
+  /* email header banner (proporcao 3:1 baseada em 600x200) -> 400px de largura por 133px de altura */
+  .em-banner-mockup { width: 400px; height: 133px; background: linear-gradient(135deg, #101c36 0%, #050a12 100%); border: 1px solid #1c2531; border-radius: 6px; overflow: hidden; position: relative; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .em-banner-content { max-width: 240px; }
+  .em-banner-logo { height: 14px; opacity: 0.75; margin-bottom: 6px; display: block; }
+  .em-banner-title { font: 800 16px/1.2 var(--sans); color: #fff; letter-spacing: -.01em; }
+  .em-banner-desc { font: 400 10px/1.3 var(--sans); color: #A9B6C8; margin-top: 4px; }
+  .em-banner-action { flex-shrink: 0; text-align: right; }
+  .em-banner-badge { display: inline-block; background: rgba(232,93,4,0.15); border: 1px solid var(--brand-orange); border-radius: var(--radius-pill); padding: 4px 8px; font: 700 8px/1 var(--sans); color: var(--brand-orange-lt); text-transform: uppercase; margin-bottom: 12px; letter-spacing: .05em; }
+  .em-banner-btn { display: inline-block; background: var(--brand-blue); color: #fff; font: 700 9px/1 var(--sans); border: 0; border-radius: var(--radius-sm); padding: 6px 10px; box-shadow: 0 4px 8px rgba(46,107,230,0.25); cursor: pointer; }
 
   /* ====== MARCA / FAVICON ====== */
   .mwrap{max-width:1120px;margin:0 auto;padding:var(--sp-32);background:var(--brand-bg-dark);}
@@ -1067,42 +1203,285 @@
     .stripdemo{grid-template-columns:1fr;}
     .editor-main{grid-template-columns:52px 1fr;}
   }
+
+  /* Barra de Controle de Temas */
+  .theme-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--brand-bg-dark);
+    border-bottom: 1px solid #1c2531;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+  }
+  .theme-bar .tb-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: #9DAABC;
+  }
+  .theme-toggles {
+    display: flex;
+    gap: 8px;
+  }
+  .theme-btn {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: #9DAABC;
+    background: #141b25;
+    border: 1px solid #232d3a;
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    outline: none;
+    user-select: none;
+  }
+  .theme-btn:hover {
+    color: #fff;
+    border-color: #34414f;
+  }
+  .theme-btn.active {
+    color: #fff;
+    background: var(--brand-orange);
+    border-color: var(--brand-orange);
+  }
+
+  /* Contraste WCAG nos Swatches */
+  .swatch .contrast {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--tx-3);
+    margin-top: 3px;
+    display: inline-block;
+    padding: 1px 4px;
+    border-radius: var(--radius-xs);
+    background: var(--surface-2);
+  }
+  .swatch .contrast.pass-aa {
+    color: var(--ok);
+    background: var(--ok-bg);
+  }
+  .swatch .contrast.pass-aaa {
+    color: var(--info);
+    background: var(--info-bg);
+  }
 </style>
 </head>
 <body>
 
-<div class="topnav">
-  <span class="brandmini"><img src="../logo/logo_flownc.png" alt="FlowNC" style="height:20px;width:auto;display:block"></span>
-  <div class="navbtns">
-    <button type="button" class="navbtn on" data-v="app" data-th="claro">1 · App Claro</button>
-    <button type="button" class="navbtn" data-v="app" data-th="escuro">2 · App Escuro</button>
-    <button type="button" class="navbtn" data-v="vendas">3 · Vendas & Criativos</button>
-    <button type="button" class="navbtn" data-v="marca">4 · Manual identidade visual</button>
+<div class="layout-root">
+  <div class="sidebar-nav">
+    <div class="nav-brand">
+      <img src="../logo/logo_flownc.png" alt="FlowNC">
+      <div class="nb-txt">Brand Guide</div>
+    </div>
+    <div class="nav-scroll">
+      <div class="nav-group">Marca</div>
+      <a href="#sec-apresentacao" class="active"><span class="n">00</span>Apresentação</a>
+      <a href="#sec-logomarca"><span class="n">01</span>Logomarca</a>
+      
+      <div class="nav-group">Fundamentos App</div>
+      <a href="#sec-cores-app"><span class="n">02</span>Cores e Temas</a>
+      <a href="#sec-tipografia"><span class="n">03</span>Tipografia</a>
+      <a href="#sec-espacamento"><span class="n">04</span>Grid e Layout</a>
+      
+      <div class="nav-group">Componentes App</div>
+      <a href="#sec-botoes"><span class="n">05</span>Botões e Ações</a>
+      <a href="#sec-chips"><span class="n">06</span>Chips de Lote</a>
+      <a href="#sec-editor"><span class="n">07</span>Editor 2D</a>
+      <a href="#sec-gavetas"><span class="n">08</span>Gavetas & Modais</a>
+      <a href="#sec-icones"><span class="n">09</span>Ícones e Foco</a>
+      
+      <div class="nav-group">Site e Vendas</div>
+      <a href="#sec-vendas"><span class="n">10</span>Página de Vendas</a>
+      
+      <div class="nav-group">Uso e Regras</div>
+      <a href="#sec-changelog"><span class="n">11</span>Changelog</a>
+    </div>
+    <div class="nav-foot">
+      © 2026 FlowNC®
+    </div>
   </div>
-</div>
+  <div class="main-content">
+    <div class="theme-bar">
+      <div class="tb-title">Ambiente de Auditoria</div>
+      <div class="theme-toggles">
+        <button type="button" class="theme-btn active" data-theme="claro">☀️ App Claro</button>
+        <button type="button" class="theme-btn" data-theme="escuro">🌙 App Escuro</button>
+        <button type="button" class="theme-btn" data-theme="vc">🎨 Site VC</button>
+      </div>
+    </div>
 
-<!-- ===================== APP (1 e 2) ===================== -->
-<div class="view on" id="v-app">
+    <!-- ===================== APRESENTAÇÃO DA MARCA (00) ===================== -->
+    <div class="mwrap" id="sec-apresentacao">
+      <h1 style="color:#fff;font:800 22px/1.2 var(--sans);margin:0 0 6px">Manual identidade visual</h1>
+      <p class="note">Esta aba consolida o manual oficial da marca dentro do design system. A base visual é a seção já aprovada deste HTML: wordmark FlowNC com <b style="color:var(--brand-blue-lt)">Flow</b> em azul, <b style="color:var(--brand-orange)">NC</b> em laranja, inclinação itálica e marca de velocidade com 3 barras.</p>
+
+      <div class="canon">
+        <b>ATIVO OFICIAL DA MARCA.</b> Toda aplicação da marca deve partir exclusivamente dos arquivos em <code>docs/logo/</code>. As imagens exibidas nesta seção são as únicas referências visuais válidas para a marca no projeto. É <b>proibido recriar, redesenhar, vetorizar, aproximar ou reinterpretar</b> a logo por IA, HTML/CSS, vetor alternativo ou qualquer outro processo paralelo. Antes de usar a marca em tela, documento, landing ou material interno, copie o ativo oficial (arquivo ou <code>data:</code> de <code>logo_flownc.b64.txt</code>). Regras, tokens e proibições detalhadas: <code>docs/logo/README.md</code>.
+      </div>
+
+      <h2 id="sec-logomarca">Composição da marca</h2>
+      <p class="note">A assinatura visual do FlowNC combina tipografia inclinada, contraste cromático e um símbolo de velocidade simples. O conjunto comunica fluxo contínuo, ação técnica e ritmo operacional sem depender de ornamentos extras.</p>
+      <div class="manual-grid">
+        <div class="manual-card">
+          <h3>Wordmark oficial</h3>
+          <p>A marca principal é sempre a wordmark completa. O itálico reforça movimento, continuidade e senso de processo em curso, sem perder leitura em contexto industrial.</p>
+        </div>
+        <div class="manual-card">
+          <h3>Flow em azul</h3>
+          <p>O bloco “Flow” ancora a ideia de fluxo, estabilidade e estrutura do sistema. O azul expressa confiança e organização visual dentro do universo da marca.</p>
+        </div>
+        <div class="manual-card">
+          <h3>NC em laranja</h3>
+          <p>O bloco “NC” concentra energia e a conexão com ação técnica. O laranja reforça presença, destaque sem competir com a leitura geral da assinatura.</p>
+        </div>
+        <div class="manual-card">
+          <h3>3 barras de velocidade</h3>
+          <p>As três barras à direita são parte da identidade aprovada e não um detalhe opcional. Elas sintetizam velocidade, avanço e resposta rápida, inclusive no uso reduzido do favicon.</p>
+        </div>
+      </div>
+
+      <h2>Ativo oficial e origem</h2>
+      <div class="split-note">
+        <div class="rulebox">
+          <b>Origem obrigatória</b>
+          <p>A marca exibida aqui deriva pixel-a-pixel da arte aprovada. Não existe permissão para redesenho manual, vetor “equivalente”, logo HTML/CSS, monograma alternativo ou interpretação livre.</p>
+        </div>
+        <div class="rulebox">
+          <b>Fluxo correto de uso</b>
+          <p>Sempre puxar a marca de <code>docs/logo/</code>, preservando arquivo, proporção, recorte e aparência. Se for necessário regenerar formatos, isso só acontece pelos artefatos e scripts canônicos já definidos no projeto.</p>
+        </div>
+      </div>
+
+      <h2>Logo principal</h2>
+      <p class="note">A apresentação preferencial da marca usa a wordmark completa. Fundo escuro é o cenário prioritário; fundo claro é aceito quando a legibilidade da arte oficial permanece preservada; a marca de velocidade aparece como símbolo derivado para reduções e usos compactos.</p>
+      <div class="mgrid">
+        <div>
+          <div class="logobox" style="background:#0A0E1A">
+            <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:52px">
+          </div>
+          <div class="mcap">Fundo escuro (preferencial)</div>
+        </div>
+        <div>
+          <div class="logobox" style="background:#FFFFFF">
+            <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:52px">
+          </div>
+          <div class="mcap">Fundo claro</div>
+        </div>
+        <div>
+          <div class="logobox" style="background:#0A0E1A">
+            <img class="brandimg" src="../logo/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="max-height:48px">
+          </div>
+          <div class="mcap">Marca de velocidade (símbolo)</div>
+        </div>
+      </div>
+
+      <h2>Área de proteção</h2>
+      <div class="brand-clearspace" style="background:#0A0E1A">
+        <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:40px">
+      </div>
+      <p class="note" style="margin-top:12px">O respiro mínimo ao redor da marca equivale à altura de uma letra da própria assinatura. Nenhum texto, borda, ilustração, ícone ou limite visual deve invadir essa zona. A função desse espaço é proteger a leitura da wordmark e manter a presença da marca mesmo em composições densas.</p>
+
+      <h2>Tamanho mínimo</h2>
+      <p class="note">Para uso digital, a largura mínima recomendada da wordmark é de aproximadamente <b>110 px</b>. Abaixo disso, a leitura da composição completa perde consistência, especialmente nas barras de velocidade. A proporção da arte deve permanecer intacta em qualquer escala: aproximadamente <b>6,45 : 1</b> (1200 × 186 px).</p>
+
+      <h2>Cores da logomarca (medidas da arte)</h2>
+      <div class="gradrow">
+        <div><div class="grad" style="background:linear-gradient(90deg,#1B4DC0,#57B3FC)"></div><div class="gcap">“Flow” — azul<span>#1B4DC0 → #57B3FC</span></div></div>
+        <div><div class="grad" style="background:linear-gradient(90deg,#C15511,#FA943A)"></div><div class="gcap">“NC” — laranja<span>#C15511 → #FA943A</span></div></div>
+        <div><div class="grad" style="background:linear-gradient(90deg,#194AB5,#56B4F9)"></div><div class="gcap">Barras (velocidade)<span>#194AB5 → #56B4F9</span></div></div>
+        <div><div class="grad" style="background:#090911"></div><div class="gcap">Fundo da arte<span>#090911</span></div></div>
+      </div>
+      <p class="note" style="margin-top:10px">Estas são as cores <b>da logomarca</b>, medidas a partir da própria arte oficial. Elas descrevem o ativo visual da marca e não substituem a paleta funcional da interface do produto.</p>
+
+      <h2>Cores da logomarca x cores da interface</h2>
+      <p class="note">A marca e a interface compartilham famílias cromáticas, mas cumprem papéis diferentes. A logomarca preserva seus gradientes originais; a interface usa tokens próprios para navegação, destaque e estados. O laranja de ação do produto continua sendo <code>#E85D04</code>, que não deve ser confundido com os gradientes internos da wordmark.</p>
+      <div class="mcolors">
+        <div class="mcolor"><div class="ball" style="background:#2E6BE6"></div><div class="nm">Azul marca</div><div class="hx">#2E6BE6</div></div>
+        <div class="mcolor"><div class="ball" style="background:#5AA0FF"></div><div class="nm">Azul claro</div><div class="hx">#5AA0FF</div></div>
+        <div class="mcolor"><div class="ball" style="background:#E85D04"></div><div class="nm">Laranja (ação)</div><div class="hx">#E85D04</div></div>
+        <div class="mcolor"><div class="ball" style="background:#FF7A1E"></div><div class="nm">Laranja claro</div><div class="hx">#FF7A1E</div></div>
+        <div class="mcolor"><div class="ball" style="background:#0A0E1A"></div><div class="nm">Fundo escuro</div><div class="hx">#0A0E1A</div></div>
+      </div>
+
+      <h2>Usos permitidos</h2>
+      <div class="manual-list">
+        <div class="manual-item ok">
+          <div class="mark">OK</div>
+          <div><b>Usar o arquivo oficial sem alteração</b><span>A aplicação correta da marca parte do bitmap oficial ou de seus derivados canônicos, preservando enquadramento, cores e proporção.</span></div>
+        </div>
+        <div class="manual-item ok">
+          <div class="mark">OK</div>
+          <div><b>Priorizar fundo escuro</b><span>O fundo escuro é o ambiente preferencial da marca porque valoriza os gradientes originais e entrega o melhor contraste visual.</span></div>
+        </div>
+        <div class="manual-item ok">
+          <div class="mark">OK</div>
+          <div><b>Usar a marca de velocidade em redução</b><span>Quando a wordmark completa perde leitura, a redução oficial deve usar apenas a marca de velocidade já aprovada.</span></div>
+        </div>
+      </div>
+
+      <h2>Usos proibidos</h2>
+      <div class="manual-list">
+        <div class="manual-item no">
+          <div class="mark">NO</div>
+          <div><b>Não recriar a logo</b><span>Fica proibida qualquer versão desenhada em CSS, HTML, vetor alternativo, IA, tipografia aproximada ou reconstrução manual da marca.</span></div>
+        </div>
+        <div class="manual-item no">
+          <div class="mark">NO</div>
+          <div><b>Não inverter, recolorir ou estilizar</b><span>Não trocar azul por laranja, não adicionar sombra, contorno, glow, textura, relevo ou efeitos que alterem a aparência do ativo oficial.</span></div>
+        </div>
+        <div class="manual-item no">
+          <div class="mark">NO</div>
+          <div><b>Não distorcer proporção nem espaçamento</b><span>A wordmark não pode ser achatada, esticada, rotacionada, recortada de forma arbitrária ou ter as barras removidas/adaptadas.</span></div>
+        </div>
+        <div class="manual-item no">
+          <div class="mark">NO</div>
+          <div><b>Não criar símbolos alternativos</b><span>Nesta etapa não existe versão monocromática nova, monograma “NC”, app icon alternativo ou qualquer outro símbolo fora dos assets já aprovados.</span></div>
+        </div>
+      </div>
+
+      <h2>Favícon e redução</h2>
+      <p class="note">Em tamanhos pequenos a wordmark perde leitura. O favícon oficial usa somente a <b>marca de velocidade</b>, a partir dos arquivos <code>marca_velocidade.png</code> e <code>flownc.ico</code>. O uso reduzido deve preservar o mesmo símbolo aprovado, sem redesenhos, monogramas ou composições novas.</p>
+      <div class="favrow" style="margin-top:16px">
+        <div><div class="fav" style="width:64px;height:64px;padding:12px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">64</div></div>
+        <div><div class="fav" style="width:48px;height:48px;padding:9px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">48</div></div>
+        <div><div class="fav" style="width:32px;height:32px;padding:6px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">32</div></div>
+        <div><div class="fav" style="width:16px;height:16px;padding:3px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">16</div></div>
+      </div>
+      <p class="note" style="margin-top:12px">As miniaturas acima ilustram a redução oficial em 64, 48, 32 e 16 px. Elas existem para mostrar legibilidade e comportamento do mesmo ativo aprovado, não para abrir espaço a novas variações.</p>
+    </div>
+
+    <!-- ===================== APP (1 e 2) ===================== -->
+    <div class="view" id="v-app">
   <div class="stage" id="stage" data-theme="claro">
     <div class="wrap">
       <h1>App · Componentes</h1>
       <p class="lead">Linguagem visual do produto, extraída da identidade FlowNC. Alterne <b>App Claro</b> / <b>App Escuro</b> no topo. Laranja = única cor de ação · azul-ardósia = estrutura. Tudo abaixo nasce de tokens (fonte única da verdade).</p>
       <p class="lead" style="font:600 12px/1.5 var(--sans);color:var(--tx-2);background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:var(--radius-sm)"><strong>Tema do contrato:</strong> o painel <code>docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html</code> é <em>claro-only</em>. O tema <strong>claro</strong> é o do contrato; o <strong>escuro</strong> é camada aditiva derivada dele (não conflita). Onde DS e mockup divergirem, o mockup vence — corrigir aqui.</p>
 
-      <section>
+      <section id="sec-cores-app">
         <h2>Cores</h2>
         <p class="hint">Estrutura neutra + uma só cor de ação. Mudam por tema; o significado não muda. <b>Clique em qualquer cor para copiar o HEX.</b></p>
         <div class="grid cols" id="swatches">
-          <div class="swatch" data-token="--bg"><div class="sw-chip" style="background:var(--bg)"></div><div class="meta"><div class="name">Fundo</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--surface"><div class="sw-chip" style="background:var(--surface);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--surface-2"><div class="sw-chip" style="background:var(--surface-2);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície 2</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--rail"><div class="sw-chip" style="background:var(--rail)"></div><div class="meta"><div class="name">Rail / menu</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--accent"><div class="sw-chip" style="background:var(--accent)"></div><div class="meta"><div class="name">Ação</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--info"><div class="sw-chip" style="background:var(--info)"></div><div class="meta"><div class="name">Info</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--sec"><div class="sw-chip" style="background:var(--sec)"></div><div class="meta"><div class="name">Secundário</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--tx-1"><div class="sw-chip" style="background:var(--tx-1)"></div><div class="meta"><div class="name">Texto forte</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--tx-2"><div class="sw-chip" style="background:var(--tx-2)"></div><div class="meta"><div class="name">Texto médio</div><div class="hex"></div></div></div>
-          <div class="swatch" data-token="--border"><div class="sw-chip" style="background:var(--border)"></div><div class="meta"><div class="name">Borda</div><div class="hex"></div></div></div>
+          <div class="swatch" data-token="--bg" data-against="--tx-1"><div class="sw-chip" style="background:var(--bg)"></div><div class="meta"><div class="name">Fundo</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--surface" data-against="--tx-1"><div class="sw-chip" style="background:var(--surface);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--surface-2" data-against="--tx-1"><div class="sw-chip" style="background:var(--surface-2);border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Superfície 2</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--rail" data-against="--tx-1"><div class="sw-chip" style="background:var(--rail)"></div><div class="meta"><div class="name">Rail / menu</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--accent" data-against="--bg"><div class="sw-chip" style="background:var(--accent)"></div><div class="meta"><div class="name">Ação</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--info" data-against="--bg"><div class="sw-chip" style="background:var(--info)"></div><div class="meta"><div class="name">Info</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--sec" data-against="--bg"><div class="sw-chip" style="background:var(--sec)"></div><div class="meta"><div class="name">Secundário</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--tx-1" data-against="--bg"><div class="sw-chip" style="background:var(--tx-1)"></div><div class="meta"><div class="name">Texto forte</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--tx-2" data-against="--bg"><div class="sw-chip" style="background:var(--tx-2)"></div><div class="meta"><div class="name">Texto médio</div><div class="hex"></div><div class="contrast"></div></div></div>
+          <div class="swatch" data-token="--border" data-against="--bg"><div class="sw-chip" style="background:var(--border)"></div><div class="meta"><div class="name">Borda</div><div class="hex"></div><div class="contrast"></div></div></div>
         </div>
         <div style="height:16px"></div>
         <div class="feedback">
@@ -1113,7 +1492,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="sec-espacamento">
         <h2>Fundações · espaçamento, raio e elevação</h2>
         <p class="hint">Tudo no app usa estes degraus. Sem valores "no olho": só os tokens abaixo.</p>
         <div class="foundlabel">Espaçamento (px)</div>
@@ -1144,9 +1523,18 @@
         </div>
       </section>
 
-      <section>
+      <section id="sec-tipografia">
         <h2>Tipografia</h2>
         <p class="hint">IBM Plex Sans = interface · IBM Plex Mono = números/código.</p>
+        
+        <div class="canon" style="background:var(--surface-2); border-color:var(--border); margin-bottom:16px;">
+          <b>DIRETRIZES DE USO.</b> As fontes são embarcadas localmente em <code>flownc/assets/fonts/</code> com carregamento assíncrono (<code>font-display: swap</code>) para garantir que a interface funcione 100% offline em computadores industriais.
+          <ul style="margin:8px 0 0; padding-left:20px; line-height:1.6; font-size:12px; color:var(--tx-2)">
+            <li><b>IBM Plex Sans:</b> Usada para todos os elementos de interface, controles, menus e rótulos. Pesos: 400 (Regular), 600 (SemiBold), 700 (Bold).</li>
+            <li><b>IBM Plex Mono:</b> Reservada estritamente para números, coordenadas, comandos G-Code e visualizações de código. Pesos: 500 (Medium), 600 (SemiBold), 700 (Bold).</li>
+          </ul>
+        </div>
+
         <div class="typerow"><span class="tag">display</span><span style="font:700 24px/1 var(--mono)">N1234 · 24</span></div>
         <div class="typerow"><span class="tag">heading</span><span style="font:700 16px/1 var(--sans)">Título de seção · 16</span></div>
         <div class="typerow"><span class="tag">body</span><span style="font:400 14px/1.5 var(--sans)">Texto corrido · 14</span></div>
@@ -1156,7 +1544,7 @@
         <div class="typerow"><span class="tag">mono</span><span style="font:600 14px/1 var(--mono);background:var(--code-bg);color:var(--tx-1);padding:6px 10px;border-radius:var(--radius-sm)">G01 X10.5 Y-3.2</span></div>
       </section>
 
-      <section>
+      <section id="sec-botoes">
         <h2>Botões · formas e estados</h2>
         <p class="hint">Cantos arredondados (8px), ícone + rótulo, peso único. Uma ação principal por contexto.</p>
         <div class="btnrow">
@@ -1333,7 +1721,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="sec-gavetas">
         <h2>Navegação · gaveta, barra superior, abas e menu</h2>
         <p class="hint">Gaveta retrátil interativa: clique no handle (◄) no meio da divisão para colapsar a ícones (rótulos somem, tooltips surgem) — o estado persiste via localStorage. Top bar ancora a marca + ações globais; abas distinguem-se do segmentado pelo sublinhado (não preenchimento); menu de contexto flutua sobre o conteúdo com sombra nível 2.</p>
 
@@ -1695,7 +2083,7 @@
         </div>
       </section>
 
-      <section>
+      <section id="sec-editor">
         <h2>Editor e utilitários visuais</h2>
         <p class="hint">Estruturas do editor que valem como contrato visual: faixa lateral, gutter monoespaçado, linha atual, realce de ocorrência e separador reutilizável.</p>
 
@@ -1830,11 +2218,11 @@
         </div>
       </section>
 
-      <section>
-        <h2>Ícones recomendados</h2>
-        <p class="hint">Pictogramas sugeridos para substituir os códigos de 2 letras. Traço único monocromático (<code>currentColor</code>), 24×24, herdam a cor do contexto (ativo = laranja, hover, etc.). Recomendação, não obrigação — o agente troca/ajusta conforme o painel pedir.</p>
+      <section id="sec-icones">
+        <h2>Ícones & Acessibilidade Visual</h2>
+        <p class="hint">Pictogramas canônicos baseados em traço único monocromático (<code>currentColor</code>), caixa 24×24px. Herdam a cor de estado do contexto (laranja para ação, azul para informação, etc.).</p>
 
-        <div class="foundlabel">Menu de navegação</div>
+        <div class="foundlabel">Menu de navegação e ferramentas</div>
         <div class="iconwall">
           <div class="iconcard">
             <span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
@@ -1877,29 +2265,9 @@
             <span class="glabel">Tabelas</span><span class="gcode">TB</span>
           </div>
         </div>
-      </section>
-
-      <section>
-        <h2>Ícones e acessibilidade visual</h2>
-        <p class="hint">Catálogo mínimo para a proposta nova. Nesta rodada, todo o contrato do app usa conjunto nomeado e monocromático para os ícones funcionais.</p>
-
-        <div class="foundlabel">Sistema mínimo de ícones</div>
-        <div class="iconwall">
-          <div class="iconcard"><span class="glyph brand">FM</span><span class="glabel">flowmark</span></div>
-          <div class="iconcard"><span class="glyph">LT</span><span class="glabel">lote / grid</span></div>
-          <div class="iconcard"><span class="glyph">ED</span><span class="glabel">editor / lápis</span></div>
-          <div class="iconcard"><span class="glyph">CD</span><span class="glabel">códigos / tag</span></div>
-          <div class="iconcard"><span class="glyph">HS</span><span class="glabel">histórico / clock</span></div>
-          <div class="iconcard"><span class="glyph">PA</span><span class="glabel">pasta</span></div>
-          <div class="iconcard"><span class="glyph">CV</span><span class="glabel">caret</span></div>
-          <div class="iconcard"><span class="glyph">AV</span><span class="glabel">aviso</span></div>
-          <div class="iconcard"><span class="glyph">DP</span><span class="glabel">duplicar</span></div>
-          <div class="iconcard"><span class="glyph">EX</span><span class="glabel">excluir</span></div>
-          <div class="iconcard"><span class="glyph">FC</span><span class="glabel">fechar</span></div>
-        </div>
 
         <div class="foundlabel">Foco e leitura além da cor</div>
-        <p class="hint" style="margin-bottom:10px">Interativos demonstrados nesta rodada já mostram foco visível por anel azul, e erro/atenção/sucesso são lidos por combinação de cor + rótulo/ícone/mensagem.</p>
+        <p class="hint" style="margin-bottom:10px">Elementos interativos devem fornecer indicação de foco claro por meio de anel visível (<code>outline</code> / <code>--ring</code>). Status de sucesso, atenção ou erro devem sempre combinar cor com ícone ou rótulo explicativo.</p>
         <div class="btnrow">
           <button class="btn ghost focusdemo">Botão com foco</button>
           <label class="radio foc"><span class="rdot"></span> Radio com foco</label>
@@ -1908,11 +2276,11 @@
         </div>
       </section>
 
-      <section>
-        <h2>v2.4.0 · Edições em Lote + Seletor de Máquina</h2>
-        <p class="hint">Componentes adicionados na refatoração visual da tela Edições em Lote. Laranja só em ação; seleção/ativo = azul (info); estado por forma + texto.</p>
+      <section id="sec-chips">
+        <h2>Chips & Componentes de Lote</h2>
+        <p class="hint">Componentes utilizados no compositor de Edições em Lote e no Explorer de arquivos. Laranja é reservado exclusivamente para ações principais; azul sinaliza status ativo ou informação neutra; estados críticos usam convenção de forma + ícone + cor.</p>
 
-        <div class="foundlabel">C1 · Seletor de Máquina (.machine-select)</div>
+        <div class="foundlabel">Seletor de Máquina (.machine-select)</div>
         <div class="btnrow">
           <div class="machine-select open">
             <button class="machine-select__btn" type="button">
@@ -1928,7 +2296,7 @@
           </div>
         </div>
 
-        <div class="foundlabel">C2 · Abas com quebra de linha (.tabs-wrap)</div>
+        <div class="foundlabel">Abas com quebra de linha (.tabs-wrap)</div>
         <div class="tabs-wrap" style="max-width:320px">
           <button class="twtab on" type="button">Substituir</button>
           <button class="twtab" type="button">Inserir bloco</button>
@@ -1936,31 +2304,27 @@
           <button class="twtab" type="button">Remover</button>
         </div>
 
-        <div class="foundlabel">C3 · Recolher menu — só-seta circular (.sbnav-toggle)</div>
+        <div class="foundlabel">Recolher menu lateral (.sbnav-toggle)</div>
         <div class="btnrow">
           <button class="sbnav-toggle" type="button" title="Recolher menu" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button class="sbnav-toggle is-collapsed" type="button" title="Expandir menu" aria-label="Expandir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
 
-        <div class="foundlabel">C4 · Par Editar/Excluir com rótulo (.btn-rowedit.lbl / .btn-rowdel.lbl)</div>
+        <div class="foundlabel">Ações de Linha (.btn-rowedit.lbl / .btn-rowdel.lbl)</div>
         <div class="rowact">
           <button class="btn-rowedit lbl" type="button"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></span> Editar</button>
           <button class="btn-rowdel lbl" type="button"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12M7 5V3h4v2M6 5l1 10h4l1-10"/></svg></span> Excluir</button>
         </div>
 
-        <div class="foundlabel">C5 · Icon-button do header (.tb-ic) — inclui "Relatar bug"</div>
-        <div class="btnrow">
+        <div class="foundlabel">Icon-buttons de Ferramentas (.tb-ic) e Modelos (.model-select)</div>
+        <div class="btnrow" style="align-items:center">
           <button class="tb-ic" type="button" title="Ajuda" aria-label="Ajuda"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg></span></button>
           <button class="tb-ic" type="button" title="Em breve" aria-label="Relatar bug"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6a4 4 0 0 1 8 0M5 11h14M12 8v11M9 11v8M15 11v8M6 14H3M6 18l-3 1M18 14h3M18 18l3 1M6 9 3 7M18 9l3-2"/></svg></span></button>
-        </div>
-
-        <div class="foundlabel">C8 · Seletor de modelos salvos (.model-select)</div>
-        <div class="btnrow">
           <span class="model-select">Modelo salvo: nenhum <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></span>
         </div>
 
-        <div class="foundlabel">C6 · Gerenciar paleta de snippets (.snippanel.managing) + modal de formulário</div>
-        <div class="snippanel managing open" style="position:relative; right:0; width:300px; height:auto; border:1px solid var(--border); border-radius:var(--radius-md); padding:12px">
+        <div class="foundlabel">Gerenciar snippets (.snippanel.managing)</div>
+        <div class="snippanel managing open" style="position:relative; right:0; width:300px; height:auto; border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; margin-bottom:16px">
           <button class="snip-addbtn" type="button">+ Adicionar snippet</button>
           <div class="snip" style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:6px">
             <span class="mono" style="font:600 12px/1 var(--mono)">G54 G90 G17</span>
@@ -1977,7 +2341,8 @@
             </span>
           </div>
         </div>
-        <div class="modaldemo" style="margin-top:14px">
+        
+        <div class="modaldemo" style="margin-bottom:24px">
           <div class="scrim"></div>
           <div class="modal" role="dialog" aria-modal="true" aria-labelledby="snip-modal-title">
             <div class="modal-h">
@@ -1995,61 +2360,39 @@
           </div>
         </div>
 
-        <div class="foundlabel">C7 · Tabela Explorer sem coluna vazia (grid ajustado)</div>
-        <p class="hint">Ver a tabela na seção "Listas e cartões" — grid agora <code>28px · 1fr · 116px · 76px · 176px</code>, coluna de ação dimensionada para os botões rotulados Editar/Excluir (cabeçalho e linhas alinhados, sem área vazia à direita).</p>
-      </section>
-
-      <section>
-        <h2>Etiquetas, progresso e avisos</h2>
-        <p class="hint">Estados de execução do lote: pendente → rodando → concluído.</p>
-        <div class="btnrow" style="margin-bottom:16px">
-          <span class="badge">12 arquivos</span>
-          <span class="badge ok">8 ok</span>
-          <span class="badge warn">3 atenção</span>
-          <span class="badge err">1 erro</span>
+        <div class="foundlabel">Chips e Avisos de Alteração (5 Estados)</div>
+        <p class="note">Apresenta o status de conformidade de cada alteração em lote no Explorer. Chips e avisos são mutuamente exclusivos (tabela única de renderização).</p>
+        <div class="btnrow" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <span class="chip" tabindex="0" role="listitem" data-tip="Pendente: G54 ➔ G55" aria-label="Pendente: G54 ➔ G55"><span class="chip-tx">G54 ➔ G55</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
+          <span class="chip applied" tabindex="0" role="listitem" data-tip="Aplicada: M03 ➔ M04" aria-label="Aplicada: M03 ➔ M04"><span class="ci">✓</span><span class="chip-tx">M03 ➔ M04</span></span>
+          <span class="aviso warn" tabindex="0" role="listitem" data-tip="M03 não encontrado no programa" aria-label="Aviso: M03 não encontrado"><span class="ai">⚠</span><span class="chip-tx">M03 não encontrado</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
+          <span class="aviso err" tabindex="0" role="listitem" data-tip="M03 com 2 destinos ➔ resolva o conflito" aria-label="Aviso: M03 com 2 destinos"><span class="ai">⚠</span><span class="chip-tx">M03 com 2 destinos</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
+          <span class="aviso warn" tabindex="0" role="listitem" data-tip="Programa removido da área ➔ alteração órfã" aria-label="Aviso: sem programa marcado"><span class="ai">⚠</span><span class="chip-tx">sem programa marcado</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
         </div>
-        <div class="prog"><span style="width:64%"></span></div>
-        <div class="hint" style="margin:8px 0 0">64% · 8 de 12 processados</div>
-        <div style="height:18px"></div>
-        <div class="toast"><span class="ic">OK</span><div><div class="tt1">Alteração publicada</div><div class="tt2">12 arquivos salvos na pasta de saída.</div></div></div>
-        <div style="height:12px"></div>
-        <div class="toast" style="border-left-color:var(--accent)"><span class="ic" style="background:var(--accent-bg);color:var(--accent)">↺</span><div><div class="tt1">Alteração adicionada a 6 programa(s)</div></div><button type="button" class="snack-act">Desfazer</button></div>
-        <p class="hint" style="margin:8px 0 0"><b>Snackbar (ITEM-06):</b> toast com ação `.snack-act` (ex.: <b>Desfazer</b>, 5s). Ao "Adicionar alterações", a seleção dos programas é <b>zerada</b> e o snackbar oferece desfazer exatamente a leva recém-anexada (por `editId` devolvido pelo `createEdit` → `removeEdit`), sem tocar nas anteriores. Mesmo reset ocorre após "Executar". No app (contrato `01`) o snackbar reusa o próprio `#toast` (barra escura) ganhando o botão de ação.</p>
-
-        <div style="height:22px"></div>
-        <h2 style="margin-top:0">Estados da alteração — 5 situações (ITEM-13)</h2>
-        <p class="hint">Fonte única de render (itens 1/3/5/12). <b>Chip</b> = o que vai acontecer (pendente/aplicada). <b>Aviso ⚠</b> = algo que precisa de atenção (não encontrada/conflito/órfã).</p>
-        <div class="btnrow" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <span class="chip sub" tabindex="0" role="listitem" data-tip="Substituir: M03 → M04" aria-label="Substituir: M03 → M04"><span class="ci">⇄</span><span class="chip-tx">M03 → M04</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
-          <span class="chip applied" tabindex="0" role="listitem" data-tip="Aplicada: M03 → M04" aria-label="Aplicada: M03 → M04"><span class="ci">✓</span><span class="chip-tx">M03 → M04</span></span>
-          <span class="aviso warn" tabindex="0" role="listitem" data-tip="M03 não encontrado no programa" aria-label="Aviso: M03 não encontrado"><span class="ai">⚠</span><span class="chip-tx">M03 não encontrado</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
-          <span class="aviso err" tabindex="0" role="listitem" data-tip="M03 com 2 destinos — resolva o conflito" aria-label="Aviso: M03 com 2 destinos"><span class="ai">⚠</span><span class="chip-tx">M03 com 2 destinos</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
-          <span class="aviso warn" tabindex="0" role="listitem" data-tip="Programa removido da área — alteração órfã" aria-label="Aviso: sem programa marcado"><span class="ai">⚠</span><span class="chip-tx">sem programa marcado</span><span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span></span>
-        </div>
-        <ul class="hint" style="margin:6px 0 0;padding-left:18px;line-height:1.7">
-          <li><b>pendente</b> — chip na cor do tipo (substituir/inserir/renomear/remover). Publica ✅</li>
-          <li><b>aplicada</b> — chip verde com ✓; sem ação (já feita)</li>
-          <li><b>não encontrada</b> — aviso âmbar; publica ✅ (0 ocorrência)</li>
-          <li><b>conflito</b> — aviso vermelho; bloqueia executar ❌</li>
-          <li><b>órfã</b> — aviso âmbar; bloqueia executar ❌</li>
+        <ul class="hint" style="margin:0 0 20px;padding-left:18px;line-height:1.7;font-size:12px;color:var(--tx-2)">
+          <li><b>Pendente:</b> Chip com cor indicando substituição/inserção/renomeação/remoção. Copia e edita.</li>
+          <li><b>Aplicada:</b> Chip verde com ícone de verificação (✓). Sem interações inline.</li>
+          <li><b>Não Encontrada:</b> Aviso âmbar (`.warn`) para sinalizar zero ocorrências do bloco buscado.</li>
+          <li><b>Conflito:</b> Aviso vermelho (`.err`) para múltiplos destinos ou inconsistência crítica (bloqueia o executar).</li>
+          <li><b>Órfã:</b> Aviso âmbar (`.warn`) quando o programa relacionado foi removido.</li>
         </ul>
-        <div style="height:18px"></div>
-        <h2 style="margin-top:0">Badge de conclusão por programa (ITEM-05)</h2>
-        <p class="hint">Marca ao lado do nome do programa na lista. Separa o que foi <b>planejado</b> do que foi <b>executado</b> — o ✓ verde só aparece depois de executar com sucesso.</p>
-        <div class="btnrow" style="gap:14px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
-          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0008.NC <span class="edited-mark planned" title="3 alteração(ões) planejada(s) — ainda não executada(s)">3</span></span>
-          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0012.NC <span class="edited-mark done" title="Executado às 14:32 · 3 alteração(ões) aplicada(s)">✓</span></span>
-          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0042.NC <span class="edited-mark partial" title="Executado às 14:32 · 2 de 3 aplicada(s), 1 com aviso">2/3</span><span class="warn-badge" title="1 aviso(s) neste programa">⚠ 1</span></span>
+
+        <div class="foundlabel">Badges de Conclusão por Programa</div>
+        <p class="note">Exibidos na lista do explorer ao lado do nome de cada programa para separar visualmente o planejamento da execução.</p>
+        <div class="btnrow" style="gap:14px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0008.NC <span class="edited-mark planned" title="3 alterações planejadas">3</span></span>
+          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0012.NC <span class="edited-mark done" title="Executado com sucesso">✓</span></span>
+          <span class="mono" style="font:600 13px/1 var(--mono)">PROG_0042.NC <span class="edited-mark partial" title="Executado com avisos">2/3</span><span class="warn-badge" title="1 aviso neste programa">⚠ 1</span></span>
         </div>
-        <ul class="hint" style="margin:6px 0 0;padding-left:18px;line-height:1.7">
-          <li><b>planejado</b> — pílula neutra (`.planned`) com a contagem de alterações; nada foi gravado ainda</li>
-          <li><b>executado</b> — ✓ verde (`.done`); todas aplicadas com sucesso; tooltip mostra o horário</li>
-          <li><b>parcial</b> — `n/m` âmbar (`.partial`); parte aplicada, parte com aviso; tooltip com horário e detalhe</li>
-          <li><b>avisos</b> — pílula de avisos `.warn-badge` (ex.: <span class="warn-badge" title="1 aviso(s) neste programa">⚠ 1</span>) exibida antes dos chips se houver avisos no programa; tooltip com a contagem</li>
+        <ul class="hint" style="margin:0 0 20px;padding-left:18px;line-height:1.7;font-size:12px;color:var(--tx-2)">
+          <li><b>Planejado:</b> Pílula cinza/neutra (`.planned`) contendo o contador de alterações pendentes.</li>
+          <li><b>Executado:</b> Check verde (`.done`) indicando sucesso síncrono total no disco.</li>
+          <li><b>Parcial:</b> Fração âmbar (`.partial`) indicando que parte das alterações gerou avisos de não-conformidade.</li>
+          <li><b>Avisos:</b> Badge circular `.warn-badge` com a contagem total de avisos daquele programa.</li>
         </ul>
-        <p class="hint" style="margin:8px 0 0"><b>Fonte de dados:</b> deriva do `status` dos chips (ITEM-13) — aplicadas = chips sem aviso; o horário (HH:MM) é capturado no front ao disparar "Executar" (a gravação `publish` é síncrona). Substitui o ✓ verde único, que antes aparecia já no planejamento (ambiguidade "planejado × executado").</p>
-        <div style="height:18px"></div>
-        <p class="hint" style="margin-top:10px"><b>Anatomia (ITEM-01):</b> ícone + resumo dos dados (ex.: <code>G54 → G55</code>) truncado em ≤20 caracteres com “…”; 1 alteração = 1 chip; altura fixa 24px. <b>Interação:</b> chip pendente revela ✎ (corrigir os dados da alteração — não é o Editor 2D) e ✕ (remover) on-hover/foco, e clique no corpo abre a gaveta de detalhe (`stopPropagation`). <b>Aviso (ITEM-03):</b> herda a MESMA anatomia do chip — resumo truncado, ✎/✕ on-hover/foco, tooltip com a mensagem da falha e gaveta no clique. Nunca coexiste com um chip para a mesma alteração (render por tabela única `status → chip | aviso`): âmbar `.aviso.warn` para <b>não encontrada</b>/<b>órfã</b>, vermelho `.aviso.err` para <b>conflito</b> (bloqueia). <b>Overflow de Chips (+N) (ITEM-02):</b> Se as alterações normais transbordarem a largura disponível (calculada via ResizeObserver no contêiner da lista), elas são ocultadas do final para o começo e um botão <code>+N</code> é adicionado. Cliques no <code>+N</code> abrem um popover flutuante vertical contendo os chips ocultados com suas interações e ações completas (✎/✕). Avisos e conflitos críticos NUNCA são ocultados. <b>Compactação de Layout:</b> Para visualização de pelo menos 10 programas simultâneos, reduzimos espaçamentos verticais de cartões, formulários e listagens (altura da linha do explorer reduzida de ~48px para ~40px). <b>Tooltip:</b> texto completo aparece após 500ms de hover/foco. <b>Acessibilidade:</b> chip focável (Tab), Enter/Espaço abre o detalhe, Delete remove; contraste ≥4.5:1. <b>Animação:</b> transição pendente→aplicada faz um leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.</p>
+
+        <div class="foundlabel">Tabela Explorer com Overflow Controlado (C7)</div>
+        <p class="note">A tabela exibe a listagem dos programas e badges. O grid de colunas é calibrado para <code>28px · 1fr · 116px · 76px · 176px</code> para evitar lacunas vazias à direita. Em caso de transbordamento de chips na horizontal, o sistema adiciona dinamicamente o botão <code>+N</code>, cujo clique abre um popover vertical com as ações completas.</p>
       </section>
 
       <section>
@@ -2068,13 +2411,43 @@
 </div>
 
 <!-- ===================== VENDAS / CRIATIVOS (3) ===================== -->
-<div class="view" id="v-vendas">
+<div class="view" id="sec-vendas">
   <div class="vbg">
     <div class="vhero">
       <span class="vkicker">FlowNC · Linguagem comercial</span>
       <div class="vh1">Sistema visual de <span class="or">vendas</span> e criativos</div>
-      <p class="vsub">Aqui o tom é expressivo: títulos grandes, contraste forte, glow e profundidade são permitidos — o oposto da sobriedade do app. Mesma marca, energia maior.</p>
-      <button class="vcta">Botão de campanha →</button>
+      <p class="vsub">Aqui o tom é expressivo: títulos grandes, contraste forte, glow e profundidade são permitidos — o oposto da sobriedade do app. Mesma marca, energia comercial de alta conversão.</p>
+      <button class="vcta" style="margin-bottom: 24px;">Botão de campanha →</button>
+    </div>
+
+    <!-- Swatches de Marketing (Tokens da Página de Vendas) -->
+    <div class="foundlabel" style="max-width: 1120px; margin: 32px auto 8px; color: #fff;">Paleta Comercial (Página de Vendas Claro - VC)</div>
+    <div class="mcolors" style="max-width: 1120px; margin: 0 auto 32px; display: flex; gap: 16px; flex-wrap: wrap;">
+      <div class="mcolor">
+        <div class="ball" style="background:#2E6BE6; border: 1px solid #1D58CD;"></div>
+        <div class="nm">Primária Azul</div>
+        <div class="hx">#2E6BE6</div>
+      </div>
+      <div class="mcolor">
+        <div class="ball" style="background:#E85D04; border: 1px solid #D05103;"></div>
+        <div class="nm">Conversão (CTA)</div>
+        <div class="hx">#E85D04</div>
+      </div>
+      <div class="mcolor">
+        <div class="ball" style="background:#F4F7FB; border: 1px solid #DCE4F0;"></div>
+        <div class="nm">Fundo Claro</div>
+        <div class="hx">#F4F7FB</div>
+      </div>
+      <div class="mcolor">
+        <div class="ball" style="background:#FFFFFF; border: 1px solid #DCE4F0;"></div>
+        <div class="nm">Superfície</div>
+        <div class="hx">#FFFFFF</div>
+      </div>
+      <div class="mcolor">
+        <div class="ball" style="background:#0A0E1A; border: 1px solid #2A384A;"></div>
+        <div class="nm">Marca Escuro</div>
+        <div class="hx">#0A0E1A</div>
+      </div>
     </div>
 
     <div class="vfeatures">
@@ -2098,167 +2471,194 @@
   </div>
 </div>
 
-<!-- ===================== MANUAL IDENTIDADE VISUAL (4) ===================== -->
-<div class="view" id="v-marca">
-  <div class="mwrap">
-    <h1 style="color:#fff;font:800 22px/1.2 var(--sans);margin:0 0 6px">Manual identidade visual</h1>
-    <p class="note">Esta aba consolida o manual oficial da marca dentro do design system. A base visual é a seção já aprovada deste HTML: wordmark FlowNC com <b style="color:var(--brand-blue-lt)">Flow</b> em azul, <b style="color:var(--brand-orange)">NC</b> em laranja, inclinação itálica e marca de velocidade com 3 barras.</p>
-
-    <div class="canon">
-      <b>ATIVO OFICIAL DA MARCA.</b> Toda aplicação da marca deve partir exclusivamente dos arquivos em <code>docs/logo/</code>. As imagens exibidas nesta seção são as únicas referências visuais válidas para a marca no projeto. É <b>proibido recriar, redesenhar, vetorizar, aproximar ou reinterpretar</b> a logo por IA, HTML/CSS, vetor alternativo ou qualquer outro processo paralelo. Antes de usar a marca em tela, documento, landing ou material interno, copie o ativo oficial (arquivo ou <code>data:</code> de <code>logo_flownc.b64.txt</code>). Regras, tokens e proibições detalhadas: <code>docs/logo/README.md</code>.
-    </div>
-
-    <h2>Composição da marca</h2>
-    <p class="note">A assinatura visual do FlowNC combina tipografia inclinada, contraste cromático e um símbolo de velocidade simples. O conjunto comunica fluxo contínuo, ação técnica e ritmo operacional sem depender de ornamentos extras.</p>
-    <div class="manual-grid">
-      <div class="manual-card">
-        <h3>Wordmark oficial</h3>
-        <p>A marca principal é sempre a wordmark completa. O itálico reforça movimento, continuidade e senso de processo em curso, sem perder leitura em contexto industrial.</p>
-      </div>
-      <div class="manual-card">
-        <h3>Flow em azul</h3>
-        <p>O bloco “Flow” ancora a ideia de fluxo, estabilidade e estrutura do sistema. O azul expressa confiança e organização visual dentro do universo da marca.</p>
-      </div>
-      <div class="manual-card">
-        <h3>NC em laranja</h3>
-        <p>O bloco “NC” concentra energia e a conexão com ação técnica. O laranja reforça presença, decisão e destaque sem competir com a leitura geral da assinatura.</p>
-      </div>
-      <div class="manual-card">
-        <h3>3 barras de velocidade</h3>
-        <p>As três barras à direita são parte da identidade aprovada e não um detalhe opcional. Elas sintetizam velocidade, avanço e resposta rápida, inclusive no uso reduzido do favicon.</p>
-      </div>
-    </div>
-
-    <h2>Ativo oficial e origem</h2>
-    <div class="split-note">
-      <div class="rulebox">
-        <b>Origem obrigatória</b>
-        <p>A marca exibida aqui deriva pixel-a-pixel da arte aprovada. Não existe permissão para redesenho manual, vetor “equivalente”, logo HTML/CSS, monograma alternativo ou interpretação livre.</p>
-      </div>
-      <div class="rulebox">
-        <b>Fluxo correto de uso</b>
-        <p>Sempre puxar a marca de <code>docs/logo/</code>, preservando arquivo, proporção, recorte e aparência. Se for necessário regenerar formatos, isso só acontece pelos artefatos e scripts canônicos já definidos no projeto.</p>
-      </div>
-    </div>
-
-    <h2>Logo principal</h2>
-    <p class="note">A apresentação preferencial da marca usa a wordmark completa. Fundo escuro é o cenário prioritário; fundo claro é aceito quando a legibilidade da arte oficial permanece preservada; a marca de velocidade aparece como símbolo derivado para reduções e usos compactos.</p>
-    <div class="mgrid">
-      <div>
-        <div class="logobox" style="background:#0A0E1A">
-          <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:52px">
+<!-- ===================== CRIATIVOS PUBLICITÁRIOS ===================== -->
+<div class="mwrap" id="sec-criativos" style="border-top:1px solid #1c2531; padding-top:40px; margin-top:40px;">
+  <h2>Criativos de Campanha</h2>
+  <p class="note">Placeholders e mockups das peças promocionais. Layouts expressivos seguindo o manual comercial claro e escuro para mídias e campanhas.</p>
+  
+  <div class="creative-wall">
+    <div class="creative-card">
+      <h4>Post LinkedIn (1200x628)</h4>
+      <p>Mockup em escala 1:3. Usado para chamadas orgânicas e anúncios patrocinados. Tipografia display marcante e contraste com o fundo escuro da marca.</p>
+      <div class="lk-post-mockup">
+        <div class="lk-post-kicker">Lançamento oficial</div>
+        <div class="lk-post-title">O novo padrão para verificação de códigos CNC.</div>
+        <div class="lk-post-footer">
+          <img class="lk-post-logo" src="../logo/logo_flownc.png" alt="FlowNC logo">
+          <button class="lk-post-cta" type="button">Conheça o FlowNC</button>
         </div>
-        <div class="mcap">Fundo escuro (preferencial)</div>
       </div>
-      <div>
-        <div class="logobox" style="background:#FFFFFF">
-          <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:52px">
+    </div>
+
+    <div class="creative-card">
+      <h4>Banner de E-mail (600x200)</h4>
+      <p>Mockup em escala 1:1.5. Utilizado no topo das comunicações e e-mails de produto. Gradiente característico da marca e chamada com botão de ação.</p>
+      <div class="em-banner-mockup">
+        <div class="em-banner-content">
+          <img class="em-banner-logo" src="../logo/logo_flownc.png" alt="FlowNC logo">
+          <div class="em-banner-title">Nova versão v4.0 disponível</div>
+          <div class="em-banner-desc">Edição em lote otimizada para centros de usinagem Romi e tornos Nardini.</div>
         </div>
-        <div class="mcap">Fundo claro</div>
-      </div>
-      <div>
-        <div class="logobox" style="background:#0A0E1A">
-          <img class="brandimg" src="../logo/marca_velocidade.png" alt="Marca de velocidade FlowNC" style="max-height:48px">
+        <div class="em-banner-action">
+          <span class="em-banner-badge">Nova UI</span><br>
+          <button class="em-banner-btn" type="button">Atualizar agora</button>
         </div>
-        <div class="mcap">Marca de velocidade (símbolo)</div>
       </div>
     </div>
-
-    <h2>Área de proteção</h2>
-    <div class="brand-clearspace" style="background:#0A0E1A">
-      <img class="brandimg" src="../logo/logo_flownc.png" alt="FlowNC" style="max-height:40px">
-    </div>
-    <p class="note" style="margin-top:12px">O respiro mínimo ao redor da marca equivale à altura de uma letra da própria assinatura. Nenhum texto, borda, ilustração, ícone ou limite visual deve invadir essa zona. A função desse espaço é proteger a leitura da wordmark e manter a presença da marca mesmo em composições densas.</p>
-
-    <h2>Tamanho mínimo</h2>
-    <p class="note">Para uso digital, a largura mínima recomendada da wordmark é de aproximadamente <b>110 px</b>. Abaixo disso, a leitura da composição completa perde consistência, especialmente nas barras de velocidade. A proporção da arte deve permanecer intacta em qualquer escala: aproximadamente <b>6,45 : 1</b> (1200 × 186 px).</p>
-
-    <h2>Cores da logomarca (medidas da arte)</h2>
-    <div class="gradrow">
-      <div><div class="grad" style="background:linear-gradient(90deg,#1B4DC0,#57B3FC)"></div><div class="gcap">“Flow” — azul<span>#1B4DC0 → #57B3FC</span></div></div>
-      <div><div class="grad" style="background:linear-gradient(90deg,#C15511,#FA943A)"></div><div class="gcap">“NC” — laranja<span>#C15511 → #FA943A</span></div></div>
-      <div><div class="grad" style="background:linear-gradient(90deg,#194AB5,#56B4F9)"></div><div class="gcap">Barras (velocidade)<span>#194AB5 → #56B4F9</span></div></div>
-      <div><div class="grad" style="background:#090911"></div><div class="gcap">Fundo da arte<span>#090911</span></div></div>
-    </div>
-    <p class="note" style="margin-top:10px">Estas são as cores <b>da logomarca</b>, medidas a partir da própria arte oficial. Elas descrevem o ativo visual da marca e não substituem a paleta funcional da interface do produto.</p>
-
-    <h2>Cores da logomarca x cores da interface</h2>
-    <p class="note">A marca e a interface compartilham famílias cromáticas, mas cumprem papéis diferentes. A logomarca preserva seus gradientes originais; a interface usa tokens próprios para navegação, destaque e estados. O laranja de ação do produto continua sendo <code>#E85D04</code>, que não deve ser confundido com os gradientes internos da wordmark.</p>
-    <div class="mcolors">
-      <div class="mcolor"><div class="ball" style="background:#2E6BE6"></div><div class="nm">Azul marca</div><div class="hx">#2E6BE6</div></div>
-      <div class="mcolor"><div class="ball" style="background:#5AA0FF"></div><div class="nm">Azul claro</div><div class="hx">#5AA0FF</div></div>
-      <div class="mcolor"><div class="ball" style="background:#E85D04"></div><div class="nm">Laranja (ação)</div><div class="hx">#E85D04</div></div>
-      <div class="mcolor"><div class="ball" style="background:#FF7A1E"></div><div class="nm">Laranja claro</div><div class="hx">#FF7A1E</div></div>
-      <div class="mcolor"><div class="ball" style="background:#0A0E1A"></div><div class="nm">Fundo escuro</div><div class="hx">#0A0E1A</div></div>
-    </div>
-
-    <h2>Usos permitidos</h2>
-    <div class="manual-list">
-      <div class="manual-item ok">
-        <div class="mark">OK</div>
-        <div><b>Usar o arquivo oficial sem alteração</b><span>A aplicação correta da marca parte do bitmap oficial ou de seus derivados canônicos, preservando enquadramento, cores e proporção.</span></div>
-      </div>
-      <div class="manual-item ok">
-        <div class="mark">OK</div>
-        <div><b>Priorizar fundo escuro</b><span>O fundo escuro é o ambiente preferencial da marca porque valoriza os gradientes originais e entrega o melhor contraste visual.</span></div>
-      </div>
-      <div class="manual-item ok">
-        <div class="mark">OK</div>
-        <div><b>Usar a marca de velocidade em redução</b><span>Quando a wordmark completa perde leitura, a redução oficial deve usar apenas a marca de velocidade já aprovada.</span></div>
-      </div>
-    </div>
-
-    <h2>Usos proibidos</h2>
-    <div class="manual-list">
-      <div class="manual-item no">
-        <div class="mark">NO</div>
-        <div><b>Não recriar a logo</b><span>Fica proibida qualquer versão desenhada em CSS, HTML, vetor alternativo, IA, tipografia aproximada ou reconstrução manual da marca.</span></div>
-      </div>
-      <div class="manual-item no">
-        <div class="mark">NO</div>
-        <div><b>Não inverter, recolorir ou estilizar</b><span>Não trocar azul por laranja, não adicionar sombra, contorno, glow, textura, relevo ou efeitos que alterem a aparência do ativo oficial.</span></div>
-      </div>
-      <div class="manual-item no">
-        <div class="mark">NO</div>
-        <div><b>Não distorcer proporção nem espaçamento</b><span>A wordmark não pode ser achatada, esticada, rotacionada, recortada de forma arbitrária ou ter as barras removidas/adaptadas.</span></div>
-      </div>
-      <div class="manual-item no">
-        <div class="mark">NO</div>
-        <div><b>Não criar símbolos alternativos</b><span>Nesta etapa não existe versão monocromática nova, monograma “NC”, app icon alternativo ou qualquer outro símbolo fora dos assets já aprovados.</span></div>
-      </div>
-    </div>
-
-    <h2>Favícon e redução</h2>
-    <p class="note">Em tamanhos pequenos a wordmark perde leitura. O favícon oficial usa somente a <b>marca de velocidade</b>, a partir dos arquivos <code>marca_velocidade.png</code> e <code>flownc.ico</code>. O uso reduzido deve preservar o mesmo símbolo aprovado, sem redesenhos, monogramas ou composições novas.</p>
-    <div class="favrow" style="margin-top:16px">
-      <div><div class="fav" style="width:64px;height:64px;padding:12px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">64</div></div>
-      <div><div class="fav" style="width:48px;height:48px;padding:9px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">48</div></div>
-      <div><div class="fav" style="width:32px;height:32px;padding:6px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">32</div></div>
-      <div><div class="fav" style="width:16px;height:16px;padding:3px"><img src="../logo/marca_velocidade.png" alt="" style="max-width:100%;max-height:100%;display:block"></div><div class="mcap">16</div></div>
-    </div>
-    <p class="note" style="margin-top:12px">As miniaturas acima ilustram a redução oficial em 64, 48, 32 e 16 px. Elas existem para mostrar legibilidade e comportamento do mesmo ativo aprovado, não para abrir espaço a novas variações.</p>
   </div>
 </div>
 
+
+    <!-- ===================== GOVERNANÇA & CHANGELOG ===================== -->
+    <div class="mwrap" id="sec-changelog" style="border-top:1px solid #1c2531; padding-top:40px; margin-top:40px;">
+      <h2>Governança & Changelog</h2>
+      <p class="note">Histórico de alterações e controle de versões do Manual da Marca e Design System do FlowNC.</p>
+      <div class="canon" style="background:#101826; border-color:#1c2531; margin-bottom:12px">
+        <b>v4.0.0 (2026-07-04)</b> — Reestruturação do Design System para layout de Menu Lateral Fixo e Manual da Marca institucional.
+      </div>
+      <div class="canon" style="background:#101826; border-color:#1c2531; margin-bottom:12px">
+        <b>v3.0.0 (2026-06)</b> — Implementação dos 5 estados de alteração em lote (ITEM-13) e Badges de Conclusão por programa (ITEM-05) para desambiguar planejamento de execução real.
+      </div>
+      <div class="canon" style="background:#101826; border-color:#1c2531;">
+        <b>v2.4.0 (2026-05)</b> — Lançamento das Edições em Lote com Seletor de Máquina (.machine-select), Abas dinâmicas, recolhimento do menu lateral e controle de snippets.
+      </div>
+    </div>
+
+  </div> <!-- main-content -->
+</div> <!-- layout-root -->
+
 <script>
-  const btns=document.querySelectorAll('.navbtn');
-  const views={app:document.getElementById('v-app'),vendas:document.getElementById('v-vendas'),marca:document.getElementById('v-marca')};
-  const stage=document.getElementById('stage');
-  btns.forEach(b=>b.addEventListener('click',()=>{
-    btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    Object.values(views).forEach(v=>v.classList.remove('on'));
-    views[b.dataset.v].classList.add('on');
-    if(b.dataset.th) stage.setAttribute('data-theme',b.dataset.th);
-    window.scrollTo({top:0,behavior:'auto'});
-    refreshHex();
-  }));
+  // Lógica de navegação lateral com scroll suave e IntersectionObserver
+  const navLinks = document.querySelectorAll('.sidebar-nav a');
+  const sections = Array.from(navLinks).map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+  // Scroll suave ao clicar
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href');
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // IntersectionObserver para atualizar menu ativo no scroll
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        const activeLink = document.querySelector(`.sidebar-nav a[href="#${id}"]`);
+        if (activeLink) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          activeLink.classList.add('active');
+        }
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(sec => observer.observe(sec));
+
+  // Toggle de Temas dinâmico
+  const themeBtns = document.querySelectorAll('.theme-btn');
+  const stage = document.getElementById('stage');
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      themeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const theme = btn.dataset.theme;
+
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-vc');
+
+      if (theme === 'claro') {
+        document.body.classList.add('theme-light');
+        stage.setAttribute('data-theme', 'claro');
+      } else if (theme === 'escuro') {
+        document.body.classList.add('theme-dark');
+        stage.setAttribute('data-theme', 'escuro');
+      } else if (theme === 'vc') {
+        document.body.classList.add('theme-vc');
+        stage.setAttribute('data-theme', 'vc');
+      }
+
+      refreshHex();
+    });
+  });
+
+  // Função para obter a luminância relativa de uma cor RGB/HEX
+  function getLuminance(hex) {
+    if (!hex) return 0;
+    let cleanHex = hex.trim().replace('#', '');
+    if (cleanHex.length === 3) {
+      cleanHex = cleanHex.split('').map(c => c + c).join('');
+    }
+    if (hex.startsWith('rgb')) {
+      const parts = hex.match(/\d+/g);
+      if (parts && parts.length >= 3) {
+        return getLuminanceFromRgb(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2]));
+      }
+    }
+    const num = parseInt(cleanHex, 16);
+    if (isNaN(num)) return 0;
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return getLuminanceFromRgb(r, g, b);
+  }
+
+  function getLuminanceFromRgb(r, g, b) {
+    const a = [r, g, b].map(v => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+  }
+
+  function getContrastRatio(hex1, hex2) {
+    const l1 = getLuminance(hex1);
+    const l2 = getLuminance(hex2);
+    const brightest = Math.max(l1, l2);
+    const darkest = Math.min(l1, l2);
+    return ((brightest + 0.05) / (darkest + 0.05)).toFixed(1);
+  }
 
   // HEX visivel + copiar (le o valor computado, atualiza ao trocar de tema)
   function refreshHex(){
     const cs=getComputedStyle(stage);
-    document.querySelectorAll('#swatches .swatch').forEach(s=>{
+    document.querySelectorAll('#swatches .swatch').forEach(s => {
       const v=cs.getPropertyValue(s.dataset.token).trim();
       const el=s.querySelector('.hex'); if(el) el.textContent=v.toUpperCase();
+
+      const againstToken = s.dataset.against;
+      const againstVal = againstToken ? cs.getPropertyValue(againstToken).trim() : null;
+      const contrastEl = s.querySelector('.contrast');
+      if (contrastEl && againstVal) {
+        const ratio = getContrastRatio(v, againstVal);
+        contrastEl.textContent = ratio + ':1';
+        contrastEl.className = 'contrast'; // Limpa classes
+        
+        const rVal = parseFloat(ratio);
+        if (rVal >= 7.0) {
+          contrastEl.classList.add('pass-aaa');
+          contrastEl.title = 'Passa no nível WCAG AAA (≥7.0:1)';
+        } else if (rVal >= 4.5) {
+          contrastEl.classList.add('pass-aa');
+          contrastEl.title = 'Passa no nível WCAG AA (≥4.5:1)';
+        } else {
+          contrastEl.title = 'Contraste abaixo do nível recomendado (4.5:1)';
+        }
+      }
     });
   }
   function copyText(t){

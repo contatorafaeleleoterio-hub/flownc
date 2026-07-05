@@ -1,12 +1,14 @@
 # Handoff - FlowNC - 05/07/2026
 
-Status: **Tela de boas-vindas redesenhada no contrato visual**
+Status: **Frente P3 (Imagens de Marketing por IA) Concluída**
 
 Feito nesta sessão:
-- Redesign do modal de primeira execução (boas-vindas) no contrato `01-PAINEL-CONTRATO-VISUAL.html`: logo real no topo, linha de versão profissional ("Versão Demo · Avaliação válida até..."), texto reorganizado com ícones (privacidade + backup), contato discreto no rodapé, botão simplificado "Começar".
+- Concluído o pipeline de imagens geráveis por IA (4 itens).
+- Desenvolvido e salvo o [ESTUDO-ANATOMIA-MAQUINAS.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/ESTUDO-ANATOMIA-MAQUINAS.md) normatizando rigidez spindle-fresa e morsa em Y- perpendicular.
+- Atualizado o [REQUISITOS-SETOR.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/REQUISITOS-SETOR.md) com checklist de 20 pontos de usinagem.
+- Salvas as imagens finais (`fundo-hero-industrial`, `bg-transicao-spindle`, `bg-fechamento-usinagem`, `criativo-anuncio` 1:1 e 16:9) em WebP `@2x` e `@1x` na pasta `site/v2/assets/img/`.
 
-Onde parou: modal atualizado no contrato HTML, não portado ao app (o app carrega o HTML via QWebEngine, então já reflete a mudança).
-Próximo passo: validar visualmente no app (.exe) e decidir se ajusta algo. Radar: .exe desatualizado (mudanças no contrato HTML desde o último build).
+Onde parou: Imagens de IA concluídas. Handoff em [SESSION-HANDOFF-IMAGES.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/SESSION-HANDOFF-IMAGES.md).
+Próximo passo: Capturar imagens e loops reais do app (HERO-01, HERO-01b, SOL-01, etc.) e validar visualmente o modal de boas-vindas do app.
 Blockers: nenhum.
-Arquivos tocados: `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`
 Retomar com: "continuar"

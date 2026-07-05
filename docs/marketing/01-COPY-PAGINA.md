@@ -44,10 +44,12 @@
 | Elemento | Texto em uso |
 |---|---|
 | Kicker (linha acima do H1) | Editor CNC moderno · 100% em português |
-| H1 | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
+| H1 (v1 no ar) | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
+| H1 ✅ APROVADO p/ v2 (2026-07-05) | A máquina de meio milhão de reais espera. **O bloco de notas manda.** — *candidata nº 8 do banco (contraste Carlton); o H1 do v1 volta ao banco como 🟢 variação de teste A/B. Eco proposital com o H2 do fechamento (bookend).* |
 | Subheadline | Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia, sem contratar ninguém. |
 | CTA primário | Baixar o FlowNC Beta (grátis) |
-| Microtexto sob o CTA | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
+| Microtexto sob o CTA (v1 no ar) | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
+| Microtexto ✅ APROVADO p/ v2 (2026-07-05 — padrão ÚNICO sob TODOS os CTAs, M4) | Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão — *substitui as variações dos §1, §3, §4, §6 e §9 no site v2.* |
 | Alt da imagem | Tela Edições em Lote do FlowNC em dark mode com programas e chips de alteração |
 
 ## §2. Dor (Bloco 2 — `#problema`)
@@ -65,7 +67,7 @@
 | Card 4 | **Medo de errar** — Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo. Esse medo trava o operador antes de cada envio. |
 | CTA secundário | Veja como resolver ↓ (âncora para `#solucao`) |
 
-> ⚠ Storytelling ainda usa "oficina" — candidato a padronizar para "fábrica" (pendência 1).
+> ✅ APROVADO p/ v2 (2026-07-05, resolve a pendência 1): abertura do storytelling vira **"Toda fábrica conhece essa cena:"** — resto do parágrafo intacto. No site v1 no ar permanece "oficina" até a troca.
 
 ## §3. Solução (Bloco 3 — `#solucao`)
 
@@ -105,6 +107,9 @@
 ## §4. ROI / Economia (Bloco 4 — `#economia`)
 
 **Contexto:** seção escura; tabela Manual×FlowNC, gráfico de barras (HTML/CSS) e 2 cards de âncora de custo.
+
+> ✅ APROVADO p/ v2 (2026-07-05 — M5, hierarquia de ROI): no v2 a seção **abre** com o argumento Hora-Máquina Parada em um **Callout Box de Liderança** (destaque visual máximo, ícone de spindle ROI-02), e só depois vêm tabela, gráfico e o card de Utilização. Ordem nova: **1)** Callout "Hora-máquina parada" (texto do atual Card 1, promovido a líder da seção) → **2)** Tabela Manual×FlowNC → **3)** Gráfico de barras → **4)** Card "Utilização por turno". Nenhum texto muda de conteúdo — só a hierarquia.
+> ✅ APROVADO p/ v2 (número-líder do callout): tipografia grande **"R$150–250"** com rótulo "custo de cada hora de fuso parado" — reforço direcional: pesquisa GRV Software 2024 (≈R$180–190 em SP/MG). Mantém o disclaimer; segue ⚠ não usar em anúncio pago sem validar.
 
 | Elemento | Texto em uso |
 |---|---|
@@ -273,3 +278,4 @@ FlowNC — contato.flownc@gmail.com
 - **2026-07-03:** revisão de conversão — 13 correções aplicadas (depoimentos falsos → convite de fundador; "Prova:"→"Na prática:"; PILAR→badges de benefício; FAQ de preço; microcopy anti-spam; kickers sem duplicação; datas com ano; menu enxuto; "Volte pra produção"; sem ®).
 - **2026-07-04 (v2.0):** documento refeito como CONTRATO sincronizado com o site: "fábrica" padronizado pelo Mestre em vários pontos; guia SmartScreen expandido para 3 passos com simulações visuais; honeypot anti-bot nos formulários; envio de lead para `/api/lead` no mobile.
 - **2026-07-04:** Bloco 10 novo — e-mail transacional de boas-vindas ao lead (implementado em `site/functions/api/lead.js`; aguarda domínio verificado no Resend para ativar).
+- **2026-07-05 (S2 do PLANO-02 site v2 — APROVADO pelo Mestre "pode seguir"):** para o site v2: H1 novo (contraste Carlton, nº 8 do banco — o H1 do v1 volta ao banco como 🟢 p/ teste A/B); microcopy ÚNICA sob todos os CTAs ("Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão"); "oficina"→"fábrica" no storytelling do §2 (pendência 1 resolvida no v2); §4 ROI reestruturado (Callout Hora-Máquina Parada no topo, M5, número-líder R$150–250). O site v1 no ar permanece com os textos antigos até a Troca da S8 — que agora PRESERVA a v1 (decisão do Mestre: mover para `site/v1/`, nunca apagar).

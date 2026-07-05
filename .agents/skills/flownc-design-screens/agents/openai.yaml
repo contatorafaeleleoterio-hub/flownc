@@ -1,0 +1,4 @@
+interface:
+  display_name: "FlowNC Design Screens"
+  short_description: "Telas FlowNC fieis ao contrato visual"
+  default_prompt: "Use $flownc-design-screens para criar ou ajustar telas do FlowNC seguindo mockup primeiro, contrato visual e design system."

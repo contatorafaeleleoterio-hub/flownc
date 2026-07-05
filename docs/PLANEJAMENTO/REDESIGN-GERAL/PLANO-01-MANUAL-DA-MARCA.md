@@ -2,7 +2,7 @@
 
 > **Alvo Principal:** `docs/_canonico/03-DESIGN-SYSTEM.html` e `docs/_canonico/04-DESIGN-SYSTEM.md`
 > **Origens Integradas:** `docs/marketing/02-DS-PAGINA.html` (absorvido e fundido)
-> **Status:** Pronto para Execução por Sessões Atômicas
+> **Status:** CONCLUÍDO (100% Executado e Validado — v4.0.0)
 > **Revisão v1.1 (2026-07-04):** decisão 🔶 da sessão 8 RESOLVIDA — **mantém IBM Plex Sans/Mono e a paleta atual do DS** (azul `#2E6BE6` · laranja `#E85D04`); a proposta Inter + paleta HSL de 6 cores foi **descartada**. Âncoras de linha reconferidas por grep contra o HTML real (2174 linhas): ícones `:1834`/`:1883`, v2.4.0 `:1912`, ITEM-13 `:2020`, ITEM-05 `:2037`, aliases `--sp` `:17–20`, botões de abas `:1077–1080`, placeholder Vendas `:2071–2100`. Este plano **preserva todos os valores de tokens** — só reorganiza estrutura e navegação.
 
 ---

@@ -1,8 +1,9 @@
-# DESIGN SYSTEM — FlowNC
+# MANUAL DA MARCA & DESIGN SYSTEM — FlowNC
 
-**Versão: 2.16.1** · Criado: 2026-06-19 · Atualizado: 2026-07-03
-> **2.16.1 (2026-07-03):** **Correção definitiva do desalinhamento do gutter (Editor 2D).** Causa raiz: o agendador interno de medição do CodeMirror não dispara no nosso bundle — o gutter ficava com alturas **estimadas** (14px) enquanto as linhas reais renderizam 26px (line-height 2em), desalinhando a numeração progressivamente. Correção no contrato `01`: `medirEditor2D()` chama `view.measure()` em **dois ciclos** consecutivos (1º corrige alturas, 2º aplica a compensação do padding do conteúdo), executada ao renderizar o editor e após a transição de abertura (360ms). Verificado no navegador: desvio 0px da primeira à última linha.
+**Versão: 4.0.0** · Criado: 2026-06-19 · Atualizado: 2026-07-04
+> **4.0.0 (2026-07-04):** **Reestruturação Geral e Manual da Marca.** Transição da visualização por abas no topo para um layout integrado com Menu Lateral Fixo (`.sidebar-nav`) e rolagem contínua com links âncora e destaque via IntersectionObserver. Consolidado o Manual da Identidade Visual como a primeira seção de apresentação (`[00] Apresentação`) e adicionado a seção de Governança & Changelog no final.
 >
+
 > **2.16.0 (2026-07-03):** **CodeCombo: reabrir sempre mostra a lista completa + favoritos.** (a) **Correção:** com o campo preenchido (ex.: `G54`), reabrir a gaveta pela seta exibia a lista filtrada pelo valor — parecia vazia e obrigava o operador a apagar o código para trocar a seleção. Agora a seta abre **sempre a lista completa**; o filtro por prefixo só atua **enquanto digita**. (b) **Favoritos:** cada `.cc-opt` ganha `.cc-favbtn` (mesma estrela SVG funcional dos snippets); favoritados recebem `.cc-opt.fav` e sobem para o bloco fixo `.cc-grp-fav` ("★ Favoritos") no topo da lista, sem duplicar no grupo de origem; cabeçalho de grupo só aparece se o grupo tiver opção visível. Persistência local (`localStorage`, por código), compartilhada por todos os CodeCombos. DS = fonte da verdade; contrato `01` sincronizado na mesma leva.
 >
 > **2.15.0 (2026-07-03):** **Favoritos de snippet + correções do Editor 2D.** (a) **Favoritos:** cada `.snip` ganha o botão `.snip-favbtn` (estrela SVG traço único `currentColor` no padrão funcional do DS, 22px, `aria-pressed`; estado `.on` = preenchida em `--accent`). Item favoritado recebe `.snip.fav` (fundo `--accent-bg`, borda `--accent-bd`) e sobe para um bloco fixo no topo da lista sob o cabeçalho `.sp-favhead` ("★ Favoritos"), separado dos demais por `.sp-favsep` — vale para todas as famílias e para os resultados de busca. Persistência local (`localStorage`, chave código+conteúdo — sobrevive ao recarregar a biblioteca da máquina). (b) **Gutter do CodeMirror:** removido o padding vertical de `.cm-gutters` que duplicava o deslocamento já aplicado pelo CodeMirror e desalinhava a numeração das linhas. (c) **Duplo clique no editor:** seleciona o código CNC inteiro (ex.: `X-10.5`), substituindo a seleção por "palavra" que quebrava no sinal/ponto. DS = fonte da verdade; contrato `01` sincronizado na mesma leva.
@@ -56,14 +57,26 @@
 
 ## 2. Tokens e fundações
 
-### Cor
-- Marca fixa: `--brand-blue`, `--brand-blue-lt`, `--brand-orange`, `--brand-orange-lt`, `--brand-bg-dark`.
-- Texto sobre cor: `--on-accent`, `--on-sec`, `--on-err`.
-- Semânticos por tema: sucesso, atenção, erro e info com tríades próprias.
-- `--scrim` existe por tema e agora é demonstrado dentro do modal.
+### Cor e Temas Dinâmicos
+- **Três Temas Auditáveis:**
+  - **☀️ App Claro (Contrato):** Fundo claro neutro (`#E8ECF4`), superfícies brancas, contraste alto padrão do painel offline.
+  - **🌙 App Escuro:** Fundo escuro (`#0E1421`), superfícies escuras, tema de suporte aditivo.
+  - **🎨 Site VC (Vendas & Criativos):** Fundo contrastado de marketing (`#F4F7FB`), botões principais em laranja de alta conversão, e marca secundária em azul.
+- **Marca fixa:** `--brand-blue` (`#2E6BE6`), `--brand-blue-lt` (`#5AA0FF`), `--brand-orange` (`#E85D04` / `--accent`), `--brand-orange-lt` (`#FF7A1E`).
+- **Texto sobre cor:** `--on-accent` (`#21130A`), `--on-sec` (`#FFFFFF`), `--on-err` (`#FFFFFF`).
+- **Acessibilidade e Contraste WCAG:** Todo swatch no painel interativo calcula e exibe dinamicamente sua razão de contraste contra o fundo correspondente, validando em tempo real o nível WCAG:
+  - **Nível AA:** Razão de contraste mínima de `4.5:1` (ideal para componentes e textos secundários).
+  - **Nível AAA:** Razão de contraste superior a `7.0:1` (ideal para legibilidade perfeita).
+
+### Tipografia
+- **Fontes Locais (offline-first):**
+  - **IBM Plex Sans:** Utilizada para textos de interface, rótulos, botões e descrições gerais. Pesos: 400, 600, 700.
+  - **IBM Plex Mono:** Utilizada para coordenadas, linhas de código CNC, números e gutters de linha. Pesos: 500, 600, 700.
+  - *Carregamento:* Pseudo-regra `@font-face` com `font-display: swap` apontando para o diretório de assets (`flownc/assets/fonts/`).
 
 ### Espaçamento
-- Escala oficial: `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64`.
+- **Escala oficial:** `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64`.
+- **🔶 Aliases de Espaçamento Legados:** Os aliases `--sp-2` (4px), `--sp-6` (8px), `--sp-10` (12px), `--sp-14` (16px) e `--sp-20` (24px) foram marcados para auditoria futura e eventual remoção a fim de unificar a folha CSS.
 
 ### Raio
 - `2 · 4 · 8 · 14 · pill`.
@@ -75,6 +88,7 @@
 
 ### Movimento
 - `--t-fast .12s` · `--t .18s` · `--t-slow .3s`.
+- Respeita o estado `@media (prefers-reduced-motion: reduce)` desabilitando animações e transições.
 
 ### Alturas
 - CTA `56px`.
@@ -110,64 +124,78 @@
 
 ### 4.2 Feedback e estados de tela
 - **Toast** em quatro variantes: sucesso, atenção, erro e info.
-- **Banner inline** para avisos persistentes com CTA(s).
-- **Modal/dialog shell** com cabeçalho, corpo, rodapé e scrim no contexto real.
-- **Estado vazio** com ícone, título, apoio e CTA.
-- **Drop zone** com repouso, arrasto e soltando.
-- **Tooltip** curto e multilinha.
-- **Aviso (`.aviso`)** — etiqueta de atenção da alteração (ITEM-13), distinta do chip. Variantes `.warn` (âmbar: não encontrada, órfã) e `.err` (vermelho: conflito, bloqueia). Sem ação inline.
-- **Estados da alteração — 5 situações (ITEM-13):** `pendente` (chip na cor do tipo, publica), `aplicada` (chip verde com ✓, sem ação), `nao_encontrada` (aviso âmbar, publica 0 ocorrência), `conflito` (aviso vermelho, bloqueia), `orfa` (aviso âmbar, bloqueia). Fonte única de render dos itens 1/3/5/12. Interação: chip pendente tem ✎ (corrigir) e ✕ (remover) on-hover + gaveta de detalhe no corpo (`stopPropagation`); avisos não têm ação. Animação: pendente→aplicada faz leve `scale` do ✓ (`--t-fast`), suprimida sob `prefers-reduced-motion`.
+### 4.1 Listas, Cartões e Tabela Explorer
+- **Tabela Explorer** — Grid estruturado de **5 colunas** (`28px · minmax(0,1fr) · 116px · 76px · 176px`) mapeando (caixa de seleção · nome do programa com chips inline · data modificado · tamanho do arquivo · coluna de ação). A coluna de ação comporta exclusivamente os botões rotulados *Editar/Excluir*.
+- **Responsividade:** Em telas com largura $\le$ 1280px, oculta-se a coluna de Tamanho; $\le$ 1080px, oculta-se também a data de Modificação, mantendo a coluna de ação dimensionada por conteúdo.
+- **Cartões:**
+  - **Cartão genérico** com quatro estados de conformidade: normal, editando, atenção/órfão e perigo.
+  - **Cartão de resumo/registro** com índice, conteúdo somente leitura, escopo e ações rápidas.
 
-### 4.3 Editor e utilitários
-- **Faixa lateral de arquivos** com hover, ativo, foco e dirty.
-- **Editor monoespaçado** com gutter.
-- **Realce de ocorrência** em dois níveis: ocorrência comum e atual.
-- **Separador** de 1px como utilitário explícito.
-- **Estados nomeados do Editor de Lote** (contrato do refinado): `await-import` (fila vazia → corpo a `opacity:.5; pointer-events:none` + dica âmbar `.ds-editor-hint`); `.ds-blocker-banner` (colisão de Renomear — sinaliza sem descartar a linha).
-- **Ações e ergonomia do Editor 2D:** **botão de ação compacto** `.btn-act` (Confirmar/Incluir/Substituir — primário ~34px, na barra-guia); **botão Salvar** `.ed-save` (estado `.dirty` = aceso/laranja quando há edição não salva); **botão Reverter** `revertBtn` (secundário `.btn.ghost`, disabled quando limpo) acoplado com popover flutuante `.revert-popover` para descarte em memória (desfazível via Ctrl+Z); **item de snippet** estado `.copied` (clique = copiar, aplica só após escolher local + confirmar); campo *salvar código* `.sp-add` (Meus snippets); **linha de programa** `.exprow.open` (aberto) + `.edit-dot` (não-salvo) p/ a lista como navegador; **indicador de menu deslizante** `#navInd`. **Regra:** laranja só em ação; seleção/ativo = azul/slate; estado por forma+texto.
+### 4.2 Ícones & Acessibilidade Visual
+- **Biblioteca Unificada:** Pictogramas funcionais monocromáticos SVG (caixa 24×24px, traço único com `currentColor`), descartando glifos textuais legados de duas letras (`LT`, `ED`, etc.) no shell.
+- **Acessibilidade de Foco:** Todo elemento interativo do aplicativo desktop possui outline visível e contrastante (`--ring`).
+- **Comunicação Multissensorial:** Mensagens e badges de status de sucesso, erro ou atenção sempre combinam tom cromático com ícones específicos e rótulos contextuais, nunca dependendo exclusivamente de cor.
 
-### 4.5 Tokens de layout do painel
-- `--h-top: 54px`, `--h-bottom: 72px`, `--maxw: 1240px`, `--gutter: max(20px, calc((100% - 1240px)/2))`.
-- Sidebar: `--sidebar-w: 232px` / `--sidebar-w-collapsed: 60px`; painel direito `--sidepanel-w: clamp(560px, 50vw, 980px)` (máx 94vw).
-- Escala de espaçamento **autoritativa** = 4·8·12·16·24·32·40·48·64. `sp-2/6/10/14/20` são **apelidos remapeados** ao vizinho válido, não novos passos.
-- Breakpoints do contrato: **1500 · 1280 · 1080**. Colapso do menu: `width .3s cubic-bezier(.4,0,.2,1)`.
-- Chip **Substituir** usa texto `--accent-ac (#A8430A)` sobre `--accent-bg` (contraste). Botão **Executar** = CTA terminal 56px com contorno interno de ação. **Tema claro = tema do contrato**; escuro é camada aditiva.
+### 4.3 Chips de Lote & Badges de Status (5 Estados)
+- **Chips de Alteração:** Representam alterações planejadas ou executadas. Altura fixa de 24px, contendo ícone e resumo (truncado em $\le$ 20 caracteres).
+- **Os 5 Estados da Alteração:**
+  - **Pendente:** Cor correspondente ao tipo de ação (substituir/inserir/renomear/remover). Revela botões rápidos ✎ (corrigir dados) e ✕ (remover) sob hover/foco.
+  - **Aplicada:** Chip na cor verde com o ícone de verificação (✓). Não possui ações rápidas na linha (gravação concluída).
+  - **Não Encontrada:** Aviso em tom âmbar (`.warn`) para sinalizar zero ocorrências do bloco original de código buscado.
+  - **Conflito:** Aviso em tom vermelho (`.err`) indicando múltiplos destinos concorrentes (bloqueia a execução).
+  - **Órfã:** Aviso âmbar (`.warn`) caso o arquivo de programa correspondente seja removido da área de trabalho.
+- **Badges de Conclusão por Programa:**
+  - **Planejado:** Pílula neutra (`.planned`) mostrando a quantidade de alterações pendentes.
+  - **Executado:** Pílula verde com ✓ (`.done`) marcando gravação concluída com sucesso.
+  - **Parcial:** Pílula âmbar (`.partial`) indicando que parte das alterações gerou avisos de não-conformidade.
+  - **Avisos:** Badge circular `.warn-badge` com a contagem total de avisos daquele programa.
+- **Overflow Controlado (+N):** Se os chips excederem a largura horizontal útil, são ocultados sequencialmente e substituídos por um botão `+N`, que abre um popover vertical contendo os itens ocultados. Avisos e conflitos críticos nunca sofrem colapso.
 
-### 4.4 Ícones e acessibilidade visual
-- **Sistema mínimo de ícones** com nomes estáveis para o redesign: flowmark, lote/grid, editor, códigos/tag, histórico/clock, pasta, caret, aviso, duplicar, excluir e fechar.
-- As demos antigas do App também passam a usar siglas funcionais nomeadas em mono (`GO`, `SR`, `CL`, `PV`, `NX`, `CF`, `SV`, `FC`, etc.) no lugar de glifos soltos.
-- Os blocos adicionados nesta rodada já exibem **foco visível** consistente com anel azul.
-- Componentes de erro/atenção/info/sucesso novos sempre carregam rótulo e/ou ícone junto do tom cromático.
+### 4.4 Componentes do Editor 2D
+- **Editor Deslizante (`.editwrap`):** Painel interativo de edição de código CNC que desliza lateralmente a partir da direita ao ativar a classe `.editing`.
+- **Barra-Guia (`.guidebar`):** Rodapé fixo com instruções de fluxo curtas (verbo no imperativo) e atalhos rápidos de navegação.
+- **Tira de Ícones (`.toolrail`):** Barra vertical estreita acoplada para ferramentas rápidas e categorização de snippets.
+- **Destaque de Tokens & Caret (`.tok.hit` / `.ins-caret`):** Cursor inteligente que pinta o token editado com fundo laranja suave (`--accent-bd` no modo substituir) ou cursor azul pulsante vertical no modo inserir.
+- **Ficha-Letra Colapsada (`.chipdot`):** Versão minimalista de chip para layouts compactos, resumindo o status a uma única letra semântica correspondente (S, I, R, X).
 
-### 4.6 Componentes do Editor 2D (Fase 2)
-- **Editor Deslizante (`.editwrap`)** — painel que entra deslizando por `transform: none` e `opacity: 1` quando `.editing` está ativa no contêiner pai.
-- **Barra-guia (`.guidebar`)** — rodapé fixo sob o editor que fornece instruções contextuais curtas com verbo no início e atalhos na direita (ícone, mensagem e botão de histórico expansível).
-- **Tira de Ícones (`.toolrail`)** — barra lateral estreita para ferramentas rápidas do editor (busca e famílias de snippets). Ativo recebe `--brand-blue` estrutural.
-- **Painel de Snippets (`.snippanel` / `.snip`)** — gaveta lateral interna do editor contendo busca global e cartões de snippets (G, M, Ciclos, Cabeçalhos e Sub-rotinas).
-- **Token Highlight (`.tok.hit`) e Caret (`.ins-caret`)** — marcações do cursor inteligente: fundo laranja suave com borda `--accent-bd` no token ativo (modo substituir) e cursor vertical piscante azul no espaço vazio (modo inserir).
-- **Ficha-Letra Colapsada (`.chipdot`)** — versão compacta e minimalista dos chips de edições no explorer estreitado, colapsando o rótulo para apenas uma letra semântica correspondente (S, I, R, X) com fundo e bordas de sua cor original.
-
-### 4.7 Ações de linha e trilho lateral (responsividade/padronização)
-- **Par Editar/Excluir (`.btn-rowedit` / `.btn-rowdel`)** — dupla canônica de ações por linha de programa: dois botões 32px só-ícone, borda neutra, raio `md`. Hover azul (info) em Editar, âmbar (warn) em Excluir. Usar sempre juntos, nessa ordem, ao fim da linha. No contrato correspondem a `.btn-edit`/`.btn-del`.
-- **Aba de trilho lateral (`.railtab`)** — aba do trilho fixo das gavetas com **rótulo sempre horizontal** (ícone em cima, texto embaixo) — nunca vertical. Variante `.railtab.iconly` (só-ícone, rótulo no `title`/`aria-label`) para espaço crítico. Ativa = realce azul (info). **Regra:** esconder a aba cuja ação não existe no estado atual (ex.: "Editor" quando não há programas na área de trabalho — resta só "Adicionar pasta"). No contrato corresponde a `.drawer-tab`/`.dt-lbl`.
-- **Controle segmentado responsivo (`.seg`/`.segb`)** — as 4 opções de edição em lote (Substituir/Inserir/Renomear/Remover) nunca somem: a barra (`.zone-hd`) quebra linha e o segmentado ocupa a largura cheia em telas médias; em mobile (≤640px) vira grade 2×2 com todos os itens visíveis.
-- **Primária 44px (`.cta.md`)** — variante laranja de 44px **sem** contorno interno, para a ação principal de um cartão ou modal (ex.: "Adicionar edição aos arquivos", "Confirmar e executar", "Salvar modelo"). O CTA 56px (`.cta`) fica reservado só para o **Executar** terminal que grava na pasta. No contrato correspondem a `.btn-add`/`.btn-confirm`/`.btn-cta`.
-- **Fantasma compacto (`.ghost.xs`)** — botão-fantasma de 28px para fechar/dispensar inline em espaço denso (ex.: "Fechar" do detalhe de chip expandido). No contrato corresponde a `.close-detail`.
-
-### 4.8 Edições em Lote + Seletor de Máquina (v2.4.0)
-- **Seletor de Máquina (`.machine-select`)** — dropdown da máquina ativa no topo do painel. Botão `.machine-select__btn` (40px, ícone de torno + rótulo + chevron), menu `.machine-select__menu` com `.machine-select__opt` (selecionada = azul/info com check `.ck`) e rodapé composto `.machine-select__add` ("+ Adicionar máquina", laranja de ação → modal stub). Estado aberto = classe `.open` no contêiner. **Sem lógica de troca de perfil nesta leva** — apenas visual.
-- **Abas com wrap (`.tabs-wrap`)** — substitui o segmentado rígido por botões de aba independentes `.twtab` que quebram linha (`flex-wrap:wrap`) em largura reduzida; ativo = laranja (única ação visível por vez). Usar nas 4 edições Substituir/Inserir/Renomear/Remover.
-- **Recolher menu (`.sbnav-toggle`)** — botão **só-seta circular** de 26px fixo na borda direita da sidebar, **centralizado na vertical** (`top:50%`). `.is-collapsed` rotaciona a seta 180° (recolher ↔ expandir); o rótulo vive só em `title`/`aria-label` dinâmicos. *Override do Mestre (2026-06-29): a variante composta com rótulo de texto (`.sbnav-toggle-composite`) foi descartada por ficar desproporcional no painel.*
-- **Par Editar/Excluir rotulado (`.btn-rowedit.lbl` / `.btn-rowdel.lbl`)** — variante ícone + texto do par de ações de linha; mesma semântica de cor (Editar=info, Excluir=warn no hover), largura por conteúdo. Usada nas colunas de ação da tabela Explorer do painel.
-- **Icon-button do header (`.tb-ic`)** — botão 36px só-ícone do cabeçalho (Ajuda; e o stub "Relatar bug" com ícone de inseto e tooltip "Em breve", sem ação). No contrato corresponde a `.tb-ic`.
-- **Seletor de modelos salvos (`.model-select`)** — combo 34px no **cabeçalho do compositor (`.zone-hd`), à direita das abas** (par "Modelos salvos…" + "Salvar modelo"), ocupando o espaço livre ao lado de Substituir/Inserir/Renomear/Remover. *Override do Mestre 2026-06-29: movido do corpo do compositor para o cabeçalho.* No contrato corresponde a `.model-select`.
-- **Gerenciar paleta (`.snippanel.managing`)** — modo visual ativado pela engrenagem do rodapé da `.toolrail`; cada `.snip` exibe `.snip-mng` (`.smbtn.edit`/`.smbtn.del`, stubs) e o cabeçalho ganha `.snip-addbtn` ("+ Adicionar snippet" → modal stub "Novo snippet"). **CRUD real fora de escopo.**
-- **Grid Explorer ajustado (`.exphead`/`.exprow`)** — colunas reapertadas para `28px · minmax(0,1fr) · 116px · 76px · 176px`; ação dimensionada ao conteúdo (acomoda os botões rotulados de C4) e sem área vazia à direita. Responsivo: ≤1280px esconde Tamanho, ≤1080px esconde Modificado, ambos preservando a coluna de ação por conteúdo.
-- **Trilho de gavetas no contrato (`.drawer-rail`/`.drawer-tab`)** — espelham `.railtabs`/`.railtab` do DS: rótulo sempre horizontal (ícone em cima, texto embaixo), variante só-ícone para o rail direito (Item 4 oculta os textos). Ativo = realce azul (info).
+### 4.5 Ergonomia de Ações e Trilho Lateral
+- **Abas do Trilho Lateral (`.railtab`):** Rótulo sempre horizontal (ícone acima, texto abaixo) no trilho de gavetas.
+- **Abas com Quebra (`.tabs-wrap`):** Botões de abas independentes que fluem em múltiplas linhas em larguras de tela menores, mantendo ativa apenas a opção em foco.
+- **Recolher Menu (`.sbnav-toggle`):** Botão circular de 26px posicionado na borda direita da barra lateral (`top: 50%`) para minimizar/expandir o menu.
+- **Seletor de Modelos Salvos (`.model-select`):** Combobox horizontal de 34px reposicionado no cabeçalho do compositor (`.zone-hd`) à direita das abas.
+- **Gerenciar Paleta (`.snippanel.managing`):** Painel de customização que exibe botões rápidos de editar/excluir stubs ao lado de cada snippet.
+- **Trilho de Gavetas do Contrato (`.drawer-rail` / `.drawer-tab`):** Rótulos sempre horizontais alinhados com o design lateral do app. Ativo = realce azul (info). Esconde gavetas cujas ações não existem no estado atual.
 
 ---
 
-## 5. Regras de uso
+## 5. Linguagem Comercial e Criativos
+
+### 5.1 Identidade Visual Comercial (Site de Vendas Claro - VC)
+- **Proposta Visual:** Tom expressivo com tipografia display generosa, respiro amplo, leve translucidez e profundidade de sombras.
+- **Paleta Comercial:**
+  - **Primária Azul:** `#2E6BE6` (marca corporativa)
+  - **Conversão (CTA):** Laranja intenso `#E85D04`
+  - **Fundo Claro (VC):** Claro neutro de alto contraste `#F4F7FB`
+  - **Superfície e Bordas:** Superfície branca `#FFFFFF` com bordas leves `#DCE4F0`
+- **Tratamento de Imagem:** Filtro característico de saturação e contraste (`saturate(.78) contrast(1.06) brightness(.92)`) com gradientes escuros sobrepostos para legibilidade perfeita de textos promocionais.
+
+### 5.2 Mockups de Campanha
+- **Post LinkedIn (1200x628px):** Peça com proporção 1:3 para comunicação corporativa de novidades (ex: lançamento da v4.0). Tipografia display pesada e contraste do logo em fundo escuro de marca com botão CTA laranja.
+- **Banner de E-mail (600x200px):** Peça com proporção 3:1 para topo de e-mails de produto. Apresenta o logotipo FlowNC, título de anúncio rápido, tag do recurso e um botão de ação rápida azul.
+
+---
+
+## 6. O que NÃO usar (Antipadrões)
+- **Roxo ou múltiplas cores de ação:** O aplicativo desktop utiliza exclusivamente laranja (`--brand-orange`) para ações principais; azul sinaliza status ativo ou informação neutra.
+- **Gradientes aleatórios e glow (dentro do app):** Manter o acabamento sóbrio e limpo para manter o foco operacional e evitar aspecto artificial de "IA genérica".
+- **Sombras pesadas ou neon:** A elevação segue estritamente a escala estabelecida (`--shadow` e `--shadow-2`), sem brilhos coloridos.
+- **Emojis e glifos decorativos:** Substituídos integralmente por ícones SVG funcionais e rótulos semânticos precisos.
+- **Raios de canto inconsistentes:** Devem seguir rigorosamente a escala de raios (`2px · 4px · 8px · 14px · pill`).
+- **Brilho 3D e efeitos de marketing dentro do app:** Estilos promocionais (translucidez exagerada, gradientes em arco-íris, mockups 3D) são de uso exclusivo do site comercial e criativos de marketing.
+
+---
+
+## 7. Regras de uso
 - Se o componente for estrutural e provavelmente sobreviver ao redesign, ele merece catálogo.
 - Se o componente depender de uma interação específica que ainda pode mudar, ele não entra como contrato ainda.
 - Novas demos devem nascer com estados visíveis e nomes claros.
@@ -175,7 +203,14 @@
 
 ---
 
-## 6. Fora do escopo por enquanto
+## 8. Fora do escopo por enquanto
 - Componentes muito presos ao fluxo atual do compositor.
 - Padrões visuais ainda não consolidados na proposta nova.
 - Detalhes operacionais de comportamento que não alterem o contrato visual.
+
+---
+
+## 9. Histórico de Versões (Changelog)
+- **v4.0.0 (2026-07-04):** Reestruturação do Design System para layout de Menu Lateral Fixo e Manual da Marca institucional.
+- **v3.0.0 (2026-06):** Implementação dos 5 estados de alteração em lote (ITEM-13) e Badges de Conclusão por programa (ITEM-05).
+- **v2.4.0 (2026-05):** Lançamento das Edições em Lote com Seletor de Máquina (`.machine-select`), Abas dinâmicas, recolhimento do menu lateral e controle de snippets.

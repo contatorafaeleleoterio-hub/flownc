@@ -1,0 +1,419 @@
+/* ============================================================
+   FlowNC — Página de Vendas v2 · style.css
+   Tokens: docs/marketing/02-DS-PAGINA.md §1 (fonte da verdade)
+   Tipografia: IBM Plex Sans/Mono self-hosted (zero CDN)
+   ============================================================ */
+
+/* ── Fontes locais (@font-face, font-display: swap) ── */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/IBMPlexSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/IBMPlexSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/IBMPlexSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/IBMPlexMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/IBMPlexMono-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/IBMPlexMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Tokens canônicos — cópia literal do 02-DS-PAGINA.md §1 ── */
+:root {
+  /* ── Cores da Marca (Brand) ── */
+  --brand-blue: #2E6BE6;
+  --brand-blue-hover: #1D58CD;
+  --brand-dark: #0A0E1A;
+  --brand-surface: #141C26;
+
+  /* ── Ação / Conversão (Exclusivo para CTAs) ── */
+  --cta-orange: #E85D04;
+  --cta-orange-hover: #FF7A2F;
+  --cta-orange-active: #D05103;
+
+  /* ── Seções Claras (Light Sections — Leitura Longa) ── */
+  --bg-light: #F8FAFC;
+  --surface-light: #FFFFFF;
+  --border-light: #E2E8F0;
+  --tx-1-light: #0F172A;
+  --tx-2-light: #334155;
+  --tx-3-light: #64748B;
+
+  /* ── Seções Escuras (Dark Sections — Hero, Fechamento, Cards Code) ── */
+  --bg-dark: #0A0E1A;
+  --surface-dark: #141C26;
+  --surface-dark-2: #1E2A38;
+  --border-dark: #2A384A;
+  --tx-1-dark: #F8FAFC;
+  --tx-2-dark: #94A3B8;
+  --tx-3-dark: #64748B;
+
+  /* ── Cores Semânticas / Estados ── */
+  --ok: #10B981;
+  --ok-bg: rgba(16, 185, 129, 0.1);
+  --warn: #F59E0B;
+  --warn-bg: rgba(245, 158, 11, 0.1);
+  --err: #EF4444;
+  --err-bg: rgba(239, 68, 68, 0.1);
+  --info: #3B82F6;
+
+  /* ── Tipografia (Escala Modular) ── */
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', 'Consolas', 'Fira Code', monospace;
+
+  --f-h1: clamp(32px, 5vw, 52px);
+  --f-h2: clamp(26px, 3.5vw, 38px);
+  --f-h3: clamp(20px, 2.5vw, 26px);
+  --f-body: 16px;
+  --f-body-lg: 18px;
+  --f-sm: 14px;
+  --f-xs: 12px;
+
+  /* ── Espaçamento (Escala 4px/8px) ── */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-80: 80px;
+  --sp-120: 120px;
+
+  /* ── Bordas e Sombras ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 12px 32px rgba(10,14,26,0.15);
+  --shadow-dark: 0 12px 32px rgba(0,0,0,0.4);
+
+  /* ── Tema Claro VC — Versão Clara do site ── */
+  --vc-bg: #F4F7FB;
+  --vc-hero-a: #E9EFFA;
+  --vc-hero-b: #F8FAFC;
+  --vc-surface: #FFFFFF;
+  --vc-surface-2: #EDF1F8;
+  --vc-border: #DCE4F0;
+  --vc-border-strong: #B9C6DA;
+  --vc-grid-line: rgba(46,107,230,.07);
+
+  /* ── Tratamento de fotografia industrial ── */
+  --img-overlay: linear-gradient(180deg, rgba(10,14,26,.35) 0%, rgba(10,14,26,.82) 100%);
+  --img-overlay-lateral: linear-gradient(90deg, rgba(10,14,26,.88) 0%, rgba(10,14,26,.25) 65%, rgba(10,14,26,.05) 100%);
+  --img-filter: saturate(.78) contrast(1.06) brightness(.92);
+
+  /* ── Transições e Layout ── */
+  --t: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --max-w: 1200px;
+  --header-h: 72px;
+}
+
+/* ── Reset e base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--f-body);
+  line-height: 1.6;
+  color: var(--tx-1-light);
+  background: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--f-h1); line-height: 1.15; font-weight: 700; }
+h2 { font-size: var(--f-h2); line-height: 1.2; font-weight: 700; }
+h3 { font-size: var(--f-h3); line-height: 1.3; font-weight: 600; }
+
+a { color: var(--brand-blue); }
+
+code, .mono { font-family: var(--mono); }
+
+/* ── Acessibilidade: skip-link (M1) ── */
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: var(--sp-16);
+  z-index: 1000;
+  padding: var(--sp-12) var(--sp-24);
+  background: var(--brand-blue);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: top var(--t);
+}
+.skip-link:focus { top: var(--sp-16); }
+
+/* ── Foco visível por teclado ── */
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* ── Container central ── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── Alternância de seções (02-DS-PAGINA.md §3) ── */
+section { padding: var(--sp-80) 0; }
+@media (min-width: 1024px) { section { padding: var(--sp-120) 0; } }
+@media (max-width: 768px) { section { padding: var(--sp-48) 0; } }
+
+.sec-dark {
+  background: var(--bg-dark);
+  color: var(--tx-1-dark);
+}
+.sec-dark-surface {
+  background: var(--surface-dark);
+  color: var(--tx-1-dark);
+}
+.sec-light { background: var(--bg-light); }
+.sec-white { background: var(--surface-light); }
+
+/* ── Botões canônicos ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  font-family: var(--sans);
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--t), transform var(--t), border-color var(--t);
+}
+.btn.cta {
+  height: 56px;
+  padding: 0 var(--sp-32);
+  font-size: var(--f-body-lg);
+  color: var(--tx-1-dark);
+  background: var(--cta-orange);
+  box-shadow: var(--shadow-md);
+}
+.btn.cta:hover { background: var(--cta-orange-hover); transform: translateY(-2px); }
+.btn.cta:active { background: var(--cta-orange-active); transform: translateY(0); }
+.btn.ghost {
+  height: 48px;
+  padding: 0 var(--sp-24);
+  font-size: var(--f-body);
+  font-weight: 600;
+  color: var(--tx-1-dark);
+  background: transparent;
+  border: 1px solid var(--border-dark);
+}
+.btn.ghost:hover { background: rgba(255,255,255,0.05); }
+.sec-light .btn.ghost, .sec-white .btn.ghost {
+  color: var(--tx-1-light);
+  border-color: var(--border-light);
+}
+.sec-light .btn.ghost:hover, .sec-white .btn.ghost:hover { background: rgba(10,14,26,0.04); }
+
+/* ── Microcopy de transparência sob CTAs (M4) ── */
+.cta-microcopy {
+  margin-top: var(--sp-12);
+  font-size: var(--f-sm);
+  color: var(--tx-2-dark);
+}
+.sec-light .cta-microcopy, .sec-white .cta-microcopy { color: var(--tx-3-light); }
+
+/* ── Badge vetorial nacional (M2 / PROVA-03 — SVG no lugar de emoji) ── */
+.badge-national {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-4) var(--sp-12);
+  font-size: var(--f-sm);
+  font-weight: 600;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-pill);
+  color: var(--tx-1-dark);
+  background: var(--surface-dark-2);
+}
+.badge-national svg { width: 16px; height: 16px; color: var(--brand-blue); }
+
+/* ── Cartões ── */
+.card {
+  background: var(--surface-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-24);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t), border-color var(--t);
+}
+.card:hover { transform: translateY(-3px); border-color: var(--brand-blue); }
+.sec-dark .card, .sec-dark-surface .card {
+  background: var(--surface-dark);
+  border-color: var(--border-dark);
+}
+
+/* ── Fotografia industrial (tratamento canônico §7) ── */
+.img-industrial { filter: var(--img-filter); }
+
+/* ── Header (S3 — navegação enxuta, glass discreto) ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dark);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-24);
+  height: var(--header-h);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+  text-decoration: none;
+}
+.brand img { width: 206px; height: 32px; }
+.badge-beta {
+  font-family: var(--mono);
+  font-size: var(--f-xs);
+  font-weight: 600;
+  color: var(--brand-blue);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-pill);
+  padding: 2px var(--sp-8);
+  background: var(--surface-dark-2);
+  white-space: nowrap;
+}
+.header-nav {
+  display: flex;
+  gap: var(--sp-24);
+  margin-left: auto;
+}
+.header-nav a {
+  color: var(--tx-2-dark);
+  text-decoration: none;
+  font-size: var(--f-sm);
+  font-weight: 600;
+  padding: var(--sp-8) 0;
+  transition: color var(--t);
+}
+.header-nav a:hover { color: var(--tx-1-dark); }
+.btn-header { height: 44px; padding: 0 var(--sp-24); font-size: var(--f-sm); }
+@media (max-width: 900px) {
+  .header-nav { display: none; }
+  .btn-header { margin-left: auto; }
+}
+
+/* ── Hero (S3 — dark premium, gradiente de profundidade) ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 480px at 78% 18%, rgba(46, 107, 230, 0.16), transparent 65%),
+    radial-gradient(640px 420px at 12% 88%, rgba(232, 93, 4, 0.07), transparent 60%),
+    linear-gradient(180deg, var(--bg-dark) 0%, #0C1220 100%);
+}
+.hero::before {
+  /* grade técnica sutil, referência de G-code do contexto do contrato */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--vc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vc-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 75%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--sp-48);
+  align-items: center;
+}
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: var(--f-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin-bottom: var(--sp-16);
+}
+.hero h1 { color: var(--tx-1-dark); margin-bottom: var(--sp-24); }
+.hero h1 strong { color: var(--brand-blue); }
+.hero-sub {
+  font-size: var(--f-body-lg);
+  color: var(--tx-2-dark);
+  max-width: 56ch;
+  margin-bottom: var(--sp-32);
+}
+.hero-cta { margin-bottom: var(--sp-24); }
+.hero-media {
+  margin: 0;
+}
+.hero-media img {
+  /* moldura canônica de screenshot (02-DS-PAGINA.md §7) */
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dark);
+  background: var(--surface-dark);
+}
+
+/* ── Redução de movimento (02-DS-PAGINA.md §4) ── */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}

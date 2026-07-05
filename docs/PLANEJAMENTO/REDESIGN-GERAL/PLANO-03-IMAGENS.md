@@ -1,8 +1,8 @@
 # Plano 03 — Especificação de Brief & Geração de Imagens Profissionais
 
-> **Alvos Produzidos:** `docs/marketing/06-BRIEF-CRIACAO-IMAGENS.md` e ativos otimizados em `site/assets/img/`
+> **Alvos Produzidos:** `docs/marketing/06-BRIEF-CRIACAO-IMAGENS.md` e ativos otimizados em `site/v2/assets/img/`
 > **Contrato Base:** `docs/marketing/03-SPEC-IMAGENS.md`
-> **Status:** Pronto para Execução (Em Paralelo às Frentes P1 e P2)
+> **Status:** CONCLUÍDO (100% Executado e Validado — v4.0.0)
 > **Revisão v1.1 (2026-07-04):** alinhado à decisão do P1 — cores nos prompts e overlays trocadas da paleta HSL descartada (`#3B82F6/#F97316/#0F172A`) para a **paleta real do DS** (azul `#2E6BE6` · laranja `#E85D04` · superfície escura `#141C26`, o `--surface-dark` do `02-DS-PAGINA.html`); tipografia "Inter" → **IBM Plex Sans**. Categoria A corrigida contra o `03-SPEC-IMAGENS.md` real (grep): SOL-02 = relatório de auditoria (Pilar 2), SOL-03 = Editor 2D (Pilar 3), **SOL-04 = seletor de máquina/biblioteca (Pilar 4, faltava no plano)**; ROI-01 é gráfico HTML/CSS inline (não é imagem). Referência fantasma "DS §06" removida. Destino padronizado: `site/v2/assets/img/` (sandbox do P2).
 
 ---
