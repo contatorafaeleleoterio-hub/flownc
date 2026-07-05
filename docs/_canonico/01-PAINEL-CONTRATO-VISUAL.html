@@ -497,6 +497,13 @@ button{font-family:inherit;}
 .chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
 .chip.applied{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);cursor:default;animation:chip-applied-pop var(--t) var(--ease) forwards;}
 .chip.applied .ci{animation:check-scale 250ms cubic-bezier(.175, .885, .32, 1.275) forwards;transform-origin:center;}
+.chip.chip-editing, .aviso.chip-editing {
+  opacity: 0.65;
+  border: 1px dashed var(--accent) !important;
+  background: var(--accent-bg) !important;
+  box-shadow: 0 0 4px rgba(232, 93, 4, 0.15);
+  pointer-events: none;
+}
 @keyframes chip-applied-pop {
   0% { transform: scale(0.97); }
   100% { transform: scale(1); }
@@ -2772,12 +2779,12 @@ function ajustaOverflow() {
     const moreWidth = 38;
     
     totalWidth = widths.reduce((sum, w) => sum + w + gap, 0) - gap;
-    if (totalWidth <= cellWidth) return;
+    if (totalWidth <= cellWidth + 2) return;
     
     const candidates = chips.map((c, idx) => ({
       el: c,
       width: widths[idx],
-      isAviso: c.classList.contains('aviso'),
+      isAviso: c.classList.contains('aviso') || c.classList.contains('chip-editing'),
       visible: true
     }));
     
@@ -2794,7 +2801,7 @@ function ajustaOverflow() {
       if (hasHidden) currentTotal += moreWidth + gap;
       currentTotal -= gap;
       
-      if (currentTotal <= cellWidth) break;
+      if (currentTotal <= cellWidth + 2) break;
       
       if (!candidates[i].isAviso) {
         candidates[i].visible = false;

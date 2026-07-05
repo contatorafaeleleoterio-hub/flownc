@@ -2,14 +2,15 @@
 
 status: em_andamento
 frente: plano-ux-explorer-granular
-onde_parou: Concluída etapa B3 (Reposicionar Editar e Excluir na linha)
-proxima_etapa: B4 (Ajustar overflow dos indicadores e o estado chip-editing)
+onde_parou: Concluída etapa B4 (Ajustar overflow dos indicadores e o estado chip-editing)
+proxima_etapa: C1 (Reescrever selecao e navegacao do explorer)
 
 ## Feito nesta sessao
-- Validada a etapa B3 (Reposicionar Editar e Excluir na linha) do roteiro granular.
-- Verificado que os botões Editar (`.btn-rowedit`) e Excluir (`.btn-rowdel`) estão posicionados de forma robusta e alinhada à direita na Coluna 4 (`.act` — `80px` fixo) no grid do visual contract [01-PAINEL-CONTRATO-VISUAL.html](file:///C:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html) e alinhados com o design system [03-DESIGN-SYSTEM.html](file:///C:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/03-DESIGN-SYSTEM.html).
-- O grid estruturado mantém as ações fixadas em `80px` sem sobrepor ou esmagar o nome ou os chips quando a viewport do explorer diminui.
-- Executada a suíte completa de testes com sucesso (258 testes pytest e 17 fluxos de interface QA verdes).
+- Concluída a etapa B4 (Ajustar overflow dos indicadores e o estado chip-editing) do roteiro granular.
+- Adicionado o estilo CSS para as classes `.chip.chip-editing` e `.aviso.chip-editing` no contrato visual [01-PAINEL-CONTRATO-VISUAL.html](file:///C:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html), configurando opacidade de 0.65, borda tracejada em laranja (`--accent`), fundo em `--accent-bg` e desabilitando eventos do mouse.
+- Ajustada a função `ajustaOverflow()` para adicionar uma margem de tolerância de subpixel de 2px nas comparações de largura de contêiner e total, evitando que indicadores `+N` apareçam sem real necessidade.
+- Modificado o mapeamento de candidatos em `ajustaOverflow()` para proteger chips em edição (`.chip-editing`) contra colapso no overflow, tratando-os com prioridade permanente equivalente à dos avisos críticos.
+- Executada a suíte de testes unitários e testes automatizados de QA de interface (tudo 100% verde, 258 testes pytest e 17 fluxos de interface).
 
 ## Proximo passo
-- Executar a etapa B4 (Ajustar overflow dos indicadores e o estado chip-editing) do roteiro granular.
+- Executar a etapa C1 (Reescrever selecao e navegacao do explorer) do roteiro granular.
