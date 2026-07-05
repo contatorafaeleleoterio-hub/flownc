@@ -193,6 +193,21 @@
 - **Gerenciar Paleta (`.snippanel.managing`):** Painel de customização que exibe botões rápidos de editar/excluir stubs ao lado de cada snippet.
 - **Trilho de Gavetas do Contrato (`.drawer-rail` / `.drawer-tab`):** Rótulos sempre horizontais alinhados com o design lateral do app. Ativo = realce azul (info). Esconde gavetas cujas ações não existem no estado atual.
 
+### 4.6 Componentes Adicionais do Ciclo UX Explorer
+- **Barra de Ações do Explorer (`.explorer-actions-bar`):**
+  - *Finalidade:* Agrupar os comandos em lote aplicados à seleção múltipla de arquivos do explorer.
+  - *Anatomia:* Barra horizontal localizada acima da tabela, integrada ao topo da mesma, contendo botões como Acesso rápido (com chevron), Copiar, Renomear, Duplicar e Apagar (este último com estilo destrutivo leve `.btn.ghost.danger`).
+- **Badge de Sincronização de Pasta ao Vivo (`.folder-sync-status`):**
+  - *Finalidade:* Indicar em tempo real a sincronia do diretório de trabalho com o sistema de arquivos local.
+  - *Anatomia:* Rótulo em formato de pílula (`.folder-sync-status`) com uma bolinha de status (`.dot`) e o horário da última verificação.
+  - *Comportamento/Estados:* A bolinha pisca suavemente (classe `.pulse`) ao detectar modificações externas ou durante varreduras SMB.
+- **Marquee Selection Box (`.marquee-box`):**
+  - *Finalidade:* Prover o retângulo de seleção visual por arrasto de mouse sobre a lista de arquivos.
+  - *Anatomia:* Caixa com borda tracejada de cor laranja `--accent` e preenchimento de baixa opacidade em laranja (`rgba(232, 93, 4, 0.08)`).
+- **Modal de Reporte de Bugs (`.modal` / `#modal-bug-report`):**
+  - *Finalidade:* Diálogo interativo offline-first que permite o reporte de bugs contendo contexto de diagnóstico automático (versão, máquina ativa, tela ativa) sem interromper a usabilidade offline.
+  - *Anatomia:* Moldura `.modal` contendo uma área de texto de descrição `.field` e uma seção preenchida automaticamente de metadados do sistema `.ds-bug-context`.
+
 ---
 
 ## 5. Linguagem Comercial e Criativos

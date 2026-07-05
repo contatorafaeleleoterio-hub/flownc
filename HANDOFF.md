@@ -2,15 +2,16 @@
 
 status: em_andamento
 frente: plano-ux-explorer-granular
-onde_parou: Concluída etapa A1a (Fechar anatomia da linha do explorer no DS)
-proxima_etapa: A1b (Catalogar os novos componentes do plano)
+onde_parou: Concluída etapa A1b (Catalogar os novos componentes do plano)
+proxima_etapa: A2 (Fechar densidade e viewport)
 
 ## Feito nesta sessao
-- Concluída a etapa A1a de definição da anatomia da linha do explorer no DS.
-- Fixada a ordem horizontal e posições do checkbox, nome, tipo, avisos, indicadores, chips, editar, excluir, modificado e tamanho.
-- Definida a estrutura de Grid (6 colunas) da tabela explorer no CSS e exemplos do Design System HTML.
-- Especificadas as regras de responsividade (ocultação de colunas sz e dt) nos breakpoints.
-- Detalhado e implementado no Design System o papel e estilo visual do estado `.chip-editing`.
+- Concluída a etapa A1b de catalogação dos novos componentes no Design System.
+- Catalogados os estilos CSS, exemplos HTML e descrições no manual para:
+  - Barra de ações do explorer (`.explorer-actions-bar`).
+  - Badge de sincronização de pasta ao vivo (`.folder-sync-status`) com animação de pulso para atualizações externas.
+  - Retângulo de seleção marquee (`.marquee-box`).
+  - Modal de bug report (`#modal-bug-report` / `.modal`) com painel de contexto de diagnóstico do sistema (`.ds-bug-context`) e textarea de descrição.
 
 ## Proximo passo
-- Executar a etapa A1b (Catalogar os novos componentes do plano) do roteiro granular.
+- Executar a etapa A2 (Fechar densidade e viewport) do roteiro granular.
