@@ -2009,8 +2009,120 @@ function _applyState(s){try{window.FlowNC.render(JSON.parse(s));}catch(_e){}}
 // Atrasa a chamada de fn ate ms passarem sem nova invocacao (evita reconstruir
 // a lista inteira do DOM a cada tecla digitada — ver renderFiles/renderImporter).
 function debounce(fn,ms){let t=null;return function(...args){clearTimeout(t);t=setTimeout(()=>fn.apply(this,args),ms);};}
-const renderFilesDebounced=debounce(()=>renderFiles(),200);
-const renderImporterDebounced=debounce(()=>renderImporter(),200);
+
+let searchState = {
+  files: { query: '', index: -1, matches: [] },
+  importer: { query: '', index: -1, matches: [] }
+};
+
+function jumpToFileMatch(query, listType, step = 1) {
+  const q = (query || '').toLowerCase().trim();
+  const st = searchState[listType];
+  if (!q) {
+    st.query = '';
+    st.index = -1;
+    st.matches = [];
+    return;
+  }
+  
+  let matches = [];
+  if (listType === 'files') {
+    files.forEach((f, idx) => {
+      if (f.name.toLowerCase().includes(q)) matches.push(idx);
+    });
+  } else if (listType === 'importer') {
+    const _src = (rememberedFolder || FOLDER).programs;
+    _src.forEach((p, idx) => {
+      if (p.id.toLowerCase().includes(q)) matches.push(idx);
+    });
+  }
+  
+  if (matches.length === 0) {
+    st.query = q;
+    st.index = -1;
+    st.matches = [];
+    toast('Nenhuma ocorrência encontrada');
+    return;
+  }
+  
+  if (st.query !== q || !matches.every((val, i) => val === st.matches[i])) {
+    st.query = q;
+    st.matches = matches;
+    st.index = 0;
+  } else {
+    st.index = (st.index + step + matches.length) % matches.length;
+  }
+  
+  const matchIdx = st.matches[st.index];
+  
+  if (listType === 'files') {
+    shiftAnchorFi = matchIdx;
+    files.forEach((f, idx) => {
+      f.sel = (idx === matchIdx);
+    });
+    const b = _bridge();
+    if (b && b.selectPrograms && b.clearSelection) {
+      b.clearSelection(() => {
+        b.selectProgram(files[matchIdx].id, true, _applyState);
+      });
+    } else {
+      renderFiles();
+      updateStats();
+      if (typeof updateRenPreview === 'function') updateRenPreview();
+    }
+    lastSelectedFi = matchIdx;
+    setTimeout(() => {
+      const container = document.getElementById('file-rows');
+      if (container && container.children[matchIdx]) {
+        const exprow = container.children[matchIdx].querySelector('.exprow');
+        if (exprow) exprow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }, 0);
+  } else if (listType === 'importer') {
+    const _src = (rememberedFolder || FOLDER).programs;
+    const p = _src[matchIdx];
+    if (p && !importSel[p.id]) {
+      importSel[p.id] = true;
+      renderImporter();
+    }
+    setTimeout(() => {
+      const list = document.getElementById('imp-list');
+      if (list && list.children[matchIdx]) {
+        list.children[matchIdx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }, 0);
+  }
+}
+
+const renderFilesDebounced = debounce(() => {
+  const q = document.getElementById('file-search-input')?.value || '';
+  jumpToFileMatch(q, 'files', 1);
+}, 200);
+const renderImporterDebounced = debounce(() => {
+  const q = document.getElementById('imp-search-input')?.value || '';
+  jumpToFileMatch(q, 'importer', 1);
+}, 200);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === 'F3') {
+    if (e.target.id === 'file-search-input') {
+      e.preventDefault();
+      jumpToFileMatch(e.target.value || '', 'files', e.shiftKey ? -1 : 1);
+    } else if (e.target.id === 'imp-search-input') {
+      e.preventDefault();
+      jumpToFileMatch(e.target.value || '', 'importer', e.shiftKey ? -1 : 1);
+    } else if (e.key === 'F3') {
+      e.preventDefault();
+      if (document.getElementById('import-drawer')?.classList.contains('open')) {
+        const inp = document.getElementById('imp-search-input');
+        if (inp && inp.value) jumpToFileMatch(inp.value, 'importer', e.shiftKey ? -1 : 1);
+      } else {
+        const inp = document.getElementById('file-search-input');
+        if (inp && inp.value) jumpToFileMatch(inp.value, 'files', e.shiftKey ? -1 : 1);
+      }
+    }
+  }
+});
 
 let savedModels = [
   {name:'Offset G54→G55', tab:'sub', data:{from:'G54',to:'G55'}},
@@ -2553,7 +2665,7 @@ function _impFiltered(){
 }
 function renderImporter(){
   const inWs=new Set(files.map(f=>f.id));
-  const _src=_impFiltered();
+  const _src=(rememberedFolder||FOLDER).programs;
   const list=document.getElementById('imp-list');
   if(!_src.length){
     list.innerHTML='<div class="imp-empty">Nenhum programa encontrado para essa busca.</div>';
@@ -2683,11 +2795,7 @@ function renderFiles(){
   checkBlocker();
   const container=document.getElementById('file-rows');
   container.innerHTML='';
-  const query = (document.getElementById('file-search-input')?.value || '').toLowerCase().trim();
   files.forEach((f,fi)=>{
-    if (query && !f.name.toLowerCase().includes(query)) {
-      return;
-    }
     const entry=document.createElement('div');
     entry.className='file-entry';
     let chipsHtml='';
