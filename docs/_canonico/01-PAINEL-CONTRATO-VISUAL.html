@@ -1589,9 +1589,10 @@ button{font-family:inherit;}
                 <div class="exphead">
                   <div class="chk" id="chk-all" onclick="toggleAll()" title="Selecionar tudo" tabindex="0" role="checkbox" aria-label="Selecionar todos os programas"></div>
                   <div class="exphead-main"><span id="exp-label">Programa e edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
+                  <div class="col-tp">Tipo</div>
+                  <div class="col-act" style="text-align:right">Ações</div>
                   <div class="col-dt">Modificado</div>
                   <div class="col-sz">Tamanho</div>
-                  <div></div>
                 </div>
                 <div id="file-rows"></div>
               </div>
@@ -2699,9 +2700,10 @@ function renderFiles(){
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
         <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
+        <div class="col-tp">${f.type || 'NC'}</div>
+        <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
-        <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       </div>`;
     if(f.expanded===true){
       const detail=document.createElement('div');

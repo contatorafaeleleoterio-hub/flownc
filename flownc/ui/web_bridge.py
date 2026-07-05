@@ -29,6 +29,26 @@ _CNC_SUFFIXES = {
     ".tap", ".gcode", ".ngc", ".spf", ".h", ".pgm", ".din", ".dnc",
 }
 
+_EXTENSION_TO_TYPE = {
+    ".nc": "CNC",
+    ".cnc": "CNC",
+    ".gcode": "GCODE",
+    ".iso": "ISO",
+    ".prg": "PRG",
+    ".txt": "TXT",
+    ".min": "MIN",
+    ".mpf": "MPF",
+    ".eia": "EIA",
+    ".tap": "TAP",
+    ".ngc": "NGC",
+    ".spf": "SPF",
+    ".h": "H",
+    ".pgm": "PGM",
+    ".din": "DIN",
+    ".dnc": "DNC",
+    ".ptp": "PTP",
+}
+
 
 def _is_cnc_file(path: Path) -> bool:
     """Decide se um arquivo conta como programa CNC para a importacao.
@@ -99,7 +119,7 @@ def _fmt_size(num_bytes: int) -> str:
     """Formata tamanho em KB com virgula decimal (igual ao contrato demo)."""
     kb = num_bytes / 1024
     if kb < 0.1 and num_bytes > 0:
-        return "0,1 KB"
+      return "0,1 KB"
     return f"{kb:.1f} KB".replace(".", ",")
 
 
@@ -112,12 +132,15 @@ def _program_from_path(path: Path) -> dict[str, Any]:
     except OSError:
         mod = "—"
         size = "—"
+    suffix = path.suffix.lower()
+    file_type = _EXTENSION_TO_TYPE.get(suffix, "NC" if suffix == "" else suffix[1:].upper())
     return {
         "id": path.name,
         "name": path.name,
         "path": str(path.parent) + "\\",
         "mod": mod,
         "size": size,
+        "type": file_type,
         "chips": [],
     }
 
