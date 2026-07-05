@@ -12,6 +12,7 @@ flownc/build-onefile/
 flownc/dist/
 flownc/build/
 flownc/FlowNC-portatil.spec
+flownc/_arquivado_build_antigo_*/
 
 # Artefatos regerados pelo harness de QA (não versionar — ver docs/operacional/PROTOCOLO-DE-TESTES.md)
 screenshots/
