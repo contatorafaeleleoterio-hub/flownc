@@ -33,7 +33,7 @@ As 10 decisões mais importantes:
 6. **Prova social honesta de produto novo:** sem inventar números. Usar programa Beta ("depoimentos dos primeiros usuários"), vídeo speed-run (edição manual vs FlowNC) e a própria demo como prova. Números fictícios ("100+ usuários") só depois de existirem de verdade.
 7. **Oferta padronizada:** trial de **30 dias sem cartão** + garantia de reembolso de **30 dias** após a compra. (Prazo único em toda a página — ver Anexo D para decisão final do Mestre.)
 8. **CTA único e repetido:** um só objetivo por página ("Testar grátis" / "Abrir a demo"), repetido no hero, após a solução, após o ROI e no fechamento, com sticky no menu. CTAs diferentes competindo entre si derrubam conversão [PADRÃO CRO].
-9. **Design fiel à identidade:** azul FlowNC = marca, laranja #E85D04 = ação (botões), screenshots reais do app em dark mode como protagonistas — não mockups genéricos de laptop.
+9. **Design fiel à identidade:** azul FlowNC = marca, laranja #E85D04 = ação (botões), screenshots reais do app no tema claro (dark mode = roadmap; corrigido 2026-07-05) como protagonistas — não mockups genéricos de laptop.
 10. **Honestidade como diferencial:** recursos de roadmap (linter em tempo real, tradução de dialetos) aparecem numa seção "O que vem por aí" — isso constrói credibilidade num público desconfiado de promessa exagerada [HIPÓTESE apoiada em tom de fóruns].
 
 # 1. Mercado
@@ -102,7 +102,7 @@ Transcrições literais no Anexo A. Síntese por concorrente:
 1. **(a) PT-BR/Brasil** — único; custo zero para comunicar; defensável.
 2. **(b) Lote = ROI mensurável** — a conta na página: `30 programas × 10 min = 5h → minutos no FlowNC`. Valores de referência BR: salário programador CNC ~R$3.000–4.500/mês (~R$17–26/h) [DADO Portal Salário/Indeed]; hora-máquina R$150–250 [DADO a confirmar]; fresa/inserto R$150–600 [DADO a confirmar].
 3. **(c) Órfãos do G-Wizard** — campanha de captura dedicada (Ads/SEO), não bloco central da página.
-4. **(d) UX moderna vs arcaico** — comparação visual lado a lado (print NCPlot/editor antigo × FlowNC dark mode).
+4. **(d) UX moderna vs arcaico** — comparação visual lado a lado (print NCPlot/editor antigo × FlowNC moderno (tema claro)).
 
 **Oferta percebida superior:** âncora ("custa menos que uma fresa de topo"), bônus BR (biblioteca de snippets Fanuc em português pré-carregada; onboarding por vídeo em português), garantia 30 dias, Pix + cartão, trial sem cartão.
 
@@ -122,7 +122,7 @@ Página única longa (long-scroll), navegação ancorada, sticky CTA. Para cada 
 - **Por quê:** ~57% da atenção fica acima da dobra [DADO NN/g]; headline + mídia + CTA precisam caber nela.
 
 **Imagens:**
-- 📷 **HERO-01 (principal):** captura real da tela **Edições em Lote** do FlowNC em dark mode, janela inteira, mostrando: lista com 8–10 programas (`O0001.nc`, `PLACA-BASE.nc`...), 4–5 com chips laranja de alteração montada, um badge verde ✓ "executado", o compositor de edições à direita com a aba "Substituir" preenchida (ex.: `M08` → `M07`) e o botão laranja **Executar** aceso. Resolução 2×, PNG otimizado→WebP. Leve inclinação/perspectiva (máx. 5°) com sombra suave sobre o fundo azul-escuro da marca. *Motivo: é o recurso-promessa; o visitante precisa VER o lote.*
+- 📷 **HERO-01 (principal):** captura real da tela **Edições em Lote** do FlowNC no tema claro (padrão do app; dark mode = roadmap), janela inteira, mostrando: lista com 8–10 programas (`O0001.nc`, `PLACA-BASE.nc`...), 4–5 com chips laranja de alteração montada, um badge verde ✓ "executado", o compositor de edições à direita com a aba "Substituir" preenchida (ex.: `M08` → `M07`) e o botão laranja **Executar** aceso. Resolução 2×, PNG otimizado→WebP. Leve inclinação/perspectiva (máx. 5°) com sombra suave sobre o fundo azul-escuro da marca. *Motivo: é o recurso-promessa; o visitante precisa VER o lote.*
 - 🎬 **HERO-02 (substituto ideal do estático, se o peso permitir):** GIF/vídeo mudo de 8–12s do fluxo real: seleciona 6 programas com as caixinhas → monta uma substituição → clica Executar → barra de progresso enche → relatório "6 de 6 programas alterados". Loop, ≤1,5MB (GIF) ou MP4/WebM lazy-load. *Motivo: demonstração > descrição para público cético.*
 - 🎨 **HERO-03 (fundo):** gradiente azul-escuro da marca com padrão sutil de linhas de G-code desfocadas (opacidade ≤6%) — nada que dispute com o screenshot.
 
@@ -235,7 +235,7 @@ Página única longa (long-scroll), navegação ancorada, sticky CTA. Para cada 
 
 - **Hierarquia:** corpo ≥16px, títulos grandes e curtos, parágrafos de 3–4 linhas, uma ideia por bloco [PADRÃO].
 - **Cores:** fundo claro nas seções de leitura, seções âncora (hero, fechamento) em azul-escuro da marca; laranja EXCLUSIVO para ação (nunca decorativo) — coerente com a identidade FlowNC (azul = marca, laranja = ação).
-- **Mídia:** screenshots REAIS em dark mode > mockups genéricos [PADRÃO CRO: autenticidade converte]; GIFs ≤1,5MB com lazy-load; vídeo único (speed-run) via embed.
+- **Mídia:** screenshots REAIS (tema claro do app) > mockups genéricos [PADRÃO CRO: autenticidade converte]; GIFs ≤1,5MB com lazy-load; vídeo único (speed-run) via embed.
 - **Dispositivo:** B2B industrial ≈70–80% desktop [DADO benchmarks], mas o primeiro contato via anúncio/grupo de WhatsApp é mobile — a página DEVE ler bem no celular (uma coluna, tabela→cards, CTAs de dedo).
 - **Performance:** WebP/AVIF, SVG para infográficos, lazy-load abaixo da dobra, sem framework pesado — meta LCP <2,5s (é Cloudflare Pages estático: alcançável).
 - **Anti-clichê:** sem countdown falso, sem selo dourado de infoproduto, sem stock photo de operário — o público fareja marketing enlatado [HIPÓTESE forte].
@@ -337,7 +337,7 @@ Lista única de produção (referenciada nos blocos da §4):
 | FIM-01 | 📷 | Faixa de fechamento (reuso HERO-01) | Reaproveitar |
 | FIM-02 | 🎨 | Logo branca para rodapé | Derivar do ativo oficial |
 
-**Padrões técnicos das capturas:** app em dark mode, janela 1600×900 ou superior, escala 2×, dados de demonstração realistas (nomes de programa plausíveis: `TAMPA-MOLDE-01.nc`, `O4521.nc` — nunca `arquivo1.txt`), sem dados pessoais, exportar PNG → converter WebP (qualidade 82), versão @1x e @2x.
+**Padrões técnicos das capturas:** app no tema claro (padrão atual; dark mode = roadmap), janela 1600×900 ou superior, escala 2×, dados de demonstração realistas (nomes de programa plausíveis: `TAMPA-MOLDE-01.nc`, `O4521.nc` — nunca `arquivo1.txt`), sem dados pessoais, exportar PNG → converter WebP (qualidade 82), versão @1x e @2x.
 
 # Anexo A: Evidências dos Concorrentes
 

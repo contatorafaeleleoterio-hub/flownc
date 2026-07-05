@@ -110,7 +110,7 @@ VEREDITO por opção: APROVADA ou REPROVADA + motivo objetivo em 1 frase. Se as 
 ### Pendências de CAPTURA REAL (não gerar por IA — reportar ao Mestre)
 | ID | Problema | Ação |
 |---|---|---|
-| HERO-01 | Imagem atual mostra app em tema claro com 3 arquivos genéricos; ficha exige dark mode, `O2583.nc`–`O2590.nc`, ≥4 chips, botão [Executar (5)] | Recapturar do app real |
+| HERO-01 | Imagem atual com 3 arquivos genéricos; ficha exige `O2583.nc`–`O2590.nc`, ≥4 chips, botão Executar aceso (tema claro — padrão do app; corrigido 2026-07-05) | Recapturar do app real |
 | HERO-01b | Loop de vídeo 4–6s não existe | Gravar do app real |
 | SOL-02/03/04 | Conferir se os crops atuais provam o que o texto afirma (badge âmbar, cores por família, seletor de máquina) | Validar/recapturar |
 | PROVA-04 | Foto do fundador no chão de fábrica não existe | Mestre fotografa |

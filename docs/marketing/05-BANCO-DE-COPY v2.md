@@ -133,7 +133,7 @@ Cinco estágios: inconsciente → consciente do problema → consciente da solu�
 17. 🟢 "O editor CNC moderno, em português, que sua fábrica esperava."
 18. 🟢 "O editor CNC com cara de 2026 — em português."
 19. 🟢 "Pare de programar no Bloco de Notas. Sério."
-20. 🟢 NOVA *(contraste)* "Enquanto a fábrica ainda edita G-code no Bloco de Notas, o mundo já tem editor com dark mode."
+20. 🔒 ROADMAP *(contraste)* "Enquanto a fábrica ainda edita G-code no Bloco de Notas, o mundo já tem editor com dark mode." *(bloqueada 2026-07-05: o FlowNC ainda não tem dark mode — só liberar quando o tema escuro existir)*
 21. 🟢 NOVA *(como fazer)* "Como ter uma fábrica com cara de 2026 sem trocar de máquina nenhuma."
 
 **Ângulo custo/prejuízo (Versão A — para o dono):**
@@ -156,7 +156,7 @@ Cinco estágios: inconsciente → consciente do problema → consciente da solu�
 - ✅ (C) "Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia, sem contratar ninguém." *(hero)*
 - 🟢 (base) "Altere, confira e publique lotes inteiros de programas com pré-visualização, avisos de conflito e relatório — tudo em português, tudo no seu PC."
 - 🟢 NOVA (lote) "A mesma troca, em quantos arquivos você quiser, com preview de cada um antes de gravar qualquer coisa."
-- 🟢 NOVA (modernidade) "Editor com dark mode, cores por família de código e atalhos de teclado — feito para quem programa CNC todo dia, não para quem só usa uma vez."
+- 🔒 ROADMAP (modernidade) "Editor com dark mode, cores por família de código e atalhos de teclado — feito para quem programa CNC todo dia, não para quem só usa uma vez." *(bloqueada 2026-07-05: dark mode ainda não existe; versão liberada sem a promessa: "Editor com cores por família de código e atalhos de teclado — feito para quem programa CNC todo dia.")*
 - 🟢 NOVA (custo, para o dono) "Menos hora de máquina parada esperando programa, menos ferramenta quebrada por código errado — mais fuso girando com a mesma equipe."
 
 ---

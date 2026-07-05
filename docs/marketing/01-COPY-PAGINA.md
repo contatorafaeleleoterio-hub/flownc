@@ -50,7 +50,7 @@
 | CTA primário | Baixar o FlowNC Beta (grátis) |
 | Microtexto sob o CTA (v1 no ar) | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
 | Microtexto ✅ APROVADO p/ v2 (2026-07-05 — padrão ÚNICO sob TODOS os CTAs, M4) | Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão — *substitui as variações dos §1, §3, §4, §6 e §9 no site v2.* |
-| Alt da imagem | Tela Edições em Lote do FlowNC em dark mode com programas e chips de alteração |
+| Alt da imagem | Tela Edições em Lote do FlowNC com programas e chips de alteração *(corrigido 2026-07-05: removido "em dark mode" — o app é tema claro; dark mode é roadmap)* |
 
 ## §2. Dor (Bloco 2 — `#problema`)
 
@@ -135,7 +135,7 @@
 | Kicker | Por que não continuar no grátis? Porque grátis não edita em lote, não avisa conflito, não gera relatório e não fala português. |
 | H2 | FlowNC vs. o que você usa hoje |
 | Colunas | Recurso · FlowNC · Grátis (Notepad++ / NC Viewer) · Editores tradicionais (em inglês) |
-| Linhas (12) | Edição em lote (pasta inteira) · Pré-visualização antes de gravar · Avisos de conflito · Relatório do que mudou · Interface em português (PT-BR) · Suporte em português · Interface moderna (dark mode, 2026) · Perfis por máquina · Snippets editáveis por máquina · Preço em R$ (✓ grátis no beta / Grátis / US$250–575 dólar) · Funciona 100% offline · Pix na compra (pós-beta) |
+| Linhas (12) | Edição em lote (pasta inteira) · Pré-visualização antes de gravar · Avisos de conflito · Relatório do que mudou · Interface em português (PT-BR) · Suporte em português · Interface moderna (2026) *(corrigido 2026-07-05: "dark mode" removido da linha do comparativo — recurso ainda não existe, é roadmap; aplicar no site v1 e v2)* · Perfis por máquina · Snippets editáveis por máquina · Preço em R$ (✓ grátis no beta / Grátis / US$250–575 dólar) · Funciona 100% offline · Pix na compra (pós-beta) |
 | Nota | (Comparação baseada em recursos publicados dos concorrentes em julho/2026.) |
 
 ## §6. Prova / Convite de fundador (Bloco 6 — `#depoimentos`)

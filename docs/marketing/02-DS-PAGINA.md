@@ -202,7 +202,7 @@ Versão clara completa do site para teste A/B, e-mail marketing e peças derivad
 
 Três famílias com papéis que nunca se misturam:
 
-1. **Screenshot do sistema = PROVA.** App sempre dark mode, moldura canônica única (borda 1px `--border-dark`, raio `--radius-md`, sombra `--shadow-dark`), dados industriais reais (`O2583.nc`, `TAMPA-MOLDE-01.nc`), cursor visível sobre a ação, WebP q82 @2x/@1x. Hero 16:9 (1600×900); pilares 3:2 (1200×800) com crop no elemento que o texto cita. Proibido duplicar o mesmo crop em duas seções.
+1. **Screenshot do sistema = PROVA.** App sempre no **tema claro** (único tema existente — dark mode é roadmap; correção 2026-07-05), moldura canônica única (borda 1px `--border-dark`, raio `--radius-md`, sombra `--shadow-dark`), dados industriais reais (`O2583.nc`, `TAMPA-MOLDE-01.nc`), cursor visível sobre a ação, WebP q82 @2x/@1x. Hero 16:9 (1600×900); pilares 3:2 (1200×800) com crop no elemento que o texto cita. Proibido duplicar o mesmo crop em duas seções.
 2. **Fotografia industrial = ATMOSFERA.** Máquinas CNC, metal usinando, cavacos, painel de comando — foto real, nunca IA, nunca stock sorridente. Tratamento canônico: `filter: var(--img-filter)` + overlay obrigatório (`--img-overlay` vertical ou `--img-overlay-lateral`) quando houver texto por cima (contraste ≥ 4.5:1). Ponto focal em ferramenta/peça (rosto só na PROVA-04). Full-bleed 21:9; máximo **2 fotos atmosféricas por página**. Usar somente como fundo de seção escura ou banda de transição — nunca competindo com screenshot na mesma seção.
 3. **SVG = SINALIZAÇÃO.** Linha 2px, grid 24px, cantos arredondados, `currentColor`, `aria-hidden="true" focusable="false"`. Cores por papel: dor/estrutura azul, ROI/dinheiro laranja, confiança verde/azul.
 

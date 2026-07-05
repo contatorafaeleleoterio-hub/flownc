@@ -30,7 +30,7 @@ Toda imagem integrada deve ser convertida para **WebP** (qualidade 80) e cumprir
 
 *Para estas mídias, não utilize geradores de IA. Roteiros de captura e dados de exibição estão especificados em [03-SPEC-IMAGENS.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/03-SPEC-IMAGENS.md).*
 
-1. **📷 HERO-01 / HERO-01b (Vitrine Principal):** Edições em Lote prontas para gravação (Dark Mode nativo, lista de programas industriais com chips laranja e botão Executar ativo).
+1. **📷 HERO-01 / HERO-01b (Vitrine Principal):** Edições em Lote prontas para gravação (tema claro — padrão do app, dark mode é roadmap; lista de programas industriais com chips laranja e botão Executar ativo).
 2. **📷 SOL-01 (Zoom Pilar 1):** Recorte em zoom mostrando a regra aplicada de substituição e os chips rápidos (`M08 ➔ M07`).
 3. **📷 SOL-02 (Zoom Pilar 2):** Relatório de auditoria e conformidade exibindo o badge vermelho de conflito e o texto de progresso.
 4. **📷 SOL-03 (Zoom Pilar 3):** Visão aproximada do Editor 2D com destaque sintático nas coordenadas (G azul, M laranja, etc.).

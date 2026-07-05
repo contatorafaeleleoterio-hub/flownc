@@ -1,9 +1,14 @@
 {
-  "active_machine_id": "torno-nardini",
+  "active_machine_id": "centro-romi",
   "machines": [
     {
       "id": "torno-nardini",
       "name": "Torno Nardini"
+    },
+    {
+      "id": "centro-romi",
+      "name": "Centro Romi",
+      "command": "fanuc"
     }
   ]
 }

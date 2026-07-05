@@ -11,7 +11,7 @@
 
 | Local no HTML | ID Canônico | Status | O que a imagem deve mostrar | Tipo | Por que |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `section#inicio .hero-showcase` | **HERO-01** | Manter | Tela de Edições em Lote, dark mode, com dados reais de G-code e pelo menos 2-3 chips de alteração visíveis. | Screenshot real | É a primeira coisa que o visitante vê depois do headline — precisa provar a promessa na hora. |
+| `section#inicio .hero-showcase` | **HERO-01** | Manter | Tela de Edições em Lote, **tema claro (único tema do app hoje; dark mode = roadmap)**, com dados reais de G-code e pelo menos 2-3 chips de alteração visíveis. | Screenshot real | É a primeira coisa que o visitante vê depois do headline — precisa provar a promessa na hora. |
 | `section#inicio` (ao lado/subst.) | **HERO-01b** | **Novo** | Loop de 4-6s, mudo, sem controles: chip de alteração aparecendo em tempo real conforme a troca é montada. | GIF/vídeo curto | Movimento converte muito mais que print estático em B2B (reduz ceticismo técnico). |
 | `section#problema .pain-grid` | **DOR-01 a 04** | Manter (3) / **Trocar (1)** | Ícones lineares (relógio, ciclo, raio) ficam. O da "Torre de Babel" (bolha de chat) é trocado por ícone de "shuffle/incompatibilidade". | SVG inline | O ícone antigo de chat não reforçava a metáfora de dialetos incompatíveis entre máquinas. |
 | `section#solucao` (Pilar 1) | **SOL-01** | **Novo** | Crop mais fechado que o Hero, mostrando especificamente a troca `M08 → M07` mencionada no texto "Na prática" (1:1). | Screenshot real | Hoje reaproveita o HERO-01 idêntico — visitante via a mesma imagem 2x nas primeiras rolagens. |
@@ -36,7 +36,7 @@
 Como as imagens são telas do aplicativo real rodando no Windows, o agente ou operador que realizar as capturas deve seguir estas regras estritas para garantir coesão e performance:
 
 1. **Dados Realistas de Chão de Fábrica:** Nunca utilize nomes genéricos como `teste123.nc` ou `arquivo_novo.txt`. Utilize numerações padrão industrial como `O2583.nc`, `O2584.nc` (como no exemplo G54/G55 do contexto), `TAMPA-MOLDE-01.nc` ou `EIXO-PINHAO-OP1.nc`. O público técnico reconhece a autenticidade na hora.
-2. **Moldura e Enquadramento Coesos:** Mantenha a mesma proporção, tema dark e estilo de borda/sombra de janela nos prints (`HERO-01`, `SOL-01`, `SOL-02`, `SOL-03`, `SOL-04`), para que pareçam um tour contínuo pelo produto e não capturas desconexas.
+2. **Moldura e Enquadramento Coesos:** Mantenha a mesma proporção, o **tema claro** (padrão atual do app — correção 2026-07-05: o dark mode ainda não existe, está no roadmap) e estilo de borda/sombra de janela nos prints (`HERO-01`, `SOL-01`, `SOL-02`, `SOL-03`, `SOL-04`), para que pareçam um tour contínuo pelo produto e não capturas desconexas.
 3. **Cursor de Ação Visível:** Sempre que fizer sentido, inclua o cursor do mouse apontando para um elemento-chave (ex.: sobre o chip de alteração ou sobre o botão laranja *Executar*). Isso transmite sensação de uso interativo, não de tela estática morta.
 4. **Performance e Formato (LCP):** Todas as capturas devem ser exportadas em **WebP** com qualidade 82 (`q=82`). Gere sempre o par **@2x** (resolução nativa de captura para telas Retina/4K, ex.: 1600×900 ou crop 1200×800) e **@1x** (redimensionado em 50% para carregamento padrão rápido).
 
@@ -47,7 +47,7 @@ Como as imagens são telas do aplicativo real rodando no Windows, o agente ou op
 ### 📷 HERO-01 — Vitrine Principal: Edições em Lote Prontas para Execução
 * **Seção:** Bloco 1 — Hero (`#inicio`).
 * **Função Visual:** Provar imediatamente a promessa da headline ("prepara a fila inteira em minutos"). O visitante vê a lista de programas preenchida com chips de alteração e o botão "Executar" aceso em laranja.
-* **Estado do App:** Dark mode nativo. Lista à esquerda com 7-8 arquivos preenchidos (`O2583.nc` a `O2590.nc`). Pelo menos 4 linhas exibindo chips laranja `[Substituir M08 → M07]` e `[Renomear + O4500]`. Compositor no topo com aba "Substituir" ativa. Botão principal **[Executar (5)]** aceso em laranja `--cta-orange`.
+* **Estado do App:** Tema claro (padrão do app). Lista à esquerda com 7-8 arquivos preenchidos (`O2583.nc` a `O2590.nc`). Pelo menos 4 linhas exibindo chips laranja `[Substituir M08 → M07]` e `[Renomear → O4500.nc]`. Compositor no topo com aba "Substituir" ativa (`M08 → M07`). Botão **Executar** aceso em laranja `--cta-orange` com a barra inferior mostrando os contadores reais ("5 programas com edição · 5 alterações planejadas").
 * **Arquivo Final:** `assets/img/hero-lote-completo@2x.webp` e `@1x.webp`.
 
 ### 📷 HERO-01b (Novo) — Loop em Movimento da Edição em Lote
@@ -69,7 +69,7 @@ Como as imagens são telas do aplicativo real rodando no Windows, o agente ou op
 
 ### 📷 SOL-02 — Pilar 2: Relatório de Auditoria e Conflitos
 * **Seção:** Bloco 3 — Solução (`#solucao`, Pilar 2: Conferência).
-* **Função Visual:** Evidenciar a segurança do sistema (Pilar 4 de UX). Must-have no enquadramento: o badge âmbar de aviso `[⚠ Conflito]` na linha do arquivo E o resumo do relatório no modal/gaveta exibindo claramente o texto: **"30 de 30 programas alterados com sucesso"**.
+* **Função Visual:** Evidenciar a segurança do sistema (Pilar 4 de UX). Must-have: o badge âmbar de aviso `[⚠ G99 → G56]` na linha do arquivo (print do estado de conferência) E o modal real **"Relatório de execução — Todas as alterações foram aplicadas com sucesso."** com os checks verdes por linha (correção 2026-07-05: o app não exibe o texto "30 de 30 programas alterados"; pode virar melhoria futura do produto). Como badge e relatório não coexistem no mesmo frame, aceitar 2 capturas: `solucao-aviso-conflito` e `solucao-relatorio-auditoria`.
 * **Arquivo Final:** `assets/img/solucao-relatorio-auditoria@2x.webp` e `@1x.webp`.
 
 ### 📷 SOL-03 — Pilar 3: Editor 2D com Realce de Sintaxe (CodeMirror 6)
