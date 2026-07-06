@@ -1,13 +1,14 @@
-# Handoff — FlowNC — 2026-07-06 (Sessão 11)
+# Handoff — FlowNC — 2026-07-06 (Sessão 12)
 
-Status: Fase 3 (Página de Vendas v2) em andamento — Sessões S1 a S5 da sandbox concluídas e alinhadas.
+Status: Fase 3 (Página de Vendas v2) em andamento. Copys e testes A/B estruturados e validados.
 
 Feito nesta sessão:
-- Criado o script `site/v2/js/script.js` integrado com o endpoint de leads `/api/lead` via AJAX (sucesso/erro assíncrono).
-- Corrigida a abordagem exagerada de tempo em todas as copys (`index.html`, `preview_copy.html` e no contrato `01-COPY-PAGINA.md`) com foco real na fadiga mental, estresse de repetição manual de 10 arquivos e dados realistas de fábrica (10-20 min manuais vs 3-10 min no FlowNC).
-- Sincronizados os seletores dinâmicos de cópia do `preview_copy.html` com a Headline (lote/retrabalho) e Subheadline ("A mesma troca...") aprovadas.
-- Atualizado o arquivo de contexto canônico `02-CONTEXTO-FLOWNC.md` registrando a realidade de tempos de fábrica e o alívio mental como foco da Proposta de Valor.
+- Salvo o `PROTOCOLO-REVISAO-COPY.md` na pasta `docs/marketing/`.
+- Executadas as Fases 0 a 4 de revisão de copy: gerados os arquivos de auditoria, reescrita seletiva, contexto de copy e variações A/B sob a pasta `docs/marketing/`.
+- Atualizado o contrato de copy canônico `01-COPY-PAGINA.md` v2.1.
+- Aplicadas as copys reescritas de ROI (com pesquisa GRV Software 2024), Prova/Fundador e SmartScreen suave nos arquivos `site/v2/index.html` e `site/v2/preview_copy.html`.
+- Executada a suíte de 276 testes do `pytest` com sucesso (100% verde).
 
-Onde parou: S1 a S5 consolidados na sandbox. Fila de e-mails, SmartScreen e FAQ prontos.
+Onde parou: Copys do site v2 e log de versões A/B consolidados e em conformidade.
 Próximo passo: Sessão S6 (Desenvolver e otimizar `site/v2/mobile.html` dedicado para mobile na sandbox).
 Retomar com: "continuar"

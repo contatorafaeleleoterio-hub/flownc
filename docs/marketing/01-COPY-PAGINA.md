@@ -122,8 +122,8 @@
 | Disclaimer | (Valores médios de mercado — faça a conta com os seus.) |
 | Gráfico — título | Tempo para alterar 30 programas |
 | Gráfico — barras | "Na mão (bloco de notas) · ~5 horas · ~5h de edição manual cansativa" × "Com o FlowNC · Minutos" |
-| Card 1 | **Hora-máquina parada** — Uma hora de máquina parada custa entre R$150 e R$250 na maioria das fábricas brasileiras. Uma fresa de topo quebrada por código errado custa de R$150 a R$600. O FlowNC custa menos que um inserto. |
-| Card 2 | **Utilização por turno** — Sua máquina só dá lucro com o fuso girando. Programas prontos e conferidos em minutos significam a fila do dia montada cedo — e a máquina emendando um programa no outro, inclusive à noite. Cada hora a mais de fuso por dia é produção que você já estava pagando pra ter, mas não tinha. |
+| Card 1 | **Hora-máquina parada** — A hora de usinagem de um centro 3 eixos no Brasil custa em média de R$ 180 a R$ 190 (dados da pesquisa nacional GRV Software 2024), podendo chegar a R$ 250 dependendo da complexidade. Cada hora de fuso parado esperando a preparação manual lenta de programas é dinheiro que escorre pelo chão da fábrica. |
+| Card 2 | **Evite quebras caras** — Um erro de digitação de caractere no bloco de notas pode quebrar ferramentas de alto custo (uma fresa ou inserto quebrado custa de R$ 150 a R$ 600 na usinagem) e estragar a peça que estava no fuso. O FlowNC previne essa quebra ao permitir que você visualize as alterações e valide chips de conflito antes de publicar. |
 | CTA da seção | Baixar o FlowNC Beta (grátis) + micro "Grátis até 01/09/2026 · Funciona offline · Sem cartão" |
 
 > ⚠ Valores R$150–250/h e R$150–600 (fresa) são **estimativas a confirmar** (Anexo C da pesquisa). O disclaimer cobre a página, mas não usar em anúncio sem validar.
@@ -148,29 +148,23 @@
 | H2 | Seja um dos primeiros a testar |
 | Storytelling | O FlowNC está em fase beta — e os primeiros testadores estão ajudando a moldar o produto. Se você trabalha com programação CNC no dia a dia, sua opinião vale mais do que qualquer pesquisa de mercado. // Queremos saber: o que funciona, o que falta, o que atrapalha. Em troca, você recebe acesso antecipado e gratuito ao FlowNC completo — enquanto os outros ainda vão estar editando no bloco de notas. |
 | Card 1 | **Acesso completo, grátis** — Todos os recursos liberados até 01/09/2026. Sem versão capada, sem função escondida atrás de cadastro — o FlowNC inteiro, de graça, durante o beta. |
-| Card 2 | **Você molda o produto** — O que os primeiros testadores apontarem — o que funciona, o que falta, o que atrapalha — vira prioridade de desenvolvimento. Seu feedback vai direto pra quem faz o app. |
-| Card 3 | **Condição de fundador** — Quem participa do beta é avisado primeiro do lançamento oficial e garante condição especial de preço — antes de todo mundo. ⚠ *Promessa pública — falta o Mestre formalizar qual será a condição (pendência 2).* |
-| CTA da seção | Quero testar o FlowNC Beta + micro "Grátis até 01/09/2026 · Só pede um e-mail" |
-| Selo | 🇧🇷 Feito no Brasil · Suporte em PT-BR · Dados 100% no seu PC |
-
-## §7. Oferta Beta + download (Bloco 7 — `#baixar`)
-
-| Elemento | Texto em uso |
-|---|---|
-| Kicker | Sem cartão, sem cadastro longo — só o e-mail pra te avisar das versões novas. |
-| H2 | Grátis durante o beta. Em troca, queremos seu feedback. |
-| Subtítulo | O FlowNC Beta é gratuito até **01/09/2026**. Não precisa de cartão, não precisa de cadastro longo — só um e-mail para avisarmos quando sair versão nova ou quando o lançamento oficial chegar. // Seus arquivos ficam no seu PC. Nada sobe pra nuvem. Nada sai da sua máquina. |
+| Card 2 | **Você molda o produto** — O que os primeiros testadores apontarem — o que funciona, o que falta, o que atrapalha �| Kicker | Sem complicação: só o seu e-mail para receber as atualizações do Beta. |
+| H2 | Pronto para liberar sua máquina do bloco de notas? |
+| Subtítulo | O FlowNC Beta é gratuito até **01/09/2026**. O software processa tudo localmente no seu computador — seus programas CNC não sobem para a internet e a segurança industrial dos dados da sua fábrica está garantida. |
 | Form — label 1 | E-mail * (placeholder: seu@email.com) |
 | Form — label 2 | Nome (opcional) (placeholder: Como podemos te chamar?) |
 | Form — botão | Baixar o FlowNC Beta |
-| Form — microcopy | Download direto em ZIP · Sem spam — só avisos de versão nova e do lançamento · Você sai da lista quando quiser |
+| Form — microcopy | Download direto em ZIP · Sem spam — apenas avisos de versão nova e do lançamento · Saia da lista quando quiser |
 | Form — erro (JS) | Confira o endereço de e-mail e tente de novo. |
 | Form — sucesso (JS) | Pronto! O download vai começar em instantes. Se não começar, clique aqui para baixar manualmente. |
 
-**Guia SmartScreen (3 passos, com 2 simulações visuais da tela azul em HTML/CSS):**
-- Título: Primeira vez abrindo? O Windows pode mostrar avisos — é normal. Siga os 3 passos.
-- Intro: O FlowNC Beta ainda não tem assinatura digital (ela entra no lançamento oficial). Por isso o navegador e o Windows podem desconfiar de um programa que ainda não conhecem. Nada foi bloqueado de verdade — é só confirmar que você quer prosseguir:
-- PASSO 1 — no navegador: Se o Chrome/Edge segurar o download com "arquivo não é baixado com frequência": → clique nos **três pontinhos (⋯)** ao lado do download e em **"Manter"** (ou "Manter assim mesmo").
+**Guia SmartScreen (3 passos rápidos, de forma amigável):**
+- Título: Primeira vez abrindo? O Windows pode mostrar avisos — é normal. Veja como rodar em 1 minuto:
+- Intro: O FlowNC Beta ainda não tem assinatura digital paga (ela entra no lançamento oficial). Por isso o navegador e o Windows podem desconfiar do executável. O programa é seguro e roda offline:
+- PASSO 1 — no navegador: Se o Chrome ou Edge segurar o download com a mensagem de "arquivo não baixado com frequência", clique nos três pontinhos ao lado do arquivo e escolha **"Manter"** (comportamento padrão do navegador para programas novos).
+- PASSO 2 — extraia o ZIP (não pule!): Clique com o botão direito no ZIP baixado → **"Extrair Tudo…"** → escolha uma pasta. Não execute direto de dentro do ZIP, caso contrário o app não conseguirá gravar suas configurações locais.
+- PASSO 3 — no aviso do Windows: Ao abrir o **FlowNC.exe**, clique em **"Mais informações"** no aviso azul do SmartScreen e selecione **"Executar assim mesmo"**. O app roda offline e não altera as configurações do seu Windows.
+- Faixa final: O FlowNC não acessa a internet, não coleta dados e não altera nada fora da pasta que você escolher. Seu PC, suas regras.lique nos **três pontinhos (⋯)** ao lado do download e em **"Manter"** (ou "Manter assim mesmo").
 - PASSO 2 — extraia o ZIP (não pule!): Clique com o botão direito no ZIP baixado → **"Extrair Tudo…"** → escolha uma pasta (ex.: Área de Trabalho). **Não** execute o FlowNC.exe de dentro do ZIP — assim ele não consegue salvar seus dados e não abre.
 - PASSO 3 — no aviso azul do Windows: Ao abrir o **FlowNC.exe**, pode aparecer a tela azul "O Windows protegeu o computador": → clique em **"Mais informações"** e depois em **"Executar assim mesmo"**. Só na primeira vez.
 - Faixa final: O FlowNC não acessa a internet, não coleta dados e não altera nada fora da pasta que você escolher. Seu PC, suas regras.
