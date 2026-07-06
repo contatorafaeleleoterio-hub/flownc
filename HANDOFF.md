@@ -1,14 +1,13 @@
-# Handoff — FlowNC — 2026-07-06
+# Handoff — FlowNC — 2026-07-06 (Sessão 11)
 
-Status: revisão geral do sistema concluída — tudo verde, nada pendente
+Status: Fase 3 (Página de Vendas v2) em andamento — Sessões S1 a S5 da sandbox concluídas e alinhadas.
 
 Feito nesta sessão:
-- Revisão completa dos itens implementados: 276/276 pytest, QA funcional 17/17 PASS (fluxo real Importar→Editar→Conferir→Publicar), `verificar_projeto.py` limpo.
-- Corrigidos 7 erros de mypy strict no `core` (anotações em `models_store.py`, `machine_store.py`, `beta_guard.py`) — mypy agora 100% limpo no escopo oficial; sem mudança de comportamento (só validação extra do JSON no anti-relógio do beta_guard).
-- Corrigidos 4 avisos ruff E402 em `tests/capture_hero_loop.py` (noqa, padrão dos scripts irmãos) — ruff 100% limpo.
+- Criado o script `site/v2/js/script.js` integrado com o endpoint de leads `/api/lead` via AJAX (sucesso/erro assíncrono).
+- Corrigida a abordagem exagerada de tempo em todas as copys (`index.html`, `preview_copy.html` e no contrato `01-COPY-PAGINA.md`) com foco real na fadiga mental, estresse de repetição manual de 10 arquivos e dados realistas de fábrica (10-20 min manuais vs 3-10 min no FlowNC).
+- Sincronizados os seletores dinâmicos de cópia do `preview_copy.html` com a Headline (lote/retrabalho) e Subheadline ("A mesma troca...") aprovadas.
+- Atualizado o arquivo de contexto canônico `02-CONTEXTO-FLOWNC.md` registrando a realidade de tempos de fábrica e o alívio mental como foco da Proposta de Valor.
 
-Onde parou: sistema alinhado e verificado; `.exe` atual segue válido (mudanças só de tipagem, sem rebuild).
-Próximo passo: aguardar novo pedido do Mestre (publicar release no GitHub, PLANO-02 Página de Vendas v2, ou outro plano).
-Blockers: nenhum.
-Arquivos tocados: `flownc/core/models_store.py`, `flownc/core/machine_store.py`, `flownc/core/beta_guard.py`, `flownc/tests/capture_hero_loop.py`.
+Onde parou: S1 a S5 consolidados na sandbox. Fila de e-mails, SmartScreen e FAQ prontos.
+Próximo passo: Sessão S6 (Desenvolver e otimizar `site/v2/mobile.html` dedicado para mobile na sandbox).
 Retomar com: "continuar"

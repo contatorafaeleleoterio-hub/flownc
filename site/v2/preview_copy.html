@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprovação de Copy e Estrutura — FlowNC v2</title>
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --surface: #151B26;
+      --surface-light: #202836;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --brand: #2E6BE6;
+      --accent: #E85D04;
+      --warn: #F59E0B;
+      --border: #2C3545;
+      --ok: #10B981;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-title h1 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .header-title p {
+      margin: 2px 0 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .badge-status {
+      background: rgba(232, 93, 4, 0.15);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(232, 93, 4, 0.3);
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .intro-box {
+      background: rgba(46, 107, 230, 0.1);
+      border: 1px solid rgba(46, 107, 230, 0.3);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    .intro-box h2 {
+      margin-top: 0;
+      color: #7DA6FF;
+      font-size: 18px;
+    }
+    .intro-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #D1D5DB;
+    }
+    .block-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .block-header {
+      background: var(--surface-light);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .block-num {
+      font-family: monospace;
+      font-weight: bold;
+      color: var(--brand);
+      background: rgba(46, 107, 230, 0.15);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .block-name {
+      font-weight: 600;
+      font-size: 16px;
+      margin-right: auto;
+      margin-left: 12px;
+    }
+    .block-target {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .block-body {
+      padding: 24px;
+    }
+    .kicker {
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+    .title-h1 {
+      font-size: 28px;
+      line-height: 1.3;
+      margin: 0 0 16px 0;
+      font-weight: 700;
+      transition: opacity 0.15s ease-in-out;
+    }
+    .title-h1 strong, .title-h2 strong {
+      color: #FFF;
+      border-bottom: 2px solid var(--brand);
+    }
+    .title-h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 0 0 16px 0;
+      font-weight: 600;
+    }
+    .text-body {
+      color: #D1D5DB;
+      font-size: 15px;
+      margin: 0 0 20px 0;
+    }
+    .cta-preview {
+      background: rgba(232, 93, 4, 0.1);
+      border: 1px dashed var(--accent);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .cta-btn-text {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: bold;
+      padding: 10px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .cta-microcopy {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .grid-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .grid-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .grid-item h4 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: #FFF;
+    }
+    .grid-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .badge-preview {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .badge-preview svg {
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+      fill: currentColor;
+    }
+    .pilar-row {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 16px 0;
+    }
+    .pilar-row:last-child {
+      border-bottom: none;
+    }
+    .pilar-badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      background: rgba(46, 107, 230, 0.15);
+      color: #7DA6FF;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .pilar-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 6px 0;
+      color: #FFF;
+    }
+    .pilar-practice {
+      margin-top: 8px;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--brand);
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #E5E7EB;
+    }
+    .roi-table-preview {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .roi-table-preview th, .roi-table-preview td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .roi-table-preview th {
+      background: var(--surface-light);
+      color: #FFF;
+    }
+    .highlight-ok {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .founder-box {
+      display: flex;
+      gap: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 8px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .founder-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #3B82F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 20px;
+    }
+    .founder-quote-text {
+      font-style: italic;
+      margin: 0 0 6px 0;
+      color: #D1D5DB;
+    }
+    .founder-cite {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ── Estilos da Ferramenta de Seleção de Headline ── */
+    .headline-picker-container {
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .headline-picker-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7DA6FF;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .headline-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .headline-opt-btn {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13.5px;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .headline-opt-btn:hover {
+      border-color: var(--brand);
+      color: #FFF;
+      background: rgba(46, 107, 230, 0.1);
+    }
+    .headline-opt-btn.active {
+      border-color: var(--accent);
+      color: #FFF;
+      background: rgba(232, 93, 4, 0.08);
+      font-weight: 500;
+    }
+    .headline-badge-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .headline-badge-tag.carlton { background: rgba(232, 93, 4, 0.2); color: var(--accent); border: 1px solid rgba(232, 93, 4, 0.4); }
+    .headline-badge-tag.original { background: rgba(46, 107, 230, 0.2); color: #7DA6FF; border: 1px solid rgba(46, 107, 230, 0.4); }
+    .headline-badge-tag.lote { background: rgba(16, 185, 129, 0.2); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .headline-badge-tag.pergunta { background: rgba(245, 158, 11, 0.2); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.4); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="header-title">
+        <h1>FlowNC — Preview de Copy e Estrutura</h1>
+        <p>Seletor de headlines interativo para aprovação</p>
+      </div>
+      <div class="badge-status">
+        Sem Calculadora de ROI
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="intro-box">
+      <h2>Escolha a Headline Principal:</h2>
+      <p>Clique em uma das opções do painel abaixo para alterar instantaneamente a Headline no <strong>Bloco 1 (Hero)</strong> e ver como o texto se encaixa visualmente na seção principal do site.</p>
+    </div>
+
+    <!-- Bloco 1 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 1</span>
+        <span class="block-name">Hero (Apresentação / Acima do Fold)</span>
+        <span class="block-target">#inicio (sec-dark)</span>
+      </div>
+      <div class="block-body">
+        
+        <!-- Painel Seletor Interativo de Headlines -->
+        <div class="headline-picker-container">
+          <div class="headline-picker-title">
+            <span>Selecione a Headline para visualizar:</span>
+            <span>8 Opções do Banco de Copy</span>
+          </div>
+          <div class="headline-picker-grid">
+            <button class="headline-opt-btn" data-index="0">
+              <span class="headline-badge-tag carlton">Ângulo Spindle (Carlton)</span>
+              <span>"A máquina de meio milhão de reais espera. O bloco de notas manda."</span>
+            </button>
+            <button class="headline-opt-btn" data-index="1">
+              <span class="headline-badge-tag original">Ângulo Spindle (Original)</span>
+              <span>"Sua máquina foi feita pra rodar a noite inteira. Seus programas estão prontos pra isso?"</span>
+            </button>
+            <button class="headline-opt-btn active" data-index="2">
+              <span class="headline-badge-tag lote">Ângulo Lote/Retrabalho</span>
+              <span>"Edite 30 programas CNC de uma vez — sem medo de errar."</span>
+            </button>
+            <button class="headline-opt-btn" data-index="3">
+              <span class="headline-badge-tag lote">Contraste Econômico</span>
+              <span>"Preparo de 10 programas CNC: de 20 minutos no bloco de notas para 3 minutos com segurança."</span>
+            </button>
+            <button class="headline-opt-btn" data-index="4">
+              <span class="headline-badge-tag pergunta">Ângulo Perda (Pergunta)</span>
+              <span>"Quanto fuso parado sua fábrica pode pagar por mês?"</span>
+            </button>
+            <button class="headline-opt-btn" data-index="5">
+              <span class="headline-badge-tag carlton">Ângulo Spindle (Foco Fuso)</span>
+              <span>"Magazine montado, fila de programas G-code conferida — e a máquina emendando um programa no outro."</span>
+            </button>
+            <button class="headline-opt-btn" data-index="6">
+              <span class="headline-badge-tag original">Ângulo Alternativo</span>
+              <span>"Pare de programar no Bloco de Notas. Sério."</span>
+            </button>
+            <button class="headline-opt-btn" data-index="7">
+              <span class="headline-badge-tag original">Fórmula Notícia</span>
+              <span>"O editor CNC moderno, em português, que sua fábrica esperava."</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel Seletor Interativo de Subheadlines -->
+        <div class="headline-picker-container" style="margin-top: 12px; border-color: rgba(46, 107, 230, 0.25);">
+          <div class="headline-picker-title" style="color: #E85D04;">
+            <span>Selecione a Subheadline para visualizar:</span>
+            <span>4 Opções do Banco de Copy</span>
+          </div>
+          <div class="headline-picker-grid">
+            <button class="subheadline-opt-btn" data-index="0">
+              <span class="headline-badge-tag carlton" style="background: rgba(232, 93, 4, 0.15); color: var(--accent); border-color: rgba(232,93,4,0.3);">Foco Spindle / Utilização</span>
+              <span>"Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia..."</span>
+            </button>
+            <button class="subheadline-opt-btn" data-index="1">
+              <span class="headline-badge-tag original" style="background: rgba(46, 107, 230, 0.15); color: #7DA6FF; border-color: rgba(46,107,230,0.3);">Foco Lote / Direto ao ponto</span>
+              <span>"Altere, confira e publique lotes inteiros de programas com pré-visualização, avisos de conflito e relatório — tudo em português, tudo no seu PC."</span>
+            </button>
+            <button class="subheadline-opt-btn" data-index="2">
+              <span class="headline-badge-tag pergunta" style="background: rgba(245, 158, 11, 0.15); color: var(--warn); border-color: rgba(245,158,11,0.3);">Foco Custo / Dono de usinagem</span>
+              <span>"Menos hora de máquina parada esperando programa, menos ferramenta quebrada por G-code errado — mais fuso girando com a mesma equipe."</span>
+            </button>
+            <button class="subheadline-opt-btn active" data-index="3">
+              <span class="headline-badge-tag lote" style="background: rgba(16, 185, 129, 0.15); color: var(--ok); border-color: rgba(16,185,129,0.3);">Foco Praticidade / Preview</span>
+              <span>"A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar."</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Render da Headline e Subheadline -->
+        <p class="kicker">Editor CNC moderno · 100% em português</p>
+        <h2 class="title-h1" id="preview-h1">Edite 30 programas G-code de uma vez — <strong>sem medo de errar.</strong></h2>
+        <p class="text-body" id="preview-sub" style="transition: opacity 0.15s ease-in-out;">A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar.</p>
+        
+        <div class="cta-preview">
+          <a href="#" class="cta-btn-text">Baixar o FlowNC Beta (grátis)</a>
+          <p class="cta-microcopy">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+        </div>
+
+        <div class="badge-preview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Funciona 100% offline — seus arquivos ficam no seu PC
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 2 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 2</span>
+        <span class="block-name">Problema (Dores do Chão de Fábrica)</span>
+        <span class="block-target">#problema (sec-light)</span>
+      </div>
+      <div class="block-body">
+        
+        <!-- Painel Seletor Interativo de Storytelling (Problema) -->
+        <div class="headline-picker-container" style="margin-bottom: 24px; border-color: rgba(46, 107, 230, 0.25);">
+          <div class="headline-picker-title" style="color: #E85D04;">
+            <span>Selecione o Storytelling de Entrada para visualizar:</span>
+            <span>4 Opções do Banco de Copy</span>
+          </div>
+          <div class="headline-picker-grid">
+            <button class="story-opt-btn active" data-index="0">
+              <span class="headline-badge-tag carlton" style="background: rgba(232, 93, 4, 0.15); color: var(--accent); border-color: rgba(232,93,4,0.3);">Fila de Espera (Original)</span>
+              <span>"Toda fábrica conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta..."</span>
+            </button>
+            <button class="story-opt-btn" data-index="1">
+              <span class="headline-badge-tag original" style="background: rgba(46, 107, 230, 0.15); color: #7DA6FF; border-color: rgba(46,107,230,0.3);">Retrabalho / Setup</span>
+              <span>"Toda fábrica tem aquele dia: o cliente mudou o inserto, e agora são 30 programas pra corrigir. Um por um. Torcendo pra não deixar passar nada..."</span>
+            </button>
+            <button class="story-opt-btn" data-index="2">
+              <span class="headline-badge-tag pergunta" style="background: rgba(245, 158, 11, 0.15); color: var(--warn); border-color: rgba(245,158,11,0.3);">Antes e Depois (BAB)</span>
+              <span>"Hoje: uma tarde inteira, arquivo por arquivo, torcendo pra não errar no Bloco de Notas. Depois do FlowNC: a fila do dia pronta e conferida antes do primeiro café..."</span>
+            </button>
+            <button class="story-opt-btn" data-index="3">
+              <span class="headline-badge-tag lote" style="background: rgba(16, 185, 129, 0.15); color: var(--ok); border-color: rgba(16,185,129,0.3);">Ferramenta de Trabalho</span>
+              <span>"Você já sabe: a máquina para de vez em quando não porque falta trabalho, mas porque falta programa pronto. Isso não é falha do operador..."</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="kicker">O gargalo não é a sua máquina — é o preparo dos programas.</p>
+        <h2 class="title-h2">A rotina que trava o chão de fábrica</h2>
+        <p class="text-body" id="preview-story" style="transition: opacity 0.15s ease-in-out;">Toda fábrica conhece essa cena: o operador recebe a ficha com os programas da vez para preparar e ajustar. Embora pareça simples, fazer as mesmas edições repetitivas no bloco de notas arquivo por arquivo gera fadiga mental, estresse e risco constante de deixar passar um erro. Por ser uma tarefa manual e desgastante, ela acumula fricções no setup e o fuso acaba ficando parado.</p>
+
+        <div class="grid-preview">
+          <div class="grid-item">
+            <h4>1. Máquina esperando programa</h4>
+            <p>O magazine está montado, a máquina podia emendar um programa no outro a noite toda. Mas preparar a fila no bloco de notas dá tanto trabalho que ninguém monta — e o fuso fica parado.</p>
+          </div>
+          <div class="grid-item">
+            <h4>2. Retrabalho em lote</h4>
+            <p>O cliente mudou o inserto e agora são 30 programas pra corrigir. Um por um. A mesma edição, trinta vezes. Quando termina, o turno já acabou.</p>
+          </div>
+          <div class="grid-item">
+            <h4>3. Torre de Babel</h4>
+            <p>Fanuc fala uma língua, Siemens fala outra, Haas fala outra. Usar o código errado na máquina errada é receita pra alarme — ou pior.</p>
+          </div>
+          <div class="grid-item">
+            <h4>4. Medo de errar</h4>
+            <p>Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo. Esse medo trava o operador antes de cada envio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 3 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 3</span>
+        <span class="block-name">Solução (Como o FlowNC funciona)</span>
+        <span class="block-target">#solucao (sec-white)</span>
+      </div>
+      <div class="block-body">
+        <p class="kicker">FlowNC: edite em lote, confira antes de gravar e publique com confiança — tudo em português.</p>
+        <h2 class="title-h2">A fila do dia montada em minutos — não em uma tarde inteira.</h2>
+        <p class="text-body">O FlowNC é o editor CNC moderno, em português, que transforma horas de preparo manual em minutos de trabalho conferido — do lote inteiro ao último caractere.</p>
+
+        <div class="pilar-row">
+          <span class="pilar-badge">Pilar 1: Edição em lote</span>
+          <h4 class="pilar-title">Monte a alteração uma vez. Aplique na pasta inteira.</h4>
+          <p class="text-body" style="font-size: 14px; margin-bottom: 0;">Selecione os programas, configure a troca (substituir, inserir bloco, remover comando ou renomear) e veja exatamente o que vai mudar em cada arquivo — antes de gravar qualquer coisa. O que levava uma tarde, termina em minutos.</p>
+          <div class="pilar-practice">
+            <strong>Na prática:</strong> monte a troca (ex.: M08 &rarr; M07), selecione 30 programas e cada arquivo mostra o seu chip com o que será alterado — nada muda antes de você mandar.
+          </div>
+        </div>
+
+        <div class="pilar-row">
+          <span class="pilar-badge">Pilar 2: Conferência</span>
+          <h4 class="pilar-title">Conflitos aparecem antes. Resultados aparecem depois.</h4>
+          <p class="text-body" style="font-size: 14px; margin-bottom: 0;">Se um código não existe no programa ou se hay conflito entre alterações, o FlowNC avisa com um badge âmbar antes de você executar. Depois, o relatório mostra exatamente o que foi aplicado em cada programa — linha por linha.</p>
+          <div class="pilar-practice">
+            <strong>Na prática:</strong> ao final, o relatório confirma "30 de 30 programas alterados", troca por troca, linha por linha — é a sua conferência documentada antes de mandar pra máquina.
+          </div>
+        </div>
+
+        <div class="pilar-row">
+          <span class="pilar-badge">Pilar 3: Editor 2D</span>
+          <h4 class="pilar-title">Código colorido, clique interativo, desfazer — dentro do mesmo app.</h4>
+          <p class="text-body" style="font-size: 14px; margin-bottom: 0;">O editor destaca cada família de código por cor (G em azul, M em laranja, coordenadas em verde, comentários em cinza), com pesquisa rápida, ir para linha (Ctrl+G) e desfazer imediato após salvar. Tudo no mesmo ambiente, sem trocar de programa.</p>
+          <div class="pilar-practice">
+            <strong>Na prática:</strong> com cada família numa cor, um comando fora do lugar salta aos olhos na hora — antes de ir pra máquina, não depois do alarme.
+          </div>
+        </div>
+
+        <div class="pilar-row">
+          <span class="pilar-badge">Pilar 4: Biblioteca por máquina</span>
+          <h4 class="pilar-title">Seus cabeçalhos, ciclos e sub-rotinas a um clique — organizados por máquina.</h4>
+          <p class="text-body" style="font-size: 14px; margin-bottom: 0;">Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e snippets. Salvou uma vez, usa sempre. Troca de máquina no seletor do topo e o FlowNC carrega a biblioteca certa.</p>
+          <div class="pilar-practice">
+            <strong>Na prática:</strong> troque do torno para o centro no seletor do topo e a biblioteca certa carrega na hora — comando de Fanuc não vai parar no programa da Siemens.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 4 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 4</span>
+        <span class="block-name">Economia e ROI (Valor Financeiro do Fuso)</span>
+        <span class="block-target">#economia (sec-dark-surface)</span>
+      </div>
+      <div class="block-body">
+        <p class="kicker">Faça a conta: eliminar o retrabalho repetitivo protege o operador da fadiga e evita colisões na máquina.</p>
+        <h2 class="title-h2">Mais horas de fuso girando, com a mesma equipe.</h2>
+        
+        <div style="background: rgba(232, 93, 4, 0.05); border-left: 4px solid var(--accent); padding: 16px; border-radius: 4px; margin-bottom: 24px;">
+          <h4 style="margin: 0; font-size: 20px; color: var(--accent);">R$ 150 a R$ 250 / hora</h4>
+          <p style="margin: 4px 0 0 0; font-size: 14px; color: #D1D5DB;">É o custo estimado de cada hora de fuso parado na maioria das fábricas brasileiras. Uma fresa de topo quebrada por G-code errado custa de R$ 150 a R$ 600. O FlowNC custa menos que um inserto.</p>
+        </div>
+
+        <h4 style="color: #FFF; margin-bottom: 8px;">Cenário recorrente: operador preparando 10 programas na ficha conforme a máquina</h4>
+        <table class="roi-table-preview">
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Na mão (bloco de notas)</th>
+              <th>Com o FlowNC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tempo de ajuste</strong></td>
+              <td>~10 a 20 minutos repetitivos por setup</td>
+              <td><span class="highlight-ok">~3 a 10 minutos (com snippets salvos)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Foco do operador</strong></td>
+              <td>Desperdiçado digitando códigos em arquivos separados</td>
+              <td><span class="highlight-ok">Focado no setup físico e no magazine</span></td>
+            </tr>
+            <tr>
+              <td><strong>Fadiga e erros</strong></td>
+              <td>Esforço manual repetitivo que induz a erros</td>
+              <td><span class="highlight-ok">Tranquilidade com visualização de chips antes de gravar</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bloco 5 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 5</span>
+        <span class="block-name">Tabela Comparativa Geral</span>
+        <span class="block-target">#comparativo (sec-light)</span>
+      </div>
+      <div class="block-body">
+        <p class="kicker">Por que não continuar no grátis? Porque grátis não edita em lote, não avisa conflito, não gera relatório e não fala português.</p>
+        <h2 class="title-h2" style="text-align: center;">FlowNC vs. o que você usa hoje</h2>
+        
+        <table class="roi-table-preview">
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>FlowNC</th>
+              <th>Grátis (Notepad++ / NC Viewer)</th>
+              <th>Editores tradicionais</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(46,107,230,0.05);">
+              <td><strong>Edição em lote</strong></td>
+              <td class="highlight-ok">Sim (Pasta inteira)</td>
+              <td>Não (Arquivo por arquivo)</td>
+              <td>Limitado / Complexo</td>
+            </tr>
+            <tr>
+              <td><strong>Pré-visualização antes</strong></td>
+              <td class="highlight-ok">Sim (Chips interativos)</td>
+              <td>Não</td>
+              <td>Não</td>
+            </tr>
+            <tr>
+              <td><strong>Aviso de conflito</strong></td>
+              <td class="highlight-ok">Sim</td>
+              <td>Não</td>
+              <td>Não</td>
+            </tr>
+            <tr style="background: rgba(46,107,230,0.05);">
+              <td><strong>Interface em Português</strong></td>
+              <td class="highlight-ok">Sim (PT-BR Nativo)</td>
+              <td>Parcial (com plugins)</td>
+              <td>Geralmente em Inglês</td>
+            </tr>
+            <tr>
+              <td><strong>Perfis por máquina</strong></td>
+              <td class="highlight-ok">Sim (Isolados)</td>
+              <td>Não</td>
+              <td>Complexo</td>
+            </tr>
+            <tr>
+              <td><strong>Preço</strong></td>
+              <td class="highlight-ok">Grátis no Beta</td>
+              <td>Grátis</td>
+              <td>US$ 250 a US$ 575</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bloco 6 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 6</span>
+        <span class="block-name">Prova & Autoridade do Fundador</span>
+        <span class="block-target">#depoimentos (sec-light)</span>
+      </div>
+      <div class="block-body">
+        <p class="kicker">Feito no Brasil, em português, por quem entende a rotina da usinagem.</p>
+        <h2 class="title-h2">Seja um dos primeiros a testar</h2>
+        <p class="text-body">O FlowNC está em fase beta — e os primeiros testadores estão ajudando a moldar o produto. Se você trabalha com programação CNC no dia a dia, sua opinião vale mais do que qualquer pesquisa de mercado.</p>
+
+        <div class="founder-box">
+          <div class="founder-avatar">RE</div>
+          <div class="founder-quote-content">
+            <p class="founder-quote-text">“Eu vivia o retrabalho de editar 30 programas no bloco de notas a cada setup. Construí o FlowNC para que a máquina nunca mais fique parada esperando código.”</p>
+            <div class="founder-cite">Rafael Eleotério, Criador do FlowNC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 7 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 7</span>
+        <span class="block-name">Download & SmartScreen Accordion</span>
+        <span class="block-target">#baixar (sec-dark)</span>
+      </div>
+      <div class="block-body">
+        <p class="kicker">Volte pra produção. Deixe o retrabalho com o FlowNC.</p>
+        <h2 class="title-h2">Baixe o FlowNC Beta Grátis</h2>
+        <p class="text-body" style="font-size: 14px;">Insira seu e-mail abaixo para liberar o download seguro do instalador Windows. Sem cartão, sem amarras.</p>
+
+        <div style="background: var(--surface-light); padding: 20px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 24px;">
+          <form style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="email" placeholder="Seu e-mail profissional" style="flex: 1; min-width: 250px; padding: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: #FFF;" readonly>
+            <button type="button" style="background: var(--accent); color: #000; font-weight: bold; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer;">Baixar agora</button>
+          </form>
+          <p class="cta-microcopy" style="margin-top: 8px; text-align: left;">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+        </div>
+
+        <details style="background: rgba(232, 93, 4, 0.05); border: 1px solid rgba(232, 93, 4, 0.2); border-radius: 6px; padding: 12px;">
+          <summary style="font-size: 13px; font-weight: 600; cursor: pointer; color: var(--accent); outline: none;">
+            🛡️ Primeira vez abrindo no Windows? Veja como liberar o app em 3 passos ↓
+          </summary>
+          <div style="margin-top: 12px; font-size: 13px; color: #D1D5DB; border-top: 1px solid rgba(232,93,4,0.1); padding-top: 12px;">
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+              <li><strong>Passo 1:</strong> Dê dois cliques no instalador `FlowNC_Setup.exe`.</li>
+              <li><strong>Passo 2:</strong> Na tela azul de aviso do SmartScreen, clique no link <em>"Mais informações"</em>.</li>
+              <li><strong>Passo 3:</strong> Clique no botão <em>"Executar assim mesmo"</em> para abrir o aplicativo.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Bloco 8 -->
+    <div class="block-card">
+      <div class="block-header">
+        <span class="block-num">Bloco 8</span>
+        <span class="block-name">Perguntas Frequentes (FAQ)</span>
+        <span class="block-target">#faq (sec-light)</span>
+      </div>
+      <div class="block-body">
+        <h2 class="title-h2" style="text-align: center;">Perguntas Frequentes</h2>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 12px;">
+            <summary style="font-weight: 600; cursor: pointer; color: #FFF; outline: none;">Como funciona a licença gratuita do Beta?</summary>
+            <p style="margin: 8px 0 0 0; font-size: 14px; color: var(--text-muted);">Você tem acesso a 100% dos recursos do app de forma gratuita até o dia 01/09/2026. Não pedimos cartão de crédito na captura do lead. Próximo à data limite, você receberá um aviso por e-mail com as opções de renovação caso deseje continuar usando o sistema.</p>
+          </details>
+
+          <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 12px;">
+            <summary style="font-weight: 600; cursor: pointer; color: #FFF; outline: none;">O FlowNC altera meus arquivos originais?</summary>
+            <p style="margin: 8px 0 0 0; font-size: 14px; color: var(--text-muted);">Não. O FlowNC faz gravações atômicas e seguras, aplicando as alterações na fila que você escolheu. De qualquer forma, recomendamos que você faça a pré-visualização das alterações pelos chips interativos em tela antes de clicar em "Executar".</p>
+          </details>
+
+          <details style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 12px;">
+            <summary style="font-weight: 600; cursor: pointer; color: #FFF; outline: none;">Os meus programas CNC são enviados para a nuvem?</summary>
+            <p style="margin: 8px 0 0 0; font-size: 14px; color: var(--text-muted);">Não. O FlowNC é um aplicativo desktop offline e roda inteiramente local na sua máquina Windows. Nossos servidores só recebem a requisição inicial de cadastro de e-mail na ativação e reportes de erros que você opte por enviar.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const headlines = [
+        'A máquina de meio milhão de reais espera. <strong>O bloco de notas manda.</strong>',
+        'Sua máquina foi feita pra rodar a noite inteira. <strong>Seus programas estão prontos pra isso?</strong>',
+        'Edite 30 programas CNC de uma vez — <strong>sem medo de errar.</strong>',
+        'Preparo de 10 programas CNC: de 20 minutos no bloco de notas para 3 minutos <strong>com total segurança.</strong>',
+        'Quanto fuso parado sua fábrica <strong>pode pagar por mês?</strong>',
+        'Magazine montado, fila de programas G-code conferida — <strong>e a máquina emendando um programa no outro.</strong>',
+        'Pare de programar no Bloco de Notas. <strong>Sério.</strong>',
+        'O editor CNC moderno, em português, que <strong>sua fábrica esperava.</strong>'
+      ];
+
+      const subheadlines = [
+        'Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia, sem contratar ninguém.',
+        'Altere, confira e publique lotes inteiros de programas com pré-visualização, avisos de conflito e relatório — tudo em português, tudo no seu PC.',
+        'Menos hora de máquina parada esperando programa, menos ferramenta quebrada por G-code errado — mais fuso girando com a mesma equipe.',
+        'A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar.'
+      ];
+
+      const h1Preview = document.getElementById('preview-h1');
+      const buttons = document.querySelectorAll('.headline-opt-btn');
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          buttons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          const index = parseInt(button.getAttribute('data-index'), 10);
+          h1Preview.style.opacity = '0';
+          setTimeout(() => {
+            h1Preview.innerHTML = headlines[index];
+            h1Preview.style.opacity = '1';
+          }, 150);
+        });
+      });
+
+      const subPreview = document.getElementById('preview-sub');
+      const subButtons = document.querySelectorAll('.subheadline-opt-btn');
+
+      subButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          subButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          const index = parseInt(button.getAttribute('data-index'), 10);
+          subPreview.style.opacity = '0';
+          setTimeout(() => {
+            subPreview.innerHTML = subheadlines[index];
+            subPreview.style.opacity = '1';
+          }, 150);
+        });
+      });
+
+      const stories = [
+        'Toda fábrica conhece essa cena: o operador recebe a ficha com os programas da vez para preparar e ajustar. Embora pareça simples, fazer as mesmas edições repetitivas no bloco de notas arquivo por arquivo gera fadiga mental, estresse e risco constante de deixar passar um erro. Por ser uma tarefa manual e desgastante, ela acumula fricções no setup e o fuso acaba ficando parado.',
+        'Toda fábrica tem aquele dia: o lote mudou e agora é preciso ajustar os mesmos parâmetros em 10 programas diferentes. A mesma alteração, dez vezes no bloco de notas. O estresse de repetir a mesma ação manual drena a atenção do operador e induz a erros de digitação.',
+        'Antes: 10 a 20 minutos repetitivos abrindo arquivo por arquivo, sob a tensão de deixar passar um caractere errado que pode quebrar a ferramenta. Depois do FlowNC: a mesma fila preparada em 3 a 10 minutos, com snippets salvos e total clareza visual.',
+        'Você já sabe: a preparação de programas para a máquina gera estresse mental e fricções de raciocínio. Isso não é falta de capacidade do operador — é a limitação de usar um simples bloco de notas. O FlowNC traz tranquilidade para o operador focar no que realmente importa.'
+      ];
+
+      const storyPreview = document.getElementById('preview-story');
+      const storyButtons = document.querySelectorAll('.story-opt-btn');
+
+      storyButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          storyButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          const index = parseInt(button.getAttribute('data-index'), 10);
+          storyPreview.style.opacity = '0';
+          setTimeout(() => {
+            storyPreview.innerHTML = stories[index];
+            storyPreview.style.opacity = '1';
+          }, 150);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

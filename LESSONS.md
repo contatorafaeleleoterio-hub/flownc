@@ -1,5 +1,9 @@
 # Lessons — FlowNC
 
+## 2026-07-06 (sessão 11) — Copy realista de chão de fábrica: foco na fadiga mental, não em tempo exagerado
+- **Evitar estimativas exageradas de tempo em copys de produtos para chão de fábrica.** Falar em "5 horas" ou "uma tarde inteira" para tarefas de setup comuns em 10 programas tira a credibilidade com profissionais da área. O tempo real para preparar ~10 arquivos manual no bloco de notas é de 10 a 20 minutos, reduzindo para 3 a 10 minutos com o FlowNC.
+- **A real Proposta de Valor:** O tempo é consequência. O principal apelo de marketing/conversão é a eliminação do estresse mental do operador, fadiga operacional e os riscos de erros humanos causados por edições manuais repetitivas arquivo por arquivo.
+
 ## 2026-07-05 (auditoria/refatoração — Fase 1) — agentes gerais fazem fan-out sozinhos; ao bater limite, assumir a busca direto
 - **Um agente `general-purpose` instruído a "auditar X" pode preferir instanciar sub-agentes em vez de rodar Grep/Read ele mesmo.** Pedi 3 agentes paralelos (código morto, arquitetura, performance) e os 3 abriram sub-agentes próprios (até 4-5 cada) para dividir o trabalho — multiplicando o consumo de tokens/tempo sem eu ter pedido essa camada extra. Um deles inclusive devolveu só "aguardando os outros agentes" como resposta final, sem achado nenhum, porque ficou esperando os próprios filhos.
 - **Rate limit de sessão derruba agentes em voo sem aviso prévio, e eles voltam com resultado vazio ("You've hit your session limit").** Quando isso acontece, não adianta insistir relançando/retomando o mesmo agente — mais eficiente é o agente principal assumir a lacuna diretamente (Grep/Read/Bash), sem nova camada de sub-agentes. Foi assim que a Fase 1 terminou (achados de performance/dependências e parte do código morto vieram do agente principal, não dos sub-agentes que falharam).

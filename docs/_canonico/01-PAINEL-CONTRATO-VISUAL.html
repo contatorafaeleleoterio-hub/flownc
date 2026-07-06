@@ -210,7 +210,7 @@ button{font-family:inherit;}
 .btn.iconly:hover{background:var(--sec-tint);}
 .btn.iconly.sm{width:32px;height:32px;padding:0;justify-content:center;}
 /* Ações de linha — par canônico Editar/Excluir (.btn-rowedit/.btn-rowdel) */
-.btn-rowedit,.btn-rowdel{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+.btn-rowedit,.btn-rowdel{position:relative;width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
   background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;}
 .btn-rowedit{color:var(--tx-1);}
 .btn-rowdel{color:var(--tx-2);}
@@ -470,7 +470,9 @@ button{font-family:inherit;}
 .explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:var(--sp-8);}
 .explorer-wrap::-webkit-scrollbar{width:8px;}
 .explorer-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-.exphead{display:grid;grid-template-columns:28px minmax(0,1fr) 60px 80px 116px 76px;
+/* Colunas fixas estilo Windows Explorer — nada "anda" quando um campo está vazio.
+   Ordem: checkbox · nome (fixo, sem extensão) · editar · aviso (slot fixo) · chips (flex) · modificado · tamanho · excluir */
+.exphead{display:grid;grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 116px 76px 36px;
   gap:10px;align-items:center;padding:6px var(--sp-16);background:var(--zone);
   border-bottom:1px solid var(--border-strong);font:700 11px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);position:sticky;top:0;z-index:2;}
@@ -479,20 +481,21 @@ button{font-family:inherit;}
 
 .file-entry{border-bottom:1px solid var(--border);}
 .file-entry:last-child{border-bottom:0;}
-.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 60px 80px 116px 76px;
+.exprow{display:grid;grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 116px 76px 36px;
   gap:10px;align-items:center;padding:4px var(--sp-16);font:600 13px/1.2 var(--sans);
   color:var(--tx-1);transition:background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);cursor:default;}
-.col-tp{font:600 12px/1 var(--mono);color:var(--tx-2);text-transform:uppercase;white-space:nowrap;text-align:center;}
 .exprow:hover{background:var(--sec-tint);transform:scale(1.005);}
 .exprow.sel{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);}
 
 /* Linha única e densa (padrão Explorer do DS) — sem caminho por linha (a pasta está no topo) */
 .exprow .nm-line{display:flex;align-items:center;gap:9px;min-width:0;}
-.exprow .nm-line .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;color:var(--tx-1);flex:none;min-width:120px;}
+.exprow .nm-line .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;color:var(--tx-1);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.exprow .warn-slot{display:flex;align-items:center;justify-content:center;min-width:0;}
+.exphead .col-warn{text-align:center;}
 .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);white-space:nowrap;}
 .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;white-space:nowrap;}
 .chips-cell{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;min-width:0;overflow:hidden;}
-.exprow .act{display:flex;justify-content:flex-end;align-items:center;gap:6px;}
+.exprow .act{display:flex;justify-content:center;align-items:center;}
 .marquee-box {
   position: absolute;
   border: 1px dashed var(--accent);
@@ -888,12 +891,12 @@ button{font-family:inherit;}
   .resumo-bar,.topbar{padding:0 var(--sp-16);}
 }
 @media(max-width:1280px){
-  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 60px 80px 116px;}
+  .exphead,.exprow{grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 116px 36px;}
   .exphead .col-sz,.exprow .sz{display:none;}
   .topbar__folder{max-width:200px;}
 }
 @media(max-width:1080px){
-  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 60px 80px;}
+  .exphead,.exprow{grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 36px;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
   /* segmentado das 4 opções: ocupa a linha inteira quando a barra quebra */
@@ -952,8 +955,11 @@ button{font-family:inherit;}
 }
 .screen#sc-lote.editing .col-dt,
 .screen#sc-lote.editing .col-sz,
-.screen#sc-lote.editing .exphead div:nth-child(3),
-.screen#sc-lote.editing .exphead div:nth-child(4) {
+.screen#sc-lote.editing .col-nm,
+.screen#sc-lote.editing .col-edit,
+.screen#sc-lote.editing .col-warn,
+.screen#sc-lote.editing .col-del,
+.screen#sc-lote.editing .warn-slot {
   display: none !important;
 }
 .screen#sc-lote.editing .exphead {
@@ -1209,6 +1215,7 @@ button{font-family:inherit;}
 .edited-mark.done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
 .edited-mark.partial { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-family: var(--mono); }
 .warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
+.btn-rowedit[data-tip]::after,
 .edited-mark[data-tip]::after,
 .warn-badge[data-tip]::after {
   content: attr(data-tip);
@@ -1232,6 +1239,8 @@ button{font-family:inherit;}
   transition: opacity .12s, transform .12s;
   transition-delay: 0.5s;
 }
+.btn-rowedit[data-tip]:hover::after,
+.btn-rowedit[data-tip]:focus-visible::after,
 .edited-mark[data-tip]:hover::after,
 .edited-mark[data-tip]:focus-visible::after,
 .warn-badge[data-tip]:hover::after,
@@ -1676,11 +1685,13 @@ button{font-family:inherit;}
               <div class="explorer-wrap" id="explorer-wrap">
                 <div class="exphead">
                   <div class="chk" id="chk-all" onclick="toggleAll()" title="Selecionar tudo" tabindex="0" role="checkbox" aria-label="Selecionar todos os programas"></div>
-                  <div class="exphead-main"><span id="exp-label">Programa e edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
-                  <div class="col-tp">Tipo</div>
-                  <div class="col-act" style="text-align:right">Ações</div>
+                  <div class="col-nm">Programa</div>
+                  <div class="col-edit" aria-hidden="true"></div>
+                  <div class="col-warn" title="Avisos" aria-label="Avisos">⚠</div>
+                  <div class="exphead-main"><span id="exp-label">Edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
                   <div class="col-dt">Modificado</div>
                   <div class="col-sz">Tamanho</div>
+                  <div class="col-del" aria-hidden="true"></div>
                 </div>
                 <div id="file-rows"></div>
               </div>
@@ -3283,6 +3294,8 @@ function execBadge(f, fi){
   }
   return `<span class="edited-mark partial" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="Executado${when} · ${aplic} de ${n} aplicada(s), ${avisos} com aviso" aria-label="Executado parcial, ${aplic} de ${n}">${aplic}/${n}</span>`;
 }
+// Nome de exibição no Explorer: sem a extensão do arquivo (.NC etc.) — o nome completo segue na lógica e nos tooltips.
+function dispName(n){return String(n).replace(/\.[^.]+$/,'');}
 function warnBadge(f, fi){
   const avisos=f.chips.filter(c=>isAviso(c));
   if(avisos.length===0)return '';
@@ -3338,11 +3351,13 @@ function renderFiles(){
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}${warnBadge(f, fi)}<span class="mono">${f.name}</span>${execBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
-        <div class="col-tp">${f.type || 'NC'}</div>
-        <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono" title="${f.name}">${dispName(f.name)}</span></div>
+        <div class="act act-edit"><button class="btn-rowedit" onclick="openEditor(${fi})" data-tip="Abrir o Editor 2D" aria-label="Abrir ${f.name} no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button></div>
+        <div class="warn-slot">${warnBadge(f, fi)}</div>
+        <div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${execBadge(f, fi)}${chipsHtml}</div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
+        <div class="act act-del"><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho" aria-label="Remover ${f.name} da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       </div>`;
     if(f.expanded===true){
       const detail=document.createElement('div');
@@ -3403,11 +3418,13 @@ function ajustaOverflow() {
     chips.forEach(c => c.style.display = '');
     more.style.display = 'none';
     
-    const cellWidth = cell.clientWidth;
+    let cellWidth = cell.clientWidth;
     if (cellWidth <= 0) return;
-    
+
     let totalWidth = 0;
     const gap = 5;
+    // Badge de conclusão (execBadge) divide a célula com os chips — desconta a largura dele.
+    cell.querySelectorAll('.edited-mark').forEach(m => { cellWidth -= (m.offsetWidth + gap); });
     
     const widths = chips.map(c => c.offsetWidth);
     const moreWidth = 38;
@@ -4671,7 +4688,7 @@ function closeEditor2D() {
   document.querySelector('.topbar__crumb').textContent='Edição';
   
   const elLabel = document.getElementById('exp-label');
-  if (elLabel) elLabel.textContent = 'Programa e edições planejadas';
+  if (elLabel) elLabel.textContent = 'Edições planejadas';
   
   renderFiles();
   guide2D('Abriu Edições em Lote.');

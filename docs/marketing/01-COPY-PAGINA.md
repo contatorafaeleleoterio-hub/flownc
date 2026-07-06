@@ -45,11 +45,11 @@
 |---|---|
 | Kicker (linha acima do H1) | Editor CNC moderno · 100% em português |
 | H1 (v1 no ar) | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
-| H1 ✅ APROVADO p/ v2 (2026-07-05) | A máquina de meio milhão de reais espera. **O bloco de notas manda.** — *candidata nº 8 do banco (contraste Carlton); o H1 do v1 volta ao banco como 🟢 variação de teste A/B. Eco proposital com o H2 do fechamento (bookend).* |
-| Subheadline | Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia, sem contratar ninguém. |
+| H1 ✅ APROVADO p/ v2 (2026-07-06) | Edite 30 programas CNC de uma vez — **sem medo de errar.** — *Aprovado pelo Mestre.* |
+| Subheadline ✅ APROVADA p/ v2 (2026-07-06) | A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar. — *Aprovado pelo Mestre.* |
 | CTA primário | Baixar o FlowNC Beta (grátis) |
 | Microtexto sob o CTA (v1 no ar) | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
-| Microtexto ✅ APROVADO p/ v2 (2026-07-05 — padrão ÚNICO sob TODOS os CTAs, M4) | Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão — *substitui as variações dos §1, §3, §4, §6 e §9 no site v2.* |
+| Microtexto ✅ APROVADO p/ v2 (2026-07-06) | Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão — *substitui as variações anteriores no site v2.* |
 | Alt da imagem | Tela Edições em Lote do FlowNC com programas e chips de alteração *(corrigido 2026-07-05: removido "em dark mode" — o app é tema claro; dark mode é roadmap)* |
 
 ## §2. Dor (Bloco 2 — `#problema`)
