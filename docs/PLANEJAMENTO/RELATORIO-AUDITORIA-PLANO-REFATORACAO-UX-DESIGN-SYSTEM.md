@@ -1,3 +1,5 @@
+> **SUPERADO (2026-07-06)** — consolidado em `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER.md`; especificação vigente das correções: `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`. Referência histórica.
+
 # Relatorio tecnico de auditoria - Plano de refatoracao UX / Design System do FlowNC
 
 Data: 2026-07-05

@@ -1,3 +1,5 @@
+> **REVISADO (2026-07-06)** — execução dada como 28/28 foi auditada: divergências e novas decisões do Mestre estão em `AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` (fonte única vigente das correções; inclui remoção do Acesso rápido do Bloco C3 e exceção aceita dos testes embutidos). Este plano é referência histórica do escopo original.
+
 # PLANO UNIFICADO - UX / DESIGN SYSTEM + EDITOR EM LOTE PADRAO EXPLORER
 
 **Status:** Aguardando aprovacao do Mestre ("pode seguir")

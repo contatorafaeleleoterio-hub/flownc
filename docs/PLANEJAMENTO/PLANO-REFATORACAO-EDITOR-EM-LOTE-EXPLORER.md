@@ -1,3 +1,5 @@
+> **SUPERADO (2026-07-06)** — consolidado em `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER.md`; especificação vigente das correções: `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`. Referência histórica.
+
 # PLANO DE EXECUÇÃO — REFATORAÇÃO DO PAINEL EDITOR EM LOTE (PADRÃO WINDOWS EXPLORER)
 
 **Status:** Pendente de aprovação (Plano revisado, ancorado em código e pronto para execução)  
