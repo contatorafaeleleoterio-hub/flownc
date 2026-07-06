@@ -948,6 +948,23 @@ class FlowNCBridge(QObject):
         return vistos
 
     @Slot(result=str)
+    def getFanucManual(self) -> str:
+        """Manual Fanuc (Biblioteca de Consulta) — markdown para superficie read-only.
+
+        Separado da biblioteca operacional de snippets (library_store); nenhuma
+        edicao passa por aqui. Fonte empacotada junto com o contrato HTML.
+        """
+        import sys
+
+        meipass = getattr(sys, "_MEIPASS", None)
+        root = Path(meipass) if meipass else Path(__file__).resolve().parents[2]
+        path = root / "docs" / "PLANEJAMENTO" / "Manual_Programacao_Fanuc_CNC.md"
+        try:
+            return json.dumps({"ok": True, "markdown": path.read_text(encoding="utf-8")})
+        except OSError as exc:
+            return json.dumps({"ok": False, "error": f"Manual indisponivel: {exc}"})
+
+    @Slot(result=str)
     def undoLastSave(self) -> str:
         """Desfazer a ultima gravacao — backend atual nao expoe undo seguro."""
         return self._err("Desfazer ainda nao esta disponivel neste fluxo")

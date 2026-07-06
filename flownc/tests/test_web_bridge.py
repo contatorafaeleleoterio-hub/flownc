@@ -704,3 +704,14 @@ def test_update_program_edit_id_inexistente_retorna_erro(app, tmp_path) -> None:
     res = json.loads(res_str)
 
     assert res["ok"] is False
+
+
+def test_get_fanuc_manual_retorna_markdown(qapp):
+    """getFanucManual entrega o manual read-only (Biblioteca de Consulta)."""
+    bridge = FlowNCBridge()
+    import json
+
+    r = json.loads(bridge.getFanucManual())
+    assert r["ok"] is True
+    assert "## " in r["markdown"]
+    assert "Fanuc" in r["markdown"] or "FANUC" in r["markdown"]

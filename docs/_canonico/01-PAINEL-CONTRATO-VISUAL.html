@@ -136,6 +136,36 @@ button{font-family:inherit;}
 .machine-select__add{border-top:1px solid var(--border);margin-top:4px;padding-top:10px;color:var(--accent-ac);font-weight:700;}
 .machine-select__add:hover{background:var(--accent-bg);}
 
+/* ===== Referência Fanuc (Biblioteca de Consulta — superfície read-only) ===== */
+.manual-screen{display:flex;gap:14px;height:100%;min-height:0;}
+.manual-nav{flex:0 0 250px;display:flex;flex-direction:column;gap:8px;min-height:0;}
+.manual-nav__search{height:34px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--surface);color:var(--tx-1);font:inherit;font-size:13px;}
+.manual-nav__search:focus-visible{outline:none;border-color:var(--brand-blue);box-shadow:var(--ring);}
+.manual-nav__list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1px;min-height:0;
+  border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:6px;}
+.manual-nav__sec{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;
+  padding:6px 8px;border-radius:var(--radius-sm);color:var(--tx-2);font:inherit;font-size:12.5px;line-height:1.3;}
+.manual-nav__sec:hover{background:var(--sec-tint);color:var(--tx-1);}
+.manual-nav__sec.sel{background:var(--info-bg);color:var(--info);font-weight:700;}
+.manual-nav__sec:focus-visible{outline:none;box-shadow:var(--ring);}
+.manual-body{flex:1;min-width:0;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--surface);padding:18px 22px;}
+.manual-body h2{font-size:17px;margin:0 0 12px;color:var(--tx-1);}
+.manual-body h3{font-size:14px;margin:18px 0 8px;color:var(--tx-1);}
+.manual-body p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--tx-2);}
+.manual-body ul{margin:0 0 10px 18px;font-size:13px;line-height:1.55;color:var(--tx-2);}
+.manual-body code{font-family:var(--mono,monospace);font-size:12px;background:var(--sec-tint);
+  padding:1px 5px;border-radius:4px;color:var(--tx-1);}
+.manual-body pre{background:var(--sec-tint);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:10px 12px;overflow-x:auto;margin:0 0 12px;}
+.manual-body pre code{background:none;padding:0;font-size:12px;line-height:1.5;display:block;}
+.manual-body table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:12.5px;}
+.manual-body th,.manual-body td{border:1px solid var(--border);padding:5px 8px;text-align:left;color:var(--tx-2);}
+.manual-body th{background:var(--sec-tint);color:var(--tx-1);font-weight:700;}
+.manual-body mark{background:var(--warn-bg,#ffe9b8);color:var(--tx-1);border-radius:2px;padding:0 1px;}
+.manual-empty{color:var(--tx-3);font-size:13px;padding:20px;}
+
 /* ===== Menu de Contexto (espelho DS v2.4.0 .ctx) ===== */
 .ctx{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
   box-shadow:var(--shadow-2);min-width:210px;padding:4px 0;display:inline-block;position:absolute;z-index:80;}
@@ -1349,14 +1379,11 @@ button{font-family:inherit;}
     <div class="machine-select" id="machine-select">
       <button class="machine-select__btn" type="button" onclick="toggleMachineSelect(event)" aria-haspopup="listbox" aria-expanded="false" title="Máquina ativa">
         <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg></span>
-        <span id="machine-active">Torno Nardini</span>
+        <span id="machine-active">Máquina</span>
         <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
-      <div class="machine-select__menu" role="listbox" aria-label="Selecionar máquina">
-        <button class="machine-select__opt sel" type="button" role="option" aria-selected="true" onclick="pickMachine(this,'Torno Nardini')">Torno Nardini <span class="ck"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
-        <button class="machine-select__opt" type="button" role="option" aria-selected="false" onclick="pickMachine(this,'Centro Romi D800')">Centro Romi D800</button>
-        <button class="machine-select__opt machine-select__add" type="button" onclick="addMachineStub(event)">+ Adicionar máquina</button>
-      </div>
+      <!-- Menu renderizado a partir de state.machines (ver refreshUI); sem opções hardcoded -->
+      <div class="machine-select__menu" role="listbox" aria-label="Selecionar máquina"></div>
     </div>
     <!-- Stub oculto: pasta-fonte lembrada (preservado para a ponte JS; exibida no importador) -->
     <div class="topbar__folder empty" id="top-folder" hidden aria-hidden="true"><span class="mono" id="top-folder-txt">Nenhuma pasta</span></div>
@@ -1433,10 +1460,11 @@ button{font-family:inherit;}
         <li role="none">
           <span class="sbnav__grp" aria-hidden="true">Referência</span>
           <ul role="list" style="list-style:none;display:flex;flex-direction:column;gap:1px">
-            <li><span class="sbnav__item soon" tabindex="-1" aria-disabled="true" title="Biblioteca de Código ISO — em breve">
+            <!-- Biblioteca de Consulta (exceção aprovada — bloco H): manual Fanuc read-only -->
+            <li><button class="sbnav__item" data-sc="manual" onclick="goScreen('manual')" title="Referência Fanuc">
               <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
-              <span class="sbnav__lbl">Biblioteca ISO</span><span class="sbnav__soon-badge">Em breve</span>
-            </span></li>
+              <span class="sbnav__lbl">Referência Fanuc</span>
+            </button></li>
             <li>
               <button class="sbnav__item" type="button" aria-expanded="false" onclick="toggleSub(this,'sub-tab')" title="Tabelas">
                 <span class="sbnav__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M3 14.5h18"/></svg></span>
@@ -1737,6 +1765,20 @@ button{font-family:inherit;}
           <div class="si"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></div>
           <h2>Editor 2D — Editor Completo</h2>
           <p>Editor individual de G-code com área maior, busca/substituição completa e ferramentas avançadas. O editor rápido (painel direito do Lote) é para ajustes pontuais. Detalhamento na FASE 2.</p>
+        </div>
+      </div>
+
+      <!-- ===== REFERÊNCIA FANUC (Biblioteca de Consulta — read-only) ===== -->
+      <div class="screen" id="sc-manual">
+        <div class="manual-screen">
+          <div class="manual-nav">
+            <input class="manual-nav__search" id="manual-search" type="search" placeholder="Buscar no manual…"
+              oninput="manualFilter(this.value)" onkeydown="if(event.key==='Enter')manualOpenFirstMatch()">
+            <div class="manual-nav__list" id="manual-sections" role="list" aria-label="Seções do manual"></div>
+          </div>
+          <div class="manual-body" id="manual-body" tabindex="0" aria-live="polite">
+            <p class="manual-empty">Carregando o manual…</p>
+          </div>
         </div>
       </div>
 
@@ -2409,39 +2451,20 @@ window.FlowNC.connectBridge = function connectBridge(){
 function toggleNav(){
   setNavCollapsed(!navCollapsed,{clearImportRestore:true});
 }
-// ===== Seletor de Máquina (stub visual — sem troca real de perfil) =====
+// ===== Seletor de Máquina (conteúdo vem de state.machines — ver refreshUI) =====
 function toggleMachineSelect(ev){
   ev.stopPropagation();
   const el=document.getElementById('machine-select');
   const open=el.classList.toggle('open');
   el.querySelector('.machine-select__btn').setAttribute('aria-expanded',open);
 }
-function pickMachine(btn,name){
-  const el=document.getElementById('machine-select');
-  el.querySelectorAll('.machine-select__opt').forEach(o=>{
-    o.classList.remove('sel');o.setAttribute('aria-selected','false');
-    const ck=o.querySelector('.ck');if(ck)ck.remove();
-  });
-  if(!btn.classList.contains('machine-select__add')){
-    btn.classList.add('sel');btn.setAttribute('aria-selected','true');
-    if(!btn.querySelector('.ck')){
-      const ck=document.createElement('span');ck.className='ck';
-      ck.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
-      btn.appendChild(ck);
-    }
-    document.getElementById('machine-active').textContent=name;
-  }
-  el.classList.remove('open');
-  el.querySelector('.machine-select__btn').setAttribute('aria-expanded','false');
-}
-function addMachineStub(ev){ev.stopPropagation();toast('Adicionar máquina — disponível em breve');document.getElementById('machine-select').classList.remove('open');}
 document.addEventListener('click',e=>{if(!e.target.closest('#machine-select')){const m=document.getElementById('machine-select');if(m){m.classList.remove('open');const b=m.querySelector('.machine-select__btn');if(b)b.setAttribute('aria-expanded','false');}}});
 function toggleSub(btn,id){
   const open=btn.getAttribute('aria-expanded')==='true';
   btn.setAttribute('aria-expanded',!open);
   document.getElementById(id).classList.toggle('open',!open);
 }
-const SCREEN_TITLES={lote:['Edição','Edições em Lote'],verify:['Edição','Verificador em Lote'],editor:['Edição','Editor 2D'],dash:['Geral','Painel']};
+const SCREEN_TITLES={lote:['Edição','Edições em Lote'],verify:['Edição','Verificador em Lote'],editor:['Edição','Editor 2D'],dash:['Geral','Painel'],manual:['Referência','Referência Fanuc']};
 // Indicador laranja deslizante do menu: move até o item ativo (mede ao vivo).
 function moveNavTo(btn){var ind=document.getElementById('navInd');if(!ind||!btn||btn.offsetParent===null)return;ind.style.top=btn.offsetTop+'px';ind.style.left=btn.offsetLeft+'px';ind.style.width=btn.offsetWidth+'px';ind.style.height=btn.offsetHeight+'px';ind.style.opacity='1';}
 function goScreen(name){
@@ -2464,6 +2487,101 @@ function goScreen(name){
   const t=SCREEN_TITLES[name]||['',''];
   document.getElementById('top-screen').textContent=t[1];
   document.querySelector('.topbar__crumb').textContent=t[0];
+  if(name==='manual')loadManual();
+}
+
+// ===== Referência Fanuc (Biblioteca de Consulta — read-only, separada dos snippets) =====
+let manualSections=null,manualSelIdx=0,manualTerm='';
+function loadManual(){
+  if(manualSections)return;
+  const b=_bridge();
+  if(!(b&&b.getFanucManual)){
+    document.getElementById('manual-body').innerHTML='<p class="manual-empty">Manual disponível apenas no aplicativo (conteúdo carregado pelo backend).</p>';
+    return;
+  }
+  b.getFanucManual(raw=>{
+    let r={};try{r=JSON.parse(raw);}catch(e){}
+    if(!r.ok){document.getElementById('manual-body').innerHTML='<p class="manual-empty">'+escHtml(r.error||'Manual indisponível.')+'</p>';return;}
+    manualSections=parseManualMd(r.markdown);
+    renderManualNav();
+    manualShowSection(0);
+  });
+}
+function parseManualMd(md){
+  const secs=[];let cur=null;
+  md.split('\n').forEach(line=>{
+    const m=line.match(/^## (.+)$/);
+    if(m){cur={title:m[1].trim(),lines:[]};secs.push(cur);}
+    else if(cur)cur.lines.push(line);
+  });
+  return secs.map(s=>({title:s.title,body:s.lines.join('\n'),lower:(s.title+'\n'+s.lines.join('\n')).toLowerCase()}));
+}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mdInline(s){
+  return s.replace(/`([^`]+)`/g,(_,c)=>'<code>'+c+'</code>')
+          .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+}
+function mdToHtml(md){
+  const out=[];const lines=md.split('\n');let i=0;
+  while(i<lines.length){
+    const l=lines[i];
+    if(l.startsWith('```')){
+      const code=[];i++;
+      while(i<lines.length&&!lines[i].startsWith('```')){code.push(escHtml(lines[i]));i++;}
+      i++;out.push('<pre><code>'+code.join('\n')+'</code></pre>');continue;
+    }
+    if(/^### /.test(l)){out.push('<h3>'+mdInline(escHtml(l.slice(4)))+'</h3>');i++;continue;}
+    if(/^\|/.test(l)){
+      const rows=[];
+      while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++;}
+      const html=rows.filter(r=>!/^\|[\s:|-]+\|$/.test(r)).map((r,ri)=>{
+        const tag=ri===0?'th':'td';
+        const cells=r.replace(/^\||\|$/g,'').split('|').map(c=>'<'+tag+'>'+mdInline(escHtml(c.trim()))+'</'+tag+'>').join('');
+        return '<tr>'+cells+'</tr>';
+      }).join('');
+      out.push('<table>'+html+'</table>');continue;
+    }
+    if(/^[-*] /.test(l)){
+      const items=[];
+      while(i<lines.length&&/^[-*] /.test(lines[i])){items.push('<li>'+mdInline(escHtml(lines[i].slice(2)))+'</li>');i++;}
+      out.push('<ul>'+items.join('')+'</ul>');continue;
+    }
+    if(l.trim()===''){i++;continue;}
+    const para=[];
+    while(i<lines.length&&lines[i].trim()!==''&&!/^(###? |\||```|[-*] )/.test(lines[i])){para.push(lines[i]);i++;}
+    out.push('<p>'+mdInline(escHtml(para.join(' ')))+'</p>');
+  }
+  return out.join('');
+}
+function renderManualNav(){
+  const list=document.getElementById('manual-sections');
+  const term=manualTerm.toLowerCase();
+  let html='';
+  (manualSections||[]).forEach((s,i)=>{
+    if(term&&!s.lower.includes(term))return;
+    html+='<button class="manual-nav__sec'+(i===manualSelIdx?' sel':'')+'" type="button" onclick="manualShowSection('+i+')">'+escHtml(s.title)+'</button>';
+  });
+  list.innerHTML=html||'<p class="manual-empty">Nenhuma seção encontrada.</p>';
+}
+function manualShowSection(i){
+  if(!manualSections||!manualSections[i])return;
+  manualSelIdx=i;
+  let html='<h2>'+escHtml(manualSections[i].title)+'</h2>'+mdToHtml(manualSections[i].body);
+  const term=manualTerm.trim();
+  if(term){
+    const re=new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi');
+    html=html.replace(re,'<mark>$1</mark>');
+  }
+  const body=document.getElementById('manual-body');
+  body.innerHTML=html;body.scrollTop=0;
+  renderManualNav();
+}
+function manualFilter(v){manualTerm=v||'';renderManualNav();}
+function manualOpenFirstMatch(){
+  const term=manualTerm.toLowerCase();
+  if(!term||!manualSections)return;
+  const idx=manualSections.findIndex(s=>s.lower.includes(term));
+  if(idx>=0)manualShowSection(idx);
 }
 
 // ===== TABS =====

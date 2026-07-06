@@ -171,3 +171,56 @@ def test_set_machine_command():
     # Tenta setar para maquina inexistente
     with pytest.raises(MachineError):
         set_machine_command("nao-existe", "fanuc")
+
+
+def test_migra_indice_legado_para_maq_padrao():
+    """Indice legado (ids fora do padrao maq-0N) e migrado preservando nomes."""
+    maquinas_dir = _get_maquinas_dir()
+    # Monta o cenario legado: 2 maquinas com ids proprios, uma sem command
+    for old_id, content in [("torno-nardini", "NARDINI"), ("centro-romi", "ROMI")]:
+        d = maquinas_dir / old_id
+        (d / "presets").mkdir(parents=True)
+        (d / "library.json").write_text(json.dumps([{"find": content}]), encoding="utf-8")
+    index_path = _get_index_path()
+    index_path.write_text(json.dumps({
+        "active_machine_id": "centro-romi",
+        "machines": [
+            {"id": "torno-nardini", "name": "Torno Nardini"},
+            {"id": "centro-romi", "name": "Centro Romi", "command": "fanuc"},
+        ],
+    }), encoding="utf-8")
+
+    ensure_machine_store_initialized()
+
+    with index_path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    ids = [m["id"] for m in data["machines"]]
+    assert ids == ["maq-01", "maq-02", "maq-03", "maq-04", "maq-05"]
+    # Nomes editaveis preservados e command garantido
+    assert data["machines"][0]["name"] == "Torno Nardini"
+    assert data["machines"][1]["name"] == "Centro Romi"
+    assert all(m["command"] == "fanuc" for m in data["machines"])
+    # Maquina ativa remapeada para o novo id
+    assert data["active_machine_id"] == "maq-02"
+    assert get_active_machine_id() == "maq-02"
+    # Dados das pastas legadas movidos para as pastas padrao
+    with (maquinas_dir / "maq-01" / "library.json").open(encoding="utf-8") as f:
+        assert json.load(f)[0]["find"] == "NARDINI"
+    with (maquinas_dir / "maq-02" / "library.json").open(encoding="utf-8") as f:
+        assert json.load(f)[0]["find"] == "ROMI"
+    # Maquinas novas (03..05) ganham a semente padrao
+    assert (maquinas_dir / "maq-03" / "library.json").exists()
+
+
+def test_migracao_nao_mexe_em_indice_ja_no_padrao():
+    """Indice atual (com maq-0N e maquinas extras do usuario) fica intacto."""
+    ensure_machine_store_initialized()
+    extra_id = create_machine("Fresadora Extra")
+    index_path = _get_index_path()
+    before = index_path.read_text(encoding="utf-8")
+
+    ensure_machine_store_initialized()
+
+    assert index_path.read_text(encoding="utf-8") == before
+    assert any(m["id"] == extra_id for m in list_machines())

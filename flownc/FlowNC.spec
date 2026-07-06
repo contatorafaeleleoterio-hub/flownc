@@ -13,6 +13,8 @@ a = Analysis(
         # UI real (HTML) carregada pelo web_shell + recursos que o HTML referencia
         # por caminho relativo: fontes em ../../flownc/assets/fonts e logo em ../logo.
         ('../docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html', 'docs/_canonico'),
+        # Manual Fanuc — fonte da Biblioteca de Consulta read-only (bridge getFanucManual)
+        ('../docs/PLANEJAMENTO/Manual_Programacao_Fanuc_CNC.md', 'docs/PLANEJAMENTO'),
         ('assets/fonts', 'flownc/assets/fonts'),
         ('assets/js', 'flownc/assets/js'),
         ('../docs/logo', 'docs/logo'),

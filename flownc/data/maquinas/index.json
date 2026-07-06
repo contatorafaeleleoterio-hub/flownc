@@ -1,13 +1,29 @@
 {
-  "active_machine_id": "centro-romi",
+  "active_machine_id": "maq-02",
   "machines": [
     {
-      "id": "torno-nardini",
-      "name": "Torno Nardini"
+      "id": "maq-01",
+      "name": "Torno Nardini",
+      "command": "fanuc"
     },
     {
-      "id": "centro-romi",
+      "id": "maq-02",
       "name": "Centro Romi",
+      "command": "fanuc"
+    },
+    {
+      "id": "maq-03",
+      "name": "MAQ-03",
+      "command": "fanuc"
+    },
+    {
+      "id": "maq-04",
+      "name": "MAQ-04",
+      "command": "fanuc"
+    },
+    {
+      "id": "maq-05",
+      "name": "MAQ-05",
       "command": "fanuc"
     }
   ]

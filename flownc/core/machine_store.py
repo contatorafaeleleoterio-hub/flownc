@@ -10,6 +10,7 @@ import re
 import shutil
 import unicodedata
 from pathlib import Path
+from typing import Any
 
 DEFAULT_MACHINES: list[dict[str, str]] = [
     {"id": "maq-01", "name": "MAQ-01", "command": "fanuc"},
@@ -214,10 +215,13 @@ def ensure_machine_store_initialized() -> None:
 
     index_path = _get_index_path()
     if index_path.exists():
-        # Apenas carrega a maquina ativa do index
+        # Carrega o indice e migra o formato legado (ids fora do padrao maq-0N)
         try:
             with index_path.open("r", encoding="utf-8") as f:
                 data = json.load(f)
+            if _migrate_legacy_index(data):
+                _write_index_atomic(index_path, data)
+                log.info("indice de maquinas migrado para o padrao maq-01..05")
             _active_machine_id = data.get("active_machine_id", "maq-01")
             log.info("maquina ativa carregada do indice: %s", _active_machine_id)
         except Exception as exc:
@@ -289,6 +293,69 @@ def ensure_machine_store_initialized() -> None:
     _write_index_atomic(index_path, index_data)
     _active_machine_id = "maq-01"
     log.info("inicializacao do machine store completa com 5 maquinas padrao")
+
+
+def _migrate_legacy_index(data: dict[str, Any]) -> bool:
+    """Migra o indice legado (ids fora do padrao) para o padrao maq-01..05.
+
+    O formato legado e reconhecido quando NENHUM id segue `maq-0N` — nesse caso
+    cada maquina existente e remapeada, em ordem, para `maq-01`, `maq-02`, ...
+    preservando o nome editavel e garantindo `command: fanuc`. A lista e
+    completada ate as 5 maquinas padrao. Indices ja no formato atual (incluindo
+    maquinas extras criadas pelo usuario) nao sao alterados.
+
+    Retorna True se o indice foi alterado (o chamador grava em disco).
+    """
+    machines = data.get("machines", [])
+    default_ids = [m["id"] for m in DEFAULT_MACHINES]
+    if not machines or any(m.get("id") in default_ids for m in machines):
+        return False
+
+    maquinas_dir = _get_maquinas_dir()
+    src_lib_path = None
+    try:
+        import app_paths
+        src_lib_path = app_paths.data_default_dir() / "library.json"
+    except Exception:
+        pass
+
+    migrated: list[dict[str, str]] = []
+    old_to_new: dict[str, str] = {}
+    for i, m in enumerate(machines[: len(default_ids)]):
+        old_id = str(m.get("id", ""))
+        new_id = default_ids[i]
+        old_to_new[old_id] = new_id
+        migrated.append({
+            "id": new_id,
+            "name": str(m.get("name") or new_id.upper()),
+            "command": str(m.get("command") or "fanuc"),
+        })
+        # Move os dados da pasta legada para a pasta padrao (sem apagar nada)
+        old_dir = maquinas_dir / old_id
+        new_dir = maquinas_dir / new_id
+        if old_dir.is_dir():
+            try:
+                if not new_dir.exists():
+                    old_dir.rename(new_dir)
+                else:
+                    shutil.copytree(old_dir, new_dir, dirs_exist_ok=True)
+                    old_dir.rename(maquinas_dir / f"_legado-{old_id}")
+            except Exception as exc:
+                log.error("falha ao mover pasta legada '%s': %s", old_id, exc)
+
+    # Completa ate as 5 maquinas padrao
+    for default in DEFAULT_MACHINES[len(migrated):]:
+        migrated.append(dict(default))
+        m_dir = maquinas_dir / default["id"]
+        m_dir.mkdir(parents=True, exist_ok=True)
+        (m_dir / "presets").mkdir(exist_ok=True)
+        if src_lib_path and src_lib_path.exists() and not (m_dir / "library.json").exists():
+            shutil.copy2(src_lib_path, m_dir / "library.json")
+
+    data["machines"] = migrated
+    old_active = str(data.get("active_machine_id", ""))
+    data["active_machine_id"] = old_to_new.get(old_active, default_ids[0])
+    return True
 
 
 # ---------- Helpers Internos ----------

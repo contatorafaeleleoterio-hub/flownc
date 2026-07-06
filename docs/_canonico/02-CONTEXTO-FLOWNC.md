@@ -243,6 +243,7 @@ Os **tokens e componentes** (cor, tipografia, estados, peças de UI) vêm do des
 - Não criar UI no app sem que o desenho correspondente exista antes **no design system / proposta de design**.
 - Não usar nenhum painel/tela/protótipo anterior como base — o desenho é feito do zero (§12).
 - **Não detalhar, especificar nem implementar as funções futuras da §4** — só listá-las no menu (desabilitadas / "em breve").
+  - **Exceção aprovada (bloco H do plano UX/Explorer):** a **Biblioteca de Consulta** (§9, Biblioteca 1 — referência técnica) **sai do estado "em breve" e entra no v4** como superfície **read-only** com o manual Fanuc (fonte: `docs/PLANEJAMENTO/Manual_Programacao_Fanuc_CNC.md`), com navegação por seções e busca simples, **separada** da biblioteca Operacional de snippets. As demais funções futuras da §4 continuam "em breve".
 
 ---
 
