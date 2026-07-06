@@ -3,13 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowNC — O editor CNC moderno para o chão de fábrica</title>
-  <meta name="description" content="Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou.">
-  <link rel="icon" href="assets/img/flownc.ico">
-  <link rel="stylesheet" href="style.css">
   <script>
-    // Detecção automática de dispositivo: celular vai para a versão
-    // app-native (mobile.html); desktop permanece nesta página.
+    // Detecção automática de dispositivo: redireciona celular para a versão móvel dedicada (mobile.html)
     (function () {
       try {
         var isMobile = window.matchMedia('(max-width: 768px)').matches
@@ -17,664 +12,611 @@
         if (isMobile) {
           location.replace('mobile.html');
         }
-      } catch (e) { /* fallback: mantém a versão desktop responsiva */ }
+      } catch (e) { /* fallback: mantém desktop */ }
     })();
   </script>
+  <title>FlowNC — O editor CNC moderno para o chão de fábrica</title>
+  <meta name="description" content="Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou.">
+  <link rel="icon" href="assets/img/flownc.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/img/hero-lote-completo@2x.webp"
+        imagesrcset="assets/img/hero-lote-completo@1x.webp 800w, assets/img/hero-lote-completo@2x.webp 1600w">
 </head>
 <body>
 
-  <!-- ── Cabeçalho / Sticky Nav ── -->
-  <header class="navbar">
-    <div class="container">
-      <a href="#inicio" class="brand">
-        <img src="assets/img/logo_flownc.png" alt="FlowNC">
-        <span class="brand-badge">Beta v4.0</span>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="FlowNC — início da página">
+        <img src="assets/img/logo_flownc.png" alt="FlowNC" width="206" height="32">
+        <span class="badge-beta">Beta v4.0</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#problema">O Problema</a></li>
-        <li><a href="#solucao">Solução</a></li>
-        <li><a href="#economia">Economia</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <div style="display:flex; gap:12px; align-items:center;">
-        <a href="#baixar" class="nav-cta">Baixar grátis</a>
-      </div>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#problema">O Problema</a>
+        <a href="#solucao">Solução</a>
+        <a href="#economia">Economia</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn cta btn-header" href="#baixar" aria-label="Baixar o FlowNC Beta grátis">Baixar grátis</a>
     </div>
   </header>
 
-  <!-- ── Bloco 1 — Hero ── -->
-  <section id="inicio" class="sec-dark hero-section">
-    <div class="hero-bg-code" aria-hidden="true">
-O1001 (USINAGEM BLOCO MOTOR)
-N10 G21 G90 G40 G80
-N20 T01 M06 (FRESA TOPO D16)
-N30 G00 G54 X0.0 Y0.0 S2800 M03
-N40 G43 H01 Z50.0 M08
-N50 G01 Z-2.0 F350
-N60 X120.0 F500
-N70 G02 X140.0 Y20.0 R20.0
-N80 G01 Y80.0
-N90 G00 Z50.0 M09
-N100 M30
-    </div>
-    <div class="container">
-      <div class="hero-content">
-        <span class="sec-scanner">Editor CNC moderno · 100% em português</span>
-        <h1 class="hero-headline">
-          Sua máquina foi feita pra rodar a noite inteira.<br>
-          <span>Seus programas estão prontos pra isso?</span>
-        </h1>
-        <p class="hero-subheadline">
-          Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou. A máquina para de esperar programa e você ganha horas de produção por dia, sem contratar ninguém.
-        </p>
-        <div class="hero-cta-group">
-          <a href="#baixar" class="btn btn-primary">Baixar o FlowNC Beta (grátis)</a>
-          <span class="micro-text">Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão</span>
-        </div>
-      </div>
-      <div class="hero-showcase">
-        <!-- 📷 HERO-01 -->
-        <img src="assets/img/hero-lote-completo@2x.png" alt="Tela Edições em Lote do FlowNC com programas e chips de alteração">
-      </div>
-    </div>
-  </section>
+  <main id="conteudo">
 
-  <!-- ── Bloco 2 — Dor (O Problema) ── -->
-  <section id="problema" class="sec-light section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">O gargalo não é a sua máquina — é o preparo dos programas.</span>
-        <h2 class="sec-title">A rotina que trava o chão de fábrica</h2>
-      </div>
-      <div class="storytelling-box">
-        <p>Toda fábrica conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho — e tanto medo de deixar passar erro — que o operador empurra pra depois. Resultado: um equipamento de centenas de milhares de reais parado, esperando texto.</p>
-      </div>
-      <div class="pain-grid">
-        <!-- Card 1 -->
-        <div class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <section id="inicio" class="sec-dark hero" aria-label="Apresentação">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Editor CNC moderno · 100% em português</p>
+          <h1>Edite 30 programas CNC de uma vez — <strong>sem medo de errar.</strong></h1>
+          <p class="hero-sub">A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar.</p>
+          <div class="hero-cta">
+            <a class="btn cta" href="#baixar" aria-label="Baixar o FlowNC Beta grátis">Baixar o FlowNC Beta (grátis)</a>
+            <p class="cta-microcopy">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
           </div>
-          <h3>Máquina esperando programa</h3>
-          <p>O magazine está montado, a máquina podia emendar um programa no outro a noite toda. Mas preparar a fila no bloco de notas dá tanto trabalho que ninguém monta — e o fuso fica parado.</p>
+          <p class="badge-national">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            Funciona 100% offline — seus arquivos ficam no seu PC
+          </p>
         </div>
-        <!-- Card 2 -->
-        <div class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-          </div>
-          <h3>Retrabalho</h3>
-          <p>O cliente mudou o inserto e agora são 30 programas pra corrigir. Um por um. A mesma edição, trinta vezes. Quando termina, o turno já acabou.</p>
-        </div>
-        <!-- Card 3 -->
-        <div class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3>Torre de Babel</h3>
-          <p>Fanuc fala uma língua, Siemens fala outra, Haas fala outra. Usar o código errado na máquina errada é receita pra alarme — ou pior.</p>
-        </div>
-        <!-- Card 4 -->
-        <div class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>Medo de errar</h3>
-          <p>Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo. Esse medo trava o operador antes de cada envio.</p>
-        </div>
+        <figure class="hero-media">
+          <video autoplay loop muted playsinline width="1600" height="900" poster="assets/img/hero-lote-completo@2x.webp" style="border: 1px solid var(--border-dark); border-radius: var(--radius-md); box-shadow: var(--shadow-dark); background: var(--surface-dark); width: 100%; height: auto;">
+            <source src="assets/img/hero-demo-loop.webm" type="video/webm">
+            <source src="assets/img/hero-demo-loop.mp4" type="video/mp4">
+            <img src="assets/img/hero-lote-completo@2x.webp"
+                 srcset="assets/img/hero-lote-completo@1x.webp 800w, assets/img/hero-lote-completo@2x.webp 1600w"
+                 sizes="(max-width: 1024px) 92vw, 620px"
+                 alt="Demonstração do FlowNC: edições em lote e chips de alteração em tempo real"
+                 width="1600" height="900" loading="eager" fetchpriority="high">
+          </video>
+        </figure>
       </div>
-      <div class="center-btn">
-        <a href="#solucao" class="btn btn-ghost">Veja como resolver ↓</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Bloco 3 — Solução ── -->
-  <section id="solucao" class="sec-surface section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">FlowNC: edite em lote, confira antes de gravar e publique com confiança — tudo em português.</span>
-        <h2 class="sec-title">A fila do dia montada em minutos — não em uma tarde inteira.</h2>
-        <p class="sec-subtitle">O FlowNC é o editor CNC moderno, em português, que transforma horas de preparo manual em minutos de trabalho conferido — do lote inteiro ao último caractere.</p>
-      </div>
-
-      <!-- Pilar 1 -->
-      <div class="pilar-row">
-        <div class="pilar-text">
-          <span class="pilar-badge">EDIÇÃO EM LOTE</span>
-          <h3>Monte a alteração uma vez. Aplique na pasta inteira.</h3>
-          <p>Selecione os programas, configure a troca (substituir, inserir bloco, remover comando ou renomear) e veja exatamente o que vai mudar em cada arquivo — antes de gravar qualquer coisa. O que levava uma tarde, termina em minutos.</p>
-          <div class="pilar-proof">
-            <strong>Na prática:</strong> monte a troca (ex.: M08 → M07), selecione 30 programas e cada arquivo mostra o seu chip com o que será alterado — nada muda antes de você mandar.
-          </div>
+    <section id="problema" class="sec-light" aria-label="Problema">
+      <div class="container">
+        <div class="prob-intro">
+          <p class="kicker">O gargalo não é a sua máquina — é o preparo dos programas.</p>
+          <h2>A rotina que trava o chão de fábrica</h2>
+          <p class="storytelling">Toda fábrica conhece essa cena: o operador recebe a ficha com os programas da vez para preparar e ajustar. Embora pareça simples, fazer as mesmas edições repetitivas no bloco de notas arquivo por arquivo gera fadiga mental, estresse e risco constante de deixar passar um erro. Por ser uma tarefa manual e desgastante, ela acumula fricções no setup e o fuso acaba ficando parado.</p>
         </div>
-        <div class="pilar-img">
-          <!-- 📷 SOL-01 / HERO-01 -->
-          <img src="assets/img/hero-lote-completo@2x.png" alt="Chips de alteração aparecendo na lista do FlowNC">
+        <div class="dores-grid">
+          <article class="card dor-card">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <h3>Máquina esperando programa</h3>
+            <p>A máquina está pronta para rodar sem parar. Mas a fadiga de preparar os arquivos de forma manual e repetitiva no bloco de notas trava a agilidade do operador, criando fricção no setup.</p>
+          </article>
+          <article class="card dor-card">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            <h3>Retrabalho</h3>
+            <p>O lote mudou e agora é preciso ajustar os mesmos parâmetros em 10 programas diferentes. A mesma alteração, dez vezes no bloco de notas. O estresse de repetir a mesma ação manual drena a atenção do operador.</p>
+          </article>
+          <article class="card dor-card">
+            <!-- DOR-03: Torre de Babel / Dialetos Incompatíveis -->
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22"/>
+              <path d="M18 2l4 4-4 4"/>
+              <path d="M2 6h1.4c1.3 0 2.5.6 3.3 1.7l.8 1.1"/>
+              <path d="M14.5 14.5 16 16.5c.8 1.1 2 1.7 3.3 1.7H22"/>
+              <path d="M18 22l4-4-4-4"/>
+            </svg>
+            <h3>Torre de Babel</h3>
+            <p>Fanuc fala uma língua, Siemens fala outra, Haas fala outra. Usar o código errado na máquina errada é receita pra alarme — ou pior.</p>
+          </article>
+          <article class="card dor-card">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <h3>Medo de errar</h3>
+            <p>Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo. Esse medo trava o operador antes de cada envio.</p>
+          </article>
         </div>
-      </div>
-
-      <!-- Pilar 2 -->
-      <div class="pilar-row">
-        <div class="pilar-text">
-          <span class="pilar-badge">CONFERÊNCIA</span>
-          <h3>Conflitos aparecem antes. Resultados aparecem depois.</h3>
-          <p>Se um código não existe no programa ou se há conflito entre alterações, o FlowNC avisa com um badge âmbar <strong>antes</strong> de você executar. Depois, o relatório mostra exatamente o que foi aplicado em cada programa — linha por linha.</p>
-          <div class="pilar-proof">
-            <strong>Na prática:</strong> ao final, o relatório confirma "30 de 30 programas alterados", troca por troca, linha por linha — é a sua conferência documentada antes de mandar pra máquina.
-          </div>
-        </div>
-        <div class="pilar-img">
-          <!-- 📷 SOL-02 -->
-          <img src="assets/img/solucao-relatorio-auditoria@2x.png" alt="Relatório pós-execução detalhado e alertas de auditoria">
+        <div class="prob-actions">
+          <a class="btn ghost" href="#solucao">Veja como resolver ↓</a>
         </div>
       </div>
+    </section>
 
-      <!-- Pilar 3 -->
-      <div class="pilar-row">
-        <div class="pilar-text">
-          <span class="pilar-badge">EDITOR</span>
-          <h3>Código colorido, clique interativo, desfazer — dentro do mesmo app.</h3>
-          <p>O editor destaca cada família de código por cor (G em azul, M em laranja, coordenadas em verde, comentários em cinza), com pesquisa rápida, ir para linha (Ctrl+G) e desfazer imediato após salvar. Tudo no mesmo ambiente, sem trocar de programa.</p>
-          <div class="pilar-proof">
-            <strong>Na prática:</strong> com cada família numa cor, um comando fora do lugar salta aos olhos na hora — antes de ir pra máquina, não depois do alarme.
-          </div>
-        </div>
-        <div class="pilar-img">
-          <!-- 📷 SOL-03 -->
-          <img src="assets/img/solucao-editor-2d@2x.png" alt="Editor 2D com realce de sintaxe em cores">
-        </div>
-      </div>
-
-      <!-- Pilar 4 -->
-      <div class="pilar-row">
-        <div class="pilar-text">
-          <span class="pilar-badge">BIBLIOTECA POR MÁQUINA</span>
-          <h3>Seus cabeçalhos, ciclos e sub-rotinas a um clique — organizados por máquina.</h3>
-          <p>Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e snippets. Salvou uma vez, usa sempre. Troca de máquina no seletor do topo e o FlowNC carrega a biblioteca certa.</p>
-          <div class="pilar-proof">
-            <strong>Na prática:</strong> troque do torno para o centro no seletor do topo e a biblioteca certa carrega na hora — comando de Fanuc não vai parar no programa da Siemens.
-          </div>
-        </div>
-        <div class="pilar-img">
-          <!-- 📷 SOL-04 -->
-          <img src="assets/img/solucao-perfil-maquina@2x.png" alt="Seletor de máquina e biblioteca de snippets">
-        </div>
-      </div>
-
-      <!-- Faixa Em Breve -->
-      <div class="roadmap-banner">
-        No roadmap: validação de códigos perigosos em tempo real · tradução automática entre dialetos de controladores.<br>
-        Quando estiver pronto, você será o primeiro a saber.
-      </div>
-
-      <div class="center-btn" style="margin-top: 48px;">
-        <a href="#baixar" class="btn btn-primary">Baixar o FlowNC Beta (grátis)</a>
-        <div class="micro-text" style="margin-top: 8px;">Grátis até 01/09/2026 · Windows · Funciona offline</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Bloco 4 — ROI / Economia ── -->
-  <section id="economia" class="sec-dark section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">Faça a conta: 5 horas de edição manual viram minutos — e cada hora de fuso parado custa mais que meses de FlowNC.</span>
-        <h2 class="sec-title">Mais horas de fuso girando, com a mesma equipe.</h2>
-        <p class="sec-subtitle">Cenário real de uma fábrica com 30 programas para ajustar:</p>
-      </div>
-
-      <div class="roi-table-wrap">
-        <table class="table-compare">
-          <thead>
-            <tr>
-              <th>Parâmetro</th>
-              <th>Na mão (bloco de notas)</th>
-              <th class="col-hl">Com o FlowNC</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Tempo</strong></td>
-              <td>~10 min por programa × 30 = <strong>~5 horas</strong></td>
-              <td class="col-hl">Montar a alteração + executar = <strong>minutos</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Custo do operador</strong></td>
-              <td>~5h × R$20/h = <strong>~R$100 por lote</strong></td>
-              <td class="col-hl">Fração do tempo</td>
-            </tr>
-            <tr>
-              <td><strong>Risco</strong></td>
-              <td>Cada arquivo aberto é uma chance de erro</td>
-              <td class="col-hl">Pré-visualização + aviso antes de gravar</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="micro-text" style="text-align: center; margin-bottom: 48px;">(Valores médios de mercado — faça a conta com os seus.)</p>
-
-      <!-- 🎨 ROI-01 Infográfico Inline -->
-      <div class="svg-showcase">
-        <h4>Tempo para alterar 30 programas</h4>
-        <div class="bar-row">
-          <div class="bar-label"><span>Na mão (bloco de notas)</span><span>~5 horas</span></div>
-          <div class="bar-track"><div class="bar-fill bar-gray">~5h de edição manual cansativa</div></div>
-        </div>
-        <div class="bar-row" style="margin-bottom: 0;">
-          <div class="bar-label"><span style="color: #60A5FA;">Com o FlowNC</span><span style="color: #60A5FA;">Minutos</span></div>
-          <div class="bar-track"><div class="bar-fill bar-orange">Minutos</div></div>
-        </div>
-      </div>
-
-      <div class="roi-cards-row">
-        <div class="roi-card">
-          <h4>Hora-máquina parada</h4>
-          <p>Uma hora de máquina parada custa entre R$150 e R$250 na maioria das fábricas brasileiras. Uma fresa de topo quebrada por código errado custa de R$150 a R$600. O FlowNC custa menos que um inserto.</p>
-        </div>
-        <div class="roi-card">
-          <h4>Utilização por turno</h4>
-          <p>Sua máquina só dá lucro com o fuso girando. Programas prontos e conferidos em minutos significam a fila do dia montada cedo — e a máquina emendando um programa no outro, inclusive à noite. Cada hora a mais de fuso por dia é produção que você já estava pagando pra ter, mas não tinha.</p>
-        </div>
-      </div>
-
-      <div class="center-btn">
-        <a href="#baixar" class="btn btn-primary">Baixar o FlowNC Beta (grátis)</a>
-        <div class="micro-text" style="margin-top: 8px;">Grátis até 01/09/2026 · Funciona offline · Sem cartão</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Bloco 5 — Comparativo ── -->
-  <section id="comparativo" class="sec-light section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">Por que não continuar no grátis? Porque grátis não edita em lote, não avisa conflito, não gera relatório e não fala português.</span>
-        <h2 class="sec-title">FlowNC vs. o que você usa hoje</h2>
-      </div>
-
-      <div class="roi-table-wrap">
-        <table class="table-feature">
-          <thead>
-            <tr>
-              <th>Recurso</th>
-              <th>FlowNC</th>
-              <th>Grátis (Notepad++ / NC Viewer)</th>
-              <th>Editores tradicionais (em inglês)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Edição em lote (pasta inteira)</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>— ou limitado</td>
-            </tr>
-            <tr>
-              <td>Pré-visualização antes de gravar</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <td>Avisos de conflito</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>Parcial</td>
-            </tr>
-            <tr>
-              <td>Relatório do que mudou</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>Parcial</td>
-            </tr>
-            <tr>
-              <td>Interface em português (PT-BR)</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <td>Suporte em português</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <td>Interface moderna (2026)</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>— (visual de 2005)</td>
-            </tr>
-            <tr>
-              <td>Perfis por máquina</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <td>Snippets editáveis por máquina</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>Parcial</td>
-            </tr>
-            <tr>
-              <td>Preço em R$</td>
-              <td>✓ (grátis no beta)</td>
-              <td>Grátis</td>
-              <td>US$250–575 (dólar)</td>
-            </tr>
-            <tr>
-              <td>Funciona 100% offline</td>
-              <td>✓</td>
-              <td>Parcial</td>
-              <td>✓</td>
-            </tr>
-            <tr>
-              <td>Pix na compra (pós-beta)</td>
-              <td>✓</td>
-              <td>—</td>
-              <td>—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="micro-text" style="text-align: center; color: var(--tx-3-light);">(Comparação baseada em recursos publicados dos concorrentes em julho/2026.)</p>
-    </div>
-  </section>
-
-  <!-- ── Bloco 6 — Depoimentos & Prova ── -->
-  <section id="depoimentos" class="sec-surface section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">Feito no Brasil, em português, por quem entende a rotina da usinagem.</span>
-        <h2 class="sec-title">Seja um dos primeiros a testar</h2>
-      </div>
-      <div class="storytelling-box">
-        <p>O FlowNC está em fase beta — e os primeiros testadores estão ajudando a moldar o produto. Se você trabalha com programação CNC no dia a dia, sua opinião vale mais do que qualquer pesquisa de mercado.</p>
-        <p style="margin-top: 16px;">Queremos saber: o que funciona, o que falta, o que atrapalha. Em troca, você recebe acesso antecipado e gratuito ao FlowNC completo — enquanto os outros ainda vão estar editando no bloco de notas.</p>
-      </div>
-
-      <!-- Benefícios de fundador (sem depoimento inventado — prova social entra quando existir de verdade) -->
-      <div class="testimonials-grid">
-        <div class="testi-card">
-          <h4 style="font-size: 18px; margin-bottom: 12px; color: var(--tx-1-light);">Acesso completo, grátis</h4>
-          <p style="color: var(--tx-2-light); font-size: var(--f-sm);">Todos os recursos liberados até 01/09/2026. Sem versão capada, sem função escondida atrás de cadastro — o FlowNC inteiro, de graça, durante o beta.</p>
-        </div>
-        <div class="testi-card">
-          <h4 style="font-size: 18px; margin-bottom: 12px; color: var(--tx-1-light);">Você molda o produto</h4>
-          <p style="color: var(--tx-2-light); font-size: var(--f-sm);">O que os primeiros testadores apontarem — o que funciona, o que falta, o que atrapalha — vira prioridade de desenvolvimento. Seu feedback vai direto pra quem faz o app.</p>
-        </div>
-        <div class="testi-card">
-          <h4 style="font-size: 18px; margin-bottom: 12px; color: var(--tx-1-light);">Condição de fundador</h4>
-          <p style="color: var(--tx-2-light); font-size: var(--f-sm);">Quem participa do beta é avisado primeiro do lançamento oficial e garante condição especial de preço — antes de todo mundo.</p>
-        </div>
-      </div>
-
-      <div class="center-btn">
-        <a href="#baixar" class="btn btn-primary">Quero testar o FlowNC Beta</a>
-        <div class="micro-text" style="margin-top: 8px;">Grátis até 01/09/2026 · Só pede um e-mail</div>
-      </div>
-
-      <div class="center-btn">
-        <!-- 🎨 PROVA-03 -->
-        <span class="badge-national">
-          🇧🇷 Feito no Brasil · Suporte em PT-BR · Dados 100% no seu PC
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Bloco 7 — Oferta Beta ── -->
-  <section id="baixar" class="sec-dark section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">Sem cartão, sem cadastro longo — só o e-mail pra te avisar das versões novas.</span>
-        <h2 class="sec-title">Grátis durante o beta. Em troca, queremos seu feedback.</h2>
-        <p class="sec-subtitle">O FlowNC Beta é gratuito até <strong>01/09/2026</strong>. Não precisa de cartão, não precisa de cadastro longo — só um e-mail para avisarmos quando sair versão nova ou quando o lançamento oficial chegar.<br><br>Seus arquivos ficam no seu PC. Nada sobe pra nuvem. Nada sai da sua máquina.</p>
-      </div>
-
-      <div class="beta-card">
-        <form id="betaForm">
-          <div class="form-group">
-            <label for="betaEmail">E-mail *</label>
-            <input type="email" id="betaEmail" class="form-input" placeholder="seu@email.com" required>
-          </div>
-          <div class="form-group">
-            <label for="betaName">Nome (opcional)</label>
-            <input type="text" id="betaName" class="form-input" placeholder="Como podemos te chamar?">
-          </div>
-          <input type="text" id="betaSiteUrl" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Baixar o FlowNC Beta</button>
-          <div class="micro-text" style="margin-top: 12px; text-align: center;">Download direto em ZIP · Sem spam — só avisos de versão nova e do lançamento · Você sai da lista quando quiser</div>
-          <div id="formFeedback" class="form-feedback" role="alert"></div>
-        </form>
-      </div>
-
-      <!-- SmartScreen Guide -->
-      <div id="instrucoes" class="smartscreen-box" style="max-width: 860px; margin: 0 auto;">
-        <div style="text-align: center; margin-bottom: 28px;">
-          <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(232,93,4,0.12); color: #E85D04; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(232,93,4,0.25);">🛡️ Guia de primeiro uso</span>
-          <h4 style="font-size: var(--f-h3); margin: 16px 0 8px; color: #fff;">Primeira vez? O Windows pode mostrar avisos.<br>É normal — siga os 3 passos abaixo.</h4>
-          <p style="color: var(--tx-2-dark); font-size: var(--f-sm); max-width: 60ch; margin: 0 auto;">O FlowNC Beta ainda não tem assinatura digital (entra no lançamento oficial). O navegador e o Windows podem desconfiar — mas nada foi bloqueado de verdade.</p>
+    <section id="solucao" class="sec-white" aria-label="Solução">
+      <div class="container">
+        <div class="sol-intro">
+          <p class="kicker">FlowNC: edite em lote, confira antes de gravar e publique com confiança — tudo em português.</p>
+          <h2>A fila do dia pronta sem o estresse da digitação repetitiva</h2>
+          <p class="storytelling">O FlowNC é o editor G-code moderno que elimina a fadiga de editar arquivo por arquivo nas tarefas recorrentes da fábrica, permitindo configurar, conferir e liberar o setup em minutos com total tranquilidade.</p>
         </div>
 
-        <div class="steps-timeline">
-          <!-- PASSO 1 -->
-          <div class="step-card" tabindex="0">
-            <div class="step-card__number">1</div>
-            <div class="step-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+        <div class="sol-pilares-list">
+          <!-- Pilar 1 -->
+          <div class="sol-pilar">
+            <div class="sol-info">
+              <span class="badge-pilar">Edição em lote</span>
+              <h3>Monte a alteração uma vez. Aplique na pasta inteira.</h3>
+              <p>Selecione os programas, configure a troca (substituir, inserir bloco, remover comando ou renomear) e veja exatamente o que vai mudar em cada arquivo — antes de gravar qualquer coisa. Elimine o estresse de fazer a mesma edição repetidas vezes.</p>
+              <div class="na-pratica">
+                <strong>Na prática:</strong> monte a troca (ex.: M08 → M07), selecione 10 programas da sua ficha e cada arquivo mostra o seu chip com o que será alterado — nada muda antes de você mandar.
+              </div>
             </div>
-            <div class="step-card__body">
-              <h5 class="step-card__title">No navegador</h5>
-              <p>Se o Chrome/Edge segurar o download com <em>"arquivo não é baixado com frequência"</em>:</p>
-              <p>→ clique nos <strong>três pontinhos (⋯)</strong> ao lado do download e em <strong>"Manter"</strong> (ou "Manter assim mesmo").</p>
-            </div>
+            <figure class="sol-media">
+              <img src="assets/img/zoom-pilar-1@2x.webp"
+                   srcset="assets/img/zoom-pilar-1@1x.webp 600w, assets/img/zoom-pilar-1@2x.webp 1200w"
+                   sizes="(max-width: 1024px) 90vw, 560px"
+                   alt="Compositor do FlowNC mostrando a troca de M08 para M07 e chips de alteração aplicados nos arquivos"
+                   width="1200" height="800" loading="lazy">
+            </figure>
           </div>
 
-          <!-- PASSO 2 -->
-          <div class="step-card" tabindex="0">
-            <div class="step-card__number">2</div>
-            <div class="step-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <!-- Pilar 2 -->
+          <div class="sol-pilar">
+            <div class="sol-info">
+              <span class="badge-pilar">Conferência</span>
+              <h3>Conflitos aparecem antes. Resultados aparecem depois.</h3>
+              <p>Se um código não existe no programa ou se há conflito entre alterações, o FlowNC avisa com um badge âmbar <strong>antes</strong> de você executar. Depois, o relatório mostra exatamente o que foi aplicado em cada programa — linha por linha.</p>
+              <div class="na-pratica">
+                <strong>Na prática:</strong> ao final, o relatório confirma todos os arquivos alterados com sucesso, troca por troca, linha por linha — é a sua conferência documentada e segura.
+              </div>
             </div>
-            <div class="step-card__body">
-              <h5 class="step-card__title">Extraia o ZIP <span style="color: #E85D04;">(não pule!)</span></h5>
-              <p>Botão direito no ZIP baixado → <strong>"Extrair Tudo…"</strong> → escolha uma pasta (ex.: Área de Trabalho).</p>
-              <p style="margin-top: 6px;"><strong style="color: #F87171;">Não</strong> execute o FlowNC.exe de dentro do ZIP — assim ele não salva seus dados e não abre.</p>
-            </div>
+            <figure class="sol-media">
+              <img src="assets/img/solucao-relatorio-auditoria@2x.webp"
+                   srcset="assets/img/solucao-relatorio-auditoria@1x.webp 600w, assets/img/solucao-relatorio-auditoria@2x.webp 1200w"
+                   sizes="(max-width: 1024px) 90vw, 560px"
+                   alt="Relatório de auditoria e modal de sucesso confirmando as edições no FlowNC"
+                   width="1200" height="800" loading="lazy">
+            </figure>
           </div>
 
-          <!-- PASSO 3 -->
-          <div class="step-card step-card--highlight" tabindex="0">
-            <div class="step-card__number">3</div>
-            <div class="step-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+          <!-- Pilar 3 -->
+          <div class="sol-pilar">
+            <div class="sol-info">
+              <span class="badge-pilar">Editor</span>
+              <h3>Código colorido, clique interativo, desfazer — dentro do mesmo app.</h3>
+              <p>O editor destaca cada família de código por cor (G em azul, M em laranja, coordenadas em verde, comentários em cinza), com pesquisa rápida, ir para linha (Ctrl+G) e desfazer imediato após salvar. Tudo no mesmo ambiente, sem trocar de programa.</p>
+              <div class="na-pratica">
+                <strong>Na prática:</strong> com cada família numa cor, um comando fora do lugar salta aos olhos na hora — antes de ir pra máquina, não depois do alarme.
+              </div>
             </div>
-            <div class="step-card__body">
-              <h5 class="step-card__title">No aviso azul do Windows</h5>
-              <p>Ao abrir o <strong>FlowNC.exe</strong>, pode aparecer a tela <em>"O Windows protegeu o computador"</em>:</p>
-              <p>→ clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>. Só na primeira vez.</p>
-              <div aria-hidden="true" style="margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap;">
-                <!-- Simulação 1: SmartScreen com "Mais informações" -->
-                <div style="flex: 1 1 240px; max-width: 320px; background: #0B5394; border-radius: 8px; padding: 18px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: transform 200ms ease, box-shadow 200ms ease;" onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 32px rgba(0,0,0,.55)';" onmouseleave="this.style.transform='';this.style.boxShadow='';">
-                  <div style="font: 700 14px/1.3 var(--sans, sans-serif); color: #fff;">O Windows protegeu o computador</div>
-                  <div style="font: 400 11px/1.5 var(--sans, sans-serif); color: rgba(255,255,255,.85); margin-top: 8px;">O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido…</div>
-                  <div style="display: inline-block; margin-top: 10px; font: 600 11.5px/1 var(--sans, sans-serif); color: #fff; text-decoration: underline; outline: 2px solid #E85D04; outline-offset: 4px; border-radius: 2px; animation: pulse-outline 2s infinite;">Mais informações</div>
-                  <div style="margin-top: 16px; text-align: right;">
-                    <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px;">Não executar</span>
-                  </div>
-                  <div style="margin-top: 10px; font: 700 10px/1 var(--sans, sans-serif); color: #E85D04;">1º clique aqui ↑ (texto sublinhado)</div>
+            <figure class="sol-media">
+              <img src="assets/img/solucao-editor-2d@2x.webp"
+                   srcset="assets/img/solucao-editor-2d@1x.webp 600w, assets/img/solucao-editor-2d@2x.webp 1200w"
+                   sizes="(max-width: 1024px) 90vw, 560px"
+                   alt="Editor CNC integrado no FlowNC com realce de sintaxe colorido para G-code"
+                   width="1200" height="800" loading="lazy">
+            </figure>
+          </div>
+
+          <!-- Pilar 4 -->
+          <div class="sol-pilar">
+            <div class="sol-info">
+              <span class="badge-pilar">Biblioteca por máquina</span>
+              <h3>Seus cabeçalhos, ciclos e sub-rotinas a um clique — organizados por máquina.</h3>
+              <p>Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e snippets. Salvou uma vez, usa sempre. Troca de máquina no seletor do topo e o FlowNC carrega a biblioteca certa.</p>
+              <div class="na-pratica">
+                <strong>Na prática:</strong> troque do torno para o centro no seletor do topo e a biblioteca certa carrega na hora — comando de Fanuc não vai parar no programa da Siemens.
+              </div>
+            </div>
+            <figure class="sol-media">
+              <img src="assets/img/solucao-perfil-maquina@2x.webp"
+                   srcset="assets/img/solucao-perfil-maquina@1x.webp 600w, assets/img/solucao-perfil-maquina@2x.webp 1200w"
+                   sizes="(max-width: 1024px) 90vw, 560px"
+                   alt="Seletor de máquina e biblioteca isolada no painel do FlowNC"
+                   width="1200" height="800" loading="lazy">
+            </figure>
+          </div>
+        </div>
+
+        <div class="roadmap-box">
+          <p><strong>No roadmap:</strong> validação de códigos perigosos em tempo real · tradução automática entre dialetos de controladores. Quando estiver pronto, você será o primeiro a saber.</p>
+        </div>
+
+        <div class="sol-actions">
+          <a class="btn cta" href="#baixar">Baixar o FlowNC Beta (grátis)</a>
+          <p class="cta-microcopy">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="economia" class="sec-dark-surface" aria-label="Economia">
+      <div class="container">
+        <div class="economy-intro">
+          <p class="kicker">Faça a conta: eliminar o retrabalho repetitivo protege o operador da fadiga e evita colisões na máquina.</p>
+          <h2>Mais horas de fuso girando, com a mesma equipe.</h2>
+          <p class="hero-sub" style="margin: var(--sp-12) auto var(--sp-32) auto; text-align: center;">Cenário recorrente: operador preparando 10 programas na ficha conforme a máquina:</p>
+        </div>
+
+        <!-- Callout Box de Liderança: Hora-máquina parada (M5 / ROI-02) -->
+        <div class="roi-callout">
+          <div class="roi-callout-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="roi-callout-content">
+            <div class="roi-leader-num">R$150–250</div>
+            <div class="roi-leader-label">Custo estimado de cada hora de fuso parado</div>
+            <p class="roi-leader-desc">A hora de usinagem de um centro 3 eixos no Brasil custa em média de R$ 180 a R$ 190 (dados da pesquisa nacional GRV Software 2024), podendo chegar a R$ 250 dependendo da complexidade. Cada hora de fuso parado esperando a preparação manual lenta de programas é dinheiro que escorre pelo chão da fábrica. Além disso, um erro no bloco de notas pode quebrar ferramentas de alto custo (uma fresa ou inserto quebrado custa de R$ 150 a R$ 600 na usinagem) e estragar a peça. O FlowNC ajuda a evitar isso conferindo chips de alteração antes de gravar.</p>
+          </div>
+        </div>
+
+        <div class="roi-layout">
+          <div class="roi-cards-column">
+            <!-- Tabela Comparativa -->
+            <div class="card roi-table-container">
+              <table class="roi-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Aspecto</th>
+                    <th scope="col">Na mão (bloco de notas)</th>
+                    <th scope="col">Com o FlowNC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>Tempo de ajuste</strong></th>
+                    <td>~10 a 20 minutos repetitivos por setup</td>
+                    <td><span class="highlight-ok">~3 a 10 minutos (com snippets salvos)</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>Foco do operador</strong></th>
+                    <td>Desperdiçado digitando códigos em arquivos separados</td>
+                    <td><span class="highlight-ok">Focado no setup físico e no magazine</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>Fadiga e erros</strong></th>
+                    <td>Esforço manual repetitivo que induz a erros</td>
+                    <td><span class="highlight-ok">Tranquilidade com visualização de chips antes de gravar</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <span class="roi-disclaimer">* Valores médios de mercado — faça a conta com os seus.</span>
+            </div>
+
+            <!-- Card Utilização por Turno -->
+            <article class="card">
+              <h3 style="color: var(--tx-1-dark); margin-bottom: var(--sp-12); margin-top: 0;">Utilização por turno</h3>
+              <p style="color: var(--tx-2-dark); font-size: var(--f-sm); margin: 0;">Sua máquina só dá lucro com o fuso girando. A fila de programas pronta e conferida com facilidade evita o estresse mental de conferir blocos repetidos sob pressão. Com menos fricção operacional, o preparo flui com tranquilidade e a máquina emenda a produção sem gargalos.</p>
+            </article>
+          </div>
+
+          <!-- Gráfico de barras -->
+          <div class="roi-chart-box">
+            <h3 class="roi-chart-title">Tempo de preparo típico (10 programas)</h3>
+            <div class="roi-chart-bars">
+              <div class="roi-bar-group">
+                <div class="roi-bar-label">
+                  <span>Na mão (bloco de notas)</span>
+                  <strong>~10 a 20 min</strong>
                 </div>
-                <!-- Simulação 2: botão "Executar assim mesmo" -->
-                <div style="flex: 1 1 240px; max-width: 320px; background: #0B5394; border-radius: 8px; padding: 18px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: transform 200ms ease, box-shadow 200ms ease;" onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 32px rgba(0,0,0,.55)';" onmouseleave="this.style.transform='';this.style.boxShadow='';">
-                  <div style="font: 700 14px/1.3 var(--sans, sans-serif); color: #fff;">O Windows protegeu o computador</div>
-                  <div style="font: 400 11px/1.5 var(--sans, sans-serif); color: rgba(255,255,255,.85); margin-top: 8px;">Aplicativo: FlowNC.exe<br>Fornecedor: Fornecedor desconhecido</div>
-                  <div style="margin-top: 16px; text-align: right;">
-                    <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px; outline: 2px solid #E85D04; outline-offset: 3px; animation: pulse-outline 2s infinite;">Executar assim mesmo</span>
-                    <span style="display: inline-block; background: rgba(255,255,255,.2); color: #fff; font: 600 11px/1 var(--sans, sans-serif); padding: 8px 14px; border-radius: 2px; margin-left: 8px;">Não executar</span>
-                  </div>
-                  <div style="margin-top: 10px; font: 700 10px/1 var(--sans, sans-serif); color: #E85D04; text-align: right;">2º clique aqui ↑ e pronto ✓</div>
+                <div class="roi-bar-track">
+                  <div class="roi-bar-fill manual"></div>
                 </div>
+                <span class="roi-bar-micro">Repetição cansativa e risco de erro</span>
+              </div>
+              <div class="roi-bar-group">
+                <div class="roi-bar-label">
+                  <span>Com o FlowNC</span>
+                  <strong>~3 a 10 min</strong>
+                </div>
+                <div class="roi-bar-track">
+                  <div class="roi-bar-fill flownc"></div>
+                </div>
+                <span class="roi-bar-micro">Preparo rápido, sem redigitar códigos repetitivos</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div style="margin-top: 28px; padding: 16px 20px; background: rgba(96, 165, 250, 0.08); border: 1px solid rgba(96, 165, 250, 0.15); border-radius: var(--radius-md); font-family: var(--mono); font-size: var(--f-xs); color: #60A5FA; display: flex; align-items: center; gap: 10px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.5" width="20" height="20" style="flex-shrink: 0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          O FlowNC não acessa a internet, não coleta dados e não altera nada fora da pasta que você escolher. Seu PC, suas regras.
+        <div style="text-align: center; margin-top: var(--sp-48);">
+          <a class="btn cta" href="#baixar">Baixar o FlowNC Beta (grátis)</a>
+          <p class="cta-microcopy">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparativo" class="sec-light" aria-label="Comparativo">
+      <div class="container" style="text-align: center;">
+        <p class="kicker">Por que não continuar no grátis? Porque grátis não edita em lote, não avisa conflito, não gera relatório e não fala português.</p>
+        <h2>FlowNC vs. o que você usa hoje</h2>
+        
+        <div class="table-compare-container">
+          <table class="table-compare">
+            <thead>
+              <tr>
+                <th scope="col">Recurso</th>
+                <th scope="col">FlowNC</th>
+                <th scope="col">Grátis (Notepad++ / NC Viewer)</th>
+                <th scope="col">Editores tradicionais</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Edição em lote (pasta inteira)</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><span class="txt-muted">Limitado / complexo</span></td>
+              </tr>
+              <tr>
+                <td>Pré-visualização antes de gravar</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+              </tr>
+              <tr>
+                <td>Avisos de conflito</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+              </tr>
+              <tr>
+                <td>Relatório do que mudou</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Interface em português (PT-BR)</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><span class="txt-muted">Parcial (com plugins)</span></td>
+                <td><span class="txt-muted">Geralmente em inglês</span></td>
+              </tr>
+              <tr>
+                <td>Suporte em português</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+              </tr>
+              <tr>
+                <td>Interface moderna (2026)</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><span class="txt-muted">Estilo editor de texto</span></td>
+                <td><span class="txt-muted">Visual legado de engenharia</span></td>
+              </tr>
+              <tr>
+                <td>Perfis por máquina</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><span class="txt-muted">Complexo / via pós-processador</span></td>
+              </tr>
+              <tr>
+                <td>Snippets editáveis por máquina</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><span class="txt-muted">Geralmente manuais</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Preço em R$</td>
+                <td><strong>Grátis no Beta</strong></td>
+                <td>Grátis</td>
+                <td>US$ 250 a US$ 575 (dólar)</td>
+              </tr>
+              <tr>
+                <td>Funciona 100% offline</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+              </tr>
+              <tr>
+                <td>Pix na compra (pós-beta)</td>
+                <td><svg class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Sim"><polyline points="20 6 9 17 4 12"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+                <td><svg class="icon-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-label="Não"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: var(--sp-16); font-size: var(--f-xs); color: var(--tx-3-light);">(Comparação baseada em recursos publicados dos concorrentes em julho/2026.)</p>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="sec-light" aria-label="Prova">
+      <div class="container">
+        <div class="prova-grid">
+          <div class="prova-story">
+            <p class="kicker">Desenvolvido no Brasil, com foco na rotina real de quem opera máquina CNC.</p>
+            <h2>Ajude a moldar o FlowNC e garanta sua condição de fundador</h2>
+            <p style="color: var(--tx-2-light); margin: 0 0 var(--sp-12) 0;">Não acreditamos em depoimentos inventados. O FlowNC é um software novo, feito por desenvolvedores brasileiros para resolver a dor que nós mesmos víamos no chão de fábrica: a lentidão e o estresse de preparar programas um por um. Em vez de contratar modelos ou forjar avaliações, convidamos quem realmente entende de produção para usar o software de graça.</p>
+            <p style="color: var(--tx-2-light); margin: 0 0 var(--sp-24) 0;">Sua opinião guia nosso código. Se você testar e nos disser o que funciona ou o que atrapalha, faremos o app funcionar sob medida para a sua fábrica. Em troca, garantimos acesso completo e benefícios exclusivos no lançamento.</p>
+            
+            <div class="badge-national-container">
+              <!-- PROVA-03: Badge Nacional sem emojis texto, usando SVG Escudo de Confiança (M2 / Opção B) -->
+              <span class="badge-national">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+                Dados locais · Processamento offline-first · Sem vírus ou coleta de programas
+              </span>
+            </div>
+
+            <!-- PROVA-04: Retrato Autêntico do Fundador (M8) -->
+            <div class="founder-quote">
+              <img src="assets/img/fundador-rafael@2x.webp" 
+                   srcset="assets/img/fundador-rafael@1x.webp 100w, assets/img/fundador-rafael@2x.webp 200w"
+                   sizes="100px"
+                   alt="Retrato de Rafael Eleotério no posto de trabalho" 
+                   class="founder-photo" 
+                   width="100" height="100" loading="lazy">
+              <div class="founder-text">
+                <blockquote>“Eu vivia o retrabalho de editar 30 programas no bloco de notas a cada setup. Construí o FlowNC para que a máquina nunca mais fique parada esperando código.”</blockquote>
+                <cite>Rafael Eleotério, Criador do FlowNC</cite>
+              </div>
+            </div>
+          </div>
+
+          <div class="roi-cards-column" style="margin-top: var(--sp-24);">
+            <article class="card">
+              <h3 style="margin-top: 0; margin-bottom: var(--sp-12);">100% gratuito no Beta</h3>
+              <p style="color: var(--tx-2-light); font-size: var(--f-sm); margin: 0;">Sem pegadinha e sem pedir cartão. Acesso completo a todas as funções para você rodar na sua fábrica até 01/09/2026.</p>
+            </article>
+            <article class="card">
+              <h3 style="margin-top: 0; margin-bottom: var(--sp-12);">Seu feedback vira recurso</h3>
+              <p style="color: var(--tx-2-light); font-size: var(--f-sm); margin: 0;">Encontrou um bug ou quer sugerir um snippet específico? Nosso canal de e-mail vai direto para o time de desenvolvimento. O suporte é rápido, técnico e em português.</p>
+            </article>
+            <article class="card">
+              <h3 style="margin-top: 0; margin-bottom: var(--sp-12);">Garantia de fundador</h3>
+              <p style="color: var(--tx-2-light); font-size: var(--f-sm); margin: 0;">Quem participa do beta e nos ajuda a melhorar garante o direito de adquirir as licenças comerciais permanentes com a maior condição de desconto exclusiva de lançamento.</p>
+            </article>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: var(--sp-64);">
+          <a class="btn cta" href="#baixar">Quero testar o FlowNC Beta</a>
+          <p class="cta-microcopy">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="baixar" class="sec-dark download-section" aria-label="Baixar">
+      <div class="container small-container">
+        <div class="download-header">
+          <p class="kicker">Sem complicação: só o seu e-mail para receber as atualizações do Beta.</p>
+          <h2>Pronto para liberar sua máquina do bloco de notas?</h2>
+          <p class="text-lead">O FlowNC Beta é gratuito até 01/09/2026. O software processa tudo localmente no seu computador — seus programas CNC não sobem para a internet e a segurança industrial dos dados da sua fábrica está garantida.</p>
+        </div>
+
+        <div class="lead-form-box">
+          <form id="leadForm" class="lead-form" novalidate>
+            <div class="form-group">
+              <label for="leadEmail" class="sr-only">Seu e-mail profissional</label>
+              <input type="email" id="leadEmail" name="email" class="form-input" placeholder="Seu melhor e-mail profissional" required>
+              <button type="submit" class="btn cta form-btn">Baixar o FlowNC Beta</button>
+            </div>
+            <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+          </form>
+          <p class="cta-microcopy">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+        </div>
+
+        <div class="smartscreen-wrapper">
+          <details class="smartscreen-box">
+            <summary class="smartscreen-summary">
+              <span>🛡️ Primeira vez abrindo no Windows? Veja como rodar em 1 minuto ↓</span>
+            </summary>
+            <div class="smartscreen-content">
+              <ol class="smartscreen-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <p>No navegador: Se o Chrome ou Edge segurar o download com a mensagem de "arquivo não baixado com frequência", clique nos três pontinhos e escolha <strong>"Manter"</strong>.</p>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <p>Extraia o ZIP (Não pule): Clique com o botão direito no ZIP baixado -> <strong>"Extrair Tudo..."</strong> -> Escolha uma pasta. Não execute direto de dentro do ZIP, caso contrário o app não salvará as configurações.</p>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <p>Ao abrir pela primeira vez, se o Windows exibir o aviso azul de proteção, clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>.</p>
+                </li>
+              </ol>
+              <p class="smartscreen-footer-info">O FlowNC não acessa a internet, não coleta dados e não altera nada no sistema. Seus programas CNC continuam 100% seguros e locais no seu PC.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="sec-light faq-section" aria-label="Perguntas frequentes">
+      <div class="container small-container">
+        <div class="faq-header">
+          <p class="kicker">Dúvidas frequentes</p>
+          <h2>Perguntas Frequentes</h2>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" id="faq-1">
+            <summary class="faq-question">Funciona com a minha máquina?</summary>
+            <div class="faq-answer">
+              <p>Sim. Se o seu comando lê G-code padrão (Fanuc, Siemens, Haas, Mazak, Heidenhain, Mitsubishi, Romi, Nardini, etc.), o FlowNC serve para você. Ele edita arquivos no formato de texto puro (.nc, .cnc, .gcode, .txt, etc.). Como as configurações de cada máquina ficam salvas em perfis isolados no app, você nunca corre o risco de aplicar comandos específicos de Fanuc em uma máquina Siemens.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-2">
+            <summary class="faq-question">Preciso de internet para usar o FlowNC?</summary>
+            <div class="faq-answer">
+              <p>Não. O FlowNC é um aplicativo desktop projetado para funcionar 100% offline. Uma vez instalado, você pode utilizá-lo sem nenhuma conexão com a rede. Isso é ideal para o chão de fábrica, onde a conexão de internet costuma ser instável ou inexistente, e garante que seus dados de programação nunca saiam do seu computador.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-3">
+            <summary class="faq-question">O pessoal de TI precisa liberar alguma permissão administrativa?</summary>
+            <div class="faq-answer">
+              <p>Não. O FlowNC é distribuído como um executável portátil. Isso significa que ele não realiza alterações no registro do Windows nem instala serviços em segundo plano. Basta extrair o arquivo ZIP para qualquer pasta (ou até mesmo um pen drive) e clicar no executável para rodar, sem exigir privilégios de administrador da rede.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-4">
+            <summary class="faq-question">O que acontece quando a versão beta terminar em 01/09/2026?</summary>
+            <div class="faq-answer">
+              <p>Nos últimos 7 dias antes do término (a partir de 25/08/2026), o aplicativo exibirá um aviso amigável na tela inicial. Quando a data limite for atingida, o app solicitará que você baixe a nova versão ou realize a assinatura da licença anual. Seus arquivos de programas e biblioteca de snippets locais continuarão 100% intactos e guardados de forma segura na sua máquina.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-5">
+            <summary class="faq-question">Quanto custará a licença após o fim do Beta?</summary>
+            <div class="faq-answer">
+              <p>O preço oficial será anunciado antes do encerramento do beta. Nosso compromisso é manter um preço extremamente amigável para a realidade das usinagens brasileiras, com pagamento facilitado por Pix e emissão de Nota Fiscal. O custo anual será menor que o valor de uma única fresa de topo média, e quem participou do período de testes Beta terá descontos exclusivos de fundador.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-6">
+            <summary class="faq-question">O FlowNC emite Nota Fiscal?</summary>
+            <div class="faq-answer">
+              <p>Sim. No lançamento oficial, todas as assinaturas e compras corporativas serão acompanhadas da emissão automática da Nota Fiscal de Serviços eletrônica (NFS-e) para a sua empresa. Durante todo o período de testes Beta, o acesso é gratuito e livre de qualquer cobrança.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-7">
+            <summary class="faq-question">O sistema roda em qualquer computador com Windows?</summary>
+            <div class="faq-answer">
+              <p>O FlowNC é compatível com computadores rodando Windows 10 ou Windows 11 de 64 bits. Por ser offline e extremamente otimizado em C++/Python nativo, ele consome pouquíssima memória RAM e processamento, rodando perfeitamente nos PCs mais antigos comuns no chão de fábrica.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-8">
+            <summary class="faq-question">O sistema aguenta trabalhar com pastas com centenas de arquivos?</summary>
+            <div class="faq-answer">
+              <p>Sim, ele foi projetado especificamente para isso. O motor interno do FlowNC realiza a varredura e o matcher de forma assíncrona e segura, permitindo selecionar, substituir e renomear centenas de arquivos simultaneamente sem travar a interface e mantendo a integridade total dos arquivos.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-9">
+            <summary class="faq-question">O FlowNC lê ou envia meus programas CNC para a internet?</summary>
+            <div class="faq-answer">
+              <p>Absolutamente não. Nós respeitamos o sigilo industrial das suas peças. O processamento dos códigos CNC é feito localmente no processador da sua máquina. O aplicativo não possui telemetria e o único dado enviado aos nossos servidores é o e-mail inserido no formulário de download de leads para que possamos enviar atualizações cruciais do sistema.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sec-dark">
+    <div class="container" style="text-align: center; padding-top: var(--sp-64); padding-bottom: var(--sp-48);">
+      <div class="footer-cta-block" style="margin-bottom: var(--sp-64); max-width: 800px; margin-left: auto; margin-right: auto;">
+        <p class="kicker">Volte pra produção. Deixe o retrabalho com o FlowNC.</p>
+        <h2 style="font-size: var(--f-h1); color: var(--tx-1-dark); margin-bottom: var(--sp-16);">O gargalo não é a sua máquina. <strong>É o bloco de notas.</strong></h2>
+        <p style="color: var(--tx-2-dark); font-size: var(--f-body-lg); margin-bottom: var(--sp-32);">A fila de programas pronta e conferida em minutos — é isso que separa uma máquina parada de uma máquina rodando sem parar.</p>
+        <a class="btn cta" href="#baixar">Baixar o FlowNC Beta (grátis)</a>
+        <p class="cta-microcopy" style="color: var(--tx-3-dark);">Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão</p>
+      </div>
+      
+      <div class="footer-bottom" style="border-top: 1px solid var(--border-dark); padding-top: var(--sp-32); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-24); font-size: var(--f-sm); color: var(--tx-3-dark); text-align: left;">
+        <div>
+          <strong>v4.0 · Beta</strong> · <a href="mailto:contato.flownc@gmail.com" style="color: var(--tx-2-dark); text-decoration: none;">contato.flownc@gmail.com</a> · Joinville, SC — Brasil
+        </div>
+        <div style="display: flex; gap: var(--sp-16);">
+          <a href="termos.html" style="color: var(--tx-3-dark); text-decoration: none;">Termos de Uso</a>
+          <a href="privacidade.html" style="color: var(--tx-3-dark); text-decoration: none;">Política de Privacidade</a>
+        </div>
+        <div style="width: 100%; text-align: center; margin-top: var(--sp-8); font-size: var(--f-xs);">
+          &copy; 2026 Rafael Eleotério · Todos os direitos reservados.
         </div>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- ── Bloco 8 — FAQ ── -->
-  <section id="faq" class="sec-light section-pad">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-scanner">Respostas diretas para as dúvidas mais comuns — sem enrolação.</span>
-        <h2 class="sec-title">Perguntas frequentes</h2>
-      </div>
-
-      <div class="accordion-list">
-        <!-- FAQ 1 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Funciona com a minha máquina?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">Se a sua máquina lê G-code (Fanuc, Siemens, Haas, Mazak, Heidenhain ou qualquer controlador baseado em código G/M), o FlowNC serve. Ele edita o arquivo de programa — texto padrão que qualquer controlador aceita. E os perfis por máquina evitam que você misture comandos de uma máquina na outra.</div>
-          </div>
-        </div>
-        <!-- FAQ 2 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Preciso de internet pra usar?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">Não. O FlowNC funciona 100% offline. Instala no PC, abre e usa — não depende de servidor, nuvem ou conexão. Ideal pra chão de fábrica, onde internet boa é exceção.</div>
-          </div>
-        </div>
-        <!-- FAQ 3 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>O pessoal de TI precisa liberar alguma coisa?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">O FlowNC não precisa de instalação tradicional — é um executável portátil. Extraia o ZIP, dê dois cliques no FlowNC.exe e pronto. Não pede permissão de administrador, não altera o sistema, não instala serviço. Se o PC roda Windows e abre um .exe, roda o FlowNC.</div>
-          </div>
-        </div>
-        <!-- FAQ 4 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>O que acontece quando o beta acabar em 01/09?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">O app mostra um aviso nos últimos 7 dias e, após a data, exibe uma tela com o link para baixar a versão mais recente ou adquirir a versão de lançamento. Seus arquivos continuam no seu PC — o FlowNC nunca apaga nem move nada que não seja dele.</div>
-          </div>
-        </div>
-        <!-- FAQ 4b — preço pós-beta -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Quanto vai custar depois do beta?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">O preço de lançamento será anunciado antes do fim do beta — em reais, com Pix e nota fiscal, pensado pra caber no orçamento de fábrica (a referência: menos que uma fresa de topo). Quem participa do beta é avisado primeiro e garante condição especial de lançamento.</div>
-          </div>
-        </div>
-        <!-- FAQ 5 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Vai ter nota fiscal?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">Sim. Na versão de lançamento (pós-beta), toda compra terá nota fiscal. Durante o beta, o acesso é gratuito e sem cobrança.</div>
-          </div>
-        </div>
-        <!-- FAQ 6 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Roda em qual Windows?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">Windows 10 ou superior (64 bits). Não precisa de hardware especial — se o PC roda o Windows e um navegador, roda o FlowNC.</div>
-          </div>
-        </div>
-        <!-- FAQ 7 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>E se eu trabalhar com pastas grandes, centenas de programas?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">O FlowNC foi feito para isso. A edição em lote seleciona quantos programas você quiser na pasta, monta a alteração e executa de uma vez. A interface carrega a lista sem travar.</div>
-          </div>
-        </div>
-        <!-- FAQ 8 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Vocês veem meus programas? Os dados saem do meu PC?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">Não. O FlowNC é 100% local. Seus programas são editados e salvos no seu PC — nenhum arquivo, nenhum dado e nenhum código sai da sua máquina. Não usamos nuvem, não coletamos telemetria, não acessamos a internet. O único dado que pedimos é o e-mail no formulário de download — e ele é usado exclusivamente para avisar sobre novas versões e o lançamento.</div>
-          </div>
-        </div>
-        <!-- FAQ 9 -->
-        <div class="accordion-item">
-          <button class="accordion-btn" aria-expanded="false">
-            <span>Preciso saber programar pra usar?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-content">
-            <div class="accordion-body">Não. O FlowNC é feito para quem já trabalha com programas CNC no dia a dia — operadores, preparadores e programadores. A interface é em português, visual, e cada botão diz exatamente o que faz. Se você sabe abrir um programa no bloco de notas e trocar um código, sabe usar o FlowNC — só que em vez de fazer 30 vezes, faz uma.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Bloco 9 — Fechamento & Rodapé ── -->
-  <section class="sec-dark section-pad">
-    <div class="container">
-      <div class="closing-box">
-        <span class="sec-scanner">Volte pra produção. Deixe o retrabalho com o FlowNC.</span>
-        <h2 class="hero-headline" style="margin-bottom: 24px;">O gargalo não é a sua máquina.<br><span>É o bloco de notas.</span></h2>
-        <p class="hero-subheadline">A fila de programas pronta e conferida em minutos — é isso que separa uma máquina parada de uma máquina rodando sem parar.</p>
-        <div class="hero-cta-group">
-          <a href="#baixar" class="btn btn-primary">Baixar o FlowNC Beta (grátis)</a>
-          <span class="micro-text">Grátis até 01/09/2026 · Windows · Offline · Sem cartão · Sem cadastro longo</span>
-        </div>
-      </div>
-
-      <footer class="footer">
-        <div class="footer-grid">
-          <div>
-            <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:28px; width:auto; display:block; margin-bottom:8px;" loading="lazy">
-            <strong style="color: #FFFFFF; font-size: 18px;">v4.0 · Beta</strong><br>
-            <span>contato.flownc@gmail.com · Joinville, SC — Brasil</span>
-          </div>
-          <div class="footer-links">
-            <a href="termos.html">Termos de Uso</a>
-            <a href="privacidade.html">Política de Privacidade</a>
-          </div>
-        </div>
-        <div class="copyright">
-          © 2026 Rafael Eleotério · Todos os direitos reservados.
-        </div>
-      </footer>
-    </div>
-  </section>
-
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

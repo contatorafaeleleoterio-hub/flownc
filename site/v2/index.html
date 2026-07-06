@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow"><!-- sandbox v2 — remover na Troca Atômica (S8) -->
+  <script>
+    // Detecção automática de dispositivo: redireciona celular para a versão móvel dedicada (mobile.html)
+    (function () {
+      try {
+        var isMobile = window.matchMedia('(max-width: 768px)').matches
+          || /Android|iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|Mobile/i.test(navigator.userAgent);
+        if (isMobile) {
+          location.replace('mobile.html');
+        }
+      } catch (e) { /* fallback: mantém desktop */ }
+    })();
+  </script>
   <title>FlowNC — O editor CNC moderno para o chão de fábrica</title>
   <meta name="description" content="Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou.">
   <link rel="icon" href="assets/img/flownc.ico">
@@ -130,8 +141,8 @@
               </div>
             </div>
             <figure class="sol-media">
-              <img src="assets/img/solucao-edicao-lote@2x.webp"
-                   srcset="assets/img/solucao-edicao-lote@1x.webp 600w, assets/img/solucao-edicao-lote@2x.webp 1200w"
+              <img src="assets/img/zoom-pilar-1@2x.webp"
+                   srcset="assets/img/zoom-pilar-1@1x.webp 600w, assets/img/zoom-pilar-1@2x.webp 1200w"
                    sizes="(max-width: 1024px) 90vw, 560px"
                    alt="Compositor do FlowNC mostrando a troca de M08 para M07 e chips de alteração aplicados nos arquivos"
                    width="1200" height="800" loading="lazy">

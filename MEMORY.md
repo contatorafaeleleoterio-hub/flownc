@@ -46,6 +46,7 @@
 - **UX Explorer granular (06/07/2026):** concluídas D1/D2/E1/E2/F1/F2. O importador agora segue pasta em tempo real, a sidebar auto-recolhe ao abrir o importador e a sidebar principal foi compactada para caber sem scroll em 1366x768. F1: o lápis (`editChip`) não remove mais a chip de imediato — estado `chip-editing` + botões "Salvar alterações"/"Cancelar edição". F2: `FlowNCBridge.updateProgramEdit()` substitui a chip corrigida no MESMO índice da lista (não no fim), preservando a ordem; 267 testes pytest verdes. Próxima etapa do roteiro: G1 (migrar índice de máquinas para MAQ-01..05).
 
 - **Revisão e Otimização de Copy (06/07/2026):** Executado o protocolo completo de copy em `docs/marketing/`. Gerados os arquivos `CONTEXTO-ESTRATEGICO.md`, `VOZ-E-ESTRUTURA.md`, `PAGINA-ATUAL.md`, `AUDITORIA-360.md`, `RESPOSTAS-CRITICAS.md`, `REESCRITA-SELETIVA.md` e o `copy-versions-log.md`. Aplicadas as reescritas de ROI, Provas/Fundador e SmartScreen no `site/v2/index.html` e `site/v2/preview_copy.html`, com 276 testes pytest verdes (estabilidade técnica mantida).
+- **Página de Vendas v2 Finalizada e Publicada (06/07/2026):** Concluída a sandbox de vendas `site/v2/` com a versão mobile dedicada (`mobile.html`/`js/mobile.js`), redirecionamento de viewport e otimizações de performance (WebP, zero CDNs, IBM Plex local). Realizada a **Troca Atômica (S8)** promovendo a v2 para a raiz de produção (`site/`) com noindex removido. Gerado novo build portátil `FlowNC.exe` validado com sucesso e `verificar_projeto.py` 100% OK.
 
 ## Nota
 

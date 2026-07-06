@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>FlowNC Mobile — O editor CNC moderno</title>
-  <meta name="description" content="O FlowNC prepara a fila inteira de programas CNC em minutos. Versão otimizada para visualização rápida no celular.">
+  <title>FlowNC Mobile — O editor CNC moderno para o chão de fábrica</title>
+  <meta name="description" content="Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC in minutos — com avisos de conflito e relatório do que mudou.">
   <meta name="theme-color" content="#0A0E1A">
   <link rel="icon" href="assets/img/flownc.ico">
   <script>
-    // Detecção automática de dispositivo: desktop volta para a versão
-    // completa (index.html); celular permanece nesta página.
+    // Detecção automática de dispositivo: desktop volta para a versão completa (index.html)
     (function () {
       try {
         var isMobile = window.matchMedia('(max-width: 768px)').matches
@@ -22,15 +21,11 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ── Aprimoramentos Exclusivos Mobile ── */
+    /* ── Estilos Exclusivos Mobile (App-Native Feel) ── */
     :root {
-      --sp-pad: 16px;
+      --sp-pad: 20px;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-    
     body {
       padding-bottom: 84px; /* Espaço para o Sticky Bottom Bar */
     }
@@ -40,9 +35,10 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      height: 60px;
+      height: 64px;
       background: rgba(10, 14, 26, 0.92);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
       display: flex;
       align-items: center;
@@ -51,58 +47,112 @@
     }
 
     .mobile-navbar .brand {
-      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-8);
+      text-decoration: none;
+    }
+
+    .mobile-navbar .brand img {
+      height: 24px;
+      width: auto;
     }
 
     /* Hero Mobile */
     .m-hero {
       padding: 40px var(--sp-pad) 48px;
       text-align: left;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(400px 300px at 80% 15%, rgba(46, 107, 230, 0.12), transparent 70%),
+        radial-gradient(300px 250px at 15% 85%, rgba(232, 93, 4, 0.05), transparent 60%),
+        linear-gradient(180deg, var(--bg-dark) 0%, #0C1220 100%);
     }
 
-    .m-hero .hero-headline {
-      font-size: clamp(26px, 8vw, 36px);
-      line-height: 1.18;
-      text-align: left;
-      margin-bottom: 16px;
+    .m-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--vc-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--vc-grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.4), transparent 85%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.4), transparent 85%);
+      pointer-events: none;
     }
 
-    .m-hero .hero-subheadline {
-      font-size: 16px;
+    .m-hero h1 {
+      font-size: clamp(26px, 7vw, 36px);
+      line-height: 1.2;
+      margin-bottom: var(--sp-16);
+      font-weight: 700;
+      color: var(--tx-1-dark);
+      position: relative;
+      z-index: 2;
+    }
+
+    .m-hero h1 strong {
+      color: var(--brand-blue);
+    }
+
+    .m-hero .hero-sub {
+      font-size: 15px;
       line-height: 1.6;
-      text-align: left;
-      margin-bottom: 24px;
+      color: var(--tx-2-dark);
+      margin-bottom: var(--sp-24);
+      position: relative;
+      z-index: 2;
     }
 
-    /* Card de Envio para E-mail (Especial Mobile) */
+    .m-hero-showcase {
+      margin-bottom: var(--sp-32);
+      position: relative;
+      z-index: 2;
+    }
+
+    .m-hero-showcase img {
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-dark);
+      background: var(--surface-dark);
+      width: 100%;
+      height: auto;
+    }
+
+    /* Card de Captura Mobile */
     .m-convert-card {
       background: var(--surface-dark-2);
-      border: 1px solid rgba(96, 165, 250, 0.3);
+      border: 1px solid rgba(46, 107, 230, 0.25);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      margin-top: 24px;
+      padding: var(--sp-24);
       box-shadow: var(--shadow-dark);
+      position: relative;
+      z-index: 2;
+      margin-top: var(--sp-24);
     }
 
     .m-convert-card h3 {
       font-size: 16px;
       color: #FFFFFF;
-      margin-bottom: 6px;
+      margin-bottom: var(--sp-8);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--sp-8);
     }
 
     .m-convert-card p {
       font-size: 13px;
       color: var(--tx-2-dark);
-      margin-bottom: 16px;
+      margin-bottom: var(--sp-16);
+      line-height: 1.5;
     }
 
     .m-input-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--sp-12);
     }
 
     .m-input {
@@ -111,14 +161,21 @@
       border: 1px solid var(--border-dark);
       background: var(--surface-dark);
       color: #FFFFFF;
-      padding: 0 14px;
+      padding: 0 var(--sp-16);
       font-size: 15px;
+      font-family: var(--sans);
+    }
+
+    .m-input:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(46, 107, 230, 0.25);
     }
 
     .m-btn {
       height: 48px;
       background: var(--cta-orange);
-      color: #FFFFFF;
+      color: var(--tx-1-dark);
       font-weight: 700;
       border: none;
       border-radius: var(--radius-md);
@@ -126,11 +183,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: var(--sp-8);
       cursor: pointer;
+      font-family: var(--sans);
+      transition: background var(--t);
     }
 
-    /* Sticky Bottom Bar (App-Native Feel) */
+    .m-btn:active {
+      background: var(--cta-orange-active);
+    }
+
+    /* Sticky Bottom Bar (App-Native) */
     .bottom-sticky-bar {
       position: fixed;
       bottom: 0;
@@ -139,12 +202,13 @@
       z-index: 1000;
       background: rgba(10, 14, 26, 0.94);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-dark);
       padding: 12px var(--sp-pad);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--sp-12);
     }
 
     .bottom-sticky-info {
@@ -166,14 +230,19 @@
 
     .bottom-sticky-btn {
       background: var(--cta-orange);
-      color: #FFFFFF;
+      color: var(--tx-1-dark);
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
       padding: 10px 18px;
       border-radius: var(--radius-md);
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(232, 93, 4, 0.4);
+      box-shadow: 0 4px 12px rgba(232, 93, 4, 0.3);
+      transition: background var(--t);
+    }
+
+    .bottom-sticky-btn:active {
+      background: var(--cta-orange-active);
     }
 
     /* Grid e Cards Mobile Compactos */
@@ -186,17 +255,24 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: var(--sp-16);
+      box-shadow: var(--shadow-sm);
     }
 
-    .sec-dark .m-card {
+    .sec-dark .m-card, .sec-dark-surface .m-card {
       background: var(--surface-dark);
       border-color: var(--border-dark);
     }
 
     .m-card h3 {
       font-size: 18px;
-      margin-bottom: 8px;
+      margin: 0 0 var(--sp-8) 0;
+    }
+
+    .m-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
     }
 
     /* Pilares Empilhados Mobile */
@@ -205,54 +281,74 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: var(--sp-24);
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
     }
 
     .m-pilar-body {
-      padding: 20px;
+      padding: var(--sp-20);
+    }
+
+    .m-pilar-img {
+      border-top: 1px solid var(--border-light);
     }
 
     .m-pilar-img img {
       width: 100%;
       height: auto;
       display: block;
-      border-top: 1px solid var(--border-light);
+      background: var(--vc-bg);
     }
 
-    /* Tabela Comparativa Visual por Ícones no Celular */
+    .pilar-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      background: var(--vc-surface-2);
+      border: 1px solid var(--vc-border);
+      padding: 3px var(--sp-8);
+      border-radius: var(--radius-pill);
+      display: inline-block;
+      margin-bottom: var(--sp-8);
+    }
+
+    /* Comparativo Simplificado Mobile */
     .m-comp-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--sp-12);
+      margin-top: var(--sp-24);
     }
 
     .m-comp-item {
       background: var(--surface-light);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: var(--sp-16);
     }
 
     .m-comp-title {
       font-weight: 700;
       font-size: 15px;
       color: var(--tx-1-light);
-      margin-bottom: 10px;
+      margin-bottom: var(--sp-8);
     }
 
     .m-comp-tags {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: var(--sp-8);
     }
 
     .tag-flow {
-      background: rgba(46, 107, 230, 0.1);
+      background: rgba(46, 107, 230, 0.08);
       color: var(--brand-blue);
       font-weight: 700;
       font-size: 12px;
-      padding: 6px 10px;
+      padding: 6px var(--sp-8);
       border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
@@ -263,243 +359,536 @@
       background: var(--bg-light);
       color: var(--tx-3-light);
       font-size: 12px;
-      padding: 6px 10px;
+      padding: 6px var(--sp-8);
       border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       gap: 6px;
     }
+
+    .tag-flow svg {
+      width: 14px;
+      height: 14px;
+      color: var(--ok);
+    }
+
+    .tag-other svg {
+      width: 14px;
+      height: 14px;
+      color: var(--err);
+    }
+
+    /* Skip Link e Acessibilidade */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Estilizações Adicionais */
+    .m-section-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: var(--sp-8);
+      display: block;
+    }
+
+    .m-section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--tx-1-light);
+      margin: 0 0 var(--sp-12) 0;
+      line-height: 1.2;
+    }
+
+    .sec-dark .m-section-title {
+      color: var(--tx-1-dark);
+    }
+
+    .m-section-desc {
+      color: var(--tx-2-light);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0 0 var(--sp-24) 0;
+    }
+
+    .sec-dark .m-section-desc {
+      color: var(--tx-2-dark);
+    }
+
+    .founder-quote-m {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-24);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-16);
+      text-align: center;
+      margin-top: var(--sp-24);
+    }
+
+    .founder-photo-m {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 1px solid var(--border-light);
+      background: var(--bg-light);
+    }
+
+    .founder-text-m blockquote {
+      margin: 0 0 var(--sp-8) 0;
+      font-style: italic;
+      color: var(--tx-1-light);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .founder-text-m cite {
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tx-2-light);
+    }
   </style>
 </head>
 <body>
 
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
   <!-- Top Bar Minimalista -->
   <header class="mobile-navbar">
-    <a href="#inicio" class="brand" style="text-decoration:none; color:var(--tx-1-dark); font-weight:700; display:flex; align-items:center; gap:8px;">
-      <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:26px; width:auto;">
-      <span style="font-size:11px; color:#60A5FA;">Mobile</span>
+    <a href="#inicio" class="brand" aria-label="FlowNC — início da página">
+      <img src="assets/img/logo_flownc.png" alt="FlowNC" width="155" height="24">
+      <span class="badge-beta">Beta v4.0</span>
     </a>
   </header>
 
-  <!-- Hero Mobile Otimizado -->
-  <section id="inicio" class="sec-dark m-hero">
-    <span class="sec-scanner" style="font-size:12px;">Editor CNC moderno · 100% em português</span>
-    <h1 class="hero-headline">
-      Sua máquina foi feita pra rodar a noite inteira.<br>
-      <span>Seus programas estão prontos pra isso?</span>
-    </h1>
-    <p class="hero-subheadline">
-      Com o FlowNC, o operador monta, edita e confere a fila inteira de programas CNC em minutos — com avisos de conflito e relatório do que mudou.
-    </p>
+  <main id="conteudo">
 
-    <!-- Showcase da Imagem no Celular -->
-    <div class="hero-showcase" style="margin-bottom: 24px;">
-      <img src="assets/img/hero-lote-completo@2x.png" alt="Tela Edições em Lote FlowNC" fetchpriority="high" decoding="async">
-    </div>
+    <!-- Hero Mobile Otimizado -->
+    <section id="inicio" class="m-hero" aria-label="Apresentação">
+      <span class="kicker">Editor CNC moderno · 100% em português</span>
+      <h1>Edite 30 programas CNC de uma vez — <strong>sem medo de errar.</strong></h1>
+      <p class="hero-sub">A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar.</p>
 
-    <!-- Conversão Mobile Inteligente (Link para PC ou Download Direto) -->
-    <div class="m-convert-card" id="baixar">
-      <h3>📩 Pegar o link para baixar no PC</h3>
-      <p>O FlowNC é um software para Windows (PC). Digite seu e-mail para participar do Beta gratuito e receber o link do instalador portátil:</p>
+      <!-- Showcase da Imagem no Celular -->
+      <figure class="m-hero-showcase">
+        <img src="assets/img/hero-lote-completo@1x.webp" 
+             srcset="assets/img/hero-lote-completo@1x.webp 800w, assets/img/hero-lote-completo@2x.webp 1600w"
+             sizes="90vw"
+             alt="Demonstração do FlowNC: edições em lote e chips de alteração em tempo real"
+             width="800" height="450" loading="eager">
+      </figure>
 
-      <form id="mobileEmailForm" class="m-input-group">
-        <input type="email" id="mobileEmail" class="m-input" placeholder="seu@email.com" required>
-        <input type="text" id="mobileSiteUrl" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
-        <button type="submit" class="m-btn">Quero o link de download →</button>
-        <div style="font-size:11px; color:var(--tx-2-dark); text-align:center;">Sem spam — só avisos de versão nova e do lançamento.</div>
-        <div id="mobileFeedback" class="form-feedback" style="margin-top:8px;"></div>
-      </form>
+      <!-- Conversão Mobile Inteligente -->
+      <div class="m-convert-card" id="baixar">
+        <h3>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Receber o link por e-mail
+        </h3>
+        <p>O FlowNC é para computador (Windows). Deixe seu e-mail para receber o link do instalador de forma automática:</p>
 
-      <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">
-        <a href="https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip" style="color:#94A3B8; font-size:12px; text-decoration:underline;">Ou baixar o arquivo .zip direto no celular (211 MB)</a>
+        <form id="mobileEmailForm" class="m-input-group" novalidate>
+          <label for="mobileEmail" class="sr-only">Seu e-mail profissional</label>
+          <input type="email" id="mobileEmail" class="m-input" placeholder="seu@email.com" required>
+          <input type="text" id="mobileSiteUrl" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
+          <button type="submit" class="m-btn">Enviar link de download →</button>
+          <div style="font-size:11px; color:var(--tx-2-dark); text-align:center;">Sem spam — só avisos de atualização do Beta.</div>
+          <div id="mobileFeedback" class="form-feedback" style="margin-top:8px; font-size:13px; line-height:1.4;"></div>
+        </form>
+
+        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center;">
+          <a href="https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip" style="color:var(--brand-blue); font-size:12px; text-decoration:underline;">Ou baixar o ZIP direto no celular (211 MB)</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Dor (O Problema) Compacto -->
-  <section id="problema" class="sec-light m-section">
-    <span class="sec-scanner">O gargalo não é a sua máquina</span>
-    <h2 class="sec-title" style="font-size:24px;">A rotina que trava a fábrica</h2>
-    <p style="color:var(--tx-2-light); font-size:15px; margin-bottom:24px; line-height:1.6;">
-      Toda fábrica conhece essa cena: a máquina tem magazine pra virar o turno sozinha, mas a fila de programas nunca está pronta. Preparar e conferir tudo no bloco de notas dá tanto trabalho que o operador empurra pra depois.
-    </p>
+    <!-- O Problema -->
+    <section id="problema" class="sec-light m-section" aria-label="Problema">
+      <span class="m-section-kicker">O gargalo não é a sua máquina</span>
+      <h2 class="m-section-title">A rotina que trava o chão de fábrica</h2>
+      <p class="m-section-desc">
+        Toda fábrica conhece essa cena: o operador recebe a ficha com os programas da vez para preparar e ajustar. Embora pareça simples, fazer as mesmas edições repetitivas no bloco de notas arquivo por arquivo gera fadiga mental, estresse e risco constante de deixar passar um erro. Por ser uma tarefa manual e desgastante, ela acumula fricções no setup e o fuso acaba ficando parado.
+      </p>
 
-    <div class="m-card">
-      <h3 style="color:var(--brand-blue);">1. Máquina esperando programa</h3>
-      <p style="font-size:14px; color:var(--tx-2-light);">O magazine está montado, mas preparar a fila no bloco de notas dá tanto trabalho que ninguém monta — e o fuso fica parado.</p>
-    </div>
-
-    <div class="m-card">
-      <h3 style="color:var(--brand-blue);">2. Retrabalho interminável</h3>
-      <p style="font-size:14px; color:var(--tx-2-light);">O cliente mudou o inserto e agora são 30 programas pra corrigir um por um. A mesma edição, trinta vezes.</p>
-    </div>
-
-    <div class="m-card">
-      <h3 style="color:var(--brand-blue);">3. Medo de quebrar ferramenta</h3>
-      <p style="font-size:14px; color:var(--tx-2-light);">Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo.</p>
-    </div>
-  </section>
-
-  <!-- Solução Mobile — Pilares em Cards Verticais -->
-  <section id="solucao" class="sec-surface m-section">
-    <span class="sec-scanner">Edite em lote · Confira · Publique</span>
-    <h2 class="sec-title" style="font-size:24px;">A fila do dia montada em minutos</h2>
-    <p style="color:var(--tx-2-light); font-size:15px; margin-bottom:24px;">O FlowNC transforma horas de preparo manual em minutos de trabalho organizado:</p>
-
-    <div class="m-pilar">
-      <div class="m-pilar-body">
-        <span class="pilar-badge">EDIÇÃO EM LOTE</span>
-        <h3 style="font-size:18px; margin: 8px 0;">Monte uma vez. Aplique na pasta inteira.</h3>
-        <p style="font-size:14px; color:var(--tx-2-light);">Selecione os programas, configure a troca (substituir, inserir ou remover) e veja exatamente o que vai mudar antes de gravar.</p>
+      <div class="m-card">
+        <h3 style="color:var(--brand-blue);">1. Máquina esperando programa</h3>
+        <p>A máquina está pronta para rodar sem parar. Mas a fadiga de preparar os arquivos de forma manual e repetitiva no bloco de notas trava a agilidade do operador, criando fricção no setup.</p>
       </div>
-      <div class="m-pilar-img">
-        <img src="assets/img/hero-lote-completo@2x.png" alt="Edição em lote" loading="lazy" decoding="async">
-      </div>
-    </div>
 
-    <div class="m-pilar">
-      <div class="m-pilar-body">
-        <span class="pilar-badge">CONFERÊNCIA</span>
-        <h3 style="font-size:18px; margin: 8px 0;">Conflitos aparecem antes.</h3>
-        <p style="font-size:14px; color:var(--tx-2-light);">O FlowNC avisa com um badge âmbar antes de você executar se houver conflito, e gera relatório linha por linha.</p>
+      <div class="m-card">
+        <h3 style="color:var(--brand-blue);">2. Retrabalho</h3>
+        <p>O lote mudou e agora é preciso ajustar os mesmos parâmetros em 10 programas diferentes. A mesma alteração, dez vezes no bloco de notas. O estresse de repetir a mesma ação manual drena a atenção do operador.</p>
       </div>
-      <div class="m-pilar-img">
-        <img src="assets/img/solucao-relatorio-auditoria@2x.png" alt="Relatório" loading="lazy" decoding="async">
+
+      <div class="m-card">
+        <h3 style="color:var(--brand-blue);">3. Torre de Babel</h3>
+        <p>Fanuc fala uma língua, Siemens fala outra, Haas fala outra. Usar o G-code incorreto no comando errado é alarme na hora — ou risco de colisão.</p>
       </div>
-    </div>
 
-    <div class="m-pilar">
-      <div class="m-pilar-body">
-        <span class="pilar-badge">EDITOR</span>
-        <h3 style="font-size:18px; margin: 8px 0;">Editor 2D colorido e interativo</h3>
-        <p style="font-size:14px; color:var(--tx-2-light);">Destaca cada família de código por cor (G em azul, M em laranja), com ir para linha e desfazer imediato.</p>
+      <div class="m-card">
+        <h3 style="color:var(--brand-blue);">4. Medo de errar</h3>
+        <p>Um caractere trocado no código e a ferramenta quebra, a máquina para, a peça vai pro lixo. Esse medo trava o operador antes de cada envio.</p>
       </div>
-      <div class="m-pilar-img">
-        <img src="assets/img/solucao-editor-2d@2x.png" alt="Editor 2D" loading="lazy" decoding="async">
-      </div>
-    </div>
+    </section>
 
-    <div class="m-pilar">
-      <div class="m-pilar-body">
-        <span class="pilar-badge">BIBLIOTECA POR MÁQUINA</span>
-        <h3 style="font-size:18px; margin: 8px 0;">Perfis e Snippets por máquina</h3>
-        <p style="font-size:14px; color:var(--tx-2-light);">Cada máquina da fábrica tem seu perfil no FlowNC, com biblioteca própria de códigos e ciclos fixos.</p>
-      </div>
-      <div class="m-pilar-img">
-        <img src="assets/img/solucao-perfil-maquina@2x.png" alt="Snippets" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
+    <!-- Solução -->
+    <section id="solucao" class="sec-white m-section" aria-label="Solução">
+      <span class="m-section-kicker">Edite em lote · Confira · Publique</span>
+      <h2 class="m-section-title">A fila do dia pronta sem o estresse da digitação repetitiva</h2>
+      <p class="m-section-desc">
+        O FlowNC é o editor G-code moderno que elimina a fadiga de editar arquivo por arquivo nas tarefas recorrentes da fábrica, permitindo configurar, conferir e liberar o setup em minutos com total tranquilidade.
+      </p>
 
-  <!-- Economia / ROI Mobile -->
-  <section id="economia" class="sec-dark m-section">
-    <span class="sec-scanner">Economia de Fuso</span>
-    <h2 class="sec-title" style="font-size:24px;">Mais horas de fuso girando</h2>
-    
-    <div class="m-card" style="margin-top:20px;">
-      <span style="font-family:var(--mono); font-size:11px; color:#60A5FA;">NA MÃO (BLOCO DE NOTAS)</span>
-      <h3 style="color:#FFFFFF; font-size:20px; margin-top:4px;">~5 Horas por lote</h3>
-      <p style="font-size:13px; color:var(--tx-2-dark);">Cada arquivo aberto manualmente é uma chance de erro e retrabalho.</p>
-    </div>
-
-    <div class="m-card" style="background:rgba(232, 93, 4, 0.1); border-color:var(--cta-orange);">
-      <span style="font-family:var(--mono); font-size:11px; color:var(--cta-orange);">COM O FLOWNC</span>
-      <h3 style="color:#FFFFFF; font-size:22px; margin-top:4px;">Minutos</h3>
-      <p style="font-size:13px; color:#F8FAFC;">Montagem visual, pré-visualização de chips e gravação atômica.</p>
-    </div>
-  </section>
-
-  <!-- Comparativo Mobile Simplificado -->
-  <section id="comparativo" class="sec-light m-section">
-    <span class="sec-scanner">FlowNC vs Outros</span>
-    <h2 class="sec-title" style="font-size:24px;">Por que não continuar no grátis?</h2>
-
-    <div class="m-comp-list" style="margin-top:20px;">
-      <div class="m-comp-item">
-        <div class="m-comp-title">Edição em lote (pasta inteira)</div>
-        <div class="m-comp-tags">
-          <span class="tag-flow">✓ FlowNC</span>
-          <span class="tag-other">— Notepad++</span>
+      <div class="m-pilar">
+        <div class="m-pilar-body">
+          <span class="pilar-badge">EDIÇÃO EM LOTE</span>
+          <h3>Monte a alteração uma vez. Aplique na pasta inteira.</h3>
+          <p style="font-size:14px; color:var(--tx-2-light); margin-top:8px;">Selecione os programas, configure a troca (substituir, inserir bloco, remover comando ou renomear) e veja exatamente o que vai mudar em cada arquivo — antes de gravar.</p>
+        </div>
+        <div class="m-pilar-img">
+          <img src="assets/img/zoom-pilar-1@1x.webp"
+               srcset="assets/img/zoom-pilar-1@1x.webp 600w, assets/img/zoom-pilar-1@2x.webp 1200w"
+               sizes="90vw"
+               alt="Detalhe do compositor de lote no FlowNC"
+               width="600" height="400" loading="lazy">
         </div>
       </div>
 
-      <div class="m-comp-item">
-        <div class="m-comp-title">Pré-visualização de alterações antes de gravar</div>
-        <div class="m-comp-tags">
-          <span class="tag-flow">✓ FlowNC</span>
-          <span class="tag-other">— Outros</span>
+      <div class="m-pilar">
+        <div class="m-pilar-body">
+          <span class="pilar-badge">CONFERÊNCIA</span>
+          <h3>Conflitos aparecem antes. Resultados aparecem depois.</h3>
+          <p style="font-size:14px; color:var(--tx-2-light); margin-top:8px;">Se um código não existe no programa ou se há conflito entre edições, o FlowNC avisa com um badge âmbar antes de você executar. Depois, o relatório mostra o que foi aplicado.</p>
+        </div>
+        <div class="m-pilar-img">
+          <img src="assets/img/solucao-relatorio-auditoria@1x.webp"
+               srcset="assets/img/solucao-relatorio-auditoria@1x.webp 600w, assets/img/solucao-relatorio-auditoria@2x.webp 1200w"
+               sizes="90vw"
+               alt="Relatório de auditoria e status de alteração no FlowNC"
+               width="600" height="400" loading="lazy">
         </div>
       </div>
 
-      <div class="m-comp-item">
-        <div class="m-comp-title">Avisos de conflito e relatório pós-execução</div>
-        <div class="m-comp-tags">
-          <span class="tag-flow">✓ FlowNC</span>
-          <span class="tag-other">Parcial / Ausente</span>
+      <div class="m-pilar">
+        <div class="m-pilar-body">
+          <span class="pilar-badge">EDITOR</span>
+          <h3>Código colorido, clique interativo, desfazer.</h3>
+          <p style="font-size:14px; color:var(--tx-2-light); margin-top:8px;">O editor destaca cada família de código por cor (G em azul, M em laranja, coordenadas em verde, comentários em cinza), com pesquisa rápida e Ctrl+G.</p>
+        </div>
+        <div class="m-pilar-img">
+          <img src="assets/img/solucao-editor-2d@1x.webp"
+               srcset="assets/img/solucao-editor-2d@1x.webp 600w, assets/img/solucao-editor-2d@2x.webp 1200w"
+               sizes="90vw"
+               alt="Editor de G-code do FlowNC com destaque colorido"
+               width="600" height="400" loading="lazy">
         </div>
       </div>
 
-      <div class="m-comp-item">
-        <div class="m-comp-title">Interface 100% em Português (PT-BR)</div>
-        <div class="m-comp-tags">
-          <span class="tag-flow">✓ FlowNC</span>
-          <span class="tag-other">— Inglês datado</span>
+      <div class="m-pilar">
+        <div class="m-pilar-body">
+          <span class="pilar-badge">BIBLIOTECA POR MÁQUINA</span>
+          <h3>Seus cabeçalhos e ciclos fixos organizados por máquina.</h3>
+          <p style="font-size:14px; color:var(--tx-2-light); margin-top:8px;">Cada máquina tem seu perfil físico isolado e biblioteca própria no FlowNC. Troque de máquina no topo e a biblioteca correspondente carrega na hora.</p>
+        </div>
+        <div class="m-pilar-img">
+          <img src="assets/img/solucao-perfil-maquina@1x.webp"
+               srcset="assets/img/solucao-perfil-maquina@1x.webp 600w, assets/img/solucao-perfil-maquina@2x.webp 1200w"
+               sizes="90vw"
+               alt="Seletor de perfil de máquina e snippets no FlowNC"
+               width="600" height="400" loading="lazy">
         </div>
       </div>
+
+      <div class="roadmap-box" style="margin-top: var(--sp-32); font-size:14px;">
+        <p><strong>No roadmap:</strong> validação de códigos perigosos em tempo real · tradução automática de dialetos de CNC.</p>
+      </div>
+    </section>
+
+    <!-- Economia e ROI -->
+    <section id="economia" class="sec-dark-surface m-section" aria-label="Economia">
+      <span class="m-section-kicker">Economia de Fuso</span>
+      <h2 class="m-section-title">Mais horas de fuso girando, com a mesma equipe</h2>
+      
+      <!-- Callout Box de Liderança -->
+      <div class="roi-callout" style="grid-template-columns: 1fr; text-align: center; padding: var(--sp-24);">
+        <div class="roi-callout-icon" style="margin: 0 auto var(--sp-16) auto;">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div class="roi-callout-content">
+          <div class="roi-leader-num">R$150–250</div>
+          <div class="roi-leader-label">Custo estimado de cada hora de fuso parado</div>
+          <p class="roi-leader-desc" style="font-size: 13px; line-height: 1.5; margin-top: var(--sp-8);">
+            A hora de usinagem de um centro 3 eixos no Brasil custa em média de R$ 180 a R$ 190 (dados da pesquisa nacional GRV Software 2024), podendo chegar a R$ 250 dependendo da complexidade. Cada hora de fuso parado esperando a preparação manual de programas é prejuízo para a fábrica.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cards de Comparação Móvel -->
+      <div class="m-card">
+        <span style="font-family:var(--mono); font-size:11px; color:var(--tx-3-dark);">NA MÃO (BLOCO DE NOTAS)</span>
+        <h3 style="color:var(--tx-1-light); font-size:18px; margin-top:4px;">~10 a 20 minutos por setup</h3>
+        <p style="color:var(--tx-2-light);">Esforço repetitivo arquivo por arquivo. Risco constante de deixar passar um erro ou conflito que pare a máquina.</p>
+      </div>
+
+      <div class="m-card" style="border-color: var(--brand-blue); background: rgba(46, 107, 230, 0.03);">
+        <span style="font-family:var(--mono); font-size:11px; color:var(--brand-blue);">COM O FLOWNC</span>
+        <h3 style="color:var(--tx-1-light); font-size:18px; margin-top:4px;">~3 a 10 minutos por lote</h3>
+        <p style="color:var(--tx-2-light);">Fila inteira configurada de uma vez. Snippets reutilizáveis por máquina e conferência de chips antes de gravar.</p>
+      </div>
+
+      <!-- Gráfico de ROI Mobile -->
+      <div class="roi-chart-box" style="padding: var(--sp-20); margin-top: var(--sp-24);">
+        <h3 class="roi-chart-title" style="font-size: 14px;">Tempo de preparo típico (10 programas)</h3>
+        <div class="roi-chart-bars">
+          <div class="roi-bar-group">
+            <div class="roi-bar-label" style="font-size: 12px;">
+              <span>Na mão (bloco de notas)</span>
+              <strong>~10 a 20 min</strong>
+            </div>
+            <div class="roi-bar-track" style="height: 18px;">
+              <div class="roi-bar-fill manual"></div>
+            </div>
+          </div>
+          <div class="roi-bar-group">
+            <div class="roi-bar-label" style="font-size: 12px;">
+              <span>Com o FlowNC</span>
+              <strong>~3 a 10 min</strong>
+            </div>
+            <div class="roi-bar-track" style="height: 18px;">
+              <div class="roi-bar-fill flownc"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativo -->
+    <section id="comparativo" class="sec-light m-section" aria-label="Comparativo">
+      <span class="m-section-kicker">FlowNC vs Outros</span>
+      <h2 class="m-section-title">Por que não continuar no grátis?</h2>
+      <p class="m-section-desc">Porque grátis não edita em lote, não avisa conflito, não gera relatório e não fala português.</p>
+
+      <div class="m-comp-list">
+        <div class="m-comp-item">
+          <div class="m-comp-title">Edição em lote (pasta inteira)</div>
+          <div class="m-comp-tags">
+            <span class="tag-flow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              FlowNC
+            </span>
+            <span class="tag-other">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Notepad++
+            </span>
+          </div>
+        </div>
+
+        <div class="m-comp-item">
+          <div class="m-comp-title">Conferência antes de gravar</div>
+          <div class="m-comp-tags">
+            <span class="tag-flow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              FlowNC
+            </span>
+            <span class="tag-other">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Outros
+            </span>
+          </div>
+        </div>
+
+        <div class="m-comp-item">
+          <div class="m-comp-title">Avisos de conflito</div>
+          <div class="m-comp-tags">
+            <span class="tag-flow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              FlowNC
+            </span>
+            <span class="tag-other">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Outros
+            </span>
+          </div>
+        </div>
+
+        <div class="m-comp-item">
+          <div class="m-comp-title">Perfis por máquina</div>
+          <div class="m-comp-tags">
+            <span class="tag-flow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              FlowNC
+            </span>
+            <span class="tag-other">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Outros
+            </span>
+          </div>
+        </div>
+
+        <div class="m-comp-item">
+          <div class="m-comp-title">Preço / Licença</div>
+          <div class="m-comp-tags">
+            <span class="tag-flow" style="background: rgba(16, 185, 129, 0.08); color: var(--ok);">
+              Grátis no Beta
+            </span>
+            <span class="tag-other" style="color: var(--tx-2-light);">
+              Dólar alto
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prova / Autoridade -->
+    <section id="depoimentos" class="sec-light m-section" aria-label="Prova">
+      <span class="m-section-kicker">Desenvolvido no Brasil</span>
+      <h2 class="m-section-title">Ajude a moldar o FlowNC e garanta sua condição de fundador</h2>
+      <p class="m-section-desc">
+        Não acreditamos em depoimentos inventados. O FlowNC é um software novo, feito por desenvolvedores brasileiros para resolver a dor que nós mesmos víamos no chão de fábrica: a lentidão e o estresse de preparar programas um por um.
+      </p>
+
+      <div class="badge-national-container" style="margin-bottom: var(--sp-24);">
+        <span class="badge-national">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          Dados locais · Processamento offline-first · Sem vírus ou coleta
+        </span>
+      </div>
+
+      <!-- Retrato Autêntico do Fundador -->
+      <div class="founder-quote-m">
+        <img src="assets/img/fundador-rafael@2x.webp" 
+             srcset="assets/img/fundador-rafael@1x.webp 100w, assets/img/fundador-rafael@2x.webp 200w"
+             sizes="80px"
+             alt="Retrato de Rafael Eleotério no posto de trabalho" 
+             class="founder-photo-m" 
+             width="80" height="80" loading="lazy">
+        <div class="founder-text-m">
+          <blockquote>“Eu vivia o retrabalho de editar 30 programas no bloco de notas a cada setup. Construí o FlowNC para que a máquina nunca mais fique parada esperando código.”</blockquote>
+          <cite>Rafael Eleotério, Criador do FlowNC</cite>
+        </div>
+      </div>
+
+      <div class="roi-cards-column" style="margin-top: var(--sp-24);">
+        <article class="card">
+          <h3 style="margin-top: 0; font-size:16px;">100% gratuito no Beta</h3>
+          <p style="font-size:13px; color: var(--tx-2-light);">Acesso completo a todas as funções de edição em lote e verificação gratuitamente até 01/09/2026.</p>
+        </article>
+        <article class="card">
+          <h3 style="margin-top: 0; font-size:16px;">Seu feedback vira recurso</h3>
+          <p style="font-size:13px; color: var(--tx-2-light);">Suporte rápido e técnico diretamente com quem constrói o editor, em português.</p>
+        </article>
+        <article class="card">
+          <h3 style="margin-top: 0; font-size:16px;">Garantia de fundador</h3>
+          <p style="font-size:13px; color: var(--tx-2-light);">Quem ajuda no Beta garante descontos permanentes e exclusivos nas licenças de lançamento.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ e SmartScreen -->
+    <section id="faq" class="sec-white m-section" aria-label="Perguntas frequentes">
+      <h2 class="m-section-title">Perguntas Frequentes</h2>
+      
+      <div class="faq-grid" style="margin-bottom: var(--sp-48);">
+        <details class="faq-item" id="faq-1">
+          <summary class="faq-question" style="font-size:15px; padding: 16px var(--sp-20);">Funciona com a minha máquina?</summary>
+          <div class="faq-answer" style="font-size:14px; padding: var(--sp-16) var(--sp-20);">
+            <p>Sim. Se o seu comando lê G-code padrão (Fanuc, Siemens, Haas, Mazak, Romi, etc.), o FlowNC serve. Ele edita arquivos no formato de texto puro (.nc, .cnc, .gcode, .txt).</p>
+          </div>
+        </details>
+
+        <details class="faq-item" id="faq-2">
+          <summary class="faq-question" style="font-size:15px; padding: 16px var(--sp-20);">Preciso de internet para usar?</summary>
+          <div class="faq-answer" style="font-size:14px; padding: var(--sp-16) var(--sp-20);">
+            <p>Não. O FlowNC é um aplicativo desktop projetado para rodar 100% offline no PC do chão de fábrica, protegendo o sigilo industrial dos seus arquivos.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" id="faq-3">
+          <summary class="faq-question" style="font-size:15px; padding: 16px var(--sp-20);">O TI precisa de permissão admin?</summary>
+          <div class="faq-answer" style="font-size:14px; padding: var(--sp-16) var(--sp-20);">
+            <p>Não. O FlowNC é um executável portátil. Basta extrair a pasta ZIP e dar dois cliques para rodar, sem exigir privilégios de administrador da rede.</p>
+          </div>
+        </details>
+
+        <details class="faq-item" id="faq-4">
+          <summary class="faq-question" style="font-size:15px; padding: 16px var(--sp-20);">O que ocorre após o Beta (01/09/2026)?</summary>
+          <div class="faq-answer" style="font-size:14px; padding: var(--sp-16) var(--sp-20);">
+            <p>O aplicativo exibirá um aviso nos últimos 7 dias. Após o prazo, solicitará a assinatura. Seus arquivos locais e bibliotecas continuarão 100% seguros e intocados.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- SmartScreen colapsável para dúvidas de instalação -->
+      <div class="smartscreen-wrapper">
+        <details class="smartscreen-box">
+          <summary class="smartscreen-summary">
+            <span>🛡️ Como rodar o FlowNC no Windows em 1 min ↓</span>
+          </summary>
+          <div class="smartscreen-content" style="padding: 0 var(--sp-20) var(--sp-20) var(--sp-20);">
+            <ol class="smartscreen-steps" style="margin: var(--sp-16) 0;">
+              <li>
+                <span class="step-num">1</span>
+                <p><strong>Download:</strong> Se o navegador (Chrome/Edge) segurar o download como arquivo "não baixado com frequência", clique nos três pontos e selecione <strong>"Manter"</strong>.</p>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <p><strong>Extrair (Não pule):</strong> Clique com o botão direito no ZIP -> <strong>"Extrair Tudo..."</strong>. Executar direto do ZIP impede o app de gravar suas snippets.</p>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <p><strong>Executar:</strong> No aviso azul do Windows SmartScreen, clique em <strong>"Mais informações"</strong> e depois em <strong>"Executar assim mesmo"</strong>.</p>
+              </li>
+            </ol>
+            <p class="smartscreen-footer-info" style="margin-top: var(--sp-12); padding-top: var(--sp-12);">O FlowNC processa os códigos localmente. Seus programas CNC continuam 100% locais no PC.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="sec-dark" style="padding: 40px var(--sp-pad) 24px var(--sp-pad); text-align: center;">
+    <div class="container" style="padding:0;">
+      <div style="margin-bottom: var(--sp-32);">
+        <img src="assets/img/logo_flownc.png" alt="FlowNC" width="155" height="24" style="margin:0 auto var(--sp-12) auto;" loading="lazy">
+        <strong style="font-size:14px; color:#FFFFFF;">v4.0 · Beta</strong><br>
+        <span style="font-size:12px; color:var(--tx-2-dark);">contato.flownc@gmail.com · Joinville, SC</span>
+      </div>
+      <div style="border-top: 1px solid var(--border-dark); padding-top: var(--sp-24); font-size:12px; color:var(--tx-3-dark);">
+        <div style="display:flex; justify-content:center; gap:var(--sp-16); margin-bottom:var(--sp-12);">
+          <a href="termos.html" style="color:var(--tx-3-dark); text-decoration:none;">Termos</a>
+          <a href="privacidade.html" style="color:var(--tx-3-dark); text-decoration:none;">Privacidade</a>
+        </div>
+        &copy; 2026 Rafael Eleotério · Todos os direitos reservados.
+      </div>
     </div>
-  </section>
-
-  <!-- FAQ Acordeão Mobile -->
-  <section id="faq" class="sec-surface m-section">
-    <h2 class="sec-title" style="font-size:24px; margin-bottom:20px;">Dúvidas Frequentes</h2>
-    <div class="accordion-list">
-      <div class="accordion-item">
-        <button class="accordion-btn" aria-expanded="false" style="padding:16px 0; font-size:15px;">
-          <span>Funciona com a minha máquina?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="accordion-content"><div class="accordion-body" style="font-size:14px;">Sim, se a máquina lê G-code padrão (Fanuc, Siemens, Haas, Mazak), o FlowNC serve perfeitamente.</div></div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-btn" aria-expanded="false" style="padding:16px 0; font-size:15px;">
-          <span>Preciso de internet pra usar?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="accordion-content"><div class="accordion-body" style="font-size:14px;">Não. O FlowNC roda 100% offline no PC do chão de fábrica, sem necessitar de nuvem.</div></div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-btn" aria-expanded="false" style="padding:16px 0; font-size:15px;">
-          <span>O TI precisa de permissão de administrador?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="accordion-content"><div class="accordion-body" style="font-size:14px;">Não, é um executável portátil (.exe). É só extrair e rodar no Windows sem privilégios de administrador.</div></div>
-      </div>
-
-      <div class="accordion-item">
-        <button class="accordion-btn" aria-expanded="false" style="padding:16px 0; font-size:15px;">
-          <span>Quanto vai custar depois do beta?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px;height:18px;"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="accordion-content"><div class="accordion-body" style="font-size:14px;">O preço de lançamento será anunciado antes do fim do beta — em reais, com Pix e nota fiscal (referência: menos que uma fresa de topo). Quem participa do beta é avisado primeiro e garante condição especial.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Rodapé Compacto -->
-  <footer class="sec-dark" style="padding: 32px var(--sp-pad); text-align:center; font-size:13px; color:var(--tx-2-dark);">
-    <img src="assets/img/logo_flownc.png" alt="FlowNC" style="height:24px; width:auto; margin-bottom:6px;" loading="lazy"><br>
-    <strong style="color:#FFFFFF;">v4.0 · Beta</strong><br>
-    <span>contato.flownc@gmail.com · Joinville, SC — Brasil</span><br>
-    <div style="margin: 16px 0;">
-      <a href="termos.html" style="color:var(--tx-2-dark); margin-right:12px;">Termos</a>
-      <a href="privacidade.html" style="color:var(--tx-2-dark);">Privacidade</a>
-    </div>
-    <span style="font-size:11px; color:var(--tx-3-dark);">© 2026 Rafael Eleotério. Todos os direitos reservados.</span>
   </footer>
 
-  <!-- ── Sticky Bottom CTA Bar (App-Native) ── -->
+  <!-- Sticky Bottom CTA Bar -->
   <div class="bottom-sticky-bar">
     <div class="bottom-sticky-info">
       <strong>FlowNC Beta v4.0</strong>
@@ -508,42 +897,6 @@
     <a href="#baixar" class="bottom-sticky-btn">Baixar grátis ↓</a>
   </div>
 
-  <script src="js/script.js"></script>
-  <script>
-    // Lógica para envio simulado de link para e-mail no mobile
-    const mForm = document.getElementById('mobileEmailForm');
-    const mFeed = document.getElementById('mobileFeedback');
-    if (mForm) {
-      mForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const mail = document.getElementById('mobileEmail').value.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(mail)) {
-          if (mFeed) {
-            mFeed.className = 'form-feedback error';
-            mFeed.style.display = 'block';
-            mFeed.innerHTML = 'Confira o endereço de e-mail e tente de novo.';
-          }
-          return;
-        }
-        // Grava o lead (dispara e esquece — não trava o download)
-        const mHp = document.getElementById('mobileSiteUrl');
-        fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: mail, origem: 'mobile', site_url: mHp ? mHp.value : '' })
-        }).catch(() => {});
-
-        if (mFeed) {
-          const DOWNLOAD_URL = 'https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip';
-          mFeed.className = 'form-feedback success';
-          mFeed.style.display = 'block';
-          mFeed.innerHTML = `✅ Cadastro recebido! Aqui está o seu link de download:<br>
-            <a href="${DOWNLOAD_URL}" style="color:#60A5FA; text-decoration:underline; word-break:break-all;">Baixar FlowNC Beta (.zip · 211 MB)</a><br>
-            <span style="font-size:12px;">Dica: copie este link e abra no computador da fábrica — o FlowNC roda no Windows.</span>`;
-        }
-      });
-    }
-  </script>
+  <script src="js/mobile.js" defer></script>
 </body>
 </html>
