@@ -9,6 +9,7 @@ import logging
 import re
 import shutil
 import unicodedata
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -123,7 +124,8 @@ def list_machines() -> list[dict[str, str]]:
     try:
         with index_path.open("r", encoding="utf-8") as f:
             data = json.load(f)
-        return data.get("machines", [])
+        machines: list[dict[str, str]] = data.get("machines", [])
+        return machines
     except Exception:
         return DEFAULT_MACHINES
 
@@ -369,7 +371,7 @@ def _get_index_path() -> Path:
     return _get_maquinas_dir() / "index.json"
 
 
-def _write_index_atomic(path: Path, data: dict) -> None:
+def _write_index_atomic(path: Path, data: Mapping[str, object]) -> None:
     from .json_store import write_json_atomic
     path.parent.mkdir(parents=True, exist_ok=True)
     write_json_atomic(path, data)

@@ -406,3 +406,6 @@ Geradores de imagem por IA tendem a ignorar regras mecânicas e proporções rea
 ## 2026-07-06 — Conferir o DS por menções futuras ANTES de implementar (evita divergência silenciosa)
 - Ao implementar o modal de report de bugs (bloco I2), `04-DESIGN-SYSTEM.md` já tinha uma entrada `.ds-bug-context` escrita antecipadamente numa sessão anterior de auditoria — e a primeira versão do modal implementado não incluía esse campo (só citava o contexto no texto, sem elemento visível). Só foi pega por reler o DS depois de codar.
 - **Regra prática:** antes de implementar qualquer componente citado em `03/04-DESIGN-SYSTEM`, dar um Grep pelo nome/classe alvo no DS primeiro — ele pode já conter um contrato mais detalhado (campos, classes, comportamento) escrito antes da implementação existir. Implementar sem checar isso gera dívida de fidelidade visual que só aparece numa auditoria posterior.
+
+## 2026-07-06 — Rodar mypy no escopo oficial (dentro de flownc/), não em toda a árvore
+- `mypy flownc` a partir da raiz varre scripts de tools/tests fora do contrato e acusa ~46 falsos alarmes. O escopo oficial está em `flownc/pyproject.toml` (`[tool.mypy] files=["core"]`, strict): rodar `.venv/Scripts/python.exe -m mypy` de dentro de `flownc/`. Fora desse escopo não é regressão.

@@ -56,17 +56,18 @@ def _meta_path() -> Path:
     return base_dir() / "data" / "flownc_meta.json"
 
 
-def _read_meta() -> dict:
+def _read_meta() -> dict[str, object]:
     path = _meta_path()
     if path.exists():
         try:
-            return json.loads(path.read_text(encoding="utf-8"))
+            meta: dict[str, object] = json.loads(path.read_text(encoding="utf-8"))
+            return meta
         except (json.JSONDecodeError, OSError):
             return {}
     return {}
 
 
-def _write_meta(data: dict) -> None:
+def _write_meta(data: dict[str, object]) -> None:
     path = _meta_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -98,7 +99,7 @@ def check() -> BetaStatus:
     # execucao registrada, presume que o relogio foi voltado.
     meta = _read_meta()
     last_run_str = meta.get("last_run")
-    if last_run_str:
+    if isinstance(last_run_str, str) and last_run_str:
         try:
             last_run = datetime.date.fromisoformat(last_run_str)
             if today < last_run:
