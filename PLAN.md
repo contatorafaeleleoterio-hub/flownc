@@ -10,11 +10,12 @@ Status: **ativo** · última revisão: 2026-07-06 (consolidação documental)
 ## Onde estamos
 - **REDESIGN GERAL (P1 Manual da Marca, P2 Site v2, P3 Imagens, P4 Painel): CONCLUÍDO** ✅ — site v2 publicado, build gerado (sessão 13).
 - **Auditoria 06/07:** o plano UX Explorer (dado como 28/28) tinha divergências; decisões refinadas com o Mestre viraram o backlog acima.
-- **Próximo passo:** tarefa **1 — Remover Acesso rápido do contrato** (Modelo pequeno), após "pode seguir".
+- **Próximo passo (sessão dedicada):** **Pesquisa e Estratégia de Copy** da página de vendas (só planejamento). Depois retoma a tarefa **1 — Remover Acesso rápido do contrato** do backlog da auditoria.
 
-## Fila de frentes (ordem de prioridade)
-1. **Correções da auditoria do painel** (frente ATIVA) — `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`.
-2. **Refatoração da Página de Vendas** (próxima — só iniciar após a frente 1) — `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md`. Motivo: página atual saiu com 1 versão em vez das 3 (A/B/C) e a estratégia de copy será refeita. Etapa é só planejamento; nada de código/copy/layout até a etapa 13, com gate do Mestre.
+## Fila de frentes (ordem de prioridade — revista 06/07/2026)
+1. **PRÓXIMA SESSÃO: Pesquisa e Estratégia de Copy** — bloco da frente Refatoração da Página de Vendas (etapas 3–6 + `BANCO-DE-IDEIAS-COPY.md`) em `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md`. **Só pesquisa/estratégia/documentação** — sem implementação, layout ou copy final. Decisão do Mestre: vem antes de retomar a implementação técnica.
+2. **Correções da auditoria do painel** — `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` (tarefas 1–14). Retomar após a sessão de copy.
+3. **Refatoração da Página de Vendas — restante** (etapas 1–2 e 7–14) — após a base estratégica e a auditoria técnica.
 
 ## Pendências fora do backlog (decisão do Mestre)
 - `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` — PENDENTE DE EXECUÇÃO desde 02/07; decidir se ainda será rodado ou arquivado.

@@ -5,14 +5,16 @@
 **Regra desta frente:** estratégia antes de implementação. Nada de copy definitiva, layout ou código até a etapa 13. A página atual (`site/`) está NO AR capturando leads — **não tocar em produção** durante o planejamento.
 **Documentação:** um documento por assunto, criado na etapa correspondente dentro desta pasta. Contratos canônicos continuam em `docs/marketing/` (fluxo propor → aprovar → aplicar).
 
+> **▶ PRÓXIMA SESSÃO (decisão do Mestre, 06/07/2026 — prioridade revista):** antes de retomar a implementação da auditoria/backlog técnico, a próxima sessão é **exclusivamente pesquisa e estratégia de copy** — etapas **3, 4, 5 e 6** desta frente + um **Banco de Ideias de Copy** (`BANCO-DE-IDEIAS-COPY.md`). Escopo: entender produto/diferenciais/público/proposta de valor/dores a fundo, pesquisar boas práticas consolidadas de copywriting (sem reproduzir conteúdo protegido), e produzir **múltiplas variações** de headlines, subheadlines, propostas de valor, CTAs, abordagens por público e ângulos narrativos — cada uma comparada (forças, limites, quando usar). **Sem implementação, layout ou copy final.** Etapa 1 (arquivamento de docs) e etapa 2 (auditoria da página) podem ficar para depois; o foco é a base estratégica. Concluída e documentada essa sessão, retomar a auditoria/implementações técnicas na ordem já estabelecida.
+
 ## Índice de acompanhamento (fonte única — riscar ao concluir, nunca remover nem renumerar)
 
 1. Triagem da documentação de vendas — Executar o inventário `01`: propor arquivamentos e fusões ao Mestre. — **Modelo pequeno**
 2. Auditoria da página atual vs. critérios — Comparar `site/` publicado com a pesquisa `04` e listar critérios não atendidos. — **Modelo intermediário**
-3. Estudo da proposta de valor — Consolidar o valor central do FlowNC por público (operador/dono). — **Modelo intermediário**
-4. Levantamento de insumos da copy — Reunir números, provas, capturas e fatos verificáveis do produto. — **Modelo intermediário**
-5. Organização de benefícios, diferenciais e objeções — Matriz única a partir do banco de copy e da pesquisa. — **Modelo pequeno**
-6. Estratégia de copy revisada — Nova estratégia completa (tom, ângulos, jornada, CTAs) substituindo a atual. — **Modelo avançado**
+3. Estudo da proposta de valor — Consolidar o valor central do FlowNC por público (operador/dono). — **Modelo intermediário** · ▶ próxima sessão
+4. Levantamento de insumos da copy — Reunir números, provas, capturas e fatos verificáveis do produto. — **Modelo intermediário** · ▶ próxima sessão
+5. Organização de benefícios, diferenciais e objeções — Matriz única a partir do banco de copy e da pesquisa. — **Modelo pequeno** · ▶ próxima sessão
+6. Estratégia de copy revisada — Nova estratégia completa (tom, ângulos, jornada, CTAs) substituindo a atual. — **Modelo avançado** · ▶ próxima sessão
 7. Planejamento das 3 versões A/B/C — Definir ângulo, público e hipótese de teste de cada versão. — **Modelo intermediário**
 8. Estrutura da Versão A — Esqueleto seção a seção (sem copy final, sem layout). — **Modelo intermediário**
 9. Estrutura da Versão B — Esqueleto seção a seção. — **Modelo intermediário**
@@ -31,7 +33,7 @@
 | 3 | `03-PROPOSTA-DE-VALOR.md` | Proposta de valor central + por público; o que a página atual comunica errado. |
 | 4 | `04-INSUMOS-COPY.md` | Fatos verificáveis (tempo economizado, nº de testes, gravação atômica etc.), provas disponíveis e lacunas. |
 | 5 | `05-BENEFICIOS-OBJECOES.md` | Matriz benefício → evidência → objeção → resposta (consolida `05-BANCO-DE-COPY v2`). |
-| 6 | `06-ESTRATEGIA-COPY.md` | Estratégia nova: tom, jornada, hierarquia de mensagens, CTAs por fase beta; substitui a estratégia anterior. |
+| 6 | `06-ESTRATEGIA-COPY.md` + `BANCO-DE-IDEIAS-COPY.md` | Estratégia nova: tom, jornada, hierarquia de mensagens, CTAs por fase beta; substitui a anterior. **Banco de Ideias:** múltiplas variações de headlines, subheadlines, propostas de valor, CTAs, abordagens por público e ângulos narrativos, cada uma com forças/limites/quando-usar — base das versões A/B/C. |
 | 7 | `07-VERSOES-ABC.md` | Ângulo, público-alvo, hipótese e métrica de sucesso de A, B e C. |
 | 8–10 | `08-ESTRUTURA-A.md` / `09-ESTRUTURA-B.md` / `10-ESTRUTURA-C.md` | Seções ordenadas com propósito de cada uma (sem copy final). |
 | 11 | `11-ELEMENTOS-VISUAIS.md` | Necessidades visuais por seção/versão; o que reaproveitar de `03-SPEC-IMAGENS`. |

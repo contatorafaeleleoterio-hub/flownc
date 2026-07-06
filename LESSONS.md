@@ -413,3 +413,7 @@ Geradores de imagem por IA tendem a ignorar regras mecânicas e proporções rea
 
 ## 2026-07-06 — Rodar mypy no escopo oficial (dentro de flownc/), não em toda a árvore
 - `mypy flownc` a partir da raiz varre scripts de tools/tests fora do contrato e acusa ~46 falsos alarmes. O escopo oficial está em `flownc/pyproject.toml` (`[tool.mypy] files=["core"]`, strict): rodar `.venv/Scripts/python.exe -m mypy` de dentro de `flownc/`. Fora desse escopo não é regressão.
+
+## 2026-07-06 — "Concluído" sem homologação visual/manual não é concluído
+- O plano UX Explorer foi fechado como "28/28" com pytest/ruff/mypy verdes e o commit `32bef7b`, mas uma auditoria contra o app real achou vários itens que não passaram: lista não exibe 10 programas, coluna Tipo existe no backend mas nunca foi renderizada, "Acesso rápido" foi implementado sem ter sido pedido, botão do menu retrátil não recebeu a alteração combinada. Testes verdes provam que o core não regrediu — não provam que a UI ficou fiel ao que o Mestre pediu.
+- **Regra prática:** marcar etapa visual como concluída SÓ após a revisão visual/manual (`PROTOCOLO-DE-REVISAO-VISUAL.md`) com aprovação do Mestre, não só com a suíte verde. Um commit "feat: conclui X" que declara renderização de coluna deve ter a coluna visível no contrato — conferir item a item contra o pedido, incluindo "isto NÃO foi pedido" (evita escopo extra silencioso como o Acesso rápido).
