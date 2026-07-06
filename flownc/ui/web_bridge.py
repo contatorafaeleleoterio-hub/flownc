@@ -8,12 +8,13 @@ from __future__ import annotations
 
 import json
 import shutil
+import threading
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QObject, Signal, Slot
+from PySide6.QtCore import QObject, QTimer, Signal, Slot
 from PySide6.QtWidgets import QFileDialog
 
 from core.folder_monitor import FolderMonitor
@@ -184,6 +185,11 @@ class FlowNCBridge(QObject):
         self._folder_monitor = FolderMonitor(self)
         self._folder_monitor.changed.connect(self._on_folder_changed)
         self._folder_monitor_snapshot: tuple[str, tuple[Path, ...]] | None = None
+        # Report de bugs: retry periodico (10min) + gatilho no boot (contrato §16 bloco I).
+        self._bug_retry_timer = QTimer(self)
+        self._bug_retry_timer.timeout.connect(self._flush_bug_queue_async)
+        self._bug_retry_timer.start(10 * 60 * 1000)
+        self._flush_bug_queue_async()
 
     # ----- estado -----
     @Slot(result=str)
@@ -963,6 +969,51 @@ class FlowNCBridge(QObject):
             return json.dumps({"ok": True, "markdown": path.read_text(encoding="utf-8")})
         except OSError as exc:
             return json.dumps({"ok": False, "error": f"Manual indisponivel: {exc}"})
+
+    @Slot(str, str, result=str)
+    def reportBug(self, descricao: str, tela: str) -> str:
+        """Grava o reporte na fila local e dispara envio em segundo plano.
+
+        Offline-first (contrato §16 bloco I): o modal ve sucesso na hora,
+        mesmo sem internet — o envio real acontece em background e nunca
+        bloqueia esta chamada.
+        """
+        from app_paths import bug_queue_path
+        from core.beta_guard import VERSION
+        from core.bug_report import add_report
+
+        descricao = descricao.strip()
+        if not descricao:
+            return self._err("Descreva o problema antes de enviar")
+
+        machines = self._state.get("machines", [])
+        active_id = self._state.get("activeMachineId", "")
+        maquina_ativa = next(
+            (m.get("name", "") for m in machines if m.get("id") == active_id), "",
+        )
+        add_report(
+            bug_queue_path(),
+            descricao=descricao,
+            versao=VERSION,
+            maquina_ativa=maquina_ativa,
+            tela=tela.strip(),
+        )
+        self._flush_bug_queue_async()
+        return self._ok()
+
+    @Slot(result=str)
+    def retryBugQueue(self) -> str:
+        """Gatilho manual de retry (chamado pelo JS ao detectar volta de rede)."""
+        self._flush_bug_queue_async()
+        return self._ok()
+
+    def _flush_bug_queue_async(self) -> None:
+        from app_paths import bug_queue_path
+        from core.bug_report import flush_queue
+
+        threading.Thread(
+            target=flush_queue, args=(bug_queue_path(),), daemon=True,
+        ).start()
 
     @Slot(result=str)
     def undoLastSave(self) -> str:

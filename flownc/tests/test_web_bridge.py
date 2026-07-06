@@ -715,3 +715,35 @@ def test_get_fanuc_manual_retorna_markdown(qapp):
     assert r["ok"] is True
     assert "## " in r["markdown"]
     assert "Fanuc" in r["markdown"] or "FANUC" in r["markdown"]
+
+
+def test_report_bug_grava_fila_e_dispara_flush_async(qapp, tmp_path, monkeypatch):
+    """reportBug enfileira localmente e nunca espera a rede (offline-first)."""
+    import json
+
+    import app_paths
+
+    monkeypatch.setattr(app_paths, "bug_queue_path", lambda: tmp_path / "queue.json")
+    bridge = FlowNCBridge()
+    flushed: list[str] = []
+    monkeypatch.setattr(bridge, "_flush_bug_queue_async", lambda: flushed.append("x"))
+
+    res = json.loads(bridge.reportBug("Trava ao publicar", "lote"))
+
+    assert res["ok"] is True
+    assert flushed == ["x"]
+
+    from core.bug_report import _load
+    itens = _load(tmp_path / "queue.json")
+    assert len(itens) == 1
+    assert itens[0].descricao == "Trava ao publicar"
+    assert itens[0].tela == "lote"
+    assert itens[0].status == "pending"
+
+
+def test_report_bug_rejeita_descricao_vazia(qapp):
+    import json
+
+    bridge = FlowNCBridge()
+    res = json.loads(bridge.reportBug("   ", "lote"))
+    assert res["ok"] is False

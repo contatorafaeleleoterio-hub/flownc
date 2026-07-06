@@ -206,9 +206,33 @@
 - **Marquee Selection Box (`.marquee-box`):**
   - *Finalidade:* Prover o retângulo de seleção visual por arrasto de mouse sobre a lista de arquivos.
   - *Anatomia:* Caixa com borda tracejada de cor laranja `--accent` e preenchimento de baixa opacidade em laranja (`rgba(232, 93, 4, 0.08)`).
-- **Modal de Reporte de Bugs (`.modal` / `#modal-bug-report`):**
+- **Modal de Reporte de Bugs (`.modal-overlay#modal-bugreport`, implementado 06/07/2026):**
   - *Finalidade:* Diálogo interativo offline-first que permite o reporte de bugs contendo contexto de diagnóstico automático (versão, máquina ativa, tela ativa) sem interromper a usabilidade offline.
-  - *Anatomia:* Moldura `.modal` contendo uma área de texto de descrição `.field` e uma seção preenchida automaticamente de metadados do sistema `.ds-bug-context`.
+  - *Anatomia:* Moldura `.modal-box` padrão com textarea de descrição (`.modal-input#bugreport-desc`) e uma seção somente leitura de metadados do sistema (`.ds-bug-context#bugreport-context` — máquina ativa + tela, preenchidos no cliente ao abrir; versão é anexada no backend).
+  - *Fluxo:* `reportBug(descricao, tela)` grava a fila local (offline-first, ver `02-CONTEXTO-FLOWNC.md` §16 bloco I) e fecha o modal na hora — o envio ao backend acontece em background e nunca bloqueia.
+- **Modo Guiado (`.guide-scrim` / `.guide-tip` / `.guide-anchor`, implementado 06/07/2026 — blocos J1+J2):**
+  - *Finalidade:* Tutorial de 4 etapas fixas (Adicionar pasta → Montar edição → Conferir → Publicar) que ancora dicas visuais nos elementos reais do fluxo.
+  - *Anatomia:* `.guide-scrim` (dim de bloqueio suave, mesmo token `--scrim` do `.modal-overlay`) + `.guide-tip` (balão flutuante posicionado abaixo do elemento ativo, com mensagem da etapa e ação Próximo/Pular) + `.guide-anchor` (contorno em `--accent` aplicado ao elemento da etapa atual: `#tab-imp` → `#lote-editor` → `#resumo-bar` → `#btn-exec`).
+  - *Máquina de estados (J2):* `idle → running → done | skipped`, persistida em `localStorage` (`flownc.guide.status` + `flownc.guide.step`). Inicia sozinho ao fechar o modal de primeira execução (só se `idle`); "Pular" grava `skipped`; concluir a etapa 4 grava `done`. O botão "Ajuda" da topbar (`restartGuidedMode()`) sempre reinicia do zero (etapa 1), independente do estado salvo.
+  - *Bloqueio suave (J2):* enquanto `running`, o `.guide-scrim` (pointer-events:all) intercepta clique em qualquer ação fora do tutorial — sair só pelos botões Próximo/Concluir/Pular do balão.
+
+### 4.7 Catálogo de Microinterações (K1 — passada final, 06/07/2026)
+Auditoria de toda superfície animada do contrato `01`. Critério de aceite: motion curto (`--t-fast`/`--t`/`--t-slow`, nunca decorativo) e ligado a um evento ou estado real — nenhuma tocada só por estética. Todas já respeitam `prefers-reduced-motion` via a regra global `*{animation-duration/transition-duration:.01ms!important}` (linha ~49 do contrato), que também neutraliza os `@keyframes` `infinite` sem precisar de override por componente.
+
+| Superfície | Trigger real | Motion |
+|---|---|---|
+| `.blocker-banner` | Erro bloqueante de renomear (colisão de nomes) aparece | `slideDown` |
+| `.exprow-expand` | Clique no chip expande a gaveta de detalhe da linha | `slideDown` |
+| `.cc.open .cc-list` | Abrir um combobox de código (CodeCombo) | `slideDown` (`--t-fast`) |
+| `.chip.applied` / `.ci` | Chip muda para o estado "aplicado" após Executar | `chip-applied-pop` + `check-scale` |
+| `.folder-sync-status.pulse .dot` | Sincronização de pasta em andamento (watcher/SMB) | `pulse-sync` (loop só durante a sincronização real) |
+| `.modal-overlay.on .modal-box` | Qualquer modal abre | `modalIn` |
+| `.toast.on` | Toast de feedback aparece | `toast-slide-in` |
+| `.ins-caret` | Modo de inserção ativo no compositor (cursor piscando) | `blink` |
+| `.stale-banner .dot` | Programa tem versão nova no disco não refletida no Editor 2D | `stale-pulse` (loop só enquanto o banner está visível) |
+| `.guide-scrim` / `.guide-tip` | Etapa do modo guiado muda (§4.6) | fade `opacity` (`--t`) |
+
+**Achado (não é bug, é redundância inofensiva):** `.folder-sync-status.pulse .dot` e `.stale-banner .dot` têm overrides locais de `prefers-reduced-motion` (linhas ~753 e ~1338) que já são cobertos pela regra global `!important` — mantidos como estavam para não introduzir diff sem necessidade; não afetam o comportamento.
 
 ---
 

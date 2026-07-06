@@ -1,18 +1,16 @@
-# Handoff
+# Handoff — FlowNC — 2026-07-06
 
-status: em_andamento
-frente: plano-ux-explorer-granular
-onde_parou: Concluidas etapas H1 (excecao no contexto) e H2 (Referencia Fanuc read-only)
-proxima_etapa: I1 (Fechar o contrato do report de bugs)
+Status: plano-unificado-ux-explorer 100% concluído (28/28 etapas G0→Z1)
 
-## Feito nesta sessao
-- G1/G2 (sessao anterior desta conversa): migracao do indice de maquinas + stub do seletor removido.
-- H1: registrada no `02-CONTEXTO-FLOWNC.md` (§16) a excecao aprovada — Biblioteca de Consulta (§9) sai do "em breve" e entra no v4 como superficie read-only do manual Fanuc.
-- H2: nova tela `sc-manual` no contrato `01` ("Referencia Fanuc" no menu lateral, grupo Referencia — substituiu o item soon "Biblioteca ISO"): nav por secoes (`##` do markdown), busca simples (filtra secoes, Enter abre 1a ocorrencia, `<mark>` no corpo), renderizador md minimo (tabelas, code, listas). Bridge: `getFanucManual()` le `docs/PLANEJAMENTO/Manual_Programacao_Fanuc_CNC.md` (dev e _MEIPASS); manual adicionado ao `FlowNC.spec` (datas). Separado da biblioteca operacional (library_store) — read-only.
-- 1 teste novo de bridge; suite 270 passed, ruff limpo, mypy sem erros novos (baseline 8), `node --check` ok.
+Feito nesta sessão:
+- I1/I2: report de bugs offline-first (fila local + retry + envio background); schema `bug_reports` aplicado no D1 remoto.
+- J1/J2: modo guiado (4 etapas ancoradas, dim+balão, máquina de estados idle/running/done/skipped em localStorage).
+- K1: catálogo das 10 microinterações do contrato em `04-DESIGN-SYSTEM.md` §4.7 (nenhuma mudança de código).
+- Z1: 276 testes pytest verdes, ruff/mypy sem regressão, `qa_agent_test.py` 17/17 PASS.
+- Consolidado em `02-CONTEXTO-FLOWNC.md` §17.2, `LESSONS.md` e memória global.
 
-## Proximo passo
-- Executar I1 (contrato do report de bugs — so documento/spec) — ver `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER-EXECUCAO-GRANULAR.md`.
-- Etapas restantes: I1, I2, J1, J2, K1, Z1 (6 de 28).
-
+Onde parou: plano fechado, nada pendente.
+Próximo passo: aguardar novo pedido do Mestre (build/publicação do exe, QA prático, ou outro plano).
+Blockers: nenhum.
+Arquivos tocados: `flownc/core/bug_report.py` (novo), `flownc/app_paths.py`, `flownc/ui/web_bridge.py`, `flownc/tests/test_bug_report.py` (novo), `flownc/tests/test_web_bridge.py`, `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`, `docs/_canonico/02-CONTEXTO-FLOWNC.md`, `docs/_canonico/04-DESIGN-SYSTEM.md`, `site/functions/api/bug-report.js` (novo), `site/functions/schema.sql`, `LESSONS.md`.
 Retomar com: "continuar"

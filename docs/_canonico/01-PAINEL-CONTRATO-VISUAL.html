@@ -795,6 +795,16 @@ button{font-family:inherit;}
 .prog-count .mono{font:600 13px/1 var(--mono);color:var(--tx-1);}
 .modal-title{font:700 18px/1.2 var(--sans);color:var(--tx-1);margin-bottom:var(--sp-8);}
 .modal-sub{font:400 13px/1.5 var(--sans);color:var(--tx-2);margin-bottom:var(--sp-16);}
+.ds-bug-context{margin-top:10px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);font:400 12px/1.4 var(--mono);color:var(--tx-2);}
+
+/* Modo guiado (Fase 8, bloco J1) — 4 etapas: Adicionar pasta > Montar edição > Conferir > Publicar. */
+.guide-scrim{position:fixed;inset:0;background:var(--scrim);z-index:90;opacity:0;pointer-events:none;transition:opacity var(--t);}
+.guide-scrim.on{opacity:1;pointer-events:all;}
+.guide-anchor{position:relative;z-index:95;box-shadow:0 0 0 3px var(--accent),0 0 0 8px rgba(232,93,4,.25);border-radius:var(--radius-md);}
+.guide-tip{position:fixed;z-index:96;max-width:280px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-2);opacity:0;pointer-events:none;transition:opacity var(--t);}
+.guide-tip.on{opacity:1;pointer-events:all;}
+.guide-tip-msg{font:400 13px/1.5 var(--sans);color:var(--tx-1);margin-bottom:10px;}
+.guide-tip-actions{display:flex;justify-content:flex-end;gap:8px;}
 .modal-stats{display:flex;gap:var(--sp-16);background:var(--bg);border:1px solid var(--border);
   border-radius:var(--radius-md);padding:var(--sp-16);margin-bottom:var(--sp-20);}
 .ms-item{display:flex;flex-direction:column;gap:5px;flex:1;}
@@ -1387,10 +1397,10 @@ button{font-family:inherit;}
     </div>
     <!-- Stub oculto: pasta-fonte lembrada (preservado para a ponte JS; exibida no importador) -->
     <div class="topbar__folder empty" id="top-folder" hidden aria-hidden="true"><span class="mono" id="top-folder-txt">Nenhuma pasta</span></div>
-    <button class="tb-ic" title="Ajuda" aria-label="Ajuda">
+    <button class="tb-ic" title="Ajuda — reiniciar tutorial" aria-label="Ajuda" onclick="restartGuidedMode()">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .2c0 1.8-2.5 2-2.5 3.8"/><path d="M12 17h.01"/></svg>
     </button>
-    <button class="tb-ic" title="Em breve" aria-label="Relatar bug" id="btn-bug" onclick="event.preventDefault()">
+    <button class="tb-ic" title="Relatar bug" aria-label="Relatar bug" id="btn-bug" onclick="openBugReport()">
       <svg viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0M5 11h14M12 8v11M9 11v8M15 11v8M6 14H3M6 18l-3 1M18 14h3M18 18l3 1M6 9 3 7M18 9l3-2"/></svg>
     </button>
   </header>
@@ -1813,6 +1823,16 @@ button{font-family:inherit;}
 <!-- Scrim -->
 <div class="scrim" id="scrim"></div>
 
+<!-- Modo guiado (Fase 8) -->
+<div class="guide-scrim" id="guide-scrim"></div>
+<div class="guide-tip" id="guide-tip">
+  <div class="guide-tip-msg" id="guide-tip-msg"></div>
+  <div class="guide-tip-actions">
+    <button class="btn ghost" onclick="skipGuide()">Pular</button>
+    <button class="btn cta md" onclick="nextGuideStep()" id="guide-tip-next">Próximo</button>
+  </div>
+</div>
+
 <!-- Trilho de abas recolhidas (borda direita) -->
 <div class="drawer-rail" id="drawer-rail">
   <button class="drawer-tab" id="tab-edit" onclick="openEditorTab()" title="Editor de G-code" aria-label="Editor de G-code">
@@ -1958,6 +1978,23 @@ button{font-family:inherit;}
     <div class="modal-actions">
       <button class="btn ghost" onclick="closeAddMachine()">Cancelar</button>
       <button class="btn cta md" onclick="confirmAddMachine()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Relatar bug modal -->
+<div class="modal-overlay" id="modal-bugreport">
+  <div class="modal-box" style="max-width:440px">
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0M5 11h14M12 8v11M9 11v8M15 11v8M6 14H3M6 18l-3 1M18 14h3M18 18l3 1M6 9 3 7M18 9l3-2"/></svg></div>
+    <div class="modal-title">Relatar um problema</div>
+    <div class="modal-sub">Descreva o que aconteceu. Versão, máquina ativa e tela são enviadas automaticamente.</div>
+    <textarea class="modal-input" id="bugreport-desc" placeholder="O que aconteceu?" autocomplete="off"
+      style="margin-top:12px;width:100%;height:90px;resize:vertical"
+      onkeydown="if(event.key==='Escape')closeBugReport();"></textarea>
+    <div class="ds-bug-context" id="bugreport-context"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeBugReport()">Cancelar</button>
+      <button class="btn cta md" onclick="submitBugReport()">Enviar</button>
     </div>
   </div>
 </div>
@@ -2963,7 +3000,78 @@ function closeFirstRun(){
   document.getElementById('modal-firstrun').classList.remove('on');
   const b=_bridge();
   if(b&&b.dismissFirstRun)b.dismissFirstRun(()=>{});
+  if(guideGetStatus()==='idle')startGuide();
 }
+function currentScreenLabel(){
+  const el=document.querySelector('.screen.active');
+  return el?el.id.replace('sc-',''):'';
+}
+function openBugReport(){
+  document.getElementById('bugreport-desc').value='';
+  const mac=document.getElementById('machine-active');
+  const ctx=document.getElementById('bugreport-context');
+  ctx.textContent='Máquina: '+(mac?mac.textContent:'-')+' · Tela: '+currentScreenLabel();
+  document.getElementById('modal-bugreport').classList.add('on');
+}
+function closeBugReport(){document.getElementById('modal-bugreport').classList.remove('on');}
+function submitBugReport(){
+  const desc=document.getElementById('bugreport-desc').value.trim();
+  if(!desc)return toast('Descreva o problema antes de enviar');
+  const b=_bridge();
+  if(b&&b.reportBug){
+    b.reportBug(desc,currentScreenLabel(),()=>{});
+  }
+  closeBugReport();
+  toast('Obrigado! O relatório foi enviado.');
+}
+window.addEventListener('online',()=>{const b=_bridge();if(b&&b.retryBugQueue)b.retryBugQueue(()=>{});});
+
+// Modo guiado (Fase 8, bloco J1+J2) — 4 etapas fixas: Adicionar pasta > Montar edição > Conferir > Publicar.
+// Maquina de estados: idle -> running -> done|skipped. "running" persiste a etapa atual
+// para retomar caso o app feche no meio; endGuide(status) fecha em done ou skipped.
+// Bloqueio suave: o .guide-scrim (pointer-events:all) intercepta clique em qualquer
+// acao fora do tutorial enquanto "running" — sair só por Próximo/Concluir/Pular.
+const GUIDE_STEPS=[
+  {sel:'#tab-imp', msg:'1/4 — Adicione a pasta com os programas CNC.'},
+  {sel:'#lote-editor', msg:'2/4 — Monte a edição: escolha o tipo e os códigos.'},
+  {sel:'#resumo-bar', msg:'3/4 — Confira o resumo antes de aplicar.'},
+  {sel:'#btn-exec', msg:'4/4 — Publique: grava tudo no disco.'},
+];
+const GUIDE_KEY_STATUS='flownc.guide.status';
+const GUIDE_KEY_STEP='flownc.guide.step';
+let guideIdx=0;
+function guideGetStatus(){try{return localStorage.getItem(GUIDE_KEY_STATUS)||'idle';}catch(_){return 'idle';}}
+function guideSetStatus(s){try{localStorage.setItem(GUIDE_KEY_STATUS,s);}catch(_){}}
+function guideSetStep(i){try{localStorage.setItem(GUIDE_KEY_STEP,String(i));}catch(_){}}
+function startGuide(){guideIdx=0;guideSetStatus('running');showGuideStep();}
+function showGuideStep(){
+  const scrim=document.getElementById('guide-scrim');
+  const tip=document.getElementById('guide-tip');
+  document.querySelectorAll('.guide-anchor').forEach(e=>e.classList.remove('guide-anchor'));
+  if(guideIdx>=GUIDE_STEPS.length){endGuide('done');return;}
+  guideSetStep(guideIdx);
+  const step=GUIDE_STEPS[guideIdx];
+  const el=document.querySelector(step.sel);
+  scrim.classList.add('on');
+  document.getElementById('guide-tip-msg').textContent=step.msg;
+  document.getElementById('guide-tip-next').textContent=(guideIdx===GUIDE_STEPS.length-1)?'Concluir':'Próximo';
+  if(el){
+    el.classList.add('guide-anchor');
+    const r=el.getBoundingClientRect();
+    tip.style.top=Math.min(window.innerHeight-140,r.bottom+10)+'px';
+    tip.style.left=Math.max(10,Math.min(r.left,window.innerWidth-300))+'px';
+  }
+  tip.classList.add('on');
+}
+function nextGuideStep(){guideIdx++;showGuideStep();}
+function skipGuide(){endGuide('skipped');}
+function endGuide(status){
+  guideSetStatus(status||'skipped');
+  document.getElementById('guide-scrim').classList.remove('on');
+  document.getElementById('guide-tip').classList.remove('on');
+  document.querySelectorAll('.guide-anchor').forEach(e=>e.classList.remove('guide-anchor'));
+}
+function restartGuidedMode(){startGuide();}
 function confirmSaveModel(){
   if(!_pendingModel)return;
   const name=document.getElementById('savemodel-name').value.trim();

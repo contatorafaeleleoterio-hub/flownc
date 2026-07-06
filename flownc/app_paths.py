@@ -55,6 +55,10 @@ def history_path() -> Path:
     return base_dir() / "data" / "history.json"
 
 
+def bug_queue_path() -> Path:
+    return base_dir() / "data" / "bug_reports_queue.json"
+
+
 def fonts_dir() -> Path:
     return resource_dir() / "assets" / "fonts"
 
