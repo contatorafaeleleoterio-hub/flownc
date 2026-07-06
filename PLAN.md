@@ -12,6 +12,10 @@ Status: **ativo** · última revisão: 2026-07-06 (consolidação documental)
 - **Auditoria 06/07:** o plano UX Explorer (dado como 28/28) tinha divergências; decisões refinadas com o Mestre viraram o backlog acima.
 - **Próximo passo:** tarefa **1 — Remover Acesso rápido do contrato** (Modelo pequeno), após "pode seguir".
 
+## Fila de frentes (ordem de prioridade)
+1. **Correções da auditoria do painel** (frente ATIVA) — `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`.
+2. **Refatoração da Página de Vendas** (próxima — só iniciar após a frente 1) — `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md`. Motivo: página atual saiu com 1 versão em vez das 3 (A/B/C) e a estratégia de copy será refeita. Etapa é só planejamento; nada de código/copy/layout até a etapa 13, com gate do Mestre.
+
 ## Pendências fora do backlog (decisão do Mestre)
 - `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` — PENDENTE DE EXECUÇÃO desde 02/07; decidir se ainda será rodado ou arquivado.
 - `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` — pendências do Mestre (Resend/teste celular); prazo próprio "Remover até 18/07".

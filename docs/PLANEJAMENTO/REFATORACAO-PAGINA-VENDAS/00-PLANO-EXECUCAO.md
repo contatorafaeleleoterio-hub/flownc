@@ -1,0 +1,45 @@
+# Frente: Refatoração da Página de Vendas — Plano de Execução
+
+**Criado:** 2026-07-06 · **Status:** planejado — **NÃO iniciar antes de concluir o backlog `AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`** (tarefas 1–14).
+**Motivação (reportado pelo Mestre):** o plano anterior não atende mais — foi criada só 1 página quando a pesquisa previa **3 variações (A, B e C)**; diversos critérios definidos não foram atendidos; a estratégia de copy precisa ser **completamente revisada**.
+**Regra desta frente:** estratégia antes de implementação. Nada de copy definitiva, layout ou código até a etapa 13. A página atual (`site/`) está NO AR capturando leads — **não tocar em produção** durante o planejamento.
+**Documentação:** um documento por assunto, criado na etapa correspondente dentro desta pasta. Contratos canônicos continuam em `docs/marketing/` (fluxo propor → aprovar → aplicar).
+
+## Índice de acompanhamento (fonte única — riscar ao concluir, nunca remover nem renumerar)
+
+1. Triagem da documentação de vendas — Executar o inventário `01`: propor arquivamentos e fusões ao Mestre. — **Modelo pequeno**
+2. Auditoria da página atual vs. critérios — Comparar `site/` publicado com a pesquisa `04` e listar critérios não atendidos. — **Modelo intermediário**
+3. Estudo da proposta de valor — Consolidar o valor central do FlowNC por público (operador/dono). — **Modelo intermediário**
+4. Levantamento de insumos da copy — Reunir números, provas, capturas e fatos verificáveis do produto. — **Modelo intermediário**
+5. Organização de benefícios, diferenciais e objeções — Matriz única a partir do banco de copy e da pesquisa. — **Modelo pequeno**
+6. Estratégia de copy revisada — Nova estratégia completa (tom, ângulos, jornada, CTAs) substituindo a atual. — **Modelo avançado**
+7. Planejamento das 3 versões A/B/C — Definir ângulo, público e hipótese de teste de cada versão. — **Modelo intermediário**
+8. Estrutura da Versão A — Esqueleto seção a seção (sem copy final, sem layout). — **Modelo intermediário**
+9. Estrutura da Versão B — Esqueleto seção a seção. — **Modelo intermediário**
+10. Estrutura da Versão C — Esqueleto seção a seção. — **Modelo intermediário**
+11. Planejamento dos elementos visuais — Diretrizes por seção (imagens/SVG/capturas) referenciando `02-DS`/`03-SPEC`. — **Modelo intermediário**
+12. Planejamento dos componentes reutilizáveis — Componentes comuns às 3 versões (header, CTA, formulário, provas). — **Modelo intermediário**
+13. Plano de implementação — Sessões de build em sandbox, roteamento A/B/C, medição e critérios de publicação. — **Modelo intermediário**
+14. Gate final da frente — Revisão do conjunto com o Mestre e liberação para execução. — **Modelo pequeno**
+
+## Detalhe das etapas (1 documento por etapa)
+
+| Etapa | Documento produzido | Conteúdo mínimo |
+|---|---|---|
+| 1 | atualiza `01-INVENTARIO-DOCUMENTACAO.md` | Lista aprovada do que arquivar/fundir/manter em `docs/marketing/`; `git mv` para `_arquivo/` + MANIFESTO após aprovação. |
+| 2 | `02-AUDITORIA-PAGINA-ATUAL.md` | Critérios da pesquisa `04` item a item vs. página no ar; lista do que faltou (incl. as 3 variações). |
+| 3 | `03-PROPOSTA-DE-VALOR.md` | Proposta de valor central + por público; o que a página atual comunica errado. |
+| 4 | `04-INSUMOS-COPY.md` | Fatos verificáveis (tempo economizado, nº de testes, gravação atômica etc.), provas disponíveis e lacunas. |
+| 5 | `05-BENEFICIOS-OBJECOES.md` | Matriz benefício → evidência → objeção → resposta (consolida `05-BANCO-DE-COPY v2`). |
+| 6 | `06-ESTRATEGIA-COPY.md` | Estratégia nova: tom, jornada, hierarquia de mensagens, CTAs por fase beta; substitui a estratégia anterior. |
+| 7 | `07-VERSOES-ABC.md` | Ângulo, público-alvo, hipótese e métrica de sucesso de A, B e C. |
+| 8–10 | `08-ESTRUTURA-A.md` / `09-ESTRUTURA-B.md` / `10-ESTRUTURA-C.md` | Seções ordenadas com propósito de cada uma (sem copy final). |
+| 11 | `11-ELEMENTOS-VISUAIS.md` | Necessidades visuais por seção/versão; o que reaproveitar de `03-SPEC-IMAGENS`. |
+| 12 | `12-COMPONENTES.md` | Componentes compartilhados A/B/C e variações permitidas. |
+| 13 | `13-PLANO-IMPLEMENTACAO.md` | Sessões de build (sandbox `site/v3/` ou equivalente), rotas/medição A/B/C, gates, critérios de publicação. |
+| 14 | atualiza este `00` | Índice riscado + handoff para execução. |
+
+## Governança
+- Gate "pode seguir" do Mestre ao fim de cada etapa.
+- Copy: qualquer texto que for para o ar continuará passando pelo contrato `docs/marketing/01-COPY-PAGINA.md` na fase de execução.
+- Início/fim de sessão: seguir a Regra Global de Acompanhamento (resumo curto + lista atualizada).
