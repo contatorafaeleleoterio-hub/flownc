@@ -1288,6 +1288,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
     padding: 8px 12px;
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -1298,6 +1299,61 @@
     height: 32px;
     padding: 0 var(--sp-12);
     font: 600 12px/1 var(--sans);
+  }
+  .explorer-actions-bar__quick svg {
+    width: 10px;
+    height: 6px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .explorer-actions-bar .btn.ghost.danger {
+    border-color: var(--err-bd);
+    color: var(--err);
+  }
+  .explorer-actions-bar .btn.ghost.danger:hover {
+    background: var(--err-bg);
+    border-color: var(--err-bd);
+  }
+  .explorer-actions-demo {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .explorer-actions-state {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .explorer-actions-state__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-wrap: wrap;
+  }
+  .explorer-actions-state__name {
+    font: 700 12px/1 var(--sans);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--tx-2);
+  }
+  .explorer-actions-state__desc {
+    font: 500 12px/1.4 var(--sans);
+    color: var(--tx-3);
+  }
+  .explorer-actions-state .ctx {
+    position: relative;
+    margin: 0 0 0 12px;
+  }
+  .explorer-actions-state.is-idle .btn:not(.explorer-actions-bar__quick) {
+    opacity: .55;
   }
 
   /* Badge de Sincronização de Pasta ao Vivo */
@@ -1975,16 +2031,70 @@
         <h2>Listas e cartões · estrutura reaproveitável</h2>
         <p class="hint">Bloco visual para a proposta nova: tabela Explorer com colunas fixas, cartão genérico com estados estáveis e cartão-resumo read-only com barra de ações. Sem regras de negócio.</p>
 
+        <div class="foundlabel">Barra de Ações do Explorer · estados nomeados</div>
+        <div class="explorer-actions-demo">
+          <div class="explorer-actions-state is-idle">
+            <div class="explorer-actions-state__meta">
+              <div class="explorer-actions-state__name">Sem seleção</div>
+              <div class="explorer-actions-state__desc">A barra aparece acima da tabela, mas Copiar, Renomear, Duplicar e Apagar ficam bloqueados até haver seleção.</div>
+            </div>
+            <div class="explorer-actions-bar">
+              <button class="btn ghost explorer-actions-bar__quick" style="display:inline-flex;align-items:center;gap:4px;">
+                Acesso rápido <svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4"/></svg>
+              </button>
+              <button class="btn ghost" disabled>Copiar</button>
+              <button class="btn ghost" disabled>Renomear</button>
+              <button class="btn ghost" disabled>Duplicar</button>
+              <button class="btn ghost danger" disabled>Apagar</button>
+            </div>
+          </div>
+          <div class="explorer-actions-state">
+            <div class="explorer-actions-state__meta">
+              <div class="explorer-actions-state__name">Seleção pronta</div>
+              <div class="explorer-actions-state__desc">Com um ou mais programas marcados, todas as ações de lote ficam disponíveis e compartilham a mesma altura compacta de 32px.</div>
+            </div>
+            <div class="explorer-actions-bar">
+              <button class="btn ghost explorer-actions-bar__quick" style="display:inline-flex;align-items:center;gap:4px;">
+                Acesso rápido <svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4"/></svg>
+              </button>
+              <button class="btn ghost">Copiar</button>
+              <button class="btn ghost">Renomear</button>
+              <button class="btn ghost">Duplicar</button>
+              <button class="btn ghost danger">Apagar</button>
+            </div>
+          </div>
+          <div class="explorer-actions-state">
+            <div class="explorer-actions-state__meta">
+              <div class="explorer-actions-state__name">Acesso rápido aberto</div>
+              <div class="explorer-actions-state__desc">O botão Acesso rápido usa chevron e pode abrir um menu contextual curto sem deslocar a tabela; Apagar mantém destaque destrutivo leve.</div>
+            </div>
+            <div class="explorer-actions-bar" style="position:relative;">
+              <button class="btn ghost explorer-actions-bar__quick foc" style="display:inline-flex;align-items:center;gap:4px;">
+                Acesso rápido <svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4"/></svg>
+              </button>
+              <button class="btn ghost">Copiar</button>
+              <button class="btn ghost">Renomear</button>
+              <button class="btn ghost">Duplicar</button>
+              <button class="btn ghost danger">Apagar</button>
+            </div>
+            <div class="ctx" style="margin-top:-1px;">
+              <div class="ctx-item on"><span class="ctx-ic">AQ</span> Acesso rápido</div>
+              <div class="ctx-item"><span class="ctx-ic">CP</span> Copiar seleção</div>
+              <div class="ctx-item"><span class="ctx-ic">RN</span> Renomear em lote</div>
+            </div>
+          </div>
+        </div>
+
         <div class="foundlabel">Tabela estilo Explorer (com Barra de Ações e Status de Sincronia)</div>
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
           <div class="explorer-actions-bar" style="border-bottom: 1px solid var(--border); border-radius: var(--radius-md); padding: 4px 8px;">
-            <button class="btn ghost select-btn" style="display: inline-flex; align-items: center; gap: 4px;">
-              Acesso rápido <svg viewBox="0 0 10 6" style="width:10px; height:6px; fill:none; stroke:currentColor; stroke-width:1.5"><path d="m1 1 4 4 4-4"/></svg>
+            <button class="btn ghost explorer-actions-bar__quick" style="display: inline-flex; align-items: center; gap: 4px;">
+              Acesso rápido <svg viewBox="0 0 10 6"><path d="m1 1 4 4 4-4"/></svg>
             </button>
             <button class="btn ghost">Copiar</button>
             <button class="btn ghost">Renomear</button>
             <button class="btn ghost">Duplicar</button>
-            <button class="btn ghost danger" style="color: var(--err)">Apagar</button>
+            <button class="btn ghost danger">Apagar</button>
           </div>
           <div class="folder-sync-status pulse">
             <span class="dot"></span>

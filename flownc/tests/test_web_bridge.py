@@ -51,6 +51,7 @@ def test_pick_folder_popula_gaveta_nao_area(app, tmp_path, monkeypatch) -> None:
     assert "O2303" in imp_ids  # programa Fanuc/Mazak sem extensao tambem entra
     assert "foto.pdf" not in imp_ids  # extensao nao-CNC continua de fora
     assert set(bridge._import_paths) == {"A.nc", "B.nc", "O2303"}
+    bridge._folder_monitor.stop()
 
 
 def test_pick_folder_cancelado_nao_altera_estado(app, tmp_path, monkeypatch) -> None:
@@ -503,3 +504,203 @@ def test_select_programs(app) -> None:
     assert res2["selectedProgramIds"] == ["C.nc"]
 
 
+def test_duplicate_programs_cria_copia_no_disco_e_na_lista(app, tmp_path) -> None:
+    import json
+
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+
+    res_str = bridge.duplicatePrograms(json.dumps(["A.nc"]))
+    res = json.loads(res_str)
+
+    ids = [p["id"] for p in res["programs"]]
+    assert "A.nc" in ids
+    assert "A_copia.nc" in ids
+    assert (tmp_path / "A_copia.nc").exists()
+    assert (tmp_path / "A_copia.nc").read_text(encoding="utf-8") == a.read_text(encoding="utf-8")
+
+
+def test_delete_programs_from_disk_remove_arquivo_e_lista(app, tmp_path) -> None:
+    import json
+
+    a = tmp_path / "A.nc"
+    b = tmp_path / "B.nc"
+    a.write_text("M8\n", encoding="utf-8")
+    b.write_text("M9\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a, "B.nc": b}
+    bridge._state["programs"] = [_program_from_path(a), _program_from_path(b)]
+    bridge._state["selectedProgramIds"] = ["A.nc", "B.nc"]
+
+    res_str = bridge.deleteProgramsFromDisk(json.dumps(["A.nc"]))
+    res = json.loads(res_str)
+
+    assert not a.exists()
+    assert b.exists()
+    assert [p["id"] for p in res["programs"]] == ["B.nc"]
+    assert res["selectedProgramIds"] == ["B.nc"]
+
+
+def test_delete_programs_from_disk_bloqueia_quando_ha_edicao_pendente(app, tmp_path) -> None:
+    import json
+
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._edits = [("ed1", Edicao(tipo="swap", origem="G54", destino="G55", programas=(str(a),)))]
+    bridge._rebuild_derived()
+
+    res_str = bridge.deleteProgramsFromDisk(json.dumps(["A.nc"]))
+    res = json.loads(res_str)
+
+    assert res["ok"] is False
+    assert "edi" in res["error"].lower()
+    assert a.exists()
+    assert [p["id"] for p in bridge._state["programs"]] == ["A.nc"]
+
+
+def test_quick_access_folders_global_temporario(app, tmp_path) -> None:
+    import json
+
+    pasta_a = tmp_path / "pasta_a"
+    pasta_b = tmp_path / "pasta_b"
+    pasta_a.mkdir()
+    pasta_b.mkdir()
+    (pasta_a / "A.nc").write_text("M8\n", encoding="utf-8")
+    (pasta_b / "B.nc").write_text("M9\n", encoding="utf-8")
+
+    bridge = FlowNCBridge()
+    bridge.openQuickAccessFolder(str(pasta_a))
+    bridge.openQuickAccessFolder(str(pasta_b))
+
+    res = json.loads(bridge.getQuickAccessFolders())
+    folders = res["data"]["folders"]
+
+    assert res["ok"] is True
+    assert res["data"]["scope"] == "global-temp"
+    assert folders[0]["path"].endswith("pasta_b\\")
+    assert folders[1]["path"].endswith("pasta_a\\")
+    bridge._folder_monitor.stop()
+
+
+def test_folder_changed_merges_import_folder_sem_limpar_area(app, tmp_path) -> None:
+    import json
+
+    pasta = tmp_path / "pasta"
+    pasta.mkdir()
+    a = pasta / "A.nc"
+    b = pasta / "B.nc"
+    a.write_text("M8\n", encoding="utf-8")
+    b.write_text("M9\n", encoding="utf-8")
+
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._state["selectedProgramIds"] = ["A.nc"]
+    bridge._state["importFolder"] = {
+        "path": str(pasta) + "\\",
+        "programs": [_program_from_path(a)],
+    }
+    bridge._state["folder"] = str(pasta) + "\\"
+    bridge._import_paths = {"A.nc": a}
+    bridge._state["folderSync"] = None
+
+    sinais: list[dict[str, object]] = []
+    bridge.stateChanged.connect(lambda s: sinais.append(json.loads(s)))
+
+    bridge._on_folder_changed(str(pasta) + "\\", (a, b))
+
+    assert bridge._state["selectedProgramIds"] == ["A.nc"]
+    assert [p["id"] for p in bridge._state["programs"]] == ["A.nc"]
+    assert [p["id"] for p in bridge._state["importFolder"]["programs"]] == ["A.nc", "B.nc"]
+    assert bridge._state["folderSync"]["count"] == 2
+    assert bridge._state["folderSync"]["pulse"] is True
+    assert sinais[-1]["importFolder"]["programs"][0]["id"] == "A.nc"
+    assert sinais[-1]["folderSync"]["kind"] == "ready"
+
+
+def test_update_program_edit_substitui_no_mesmo_indice_sem_reordenar(app, tmp_path) -> None:
+    """F2: corrigir a chip do meio nao pode mover as outras chips do programa."""
+    import json
+
+    a = tmp_path / "A.nc"
+    a.write_text("M8\nN10 G54\nN20 M08\nN30 T1\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+    bridge._edits = [
+        ("e1", Edicao(tipo="swap", origem="G54", destino="G55", programas=(str(a),))),
+        ("e2", Edicao(tipo="swap", origem="M08", destino="M09", programas=(str(a),))),
+        ("e3", Edicao(tipo="swap", origem="T1", destino="T2", programas=(str(a),))),
+    ]
+    bridge._rebuild_derived()
+    assert [c["from"] for c in bridge._state["programs"][0]["chips"]] == ["G54", "M08", "T1"]
+
+    res_str = bridge.updateProgramEdit("A.nc", "e2", json.dumps({
+        "type": "sub", "from": "M08", "to": "M10", "targets": ["A.nc"],
+    }))
+    res = json.loads(res_str)
+
+    assert res.get("ok") is not False
+    assert len(bridge._edits) == 3
+    ids = [eid for eid, _ in bridge._edits]
+    assert ids[0] == "e1" and ids[2] == "e3"  # extremidades intocadas
+    assert ids[1] != "e2"  # a do meio virou uma edicao nova...
+    chips = res["programs"][0]["chips"]
+    assert [c["from"] for c in chips] == ["G54", "M08", "T1"]  # ordem das chips intocada
+    assert chips[1]["to"] == "M10"  # ...mas o dado da chip do meio foi corrigido
+
+
+def test_update_program_edit_multi_programa_preserva_o_outro(app, tmp_path) -> None:
+    """F2: corrigir a chip de UM programa nao pode alterar a edicao do outro."""
+    import json
+
+    a = tmp_path / "A.nc"
+    b = tmp_path / "B.nc"
+    a.write_text("M8\nN10 G54\n", encoding="utf-8")
+    b.write_text("M8\nN10 G54\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a, "B.nc": b}
+    bridge._state["programs"] = [_program_from_path(a), _program_from_path(b)]
+    bridge._edits = [
+        ("e1", Edicao(tipo="swap", origem="G54", destino="G55", programas=(str(a), str(b)))),
+    ]
+    bridge._rebuild_derived()
+
+    res_str = bridge.updateProgramEdit("A.nc", "e1", json.dumps({
+        "type": "sub", "from": "G54", "to": "G99", "targets": ["A.nc"],
+    }))
+    res = json.loads(res_str)
+
+    assert res.get("ok") is not False
+    assert len(bridge._edits) == 2
+    eid_old, ed_old = bridge._edits[0]
+    assert eid_old == "e1"
+    assert ed_old.programas == (str(b),)  # B ficou com a edicao original, intocada
+    assert ed_old.destino == "G55"
+    prog_a = next(p for p in res["programs"] if p["id"] == "A.nc")
+    prog_b = next(p for p in res["programs"] if p["id"] == "B.nc")
+    assert prog_a["chips"][0]["to"] == "G99"  # A recebeu a correcao
+    assert prog_b["chips"][0]["to"] == "G55"  # B nao mudou
+
+
+def test_update_program_edit_id_inexistente_retorna_erro(app, tmp_path) -> None:
+    import json
+
+    a = tmp_path / "A.nc"
+    a.write_text("M8\n", encoding="utf-8")
+    bridge = FlowNCBridge()
+    bridge._paths = {"A.nc": a}
+    bridge._state["programs"] = [_program_from_path(a)]
+
+    res_str = bridge.updateProgramEdit("A.nc", "e-inexistente", json.dumps({
+        "type": "sub", "from": "G54", "to": "G55", "targets": ["A.nc"],
+    }))
+    res = json.loads(res_str)
+
+    assert res["ok"] is False

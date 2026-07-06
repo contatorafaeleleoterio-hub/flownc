@@ -76,7 +76,7 @@ button{font-family:inherit;}
   color:var(--info);background:var(--info-bg);border:1px solid var(--info-bd);
   border-radius:var(--radius-pill);padding:3px 7px;}
 /* ── linha discreta de direitos autorais no rodapé do menu ── */
-.sbnav__legal{font:500 10px/1.45 var(--sans);color:var(--tx-3);padding:0 12px 10px;letter-spacing:.01em;}
+.sbnav__legal{font:600 9px/1.35 var(--sans);color:var(--tx-3);padding:0 10px 6px;letter-spacing:.01em;text-align:center;}
 .app.nav-col .sbnav__legal{display:none;}
 /* ── modal "Sobre" (versão + direitos) ── */
 .about-r{font:700 11px/1 var(--sans);color:var(--tx-3);vertical-align:super;margin-left:2px;}
@@ -195,28 +195,26 @@ button{font-family:inherit;}
 
 /* ===== SIDEBAR ===== */
 .sbnav{width:232px;flex:none;background:var(--rail);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;padding:var(--sp-10) var(--sp-8);overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;padding:var(--sp-8) 6px 10px;overflow-y:hidden;overflow-x:hidden;
   transition:width var(--t-slow) cubic-bezier(.4,0,.2,1);position:relative;z-index:10;}
-.sbnav::-webkit-scrollbar{width:5px;}
-.sbnav::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
 .app.nav-col .sbnav{width:60px;padding-left:0;padding-right:0;align-items:center;}
-.sbnav__brand{display:flex;align-items:center;justify-content:flex-start;padding:var(--sp-12) var(--sp-16);margin-bottom:var(--sp-8);flex-none;transition:padding var(--t) var(--ease), justify-content var(--t) var(--ease);}
+.sbnav__brand{display:flex;align-items:center;justify-content:flex-start;padding:10px 12px 8px;margin-bottom:4px;flex-none;transition:padding var(--t) var(--ease), justify-content var(--t) var(--ease);}
 .sbnav__logo{height:24px;width:auto;display:block;}
-.app.nav-col .sbnav__brand{justify-content:center;padding:var(--sp-12) 0;}
+.app.nav-col .sbnav__brand{justify-content:center;padding:10px 0 8px;}
 
-.sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:1px;}
-.sbnav__grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
-  padding:10px 12px 4px;white-space:nowrap;}
+.sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:0;}
+.sbnav__grp{font:700 10px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
+  padding:8px 12px 2px;white-space:nowrap;}
 .app.nav-col .sbnav__grp{height:8px;padding:0;overflow:hidden;color:transparent;}
-.sbnav__sep{height:1px;background:var(--border);margin:8px 6px;border:none;}
+.sbnav__sep{height:1px;background:var(--border);margin:6px 6px;border:none;}
 
-.sbnav__item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:var(--radius-md);
-  min-height:40px;cursor:pointer;color:var(--tx-2);border:none;background:transparent;
-  text-align:left;font:600 13px/1.1 var(--sans);width:100%;
+.sbnav__item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--radius-md);
+  min-height:36px;cursor:pointer;color:var(--tx-2);border:none;background:transparent;
+  text-align:left;font:600 12px/1.05 var(--sans);width:100%;
   transition:background var(--t),color var(--t);}
 .sbnav__item:hover{background:var(--sec-tint);color:var(--tx-1);}
 .sbnav__item:focus-visible{outline:none;box-shadow:var(--ring);}
-.app.nav-col .sbnav__item{padding:0;width:42px;height:42px;margin:0 auto;justify-content:center;}
+.app.nav-col .sbnav__item{padding:0;width:40px;height:40px;margin:0 auto;justify-content:center;}
 .sbnav__item.active{background:var(--accent);color:var(--on-accent);}
 .sbnav__item.active:hover{background:var(--accent-hv);}
 .sbnav__item.soon{opacity:.5;cursor:not-allowed;}
@@ -234,28 +232,27 @@ button{font-family:inherit;}
 .app.nav-col .sbnav__lbl{opacity:0;visibility:hidden;width:0;pointer-events:none;}
 .sbnav__item.active .sbnav__lbl{font-weight:700;}
 
-.sbnav__soon-badge{font:600 9px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
+.sbnav__soon-badge{font:600 8px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
   color:var(--tx-3);background:var(--sec-tint);border:1px solid var(--border);
-  border-radius:var(--radius-pill);padding:3px 7px;margin-left:auto;}
+  border-radius:var(--radius-pill);padding:2px 6px;margin-left:auto;}
 .app.nav-col .sbnav__soon-badge{display:none;}
 .sbnav__arrow{margin-left:auto;font:700 9px/1 var(--mono);color:var(--tx-3);transition:transform var(--t);}
 .sbnav__item[aria-expanded="true"] .sbnav__arrow{transform:rotate(90deg);}
 .app.nav-col .sbnav__arrow{display:none;}
 .sbnav__sub{list-style:none;overflow:hidden;max-height:0;transition:max-height var(--t-slow) ease;}
 .sbnav__sub.open{max-height:120px;}
-.sbnav__sub .sbnav__item{padding-left:42px;font-weight:400;min-height:34px;}
+.sbnav__sub .sbnav__item{padding-left:40px;font-weight:400;min-height:30px;}
 .app.nav-col .sbnav__sub{display:none;}
 
-.sbnav__foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px 6px;
+.sbnav__foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 8px 4px;
   border-top:1px solid var(--border);}
-.sbnav__avatar{width:34px;height:34px;border-radius:50%;background:var(--brand-blue);flex:none;
-  display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--mono);color:var(--on-sec);}
-.sbnav__finfo{display:flex;flex-direction:column;gap:2px;overflow:hidden;transition:opacity var(--t),visibility var(--t);}
-.sbnav__fname{font:600 12px/1 var(--sans);color:var(--tx-1);white-space:nowrap;}
-.sbnav__frole{font:400 11px/1 var(--sans);color:var(--tx-3);white-space:nowrap;}
-.app.nav-col .sbnav__foot{justify-content:center;padding:12px 0 6px;}
+.sbnav__avatar{width:32px;height:32px;border-radius:50%;background:var(--brand-blue);flex:none;
+  display:flex;align-items:center;justify-content:center;font:700 10px/1 var(--mono);color:var(--on-sec);}
+.sbnav__finfo{display:flex;flex-direction:column;gap:1px;overflow:hidden;transition:opacity var(--t),visibility var(--t);}
+.sbnav__fname{font:600 11px/1 var(--sans);color:var(--tx-1);white-space:nowrap;}
+.sbnav__frole{font:400 10px/1.2 var(--sans);color:var(--tx-3);white-space:nowrap;}
+.app.nav-col .sbnav__foot{justify-content:center;padding:10px 0 4px;}
 .app.nav-col .sbnav__finfo{opacity:0;visibility:hidden;width:0;pointer-events:none;}
-
 .sbnav-toggle{position:absolute;top:50%;left:218px;transform:translateY(-50%);z-index:25;
   width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0;
   background:var(--surface);border:1px solid var(--border-strong);border-radius:50%;box-shadow:var(--shadow);
@@ -426,6 +423,18 @@ button{font-family:inherit;}
   background:var(--bg);color:var(--tx-1);padding:0 10px;font:600 12px/1 var(--sans);outline:none;
   transition:border-color var(--t),box-shadow var(--t);}
 .file-search-wrap input:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
+.explorer-actions-shell{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);position:relative;
+  padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex:none;flex-wrap:wrap;}
+.explorer-actions-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+.explorer-actions-bar .btn{height:32px;padding:0 var(--sp-12);font:600 12px/1 var(--sans);}
+.explorer-actions-bar__quick svg{width:10px;height:6px;stroke:currentColor;fill:none;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;}
+.explorer-actions-bar .btn.ghost.danger{border-color:var(--err-bd);color:var(--err);}
+.explorer-actions-bar .btn.ghost.danger:hover:not(:disabled){background:var(--err-bg);border-color:var(--err-bd);}
+.explorer-actions-shell__state{font:600 12px/1.2 var(--sans);color:var(--tx-3);}
+.explorer-actions-shell__state.ready{color:var(--tx-2);}
+.explorer-quick-menu{display:none;position:absolute;top:calc(100% - 1px);left:12px;z-index:8;}
+.explorer-quick-menu.on{display:inline-block;}
 
 /* Explorer table */
 .explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:var(--sp-8);}
@@ -701,7 +710,19 @@ button{font-family:inherit;}
 /* Modo importar (pasta-fonte) */
 .imp-toolbar{display:flex;align-items:center;gap:10px;padding:var(--sp-10) var(--sp-16);
   border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
-.imp-toolbar .imp-count{font:600 12px/1 var(--sans);color:var(--tx-2);margin-left:auto;}
+.imp-toolbar__state{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0;}
+.imp-toolbar .imp-count{font:600 12px/1 var(--sans);color:var(--tx-2);}
+
+/* Badge de Sincronizacao de Pasta ao Vivo */
+.folder-sync-status{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);color:var(--tx-3);
+  padding:4px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-pill);
+  user-select:none;white-space:nowrap;max-width:100%;}
+.folder-sync-status .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;}
+.folder-sync-status.pulse .dot{animation:pulse-sync 1.5s infinite;}
+@keyframes pulse-sync{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.3);opacity:.5;}100%{transform:scale(1);opacity:1;}}
+@media (prefers-reduced-motion: reduce){
+  .folder-sync-status.pulse .dot{animation:none;}
+}
 .imp-link{font:600 12px/1 var(--sans);color:var(--info);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;}
 .imp-search-wrap{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);
   background:var(--surface-2);flex:none;}
@@ -1548,6 +1569,7 @@ button{font-family:inherit;}
                 </button>
                 <span class="tip">Marque ao menos um programa antes de adicionar</span>
               </div>
+              <button class="btn ghost md" id="btn-cancel-edit" onclick="cancelChipEdit()" style="display:none">Cancelar edição</button>
               <span class="action-hint" id="action-hint">Marque programas na lista para aplicar a edição montada acima.</span>
             </div>
           </div>
@@ -1596,6 +1618,20 @@ button{font-family:inherit;}
               <!-- Barra de Pesquisa Rápida de Arquivos -->
               <div class="file-search-wrap" id="file-search-wrap">
                 <input type="text" id="file-search-input" placeholder="Pesquisar programa..." oninput="renderFilesDebounced()" autocomplete="off">
+              </div>
+              <div class="explorer-actions-shell" aria-label="Superfície da barra de ações do explorer">
+                <div class="explorer-actions-bar" role="toolbar" aria-label="Ações em lote do explorer">
+                  <button class="btn ghost explorer-actions-bar__quick" id="explorer-quick-btn" type="button" onclick="toggleQuickAccessMenu(event)" title="Acesso rápido">
+                    Acesso rápido
+                    <svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg>
+                  </button>
+                  <button class="btn ghost" id="explorer-copy-btn" type="button" onclick="copySelectedPrograms()" disabled aria-disabled="true">Copiar</button>
+                  <button class="btn ghost" id="explorer-rename-btn" type="button" onclick="focusRenamePrograms()" disabled aria-disabled="true">Renomear</button>
+                  <button class="btn ghost" id="explorer-duplicate-btn" type="button" onclick="duplicateSelectedPrograms()" disabled aria-disabled="true">Duplicar</button>
+                  <button class="btn ghost danger" id="explorer-delete-btn" type="button" onclick="askDeleteSelectedPrograms()" disabled aria-disabled="true">Apagar</button>
+                </div>
+                <span class="explorer-actions-shell__state" id="explorer-actions-state">Selecione um ou mais programas para liberar as ações.</span>
+                <div class="ctx explorer-quick-menu" id="explorer-quick-menu" aria-label="Pastas de acesso rápido"></div>
               </div>
 
               <!-- Explorer -->
@@ -1783,7 +1819,13 @@ button{font-family:inherit;}
   <div class="sp-mode" id="mode-import">
     <div class="imp-toolbar">
       <button class="imp-link" onclick="repickFolder()">Trocar pasta…</button>
-      <span class="imp-count" id="imp-count">0 selecionados</span>
+      <div class="imp-toolbar__state">
+        <span class="folder-sync-status" id="folder-sync-status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="txt">Nenhuma pasta carregada</span>
+        </span>
+        <span class="imp-count" id="imp-count">0 selecionados</span>
+      </div>
     </div>
     <div class="imp-search-wrap">
       <svg class="imp-search-ic" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
@@ -1960,6 +2002,20 @@ button{font-family:inherit;}
   </div>
 </div>
 
+<!-- Confirmar exclusão de programas -->
+<div class="modal-overlay" id="modal-delete-programs">
+  <div class="modal-box">
+    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+    <div class="modal-title">Apagar programa</div>
+    <div class="modal-sub">Os arquivos selecionados serão removidos do disco e da área de trabalho. Esta ação não pode ser desfeita.</div>
+    <div class="modal-stats" id="modal-delete-programs-stats"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeDeletePrograms()">Cancelar</button>
+      <button class="btn cta md" onclick="confirmDeletePrograms()">Apagar do disco</button>
+    </div>
+  </div>
+</div>
+
 <!-- Toast -->
 <div class="toast" id="toast"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg><span id="toast-txt"></span><button type="button" class="snack-act" id="toast-act" style="display:none"></button></div>
 
@@ -1992,10 +2048,16 @@ let files = [];
 let activeTab = 'sub';
 let panelIdx = null;
 let panelMode = 'edit';
+let editingChip = null; // {fi,ci} da chip em correcao (estado chip-editing) — null fora de edicao
+let quickAccessFolders = [];
+let pendingProgramDeleteIds = [];
+let folderSyncPulseTimer = null;
 let executed = false;
 let executedAt = ''; // ITEM-05: horário (HH:MM) da última execução, p/ tooltip do badge
 let hasBlocker = false;
+const NAV_COLLAPSED_KEY = 'flownc.sidebarCollapsed';
 let navCollapsed = false;
+let navImportRestore = null;
 let rememberedFolder = null;
 let importSel = {};
 
@@ -2005,6 +2067,43 @@ window.FlowNC = window.FlowNC || {};
 // funcoes caem no comportamento demo local.
 function _bridge(){return window.FlowNC&&window.FlowNC.bridge;}
 function _applyState(s){try{window.FlowNC.render(JSON.parse(s));}catch(_e){}}
+
+function loadNavCollapsedPref(){
+  try{
+    return localStorage.getItem(NAV_COLLAPSED_KEY)==='1';
+  }catch(_e){
+    return false;
+  }
+}
+function persistNavCollapsedPref(){
+  try{
+    localStorage.setItem(NAV_COLLAPSED_KEY,navCollapsed?'1':'0');
+  }catch(_e){}
+}
+function syncNavCollapsedUI(){
+  const app=document.getElementById('app');
+  if(app)app.classList.toggle('nav-col',navCollapsed);
+  const tgl=document.getElementById('sbnav-toggle');
+  if(tgl){
+    tgl.classList.toggle('is-collapsed',navCollapsed);
+    const _lbl=navCollapsed?'Expandir menu':'Recolher menu';
+    tgl.setAttribute('aria-label',_lbl);
+    tgl.setAttribute('title',_lbl);
+  }
+  const activeBtn=document.querySelector('.sbnav__item.active');
+  if(activeBtn){
+    moveNavTo(activeBtn);
+    requestAnimationFrame(()=>moveNavTo(activeBtn));
+  }
+}
+function setNavCollapsed(next, opts){
+  navCollapsed=!!next;
+  if(opts&&opts.clearImportRestore)navImportRestore=null;
+  syncNavCollapsedUI();
+  if(!opts||opts.persist!==false)persistNavCollapsedPref();
+}
+navCollapsed=loadNavCollapsedPref();
+syncNavCollapsedUI();
 
 // Atrasa a chamada de fn ate ms passarem sem nova invocacao (evita reconstruir
 // a lista inteira do DOM a cada tecla digitada — ver renderFiles/renderImporter).
@@ -2230,6 +2329,8 @@ window.FlowNC.render = function render(state){
 
   refreshEmpty();
   renderFiles();
+  if(panelMode==='import')renderImporter();
+  updateFolderSyncStatus(state.folderSync);
   updateStats();
   updateRenPreview();
   if (typeof refreshSaveDirty === 'function') refreshSaveDirty();
@@ -2306,20 +2407,7 @@ window.FlowNC.connectBridge = function connectBridge(){
 
 // ===== NAV =====
 function toggleNav(){
-  navCollapsed=!navCollapsed;
-  document.getElementById('app').classList.toggle('nav-col',navCollapsed);
-  const tgl=document.getElementById('sbnav-toggle');
-  if(tgl){
-    tgl.classList.toggle('is-collapsed',navCollapsed);
-    const _lbl=navCollapsed?'Expandir menu':'Recolher menu';
-    tgl.setAttribute('aria-label',_lbl);
-    tgl.setAttribute('title',_lbl);
-  }
-  const activeBtn = document.querySelector('.sbnav__item.active');
-  if (activeBtn) {
-    moveNavTo(activeBtn);
-    requestAnimationFrame(() => moveNavTo(activeBtn));
-  }
+  setNavCollapsed(!navCollapsed,{clearImportRestore:true});
 }
 // ===== Seletor de Máquina (stub visual — sem troca real de perfil) =====
 function toggleMachineSelect(ev){
@@ -2404,6 +2492,161 @@ function updateRenPreview(){
   const name=sel.length?sel[0].name:'(1º selecionado)';
   el.textContent=`${name} → ${prefix}${String(num).padStart(3,'0')}`;
   el.className='ren-preview';
+}
+function selectedPrograms(){
+  return files.filter(f=>f.sel);
+}
+function updateExplorerActionsBar(selN){
+  const count = typeof selN === 'number' ? selN : selectedPrograms().length;
+  ['copy','rename','duplicate','delete'].forEach(kind=>{
+    const btn=document.getElementById(`explorer-${kind}-btn`);
+    if(!btn)return;
+    btn.disabled=count===0;
+    btn.setAttribute('aria-disabled',count===0?'true':'false');
+  });
+  const state=document.getElementById('explorer-actions-state');
+  if(!state)return;
+  if(count===0){
+    state.textContent='Selecione um ou mais programas para liberar as ações.';
+    state.className='explorer-actions-shell__state';
+  }else{
+    state.textContent=count===1?'1 programa selecionado pronto para ação.':`${count} programas selecionados prontos para ação.`;
+    state.className='explorer-actions-shell__state ready';
+  }
+}
+function copySelectedPrograms(){
+  const sel=selectedPrograms();
+  if(!sel.length)return toast('Selecione ao menos um programa.');
+  const payload=sel.map(f=>`${f.path||''}${f.name}`).join('\n');
+  copyText(payload).then(()=>{
+    toast(sel.length===1?'Caminho do programa copiado.':'Caminhos dos programas copiados.');
+  }).catch(()=>{
+    toast('Não foi possível copiar para a área de transferência.');
+  });
+}
+function focusRenamePrograms(){
+  const sel=selectedPrograms();
+  if(!sel.length)return toast('Selecione ao menos um programa.');
+  switchTab('ren');
+  updateRenPreview();
+  toast(sel.length>1?'Renomear usa o 1º programa selecionado.':'Aba Renomear pronta para o programa selecionado.');
+}
+function duplicateSelectedPrograms(){
+  const sel=selectedPrograms();
+  if(!sel.length)return toast('Selecione ao menos um programa.');
+  const b=_bridge();
+  if(b&&b.duplicatePrograms){
+    b.duplicatePrograms(JSON.stringify(sel.map(f=>f.id)),s=>{
+      const r=JSON.parse(s);
+      if(r&&r.ok===false){
+        toast(r.error||'Não foi possível duplicar os programas.');
+        if(r.state)window.FlowNC.render(r.state);
+        return;
+      }
+      _applyState(s);
+      toast(sel.length===1?'Programa duplicado na mesma pasta.':'Programas duplicados na mesma pasta.');
+    });
+    return;
+  }
+  toast('Duplicar ainda não está disponível neste fluxo.');
+}
+function askDeleteSelectedPrograms(){
+  const sel=selectedPrograms();
+  if(!sel.length)return toast('Selecione ao menos um programa.');
+  pendingProgramDeleteIds=sel.map(f=>f.id);
+  const stats=document.getElementById('modal-delete-programs-stats');
+  stats.innerHTML=`
+    <div class="ms-item"><div class="ms-num">${sel.length}</div><div class="ms-lbl">Programa${sel.length>1?'s':''}</div></div>
+    <div class="modal-divider"></div>
+    <div class="ms-item"><div class="ms-num">${sel.filter(f=>f.chips&&f.chips.length).length}</div><div class="ms-lbl">Com edições</div></div>`;
+  document.getElementById('modal-delete-programs').classList.add('on');
+}
+function closeDeletePrograms(){
+  document.getElementById('modal-delete-programs').classList.remove('on');
+  pendingProgramDeleteIds=[];
+}
+function confirmDeletePrograms(){
+  if(!pendingProgramDeleteIds.length)return closeDeletePrograms();
+  const b=_bridge();
+  if(b&&b.deleteProgramsFromDisk){
+    b.deleteProgramsFromDisk(JSON.stringify(pendingProgramDeleteIds),s=>{
+      const r=JSON.parse(s);
+      if(r&&r.ok===false){
+        toast(r.error||'Não foi possível apagar os programas.');
+        if(r.state)window.FlowNC.render(r.state);
+        return;
+      }
+      closeDeletePrograms();
+      _applyState(s);
+      toast('Programa(s) removido(s) do disco e da lista.');
+    });
+    return;
+  }
+  toast('Apagar ainda não está disponível neste fluxo.');
+}
+function renderQuickAccessMenu(){
+  const menu=document.getElementById('explorer-quick-menu');
+  if(!menu)return;
+  if(!quickAccessFolders.length){
+    menu.innerHTML=`<button type="button" class="ctx-item dis"><span class="ctx-ic">AQ</span>Nenhuma pasta recente</button>
+      <div class="ctx-sep"></div>
+      <button type="button" class="ctx-item" onclick="chooseNewQuickAccessFolder()"><span class="ctx-ic">+</span>Escolher nova pasta...</button>`;
+    return;
+  }
+  menu.innerHTML=quickAccessFolders.map((item,idx)=>
+    `<button type="button" class="ctx-item" onclick="openQuickAccessFolderPath(${JSON.stringify(item.path)})"><span class="ctx-ic">${idx+1}</span>${item.label}<span class="ctx-short">${item.path}</span></button>`
+  ).join('')+`<div class="ctx-sep"></div>
+    <button type="button" class="ctx-item" onclick="chooseNewQuickAccessFolder()"><span class="ctx-ic">+</span>Escolher nova pasta...</button>`;
+}
+function closeQuickAccessMenu(){
+  const menu=document.getElementById('explorer-quick-menu');
+  if(menu)menu.classList.remove('on');
+}
+function toggleQuickAccessMenu(event){
+  if(event)event.stopPropagation();
+  const menu=document.getElementById('explorer-quick-menu');
+  if(!menu)return;
+  if(menu.classList.contains('on')){
+    closeQuickAccessMenu();
+    return;
+  }
+  const b=_bridge();
+  if(b&&b.getQuickAccessFolders){
+    b.getQuickAccessFolders(s=>{
+      const r=JSON.parse(s);
+      if(!r||r.ok===false){
+        toast((r&&r.error)||'Não foi possível carregar o acesso rápido.');
+        return;
+      }
+      quickAccessFolders=(r.data&&r.data.folders)||[];
+      renderQuickAccessMenu();
+      menu.classList.add('on');
+    });
+    return;
+  }
+  toast('Acesso rápido ainda não está disponível neste fluxo.');
+}
+function chooseNewQuickAccessFolder(){
+  closeQuickAccessMenu();
+  const b=_bridge();
+  if(b&&b.pickFolder){
+    b.pickFolder(_applyState);
+  }
+}
+function openQuickAccessFolderPath(path){
+  closeQuickAccessMenu();
+  const b=_bridge();
+  if(b&&b.openQuickAccessFolder){
+    b.openQuickAccessFolder(path,s=>{
+      const r=JSON.parse(s);
+      if(r&&r.ok===false){
+        toast(r.error||'Não foi possível abrir a pasta rápida.');
+        return;
+      }
+      _applyState(s);
+      toast('Pasta carregada na gaveta de importação.');
+    });
+  }
 }
 
 // ===== COMBO (CodeCombo) =====
@@ -2623,9 +2866,24 @@ function val(id){return document.getElementById(id).value.trim();}
 // ===== IMPORTADOR (painel direito, modo pasta) =====
 // Com a bridge embarcada (app real), a importacao usa o seletor de pasta nativo
 // do Windows via Python; sem bridge (preview no navegador), cai no modo simulado.
+function collapseSidebarForImporter(){
+  if(navCollapsed){
+    navImportRestore=null;
+    return;
+  }
+  navImportRestore=false;
+  setNavCollapsed(true,{persist:false});
+}
+function restoreSidebarAfterImporter(){
+  if(navImportRestore===null)return;
+  const restore=navImportRestore;
+  navImportRestore=null;
+  setNavCollapsed(restore,{persist:false});
+}
 function openImporter(){
   // Pasta ja lembrada: abre a gaveta direto com os programas dela (sem reabrir
   // o seletor do Windows). Trocar de pasta fica no botao "Trocar pasta..." da gaveta.
+  collapseSidebarForImporter();
   if(rememberedFolder&&rememberedFolder.programs&&rememberedFolder.programs.length){
     _openImportDrawer(rememberedFolder.path);
     return;
@@ -2640,6 +2898,33 @@ function _openImportDrawer(path){
   const _si=document.getElementById('imp-search-input');if(_si)_si.value='';
   renderImporter();
   openPanelShell();
+}
+function syncImportSelection(src,inWs){
+  const allowed=new Set((src||[]).map(p=>p.id));
+  Object.keys(importSel).forEach(id=>{
+    if(!allowed.has(id) || inWs.has(id))delete importSel[id];
+  });
+}
+function updateFolderSyncStatus(sync){
+  const el=document.getElementById('folder-sync-status');
+  if(!el)return;
+  const txt=el.querySelector('.txt');
+  if(!sync||!sync.path){
+    el.style.display='none';
+    el.classList.remove('pulse');
+    if(txt)txt.textContent='Nenhuma pasta carregada';
+    return;
+  }
+  el.style.display='inline-flex';
+  if(txt)txt.textContent=sync.message||`${sync.count||0} programa${sync.count===1?'':'s'}`;
+  el.classList.toggle('pulse',!!sync.pulse);
+  if(folderSyncPulseTimer)clearTimeout(folderSyncPulseTimer);
+  if(sync.pulse){
+    folderSyncPulseTimer=setTimeout(()=>{
+      const current=document.getElementById('folder-sync-status');
+      if(current)current.classList.remove('pulse');
+    },1400);
+  }
 }
 function pickFolderIntoDrawer(){
   const b=window.FlowNC&&window.FlowNC.bridge;
@@ -2665,12 +2950,14 @@ function _impFiltered(){
 }
 function renderImporter(){
   const inWs=new Set(files.map(f=>f.id));
-  const _src=(rememberedFolder||FOLDER).programs;
+  const _src=(rememberedFolder||FOLDER).programs||[];
+  syncImportSelection(_src,inWs);
+  const visible=_impFiltered();
   const list=document.getElementById('imp-list');
-  if(!_src.length){
+  if(!visible.length){
     list.innerHTML='<div class="imp-empty">Nenhum programa encontrado para essa busca.</div>';
   }else{
-    list.innerHTML=_src.map(p=>{
+    list.innerHTML=visible.map(p=>{
       const already=inWs.has(p.id);
       const sel=!!importSel[p.id];
       return `<div class="imp-row ${already?'dis':''} ${sel?'sel':''}" ${already?'':`onclick="toggleImport('${p.id}')"`}>
@@ -2682,9 +2969,10 @@ function renderImporter(){
     }).join('');
   }
   const n=Object.keys(importSel).length;
-  const total=(rememberedFolder||FOLDER).programs.length;
+  const total=_src.length;
+  const visibleN=visible.length;
   const cnt=document.getElementById('imp-count');
-  cnt.textContent=_src.length<total?`${n} selecionado${n!==1?'s':''} · ${_src.length} de ${total}`:`${n} selecionado${n!==1?'s':''}`;
+  if(cnt)cnt.textContent=visibleN<total?`${n} selecionado${n!==1?'s':''} · ${visibleN} de ${total}`:`${n} selecionado${n!==1?'s':''}`;
   document.getElementById('imp-add').disabled=n===0;
   document.getElementById('imp-add').innerHTML=`<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho${n?` (${n})`:''}`;
 }
@@ -2727,6 +3015,7 @@ function alterStatus(c){return c.status||(c.conflict?'nao_encontrada':(executed?
 function isAviso(c){return !!AVISO_CLS[alterStatus(c)];}
 function avisoCls(c){return AVISO_CLS[alterStatus(c)]||'warn';}
 function chipCls(c){if(isAviso(c))return avisoCls(c);if(alterStatus(c)==='aplicada')return'applied';return c.type;}
+function isEditingChip(fi,ci){return !!editingChip&&editingChip.fi===fi&&editingChip.ci===ci;}
 function chipIcon(c){return isAviso(c)?'⚠':CHIP_ICON[c.type];}
 function chipText(c){if(alterStatus(c)==='aplicada')return'✓ Aplicado';if(isAviso(c))return'⚠ '+CHIP_LABEL[c.type];return CHIP_LABEL[c.type];}
 function chipDetail(c){
@@ -2806,12 +3095,14 @@ function renderFiles(){
         const _d=chipDetail(c);
         const _full=(CHIP_LABEL[c.type]||'')+': '+_d;
         const _acts=`<span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
+        const _editingCls=isEditingChip(fi,ci)?' chip-editing':'';
         if(isAviso(c)){
-          const _tip=c.conflictMsg||('⚠ '+_full);
-          chipsHtml+=`<span class="aviso ${avisoCls(c)}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+          const _tip=_editingCls?'[Editando] '+(c.conflictMsg||('⚠ '+_full)):(c.conflictMsg||('⚠ '+_full));
+          chipsHtml+=`<span class="aviso ${avisoCls(c)}${_editingCls}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
         }else{
           const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);
-          chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+          const _tip=_editingCls?'[Editando] '+_full:_full;
+          chipsHtml+=`<span class="chip ${chipCls(c)}${_editingCls}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
         }
       });
       chipsHtml+=`<span class="chip-more" tabindex="0" role="button" style="display:none" onclick="openChipsPopover(event,${fi})">+0</span>`;
@@ -2837,12 +3128,13 @@ function renderFiles(){
         const _full=(CHIP_LABEL[c.type]||'')+': '+_d;
         const _acts=`<span class="chip-acts" style="display:inline-flex!important;gap:4px;margin-left:auto;"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><rect width="18" height="18" fill="none"/><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><rect width="14" height="14" fill="none"/><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
         
+        const _editingCls=isEditingChip(fi,ci)?' chip-editing':'';
         if(isAviso(c)){
           const _tip=c.conflictMsg||('⚠ '+_full);
-          itemsHtml+=`<div class="exp-item aviso ${avisoCls(c)}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);font:600 11px var(--sans);"><span class="ai" style="margin-right:6px">⚠</span><span class="chip-tx">${_full}</span>${_acts}</div>`;
+          itemsHtml+=`<div class="exp-item aviso ${avisoCls(c)}${_editingCls}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);font:600 11px var(--sans);"><span class="ai" style="margin-right:6px">⚠</span><span class="chip-tx">${_editingCls?'[Editando] ':''}${_full}</span>${_acts}</div>`;
         }else{
           const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);
-          itemsHtml+=`<div class="exp-item chip ${chipCls(c)}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);color:var(--tx-1);font:600 11px var(--sans);"><span class="ci" style="margin-right:6px;color:var(--accent);font-weight:700;">${_ic}</span><span class="chip-tx">${_full}</span>${_acts}</div>`;
+          itemsHtml+=`<div class="exp-item chip ${chipCls(c)}${_editingCls}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);color:var(--tx-1);font:600 11px var(--sans);"><span class="ci" style="margin-right:6px;color:var(--accent);font-weight:700;">${_ic}</span><span class="chip-tx">${_editingCls?'[Editando] ':''}${_full}</span>${_acts}</div>`;
         }
       });
 
@@ -2868,6 +3160,7 @@ function renderFiles(){
   sc.textContent=selN>0?`${selN} selecionado${selN>1?'s':''}`:'Nada selecionado';
   sc.className='sel-count'+(selN>0?'':' none');
   document.getElementById('btn-add').disabled=selN===0;
+  updateExplorerActionsBar(selN);
   const ah=document.getElementById('action-hint');
   if(ah)ah.textContent=selN>0?`Será aplicada aos ${selN} programa${selN>1?'s':''} marcado${selN>1?'s':''}.`:'Marque programas na lista para aplicar a edição montada acima.';
   ajustaOverflow();
@@ -3145,6 +3438,23 @@ function addEdit(){
     const payload=_editPayload();if(!payload)return;
     payload.targets=sel.map(f=>f.id);
     const _n=sel.length;
+    if(editingChip&&b.updateProgramEdit){
+      const _edit=editingChip;
+      const _chip=files[_edit.fi]&&files[_edit.fi].chips[_edit.ci];
+      const _programId=files[_edit.fi]&&files[_edit.fi].id;
+      const _editId=_chip&&_chip.editId;
+      if(_editId&&_programId){
+        editingChip=null;updateEditActionUI();
+        b.updateProgramEdit(_programId,_editId,JSON.stringify(payload),s=>{
+          const r=JSON.parse(s);
+          if(r&&r.ok===false)return toast(r.error||'Não foi possível salvar a correção');
+          const _finish=st=>{const o=(typeof st==='string')?JSON.parse(st):st;window.FlowNC.render(o);snackbar(`Alteração corrigida em ${_n} programa(s)`);};
+          if(b.clearSelection){b.clearSelection(_finish);}else{_finish(r);}
+        });
+        return;
+      }
+    }
+    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     b.createEdit(JSON.stringify(payload),s=>{
       const r=JSON.parse(s);
       if(r&&r.ok===false)return toast(r.error||'Não foi possível criar a edição');
@@ -3159,18 +3469,22 @@ function addEdit(){
   if(activeTab==='sub'){
     const from=val('sub-from'),to=val('sub-to');
     if(!from||!to)return toast('Preencha "De" e "Para"');
+    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach(f=>{const conflict=!GC[f.id]?.includes(from);f.chips.push({type:'sub',from,to,conflict,conflictMsg:`"${from}" não encontrado em ${f.id}`});});
   }else if(activeTab==='ins'){
     const block=val('ins-block'),pos=document.getElementById('ins-pos').value;
     if(!block)return toast('Preencha o bloco');
+    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach(f=>f.chips.push({type:'ins',block,pos,conflict:false}));
   }else if(activeTab==='ren'){
     const prefix=val('ren-prefix'),num=parseInt(document.getElementById('ren-num').value)||1;
     if(!prefix)return toast('Preencha o prefixo');
+    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach((f,i)=>f.chips.push({type:'ren',prefix,newName:`${prefix}${String(num+i).padStart(3,'0')}`,conflict:false}));
   }else if(activeTab==='rem'){
     const code=val('rem-code');
     if(!code)return toast('Preencha o código');
+    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach(f=>{const gc=GC[f.id]||'';const found=gc.split('\n').some(l=>l.trim().startsWith(code.split(' ')[0]));f.chips.push({type:'rem',code,conflict:!found,conflictMsg:`"${code}" não encontrado em ${f.id}`});});
   }
   const _sels=sel.slice();
@@ -3206,8 +3520,32 @@ function editChip(e,fi,ci){
   else if(c.type==='ins'){set('ins-block',c.block||'');if(c.pos)set('ins-pos',c.pos);}
   else if(c.type==='ren'){set('ren-prefix',c.prefix||'');}
   else if(c.type==='rem'){set('rem-code',c.code||'');}
-  removeChip(fi,ci);
+  editingChip={fi,ci};
+  updateEditActionUI();
+  renderFiles();
   toast('Corrigindo alteração — ajuste os dados acima e confirme');
+}
+function cancelChipEdit(){
+  if(!editingChip)return;
+  editingChip=null;
+  updateEditActionUI();
+  renderFiles();
+  toast('Edição cancelada — a alteração original foi mantida');
+}
+function updateEditActionUI(){
+  const btn=document.getElementById('btn-add');
+  const cancelBtn=document.getElementById('btn-cancel-edit');
+  const hint=document.getElementById('action-hint');
+  if(!btn||!cancelBtn||!hint)return;
+  if(editingChip){
+    btn.innerHTML='<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>Salvar alterações';
+    cancelBtn.style.display='';
+    hint.textContent='Ajuste os dados acima e confirme, ou cancele para manter a alteração original.';
+  }else{
+    btn.innerHTML='<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>Adicionar edição aos arquivos';
+    cancelBtn.style.display='none';
+    hint.textContent='Marque programas na lista para aplicar a edição montada acima.';
+  }
 }
 // ===== BLOCKER =====
 function checkBlocker(){
@@ -3263,7 +3601,7 @@ function renderEditList(){
 function openEditor(fi){
   toggleEditor2D(fi);
 }
-function closePanel(){document.getElementById('side-panel').classList.remove('open');setActiveTab(null);}
+function closePanel(){restoreSidebarAfterImporter();document.getElementById('side-panel').classList.remove('open');setActiveTab(null);}
 
 function renderGCode(id){
   const lines=(GC[id]||'').split('\n');
@@ -4501,6 +4839,7 @@ document.addEventListener('keydown',e=>{
   }
   const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
   if(e.key==='Escape'){
+    if(document.getElementById('explorer-quick-menu')?.classList.contains('on')){closeQuickAccessMenu();return;}
     if(document.querySelector('.cc.open')){closeCombos();return;}
     if((typeof pendingCode!=='undefined'&&pendingCode)||(typeof pendingAction!=='undefined'&&pendingAction)||(typeof activeTokenSel!=='undefined'&&activeTokenSel)){pendingCode=null;pendingAction=null;activeTokenSel=null;renderEditor2D();if(typeof renderPanel==='function')renderPanel();guide2D('Cancelado.');return;}
     if(typeof panelOpen !== 'undefined' && panelOpen){closePanel();return;}
@@ -5022,6 +5361,13 @@ setupCombos();
 setupModelsEvents();
 setupEditorDelegatedListeners();
 setupExplorerSelection();
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('explorer-quick-menu');
+  const btn=document.getElementById('explorer-quick-btn');
+  if(!menu||!btn||!menu.classList.contains('on'))return;
+  if(menu.contains(e.target)||btn.contains(e.target))return;
+  closeQuickAccessMenu();
+});
 let overflowTimeout;
 const observer = new ResizeObserver(entries => {
   cancelAnimationFrame(overflowTimeout);

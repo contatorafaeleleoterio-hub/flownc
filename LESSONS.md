@@ -393,3 +393,12 @@ Geradores de imagem por IA tendem a ignorar regras mecânicas e proporções rea
 ## 2026-07-05 — Captura de telas do app por script
 - `QWidget.grab()` do QWebEngineView pode sair EM BRANCO (composição por GPU) mesmo com o DOM funcionando; rodar capturas com `QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu` resolve. Sempre conferir o tamanho dos PNG (frames em branco saem todos idênticos, ~7,7 KB).
 - O marketing descrevia o app como "dark mode", mas o FlowNC só tem tema claro (dark = roadmap). Corrigido em todos os contratos; lição: specs de imagem devem ser conferidas contra o app real antes de virar promessa de copy.
+
+## 2026-07-06 — Fechamento visual precisa sair sincronizado entre contrato, DS e memória
+- Quando uma frente visual muda de verdade, fechar a sessão só depois de alinhar `01` (mockup), `03`/`04` (DS), `HANDOFF.md`, `02-CONTEXTO-FLOWNC.md` e `MEMORY.md`; isso evita que a próxima sessão herde estados divergentes.
+- Antes de marcar o git como limpo, remover temporários gerados pela própria sessão e decidir explicitamente o destino de scripts soltos que são referenciados pela documentação.
+
+## 2026-07-06 — "Remover + recriar" em lista ordenada reordena; corrigir precisa de "substituir no mesmo índice"
+- No fluxo de corrigir uma chip (`editChip`/F1-F2), o padrão ingênuo de "remover a edição antiga e criar uma nova" sempre insere a nova no FIM da lista (`self._edits.append`), mesmo quando a edição corrigida estava no meio — a chip visualmente "pula" de posição mesmo sem o usuário ter reordenado nada.
+- **Regra prática:** quando uma correção/edição precisa parecer "no lugar" para quem está vendo uma lista ordenada, o backend precisa localizar o índice original e substituir/inserir ali (`self._edits[idx] = ...` / `insert(idx+1, ...)`), não apenas remover+criar. Vale para qualquer lista renderizada em ordem estável (chips, histórico, filas) onde "editar" é psicologicamente diferente de "excluir e adicionar de novo".
+- Corolário: adiar a chamada ao backend para o momento da confirmação explícita (Salvar/Cancelar), em vez de disparar a remoção no clique do lápis, já resolve de graça o "Cancelar restaura o estado original" — nada precisa ser desfeito porque nada foi tocado.

@@ -189,6 +189,8 @@
 - **Abas do Trilho Lateral (`.railtab`):** Rótulo sempre horizontal (ícone acima, texto abaixo) no trilho de gavetas.
 - **Abas com Quebra (`.tabs-wrap`):** Botões de abas independentes que fluem em múltiplas linhas em larguras de tela menores, mantendo ativa apenas a opção em foco.
 - **Recolher Menu (`.sbnav-toggle`):** Botão circular de 26px posicionado na borda direita da barra lateral (`top: 50%`) para minimizar/expandir o menu.
+- **Recolhimento Automático da Sidebar no Importador:** ao abrir a gaveta de importação, a sidebar recolhe apenas se estava expandida e restaura o estado anterior ao fechar; a preferência base fica persistida no navegador (`localStorage`, chave `flownc.sidebarCollapsed`).
+- **Sidebar sem Scroll em 1366x768:** a sidebar do painel foi compactada para caber inteira sem rolagem, preservando o rail, o logo, o toggle e o rodapé; os itens “Em breve” seguem visíveis no menu, mas com densidade reduzida e agrupamento visual mais compacto.
 - **Seletor de Modelos Salvos (`.model-select`):** Combobox horizontal de 34px reposicionado no cabeçalho do compositor (`.zone-hd`) à direita das abas.
 - **Gerenciar Paleta (`.snippanel.managing`):** Painel de customização que exibe botões rápidos de editar/excluir stubs ao lado de cada snippet.
 - **Trilho de Gavetas do Contrato (`.drawer-rail` / `.drawer-tab`):** Rótulos sempre horizontais alinhados com o design lateral do app. Ativo = realce azul (info). Esconde gavetas cujas ações não existem no estado atual.
