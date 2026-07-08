@@ -21,3 +21,8 @@ flownc/tests/_qa_findings.json
 # Saidas de preview/deploy web (regeraveis; a demo oficial nascera no plano da pagina de vendas)
 dist-web/
 .wrangler/
+
+# Claude Code — arquivos pessoais (fora do git)
+CLAUDE.local.md
+.claude/settings.local.json
+CLAUDE.md.bak
