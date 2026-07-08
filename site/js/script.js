@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
           
           // Dispara o download real do instalador portátil em ZIP
           setTimeout(() => {
-            window.location.href = '/assets/download/FlowNC_Beta.zip';
+            window.location.href = 'https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip';
           }, 1000);
         } else {
           const data = await response.json().catch(() => ({}));
