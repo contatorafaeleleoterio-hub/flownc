@@ -76,7 +76,7 @@ button{font-family:inherit;}
   color:var(--info);background:var(--info-bg);border:1px solid var(--info-bd);
   border-radius:var(--radius-pill);padding:3px 7px;}
 /* ── linha discreta de direitos autorais no rodapé do menu ── */
-.sbnav__legal{font:600 9px/1.35 var(--sans);color:var(--tx-3);padding:0 10px 6px;letter-spacing:.01em;text-align:center;}
+.sbnav__legal{font:500 10px/1.45 var(--sans);color:var(--tx-3);padding:0 12px 10px;letter-spacing:.01em;}
 .app.nav-col .sbnav__legal{display:none;}
 /* ── modal "Sobre" (versão + direitos) ── */
 .about-r{font:700 11px/1 var(--sans);color:var(--tx-3);vertical-align:super;margin-left:2px;}
@@ -136,36 +136,6 @@ button{font-family:inherit;}
 .machine-select__add{border-top:1px solid var(--border);margin-top:4px;padding-top:10px;color:var(--accent-ac);font-weight:700;}
 .machine-select__add:hover{background:var(--accent-bg);}
 
-/* ===== Referência Fanuc (Biblioteca de Consulta — superfície read-only) ===== */
-.manual-screen{display:flex;gap:14px;height:100%;min-height:0;}
-.manual-nav{flex:0 0 250px;display:flex;flex-direction:column;gap:8px;min-height:0;}
-.manual-nav__search{height:34px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-md);
-  background:var(--surface);color:var(--tx-1);font:inherit;font-size:13px;}
-.manual-nav__search:focus-visible{outline:none;border-color:var(--brand-blue);box-shadow:var(--ring);}
-.manual-nav__list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1px;min-height:0;
-  border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:6px;}
-.manual-nav__sec{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;
-  padding:6px 8px;border-radius:var(--radius-sm);color:var(--tx-2);font:inherit;font-size:12.5px;line-height:1.3;}
-.manual-nav__sec:hover{background:var(--sec-tint);color:var(--tx-1);}
-.manual-nav__sec.sel{background:var(--info-bg);color:var(--info);font-weight:700;}
-.manual-nav__sec:focus-visible{outline:none;box-shadow:var(--ring);}
-.manual-body{flex:1;min-width:0;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-md);
-  background:var(--surface);padding:18px 22px;}
-.manual-body h2{font-size:17px;margin:0 0 12px;color:var(--tx-1);}
-.manual-body h3{font-size:14px;margin:18px 0 8px;color:var(--tx-1);}
-.manual-body p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--tx-2);}
-.manual-body ul{margin:0 0 10px 18px;font-size:13px;line-height:1.55;color:var(--tx-2);}
-.manual-body code{font-family:var(--mono,monospace);font-size:12px;background:var(--sec-tint);
-  padding:1px 5px;border-radius:4px;color:var(--tx-1);}
-.manual-body pre{background:var(--sec-tint);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:10px 12px;overflow-x:auto;margin:0 0 12px;}
-.manual-body pre code{background:none;padding:0;font-size:12px;line-height:1.5;display:block;}
-.manual-body table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:12.5px;}
-.manual-body th,.manual-body td{border:1px solid var(--border);padding:5px 8px;text-align:left;color:var(--tx-2);}
-.manual-body th{background:var(--sec-tint);color:var(--tx-1);font-weight:700;}
-.manual-body mark{background:var(--warn-bg,#ffe9b8);color:var(--tx-1);border-radius:2px;padding:0 1px;}
-.manual-empty{color:var(--tx-3);font-size:13px;padding:20px;}
-
 /* ===== Menu de Contexto (espelho DS v2.4.0 .ctx) ===== */
 .ctx{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-md);
   box-shadow:var(--shadow-2);min-width:210px;padding:4px 0;display:inline-block;position:absolute;z-index:80;}
@@ -210,7 +180,7 @@ button{font-family:inherit;}
 .btn.iconly:hover{background:var(--sec-tint);}
 .btn.iconly.sm{width:32px;height:32px;padding:0;justify-content:center;}
 /* Ações de linha — par canônico Editar/Excluir (.btn-rowedit/.btn-rowdel) */
-.btn-rowedit,.btn-rowdel{position:relative;width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+.btn-rowedit,.btn-rowdel{width:32px;height:32px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
   background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;}
 .btn-rowedit{color:var(--tx-1);}
 .btn-rowdel{color:var(--tx-2);}
@@ -225,26 +195,28 @@ button{font-family:inherit;}
 
 /* ===== SIDEBAR ===== */
 .sbnav{width:232px;flex:none;background:var(--rail);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;padding:var(--sp-8) 6px 10px;overflow-y:hidden;overflow-x:hidden;
+  display:flex;flex-direction:column;padding:var(--sp-10) var(--sp-8);overflow-y:auto;overflow-x:hidden;
   transition:width var(--t-slow) cubic-bezier(.4,0,.2,1);position:relative;z-index:10;}
+.sbnav::-webkit-scrollbar{width:5px;}
+.sbnav::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
 .app.nav-col .sbnav{width:60px;padding-left:0;padding-right:0;align-items:center;}
-.sbnav__brand{display:flex;align-items:center;justify-content:flex-start;padding:10px 12px 8px;margin-bottom:4px;flex-none;transition:padding var(--t) var(--ease), justify-content var(--t) var(--ease);}
+.sbnav__brand{display:flex;align-items:center;justify-content:flex-start;padding:var(--sp-12) var(--sp-16);margin-bottom:var(--sp-8);flex-none;transition:padding var(--t) var(--ease), justify-content var(--t) var(--ease);}
 .sbnav__logo{height:24px;width:auto;display:block;}
-.app.nav-col .sbnav__brand{justify-content:center;padding:10px 0 8px;}
+.app.nav-col .sbnav__brand{justify-content:center;padding:var(--sp-12) 0;}
 
-.sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:0;}
-.sbnav__grp{font:700 10px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
-  padding:8px 12px 2px;white-space:nowrap;}
+.sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:1px;}
+.sbnav__grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
+  padding:10px 12px 4px;white-space:nowrap;}
 .app.nav-col .sbnav__grp{height:8px;padding:0;overflow:hidden;color:transparent;}
-.sbnav__sep{height:1px;background:var(--border);margin:6px 6px;border:none;}
+.sbnav__sep{height:1px;background:var(--border);margin:8px 6px;border:none;}
 
-.sbnav__item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--radius-md);
-  min-height:36px;cursor:pointer;color:var(--tx-2);border:none;background:transparent;
-  text-align:left;font:600 12px/1.05 var(--sans);width:100%;
+.sbnav__item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:var(--radius-md);
+  min-height:40px;cursor:pointer;color:var(--tx-2);border:none;background:transparent;
+  text-align:left;font:600 13px/1.1 var(--sans);width:100%;
   transition:background var(--t),color var(--t);}
 .sbnav__item:hover{background:var(--sec-tint);color:var(--tx-1);}
 .sbnav__item:focus-visible{outline:none;box-shadow:var(--ring);}
-.app.nav-col .sbnav__item{padding:0;width:40px;height:40px;margin:0 auto;justify-content:center;}
+.app.nav-col .sbnav__item{padding:0;width:42px;height:42px;margin:0 auto;justify-content:center;}
 .sbnav__item.active{background:var(--accent);color:var(--on-accent);}
 .sbnav__item.active:hover{background:var(--accent-hv);}
 .sbnav__item.soon{opacity:.5;cursor:not-allowed;}
@@ -262,27 +234,28 @@ button{font-family:inherit;}
 .app.nav-col .sbnav__lbl{opacity:0;visibility:hidden;width:0;pointer-events:none;}
 .sbnav__item.active .sbnav__lbl{font-weight:700;}
 
-.sbnav__soon-badge{font:600 8px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
+.sbnav__soon-badge{font:600 9px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
   color:var(--tx-3);background:var(--sec-tint);border:1px solid var(--border);
-  border-radius:var(--radius-pill);padding:2px 6px;margin-left:auto;}
+  border-radius:var(--radius-pill);padding:3px 7px;margin-left:auto;}
 .app.nav-col .sbnav__soon-badge{display:none;}
 .sbnav__arrow{margin-left:auto;font:700 9px/1 var(--mono);color:var(--tx-3);transition:transform var(--t);}
 .sbnav__item[aria-expanded="true"] .sbnav__arrow{transform:rotate(90deg);}
 .app.nav-col .sbnav__arrow{display:none;}
 .sbnav__sub{list-style:none;overflow:hidden;max-height:0;transition:max-height var(--t-slow) ease;}
 .sbnav__sub.open{max-height:120px;}
-.sbnav__sub .sbnav__item{padding-left:40px;font-weight:400;min-height:30px;}
+.sbnav__sub .sbnav__item{padding-left:42px;font-weight:400;min-height:34px;}
 .app.nav-col .sbnav__sub{display:none;}
 
-.sbnav__foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 8px 4px;
+.sbnav__foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 10px 6px;
   border-top:1px solid var(--border);}
-.sbnav__avatar{width:32px;height:32px;border-radius:50%;background:var(--brand-blue);flex:none;
-  display:flex;align-items:center;justify-content:center;font:700 10px/1 var(--mono);color:var(--on-sec);}
-.sbnav__finfo{display:flex;flex-direction:column;gap:1px;overflow:hidden;transition:opacity var(--t),visibility var(--t);}
-.sbnav__fname{font:600 11px/1 var(--sans);color:var(--tx-1);white-space:nowrap;}
-.sbnav__frole{font:400 10px/1.2 var(--sans);color:var(--tx-3);white-space:nowrap;}
-.app.nav-col .sbnav__foot{justify-content:center;padding:10px 0 4px;}
+.sbnav__avatar{width:34px;height:34px;border-radius:50%;background:var(--brand-blue);flex:none;
+  display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--mono);color:var(--on-sec);}
+.sbnav__finfo{display:flex;flex-direction:column;gap:2px;overflow:hidden;transition:opacity var(--t),visibility var(--t);}
+.sbnav__fname{font:600 12px/1 var(--sans);color:var(--tx-1);white-space:nowrap;}
+.sbnav__frole{font:400 11px/1 var(--sans);color:var(--tx-3);white-space:nowrap;}
+.app.nav-col .sbnav__foot{justify-content:center;padding:12px 0 6px;}
 .app.nav-col .sbnav__finfo{opacity:0;visibility:hidden;width:0;pointer-events:none;}
+
 .sbnav-toggle{position:absolute;top:50%;left:218px;transform:translateY(-50%);z-index:25;
   width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0;
   background:var(--surface);border:1px solid var(--border-strong);border-radius:50%;box-shadow:var(--shadow);
@@ -453,26 +426,12 @@ button{font-family:inherit;}
   background:var(--bg);color:var(--tx-1);padding:0 10px;font:600 12px/1 var(--sans);outline:none;
   transition:border-color var(--t),box-shadow var(--t);}
 .file-search-wrap input:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
-.explorer-actions-shell{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);position:relative;
-  padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex:none;flex-wrap:wrap;}
-.explorer-actions-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
-.explorer-actions-bar .btn{height:32px;padding:0 var(--sp-12);font:600 12px/1 var(--sans);}
-.explorer-actions-bar__quick svg{width:10px;height:6px;stroke:currentColor;fill:none;stroke-width:1.5;
-  stroke-linecap:round;stroke-linejoin:round;}
-.explorer-actions-bar .btn.ghost.danger{border-color:var(--err-bd);color:var(--err);}
-.explorer-actions-bar .btn.ghost.danger:hover:not(:disabled){background:var(--err-bg);border-color:var(--err-bd);}
-.explorer-actions-shell__state{font:600 12px/1.2 var(--sans);color:var(--tx-3);}
-.explorer-actions-shell__state.ready{color:var(--tx-2);}
-.explorer-quick-menu{display:none;position:absolute;top:calc(100% - 1px);left:12px;z-index:8;}
-.explorer-quick-menu.on{display:inline-block;}
 
 /* Explorer table */
 .explorer-wrap{flex:1;overflow-y:auto;background:var(--surface);min-height:0;padding-bottom:var(--sp-8);}
 .explorer-wrap::-webkit-scrollbar{width:8px;}
 .explorer-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-/* Colunas fixas estilo Windows Explorer — nada "anda" quando um campo está vazio.
-   Ordem: checkbox · nome (fixo, sem extensão) · editar · aviso (slot fixo) · chips (flex) · modificado · tamanho · excluir */
-.exphead{display:grid;grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 116px 76px 36px;
+.exphead{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
   gap:10px;align-items:center;padding:6px var(--sp-16);background:var(--zone);
   border-bottom:1px solid var(--border-strong);font:700 11px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);position:sticky;top:0;z-index:2;}
@@ -481,7 +440,7 @@ button{font-family:inherit;}
 
 .file-entry{border-bottom:1px solid var(--border);}
 .file-entry:last-child{border-bottom:0;}
-.exprow{display:grid;grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 116px 76px 36px;
+.exprow{display:grid;grid-template-columns:28px minmax(0,1fr) 116px 76px 176px;
   gap:10px;align-items:center;padding:4px var(--sp-16);font:600 13px/1.2 var(--sans);
   color:var(--tx-1);transition:background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);cursor:default;}
 .exprow:hover{background:var(--sec-tint);transform:scale(1.005);}
@@ -489,20 +448,11 @@ button{font-family:inherit;}
 
 /* Linha única e densa (padrão Explorer do DS) — sem caminho por linha (a pasta está no topo) */
 .exprow .nm-line{display:flex;align-items:center;gap:9px;min-width:0;}
-.exprow .nm-line .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;color:var(--tx-1);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
-.exprow .warn-slot{display:flex;align-items:center;justify-content:center;min-width:0;}
-.exphead .col-warn{text-align:center;}
+.exprow .nm-line .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;color:var(--tx-1);flex:none;min-width:120px;}
 .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);white-space:nowrap;}
 .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;white-space:nowrap;}
 .chips-cell{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;min-width:0;overflow:hidden;}
-.exprow .act{display:flex;justify-content:center;align-items:center;}
-.marquee-box {
-  position: absolute;
-  border: 1px dashed var(--accent);
-  background: rgba(232, 93, 4, 0.08);
-  pointer-events: none;
-  z-index: 100;
-}
+.exprow .act{display:flex;justify-content:flex-end;align-items:center;gap:6px;}
 
 /* Gaveta de detalhe da edição — nitidamente aninhada na linha (não é outra linha) */
 .exprow-expand{background:var(--surface-2);margin:2px var(--sp-16) var(--sp-12) 46px;
@@ -546,13 +496,6 @@ button{font-family:inherit;}
 .chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
 .chip.applied{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);cursor:default;animation:chip-applied-pop var(--t) var(--ease) forwards;}
 .chip.applied .ci{animation:check-scale 250ms cubic-bezier(.175, .885, .32, 1.275) forwards;transform-origin:center;}
-.chip.chip-editing, .aviso.chip-editing {
-  opacity: 0.65;
-  border: 1px dashed var(--accent) !important;
-  background: var(--accent-bg) !important;
-  box-shadow: 0 0 4px rgba(232, 93, 4, 0.15);
-  pointer-events: none;
-}
 @keyframes chip-applied-pop {
   0% { transform: scale(0.97); }
   100% { transform: scale(1); }
@@ -743,19 +686,7 @@ button{font-family:inherit;}
 /* Modo importar (pasta-fonte) */
 .imp-toolbar{display:flex;align-items:center;gap:10px;padding:var(--sp-10) var(--sp-16);
   border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
-.imp-toolbar__state{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0;}
-.imp-toolbar .imp-count{font:600 12px/1 var(--sans);color:var(--tx-2);}
-
-/* Badge de Sincronizacao de Pasta ao Vivo */
-.folder-sync-status{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);color:var(--tx-3);
-  padding:4px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-pill);
-  user-select:none;white-space:nowrap;max-width:100%;}
-.folder-sync-status .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;}
-.folder-sync-status.pulse .dot{animation:pulse-sync 1.5s infinite;}
-@keyframes pulse-sync{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.3);opacity:.5;}100%{transform:scale(1);opacity:1;}}
-@media (prefers-reduced-motion: reduce){
-  .folder-sync-status.pulse .dot{animation:none;}
-}
+.imp-toolbar .imp-count{font:600 12px/1 var(--sans);color:var(--tx-2);margin-left:auto;}
 .imp-link{font:600 12px/1 var(--sans);color:var(--info);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;}
 .imp-search-wrap{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);
   background:var(--surface-2);flex:none;}
@@ -798,16 +729,6 @@ button{font-family:inherit;}
 .prog-count .mono{font:600 13px/1 var(--mono);color:var(--tx-1);}
 .modal-title{font:700 18px/1.2 var(--sans);color:var(--tx-1);margin-bottom:var(--sp-8);}
 .modal-sub{font:400 13px/1.5 var(--sans);color:var(--tx-2);margin-bottom:var(--sp-16);}
-.ds-bug-context{margin-top:10px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);font:400 12px/1.4 var(--mono);color:var(--tx-2);}
-
-/* Modo guiado (Fase 8, bloco J1) — 4 etapas: Adicionar pasta > Montar edição > Conferir > Publicar. */
-.guide-scrim{position:fixed;inset:0;background:var(--scrim);z-index:90;opacity:0;pointer-events:none;transition:opacity var(--t);}
-.guide-scrim.on{opacity:1;pointer-events:all;}
-.guide-anchor{position:relative;z-index:95;box-shadow:0 0 0 3px var(--accent),0 0 0 8px rgba(232,93,4,.25);border-radius:var(--radius-md);}
-.guide-tip{position:fixed;z-index:96;max-width:280px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;box-shadow:var(--shadow-2);opacity:0;pointer-events:none;transition:opacity var(--t);}
-.guide-tip.on{opacity:1;pointer-events:all;}
-.guide-tip-msg{font:400 13px/1.5 var(--sans);color:var(--tx-1);margin-bottom:10px;}
-.guide-tip-actions{display:flex;justify-content:flex-end;gap:8px;}
 .modal-stats{display:flex;gap:var(--sp-16);background:var(--bg);border:1px solid var(--border);
   border-radius:var(--radius-md);padding:var(--sp-16);margin-bottom:var(--sp-20);}
 .ms-item{display:flex;flex-direction:column;gap:5px;flex:1;}
@@ -891,12 +812,12 @@ button{font-family:inherit;}
   .resumo-bar,.topbar{padding:0 var(--sp-16);}
 }
 @media(max-width:1280px){
-  .exphead,.exprow{grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 116px 36px;}
+  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 116px 176px;}
   .exphead .col-sz,.exprow .sz{display:none;}
   .topbar__folder{max-width:200px;}
 }
 @media(max-width:1080px){
-  .exphead,.exprow{grid-template-columns:28px 150px 36px 44px minmax(0,1fr) 36px;}
+  .exphead,.exprow{grid-template-columns:28px minmax(0,1fr) 176px;}
   .exphead .col-dt,.exprow .dt{display:none;}
   .topbar__crumb{display:none;}
   /* segmentado das 4 opções: ocupa a linha inteira quando a barra quebra */
@@ -955,11 +876,8 @@ button{font-family:inherit;}
 }
 .screen#sc-lote.editing .col-dt,
 .screen#sc-lote.editing .col-sz,
-.screen#sc-lote.editing .col-nm,
-.screen#sc-lote.editing .col-edit,
-.screen#sc-lote.editing .col-warn,
-.screen#sc-lote.editing .col-del,
-.screen#sc-lote.editing .warn-slot {
+.screen#sc-lote.editing .exphead div:nth-child(3),
+.screen#sc-lote.editing .exphead div:nth-child(4) {
   display: none !important;
 }
 .screen#sc-lote.editing .exphead {
@@ -1214,8 +1132,7 @@ button{font-family:inherit;}
 .edited-mark.planned { background: var(--zone); border: 1px solid var(--border); color: var(--tx-3); font-family: var(--mono); }
 .edited-mark.done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
 .edited-mark.partial { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-family: var(--mono); }
-.warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
-.btn-rowedit[data-tip]::after,
+.warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
 .edited-mark[data-tip]::after,
 .warn-badge[data-tip]::after {
   content: attr(data-tip);
@@ -1239,8 +1156,6 @@ button{font-family:inherit;}
   transition: opacity .12s, transform .12s;
   transition-delay: 0.5s;
 }
-.btn-rowedit[data-tip]:hover::after,
-.btn-rowedit[data-tip]:focus-visible::after,
 .edited-mark[data-tip]:hover::after,
 .edited-mark[data-tip]:focus-visible::after,
 .warn-badge[data-tip]:hover::after,
@@ -1398,18 +1313,21 @@ button{font-family:inherit;}
     <div class="machine-select" id="machine-select">
       <button class="machine-select__btn" type="button" onclick="toggleMachineSelect(event)" aria-haspopup="listbox" aria-expanded="false" title="Máquina ativa">
         <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg></span>
-        <span id="machine-active">Máquina</span>
+        <span id="machine-active">Torno Nardini</span>
         <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
       </button>
-      <!-- Menu renderizado a partir de state.machines (ver refreshUI); sem opções hardcoded -->
-      <div class="machine-select__menu" role="listbox" aria-label="Selecionar máquina"></div>
+      <div class="machine-select__menu" role="listbox" aria-label="Selecionar máquina">
+        <button class="machine-select__opt sel" type="button" role="option" aria-selected="true" onclick="pickMachine(this,'Torno Nardini')">Torno Nardini <span class="ck"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="machine-select__opt" type="button" role="option" aria-selected="false" onclick="pickMachine(this,'Centro Romi D800')">Centro Romi D800</button>
+        <button class="machine-select__opt machine-select__add" type="button" onclick="addMachineStub(event)">+ Adicionar máquina</button>
+      </div>
     </div>
     <!-- Stub oculto: pasta-fonte lembrada (preservado para a ponte JS; exibida no importador) -->
     <div class="topbar__folder empty" id="top-folder" hidden aria-hidden="true"><span class="mono" id="top-folder-txt">Nenhuma pasta</span></div>
-    <button class="tb-ic" title="Ajuda — reiniciar tutorial" aria-label="Ajuda" onclick="restartGuidedMode()">
+    <button class="tb-ic" title="Ajuda" aria-label="Ajuda">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .2c0 1.8-2.5 2-2.5 3.8"/><path d="M12 17h.01"/></svg>
     </button>
-    <button class="tb-ic" title="Relatar bug" aria-label="Relatar bug" id="btn-bug" onclick="openBugReport()">
+    <button class="tb-ic" title="Em breve" aria-label="Relatar bug" id="btn-bug" onclick="event.preventDefault()">
       <svg viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0M5 11h14M12 8v11M9 11v8M15 11v8M6 14H3M6 18l-3 1M18 14h3M18 18l3 1M6 9 3 7M18 9l3-2"/></svg>
     </button>
   </header>
@@ -1479,11 +1397,10 @@ button{font-family:inherit;}
         <li role="none">
           <span class="sbnav__grp" aria-hidden="true">Referência</span>
           <ul role="list" style="list-style:none;display:flex;flex-direction:column;gap:1px">
-            <!-- Biblioteca de Consulta (exceção aprovada — bloco H): manual Fanuc read-only -->
-            <li><button class="sbnav__item" data-sc="manual" onclick="goScreen('manual')" title="Referência Fanuc">
+            <li><span class="sbnav__item soon" tabindex="-1" aria-disabled="true" title="Biblioteca de Código ISO — em breve">
               <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
-              <span class="sbnav__lbl">Referência Fanuc</span>
-            </button></li>
+              <span class="sbnav__lbl">Biblioteca ISO</span><span class="sbnav__soon-badge">Em breve</span>
+            </span></li>
             <li>
               <button class="sbnav__item" type="button" aria-expanded="false" onclick="toggleSub(this,'sub-tab')" title="Tabelas">
                 <span class="sbnav__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M3 14.5h18"/></svg></span>
@@ -1616,7 +1533,6 @@ button{font-family:inherit;}
                 </button>
                 <span class="tip">Marque ao menos um programa antes de adicionar</span>
               </div>
-              <button class="btn ghost md" id="btn-cancel-edit" onclick="cancelChipEdit()" style="display:none">Cancelar edição</button>
               <span class="action-hint" id="action-hint">Marque programas na lista para aplicar a edição montada acima.</span>
             </div>
           </div>
@@ -1666,32 +1582,15 @@ button{font-family:inherit;}
               <div class="file-search-wrap" id="file-search-wrap">
                 <input type="text" id="file-search-input" placeholder="Pesquisar programa..." oninput="renderFilesDebounced()" autocomplete="off">
               </div>
-              <div class="explorer-actions-shell" aria-label="Superfície da barra de ações do explorer">
-                <div class="explorer-actions-bar" role="toolbar" aria-label="Ações em lote do explorer">
-                  <button class="btn ghost explorer-actions-bar__quick" id="explorer-quick-btn" type="button" onclick="toggleQuickAccessMenu(event)" title="Acesso rápido">
-                    Acesso rápido
-                    <svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg>
-                  </button>
-                  <button class="btn ghost" id="explorer-copy-btn" type="button" onclick="copySelectedPrograms()" disabled aria-disabled="true">Copiar</button>
-                  <button class="btn ghost" id="explorer-rename-btn" type="button" onclick="focusRenamePrograms()" disabled aria-disabled="true">Renomear</button>
-                  <button class="btn ghost" id="explorer-duplicate-btn" type="button" onclick="duplicateSelectedPrograms()" disabled aria-disabled="true">Duplicar</button>
-                  <button class="btn ghost danger" id="explorer-delete-btn" type="button" onclick="askDeleteSelectedPrograms()" disabled aria-disabled="true">Apagar</button>
-                </div>
-                <span class="explorer-actions-shell__state" id="explorer-actions-state">Selecione um ou mais programas para liberar as ações.</span>
-                <div class="ctx explorer-quick-menu" id="explorer-quick-menu" aria-label="Pastas de acesso rápido"></div>
-              </div>
 
               <!-- Explorer -->
               <div class="explorer-wrap" id="explorer-wrap">
                 <div class="exphead">
                   <div class="chk" id="chk-all" onclick="toggleAll()" title="Selecionar tudo" tabindex="0" role="checkbox" aria-label="Selecionar todos os programas"></div>
-                  <div class="col-nm">Programa</div>
-                  <div class="col-edit" aria-hidden="true"></div>
-                  <div class="col-warn" title="Avisos" aria-label="Avisos">⚠</div>
-                  <div class="exphead-main"><span id="exp-label">Edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
+                  <div class="exphead-main"><span id="exp-label">Programa e edições planejadas</span><span class="sel-count none" id="sel-count">Nada selecionado</span></div>
                   <div class="col-dt">Modificado</div>
                   <div class="col-sz">Tamanho</div>
-                  <div class="col-del" aria-hidden="true"></div>
+                  <div></div>
                 </div>
                 <div id="file-rows"></div>
               </div>
@@ -1789,20 +1688,6 @@ button{font-family:inherit;}
         </div>
       </div>
 
-      <!-- ===== REFERÊNCIA FANUC (Biblioteca de Consulta — read-only) ===== -->
-      <div class="screen" id="sc-manual">
-        <div class="manual-screen">
-          <div class="manual-nav">
-            <input class="manual-nav__search" id="manual-search" type="search" placeholder="Buscar no manual…"
-              oninput="manualFilter(this.value)" onkeydown="if(event.key==='Enter')manualOpenFirstMatch()">
-            <div class="manual-nav__list" id="manual-sections" role="list" aria-label="Seções do manual"></div>
-          </div>
-          <div class="manual-body" id="manual-body" tabindex="0" aria-live="polite">
-            <p class="manual-empty">Carregando o manual…</p>
-          </div>
-        </div>
-      </div>
-
     </div><!-- /content -->
 
   </div><!-- /app-body -->
@@ -1833,16 +1718,6 @@ button{font-family:inherit;}
 
 <!-- Scrim -->
 <div class="scrim" id="scrim"></div>
-
-<!-- Modo guiado (Fase 8) -->
-<div class="guide-scrim" id="guide-scrim"></div>
-<div class="guide-tip" id="guide-tip">
-  <div class="guide-tip-msg" id="guide-tip-msg"></div>
-  <div class="guide-tip-actions">
-    <button class="btn ghost" onclick="skipGuide()">Pular</button>
-    <button class="btn cta md" onclick="nextGuideStep()" id="guide-tip-next">Próximo</button>
-  </div>
-</div>
 
 <!-- Trilho de abas recolhidas (borda direita) -->
 <div class="drawer-rail" id="drawer-rail">
@@ -1892,13 +1767,7 @@ button{font-family:inherit;}
   <div class="sp-mode" id="mode-import">
     <div class="imp-toolbar">
       <button class="imp-link" onclick="repickFolder()">Trocar pasta…</button>
-      <div class="imp-toolbar__state">
-        <span class="folder-sync-status" id="folder-sync-status" aria-live="polite">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="txt">Nenhuma pasta carregada</span>
-        </span>
-        <span class="imp-count" id="imp-count">0 selecionados</span>
-      </div>
+      <span class="imp-count" id="imp-count">0 selecionados</span>
     </div>
     <div class="imp-search-wrap">
       <svg class="imp-search-ic" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
@@ -1993,23 +1862,6 @@ button{font-family:inherit;}
   </div>
 </div>
 
-<!-- Relatar bug modal -->
-<div class="modal-overlay" id="modal-bugreport">
-  <div class="modal-box" style="max-width:440px">
-    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0M5 11h14M12 8v11M9 11v8M15 11v8M6 14H3M6 18l-3 1M18 14h3M18 18l3 1M6 9 3 7M18 9l3-2"/></svg></div>
-    <div class="modal-title">Relatar um problema</div>
-    <div class="modal-sub">Descreva o que aconteceu. Versão, máquina ativa e tela são enviadas automaticamente.</div>
-    <textarea class="modal-input" id="bugreport-desc" placeholder="O que aconteceu?" autocomplete="off"
-      style="margin-top:12px;width:100%;height:90px;resize:vertical"
-      onkeydown="if(event.key==='Escape')closeBugReport();"></textarea>
-    <div class="ds-bug-context" id="bugreport-context"></div>
-    <div class="modal-actions">
-      <button class="btn ghost" onclick="closeBugReport()">Cancelar</button>
-      <button class="btn cta md" onclick="submitBugReport()">Enviar</button>
-    </div>
-  </div>
-</div>
-
 <!-- Sobre o FlowNC (versao + direitos autorais) -->
 <div class="modal-overlay" id="modal-about" onclick="if(event.target===this)closeAbout()">
   <div class="modal-box" style="max-width:380px">
@@ -2092,20 +1944,6 @@ button{font-family:inherit;}
   </div>
 </div>
 
-<!-- Confirmar exclusão de programas -->
-<div class="modal-overlay" id="modal-delete-programs">
-  <div class="modal-box">
-    <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-    <div class="modal-title">Apagar programa</div>
-    <div class="modal-sub">Os arquivos selecionados serão removidos do disco e da área de trabalho. Esta ação não pode ser desfeita.</div>
-    <div class="modal-stats" id="modal-delete-programs-stats"></div>
-    <div class="modal-actions">
-      <button class="btn ghost" onclick="closeDeletePrograms()">Cancelar</button>
-      <button class="btn cta md" onclick="confirmDeletePrograms()">Apagar do disco</button>
-    </div>
-  </div>
-</div>
-
 <!-- Toast -->
 <div class="toast" id="toast"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg><span id="toast-txt"></span><button type="button" class="snack-act" id="toast-act" style="display:none"></button></div>
 
@@ -2138,16 +1976,10 @@ let files = [];
 let activeTab = 'sub';
 let panelIdx = null;
 let panelMode = 'edit';
-let editingChip = null; // {fi,ci} da chip em correcao (estado chip-editing) — null fora de edicao
-let quickAccessFolders = [];
-let pendingProgramDeleteIds = [];
-let folderSyncPulseTimer = null;
 let executed = false;
 let executedAt = ''; // ITEM-05: horário (HH:MM) da última execução, p/ tooltip do badge
 let hasBlocker = false;
-const NAV_COLLAPSED_KEY = 'flownc.sidebarCollapsed';
 let navCollapsed = false;
-let navImportRestore = null;
 let rememberedFolder = null;
 let importSel = {};
 
@@ -2158,160 +1990,11 @@ window.FlowNC = window.FlowNC || {};
 function _bridge(){return window.FlowNC&&window.FlowNC.bridge;}
 function _applyState(s){try{window.FlowNC.render(JSON.parse(s));}catch(_e){}}
 
-function loadNavCollapsedPref(){
-  try{
-    return localStorage.getItem(NAV_COLLAPSED_KEY)==='1';
-  }catch(_e){
-    return false;
-  }
-}
-function persistNavCollapsedPref(){
-  try{
-    localStorage.setItem(NAV_COLLAPSED_KEY,navCollapsed?'1':'0');
-  }catch(_e){}
-}
-function syncNavCollapsedUI(){
-  const app=document.getElementById('app');
-  if(app)app.classList.toggle('nav-col',navCollapsed);
-  const tgl=document.getElementById('sbnav-toggle');
-  if(tgl){
-    tgl.classList.toggle('is-collapsed',navCollapsed);
-    const _lbl=navCollapsed?'Expandir menu':'Recolher menu';
-    tgl.setAttribute('aria-label',_lbl);
-    tgl.setAttribute('title',_lbl);
-  }
-  const activeBtn=document.querySelector('.sbnav__item.active');
-  if(activeBtn){
-    moveNavTo(activeBtn);
-    requestAnimationFrame(()=>moveNavTo(activeBtn));
-  }
-}
-function setNavCollapsed(next, opts){
-  navCollapsed=!!next;
-  if(opts&&opts.clearImportRestore)navImportRestore=null;
-  syncNavCollapsedUI();
-  if(!opts||opts.persist!==false)persistNavCollapsedPref();
-}
-navCollapsed=loadNavCollapsedPref();
-syncNavCollapsedUI();
-
 // Atrasa a chamada de fn ate ms passarem sem nova invocacao (evita reconstruir
 // a lista inteira do DOM a cada tecla digitada — ver renderFiles/renderImporter).
 function debounce(fn,ms){let t=null;return function(...args){clearTimeout(t);t=setTimeout(()=>fn.apply(this,args),ms);};}
-
-let searchState = {
-  files: { query: '', index: -1, matches: [] },
-  importer: { query: '', index: -1, matches: [] }
-};
-
-function jumpToFileMatch(query, listType, step = 1) {
-  const q = (query || '').toLowerCase().trim();
-  const st = searchState[listType];
-  if (!q) {
-    st.query = '';
-    st.index = -1;
-    st.matches = [];
-    return;
-  }
-  
-  let matches = [];
-  if (listType === 'files') {
-    files.forEach((f, idx) => {
-      if (f.name.toLowerCase().includes(q)) matches.push(idx);
-    });
-  } else if (listType === 'importer') {
-    const _src = (rememberedFolder || FOLDER).programs;
-    _src.forEach((p, idx) => {
-      if (p.id.toLowerCase().includes(q)) matches.push(idx);
-    });
-  }
-  
-  if (matches.length === 0) {
-    st.query = q;
-    st.index = -1;
-    st.matches = [];
-    toast('Nenhuma ocorrência encontrada');
-    return;
-  }
-  
-  if (st.query !== q || !matches.every((val, i) => val === st.matches[i])) {
-    st.query = q;
-    st.matches = matches;
-    st.index = 0;
-  } else {
-    st.index = (st.index + step + matches.length) % matches.length;
-  }
-  
-  const matchIdx = st.matches[st.index];
-  
-  if (listType === 'files') {
-    shiftAnchorFi = matchIdx;
-    files.forEach((f, idx) => {
-      f.sel = (idx === matchIdx);
-    });
-    const b = _bridge();
-    if (b && b.selectPrograms && b.clearSelection) {
-      b.clearSelection(() => {
-        b.selectProgram(files[matchIdx].id, true, _applyState);
-      });
-    } else {
-      renderFiles();
-      updateStats();
-      if (typeof updateRenPreview === 'function') updateRenPreview();
-    }
-    lastSelectedFi = matchIdx;
-    setTimeout(() => {
-      const container = document.getElementById('file-rows');
-      if (container && container.children[matchIdx]) {
-        const exprow = container.children[matchIdx].querySelector('.exprow');
-        if (exprow) exprow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
-    }, 0);
-  } else if (listType === 'importer') {
-    const _src = (rememberedFolder || FOLDER).programs;
-    const p = _src[matchIdx];
-    if (p && !importSel[p.id]) {
-      importSel[p.id] = true;
-      renderImporter();
-    }
-    setTimeout(() => {
-      const list = document.getElementById('imp-list');
-      if (list && list.children[matchIdx]) {
-        list.children[matchIdx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
-    }, 0);
-  }
-}
-
-const renderFilesDebounced = debounce(() => {
-  const q = document.getElementById('file-search-input')?.value || '';
-  jumpToFileMatch(q, 'files', 1);
-}, 200);
-const renderImporterDebounced = debounce(() => {
-  const q = document.getElementById('imp-search-input')?.value || '';
-  jumpToFileMatch(q, 'importer', 1);
-}, 200);
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === 'F3') {
-    if (e.target.id === 'file-search-input') {
-      e.preventDefault();
-      jumpToFileMatch(e.target.value || '', 'files', e.shiftKey ? -1 : 1);
-    } else if (e.target.id === 'imp-search-input') {
-      e.preventDefault();
-      jumpToFileMatch(e.target.value || '', 'importer', e.shiftKey ? -1 : 1);
-    } else if (e.key === 'F3') {
-      e.preventDefault();
-      if (document.getElementById('import-drawer')?.classList.contains('open')) {
-        const inp = document.getElementById('imp-search-input');
-        if (inp && inp.value) jumpToFileMatch(inp.value, 'importer', e.shiftKey ? -1 : 1);
-      } else {
-        const inp = document.getElementById('file-search-input');
-        if (inp && inp.value) jumpToFileMatch(inp.value, 'files', e.shiftKey ? -1 : 1);
-      }
-    }
-  }
-});
+const renderFilesDebounced=debounce(()=>renderFiles(),200);
+const renderImporterDebounced=debounce(()=>renderImporter(),200);
 
 let savedModels = [
   {name:'Offset G54→G55', tab:'sub', data:{from:'G54',to:'G55'}},
@@ -2419,8 +2102,6 @@ window.FlowNC.render = function render(state){
 
   refreshEmpty();
   renderFiles();
-  if(panelMode==='import')renderImporter();
-  updateFolderSyncStatus(state.folderSync);
   updateStats();
   updateRenPreview();
   if (typeof refreshSaveDirty === 'function') refreshSaveDirty();
@@ -2497,22 +2178,54 @@ window.FlowNC.connectBridge = function connectBridge(){
 
 // ===== NAV =====
 function toggleNav(){
-  setNavCollapsed(!navCollapsed,{clearImportRestore:true});
+  navCollapsed=!navCollapsed;
+  document.getElementById('app').classList.toggle('nav-col',navCollapsed);
+  const tgl=document.getElementById('sbnav-toggle');
+  if(tgl){
+    tgl.classList.toggle('is-collapsed',navCollapsed);
+    const _lbl=navCollapsed?'Expandir menu':'Recolher menu';
+    tgl.setAttribute('aria-label',_lbl);
+    tgl.setAttribute('title',_lbl);
+  }
+  const activeBtn = document.querySelector('.sbnav__item.active');
+  if (activeBtn) {
+    moveNavTo(activeBtn);
+    requestAnimationFrame(() => moveNavTo(activeBtn));
+  }
 }
-// ===== Seletor de Máquina (conteúdo vem de state.machines — ver refreshUI) =====
+// ===== Seletor de Máquina (stub visual — sem troca real de perfil) =====
 function toggleMachineSelect(ev){
   ev.stopPropagation();
   const el=document.getElementById('machine-select');
   const open=el.classList.toggle('open');
   el.querySelector('.machine-select__btn').setAttribute('aria-expanded',open);
 }
+function pickMachine(btn,name){
+  const el=document.getElementById('machine-select');
+  el.querySelectorAll('.machine-select__opt').forEach(o=>{
+    o.classList.remove('sel');o.setAttribute('aria-selected','false');
+    const ck=o.querySelector('.ck');if(ck)ck.remove();
+  });
+  if(!btn.classList.contains('machine-select__add')){
+    btn.classList.add('sel');btn.setAttribute('aria-selected','true');
+    if(!btn.querySelector('.ck')){
+      const ck=document.createElement('span');ck.className='ck';
+      ck.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+      btn.appendChild(ck);
+    }
+    document.getElementById('machine-active').textContent=name;
+  }
+  el.classList.remove('open');
+  el.querySelector('.machine-select__btn').setAttribute('aria-expanded','false');
+}
+function addMachineStub(ev){ev.stopPropagation();toast('Adicionar máquina — disponível em breve');document.getElementById('machine-select').classList.remove('open');}
 document.addEventListener('click',e=>{if(!e.target.closest('#machine-select')){const m=document.getElementById('machine-select');if(m){m.classList.remove('open');const b=m.querySelector('.machine-select__btn');if(b)b.setAttribute('aria-expanded','false');}}});
 function toggleSub(btn,id){
   const open=btn.getAttribute('aria-expanded')==='true';
   btn.setAttribute('aria-expanded',!open);
   document.getElementById(id).classList.toggle('open',!open);
 }
-const SCREEN_TITLES={lote:['Edição','Edições em Lote'],verify:['Edição','Verificador em Lote'],editor:['Edição','Editor 2D'],dash:['Geral','Painel'],manual:['Referência','Referência Fanuc']};
+const SCREEN_TITLES={lote:['Edição','Edições em Lote'],verify:['Edição','Verificador em Lote'],editor:['Edição','Editor 2D'],dash:['Geral','Painel']};
 // Indicador laranja deslizante do menu: move até o item ativo (mede ao vivo).
 function moveNavTo(btn){var ind=document.getElementById('navInd');if(!ind||!btn||btn.offsetParent===null)return;ind.style.top=btn.offsetTop+'px';ind.style.left=btn.offsetLeft+'px';ind.style.width=btn.offsetWidth+'px';ind.style.height=btn.offsetHeight+'px';ind.style.opacity='1';}
 function goScreen(name){
@@ -2535,101 +2248,6 @@ function goScreen(name){
   const t=SCREEN_TITLES[name]||['',''];
   document.getElementById('top-screen').textContent=t[1];
   document.querySelector('.topbar__crumb').textContent=t[0];
-  if(name==='manual')loadManual();
-}
-
-// ===== Referência Fanuc (Biblioteca de Consulta — read-only, separada dos snippets) =====
-let manualSections=null,manualSelIdx=0,manualTerm='';
-function loadManual(){
-  if(manualSections)return;
-  const b=_bridge();
-  if(!(b&&b.getFanucManual)){
-    document.getElementById('manual-body').innerHTML='<p class="manual-empty">Manual disponível apenas no aplicativo (conteúdo carregado pelo backend).</p>';
-    return;
-  }
-  b.getFanucManual(raw=>{
-    let r={};try{r=JSON.parse(raw);}catch(e){}
-    if(!r.ok){document.getElementById('manual-body').innerHTML='<p class="manual-empty">'+escHtml(r.error||'Manual indisponível.')+'</p>';return;}
-    manualSections=parseManualMd(r.markdown);
-    renderManualNav();
-    manualShowSection(0);
-  });
-}
-function parseManualMd(md){
-  const secs=[];let cur=null;
-  md.split('\n').forEach(line=>{
-    const m=line.match(/^## (.+)$/);
-    if(m){cur={title:m[1].trim(),lines:[]};secs.push(cur);}
-    else if(cur)cur.lines.push(line);
-  });
-  return secs.map(s=>({title:s.title,body:s.lines.join('\n'),lower:(s.title+'\n'+s.lines.join('\n')).toLowerCase()}));
-}
-function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function mdInline(s){
-  return s.replace(/`([^`]+)`/g,(_,c)=>'<code>'+c+'</code>')
-          .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
-}
-function mdToHtml(md){
-  const out=[];const lines=md.split('\n');let i=0;
-  while(i<lines.length){
-    const l=lines[i];
-    if(l.startsWith('```')){
-      const code=[];i++;
-      while(i<lines.length&&!lines[i].startsWith('```')){code.push(escHtml(lines[i]));i++;}
-      i++;out.push('<pre><code>'+code.join('\n')+'</code></pre>');continue;
-    }
-    if(/^### /.test(l)){out.push('<h3>'+mdInline(escHtml(l.slice(4)))+'</h3>');i++;continue;}
-    if(/^\|/.test(l)){
-      const rows=[];
-      while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++;}
-      const html=rows.filter(r=>!/^\|[\s:|-]+\|$/.test(r)).map((r,ri)=>{
-        const tag=ri===0?'th':'td';
-        const cells=r.replace(/^\||\|$/g,'').split('|').map(c=>'<'+tag+'>'+mdInline(escHtml(c.trim()))+'</'+tag+'>').join('');
-        return '<tr>'+cells+'</tr>';
-      }).join('');
-      out.push('<table>'+html+'</table>');continue;
-    }
-    if(/^[-*] /.test(l)){
-      const items=[];
-      while(i<lines.length&&/^[-*] /.test(lines[i])){items.push('<li>'+mdInline(escHtml(lines[i].slice(2)))+'</li>');i++;}
-      out.push('<ul>'+items.join('')+'</ul>');continue;
-    }
-    if(l.trim()===''){i++;continue;}
-    const para=[];
-    while(i<lines.length&&lines[i].trim()!==''&&!/^(###? |\||```|[-*] )/.test(lines[i])){para.push(lines[i]);i++;}
-    out.push('<p>'+mdInline(escHtml(para.join(' ')))+'</p>');
-  }
-  return out.join('');
-}
-function renderManualNav(){
-  const list=document.getElementById('manual-sections');
-  const term=manualTerm.toLowerCase();
-  let html='';
-  (manualSections||[]).forEach((s,i)=>{
-    if(term&&!s.lower.includes(term))return;
-    html+='<button class="manual-nav__sec'+(i===manualSelIdx?' sel':'')+'" type="button" onclick="manualShowSection('+i+')">'+escHtml(s.title)+'</button>';
-  });
-  list.innerHTML=html||'<p class="manual-empty">Nenhuma seção encontrada.</p>';
-}
-function manualShowSection(i){
-  if(!manualSections||!manualSections[i])return;
-  manualSelIdx=i;
-  let html='<h2>'+escHtml(manualSections[i].title)+'</h2>'+mdToHtml(manualSections[i].body);
-  const term=manualTerm.trim();
-  if(term){
-    const re=new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi');
-    html=html.replace(re,'<mark>$1</mark>');
-  }
-  const body=document.getElementById('manual-body');
-  body.innerHTML=html;body.scrollTop=0;
-  renderManualNav();
-}
-function manualFilter(v){manualTerm=v||'';renderManualNav();}
-function manualOpenFirstMatch(){
-  const term=manualTerm.toLowerCase();
-  if(!term||!manualSections)return;
-  const idx=manualSections.findIndex(s=>s.lower.includes(term));
-  if(idx>=0)manualShowSection(idx);
 }
 
 // ===== TABS =====
@@ -2658,161 +2276,6 @@ function updateRenPreview(){
   const name=sel.length?sel[0].name:'(1º selecionado)';
   el.textContent=`${name} → ${prefix}${String(num).padStart(3,'0')}`;
   el.className='ren-preview';
-}
-function selectedPrograms(){
-  return files.filter(f=>f.sel);
-}
-function updateExplorerActionsBar(selN){
-  const count = typeof selN === 'number' ? selN : selectedPrograms().length;
-  ['copy','rename','duplicate','delete'].forEach(kind=>{
-    const btn=document.getElementById(`explorer-${kind}-btn`);
-    if(!btn)return;
-    btn.disabled=count===0;
-    btn.setAttribute('aria-disabled',count===0?'true':'false');
-  });
-  const state=document.getElementById('explorer-actions-state');
-  if(!state)return;
-  if(count===0){
-    state.textContent='Selecione um ou mais programas para liberar as ações.';
-    state.className='explorer-actions-shell__state';
-  }else{
-    state.textContent=count===1?'1 programa selecionado pronto para ação.':`${count} programas selecionados prontos para ação.`;
-    state.className='explorer-actions-shell__state ready';
-  }
-}
-function copySelectedPrograms(){
-  const sel=selectedPrograms();
-  if(!sel.length)return toast('Selecione ao menos um programa.');
-  const payload=sel.map(f=>`${f.path||''}${f.name}`).join('\n');
-  copyText(payload).then(()=>{
-    toast(sel.length===1?'Caminho do programa copiado.':'Caminhos dos programas copiados.');
-  }).catch(()=>{
-    toast('Não foi possível copiar para a área de transferência.');
-  });
-}
-function focusRenamePrograms(){
-  const sel=selectedPrograms();
-  if(!sel.length)return toast('Selecione ao menos um programa.');
-  switchTab('ren');
-  updateRenPreview();
-  toast(sel.length>1?'Renomear usa o 1º programa selecionado.':'Aba Renomear pronta para o programa selecionado.');
-}
-function duplicateSelectedPrograms(){
-  const sel=selectedPrograms();
-  if(!sel.length)return toast('Selecione ao menos um programa.');
-  const b=_bridge();
-  if(b&&b.duplicatePrograms){
-    b.duplicatePrograms(JSON.stringify(sel.map(f=>f.id)),s=>{
-      const r=JSON.parse(s);
-      if(r&&r.ok===false){
-        toast(r.error||'Não foi possível duplicar os programas.');
-        if(r.state)window.FlowNC.render(r.state);
-        return;
-      }
-      _applyState(s);
-      toast(sel.length===1?'Programa duplicado na mesma pasta.':'Programas duplicados na mesma pasta.');
-    });
-    return;
-  }
-  toast('Duplicar ainda não está disponível neste fluxo.');
-}
-function askDeleteSelectedPrograms(){
-  const sel=selectedPrograms();
-  if(!sel.length)return toast('Selecione ao menos um programa.');
-  pendingProgramDeleteIds=sel.map(f=>f.id);
-  const stats=document.getElementById('modal-delete-programs-stats');
-  stats.innerHTML=`
-    <div class="ms-item"><div class="ms-num">${sel.length}</div><div class="ms-lbl">Programa${sel.length>1?'s':''}</div></div>
-    <div class="modal-divider"></div>
-    <div class="ms-item"><div class="ms-num">${sel.filter(f=>f.chips&&f.chips.length).length}</div><div class="ms-lbl">Com edições</div></div>`;
-  document.getElementById('modal-delete-programs').classList.add('on');
-}
-function closeDeletePrograms(){
-  document.getElementById('modal-delete-programs').classList.remove('on');
-  pendingProgramDeleteIds=[];
-}
-function confirmDeletePrograms(){
-  if(!pendingProgramDeleteIds.length)return closeDeletePrograms();
-  const b=_bridge();
-  if(b&&b.deleteProgramsFromDisk){
-    b.deleteProgramsFromDisk(JSON.stringify(pendingProgramDeleteIds),s=>{
-      const r=JSON.parse(s);
-      if(r&&r.ok===false){
-        toast(r.error||'Não foi possível apagar os programas.');
-        if(r.state)window.FlowNC.render(r.state);
-        return;
-      }
-      closeDeletePrograms();
-      _applyState(s);
-      toast('Programa(s) removido(s) do disco e da lista.');
-    });
-    return;
-  }
-  toast('Apagar ainda não está disponível neste fluxo.');
-}
-function renderQuickAccessMenu(){
-  const menu=document.getElementById('explorer-quick-menu');
-  if(!menu)return;
-  if(!quickAccessFolders.length){
-    menu.innerHTML=`<button type="button" class="ctx-item dis"><span class="ctx-ic">AQ</span>Nenhuma pasta recente</button>
-      <div class="ctx-sep"></div>
-      <button type="button" class="ctx-item" onclick="chooseNewQuickAccessFolder()"><span class="ctx-ic">+</span>Escolher nova pasta...</button>`;
-    return;
-  }
-  menu.innerHTML=quickAccessFolders.map((item,idx)=>
-    `<button type="button" class="ctx-item" onclick="openQuickAccessFolderPath(${JSON.stringify(item.path)})"><span class="ctx-ic">${idx+1}</span>${item.label}<span class="ctx-short">${item.path}</span></button>`
-  ).join('')+`<div class="ctx-sep"></div>
-    <button type="button" class="ctx-item" onclick="chooseNewQuickAccessFolder()"><span class="ctx-ic">+</span>Escolher nova pasta...</button>`;
-}
-function closeQuickAccessMenu(){
-  const menu=document.getElementById('explorer-quick-menu');
-  if(menu)menu.classList.remove('on');
-}
-function toggleQuickAccessMenu(event){
-  if(event)event.stopPropagation();
-  const menu=document.getElementById('explorer-quick-menu');
-  if(!menu)return;
-  if(menu.classList.contains('on')){
-    closeQuickAccessMenu();
-    return;
-  }
-  const b=_bridge();
-  if(b&&b.getQuickAccessFolders){
-    b.getQuickAccessFolders(s=>{
-      const r=JSON.parse(s);
-      if(!r||r.ok===false){
-        toast((r&&r.error)||'Não foi possível carregar o acesso rápido.');
-        return;
-      }
-      quickAccessFolders=(r.data&&r.data.folders)||[];
-      renderQuickAccessMenu();
-      menu.classList.add('on');
-    });
-    return;
-  }
-  toast('Acesso rápido ainda não está disponível neste fluxo.');
-}
-function chooseNewQuickAccessFolder(){
-  closeQuickAccessMenu();
-  const b=_bridge();
-  if(b&&b.pickFolder){
-    b.pickFolder(_applyState);
-  }
-}
-function openQuickAccessFolderPath(path){
-  closeQuickAccessMenu();
-  const b=_bridge();
-  if(b&&b.openQuickAccessFolder){
-    b.openQuickAccessFolder(path,s=>{
-      const r=JSON.parse(s);
-      if(r&&r.ok===false){
-        toast(r.error||'Não foi possível abrir a pasta rápida.');
-        return;
-      }
-      _applyState(s);
-      toast('Pasta carregada na gaveta de importação.');
-    });
-  }
 }
 
 // ===== COMBO (CodeCombo) =====
@@ -3011,78 +2474,7 @@ function closeFirstRun(){
   document.getElementById('modal-firstrun').classList.remove('on');
   const b=_bridge();
   if(b&&b.dismissFirstRun)b.dismissFirstRun(()=>{});
-  if(guideGetStatus()==='idle')startGuide();
 }
-function currentScreenLabel(){
-  const el=document.querySelector('.screen.active');
-  return el?el.id.replace('sc-',''):'';
-}
-function openBugReport(){
-  document.getElementById('bugreport-desc').value='';
-  const mac=document.getElementById('machine-active');
-  const ctx=document.getElementById('bugreport-context');
-  ctx.textContent='Máquina: '+(mac?mac.textContent:'-')+' · Tela: '+currentScreenLabel();
-  document.getElementById('modal-bugreport').classList.add('on');
-}
-function closeBugReport(){document.getElementById('modal-bugreport').classList.remove('on');}
-function submitBugReport(){
-  const desc=document.getElementById('bugreport-desc').value.trim();
-  if(!desc)return toast('Descreva o problema antes de enviar');
-  const b=_bridge();
-  if(b&&b.reportBug){
-    b.reportBug(desc,currentScreenLabel(),()=>{});
-  }
-  closeBugReport();
-  toast('Obrigado! O relatório foi enviado.');
-}
-window.addEventListener('online',()=>{const b=_bridge();if(b&&b.retryBugQueue)b.retryBugQueue(()=>{});});
-
-// Modo guiado (Fase 8, bloco J1+J2) — 4 etapas fixas: Adicionar pasta > Montar edição > Conferir > Publicar.
-// Maquina de estados: idle -> running -> done|skipped. "running" persiste a etapa atual
-// para retomar caso o app feche no meio; endGuide(status) fecha em done ou skipped.
-// Bloqueio suave: o .guide-scrim (pointer-events:all) intercepta clique em qualquer
-// acao fora do tutorial enquanto "running" — sair só por Próximo/Concluir/Pular.
-const GUIDE_STEPS=[
-  {sel:'#tab-imp', msg:'1/4 — Adicione a pasta com os programas CNC.'},
-  {sel:'#lote-editor', msg:'2/4 — Monte a edição: escolha o tipo e os códigos.'},
-  {sel:'#resumo-bar', msg:'3/4 — Confira o resumo antes de aplicar.'},
-  {sel:'#btn-exec', msg:'4/4 — Publique: grava tudo no disco.'},
-];
-const GUIDE_KEY_STATUS='flownc.guide.status';
-const GUIDE_KEY_STEP='flownc.guide.step';
-let guideIdx=0;
-function guideGetStatus(){try{return localStorage.getItem(GUIDE_KEY_STATUS)||'idle';}catch(_){return 'idle';}}
-function guideSetStatus(s){try{localStorage.setItem(GUIDE_KEY_STATUS,s);}catch(_){}}
-function guideSetStep(i){try{localStorage.setItem(GUIDE_KEY_STEP,String(i));}catch(_){}}
-function startGuide(){guideIdx=0;guideSetStatus('running');showGuideStep();}
-function showGuideStep(){
-  const scrim=document.getElementById('guide-scrim');
-  const tip=document.getElementById('guide-tip');
-  document.querySelectorAll('.guide-anchor').forEach(e=>e.classList.remove('guide-anchor'));
-  if(guideIdx>=GUIDE_STEPS.length){endGuide('done');return;}
-  guideSetStep(guideIdx);
-  const step=GUIDE_STEPS[guideIdx];
-  const el=document.querySelector(step.sel);
-  scrim.classList.add('on');
-  document.getElementById('guide-tip-msg').textContent=step.msg;
-  document.getElementById('guide-tip-next').textContent=(guideIdx===GUIDE_STEPS.length-1)?'Concluir':'Próximo';
-  if(el){
-    el.classList.add('guide-anchor');
-    const r=el.getBoundingClientRect();
-    tip.style.top=Math.min(window.innerHeight-140,r.bottom+10)+'px';
-    tip.style.left=Math.max(10,Math.min(r.left,window.innerWidth-300))+'px';
-  }
-  tip.classList.add('on');
-}
-function nextGuideStep(){guideIdx++;showGuideStep();}
-function skipGuide(){endGuide('skipped');}
-function endGuide(status){
-  guideSetStatus(status||'skipped');
-  document.getElementById('guide-scrim').classList.remove('on');
-  document.getElementById('guide-tip').classList.remove('on');
-  document.querySelectorAll('.guide-anchor').forEach(e=>e.classList.remove('guide-anchor'));
-}
-function restartGuidedMode(){startGuide();}
 function confirmSaveModel(){
   if(!_pendingModel)return;
   const name=document.getElementById('savemodel-name').value.trim();
@@ -3103,24 +2495,9 @@ function val(id){return document.getElementById(id).value.trim();}
 // ===== IMPORTADOR (painel direito, modo pasta) =====
 // Com a bridge embarcada (app real), a importacao usa o seletor de pasta nativo
 // do Windows via Python; sem bridge (preview no navegador), cai no modo simulado.
-function collapseSidebarForImporter(){
-  if(navCollapsed){
-    navImportRestore=null;
-    return;
-  }
-  navImportRestore=false;
-  setNavCollapsed(true,{persist:false});
-}
-function restoreSidebarAfterImporter(){
-  if(navImportRestore===null)return;
-  const restore=navImportRestore;
-  navImportRestore=null;
-  setNavCollapsed(restore,{persist:false});
-}
 function openImporter(){
   // Pasta ja lembrada: abre a gaveta direto com os programas dela (sem reabrir
   // o seletor do Windows). Trocar de pasta fica no botao "Trocar pasta..." da gaveta.
-  collapseSidebarForImporter();
   if(rememberedFolder&&rememberedFolder.programs&&rememberedFolder.programs.length){
     _openImportDrawer(rememberedFolder.path);
     return;
@@ -3135,33 +2512,6 @@ function _openImportDrawer(path){
   const _si=document.getElementById('imp-search-input');if(_si)_si.value='';
   renderImporter();
   openPanelShell();
-}
-function syncImportSelection(src,inWs){
-  const allowed=new Set((src||[]).map(p=>p.id));
-  Object.keys(importSel).forEach(id=>{
-    if(!allowed.has(id) || inWs.has(id))delete importSel[id];
-  });
-}
-function updateFolderSyncStatus(sync){
-  const el=document.getElementById('folder-sync-status');
-  if(!el)return;
-  const txt=el.querySelector('.txt');
-  if(!sync||!sync.path){
-    el.style.display='none';
-    el.classList.remove('pulse');
-    if(txt)txt.textContent='Nenhuma pasta carregada';
-    return;
-  }
-  el.style.display='inline-flex';
-  if(txt)txt.textContent=sync.message||`${sync.count||0} programa${sync.count===1?'':'s'}`;
-  el.classList.toggle('pulse',!!sync.pulse);
-  if(folderSyncPulseTimer)clearTimeout(folderSyncPulseTimer);
-  if(sync.pulse){
-    folderSyncPulseTimer=setTimeout(()=>{
-      const current=document.getElementById('folder-sync-status');
-      if(current)current.classList.remove('pulse');
-    },1400);
-  }
 }
 function pickFolderIntoDrawer(){
   const b=window.FlowNC&&window.FlowNC.bridge;
@@ -3187,14 +2537,12 @@ function _impFiltered(){
 }
 function renderImporter(){
   const inWs=new Set(files.map(f=>f.id));
-  const _src=(rememberedFolder||FOLDER).programs||[];
-  syncImportSelection(_src,inWs);
-  const visible=_impFiltered();
+  const _src=_impFiltered();
   const list=document.getElementById('imp-list');
-  if(!visible.length){
+  if(!_src.length){
     list.innerHTML='<div class="imp-empty">Nenhum programa encontrado para essa busca.</div>';
   }else{
-    list.innerHTML=visible.map(p=>{
+    list.innerHTML=_src.map(p=>{
       const already=inWs.has(p.id);
       const sel=!!importSel[p.id];
       return `<div class="imp-row ${already?'dis':''} ${sel?'sel':''}" ${already?'':`onclick="toggleImport('${p.id}')"`}>
@@ -3206,10 +2554,9 @@ function renderImporter(){
     }).join('');
   }
   const n=Object.keys(importSel).length;
-  const total=_src.length;
-  const visibleN=visible.length;
+  const total=(rememberedFolder||FOLDER).programs.length;
   const cnt=document.getElementById('imp-count');
-  if(cnt)cnt.textContent=visibleN<total?`${n} selecionado${n!==1?'s':''} · ${visibleN} de ${total}`:`${n} selecionado${n!==1?'s':''}`;
+  cnt.textContent=_src.length<total?`${n} selecionado${n!==1?'s':''} · ${_src.length} de ${total}`:`${n} selecionado${n!==1?'s':''}`;
   document.getElementById('imp-add').disabled=n===0;
   document.getElementById('imp-add').innerHTML=`<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho${n?` (${n})`:''}`;
 }
@@ -3252,7 +2599,6 @@ function alterStatus(c){return c.status||(c.conflict?'nao_encontrada':(executed?
 function isAviso(c){return !!AVISO_CLS[alterStatus(c)];}
 function avisoCls(c){return AVISO_CLS[alterStatus(c)]||'warn';}
 function chipCls(c){if(isAviso(c))return avisoCls(c);if(alterStatus(c)==='aplicada')return'applied';return c.type;}
-function isEditingChip(fi,ci){return !!editingChip&&editingChip.fi===fi&&editingChip.ci===ci;}
 function chipIcon(c){return isAviso(c)?'⚠':CHIP_ICON[c.type];}
 function chipText(c){if(alterStatus(c)==='aplicada')return'✓ Aplicado';if(isAviso(c))return'⚠ '+CHIP_LABEL[c.type];return CHIP_LABEL[c.type];}
 function chipDetail(c){
@@ -3294,8 +2640,6 @@ function execBadge(f, fi){
   }
   return `<span class="edited-mark partial" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="Executado${when} · ${aplic} de ${n} aplicada(s), ${avisos} com aviso" aria-label="Executado parcial, ${aplic} de ${n}">${aplic}/${n}</span>`;
 }
-// Nome de exibição no Explorer: sem a extensão do arquivo (.NC etc.) — o nome completo segue na lógica e nos tooltips.
-function dispName(n){return String(n).replace(/\.[^.]+$/,'');}
 function warnBadge(f, fi){
   const avisos=f.chips.filter(c=>isAviso(c));
   if(avisos.length===0)return '';
@@ -3323,7 +2667,11 @@ function renderFiles(){
   checkBlocker();
   const container=document.getElementById('file-rows');
   container.innerHTML='';
+  const query = (document.getElementById('file-search-input')?.value || '').toLowerCase().trim();
   files.forEach((f,fi)=>{
+    if (query && !f.name.toLowerCase().includes(query)) {
+      return;
+    }
     const entry=document.createElement('div');
     entry.className='file-entry';
     let chipsHtml='';
@@ -3334,14 +2682,12 @@ function renderFiles(){
         const _d=chipDetail(c);
         const _full=(CHIP_LABEL[c.type]||'')+': '+_d;
         const _acts=`<span class="chip-acts"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
-        const _editingCls=isEditingChip(fi,ci)?' chip-editing':'';
         if(isAviso(c)){
-          const _tip=_editingCls?'[Editando] '+(c.conflictMsg||('⚠ '+_full)):(c.conflictMsg||('⚠ '+_full));
-          chipsHtml+=`<span class="aviso ${avisoCls(c)}${_editingCls}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+          const _tip=c.conflictMsg||('⚠ '+_full);
+          chipsHtml+=`<span class="aviso ${avisoCls(c)}" tabindex="0" role="listitem" aria-label="Aviso: ${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ai">⚠</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
         }else{
           const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);
-          const _tip=_editingCls?'[Editando] '+_full:_full;
-          chipsHtml+=`<span class="chip ${chipCls(c)}${_editingCls}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_tip}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
+          chipsHtml+=`<span class="chip ${chipCls(c)}" tabindex="0" role="listitem" aria-label="${_full}" data-tip="${_full}" onclick="expandChip(${fi},${ci})" onkeydown="chipKey(event,${fi},${ci})" onfocus="this.classList.add('kbd')" onblur="this.classList.remove('kbd')"><span class="ci">${_ic}</span><span class="chip-tx">${chipTrunc(_d)}</span>${_acts}</span>`;
         }
       });
       chipsHtml+=`<span class="chip-more" tabindex="0" role="button" style="display:none" onclick="openChipsPopover(event,${fi})">+0</span>`;
@@ -3349,15 +2695,12 @@ function renderFiles(){
         const _open=(activeEditorFileIdx===fi);
     const _dirty=undoStack2D[f.id]&&undoStack2D[f.id].length>0;
     entry.innerHTML=`
-      <div class="exprow${f.sel?' sel':''}${_open?' open':''}">
+      <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono" title="${f.name}">${dispName(f.name)}</span></div>
-        <div class="act act-edit"><button class="btn-rowedit" onclick="openEditor(${fi})" data-tip="Abrir o Editor 2D" aria-label="Abrir ${f.name} no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button></div>
-        <div class="warn-slot">${warnBadge(f, fi)}</div>
-        <div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${execBadge(f, fi)}${chipsHtml}</div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
-        <div class="act act-del"><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho" aria-label="Remover ${f.name} da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+        <div class="act"><button class="btn-rowedit" onclick="openEditor(${fi})" title="Editar no Editor 2D"><svg viewBox="0 0 18 18"><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
       </div>`;
     if(f.expanded===true){
       const detail=document.createElement('div');
@@ -3369,13 +2712,12 @@ function renderFiles(){
         const _full=(CHIP_LABEL[c.type]||'')+': '+_d;
         const _acts=`<span class="chip-acts" style="display:inline-flex!important;gap:4px;margin-left:auto;"><button type="button" class="chip-btn edit" tabindex="-1" title="Corrigir dados" aria-label="Corrigir dados da alteração" onclick="editChip(event,${fi},${ci})"><svg viewBox="0 0 18 18"><rect width="18" height="18" fill="none"/><path d="M3 15h3l9-9a1.5 1.5 0 0 0-3-3l-9 9v3Z"/><path d="M11 5l2 2"/></svg></button><button type="button" class="chip-btn del" tabindex="-1" title="Remover" aria-label="Remover alteração" onclick="delChip(event,${fi},${ci})"><svg viewBox="0 0 14 14"><rect width="14" height="14" fill="none"/><path d="M2 2l10 10M12 2L2 12"/></svg></button></span>`;
         
-        const _editingCls=isEditingChip(fi,ci)?' chip-editing':'';
         if(isAviso(c)){
           const _tip=c.conflictMsg||('⚠ '+_full);
-          itemsHtml+=`<div class="exp-item aviso ${avisoCls(c)}${_editingCls}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);font:600 11px var(--sans);"><span class="ai" style="margin-right:6px">⚠</span><span class="chip-tx">${_editingCls?'[Editando] ':''}${_full}</span>${_acts}</div>`;
+          itemsHtml+=`<div class="exp-item aviso ${avisoCls(c)}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);font:600 11px var(--sans);"><span class="ai" style="margin-right:6px">⚠</span><span class="chip-tx">${_full}</span>${_acts}</div>`;
         }else{
           const _ic=(alterStatus(c)==='aplicada')?'✓':chipIcon(c);
-          itemsHtml+=`<div class="exp-item chip ${chipCls(c)}${_editingCls}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);color:var(--tx-1);font:600 11px var(--sans);"><span class="ci" style="margin-right:6px;color:var(--accent);font-weight:700;">${_ic}</span><span class="chip-tx">${_editingCls?'[Editando] ':''}${_full}</span>${_acts}</div>`;
+          itemsHtml+=`<div class="exp-item chip ${chipCls(c)}" style="display:flex;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);color:var(--tx-1);font:600 11px var(--sans);"><span class="ci" style="margin-right:6px;color:var(--accent);font-weight:700;">${_ic}</span><span class="chip-tx">${_full}</span>${_acts}</div>`;
         }
       });
 
@@ -3401,7 +2743,6 @@ function renderFiles(){
   sc.textContent=selN>0?`${selN} selecionado${selN>1?'s':''}`:'Nada selecionado';
   sc.className='sel-count'+(selN>0?'':' none');
   document.getElementById('btn-add').disabled=selN===0;
-  updateExplorerActionsBar(selN);
   const ah=document.getElementById('action-hint');
   if(ah)ah.textContent=selN>0?`Será aplicada aos ${selN} programa${selN>1?'s':''} marcado${selN>1?'s':''}.`:'Marque programas na lista para aplicar a edição montada acima.';
   ajustaOverflow();
@@ -3418,24 +2759,22 @@ function ajustaOverflow() {
     chips.forEach(c => c.style.display = '');
     more.style.display = 'none';
     
-    let cellWidth = cell.clientWidth;
+    const cellWidth = cell.clientWidth;
     if (cellWidth <= 0) return;
-
+    
     let totalWidth = 0;
     const gap = 5;
-    // Badge de conclusão (execBadge) divide a célula com os chips — desconta a largura dele.
-    cell.querySelectorAll('.edited-mark').forEach(m => { cellWidth -= (m.offsetWidth + gap); });
     
     const widths = chips.map(c => c.offsetWidth);
     const moreWidth = 38;
     
     totalWidth = widths.reduce((sum, w) => sum + w + gap, 0) - gap;
-    if (totalWidth <= cellWidth + 2) return;
+    if (totalWidth <= cellWidth) return;
     
     const candidates = chips.map((c, idx) => ({
       el: c,
       width: widths[idx],
-      isAviso: c.classList.contains('aviso') || c.classList.contains('chip-editing'),
+      isAviso: c.classList.contains('aviso'),
       visible: true
     }));
     
@@ -3452,7 +2791,7 @@ function ajustaOverflow() {
       if (hasHidden) currentTotal += moreWidth + gap;
       currentTotal -= gap;
       
-      if (currentTotal <= cellWidth + 2) break;
+      if (currentTotal <= cellWidth) break;
       
       if (!candidates[i].isAviso) {
         candidates[i].visible = false;
@@ -3584,7 +2923,6 @@ function popExpandChip(e, fi, ci) {
 // ===== SELECT =====
 function toggleSel(fi){
   lastSelectedFi = fi;
-  shiftAnchorFi = fi;
   const b=_bridge();
   if(b&&b.selectProgram){b.selectProgram(files[fi].id,!files[fi].sel,_applyState);updateRenPreview();return;}
   files[fi].sel=!files[fi].sel;renderFiles();updateStats();updateRenPreview();
@@ -3592,12 +2930,7 @@ function toggleSel(fi){
 function toggleAll(){
   const any=files.some(f=>!f.sel);
   const b=_bridge();
-  if(b&&b.selectPrograms){
-    const ids = files.map(f => f.id);
-    b.selectPrograms(JSON.stringify(ids), any, _applyState);
-    updateRenPreview();
-    return;
-  }
+  if(b&&b.selectProgram){files.forEach(f=>b.selectProgram(f.id,any,_applyState));updateRenPreview();return;}
   files.forEach(f=>f.sel=any);renderFiles();updateStats();updateRenPreview();
 }
 function removeProgramFromWorkspace(fi){
@@ -3611,48 +2944,27 @@ function rowEdit(fi, event){
   }
   if (activeEditorFileIdx !== null) {
     openEditor(fi);
-    return;
-  }
-  
-  const b = _bridge();
-  if (event.ctrlKey || event.metaKey) {
-    toggleSel(fi);
-  } else if (event.shiftKey && lastSelectedFi !== null) {
-    const start = Math.min(lastSelectedFi, fi);
-    const end = Math.max(lastSelectedFi, fi);
-    
-    const selectedIds = [];
-    files.forEach((f, idx) => {
-      const shouldSelect = (idx >= start && idx <= end);
-      f.sel = shouldSelect;
-      if (shouldSelect) selectedIds.push(f.id);
-    });
-
-    if (b && b.selectPrograms && b.clearSelection) {
-      b.clearSelection(() => {
-        b.selectPrograms(JSON.stringify(selectedIds), true, _applyState);
-      });
-    } else {
-      renderFiles();
-      updateStats();
-      updateRenPreview();
-    }
   } else {
-    files.forEach((f, idx) => {
-      f.sel = (idx === fi);
-    });
-
-    if (b && b.selectPrograms && b.clearSelection) {
-      b.clearSelection(() => {
-        b.selectProgram(files[fi].id, true, _applyState);
-      });
+    if (event.shiftKey && lastSelectedFi !== null) {
+      const start = Math.min(lastSelectedFi, fi);
+      const end = Math.max(lastSelectedFi, fi);
+      const targetState = true;
+      const b = _bridge();
+      for (let i = start; i <= end; i++) {
+        if (b && b.selectProgram) {
+          b.selectProgram(files[i].id, targetState, _applyState);
+        } else {
+          files[i].sel = targetState;
+        }
+      }
+      if (!b || !b.selectProgram) {
+        renderFiles();
+        updateStats();
+        updateRenPreview();
+      }
     } else {
-      renderFiles();
-      updateStats();
-      updateRenPreview();
+      toggleSel(fi);
     }
-    lastSelectedFi = fi;
-    shiftAnchorFi = fi;
   }
 }
 
@@ -3681,23 +2993,6 @@ function addEdit(){
     const payload=_editPayload();if(!payload)return;
     payload.targets=sel.map(f=>f.id);
     const _n=sel.length;
-    if(editingChip&&b.updateProgramEdit){
-      const _edit=editingChip;
-      const _chip=files[_edit.fi]&&files[_edit.fi].chips[_edit.ci];
-      const _programId=files[_edit.fi]&&files[_edit.fi].id;
-      const _editId=_chip&&_chip.editId;
-      if(_editId&&_programId){
-        editingChip=null;updateEditActionUI();
-        b.updateProgramEdit(_programId,_editId,JSON.stringify(payload),s=>{
-          const r=JSON.parse(s);
-          if(r&&r.ok===false)return toast(r.error||'Não foi possível salvar a correção');
-          const _finish=st=>{const o=(typeof st==='string')?JSON.parse(st):st;window.FlowNC.render(o);snackbar(`Alteração corrigida em ${_n} programa(s)`);};
-          if(b.clearSelection){b.clearSelection(_finish);}else{_finish(r);}
-        });
-        return;
-      }
-    }
-    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     b.createEdit(JSON.stringify(payload),s=>{
       const r=JSON.parse(s);
       if(r&&r.ok===false)return toast(r.error||'Não foi possível criar a edição');
@@ -3712,22 +3007,18 @@ function addEdit(){
   if(activeTab==='sub'){
     const from=val('sub-from'),to=val('sub-to');
     if(!from||!to)return toast('Preencha "De" e "Para"');
-    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach(f=>{const conflict=!GC[f.id]?.includes(from);f.chips.push({type:'sub',from,to,conflict,conflictMsg:`"${from}" não encontrado em ${f.id}`});});
   }else if(activeTab==='ins'){
     const block=val('ins-block'),pos=document.getElementById('ins-pos').value;
     if(!block)return toast('Preencha o bloco');
-    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach(f=>f.chips.push({type:'ins',block,pos,conflict:false}));
   }else if(activeTab==='ren'){
     const prefix=val('ren-prefix'),num=parseInt(document.getElementById('ren-num').value)||1;
     if(!prefix)return toast('Preencha o prefixo');
-    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach((f,i)=>f.chips.push({type:'ren',prefix,newName:`${prefix}${String(num+i).padStart(3,'0')}`,conflict:false}));
   }else if(activeTab==='rem'){
     const code=val('rem-code');
     if(!code)return toast('Preencha o código');
-    if(editingChip){removeChip(editingChip.fi,editingChip.ci);editingChip=null;updateEditActionUI();}
     sel.forEach(f=>{const gc=GC[f.id]||'';const found=gc.split('\n').some(l=>l.trim().startsWith(code.split(' ')[0]));f.chips.push({type:'rem',code,conflict:!found,conflictMsg:`"${code}" não encontrado em ${f.id}`});});
   }
   const _sels=sel.slice();
@@ -3763,32 +3054,8 @@ function editChip(e,fi,ci){
   else if(c.type==='ins'){set('ins-block',c.block||'');if(c.pos)set('ins-pos',c.pos);}
   else if(c.type==='ren'){set('ren-prefix',c.prefix||'');}
   else if(c.type==='rem'){set('rem-code',c.code||'');}
-  editingChip={fi,ci};
-  updateEditActionUI();
-  renderFiles();
+  removeChip(fi,ci);
   toast('Corrigindo alteração — ajuste os dados acima e confirme');
-}
-function cancelChipEdit(){
-  if(!editingChip)return;
-  editingChip=null;
-  updateEditActionUI();
-  renderFiles();
-  toast('Edição cancelada — a alteração original foi mantida');
-}
-function updateEditActionUI(){
-  const btn=document.getElementById('btn-add');
-  const cancelBtn=document.getElementById('btn-cancel-edit');
-  const hint=document.getElementById('action-hint');
-  if(!btn||!cancelBtn||!hint)return;
-  if(editingChip){
-    btn.innerHTML='<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>Salvar alterações';
-    cancelBtn.style.display='';
-    hint.textContent='Ajuste os dados acima e confirme, ou cancele para manter a alteração original.';
-  }else{
-    btn.innerHTML='<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>Adicionar edição aos arquivos';
-    cancelBtn.style.display='none';
-    hint.textContent='Marque programas na lista para aplicar a edição montada acima.';
-  }
 }
 // ===== BLOCKER =====
 function checkBlocker(){
@@ -3844,7 +3111,7 @@ function renderEditList(){
 function openEditor(fi){
   toggleEditor2D(fi);
 }
-function closePanel(){restoreSidebarAfterImporter();document.getElementById('side-panel').classList.remove('open');setActiveTab(null);}
+function closePanel(){document.getElementById('side-panel').classList.remove('open');setActiveTab(null);}
 
 function renderGCode(id){
   const lines=(GC[id]||'').split('\n');
@@ -4021,7 +3288,6 @@ const FAMNAME={g:'Código G',m:'Código M',cf:'Ciclos fixos',cab:'Cabeçalho',sr
 
 let activeEditorFileIdx = null;
 let lastSelectedFi = null;
-let shiftAnchorFi = null;
 let curFam = 'g';
 let undoStack2D = {};
 let activeTokenSel = null;
@@ -4688,7 +3954,7 @@ function closeEditor2D() {
   document.querySelector('.topbar__crumb').textContent='Edição';
   
   const elLabel = document.getElementById('exp-label');
-  if (elLabel) elLabel.textContent = 'Edições planejadas';
+  if (elLabel) elLabel.textContent = 'Programa e edições planejadas';
   
   renderFiles();
   guide2D('Abriu Edições em Lote.');
@@ -5003,77 +4269,6 @@ function clearEdits() {
 
 // Acessibilidade: Enter/Espaço aciona os controles customizados (chips, caixas, ✕)
 document.addEventListener('keydown',e=>{
-  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-    const inInput = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.closest('#editwrap') || e.target.closest('.cm-content') || e.target.closest('.cm-editor');
-    const hasModal = document.querySelector('.modal-overlay.on');
-    if (inInput || hasModal) return;
-    if (files.length === 0) return;
-
-    e.preventDefault();
-    let nextFi = lastSelectedFi;
-    if (nextFi === null) {
-      nextFi = (e.key === 'ArrowDown') ? 0 : files.length - 1;
-      shiftAnchorFi = nextFi;
-    } else {
-      if (e.key === 'ArrowUp') {
-        nextFi = Math.max(0, nextFi - 1);
-      } else {
-        nextFi = Math.min(files.length - 1, nextFi + 1);
-      }
-    }
-
-    const b = _bridge();
-    if (e.shiftKey) {
-      if (shiftAnchorFi === null) {
-        shiftAnchorFi = lastSelectedFi !== null ? lastSelectedFi : nextFi;
-      }
-      const start = Math.min(shiftAnchorFi, nextFi);
-      const end = Math.max(shiftAnchorFi, nextFi);
-      
-      const selectedIds = [];
-      files.forEach((f, idx) => {
-        const shouldSelect = (idx >= start && idx <= end);
-        f.sel = shouldSelect;
-        if (shouldSelect) selectedIds.push(f.id);
-      });
-
-      if (b && b.selectPrograms && b.clearSelection) {
-        b.clearSelection(() => {
-          b.selectPrograms(JSON.stringify(selectedIds), true, _applyState);
-        });
-      } else {
-        renderFiles();
-        updateStats();
-        updateRenPreview();
-      }
-    } else {
-      shiftAnchorFi = nextFi;
-      files.forEach((f, idx) => {
-        f.sel = (idx === nextFi);
-      });
-
-      if (b && b.selectPrograms && b.clearSelection) {
-        b.clearSelection(() => {
-          b.selectProgram(files[nextFi].id, true, _applyState);
-        });
-      } else {
-        renderFiles();
-        updateStats();
-        updateRenPreview();
-      }
-    }
-    
-    lastSelectedFi = nextFi;
-
-    setTimeout(() => {
-      const container = document.getElementById('file-rows');
-      if (container && container.children[nextFi]) {
-        const exprow = container.children[nextFi].querySelector('.exprow');
-        if (exprow) exprow.scrollIntoView({ block: 'nearest' });
-      }
-    }, 0);
-    return;
-  }
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.chip-more,.chk,.rx')){
     e.preventDefault();e.target.click();return;
   }
@@ -5082,7 +4277,6 @@ document.addEventListener('keydown',e=>{
   }
   const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
   if(e.key==='Escape'){
-    if(document.getElementById('explorer-quick-menu')?.classList.contains('on')){closeQuickAccessMenu();return;}
     if(document.querySelector('.cc.open')){closeCombos();return;}
     if((typeof pendingCode!=='undefined'&&pendingCode)||(typeof pendingAction!=='undefined'&&pendingAction)||(typeof activeTokenSel!=='undefined'&&activeTokenSel)){pendingCode=null;pendingAction=null;activeTokenSel=null;renderEditor2D();if(typeof renderPanel==='function')renderPanel();guide2D('Cancelado.');return;}
     if(typeof panelOpen !== 'undefined' && panelOpen){closePanel();return;}
@@ -5378,239 +4572,9 @@ function setupEditorDelegatedListeners() {
   }
 }
 
-function setupExplorerSelection() {
-  const explorerWrap = document.getElementById('explorer-wrap');
-  if (!explorerWrap) return;
-
-  let isMouseDown = false;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let marqueeBox = null;
-  let originalSelections = [];
-  let autoScrollInterval = null;
-  let lastMouseEvent = null;
-
-  function getLocalCoords(e) {
-    const rect = explorerWrap.getBoundingClientRect();
-    return {
-      x: e.clientX - rect.left + explorerWrap.scrollLeft,
-      y: e.clientY - rect.top + explorerWrap.scrollTop
-    };
-  }
-
-  function startAutoScroll(direction) {
-    if (autoScrollInterval) return;
-    autoScrollInterval = setInterval(() => {
-      if (direction === 'up') {
-        explorerWrap.scrollTop -= 15;
-      } else if (direction === 'down') {
-        explorerWrap.scrollTop += 15;
-      }
-      if (lastMouseEvent) {
-        updateMarquee(lastMouseEvent);
-      }
-    }, 30);
-  }
-
-  function stopAutoScroll() {
-    if (autoScrollInterval) {
-      clearInterval(autoScrollInterval);
-      autoScrollInterval = null;
-    }
-  }
-
-  function updateMarquee(e) {
-    if (!marqueeBox) return;
-    const coords = getLocalCoords(e);
-    const startX = dragStartX;
-    const startY = dragStartY;
-    const currentX = coords.x;
-    const currentY = coords.y;
-
-    const left = Math.min(startX, currentX);
-    const top = Math.min(startY, currentY);
-    const width = Math.abs(startX - currentX);
-    const height = Math.abs(startY - currentY);
-
-    marqueeBox.style.left = left + 'px';
-    marqueeBox.style.top = top + 'px';
-    marqueeBox.style.width = width + 'px';
-    marqueeBox.style.height = height + 'px';
-
-    const marqueeRect = marqueeBox.getBoundingClientRect();
-    const rowsContainer = document.getElementById('file-rows');
-    if (!rowsContainer) return;
-
-    const children = Array.from(rowsContainer.children);
-    children.forEach((rowEl, idx) => {
-      const exprow = rowEl.querySelector('.exprow');
-      if (!exprow) return;
-
-      const rowRect = exprow.getBoundingClientRect();
-      const isIntersect = !(
-        marqueeRect.right < rowRect.left ||
-        marqueeRect.left > rowRect.right ||
-        marqueeRect.bottom < rowRect.top ||
-        marqueeRect.top > rowRect.bottom
-      );
-
-      let targetSel = isIntersect;
-      if (e.ctrlKey || e.metaKey) {
-        targetSel = originalSelections[idx] || isIntersect;
-      }
-
-      if (files[idx]) {
-        files[idx].sel = targetSel;
-        exprow.classList.toggle('sel', targetSel);
-        const chk = exprow.querySelector('.chk');
-        if (chk) {
-          chk.classList.toggle('on', targetSel);
-          chk.innerHTML = targetSel ? '<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>' : '';
-        }
-      }
-    });
-
-    updateStats();
-    updateRenPreview();
-  }
-
-  explorerWrap.addEventListener('mousedown', e => {
-    if (e.button !== 0) return;
-    if (
-      e.target.closest('.chk') ||
-      e.target.closest('.act') ||
-      e.target.closest('.chip') ||
-      e.target.closest('.chip-more') ||
-      e.target.closest('.exprow-expand') ||
-      e.target.closest('.btn') ||
-      e.target.closest('.exphead')
-    ) {
-      return;
-    }
-
-    const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
-    if (isEditing2D) return;
-
-    isMouseDown = true;
-    isDragging = false;
-    lastMouseEvent = e;
-
-    const coords = getLocalCoords(e);
-    dragStartX = coords.x;
-    dragStartY = coords.y;
-
-    originalSelections = files.map(f => !!f.sel);
-  });
-
-  window.addEventListener('mousemove', e => {
-    if (!isMouseDown) return;
-    lastMouseEvent = e;
-
-    if (!isDragging) {
-      const coords = getLocalCoords(e);
-      const dist = Math.sqrt(
-        Math.pow(coords.x - dragStartX, 2) + Math.pow(coords.y - dragStartY, 2)
-      );
-      if (dist > 5) {
-        isDragging = true;
-        document.body.style.userSelect = 'none';
-
-        marqueeBox = document.createElement('div');
-        marqueeBox.className = 'marquee-box';
-        explorerWrap.appendChild(marqueeBox);
-      }
-    }
-
-    if (isDragging) {
-      updateMarquee(e);
-
-      const rect = explorerWrap.getBoundingClientRect();
-      if (e.clientY < rect.top + 30) {
-        startAutoScroll('up');
-      } else if (e.clientY > rect.bottom - 30) {
-        startAutoScroll('down');
-      } else {
-        stopAutoScroll();
-      }
-    }
-  });
-
-  window.addEventListener('mouseup', e => {
-    if (!isMouseDown) return;
-    stopAutoScroll();
-
-    if (isDragging) {
-      if (marqueeBox) {
-        marqueeBox.remove();
-        marqueeBox = null;
-      }
-      document.body.style.userSelect = '';
-
-      const b = _bridge();
-      if (b && b.selectPrograms && b.clearSelection) {
-        const selectedIds = files.filter(f => f.sel).map(f => f.id);
-        b.clearSelection(() => {
-          if (selectedIds.length > 0) {
-            b.selectPrograms(JSON.stringify(selectedIds), true, _applyState);
-          } else {
-            if (typeof _applyState === 'function' && typeof state !== 'undefined') _applyState(JSON.stringify(state));
-          }
-        });
-      }
-    } else {
-      const rowEntry = e.target.closest('.file-entry');
-      if (rowEntry) {
-        const rowsContainer = document.getElementById('file-rows');
-        const fi = Array.from(rowsContainer.children).indexOf(rowEntry);
-        if (fi !== -1) {
-          rowEdit(fi, e);
-        }
-      } else {
-        const b = _bridge();
-        files.forEach(f => {
-          f.sel = false;
-        });
-        if (b && b.clearSelection) {
-          b.clearSelection(_applyState);
-        } else {
-          renderFiles();
-          updateStats();
-          updateRenPreview();
-        }
-        lastSelectedFi = null;
-        shiftAnchorFi = null;
-      }
-    }
-
-    isMouseDown = false;
-    isDragging = false;
-    lastMouseEvent = null;
-  });
-
-  explorerWrap.addEventListener('dblclick', e => {
-    const rowEntry = e.target.closest('.file-entry');
-    if (rowEntry) {
-      const rowsContainer = document.getElementById('file-rows');
-      const fi = Array.from(rowsContainer.children).indexOf(rowEntry);
-      if (fi !== -1) {
-        openEditor(fi);
-      }
-    }
-  });
-}
-
 setupCombos();
 setupModelsEvents();
 setupEditorDelegatedListeners();
-setupExplorerSelection();
-document.addEventListener('click',e=>{
-  const menu=document.getElementById('explorer-quick-menu');
-  const btn=document.getElementById('explorer-quick-btn');
-  if(!menu||!btn||!menu.classList.contains('on'))return;
-  if(menu.contains(e.target)||btn.contains(e.target))return;
-  closeQuickAccessMenu();
-});
 let overflowTimeout;
 const observer = new ResizeObserver(entries => {
   cancelAnimationFrame(overflowTimeout);
