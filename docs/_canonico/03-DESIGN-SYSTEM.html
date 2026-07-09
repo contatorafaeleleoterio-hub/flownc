@@ -1095,8 +1095,14 @@
     flex: 1; min-width: 0; display: flex; flex-direction: column;
   }
   .ed-top {
-    height: 46px; flex: none; display: flex; align-items: center; gap: var(--sp-12);
-    padding: 0 var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
+    flex: none; display: flex; flex-direction: column; gap: var(--sp-8);
+    padding: var(--sp-8) var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .ed-top-row {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
+  }
+  .ed-row-right {
+    display: flex; align-items: center; gap: 6px; margin-left: auto;
   }
   .ed-file { font: 700 13px/1 var(--mono); }
   .ed-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }

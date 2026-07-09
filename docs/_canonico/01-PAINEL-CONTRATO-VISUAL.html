@@ -958,8 +958,14 @@ button{font-family:inherit;}
   flex: 1; min-width: 0; display: flex; flex-direction: column;
 }
 .ed-top {
-  height: 46px; flex: none; display: flex; align-items: center; gap: var(--sp-12);
-  padding: 0 var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
+  flex: none; display: flex; flex-direction: column; gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-16); background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.ed-top-row {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
+}
+.ed-row-right {
+  display: flex; align-items: center; gap: 6px; margin-left: auto;
 }
 .ed-active-info {
   display: flex;
@@ -1020,7 +1026,7 @@ button{font-family:inherit;}
   color: var(--tx-1);
 }
 .ed-goto-line { display: flex; align-items: center; }
-.ed-goto-line input { width: 95px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 8px; font: 600 11px var(--sans); outline: none; transition: border-color var(--t), box-shadow var(--t); }
+.ed-goto-line input { width: 80px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--tx-1); padding: 0 8px; font: 600 11px var(--sans); outline: none; transition: border-color var(--t), box-shadow var(--t); }
 .ed-goto-line input:focus { border-color: var(--brand-blue); box-shadow: var(--ring); }
 .ed-goto-line input::-webkit-outer-spin-button, .ed-goto-line input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .ed-goto-line input[type=number] { -moz-appearance: textfield; }
@@ -1602,32 +1608,36 @@ button{font-family:inherit;}
           <section class="editwrap" id="editwrap" aria-label="Editor 2D">
             <div class="editor-col">
               <div class="ed-top">
-                <button class="btn ghost" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
-                <div class="ed-actions-main">
-                  <button class="ed-save" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)">Salvar</button>
-                  <button class="btn ghost" id="revertBtn" onclick="askRevertEditor(event)" title="Reverter ao original" style="height:34px;padding:0 12px;font-weight:600" disabled>Reverter</button>
-                  <button class="tb-ic" id="undoBtn" onclick="undoEditor()" title="Desfazer (Ctrl+Z)" style="width:34px;height:34px">
-                    <svg viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
-                  </button>
-                  <button class="tb-ic" id="redoBtn" onclick="redoEditor()" title="Refazer" style="width:34px;height:34px">
-                    <svg viewBox="0 0 24 24"><path d="M21 7v6h-6M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"/></svg>
-                  </button>
-                </div>
-                <span class="ed-sep"></span>
-                <div class="ed-active-info">
-                  <div class="select ed-dialect-badge" id="dialect" onclick="toggleDialect(event)" title="Comando/Dialeto do G-code">
-                    <span class="lbl">Comando:</span> <span class="val">Fanuc</span> <span class="chev">▾</span>
-                  </div>
-                  <div class="ed-file-badge" id="edFileWrap" title="Arquivo sendo editado no momento">
-                    <span class="lbl">Arquivo:</span> <span class="val mono" id="edFile">—</span>
+                <div class="ed-top-row">
+                  <button class="btn ghost" id="backBtn" onclick="closeEditor2D()" title="Voltar ao Lote">← Voltar</button>
+                  <div class="ed-actions-main" style="margin-left: auto">
+                    <button class="ed-save" id="saveBtn" onclick="saveEditor()" title="Salvar (Ctrl+S)">Salvar</button>
+                    <button class="btn ghost" id="revertBtn" onclick="askRevertEditor(event)" title="Reverter ao original" style="height:34px;padding:0 12px;font-weight:600" disabled>Reverter</button>
+                    <button class="tb-ic" id="undoBtn" onclick="undoEditor()" title="Desfazer (Ctrl+Z)" style="width:34px;height:34px">
+                      <svg viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+                    </button>
+                    <button class="tb-ic" id="redoBtn" onclick="redoEditor()" title="Refazer" style="width:34px;height:34px">
+                      <svg viewBox="0 0 24 24"><path d="M21 7v6h-6M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"/></svg>
+                    </button>
                   </div>
                 </div>
-                <span class="ed-sep"></span>
-                <div class="ed-goto-line">
-                  <input type="number" id="gotoLineInput" placeholder="Ir para linha..." onkeydown="onGotoLineKeydown(event)" min="1" title="Digite o número da linha e aperte Enter (Atalho: Ctrl+G)">
-                </div>
-                <div class="ed-actions" style="margin-left:auto">
-                  <button class="btn ghost" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta">📁 Pasta</button>
+                <div class="ed-top-row">
+                  <div class="ed-active-info">
+                    <div class="select ed-dialect-badge" id="dialect" onclick="toggleDialect(event)" title="Comando/Dialeto do G-code">
+                      <span class="val">Fanuc</span> <span class="chev">▾</span>
+                    </div>
+                    <div class="ed-file-badge" id="edFileWrap" title="Arquivo sendo editado no momento">
+                      <span class="val mono" id="edFile">—</span>
+                    </div>
+                  </div>
+                  <div class="ed-row-right">
+                    <div class="ed-goto-line">
+                      <input type="number" id="gotoLineInput" placeholder="Linha..." onkeydown="onGotoLineKeydown(event)" min="1" title="Digite o número da linha e aperte Enter (Atalho: Ctrl+G)">
+                    </div>
+                    <button class="tb-ic" id="folderBtn" onclick="openFolderExplorer()" title="Abrir pasta no Explorer">
+                      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    </button>
+                  </div>
                 </div>
               </div>
               <div class="ed-body" id="edBody"><div class="editor-shell" id="editor-shell"></div></div>
