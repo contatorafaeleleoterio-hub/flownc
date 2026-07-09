@@ -44,6 +44,14 @@ def test_pick_folder_popula_gaveta_nao_area(app, tmp_path, monkeypatch) -> None:
     bridge = FlowNCBridge()
     bridge.pickFolder()
 
+    # Aguarda o processamento assincrono em background
+    import time
+    for _ in range(50):
+        if not bridge._state.get("loadingFolder"):
+            break
+        app.processEvents()
+        time.sleep(0.05)
+
     assert bridge._state["programs"] == []  # area de trabalho intocada
     assert bridge._state["importFolder"] is not None
     imp_ids = [p["id"] for p in bridge._state["importFolder"]["programs"]]

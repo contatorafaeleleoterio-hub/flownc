@@ -111,6 +111,7 @@ def initial_web_state() -> dict[str, Any]:
         "library": lib_data,
         "savedModels": saved_models,
         "folderSync": None,
+        "loadingFolder": False,
     }
 
 
@@ -158,6 +159,7 @@ class FlowNCBridge(QObject):
 
     stateChanged = Signal(str)
     folderChanged = Signal(str, object)
+    _folderLoaded = Signal(str, list, list)
 
     def __init__(
         self,
@@ -184,6 +186,7 @@ class FlowNCBridge(QObject):
         # Monitor combinado watcher + polling para a pasta do importador.
         self._folder_monitor = FolderMonitor(self)
         self._folder_monitor.changed.connect(self._on_folder_changed)
+        self._folderLoaded.connect(self._on_folder_loaded_main_thread)
         self._folder_monitor_snapshot: tuple[str, tuple[Path, ...]] | None = None
         # Report de bugs: retry periodico (10min) + gatilho no boot (contrato §16 bloco I).
         self._bug_retry_timer = QTimer(self)
@@ -235,7 +238,7 @@ class FlowNCBridge(QObject):
     # ----- carregamento de arquivos -----
     @Slot(result=str)
     def pickFolder(self) -> str:
-        """Abre o seletor de pasta nativo e lista os CNC dela na gaveta.
+        """Abre o seletor de pasta nativo e inicia o carregamento em background.
 
         Os arquivos NAO entram direto na area de trabalho: ficam em `importFolder`
         para o usuario escolher quais importar (ver `importPrograms`).
@@ -243,7 +246,51 @@ class FlowNCBridge(QObject):
         folder = QFileDialog.getExistingDirectory(None, "Escolher pasta de programas")
         if not folder:
             return self.getState()
-        return self._load_import_folder(Path(folder))
+        
+        self._state["loadingFolder"] = True
+        self._state["folder"] = folder + "\\"
+        self._state["importFolder"] = {
+            "path": folder + "\\",
+            "programs": [],
+        }
+        self.stateChanged.emit(self.getState())
+        
+        threading.Thread(
+            target=self._async_load_folder,
+            args=(Path(folder),),
+            daemon=True
+        ).start()
+        
+        return self.getState()
+
+    def _async_load_folder(self, base: Path) -> None:
+        """Processa a leitura da pasta importada em background."""
+        try:
+            paths = sorted(p for p in base.iterdir() if _is_cnc_file(p))
+            programs = [_program_from_path(p) for p in paths]
+            # Emite o sinal para finalizar na thread principal
+            self._folderLoaded.emit(str(base), programs, [str(p) for p in paths])
+        except Exception as e:
+            print(f"Erro ao ler pasta {base}: {e}")
+            self._folderLoaded.emit(str(base), [], [])
+
+    @Slot(str, list, list)
+    def _on_folder_loaded_main_thread(self, base_str: str, programs: list, paths_str: list) -> None:
+        """Finaliza o carregamento da pasta com segurança na thread principal (GUI)."""
+        base = Path(base_str)
+        paths = [Path(p) for p in paths_str]
+        
+        self._import_paths = {p.name: p for p in paths}
+        self._state["importFolder"] = {
+            "path": base_str,
+            "programs": programs,
+        }
+        self._state["folderSync"] = self._folder_sync_payload(base, tuple(paths), pulse=False)
+        self._remember_quick_access(base)
+        self._folder_monitor.set_folder(base)
+        
+        self._state["loadingFolder"] = False
+        self.stateChanged.emit(self.getState())
 
     @Slot(result=str)
     def addPrograms(self) -> str:

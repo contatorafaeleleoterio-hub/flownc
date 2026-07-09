@@ -719,6 +719,7 @@ button{font-family:inherit;}
   box-shadow:var(--shadow-2);padding:var(--sp-24);min-width:380px;max-width:560px;width:100%;
   animation:modalIn var(--t) ease-out;}
 @keyframes modalIn{from{transform:translateY(8px) scale(.98);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
+@keyframes loading-pulse{0%{left:-50%}100%{left:100%}}
 .modal-icon{width:44px;height:44px;border-radius:var(--radius-md);display:flex;align-items:center;
   justify-content:center;margin-bottom:var(--sp-12);background:var(--accent-bg);color:var(--accent);}
 .modal-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
@@ -1964,10 +1965,22 @@ button{font-family:inherit;}
   <div class="modal-box">
     <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
     <div class="modal-title">Excluir snippet</div>
-    <div class="modal-sub">Tem certeza que deseja excluir o snippet <b id="delete-snippet-title"></b> da biblioteca da máquina ativa?</div>
+    <div class="modal-sub">Tem certeza que deseja excluir o snippet <b id="delete-snippet-title"></b> da biblioteca da máquina activa?</div>
     <div class="modal-actions">
       <button class="btn ghost" onclick="closeDeleteSnippet()">Cancelar</button>
       <button class="btn cta md" id="btn-confirm-delete-snippet" onclick="confirmDeleteSnippet()">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal/Overlay de carregamento de pasta -->
+<div class="modal-overlay" id="loading-overlay" style="z-index:9999; background:rgba(15,23,42,0.85); backdrop-filter:blur(4px);">
+  <div class="modal-box" style="text-align:center; max-width:420px; display:flex; flex-direction:column; align-items:center; gap:var(--sp-16); padding:var(--sp-32) var(--sp-48);">
+    <img src="../logo/logo_flownc.png" alt="FlowNC" style="height:48px; margin-bottom:8px" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'FlowNC',style:'font:800 24px/1 var(--sans);font-style:italic;color:var(--brand-blue)'}))">
+    <div style="font:700 16px var(--sans); color:var(--tx-1)">Carregando programas...</div>
+    <div style="font:500 13px var(--sans); color:var(--tx-3); line-height:1.4">Lendo a pasta selecionada. Aguarde alguns segundos — não é preciso clicar de novo.</div>
+    <div style="width:100%; height:4px; background:var(--border-light); border-radius:var(--radius-pill); overflow:hidden; position:relative; margin-top:8px">
+      <div style="position:absolute; height:100%; width:50%; background:var(--brand-blue); border-radius:var(--radius-pill); animation:loading-pulse 1.5s infinite ease-in-out"></div>
     </div>
   </div>
 </div>
@@ -2072,9 +2085,29 @@ function normalizeProgram(p,state){
   };
 }
 
+let wasLoadingFolder = false;
 window.FlowNC.render = function render(state){
   if(!state||state.version!==1)return;
   window.FlowNC.lastState = state;
+  
+  // Controle do overlay de carregamento de pasta
+  const loadingOverlay = document.getElementById('loading-overlay');
+  if(loadingOverlay){
+    const isLoading = !!state.loadingFolder;
+    loadingOverlay.classList.toggle('on', isLoading);
+    if(wasLoadingFolder && !isLoading){
+      const imp = state.importFolder;
+      if(imp && imp.path){
+        if(!imp.programs || imp.programs.length === 0){
+          toast('Nenhum programa CNC nessa pasta');
+        } else {
+          _openImportDrawer(imp.path);
+        }
+      }
+    }
+    wasLoadingFolder = isLoading;
+  }
+
   if(state.importFolder){rememberedFolder = state.importFolder;}
   else{rememberedFolder = state.folder ? {path: state.folder, programs: FOLDER.programs} : null;}
   const folderEl = document.getElementById('top-folder');
@@ -2566,13 +2599,11 @@ function _openImportDrawer(path){
 }
 function pickFolderIntoDrawer(){
   const b=window.FlowNC&&window.FlowNC.bridge;
-  if(b&&b.pickFolder){b.pickFolder(s=>{
-    let st;try{st=JSON.parse(s);}catch(_e){return;}
-    window.FlowNC.render(st);
-    const imp=st.importFolder;
-    if(!imp||!imp.programs||imp.programs.length===0){toast('Nenhum programa CNC nessa pasta');return;}
-    _openImportDrawer(imp.path);
-  });return;}
+  if(b&&b.pickFolder){
+    b.pickFolder(s=>{
+      let st;try{st=JSON.parse(s);}catch(_e){return;}
+      window.FlowNC.render(st);
+    });return;}
   // Sem bridge (preview no navegador): usa a pasta de exemplo.
   rememberedFolder=FOLDER;
   document.getElementById('top-folder').classList.remove('empty');
