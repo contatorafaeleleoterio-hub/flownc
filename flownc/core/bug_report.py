@@ -93,7 +93,10 @@ def _send(item: BugReportItem) -> bool:
     }).encode("utf-8")
     req = urllib.request.Request(
         ENDPOINT, data=payload, method="POST",
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": f"FlowNC-Desktop/{item.versao or '4.0'}",
+        },
     )
     try:
         with urllib.request.urlopen(req, timeout=_TIMEOUT_SECONDS) as resp:

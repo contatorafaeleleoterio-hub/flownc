@@ -7,14 +7,17 @@ estado e coleta interacoes (Gate 3 do plano HTML-como-UI-real).
 from __future__ import annotations
 
 import json
+import shutil
+import threading
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QObject, Signal, Slot
+from PySide6.QtCore import QObject, QTimer, Signal, Slot
 from PySide6.QtWidgets import QFileDialog
 
+from core.folder_monitor import FolderMonitor
 from core.file_handler import read_file
 from core.inplace_save import salvar_no_lugar
 from core.matcher import find_spans
@@ -27,6 +30,26 @@ from ui.lote_scan import aplicar_edicoes_no_programa, no_escopo, scan_lote, trac
 _CNC_SUFFIXES = {
     ".nc", ".txt", ".iso", ".ptp", ".min", ".mpf", ".cnc", ".prg", ".eia",
     ".tap", ".gcode", ".ngc", ".spf", ".h", ".pgm", ".din", ".dnc",
+}
+
+_EXTENSION_TO_TYPE = {
+    ".nc": "CNC",
+    ".cnc": "CNC",
+    ".gcode": "GCODE",
+    ".iso": "ISO",
+    ".prg": "PRG",
+    ".txt": "TXT",
+    ".min": "MIN",
+    ".mpf": "MPF",
+    ".eia": "EIA",
+    ".tap": "TAP",
+    ".ngc": "NGC",
+    ".spf": "SPF",
+    ".h": "H",
+    ".pgm": "PGM",
+    ".din": "DIN",
+    ".dnc": "DNC",
+    ".ptp": "PTP",
 }
 
 
@@ -87,6 +110,7 @@ def initial_web_state() -> dict[str, Any]:
         "activeMachineCommand": active_command,
         "library": lib_data,
         "savedModels": saved_models,
+        "folderSync": None,
     }
 
 
@@ -99,7 +123,7 @@ def _fmt_size(num_bytes: int) -> str:
     """Formata tamanho em KB com virgula decimal (igual ao contrato demo)."""
     kb = num_bytes / 1024
     if kb < 0.1 and num_bytes > 0:
-        return "0,1 KB"
+      return "0,1 KB"
     return f"{kb:.1f} KB".replace(".", ",")
 
 
@@ -112,12 +136,15 @@ def _program_from_path(path: Path) -> dict[str, Any]:
     except OSError:
         mod = "—"
         size = "—"
+    suffix = path.suffix.lower()
+    file_type = _EXTENSION_TO_TYPE.get(suffix, "NC" if suffix == "" else suffix[1:].upper())
     return {
         "id": path.name,
         "name": path.name,
         "path": str(path.parent) + "\\",
         "mod": mod,
         "size": size,
+        "type": file_type,
         "chips": [],
     }
 
@@ -130,6 +157,7 @@ class FlowNCBridge(QObject):
     """
 
     stateChanged = Signal(str)
+    folderChanged = Signal(str, object)
 
     def __init__(
         self,
@@ -151,6 +179,17 @@ class FlowNCBridge(QObject):
         # mtime_ns por id, capturado na ultima Conferencia (_scan_lote). publish()
         # usa para detectar arquivo alterado no disco entre Conferir e Publicar.
         self._scan_snapshot: dict[str, int] = {}
+        # Escopo global temporario do Acesso rapido ate o bloco por maquina ficar pronto.
+        self._quick_access_folders: list[str] = []
+        # Monitor combinado watcher + polling para a pasta do importador.
+        self._folder_monitor = FolderMonitor(self)
+        self._folder_monitor.changed.connect(self._on_folder_changed)
+        self._folder_monitor_snapshot: tuple[str, tuple[Path, ...]] | None = None
+        # Report de bugs: retry periodico (10min) + gatilho no boot (contrato §16 bloco I).
+        self._bug_retry_timer = QTimer(self)
+        self._bug_retry_timer.timeout.connect(self._flush_bug_queue_async)
+        self._bug_retry_timer.start(10 * 60 * 1000)
+        self._flush_bug_queue_async()
 
     # ----- estado -----
     @Slot(result=str)
@@ -204,15 +243,7 @@ class FlowNCBridge(QObject):
         folder = QFileDialog.getExistingDirectory(None, "Escolher pasta de programas")
         if not folder:
             return self.getState()
-        base = Path(folder)
-        paths = sorted(p for p in base.iterdir() if _is_cnc_file(p))
-        self._import_paths = {p.name: p for p in paths}
-        self._state["folder"] = str(base) + "\\"
-        self._state["importFolder"] = {
-            "path": str(base) + "\\",
-            "programs": [_program_from_path(p) for p in paths],
-        }
-        return self.getState()
+        return self._load_import_folder(Path(folder))
 
     @Slot(result=str)
     def addPrograms(self) -> str:
@@ -235,6 +266,8 @@ class FlowNCBridge(QObject):
             existing.add(path.name)
         if not self._state["folder"] and self._state["programs"]:
             self._state["folder"] = str(Path(files[0]).parent) + "\\"
+        if files:
+            self._remember_quick_access(Path(files[0]).parent)
         self._recompute_summary()
         return self.getState()
 
@@ -257,6 +290,94 @@ class FlowNCBridge(QObject):
             self._paths[pid] = path
             self._state["programs"].append(_program_from_path(path))
             existing.add(pid)
+            self._remember_quick_access(path.parent)
+        self._rebuild_derived()
+        return self.getState()
+
+    @Slot(result=str)
+    def getQuickAccessFolders(self) -> str:
+        """Lista as pastas conhecidas do app para o menu global temporario."""
+        if self._state.get("folder"):
+            self._remember_quick_access(self._state["folder"])
+        if self._state.get("importFolder", {}).get("path"):
+            self._remember_quick_access(self._state["importFolder"]["path"])
+
+        folders = [
+            {
+                "path": folder,
+                "label": Path(folder.rstrip("\\/")).name or folder.rstrip("\\/"),
+            }
+            for folder in self._quick_access_folders[:5]
+        ]
+        return self._ok({"folders": folders, "scope": "global-temp"})
+
+    @Slot(str, result=str)
+    def openQuickAccessFolder(self, folder_path: str) -> str:
+        """Reabre uma pasta conhecida sem passar pelo seletor nativo."""
+        folder = Path(str(folder_path or "").strip())
+        if not folder:
+            return self._err("Pasta de acesso rápido inválida")
+        if not folder.exists() or not folder.is_dir():
+            return self._err("A pasta selecionada não existe mais")
+        return self._load_import_folder(folder)
+
+    @Slot(str, result=str)
+    def duplicatePrograms(self, ids_json: str) -> str:
+        """Duplica arquivos físicos na mesma pasta com o sufixo `_copia`."""
+        try:
+            ids = json.loads(ids_json)
+        except (TypeError, ValueError):
+            return self._err("Lista de programas inválida")
+
+        novos: list[dict[str, Any]] = []
+        for pid in ids:
+            src = self._paths.get(pid)
+            if src is None or not src.exists():
+                return self._err(f"Programa não encontrado para duplicar: {pid}")
+            dst = self._make_duplicate_path(src)
+            shutil.copy2(src, dst)
+            self._paths[dst.name] = dst
+            novos.append(_program_from_path(dst))
+            self._remember_quick_access(dst.parent)
+
+        if novos:
+            self._state["programs"].extend(novos)
+        self._rebuild_derived()
+        return self.getState()
+
+    @Slot(str, result=str)
+    def deleteProgramsFromDisk(self, ids_json: str) -> str:
+        """Apaga do disco e remove da lista, bloqueando itens com edição pendente."""
+        try:
+            ids = json.loads(ids_json)
+        except (TypeError, ValueError):
+            return self._err("Lista de programas inválida")
+
+        ids_set = {str(pid) for pid in ids}
+        programas_com_edicao = [
+            p["name"]
+            for p in self._state.get("programs", [])
+            if p["id"] in ids_set and p.get("chips")
+        ]
+        if programas_com_edicao:
+            return self._err(
+                "Remova ou execute as edições pendentes antes de apagar: "
+                + ", ".join(programas_com_edicao)
+            )
+
+        for pid in ids:
+            path = self._paths.get(pid)
+            if path is not None and path.exists():
+                path.unlink()
+            self._paths.pop(pid, None)
+            self._scan_snapshot.pop(pid, None)
+
+        self._state["programs"] = [
+            p for p in self._state["programs"] if p["id"] not in ids_set
+        ]
+        self._state["selectedProgramIds"] = [
+            pid for pid in self._state.get("selectedProgramIds", []) if pid not in ids_set
+        ]
         self._rebuild_derived()
         return self.getState()
 
@@ -278,6 +399,31 @@ class FlowNCBridge(QObject):
             sel.remove(program_id)
             self._state["selectedProgramIds"] = sel
             self._recompute_summary()
+        return self.getState()
+
+    @Slot(str, bool, result=str)
+    def selectPrograms(self, program_ids_json: str, selected: bool) -> str:
+        """Marca/desmarca múltiplos programas de uma vez (lote) para otimização."""
+        import json
+        try:
+            ids = json.loads(program_ids_json)
+        except Exception:
+            return self.getState()
+            
+        sel = list(self._state.get("selectedProgramIds", []))
+        changed = False
+        for pid in ids:
+            if selected and pid not in sel:
+                sel.append(pid)
+                changed = True
+            elif not selected and pid in sel:
+                sel.remove(pid)
+                changed = True
+                
+        if changed:
+            self._state["selectedProgramIds"] = sel
+            self._recompute_summary()
+            
         return self.getState()
 
     @Slot(result=str)
@@ -542,6 +688,48 @@ class FlowNCBridge(QObject):
         self._rebuild_derived()
         return self.getState()
 
+    @Slot(str, str, str, result=str)
+    def updateProgramEdit(self, program_id: str, edit_id: str, payload_json: str) -> str:
+        """Confirma a correcao de uma chip (fluxo Salvar alteracoes / F2).
+
+        Troca a edicao antiga pela corrigida no mesmo lugar da lista, para nao
+        reordenar os chips do programa: se `program_id` era o unico no escopo
+        de `edit_id`, a nova edicao substitui a antiga no proprio indice; se a
+        edicao era compartilhada com outros programas, so a fatia deste
+        programa sai (como `removeProgramEdit`) e a nova entra logo em
+        seguida, sem mexer na posicao dos demais.
+        """
+        try:
+            payload = json.loads(payload_json)
+        except (TypeError, ValueError):
+            return self._err("Payload de edicao invalido")
+        idx = next((i for i, (eid, _e) in enumerate(self._edits) if eid == edit_id), None)
+        if idx is None:
+            return self._err("Alteração original não encontrada")
+        targets = payload.get("targets") or [program_id]
+        prog_paths = tuple(str(self._paths[i]) for i in targets if i in self._paths)
+        if not prog_paths:
+            return self._err("Marque ao menos um programa")
+        tipo = payload.get("type")
+        try:
+            new_ed = self._build_edicao(tipo, payload, prog_paths)
+        except ValueError as exc:
+            return self._err(str(exc))
+
+        _old_eid, old_ed = self._edits[idx]
+        restante = tuple(p for p in old_ed.programas if Path(p).name != program_id) if old_ed.programas else ()
+        self._edit_seq += 1
+        new_id = f"e{self._edit_seq}"
+        if restante:
+            self._edits[idx] = (_old_eid, replace(old_ed, programas=restante))
+            self._edits.insert(idx + 1, (new_id, new_ed))
+        else:
+            self._edits[idx] = (new_id, new_ed)
+        self._rebuild_derived()
+        st = json.loads(self.getState())
+        st["lastCreatedEditId"] = new_id
+        return json.dumps(st, ensure_ascii=False)
+
     def _build_edicao(self, tipo: str, p: dict[str, Any], paths: tuple[str, ...]) -> Edicao:
         if tipo == "sub":
             origem = (p.get("from") or "").strip()
@@ -766,6 +954,68 @@ class FlowNCBridge(QObject):
         return vistos
 
     @Slot(result=str)
+    def getFanucManual(self) -> str:
+        """Manual Fanuc (Biblioteca de Consulta) — markdown para superficie read-only.
+
+        Separado da biblioteca operacional de snippets (library_store); nenhuma
+        edicao passa por aqui. Fonte empacotada junto com o contrato HTML.
+        """
+        import sys
+
+        meipass = getattr(sys, "_MEIPASS", None)
+        root = Path(meipass) if meipass else Path(__file__).resolve().parents[2]
+        path = root / "docs" / "PLANEJAMENTO" / "Manual_Programacao_Fanuc_CNC.md"
+        try:
+            return json.dumps({"ok": True, "markdown": path.read_text(encoding="utf-8")})
+        except OSError as exc:
+            return json.dumps({"ok": False, "error": f"Manual indisponivel: {exc}"})
+
+    @Slot(str, str, result=str)
+    def reportBug(self, descricao: str, tela: str) -> str:
+        """Grava o reporte na fila local e dispara envio em segundo plano.
+
+        Offline-first (contrato §16 bloco I): o modal ve sucesso na hora,
+        mesmo sem internet — o envio real acontece em background e nunca
+        bloqueia esta chamada.
+        """
+        from app_paths import bug_queue_path
+        from core.beta_guard import VERSION
+        from core.bug_report import add_report
+
+        descricao = descricao.strip()
+        if not descricao:
+            return self._err("Descreva o problema antes de enviar")
+
+        machines = self._state.get("machines", [])
+        active_id = self._state.get("activeMachineId", "")
+        maquina_ativa = next(
+            (m.get("name", "") for m in machines if m.get("id") == active_id), "",
+        )
+        add_report(
+            bug_queue_path(),
+            descricao=descricao,
+            versao=VERSION,
+            maquina_ativa=maquina_ativa,
+            tela=tela.strip(),
+        )
+        self._flush_bug_queue_async()
+        return self._ok()
+
+    @Slot(result=str)
+    def retryBugQueue(self) -> str:
+        """Gatilho manual de retry (chamado pelo JS ao detectar volta de rede)."""
+        self._flush_bug_queue_async()
+        return self._ok()
+
+    def _flush_bug_queue_async(self) -> None:
+        from app_paths import bug_queue_path
+        from core.bug_report import flush_queue
+
+        threading.Thread(
+            target=flush_queue, args=(bug_queue_path(),), daemon=True,
+        ).start()
+
+    @Slot(result=str)
     def undoLastSave(self) -> str:
         """Desfazer a ultima gravacao — backend atual nao expoe undo seguro."""
         return self._err("Desfazer ainda nao esta disponivel neste fluxo")
@@ -803,6 +1053,106 @@ class FlowNCBridge(QObject):
                     sel = [novo_name if x == origem_name else x for x in sel]
                     self._state["selectedProgramIds"] = sel
         return renomeados
+
+    def _load_import_folder(self, base: Path) -> str:
+        """Carrega uma pasta conhecida na gaveta de importação."""
+        paths = sorted(p for p in base.iterdir() if _is_cnc_file(p))
+        self._import_paths = {p.name: p for p in paths}
+        self._state["folder"] = str(base) + "\\"
+        self._state["importFolder"] = {
+            "path": str(base) + "\\",
+            "programs": [_program_from_path(p) for p in paths],
+        }
+        self._state["folderSync"] = self._folder_sync_payload(base, tuple(paths), pulse=False)
+        self._remember_quick_access(base)
+        self._folder_monitor.set_folder(base)
+        return self.getState()
+
+    def _on_folder_changed(self, folder_path: str, files: object) -> None:
+        """Ponte de sinal para a etapa D2.
+
+        O monitor ja detecta a mudanca de conteudo; nesta etapa a bridge so
+        registra o ultimo snapshot e reexpõe o evento para quem quiser assinar.
+        """
+        normalized_files: tuple[Path, ...]
+        if isinstance(files, tuple):
+            normalized_files = files
+        else:
+            normalized_files = tuple(files or ())
+        self._folder_monitor_snapshot = (folder_path, normalized_files)
+        base = Path(str(folder_path).rstrip("\\/"))
+        self._import_paths = {p.name: p for p in normalized_files}
+        self._state["folder"] = str(base) + "\\"
+        self._state["importFolder"] = {
+            "path": str(base) + "\\",
+            "programs": [_program_from_path(p) for p in normalized_files],
+        }
+        self._state["folderSync"] = self._folder_sync_payload(base, normalized_files, pulse=True)
+        for prog in self._state.get("programs", []):
+            path = self._paths.get(prog["id"])
+            if path is None or not path.exists() or path.parent != base:
+                continue
+            fresh = _program_from_path(path)
+            prog["mod"] = fresh["mod"]
+            prog["size"] = fresh["size"]
+            prog["type"] = fresh["type"]
+        self.folderChanged.emit(folder_path, normalized_files)
+        self.stateChanged.emit(self.getState())
+
+    def _folder_sync_payload(
+        self,
+        base: Path,
+        files: tuple[Path, ...],
+        *,
+        pulse: bool,
+    ) -> dict[str, Any]:
+        """Resumo compacto da sincronizacao da pasta ativa para a Web UI."""
+        checked_at = datetime.now().strftime("%H:%M:%S")
+        count = len(files)
+        if count == 0:
+            message = f"Pasta vazia · {checked_at}"
+            kind = "empty"
+        else:
+            message = f"{count} programa{'s' if count != 1 else ''} · {checked_at}"
+            kind = "ready"
+        return {
+            "path": str(base) + "\\",
+            "count": count,
+            "checkedAt": checked_at,
+            "message": message,
+            "kind": kind,
+            "pulse": pulse,
+        }
+
+    def _remember_quick_access(self, folder: str | Path | None) -> None:
+        """Mantém as últimas pastas abertas em memória, por sessão."""
+        if folder is None:
+            return
+        raw = str(folder).strip()
+        if not raw:
+            return
+        normalized = str(Path(raw.rstrip("\\/")).resolve()) + "\\"
+        self._quick_access_folders = [
+            item for item in self._quick_access_folders if item != normalized
+        ]
+        self._quick_access_folders.insert(0, normalized)
+        del self._quick_access_folders[5:]
+
+    @staticmethod
+    def _make_duplicate_path(src: Path) -> Path:
+        """Gera `arquivo_copia.ext`, `arquivo_copia2.ext`, ... na mesma pasta."""
+        stem = src.stem
+        suffix = src.suffix
+        parent = src.parent
+        first = parent / f"{stem}_copia{suffix}"
+        if not first.exists():
+            return first
+        idx = 2
+        while True:
+            candidate = parent / f"{stem}_copia{idx}{suffix}"
+            if not candidate.exists():
+                return candidate
+            idx += 1
 
     def _scan_lote(self) -> Any:
         programas: dict[str, str] = {}
