@@ -11,14 +11,14 @@
 
 1. Triagem da documentação de vendas — Executar o inventário `01`: propor arquivamentos e fusões ao Mestre. — **Modelo pequeno**
 2. Auditoria da página atual vs. critérios — Comparar `site/` publicado com a pesquisa `04` e listar critérios não atendidos. — **Modelo intermediário**
-3. Estudo da proposta de valor — Consolidar o valor central do FlowNC por público (operador/dono). — **Modelo intermediário** · ▶ próxima sessão
-4. Levantamento de insumos da copy — Reunir números, provas, capturas e fatos verificáveis do produto. — **Modelo intermediário** · ▶ próxima sessão
-5. Organização de benefícios, diferenciais e objeções — Matriz única a partir do banco de copy e da pesquisa. — **Modelo pequeno** · ▶ próxima sessão
-6. Estratégia de copy revisada — Nova estratégia completa (tom, ângulos, jornada, CTAs) substituindo a atual. — **Modelo avançado** · ▶ próxima sessão
-7. Planejamento das 3 versões A/B/C — Definir ângulo, público e hipótese de teste de cada versão. — **Modelo intermediário**
-8. Estrutura da Versão A — Esqueleto seção a seção (sem copy final, sem layout). — **Modelo intermediário**
-9. Estrutura da Versão B — Esqueleto seção a seção. — **Modelo intermediário**
-10. Estrutura da Versão C — Esqueleto seção a seção. — **Modelo intermediário**
+3. ~~Estudo da proposta de valor — Consolidar o valor central do FlowNC por público (operador/dono).~~ — **Modelo intermediário** · ✅ concluída → `03-PROPOSTA-DE-VALOR.md`
+4. ~~Levantamento de insumos da copy — Reunir números, provas, capturas e fatos verificáveis do produto.~~ — **Modelo intermediário** · ✅ concluída → `04-INSUMOS-COPY.md`
+5. ~~Organização de benefícios, diferenciais e objeções — Matriz única a partir do banco de copy e da pesquisa.~~ — **Modelo pequeno** · ✅ concluída → `05-BENEFICIOS-OBJECOES.md`
+6. ~~Estratégia de copy revisada — Nova estratégia completa (tom, ângulos, jornada, CTAs) substituindo a atual.~~ — **Modelo avançado** · ✅ concluída → `06-ESTRATEGIA-COPY.md` + `BANCO-DE-IDEIAS-COPY.md`
+7. ~~Planejamento das 3 versões A/B/C — Definir ângulo, público e hipótese de teste de cada versão.~~ — **Modelo intermediário** · ✅ concluída → `07-VERSOES-ABC.md`
+8. ~~Estrutura da Versão A — Esqueleto seção a seção (sem copy final, sem layout).~~ — **Modelo intermediário** · ✅ concluída → `08-ESTRUTURA-A.md`
+9. ~~Estrutura da Versão B — Esqueleto seção a seção.~~ — **Modelo intermediário** · ✅ concluída → `09-ESTRUTURA-B.md`
+10. ~~Estrutura da Versão C — Esqueleto seção a seção.~~ — **Modelo intermediário** · ✅ concluída → `10-ESTRUTURA-C.md`
 11. Planejamento dos elementos visuais — Diretrizes por seção (imagens/SVG/capturas) referenciando `02-DS`/`03-SPEC`. — **Modelo intermediário**
 12. Planejamento dos componentes reutilizáveis — Componentes comuns às 3 versões (header, CTA, formulário, provas). — **Modelo intermediário**
 13. Plano de implementação — Sessões de build em sandbox, roteamento A/B/C, medição e critérios de publicação. — **Modelo intermediário**

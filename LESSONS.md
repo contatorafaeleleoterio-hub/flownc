@@ -1,5 +1,10 @@
 # Lessons — FlowNC
 
+## 2026-07-09 (estratégia de copy — ressync do contrato) — o contrato de copy driftou do site publicado
+- **Depois de uma troca atômica/deploy, ressincronizar o contrato de copy contra o ARQUIVO do site, não contra o plano.** O `01-COPY-PAGINA.md` ainda marcava "Edite 30 programas… sem medo de errar" como "aprovado p/ v2" (futuro), e o `05-BANCO-DE-COPY v2` §3 marcava a headline Carlton ("A máquina de meio milhão…") como "H1 do hero do site v2" — mas a produção (`site/index.html`, `site/mobile.html`) usava "Edite 30 programas". O plano da S2 previa a Carlton; entre o plano e a Troca S8 a decisão mudou e o contrato não acompanhou. Antes de afirmar "o que está no ar", `grep` no `site/*.html` real.
+- **Sintoma do drift:** dois docs internos se contradizem sobre o mesmo campo (dois H1 diferentes para "o hero do site v2"). A fonte de verdade é o arquivo servido, não o doc — e os dois docs viram dívida de sincronia.
+- **Achado de conteúdo:** o site no ar tem título de um público (operador — "Edite 30 programas… sem medo") sobre corpo de outro (dono — "máquina esperando programa"). É a tensão de ângulo que a frente REFATORACAO-PAGINA-VENDAS documentou (etapa 3, achado A) e resolve segmentando em 3 versões.
+
 ## 2026-07-08 (sessão 15) — publicar o site: as duas armadilhas do Cloudflare Pages; download é gated por lead
 - **Branch de produção do Cloudflare Pages é `master`, não `main`.** `wrangler pages deploy --branch main` só gera Preview; o domínio principal não muda. A v2 estava commitada mas nunca publicada (regra "commit sem push") → o site servia a v1 antiga até o deploy manual em `master`.
 - **Rodar o deploy de DENTRO de `site/`** (`cd site && wrangler pages deploy .`) para ler o `site/wrangler.toml` (binding D1 + Functions). Da raiz, o deploy sai **sem Functions e sem banco**: sintoma `GET /api/lead`=200, `POST`=405. Deploy certo imprime "Compiled Worker" + "Uploading Functions bundle".

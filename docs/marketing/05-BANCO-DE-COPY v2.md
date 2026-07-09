@@ -110,18 +110,18 @@ Cinco estágios: inconsciente → consciente do problema → consciente da solu�
 ## 3. Headlines — banco expandido por ângulo e fórmula
 
 **Ângulo ★ "máquina rodando sem parar" (Versão C — ângulo oficial da página):**
-1. ✅ "Sua máquina foi feita pra rodar a noite inteira. Seus programas estão prontos pra isso?" *(H1 do hero)*
+1. 🟢 "Sua máquina foi feita pra rodar a noite inteira. Seus programas estão prontos pra isso?" *(era o H1 do site v1; **fora do ar** desde a troca v2 de 06/07/2026; candidata a teste A/B)*
 2. ✅ "O gargalo não é a sua máquina. É o bloco de notas." *(H2 do fechamento)*
 3. 🟢 "Magazine montado, fila de programas conferida — e a máquina emendando um programa no outro."
 4. ✅ "Mais horas de fuso girando, com a mesma equipe." *(H2 do bloco Economia)*
 5. ✅ "A fila do dia montada em minutos — não em uma tarde inteira." *(H2 do bloco Solução)*
 6. 🟢 NOVA *(pergunta)* "Quanto fuso parado sua fábrica pode pagar por mês?"
 7. 🟢 NOVA *(notícia)* "Chegou o jeito de montar a fila de programas CNC sem abrir arquivo por arquivo."
-8. ✅ NOVA *(contraste, formato Carlton)* "A máquina de meio milhão de reais espera. O bloco de notas manda." *(APROVADA 2026-07-05 — H1 do hero do site v2; o H1 nº 1 vira 🟢 variação de teste A/B quando o v2 for ao ar)*
+8. 🟢 NOVA *(contraste, formato Carlton)* "A máquina de meio milhão de reais espera. O bloco de notas manda." *(APROVADA como candidata em 2026-07-05, mas **NÃO foi ao ar** — o v2 em produção acabou usando a headline nº 10. Segue como forte candidata a teste A/B.)*
 9. 🟢 NOVA *(como fazer)* "Como manter o fuso girando a noite inteira sem contratar mais um operador."
 
 **Ângulo lote/retrabalho (Versão base):**
-10. 🟢 "Edite 30 programas CNC de uma vez — sem medo de errar."
+10. ✅ EM USO "Edite 30 programas CNC de uma vez — sem medo de errar." *(H1 do hero **no ar** — site v2, desde 06/07/2026)*
 11. 🟢 "Chega de refazer o mesmo código máquina por máquina."
 12. 🟢 "A mesma alteração em 30 programas: 5 horas na mão, minutos no FlowNC."
 13. 🟢 NOVA *(pergunta)* "Quantas vezes você já editou o mesmo M08 em 20 arquivos diferentes?"

@@ -2,7 +2,7 @@
 
 > **Versão 2.0 · 2026-07-04 — ESTE DOCUMENTO É A FONTE ÚNICA DA VERDADE DOS TEXTOS DO SITE.**
 > Fluxo obrigatório: agente propõe alteração AQUI → Mestre revisa e aprova → só então o texto vai para `site/index.html` / `site/mobile.html`. **Proibido editar texto direto no HTML sem passar por este documento.**
-> Estado: **sincronizado com o site em 2026-07-04** (todo texto abaixo é o que está NO AR). A v1.0 deste arquivo (2026-07-03) foi superada por esta versão.
+> Estado: **site v2 no ar desde 06/07/2026** (Troca Atômica S8). **Hero ressincronizado em 2026-07-06** (H1/subheadline/microtexto conferidos direto em `site/index.html`): o H1 no ar é **"Edite 30 programas CNC de uma vez — sem medo de errar"**. Os demais blocos podem ter dívida de sincronia — reconferir na etapa 2 da frente `REFATORACAO-PAGINA-VENDAS`.
 > Estratégia-mãe: `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` (§3 ângulos, §6 copywriting, Anexo B glossário).
 
 ## Como usar (para agentes de refino)
@@ -44,12 +44,12 @@
 | Elemento | Texto em uso |
 |---|---|
 | Kicker (linha acima do H1) | Editor CNC moderno · 100% em português |
-| H1 (v1 no ar) | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
-| H1 ✅ APROVADO p/ v2 (2026-07-06) | Edite 30 programas CNC de uma vez — **sem medo de errar.** — *Aprovado pelo Mestre.* |
-| Subheadline ✅ APROVADA p/ v2 (2026-07-06) | A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar. — *Aprovado pelo Mestre.* |
-| CTA primário | Baixar o FlowNC Beta (grátis) |
-| Microtexto sob o CTA (v1 no ar) | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
-| Microtexto ✅ APROVADO p/ v2 (2026-07-06) | Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão — *substitui as variações anteriores no site v2.* |
+| H1 (✅ NO AR — site v2, desde a troca de 06/07/2026) | Edite 30 programas CNC de uma vez — **sem medo de errar.** |
+| H1 (fora do ar — era o v1; hoje candidata a teste A/B) | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
+| Subheadline (✅ NO AR) | A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar. — ⚠ "em tempo real" beira o roadmap (validação em tempo real ainda não existe); candidato a revisar. |
+| CTA primário (✅ NO AR) | Baixar o FlowNC Beta (grátis) |
+| Microtexto sob o CTA (✅ NO AR) | Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão |
+| Microtexto (fora do ar — era o v1) | Grátis até 01/09/2026 · Windows · Funciona offline · Sem cartão |
 | Alt da imagem | Tela Edições em Lote do FlowNC com programas e chips de alteração *(corrigido 2026-07-05: removido "em dark mode" — o app é tema claro; dark mode é roadmap)* |
 
 ## §2. Dor (Bloco 2 — `#problema`)
@@ -148,7 +148,7 @@
 | H2 | Seja um dos primeiros a testar |
 | Storytelling | O FlowNC está em fase beta — e os primeiros testadores estão ajudando a moldar o produto. Se você trabalha com programação CNC no dia a dia, sua opinião vale mais do que qualquer pesquisa de mercado. // Queremos saber: o que funciona, o que falta, o que atrapalha. Em troca, você recebe acesso antecipado e gratuito ao FlowNC completo — enquanto os outros ainda vão estar editando no bloco de notas. |
 | Card 1 | **Acesso completo, grátis** — Todos os recursos liberados até 01/09/2026. Sem versão capada, sem função escondida atrás de cadastro — o FlowNC inteiro, de graça, durante o beta. |
-| Card 2 | **Você molda o produto** — O que os primeiros testadores apontarem — o que funciona, o que falta, o que atrapalha �| Kicker | Sem complicação: só o seu e-mail para receber as atualizações do Beta. |
+| Card 2 | **Você molda o produto** — O que os primeiros testadores apontarem — o que funciona, o que falta, o que atrapalha �| Kicker | Sem complicação: só o seu e-mail para receber as atualizações do Beta. |
 | H2 | Pronto para liberar sua máquina do bloco de notas? |
 | Subtítulo | O FlowNC Beta é gratuito até **01/09/2026**. O software processa tudo localmente no seu computador — seus programas CNC não sobem para a internet e a segurança industrial dos dados da sua fábrica está garantida. |
 | Form — label 1 | E-mail * (placeholder: seu@email.com) |
@@ -273,3 +273,4 @@ FlowNC — contato.flownc@gmail.com
 - **2026-07-04 (v2.0):** documento refeito como CONTRATO sincronizado com o site: "fábrica" padronizado pelo Mestre em vários pontos; guia SmartScreen expandido para 3 passos com simulações visuais; honeypot anti-bot nos formulários; envio de lead para `/api/lead` no mobile.
 - **2026-07-04:** Bloco 10 novo — e-mail transacional de boas-vindas ao lead (implementado em `site/functions/api/lead.js`; aguarda domínio verificado no Resend para ativar).
 - **2026-07-05 (S2 do PLANO-02 site v2 — APROVADO pelo Mestre "pode seguir"):** para o site v2: H1 novo (contraste Carlton, nº 8 do banco — o H1 do v1 volta ao banco como 🟢 p/ teste A/B); microcopy ÚNICA sob todos os CTAs ("Grátis até 01/09/2026 · Só pede seu e-mail · Windows · Offline · Sem cartão"); "oficina"→"fábrica" no storytelling do §2 (pendência 1 resolvida no v2); §4 ROI reestruturado (Callout Hora-Máquina Parada no topo, M5, número-líder R$150–250). O site v1 no ar permanece com os textos antigos até a Troca da S8 — que agora PRESERVA a v1 (decisão do Mestre: mover para `site/v1/`, nunca apagar).
+- **2026-07-06 (ressync do hero — confirmado pelo Mestre):** o **site v2 em produção** (`site/index.html` e `site/mobile.html`) usa o H1 **"Edite 30 programas CNC de uma vez — sem medo de errar"** (banco §3-10) — **não** a headline Carlton nº 8 ("A máquina de meio milhão…") que o planejamento da S2 previa. §1 deste contrato ressincronizado: "Edite 30 programas" = NO AR; "máquina rodando a noite inteira" (v1) e "A máquina de meio milhão" (Carlton) = candidatas fora do ar. ⚠ a subheadline no ar contém "em tempo real" (beira o roadmap) — registrado para revisão.
