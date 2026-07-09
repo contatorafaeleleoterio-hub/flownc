@@ -1,5 +1,11 @@
 # Lessons — FlowNC
 
+## 2026-07-08 (sessão 15) — publicar o site: as duas armadilhas do Cloudflare Pages; download é gated por lead
+- **Branch de produção do Cloudflare Pages é `master`, não `main`.** `wrangler pages deploy --branch main` só gera Preview; o domínio principal não muda. A v2 estava commitada mas nunca publicada (regra "commit sem push") → o site servia a v1 antiga até o deploy manual em `master`.
+- **Rodar o deploy de DENTRO de `site/`** (`cd site && wrangler pages deploy .`) para ler o `site/wrangler.toml` (binding D1 + Functions). Da raiz, o deploy sai **sem Functions e sem banco**: sintoma `GET /api/lead`=200, `POST`=405. Deploy certo imprime "Compiled Worker" + "Uploading Functions bundle".
+- **O download do site é gated pelo formulário de e-mail** — só dispara após `POST /api/lead` retornar 200. Se o download "não funciona", quase sempre o culpado é a Function de leads (deploy sem Functions), não o GitHub Releases.
+- **`build_exe.ps1` falha no PowerShell 5.1** (`$ErrorActionPreference=Stop` + stderr INFO do PyInstaller = erro terminante). Contorno: rodar o PyInstaller pelo Bash. `-ExecutionPolicy Bypass` é bloqueado pelo classificador — não usar. Tudo registrado em `PROTOCOLO-DE-DEPLOY-SITE.md` e `PROTOCOLO-DE-BUILD-EXE.md`.
+
 ## 2026-07-06 (sessão 11) — Copy realista de chão de fábrica: foco na fadiga mental, não em tempo exagerado
 - **Evitar estimativas exageradas de tempo em copys de produtos para chão de fábrica.** Falar em "5 horas" ou "uma tarde inteira" para tarefas de setup comuns em 10 programas tira a credibilidade com profissionais da área. O tempo real para preparar ~10 arquivos manual no bloco de notas é de 10 a 20 minutos, reduzindo para 3 a 10 minutos com o FlowNC.
 - **A real Proposta de Valor:** O tempo é consequência. O principal apelo de marketing/conversão é a eliminação do estresse mental do operador, fadiga operacional e os riscos de erros humanos causados por edições manuais repetitivas arquivo por arquivo.

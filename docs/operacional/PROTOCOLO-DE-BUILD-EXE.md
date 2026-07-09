@@ -33,6 +33,15 @@ flownc\build_exe.ps1
 ```
 Aguardar "Build complete!". Avisos amarelos do PyInstaller sobre plugin QML inexistente são inofensivos.
 
+> **⚠️ Armadilha do PowerShell (08/07/2026):** o `build_exe.ps1` tem `$ErrorActionPreference="Stop"` e o PowerShell 5.1 trata as linhas `INFO:` que o PyInstaller manda para o stderr como **erro terminante** → o script aborta logo na primeira linha, sem buildar. Se cair nisso, rodar o PyInstaller direto pelo **Bash** (que não embrulha o stderr) e depois copiar os presets à mão:
+> ```
+> cd flownc
+> ./.venv/Scripts/python.exe -m PyInstaller --noconfirm --distpath ./dist --workpath ./build ./FlowNC.spec
+> cp -rf ./data ./dist/FlowNC/data
+> cp -f ./PORTATIL_LEIA-ME.txt ./dist/FlowNC/LEIA-ME.txt
+> ```
+> Obs.: `-ExecutionPolicy Bypass` é bloqueado pelo classificador de segurança — não usar; rodar o `.ps1` direto ou o PyInstaller pelo Bash.
+
 **5) Conferência pós-build (obrigatória).** Confirmar que o HTML embutido = o atual:
 - `flownc\dist\FlowNC\_internal\docs\_canonico\01-PAINEL-CONTRATO-VISUAL.html` tem o **mesmo número de linhas** do contrato fonte.
 - A data do `FlowNC.exe` é de **agora**.
@@ -40,7 +49,16 @@ O `verificar_projeto.py` também checa isso ao final.
 
 **6) Entregar o caminho.** Informar ao Mestre **somente** o caminho do passo 0, em bloco de código.
 
-**7) Publicação (se for versão de entrega).** Gerar o `.exe` **não** atualiza o que as pessoas baixam do site. O site aponta para o **GitHub Releases**. Para entregar de verdade: zipar a pasta `flownc\dist\FlowNC` inteira e publicar o zip novo no Releases (`gh release upload` substituindo o asset, ou release nova + atualizar o link em `site/`). Sem esse passo, o site continua distribuindo a versão antiga — **avisar o Mestre explicitamente** quando o build ficar pronto sem publicação.
+**7) Publicação (se for versão de entrega).** Gerar o `.exe` **não** atualiza o que as pessoas baixam do site. O site aponta para o **GitHub Releases** (repo `contatorafaeleleoterio-hub/flownc`). Passos:
+- Zipar a pasta `flownc\dist\FlowNC` inteira, com **a própria pasta `FlowNC/` como raiz do zip** e o **mesmo nome de arquivo que o site espera** (`FlowNC-Beta-4.0.1.zip`). Gerar num local temporário, não dentro de `flownc\dist`. Ex. (PowerShell): `Compress-Archive -Path flownc\dist\FlowNC -DestinationPath <tmp>\FlowNC-Beta-4.0.1.zip`.
+- Substituir o asset na release existente **mantendo o nome** (assim nenhuma URL do site muda):
+  ```
+  gh release upload v4.0.1-beta <tmp>\FlowNC-Beta-4.0.1.zip --clobber -R contatorafaeleleoterio-hub/flownc
+  ```
+  Conferir com `gh release view v4.0.1-beta -R contatorafaeleleoterio-hub/flownc` (data/tamanho novos). O `.zip` tem ~213 MB — upload leva alguns minutos.
+- Só bumpar versão (ex.: `v4.0.2-beta`) se quiser histórico limpo — aí é preciso atualizar as URLs de download em `site/mobile.html`, `site/js/mobile.js`, `site/js/script.js` e `site/functions/api/lead.js` e **redeployar o site** (ver `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md`).
+
+Sem esse passo, o site continua distribuindo a versão antiga — **avisar o Mestre explicitamente** quando o build ficar pronto sem publicação. **Lembrete:** o download no site só dispara **depois** do cadastro de e-mail; se o download "não funciona", o problema costuma ser a Function de leads, não o Release — ver o protocolo de deploy do site.
 
 ---
 
