@@ -17,7 +17,7 @@
 ### C1. Hero — utilização (BL1)
 - **Propósito:** mirar o sonho do dono (produção contínua) e revelar o gargalo invisível.
 - **Mensagem:** semente ✅ "A máquina de meio milhão de reais espera. O bloco de notas manda." + subheadline ✅ "o operador monta e confere a fila inteira em minutos… você ganha horas de produção por dia, sem contratar ninguém."
-- **Prova/imagem:** 📷 HERO-01 (lote) — a fila conferida. CTA "Baixar o FlowNC Beta (grátis)".
+- **Prova/imagem:** 📷 HERO-01 (lote) — a fila conferida. CTA "Experimentar grátis".
 - **Por que aqui:** o enquadramento de **ganho** abre a narrativa de produção.
 
 ### C2. Dor — máquina esperando programa (BL2)

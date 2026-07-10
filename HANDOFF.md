@@ -1,16 +1,16 @@
-# Handoff — FlowNC — 2026-07-09 (Sessão: Storytelling + Preço da página de vendas)
+# Handoff — FlowNC — 2026-07-10 (Sessão: Página Storytelling única + Pipelines autônomos)
 
-Status: frente REFATORACAO-PAGINA-VENDAS — etapa 11 concluída + pivô Storytelling (Versão 4) + decisão de preço. Só planejamento; nada foi ao site.
+Status: frente REFATORACAO-PAGINA-VENDAS — página única montada (sem imagens/QA) + 3 pipelines de loop criados. Só sandbox/planejamento; nada foi ao ar.
 
 Feito nesta sessão:
-- Etapa 11 (`11-ELEMENTOS-VISUAIS.md`) reescrita (v2): pivô para **Storytelling+curiosidade**, usinagem como protagonista visual e sistema no mínimo (1–2 telas). Verificadas as imagens já existentes (`fundo-hero-industrial`, `criativo-anuncio-16-9`, `bg-transicao-spindle`, `bg-fechamento-usinagem` — cobrem o arco, não precisa gerar novas).
-- Criada **Versão 4 (D)** — `ESTRUTURA-D-STORYTELLING.md` (arco de 7 beats "A máquina que esperava"). A/B/C ficam CONGELADAS (mantidas, em pausa). Pivô anotado no topo do `00-PLANO-EXECUCAO.md`.
-- Refino do herói (D1): eyebrow "Para quem edita programas CNC em lote" + sub-cena aprovados; H1 ainda em aberto (2 candidatos). Evidência: para B2B técnico, clareza vence curiosidade no H1; cena vai no sub (técnica do eyebrow).
-- Briefing completo entregue no chat (persona/dores/fatos/restrições) + **prompt de geração de copy** (2 cenários: aquisição-trial e monetização-licença), versão atualizada com preço.
-- **Preço decidido:** modelo ASSINATURA. Doc novo `docs/marketing/PRECIFICACAO.md` (Pessoal R$29/mês·R$290/ano; Empresa R$49/mês/posto; Grátis limitado; Fundador vitalício). Âncora: concorrentes caros em US$ e sem lote real.
+- **Decisão: página de aquisição = Storytelling ÚNICA** (arco D1→D7). A/B/C congelado. Planos `12`/`13` realinhados de A/B/C para página única.
+- **Copy do Cenário 1 APROVADA** (`14-COPY`), Cenário 2 pausado (5 pendências). Montei `site/v3/index.html` com a copy ⭐, reusando a camada CSS/JS existente (S1–S6 já prontos de sessão anterior). Imagens ainda placeholder.
+- **Imagens corrigidas de rumo:** o que eu havia descrito era da página descartada (`03-SPEC`). Refeito para o storytelling: `16-CENAS-IMAGENS.md` (cenas) + `17-PROTOCOLO...` (manual) + `18-PIPELINE-IMAGENS-AUTONOMO.md` (Antigravity + Nano Banana Pro, autônomo). `15` marcado superado.
+- **3 pipelines de loop autônomo** (mesma espinha: rubrica fixa + ledger + verificação; converge): `18` imagens, `19-PIPELINE-AUTOMELHORIA.md` (site, preview+aprovação), `PROTOCOLO-REFINO-DIARIO-SISTEMA.md` (app, gatilho "refino diário", Design System primeiro, atualiza docs ao fim). Ledgers criados.
+- **`AUDITORIA-BRIEFING.md`** (revisão adversarial independente) e **`CONTEXTO-SESSAO-2026-07-10-PIPELINES.md`** (resumo + heurísticas + tom).
 
-Onde parou: **copy dos 2 cenários JÁ GERADA e salva** em `14-COPY-DOIS-CENARIOS.md` (status PROPOSTA — não vai ao contrato `01-COPY-PAGINA.md` sem aprovação). Refino beat a beat do D1 fica superado por esse doc.
-Próximo passo (próxima sessão): revisar/aprovar a copy do `14-COPY-DOIS-CENARIOS.md` e seguir para a próxima etapa da frente (existem `12-COMPONENTES.md` e `13-PLANO-IMPLEMENTACAO.md` já criados — conferir estado e avançar rumo ao build em `site/v3/`).
-Blockers (não travam): valores exatos dos planos, condição de fundador, limite do tier grátis, desconto por volume, teste por tempo (5 pendências em PRECIFICACAO.md §4); Alerta nº 1 (número de tempo).
-Arquivos tocados: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/{00,11,ESTRUTURA-D-STORYTELLING}.md`; `docs/marketing/PRECIFICACAO.md` (novo).
-Retomar com: "continuar"
+Onde parou: página única existe mas com placeholders e sem QA/validação visual (Chrome não conectou). Hero está com placeholder de sistema (defeito conhecido, no ledger).
+Próximo passo: (1) rodar `AUDITORIA-BRIEFING.md` num agente independente; (2) rodar `18` no Antigravity pra gerar as 4 cenas; depois ligar imagens no `index.html`, corrigir hero, QA (S8) e publicar da raiz `site/`.
+Blockers (não travam): 5 pendências do Cenário 2 (`14-COPY`); Alerta nº 1 (número de tempo).
+Arquivos tocados: `docs/.../REFATORACAO-PAGINA-VENDAS/{12,13,14,15,16,17,18,19,AUDITORIA-BRIEFING}.md`; `docs/operacional/{PROTOCOLO-REFINO-DIARIO-SISTEMA,MELHORIAS-SISTEMA-LEDGER,CONTEXTO-SESSAO-2026-07-10-PIPELINES}.md`; `site/v3/{index.html,MELHORIAS-LEDGER.md,assets/css/sections.css}`.
+Retomar com: "continuar" (ler antes `CONTEXTO-SESSAO-2026-07-10-PIPELINES.md`).

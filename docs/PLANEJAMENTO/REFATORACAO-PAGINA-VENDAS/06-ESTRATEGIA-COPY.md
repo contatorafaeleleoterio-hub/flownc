@@ -99,7 +99,7 @@ Ordem de força para o **primeiro contato** (herdada da etapa 3 §3):
 
 | Fase | CTA primário | Variações aprovadas | Secundário |
 |---|---|---|---|
-| **Beta (atual)** | **"Baixar o FlowNC Beta (grátis)"** | "Baixar grátis" (sticky), "Quero testar o FlowNC Beta", "Quero o link de download →" (mobile) | "Veja como resolver ↓" (âncora); "Abrir a demo no navegador" |
+| **Beta (v3 — aprovado)** | **"Experimentar grátis"** | "Quero testar o FlowNC Beta", "Quero o link de download →" (mobile) | "Veja como resolver ↓" (âncora); "Abrir a demo no navegador" |
 | **Lançamento (🔒 futuro)** | "Testar grátis por 30 dias" | "Quero economizar esse tempo", "Começar agora — grátis" | "Abrir a demo" |
 
 **Mobile:** papel é capturar e-mail e mandar o link pro PC (o FlowNC é software Windows) — CTA "Quero o link de download →".
@@ -108,12 +108,12 @@ Ordem de força para o **primeiro contato** (herdada da etapa 3 §3):
 
 ## 8. Urgência honesta (as únicas permitidas)
 
-- ✅ **Fim do beta: 01/09/2026.**
+- ✅ **Beta com prazo** — a escassez é real (o beta não dura pra sempre), mas apresentada de forma **implícita**: a palavra "beta" já comunica janela limitada. Data de expiração só aparece em Termos de Uso, FAQ (resposta) e rodapé em `--f-xs`. **Proibido** em títulos, botões ou texto de destaque.
 - ✅ **Condição de fundador** para beta testers (⚠ formalizar o benefício — pendência do Mestre).
 - 🟢 (lançamento) preço promocional **datado e real**.
-- ❌ **Proibido:** countdown falso, "últimas vagas" fictício, selo dourado de infoproduto, depoimento/número inventado.
+- ❌ **Proibido:** "grátis até [data]" em superfície visível, countdown falso, "últimas vagas" fictício, selo dourado de infoproduto, depoimento/número inventado.
 
-> Urgência falsa queima confiança uma vez e pra sempre; a real (prazo do beta) pode ser reusada em toda campanha porque é verdade (Bencivenga).
+> Urgência falsa queima confiança uma vez e pra sempre; a real (prazo do beta) pode ser reusada em toda campanha porque é verdade (Bencivenga) — mas apresentada com discrição, como fazem Slack/HubSpot/Autodesk, não como infoproduto.
 
 ---
 

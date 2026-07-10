@@ -23,7 +23,7 @@ Inventário comum (pesquisa §4). Cada versão **reordena e reênfatiza** estes 
 | **BL9** | Fechamento + rodapé | Última conversão + fecho da narrativa + rodapé legal. |
 | **BL+** | Demo navegável | Seção própria **ou** modal acionado pelos CTAs secundários. |
 
-> **Regra comum a todas:** cada seção abre com **resumo de 1 linha** (quem escaneia entende só pelos resumos); **sticky CTA** desde o 1º scroll; CTA intermediário a cada ~2 blocos, sempre a mesma ação ("Baixar o FlowNC Beta grátis").
+> **Regra comum a todas:** cada seção abre com **resumo de 1 linha** (quem escaneia entende só pelos resumos); **sticky CTA** desde o 1º scroll; CTA intermediário a cada ~2 blocos, sempre a mesma ação ("Experimentar grátis").
 
 ---
 
@@ -37,7 +37,7 @@ Inventário comum (pesquisa §4). Cada versão **reordena e reênfatiza** estes 
 ### A1. Hero — custo (BL1)
 - **Propósito:** em 5s, dizer que o preparo manual custa dinheiro e que dá pra parar isso.
 - **Mensagem (não copy):** o custo de máquina parada/erro + o alívio de mais fuso girando com a mesma equipe. Semente: 🟢 "Cada hora de máquina parada esperando programa é dinheiro escorrendo pelo chão." + subheadline "menos parada, menos quebra → mais fuso girando".
-- **Prova/imagem:** 📷 relatório de execução (SOL-02) como imagem principal — sinaliza "conferência = menos erro caro". CTA "Baixar o FlowNC Beta (grátis)" + microtexto de confiança.
+- **Prova/imagem:** 📷 relatório de execução (SOL-02) como imagem principal — sinaliza "conferência = menos erro caro". CTA "Experimentar grátis" + microtexto de confiança.
 - **Por que aqui:** o dono precisa sentir o bolso antes de qualquer recurso.
 
 ### A2. Dor — prejuízo / máquina parada (BL2)
@@ -70,7 +70,7 @@ Inventário comum (pesquisa §4). Cada versão **reordena e reênfatiza** estes 
 
 ### A7. Oferta — beta (BL7)
 - **Propósito:** converter com zero fricção.
-- **Mensagem:** "Baixe o Beta grátis (até 01/09/2026)" + captura de e-mail + guia SmartScreen (3 passos) + microcopy de privacidade.
+- **Mensagem:** "Experimente o FlowNC Beta" + captura de e-mail + guia SmartScreen (3 passos) + microcopy de privacidade. Fine-print: "Teste gratuito durante o beta · Sem cartão · Sem compromisso".
 - **Prova/imagem:** formulário + selo garantia/privacidade.
 
 ### A8. FAQ (BL8)

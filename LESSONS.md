@@ -1,5 +1,12 @@
 # Lessons — FlowNC
 
+## 2026-07-10 (página Storytelling única + pipelines autônomos)
+- **Doc obsoleto não arquivado gera erro factual.** Descrevi as imagens erradas (HERO-01/SOL-01) porque o `03-SPEC-IMAGENS.md`, da página **descartada**, coexistia com os docs do storytelling (`11`/`ESTRUTURA-D`). A fonte de verdade da Versão 4 é `11-ELEMENTOS-VISUAIS.md` (usinagem protagonista, sistema mínimo). **Regra:** ao pivotar, arquivar/marcar o superado na hora (fiz isso no `15`), senão o próximo agente cita a versão velha.
+- **Compor página antes de fixar o contexto de imagem contamina o resultado.** Montei `site/v3/index.html` com placeholder de **sistema** no hero — contradiz o storytelling (hero = usinagem). Registrado no ledger como 1º candidato de correção. Ordem certa: fechar o mapa imagem→beat, depois compor.
+- **Loop autônomo só não degrada com 3 trilhos:** rubrica fixa (o alvo), ledger persistente (não repetir/desfazer → converge) e verificação obrigatória antes de subir. Sem um deles, o "auto-melhora" vira "auto-piora". Uma melhoria por rodada, atômica (~40 linhas/1 componente). Quando não há melhoria de valor, **declarar convergência e parar** — não forçar mudança.
+- **Design System primeiro:** peça nova nasce no DS `03/04`, reusando o que já existe, e só depois vai ao contrato `01` e ao app. Nunca gambiarrar estilo direto no app.
+- **Verificar a capacidade da ferramenta antes de prometer** (confirmei que o Antigravity gera imagem via Nano Banana Pro antes de montar o pipeline autônomo).
+
 ## 2026-07-09 (correções do painel e rede) — Cloudflare User-Agent block (403/1010) e proporção do Editor 2D
 - **Evitar requisições do Python (urllib) sem User-Agent para a Cloudflare.** O firewall do Cloudflare (WAF) bloqueia requisições HTTP genéricas sem User-Agent (ex: requisições padrão do urllib do Python) retornando **erro 403 (User-Agent Blocked / Código 1010)** por segurança. Para a fila offline-first do app desktop (`bug_report.py`) conseguir enviar os dados à Cloudflare Pages Function, é mandatório injetar um header `User-Agent` personalizado como `FlowNC-Desktop/{versao}`.
 - **Evitar o uso de `transform: scale(...)` em linhas de tabela 100% largas.** A escala em hover de elementos aninhados (`.exprow:hover`) que já ocupam toda a largura do contêiner força as bordas externas a ultrapassar os limites do pai, ativando barras de rolagem lateral horizontal incômodas na Área de Trabalho. A correção ideal é usar mudanças de cor de fundo (`background`) ou aplicar `overflow-x: hidden` no contêiner pai (`.explorer-wrap`).

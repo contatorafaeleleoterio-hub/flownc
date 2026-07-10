@@ -16,7 +16,7 @@
 ### B1. Hero — produto / "sem medo" (BL1)
 - **Propósito:** identificação imediata do operador + mostrar o produto real em 5s.
 - **Mensagem:** a dor do lote resolvida com segurança. Semente: ✅ "Edite 30 programas CNC de uma vez — sem medo de errar." + subheadline "monte a troca uma vez, veja o que muda em cada arquivo antes de gravar".
-- **Prova/imagem:** 📷 HERO-01 (tela Edições em Lote com chips + Executar) — o recurso-promessa visível. CTA "Baixar o FlowNC Beta (grátis)".
+- **Prova/imagem:** 📷 HERO-01 (tela Edições em Lote com chips + Executar) — o recurso-promessa visível. CTA "Experimentar grátis".
 - **Por que aqui:** o operador precisa se ver na cena e ver a ferramenta funcionando logo.
 
 ### B2. Solução — 4 pilares (BL3) — **subiu para o 2º, editor em destaque**

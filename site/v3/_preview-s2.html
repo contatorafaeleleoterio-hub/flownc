@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>S2 · Componentes-núcleo — FlowNC v3 (preview)</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <!-- C-HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <span class="site-header__logo">FlowNC</span>
+      <nav class="site-header__nav">
+        <a href="#">Problema</a><a href="#">Solução</a><a href="#">Economia</a><a href="#">FAQ</a>
+      </nav>
+      <a class="btn-primary" href="#">Experimentar grátis</a>
+    </div>
+  </header>
+
+  <!-- CTAs + BADGE -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">S2 · Componentes-núcleo</span>
+        <h2>Botões, selos e cards</h2>
+      </div>
+      <div style="display:flex; gap:var(--sp-16); flex-wrap:wrap; align-items:center; margin-bottom:var(--sp-32)">
+        <a class="btn-primary" href="#">Experimentar grátis</a>
+        <a class="btn-ghost" href="#">Ver a demo</a>
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Feito no Brasil
+        </span>
+      </div>
+
+      <!-- C-CARD grid -->
+      <div class="card-grid card-grid--3">
+        <article class="card">
+          <svg class="svg-ico card__icon svg-ico--brand" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <h3 class="card__title">Máquina parada</h3>
+          <p class="card__text">Cada hora esperando programa é dinheiro escorrendo pelo chão.</p>
+        </article>
+        <article class="card">
+          <svg class="svg-ico card__icon svg-ico--money" viewBox="0 0 24 24"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h3 class="card__title">Ferramenta quebrada</h3>
+          <p class="card__text">Um código errado quebra fresa e para a produção.</p>
+        </article>
+        <article class="card">
+          <svg class="svg-ico card__icon svg-ico--brand" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M3 12h7M14 12h7"/></svg>
+          <h3 class="card__title">Retrabalho em lote</h3>
+          <p class="card__text">Trocou o inserto? São 30 programas pra corrigir um a um.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- C-SHOT em seção escura -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Moldura canônica de screenshot</span>
+        <h2>C-SHOT — mesma moldura do hero aos pilares</h2>
+      </div>
+      <div class="shot shot--16x9" style="display:grid; place-items:center; color:var(--tx-3-dark); font-family:var(--mono)">
+        [ screenshot 16:9 do app · tema claro ]
+      </div>
+    </div>
+  </section>
+
+  <!-- C-FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><span class="site-header__logo" style="color:var(--tx-1-dark)">FlowNC</span><p style="margin-top:var(--sp-12)">Edição em lote de G-code, feita no Brasil.</p></div>
+        <div><a href="#">Contato</a><br><a href="#">Termos</a></div>
+        <div><a href="#">Privacidade</a><br><a href="#">Suporte</a></div>
+      </div>
+      <p class="site-footer__legal">© 2026 FlowNC · Teste gratuito por tempo limitado.</p>
+    </div>
+  </footer>
+
+  <!-- C-CTA-STICKY (demonstração: já visível) -->
+  <div class="cta-sticky is-visible">
+    <a class="btn-primary" href="#">Experimentar grátis</a>
+  </div>
+</body>
+</html>

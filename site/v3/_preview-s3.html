@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>S3 · C-FORM — FlowNC v3 (preview)</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body data-versao="A">
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">S3 · Captura de e-mail (C-FORM)</span>
+        <h2>Experimente o FlowNC Beta</h2>
+      </div>
+
+      <form class="form" data-form="lead" data-origem="desktop" data-state="default" novalidate>
+        <label class="u-visually-hidden" for="lead-email">Seu melhor e-mail</label>
+        <div class="form__hp" aria-hidden="true">
+          <label>Não preencha<input type="text" tabindex="-1" autocomplete="off" data-form-hp></label>
+        </div>
+        <div class="form__row">
+          <input class="form__field" id="lead-email" type="email" inputmode="email"
+                 placeholder="seu@email.com" autocomplete="email" data-form-email required>
+          <button class="btn-primary" type="submit">Experimentar grátis</button>
+        </div>
+        <p class="form__feedback" role="status" aria-live="polite" data-form-feedback></p>
+        <p class="form__note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Sem spam. Seus arquivos ficam no seu PC — a gente só guarda seu e-mail pra te avisar de novidades.
+        </p>
+        <p class="form__fine-print">Teste gratuito durante o beta · Sem cartão · Sem compromisso.</p>
+      </form>
+
+      <p style="margin-top:var(--sp-24); color:var(--tx-3-dark); font-size:var(--f-sm)">
+        Dica de teste: digite um e-mail inválido para ver o estado de erro. Sob o Pages (Functions ativo) o envio grava no D1 e dispara o download; aberto como arquivo local, o download inicia mesmo com o POST falhando (regra "nunca travar a conversão").
+      </p>
+    </div>
+  </section>
+
+  <script src="assets/js/form.js"></script>
+</body>
+</html>

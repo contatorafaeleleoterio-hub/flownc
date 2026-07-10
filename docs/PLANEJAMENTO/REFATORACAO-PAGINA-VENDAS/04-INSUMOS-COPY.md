@@ -77,7 +77,7 @@ Fonte: CONTEXTO §17.3, §13; copy §8 (FAQ) no ar.
 | Tamanho do download | **~211 MB** (ZIP); pasta extraída ≈559 MB | ✅ (confirmar no build atual) |
 | Compatibilidade CNC | Lê G-code de **Fanuc, Siemens, Haas, Mazak, Heidenhain** (edita arquivo-texto padrão) | ✅ |
 | Privacidade | Tudo local, **zero telemetria**; único dado coletado = o e-mail do formulário do site | ✅ |
-| Beta | **Grátis até 01/09/2026** (expiração embutida no build) | ✅ |
+| Beta | Teste gratuito durante o beta (expiração embutida no build; data só em Termos/fine-print — não em destaque) | ✅ |
 | Abertura à prova de falha | Splash instantâneo + trava de instância única + aviso claro se o ZIP não foi extraído | ✅ (do build 03/07 em diante) |
 
 ---

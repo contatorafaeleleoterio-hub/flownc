@@ -71,8 +71,8 @@
 
 ## O que é compartilhado pelas três (não muda)
 
-- **Oferta:** FlowNC Beta **grátis até 01/09/2026** (sem cards de preço na fase beta).
-- **CTA:** "Baixar o FlowNC Beta (grátis)" + captura de e-mail antes do download.
+- **Oferta:** FlowNC Beta aberto para testes (sem cards de preço na fase beta). Escassez implícita via "beta" — data de expiração só em fine-print/Termos.
+- **CTA:** **"Experimentar grátis"** + captura de e-mail antes do download. Microcopy: "Teste gratuito durante o beta · Sem cartão · Sem compromisso".
 - **Garantia/segurança:** privacidade (tudo local), guia SmartScreen, "seus arquivos ficam no seu PC".
 - **Provas honestas:** demo navegável, capturas reais do app, comparativo com concorrentes — **zero depoimento/número inventado**.
 - **Regras de honestidade:** sem dark mode / linter em tempo real / tradução de dialetos como prontos; ROI sem fixar "5 horas" até a decisão do Alerta nº 1.

@@ -89,23 +89,25 @@ Para abrir a página ou o "Sobre" — dizem **o quê + pra quem + ganho** numa f
 
 ## 5. CTAs
 
-**Fase beta (atual):**
-- ✅ Primário: "Baixar o FlowNC Beta (grátis)" · variações ✅ "Baixar grátis" (sticky), "Quero testar o FlowNC Beta".
+**Fase beta (v3 — aprovado 09/07/2026):**
+- ✅ Primário: **"Experimentar grátis"** (padrão SaaS B2B — Slack/HubSpot/Autodesk; escassez implícita via "beta").
 - ✅ Mobile: "Quero o link de download →".
 - ✅ Secundário: "Veja como resolver ↓" (âncora) · 🟢 "Abrir a demo no navegador".
-- 🟢 Novas p/ teste: "Quero editar em lote" · "Baixar e testar hoje" · "Liberar minha máquina do bloco de notas".
+- 🟢 Variações p/ teste: "Quero testar o FlowNC Beta" · "Quero editar em lote" · "Testar agora" · "Liberar minha máquina do bloco de notas".
+- ⛔ Descartadas: "Baixar o FlowNC Beta (grátis)", "Baixar grátis", "Baixar o Beta grátis", "Baixar e testar hoje" — "grátis" explícito no botão é padrão infoproduto, não SaaS B2B.
 
 **Fase lançamento (🔒 pós-beta):**
-- 🔒 "Testar grátis por 30 dias" · "Quero economizar esse tempo" · "Começar agora — grátis".
+- 🔒 "Testar grátis por 30 dias" · "Quero economizar esse tempo" · "Começar agora".
 
 **Isca digital (🟢 se o Mestre criar o material):**
-- 🟢 "Baixar grátis: guia de conversão rápida Fanuc ↔ Siemens ↔ Haas (PDF)" — porta de entrada de e-mail. *(eco banco §7)*
+- 🟢 "Baixar o guia de conversão rápida Fanuc ↔ Siemens ↔ Haas (PDF)" — porta de entrada de e-mail. *(eco banco §7)*
 
 ---
 
 ## 6. Microcopy de confiança (sob os botões)
 
-- ✅ "Grátis até 01/09/2026 · Windows · Offline · Sem cartão"
+- ✅ **"Teste gratuito durante o beta · Sem cartão · Sem compromisso"** (v3 — substitui a microcopy com data explícita)
+- ⛔ ~~"Grátis até 01/09/2026 · Windows · Offline · Sem cartão"~~ (descartada — data explícita proibida em superfície visível)
 - 🟢 "Só pede seu e-mail · Download direto em ZIP · Sem spam"
 - ✅ "Seus arquivos ficam no seu PC. Nada sobe pra nuvem."
 - 🟢 "O que você vê no preview é o que vai ser gravado — nada a mais, nada a menos." *(eco banco §8)*

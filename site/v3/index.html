@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowNC — A mesma troca em 30 programas. De uma vez.</title>
+  <meta name="description" content="Edição em lote de G-code CNC: monte a troca uma vez, veja o que muda arquivo por arquivo e grave com conferência. Grátis no beta, offline, em português.">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <style>.ph{display:grid;place-items:center;color:var(--tx-3-dark);font-family:var(--mono);height:100%;min-height:220px}</style>
+</head>
+<body data-versao="storytelling">
+
+  <!-- C-HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-header__logo" href="#topo">FlowNC</a>
+      <nav class="site-header__nav"><a href="#dor">A rotina</a><a href="#revelacao">Como funciona</a><a href="#faq">Dúvidas</a></nav>
+      <a class="btn-primary" href="#baixar">Experimentar grátis</a>
+    </div>
+  </header>
+
+  <a id="topo"></a>
+
+  <!-- D1 · HERÓI -->
+  <section class="section section--dark hero">
+    <div class="container">
+      <div class="hero__grid">
+        <div class="hero__body">
+          <span class="eyebrow">Para quem edita programa CNC um por um</span>
+          <h1 class="hero__title">A mesma troca em <span class="hl">30 programas</span>. De uma vez.</h1>
+          <p class="hero__sub">São 23h. Faltam 18 programas, e é a mesma troca de ferramenta em todos eles. Você abre um por um no Bloco de Notas, cansado, com a máquina esperando — sabendo que basta um código passar batido pra peça virar sucata e o turno virar retrabalho. Esse frio na barriga tem conserto. E é mais simples do que você imagina.</p>
+          <div class="hero__cta">
+            <a class="btn-primary" href="#baixar">Experimentar grátis</a>
+            <a class="btn-ghost" href="#demo" data-demo-open="#demo">Ver a demo</a>
+          </div>
+          <p class="hero__trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Teste gratuito durante o beta · Sem cartão · Sem compromisso</p>
+        </div>
+        <div class="hero__media"><div class="shot shot--16x9 ph">[ SOL-01 · compositor de alteração ]</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D2 · DOR -->
+  <section class="section section--light" id="dor">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">A rotina que você conhece</span>
+        <h2 class="section__title">Se você prepara ou programa máquina CNC, essa rotina é sua</h2>
+      </div>
+      <div class="card-grid card-grid--2">
+        <article class="card"><h3 class="card__title">A mesma troca, 30 vezes</h3><p class="card__text">Abrir, procurar, trocar, salvar. Programa por programa, até o fim da lista.</p></article>
+        <article class="card"><h3 class="card__title">Um código que passa batido</h3><p class="card__text">É tudo que separa uma peça boa de uma sucata — e o seu turno de um retrabalho.</p></article>
+        <article class="card"><h3 class="card__title">Bloco de Notas não confere nada</h3><p class="card__text">Você edita às cegas: sem aviso, sem comparação, sem rede de segurança.</p></article>
+        <article class="card"><h3 class="card__title">Máquina esperando, você correndo</h3><p class="card__text">Fuso parado cobra pressa. Pressa cobra erro. E a revisão sobra pra você, cansado.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- D3 · CUSTO -->
+  <section class="section section--surface" id="custo">
+    <div class="container">
+      <div class="statement">
+        <span class="eyebrow">O que o jeito manual cobra</span>
+        <p class="statement__text">A troca em si leva um minuto. O jeito manual transforma esse minuto numa tarde — e ainda te deixa <strong>revisando na dúvida</strong> até a última peça sair boa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- D4 · VIRADA / TEASER -->
+  <section class="section section--dark" id="virada">
+    <div class="container">
+      <div class="statement statement--dark">
+        <span class="eyebrow">E se fosse de outro jeito?</span>
+        <p class="statement__text statement__text--lg">E se você fizesse a troca uma vez — e visse, arquivo por arquivo, o que vai mudar <strong>antes de gravar</strong> qualquer coisa?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- D5 · REVELAÇÃO -->
+  <section class="section section--light" id="revelacao">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Como o FlowNC funciona</span>
+        <h2 class="section__title">Monte a alteração uma vez. Ele aplica em todos os programas que você marcar.</h2>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar__media shot shot--3x2 ph">[ SOL-01 · marca a pasta e monta a troca ]</div>
+        <div class="pillar__body">
+          <p class="pillar__kicker">A fila pronta</p>
+          <h3 class="pillar__title">Você monta, ele mostra o que muda</h3>
+          <p class="pillar__text">Substituir código, inserir bloco, remover ou renomear — a troca que você precisa, aplicada na pasta inteira.</p>
+          <p class="pillar__practice"><strong>Na prática:</strong> você abre a pasta, marca os programas e monta a troca. Cada programa da lista mostra o que vai mudar nele. E se um código não for encontrado, ou houver conflito, um aviso âmbar aparece antes de executar.</p>
+        </div>
+      </div>
+
+      <div class="pillar pillar--reverse">
+        <div class="pillar__media shot shot--3x2 ph">[ SOL-02 · relatório de conferência ]</div>
+        <div class="pillar__body">
+          <p class="pillar__kicker">A conferência</p>
+          <h3 class="pillar__title">Nada toca o disco até você mandar</h3>
+          <p class="pillar__text">Você confere na tela, não na peça — com relatório do que foi aplicado em cada programa.</p>
+          <p class="pillar__practice"><strong>Na prática:</strong> a gravação é tudo-ou-nada — ou o arquivo é gravado certo e inteiro, conferido por SHA-256 (uma verificação automática, byte a byte), ou nada muda. No fim, um relatório lista o que foi aplicado em cada programa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D6 · PROVA + OFERTA -->
+  <section class="section section--dark" id="baixar">
+    <div class="container"><div class="offer">
+      <span class="eyebrow">Confiança honesta</span>
+      <h2 class="section__title">Você não vai ver depoimento nem contador de downloads aqui</h2>
+      <p class="section__lead" style="margin-inline:auto">O FlowNC está em beta aberto justamente pra isso: você testa nos seus próprios programas e tira a prova — sem precisar acreditar em promessa de site. Durante o beta, tudo é gratuito. É portátil e 100% offline: baixou, extraiu o ZIP, rodou — sem instalação, sem senha de administrador, sem internet, sem cartão. Lê G-code de Fanuc, Siemens, Haas, Mazak e Heidenhain. Windows 10 ou mais novo.</p>
+      <form class="form" data-form="lead" data-state="default" novalidate>
+        <div class="form__hp" aria-hidden="true"><label>Não preencha<input type="text" tabindex="-1" data-form-hp></label></div>
+        <div class="form__row"><input class="form__field" type="email" placeholder="seu@email.com" autocomplete="email" data-form-email required aria-label="Seu e-mail"><button class="btn-primary" type="submit">Experimentar grátis</button></div>
+        <p class="form__feedback" role="status" aria-live="polite" data-form-feedback></p>
+        <p class="form__fine-print">Teste gratuito durante o beta · Sem cartão · Sem compromisso.</p>
+      </form>
+      <div style="display:flex;gap:var(--sp-16);flex-wrap:wrap;align-items:center;justify-content:center;margin-top:var(--sp-24)">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Feito no Brasil</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Seus arquivos ficam no seu PC</span>
+      </div>
+      <div class="offer__smart"><ul class="accordion"><li class="accordion__item">
+        <button class="accordion__head" type="button" aria-expanded="false">Como abrir se o Windows mostrar aviso (SmartScreen)<svg class="accordion__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="accordion__panel"><div><div class="accordion__body">Por ser um programa novo, o Windows pode mostrar um aviso azul. Clique em "Mais informações" e depois em "Executar assim mesmo". O FlowNC roda 100% offline — nada sai do seu PC.</div></div></div>
+      </li></ul></div>
+    </div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--light" id="faq">
+    <div class="container"><div class="faq">
+      <div class="section__head"><span class="eyebrow">Dúvidas</span><h2 class="section__title">Perguntas frequentes</h2></div>
+      <ul class="accordion">
+        <li class="accordion__item"><button class="accordion__head" type="button" aria-expanded="false">Funciona com a minha máquina?<svg class="accordion__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="accordion__panel"><div><div class="accordion__body">O FlowNC lê G-code de Fanuc, Siemens, Haas, Mazak e Heidenhain. Ele trabalha em cima do texto dos seus programas — não conversa com a máquina, então não depende do modelo do comando.</div></div></div></li>
+        <li class="accordion__item"><button class="accordion__head" type="button" aria-expanded="false">Precisa de internet?<svg class="accordion__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="accordion__panel"><div><div class="accordion__body">Não. É portátil e roda 100% offline. Seus programas nunca saem da sua máquina.</div></div></div></li>
+        <li class="accordion__item"><button class="accordion__head" type="button" aria-expanded="false">Preciso instalar?<svg class="accordion__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="accordion__panel"><div><div class="accordion__body">Não. Baixou, extraiu o ZIP e rodou — sem instalação e sem senha de administrador. Windows 10 ou mais novo.</div></div></div></li>
+        <li class="accordion__item"><button class="accordion__head" type="button" aria-expanded="false">É pago?<svg class="accordion__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="accordion__panel"><div><div class="accordion__body">Durante o beta, tudo é gratuito — sem cartão e sem compromisso.</div></div></div></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- D7 · FECHAMENTO -->
+  <section class="section section--dark closing closing--banner">
+    <div class="closing__bg" style="background-image:linear-gradient(90deg,var(--surface-dark),var(--surface-dark-2))"></div>
+    <div class="container"><div class="closing__inner">
+      <span class="site-header__logo" style="color:var(--tx-1-dark);font-size:var(--f-h3)">FlowNC</span>
+      <h2 class="closing__title" style="margin-top:var(--sp-16)">São 23h. Os 18 programas já foram.</h2>
+      <p class="closing__sub">A troca feita de uma vez, conferida antes, relatório no fim. A máquina volta a rodar, e o frio na barriga fica no passado. A única diferença entre essa noite e as outras? Você baixou o FlowNC hoje.</p>
+      <a class="btn-primary" href="#baixar">Experimentar grátis</a>
+    </div></div>
+  </section>
+
+  <!-- C-FOOTER -->
+  <footer class="site-footer"><div class="container">
+    <div class="site-footer__grid"><div><span class="site-header__logo" style="color:var(--tx-1-dark)">FlowNC</span><p style="margin-top:var(--sp-12)">Edição em lote de G-code, feita no Brasil.</p></div><div><a href="#">Contato</a><br><a href="#">Termos</a></div><div><a href="/privacidade.html">Privacidade</a><br><a href="#">Suporte</a></div></div>
+    <p class="site-footer__legal">© 2026 FlowNC · Teste gratuito durante o beta.</p>
+  </div></footer>
+
+  <!-- C-CTA-STICKY -->
+  <div class="cta-sticky"><a class="btn-primary" href="#baixar">Experimentar grátis</a></div>
+
+  <!-- C-DEMO modal -->
+  <div class="demo-modal" id="demo" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Demonstração do FlowNC">
+    <div class="demo-modal__dialog"><div class="demo-frame">
+      <div class="demo-frame__bar"><span class="demo-frame__dot"></span><span class="demo-frame__dot"></span><span class="demo-frame__dot"></span><span class="demo-frame__title">FlowNC — demo</span></div>
+      <div class="demo-frame__body"><div class="ph">[ DEMO-01 ]</div></div>
+      <div class="demo-frame__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Nada é gravado — a demo roda no seu navegador.</div>
+    </div></div>
+    <button class="demo-modal__close" type="button" data-demo-close aria-label="Fechar demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+
+  <script src="assets/js/form.js"></script>
+  <script src="assets/js/accordion.js"></script>
+  <script src="assets/js/demo.js"></script>
+  <script src="assets/js/sticky.js"></script>
+</body>
+</html>
