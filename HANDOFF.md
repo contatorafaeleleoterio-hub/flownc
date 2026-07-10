@@ -1,18 +1,16 @@
-# Handoff — FlowNC — 2026-07-09 (Sessão de correções do painel)
+# Handoff — FlowNC — 2026-07-09 (Sessão: Storytelling + Preço da página de vendas)
 
-Status: Correções de layout do Lote/Editor 2D, Report de Bugs, reacomodação de cabeçalho do Editor 2D, botão "Editor2D" e carregamento assíncrono de pasta com pop-up de progresso concluídos.
+Status: frente REFATORACAO-PAGINA-VENDAS — etapa 11 concluída + pivô Storytelling (Versão 4) + decisão de preço. Só planejamento; nada foi ao site.
 
 Feito nesta sessão:
-- Reacomodados os elementos do cabeçalho do Editor 2D (`.ed-top`) dividindo-os em duas sub-linhas flexíveis (`.ed-top-row` e `.ed-row-right`) para caberem sem quebras ou transbordamento em resoluções estreitas (como a gaveta de 35vw).
-- Compactados os badges removendo textos redundantes ("Comando:" e "Arquivo:") mantendo apenas as informações e chaves importantes.
-- Substituído o botão de texto "📁 Pasta" por um botão de ícone de pasta correspondente (`.tb-ic` com ícone SVG).
-- Reduzida a largura padrão do input de Ir para Linha (`#gotoLineInput`) de 95px para 80px e o placeholder simplificado para "Linha...".
-- Alterado o botão de ação rápida de linha de programa de ícone de lápis para o texto "Editor2D" (usando a classe `.btn-rowedit.lbl` para dimensionamento automático).
-- Sincronizados os estilos de layout de duas linhas e as referências ao botão de linha nos exemplos do catálogo do Design System (`docs/_canonico/03-DESIGN-SYSTEM.html`).
-- Implementado modal/overlay de carregamento de pasta (`#loading-overlay`) com visual estético similar ao Splash e barrinha de progresso pulsante.
-- Implementado o carregamento de arquivos de pasta assíncrono em background (via Thread secundária conectada a sinal `_folderLoaded` na bridge Python), impedindo o travamento da interface e inicializações inválidas de timers.
-- Atualizados testes unitários em `flownc/tests/test_web_bridge.py` para processar eventos e aguardar a thread de background.
-- Todos os 276 testes unitários pytest executados e verdes (zero regressões).
+- Etapa 11 (`11-ELEMENTOS-VISUAIS.md`) reescrita (v2): pivô para **Storytelling+curiosidade**, usinagem como protagonista visual e sistema no mínimo (1–2 telas). Verificadas as imagens já existentes (`fundo-hero-industrial`, `criativo-anuncio-16-9`, `bg-transicao-spindle`, `bg-fechamento-usinagem` — cobrem o arco, não precisa gerar novas).
+- Criada **Versão 4 (D)** — `ESTRUTURA-D-STORYTELLING.md` (arco de 7 beats "A máquina que esperava"). A/B/C ficam CONGELADAS (mantidas, em pausa). Pivô anotado no topo do `00-PLANO-EXECUCAO.md`.
+- Refino do herói (D1): eyebrow "Para quem edita programas CNC em lote" + sub-cena aprovados; H1 ainda em aberto (2 candidatos). Evidência: para B2B técnico, clareza vence curiosidade no H1; cena vai no sub (técnica do eyebrow).
+- Briefing completo entregue no chat (persona/dores/fatos/restrições) + **prompt de geração de copy** (2 cenários: aquisição-trial e monetização-licença), versão atualizada com preço.
+- **Preço decidido:** modelo ASSINATURA. Doc novo `docs/marketing/PRECIFICACAO.md` (Pessoal R$29/mês·R$290/ano; Empresa R$49/mês/posto; Grátis limitado; Fundador vitalício). Âncora: concorrentes caros em US$ e sem lote real.
 
-Onde parou: Funcionalidades concluídas com sucesso.
-Próximo passo: Retomar o planejamento de copy da página de vendas ou o backlog técnico de auditoria do painel.
+Onde parou: H1 do D1 não fechado; último pedido do Mestre = prompt atualizado (entregue no chat, ainda não salvo em doc).
+Próximo passo: fechar H1 do D1 e seguir beat a beat (D2 dor…), OU salvar o prompt em `PROMPT-GERACAO-COPY.md` e gerar opções num modelo. Depois etapas 12–14.
+Blockers (não travam): valores exatos dos planos, condição de fundador, limite do tier grátis, desconto por volume, teste por tempo (5 pendências em PRECIFICACAO.md §4); Alerta nº 1 (número de tempo).
+Arquivos tocados: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/{00,11,ESTRUTURA-D-STORYTELLING}.md`; `docs/marketing/PRECIFICACAO.md` (novo).
+Retomar com: "continuar"
