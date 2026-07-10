@@ -9,8 +9,8 @@ Feito nesta sessão:
 - Briefing completo entregue no chat (persona/dores/fatos/restrições) + **prompt de geração de copy** (2 cenários: aquisição-trial e monetização-licença), versão atualizada com preço.
 - **Preço decidido:** modelo ASSINATURA. Doc novo `docs/marketing/PRECIFICACAO.md` (Pessoal R$29/mês·R$290/ano; Empresa R$49/mês/posto; Grátis limitado; Fundador vitalício). Âncora: concorrentes caros em US$ e sem lote real.
 
-Onde parou: H1 do D1 não fechado; último pedido do Mestre = prompt atualizado (entregue no chat, ainda não salvo em doc).
-Próximo passo: fechar H1 do D1 e seguir beat a beat (D2 dor…), OU salvar o prompt em `PROMPT-GERACAO-COPY.md` e gerar opções num modelo. Depois etapas 12–14.
+Onde parou: **copy dos 2 cenários JÁ GERADA e salva** em `14-COPY-DOIS-CENARIOS.md` (status PROPOSTA — não vai ao contrato `01-COPY-PAGINA.md` sem aprovação). Refino beat a beat do D1 fica superado por esse doc.
+Próximo passo (próxima sessão): revisar/aprovar a copy do `14-COPY-DOIS-CENARIOS.md` e seguir para a próxima etapa da frente (existem `12-COMPONENTES.md` e `13-PLANO-IMPLEMENTACAO.md` já criados — conferir estado e avançar rumo ao build em `site/v3/`).
 Blockers (não travam): valores exatos dos planos, condição de fundador, limite do tier grátis, desconto por volume, teste por tempo (5 pendências em PRECIFICACAO.md §4); Alerta nº 1 (número de tempo).
 Arquivos tocados: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/{00,11,ESTRUTURA-D-STORYTELLING}.md`; `docs/marketing/PRECIFICACAO.md` (novo).
 Retomar com: "continuar"
