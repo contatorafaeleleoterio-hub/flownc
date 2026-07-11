@@ -24,7 +24,7 @@ from core.matcher import find_spans
 from core.models import Mode, StatusAlteracao
 from core.rename_file import nome_invalido, renomear_em_duas_fases
 from ui.components.compositor_v4 import Edicao
-from ui.lote_scan import aplicar_edicoes_no_programa, no_escopo, scan_lote, track_renomeacoes
+from ui.lote_scan import aplicar_edicoes_no_programa, scan_lote, track_renomeacoes
 
 # Extensoes reconhecidas como programas CNC (espelha program_list_v4._CNC_EXTS).
 _CNC_SUFFIXES = {
@@ -181,6 +181,9 @@ class FlowNCBridge(QObject):
         # mtime_ns por id, capturado na ultima Conferencia (_scan_lote). publish()
         # usa para detectar arquivo alterado no disco entre Conferir e Publicar.
         self._scan_snapshot: dict[str, int] = {}
+        # Cache de texto normalizado por id, valido enquanto o mtime_ns bater.
+        # Evita reler todos os arquivos do disco a cada _rebuild_derived.
+        self._text_cache: dict[str, tuple[int, str]] = {}
         # Escopo global temporario do Acesso rapido ate o bloco por maquina ficar pronto.
         self._quick_access_folders: list[str] = []
         # Monitor combinado watcher + polling para a pasta do importador.
@@ -418,6 +421,7 @@ class FlowNCBridge(QObject):
                 path.unlink()
             self._paths.pop(pid, None)
             self._scan_snapshot.pop(pid, None)
+            self._text_cache.pop(pid, None)
 
         self._state["programs"] = [
             p for p in self._state["programs"] if p["id"] not in ids_set
@@ -458,19 +462,24 @@ class FlowNCBridge(QObject):
             return self.getState()
             
         sel = list(self._state.get("selectedProgramIds", []))
+        sel_set = set(sel)
         changed = False
-        for pid in ids:
-            if selected and pid not in sel:
-                sel.append(pid)
+        if selected:
+            for pid in ids:
+                if pid not in sel_set:
+                    sel.append(pid)
+                    sel_set.add(pid)
+                    changed = True
+        else:
+            remover = {pid for pid in ids if pid in sel_set}
+            if remover:
+                sel = [pid for pid in sel if pid not in remover]
                 changed = True
-            elif not selected and pid in sel:
-                sel.remove(pid)
-                changed = True
-                
+
         if changed:
             self._state["selectedProgramIds"] = sel
             self._recompute_summary()
-            
+
         return self.getState()
 
     @Slot(result=str)
@@ -494,6 +503,7 @@ class FlowNCBridge(QObject):
             i for i in self._state.get("selectedProgramIds", []) if i != program_id
         ]
         self._paths.pop(program_id, None)
+        self._text_cache.pop(program_id, None)
         self._recompute_summary()
         return self.getState()
 
@@ -537,7 +547,8 @@ class FlowNCBridge(QObject):
         ]
         self._state["savedModels"] = load_models(app_paths.models_path())
 
-        self.stateChanged.emit(self.getState())
+        # O callback JS deste slot ja renderiza o estado retornado — sem emit
+        # para nao renderizar a tela duas vezes.
         return self.getState()
 
     @Slot(str, result=str)
@@ -574,7 +585,6 @@ class FlowNCBridge(QObject):
         ]
         self._state["savedModels"] = load_models(app_paths.models_path())
 
-        self.stateChanged.emit(self.getState())
         return self.getState()
 
     @Slot(str, result=str)
@@ -586,7 +596,6 @@ class FlowNCBridge(QObject):
             models = json.loads(models_json)
             save_models(app_paths.models_path(), models)
             self._state["savedModels"] = models
-            self.stateChanged.emit(self.getState())
             return self.getState()
         except Exception as exc:
             return self._err(f"Erro ao salvar modelos: {exc}")
@@ -651,7 +660,6 @@ class FlowNCBridge(QObject):
                 {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
                 for e in library
             ]
-            self.stateChanged.emit(self.getState())
             return self.getState()
         except Exception as exc:
             return self._err(f"Erro ao salvar snippet: {exc}")
@@ -676,7 +684,6 @@ class FlowNCBridge(QObject):
                 {"find": e.find, "replace": e.replace, "label": e.label, "tags": list(e.tags)}
                 for e in library
             ]
-            self.stateChanged.emit(self.getState())
             return self.getState()
         except Exception as exc:
             return self._err(f"Erro ao deletar snippet: {exc}")
@@ -889,9 +896,13 @@ class FlowNCBridge(QObject):
         edicoes = [e for (_i, e) in self._edits]
         quando = datetime.now().strftime("%d/%m %H:%M")
         prog_por_id = {p["id"]: p for p in self._state["programs"]}
+        escopos = self._escopos_das_edicoes(edicoes)
         for program_id, path in list(self._paths.items()):
             prog = prog_por_id.get(program_id)
             if prog is None:
+                continue
+            # Nenhuma edicao toca este programa: nao le nem grava nada.
+            if not any(esc is None or program_id in esc for esc in escopos):
                 continue
             snapshot_ns = self._scan_snapshot.get(program_id)
             if snapshot_ns is not None:
@@ -953,7 +964,6 @@ class FlowNCBridge(QObject):
     def clearEdits(self) -> str:
         """Limpa manualmente todas as edicoes do lote."""
         self._reset_edits()
-        self.stateChanged.emit(self.getState())
         return self.getState()
 
     @Slot(str, result=str)
@@ -977,12 +987,11 @@ class FlowNCBridge(QObject):
             path = self._paths.get(p["id"])
             if path is None:
                 continue
-            try:
-                texto, _info = read_file(path)
-            except Exception:  # noqa: BLE001 — programa ilegivel sai do relatorio
+            res = self._texto_cacheado(p["id"], path)
+            if res is None:
                 continue
             counts = [
-                len(find_spans(texto, c, Mode.AUTO, case_sensitive=True)) for c in codes
+                len(find_spans(res[1], c, Mode.AUTO, case_sensitive=True)) for c in codes
             ]
             rows.append({"program": p["name"], "counts": counts})
 
@@ -1086,6 +1095,7 @@ class FlowNCBridge(QObject):
                 # mantem o mapa de paths coerente com o novo nome no disco
                 self._paths.pop(origem_name, None)
                 self._paths[novo_name] = res.novo_path
+                self._text_cache.pop(origem_name, None)
                 
                 # Atualiza o id/name do programa correspondente no estado
                 for p in self._state["programs"]:
@@ -1201,6 +1211,40 @@ class FlowNCBridge(QObject):
                 return candidate
             idx += 1
 
+    @staticmethod
+    def _escopos_das_edicoes(edicoes: list[Edicao]) -> list[set[str] | None]:
+        """Conjunto de nomes por edicao, calculado UMA vez (None = todos).
+
+        Substitui chamadas repetidas a `no_escopo`, que reconstruia o set a
+        cada programa x edicao.
+        """
+        return [
+            {Path(p).name for p in ed.programas} if ed.programas else None
+            for ed in edicoes
+        ]
+
+    def _texto_cacheado(self, name: str, path: Path) -> tuple[int | None, str] | None:
+        """Texto normalizado do programa, com cache por mtime_ns.
+
+        Devolve (mtime_ns, texto) ou None se o arquivo estiver ilegivel. So vai
+        ao disco quando o mtime mudou desde a ultima leitura.
+        """
+        try:
+            mtime_ns: int | None = path.stat().st_mtime_ns
+        except OSError:
+            mtime_ns = None
+        cached = self._text_cache.get(name) if mtime_ns is not None else None
+        if cached is not None and cached[0] == mtime_ns:
+            return mtime_ns, cached[1]
+        try:
+            texto, _info = read_file(path)
+        except Exception:  # noqa: BLE001 — programa ilegivel sai da analise
+            return None
+        texto_norm = texto.replace("\r\n", "\n").replace("\r", "\n")
+        if mtime_ns is not None:
+            self._text_cache[name] = (mtime_ns, texto_norm)
+        return mtime_ns, texto_norm
+
     def _scan_lote(self) -> Any:
         programas: dict[str, str] = {}
         edicoes = [e for (_i, e) in self._edits]
@@ -1208,24 +1252,23 @@ class FlowNCBridge(QObject):
         if not edicoes:
             return scan_lote([], {})
 
+        escopos = self._escopos_das_edicoes(edicoes)
         for p in self._state["programs"]:
             name = p["id"]
             # Apenas lê e analisa se o programa estiver no escopo de alguma edição planejada
-            if not any(no_escopo(ed, name) for ed in edicoes):
+            if not any(esc is None or name in esc for esc in escopos):
                 continue
 
             path = self._paths.get(name)
             if path is None:
                 continue
-            try:
-                texto, _info = read_file(path)
-            except Exception:  # noqa: BLE001 — programa ilegivel sai da conferencia
+            res = self._texto_cacheado(name, path)
+            if res is None:
                 continue
-            try:
-                self._scan_snapshot[name] = path.stat().st_mtime_ns
-            except OSError:
-                pass
-            programas[path.name] = texto.replace("\r\n", "\n").replace("\r", "\n")
+            mtime_ns, texto_norm = res
+            if mtime_ns is not None:
+                self._scan_snapshot[name] = mtime_ns
+            programas[path.name] = texto_norm
         return scan_lote(edicoes, programas)
 
     def _rebuild_derived(self) -> None:
@@ -1238,6 +1281,7 @@ class FlowNCBridge(QObject):
                 n_lookup[(idx, pp.nome)] = pp.n
         ren_por_origem = {Path(r.path).name: r for r in track_renomeacoes(
             [e for (_i, e) in self._edits])}
+        escopos = self._escopos_das_edicoes([e for (_i, e) in self._edits])
 
         for p in self._state["programs"]:
             chips: list[dict[str, Any]] = []
@@ -1245,7 +1289,8 @@ class FlowNCBridge(QObject):
             # Programa ja executado nesta sessao? (execucao gravada por publish)
             executado = bool(p.get("execucao"))
             for idx, (eid, ed) in enumerate(self._edits):
-                if not no_escopo(ed, name):
+                esc = escopos[idx]
+                if esc is not None and name not in esc:
                     continue
                 n = n_lookup.get((idx, name), 0)
                 if ed.tipo == "swap":
@@ -1281,16 +1326,19 @@ class FlowNCBridge(QObject):
                     }, status))
             p["chips"] = chips
 
-        nomes_programas = [p["id"] for p in self._state["programs"]]
-        self._state["edits"] = [
-            {
+        nomes_programas = {p["id"] for p in self._state["programs"]}
+        edits_estado: list[dict[str, Any]] = []
+        for idx, (eid, ed) in enumerate(self._edits):
+            esc = escopos[idx]
+            alcancados = nomes_programas if esc is None else esc & nomes_programas
+            status = StatusAlteracao.PENDENTE if alcancados else StatusAlteracao.ORFA
+            edits_estado.append({
                 "id": eid,
                 "type": ed.tipo,
                 "label": self._edit_label(ed),
-                "status": self._status_edicao(ed, nomes_programas).value,
-            }
-            for (eid, ed) in self._edits
-        ]
+                "status": status.value,
+            })
+        self._state["edits"] = edits_estado
         self._recompute_summary()
 
     @staticmethod
@@ -1340,13 +1388,6 @@ class FlowNCBridge(QObject):
         chip["status"] = status.value
         chip["conflict"] = status.conflict_legado
         return chip
-
-    @staticmethod
-    def _status_edicao(ed: Edicao, nomes_programas: list[str]) -> StatusAlteracao:
-        """Situacao da edicao no nivel do lote — detecta `orfa` (sem programa)."""
-        if not any(no_escopo(ed, nome) for nome in nomes_programas):
-            return StatusAlteracao.ORFA
-        return StatusAlteracao.PENDENTE
 
     @staticmethod
     def _edit_label(ed: Edicao) -> str:

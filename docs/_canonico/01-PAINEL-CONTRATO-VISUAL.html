@@ -2116,6 +2116,13 @@ window.FlowNC.render = function render(state){
     folderEl.classList.toggle('empty',!state.folder);
     folderTxt.textContent = state.folder || 'Nenhuma pasta selecionada';
   }
+  // Caminho rápido: se os programas/chips não mudaram (só a seleção), a lista
+  // não é reconstruída — só as caixinhas e contadores são atualizados.
+  const _progJson = JSON.stringify(state.programs||[]);
+  const _selOnly = window.FlowNC._progJson === _progJson
+    && document.getElementById('file-rows')
+    && document.getElementById('file-rows').childElementCount > 0;
+  window.FlowNC._progJson = _progJson;
   files = (state.programs||[]).map(p=>normalizeProgram(p,state));
   if(state.verify)renderVerify(state.verify);
   if(state.screen)goScreen(state.screen);
@@ -2161,8 +2168,12 @@ window.FlowNC.render = function render(state){
     savedModels = state.savedModels;
   }
 
-  refreshEmpty();
-  renderFiles();
+  if(_selOnly){
+    updateSelectionUI();
+  }else{
+    refreshEmpty();
+    renderFiles();
+  }
   updateStats();
   updateRenPreview();
   if (typeof refreshSaveDirty === 'function') refreshSaveDirty();
@@ -2777,7 +2788,7 @@ function renderFiles(){
         const _open=(activeEditorFileIdx===fi);
     const _dirty=undoStack2D[f.id]&&undoStack2D[f.id].length>0;
     entry.innerHTML=`
-      <div class="exprow${f.sel?' sel':''}${_open?' open':''}" onclick="rowEdit(${fi},event)">
+      <div class="exprow${f.sel?' sel':''}${_open?' open':''}" data-fi="${fi}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
         <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
@@ -2815,6 +2826,13 @@ function renderFiles(){
     }
     container.appendChild(entry);
   });
+  syncSelFooter();
+  ajustaOverflow();
+}
+
+// Cabeçalho/rodapé da seleção (checkbox mestre, contador, botões) — compartilhado
+// entre o render completo e o caminho rápido de seleção.
+function syncSelFooter(){
   const allSel=files.length>0&&files.every(f=>f.sel);
   const someSel=files.some(f=>f.sel);
   const master=document.getElementById('chk-all');
@@ -2827,32 +2845,56 @@ function renderFiles(){
   document.getElementById('btn-add').disabled=selN===0;
   const ah=document.getElementById('action-hint');
   if(ah)ah.textContent=selN>0?`Será aplicada aos ${selN} programa${selN>1?'s':''} marcado${selN>1?'s':''}.`:'Marque programas na lista para aplicar a edição montada acima.';
-  ajustaOverflow();
+}
+
+// Caminho rápido: atualiza só o estado visual de seleção das linhas já montadas.
+function updateSelectionUI(){
+  if(files.every(f=>!f.sel)){lastSelectedFi=null;}
+  checkBlocker();
+  document.querySelectorAll('#file-rows .exprow').forEach(row=>{
+    const fi=+row.dataset.fi;
+    const f=files[fi];
+    if(!f)return;
+    row.classList.toggle('sel',f.sel);
+    const chk=row.querySelector('.chk');
+    if(chk){
+      chk.classList.toggle('on',f.sel);
+      chk.setAttribute('aria-checked',String(f.sel));
+      chk.innerHTML=f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':'';
+    }
+  });
+  syncSelFooter();
 }
 
 // ===== ITEM-02: Overflow e Popover dos chips ocultados =====
 function ajustaOverflow() {
-  const cells = document.querySelectorAll('.chips-cell');
-  cells.forEach(cell => {
-    const chips = Array.from(cell.querySelectorAll('.chip, .aviso'));
+  // Em 3 fases para evitar reflow por célula: primeiro todos os resets
+  // (escritas), depois todas as medições (leituras), depois os ocultamentos.
+  const cells = Array.from(document.querySelectorAll('.chips-cell'));
+  const entries = cells.map(cell => {
     const more = cell.querySelector('.chip-more');
-    if (!more) return;
-    
+    if (!more) return null;
+    const chips = Array.from(cell.querySelectorAll('.chip, .aviso'));
     chips.forEach(c => c.style.display = '');
     more.style.display = 'none';
-    
-    const cellWidth = cell.clientWidth;
+    return { cell, chips, more };
+  });
+  const medidas = entries.map(e => e ? {
+    cellWidth: e.cell.clientWidth,
+    widths: e.chips.map(c => c.offsetWidth)
+  } : null);
+  entries.forEach((e, i) => {
+    if (!e) return;
+    const { chips, more } = e;
+    const { cellWidth, widths } = medidas[i];
     if (cellWidth <= 0) return;
-    
-    let totalWidth = 0;
+
     const gap = 5;
-    
-    const widths = chips.map(c => c.offsetWidth);
     const moreWidth = 38;
-    
-    totalWidth = widths.reduce((sum, w) => sum + w + gap, 0) - gap;
+
+    const totalWidth = widths.reduce((sum, w) => sum + w + gap, 0) - gap;
     if (totalWidth <= cellWidth) return;
-    
+
     const candidates = chips.map((c, idx) => ({
       el: c,
       width: widths[idx],
@@ -2894,6 +2936,8 @@ function ajustaOverflow() {
     }
   });
 }
+
+
 
 function openChipsPopover(e, fi) {
   e.stopPropagation();
@@ -3012,6 +3056,7 @@ function toggleSel(fi){
 function toggleAll(){
   const any=files.some(f=>!f.sel);
   const b=_bridge();
+  if(b&&b.selectPrograms){b.selectPrograms(JSON.stringify(files.map(f=>f.id)),any,_applyState);updateRenPreview();return;}
   if(b&&b.selectProgram){files.forEach(f=>b.selectProgram(f.id,any,_applyState));updateRenPreview();return;}
   files.forEach(f=>f.sel=any);renderFiles();updateStats();updateRenPreview();
 }
@@ -3032,14 +3077,14 @@ function rowEdit(fi, event){
       const end = Math.max(lastSelectedFi, fi);
       const targetState = true;
       const b = _bridge();
+      const ids = [];
       for (let i = start; i <= end; i++) {
-        if (b && b.selectProgram) {
-          b.selectProgram(files[i].id, targetState, _applyState);
-        } else {
-          files[i].sel = targetState;
-        }
+        ids.push(files[i].id);
+        if (!b || !b.selectPrograms) files[i].sel = targetState;
       }
-      if (!b || !b.selectProgram) {
+      if (b && b.selectPrograms) {
+        b.selectPrograms(JSON.stringify(ids), targetState, _applyState);
+      } else {
         renderFiles();
         updateStats();
         updateRenPreview();

@@ -39,7 +39,6 @@ class FolderMonitor(QObject):
         super().__init__(parent)
         self._watcher = QFileSystemWatcher(self)
         self._watcher.directoryChanged.connect(self._arm_refresh)
-        self._watcher.fileChanged.connect(self._arm_refresh)
 
         self._poll = QTimer(self)
         self._poll.setInterval(poll_interval_ms)
@@ -140,13 +139,15 @@ class FolderMonitor(QObject):
         if watched:
             self._watcher.removePaths(watched)
 
-    def _sync_watchers(self, files: Iterable[Path]) -> None:
+    def _sync_watchers(self, _files: Iterable[Path]) -> None:
+        # Vigia SOMENTE a pasta: um watcher por arquivo custava um handle do
+        # Windows por programa. Alteracao de conteudo de arquivo e coberta pelo
+        # polling (snapshot de mtime/size a cada ciclo).
         root = self._folder_root
         if root is None or not root.exists():
             return
 
         desired = {str(root)}
-        desired.update(str(path) for path in files)
         current = set(self._watcher.files()) | set(self._watcher.directories())
         remove = [path for path in current if path not in desired]
         add = [path for path in desired if path not in current]
