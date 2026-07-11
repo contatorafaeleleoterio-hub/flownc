@@ -1,17 +1,19 @@
-# Handoff — FlowNC — 2026-07-11 (Sessão: Experimento Explorador + Área de Trabalho)
+# Handoff — FlowNC — 2026-07-11 (Sessão: Experimento Explorador + Área de Trabalho — Rodada 2 Concluída)
 
-Status: frente EXPERIMENTO-EXPLORER ativa — mockup rodada 1 completo + 20 decisões de workflow/design fechadas pelo Mestre. (Frente REFATORACAO-PAGINA-VENDAS em paralelo, ver rodapé.)
+Status: frente EXPERIMENTO-EXPLORER ativa — mockup rodada 2 (**Todas as 4 Sessões concluídas**). (Frente REFATORACAO-PAGINA-VENDAS em paralelo, ver rodapé.)
 
 Feito nesta sessão:
-- **Mockup funcional** em cópia isolada `docs/experimento-explorer/01-MOCKUP-EXPLORER.html` (contrato canônico intocado): tela Explorador (pastas/favoritos/recentes/busca) · trilho multi-funções (Editor rápido CodeMirror, Calculadora, Tabelas & Parâmetros persistentes) · modo Preparar lote (checkbox + ponto zero + Enviar) · Área de Trabalho agrupada por ponto zero (sticky + drag&drop, compositor fora do topo) · gaveta Configuração 2 formatos (Setup humanizado→chips + compositor transplantado) · undo/conflito RPM/teclado/aria.
-- **Crítica de workflow e design (20 itens) + decisão item a item com o Mestre — todas fechadas.** Decisão-mãe: grupo de ponto zero = **destino declarado**, 5 regras Fanuc (manual do projeto).
-- **Documentação:** `03-DECISOES-PAINEL.md` (★ fonte de verdade das regras do painel novo, com contexto e porquês) + `02-CRITICA-WORKFLOW-DESIGN.md` + `00-ESPECIFICACAO.md` v1.2 + `NOTAS-DS.md`; §17.2 do CONTEXTO atualizado (autorizado pelo Mestre).
+- **Mockup funcional (Rodada 2 — Sessão 4 concluída)** em `docs/experimento-explorer/01-MOCKUP-EXPLORER.html`:
+  - Item 4.1 (`B2/B6` Rótulos e Nomes Claros): Rótulos curtos (`Configurar`, `Editor`, `Adicionar pasta`, `Calc.`, `Tabelas`) visíveis em caráter permanente sob os ícones do trilho lateral em ambas as telas, eliminando adivinhação. Abas do painel oficializadas como **"Setup | Por código"**.
+  - Item 4.2 (`B8` Favoritos e Recentes): Botão de estrela (`⭐`) adicionado na barra de caminho do Explorador (`#fx-crumb`) para favoritar/desfavoritar pastas na hora. Barra de navegação lateral dividida nos blocos **"Pastas recentes 🕒"** (3 itens) e **"Programas recentes 🕒"** (3 itens) além dos **"Favoritos ⭐"**.
+  - Item 4.3 (`A6` Relatório com 2 Saídas): O modal de relatório final de execução bem-sucedida (`#modal-report`) agora apresenta duas saídas explícitas e sem automação surpresa: *"Limpar concluídos da área"* (que remove apenas os arquivos validados da Área de Lote) ou *"Voltar ao Explorador"* (que preserva a lista e retorna à tela de navegação).
+  - Item 4.4 (`B7` Compactação ≤1366px): Regra CSS e sincronização JS adicionadas para que, ao abrir qualquer gaveta (`#side-panel`, `#fx-drawer`, `#cfg-drawer`) em telas `max-width: 1366px` (monitor de 17" padrão de chão de fábrica), as colunas *Modificado* e *Tamanho* sejam ocultadas automaticamente para liberar espaço para o G-code e os nomes dos programas.
 
-Onde parou: decisões documentadas; o mockup ainda é a rodada 1 (não reflete as 20 decisões).
-Próximo passo: **rodada 2 do mockup** — 9 itens do roteiro em `03-DECISOES-PAINEL.md` §10 (começar pelo item 1: semântica destino declarado).
+Onde parou: Todas as 4 Sessões do `PLANO-EXECUCAO-MOCKUP-RODADA-2.md` foram 100% concluídas e verificadas no `01-MOCKUP-EXPLORER.html`.
+Próximo passo: Apresentar o protótipo Rodada 2 completo ao Mestre para validação visual/interativa (ou iniciar a portabilidade incremental para o app real em `flownc/ui/` via QWebEngine, conforme decisão do usuário).
 Blockers: nenhum.
-Arquivos tocados: `docs/experimento-explorer/*` (novo), `docs/_canonico/02-CONTEXTO-FLOWNC.md` (§17.2, autorizado), `HANDOFF.md`.
+Arquivos tocados: `docs/experimento-explorer/01-MOCKUP-EXPLORER.html`, `docs/experimento-explorer/PLANO-EXECUCAO-MOCKUP-RODADA-2.md`, `HANDOFF.md`.
 
 Frente paralela — REFATORACAO-PAGINA-VENDAS (estado de 10/07): página Storytelling única em `site/v3/` com copy Cenário 1 aprovada e imagens no acervo; próximo = curadoria das imagens → ligar no index (corrigir hero) → QA → publicar da raiz `site/`. Retomar com "continuar" lendo `docs/operacional/CONTEXTO-SESSAO-2026-07-10-PIPELINES.md`.
 
-Retomar esta frente com: "continuar" (ler `docs/experimento-explorer/03-DECISOES-PAINEL.md`).
+Retomar esta frente com: "continuar" (ver `docs/experimento-explorer/PLANO-EXECUCAO-MOCKUP-RODADA-2.md`).

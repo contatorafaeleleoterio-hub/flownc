@@ -614,8 +614,8 @@ button{font-family:inherit;}
   display:flex;flex-direction:column;align-items:center;gap:6px;
   transition:background var(--t),color var(--t),border-color var(--t);}
 .drawer-tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-/* Item 4 — rail direito apenas com ícones; rótulo continua acessível via title/aria-label */
-.drawer-tab .dt-lbl{display:none;}
+/* Item 4.1 (B2) — rótulo curto permanente sob cada ícone no trilho lateral */
+.drawer-tab .dt-lbl{display:block;font:500 10px/1.2 var(--sans);color:inherit;text-align:center;}
 .drawer-tab:hover{background:var(--sec-tint);color:var(--tx-1);}
 .drawer-tab:focus-visible{outline:none;box-shadow:var(--ring);}
 .drawer-tab.active{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
@@ -1262,7 +1262,7 @@ button{font-family:inherit;}
 .fx-list{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;}
 .fx-list::-webkit-scrollbar{width:8px;}
 .fx-list::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-.fxhead,.fxrow{display:grid;grid-template-columns:24px minmax(0,1fr) 92px 116px 76px;gap:10px;align-items:center;
+.fxhead,.fxrow{display:grid;grid-template-columns:24px minmax(0,1fr) 150px 116px 76px;gap:10px;align-items:center;
   padding:0 var(--sp-12);}
 .fxhead{position:sticky;top:0;z-index:2;height:32px;background:var(--zone);border-bottom:1px solid var(--border);
   font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-3);}
@@ -1279,6 +1279,12 @@ button{font-family:inherit;}
 .fxrow .ftype,.fxrow .fdt,.fxrow .fsz{font:400 11.5px/1 var(--sans);color:var(--tx-2);white-space:nowrap;}
 .fxrow .fsz{text-align:right;font-family:var(--mono);}
 .fxhead .h-sz{text-align:right;}
+.fx-badges{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;min-width:0;overflow:hidden;}
+.fx-badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:var(--radius-sm);font:700 11px/1 var(--mono);border:1px solid transparent;white-space:nowrap;}
+.fx-badge.wcs{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent-ac);}
+.fx-badge.tool{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);}
+.fx-badge.rpm{background:var(--info-bg);border-color:var(--info-bd);color:var(--info);}
+.fx-badge.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
 /* Estado vazio da pasta */
 .fx-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-8);
   padding:var(--sp-48) var(--sp-16);color:var(--tx-2);text-align:center;}
@@ -1293,8 +1299,37 @@ button{font-family:inherit;}
   font:400 11px/1 var(--sans);color:var(--tx-2);}
 .fx-status .sep{color:var(--tx-3);}
 
-@media(max-width:1280px){.fxhead .h-sz,.fxrow .fsz{display:none;}.fxhead,.fxrow{grid-template-columns:24px minmax(0,1fr) 92px 116px;}}
-@media(max-width:1080px){.fx-nav{width:180px;}.fxhead .h-dt,.fxrow .fdt{display:none;}.fxhead,.fxrow{grid-template-columns:24px minmax(0,1fr) 92px;}}
+@media(max-width:1280px){.fxhead .h-sz,.fxrow .fsz{display:none;}.fxhead,.fxrow{grid-template-columns:24px minmax(0,1fr) 150px 116px;}}
+@media(max-width:1080px){.fx-nav{width:180px;}.fxhead .h-dt,.fxrow .fdt{display:none;}.fxhead,.fxrow{grid-template-columns:24px minmax(0,1fr) 140px;}}
+
+/* Item 4.4 (B7) — compactação automática em telas ≤1366px quando gaveta aberta */
+@media(max-width:1366px){
+  body:has(#side-panel.open) .fxhead .h-dt, body:has(#side-panel.open) .fxhead .h-sz,
+  body:has(#side-panel.open) .fxrow .fdt, body:has(#side-panel.open) .fxrow .fsz,
+  body:has(#cfg-drawer.open) .fxhead .h-dt, body:has(#cfg-drawer.open) .fxhead .h-sz,
+  body:has(#cfg-drawer.open) .fxrow .fdt, body:has(#cfg-drawer.open) .fxrow .fsz,
+  body:has(#fx-drawer.open) .fxhead .h-dt, body:has(#fx-drawer.open) .fxhead .h-sz,
+  body:has(#fx-drawer.open) .fxrow .fdt, body:has(#fx-drawer.open) .fxrow .fsz,
+  body.drawer-active .fxhead .h-dt, body.drawer-active .fxhead .h-sz,
+  body.drawer-active .fxrow .fdt, body.drawer-active .fxrow .fsz { display:none !important; }
+  body:has(#side-panel.open) .fxhead, body:has(#side-panel.open) .fxrow,
+  body:has(#cfg-drawer.open) .fxhead, body:has(#cfg-drawer.open) .fxrow,
+  body:has(#fx-drawer.open) .fxhead, body:has(#fx-drawer.open) .fxrow,
+  body.drawer-active .fxhead, body.drawer-active .fxrow { grid-template-columns:24px minmax(0,1fr) 140px !important; }
+
+  body:has(#side-panel.open) .exphead .col-dt, body:has(#side-panel.open) .exphead .col-sz,
+  body:has(#side-panel.open) .exprow .dt, body:has(#side-panel.open) .exprow .sz,
+  body:has(#cfg-drawer.open) .exphead .col-dt, body:has(#cfg-drawer.open) .exphead .col-sz,
+  body:has(#cfg-drawer.open) .exprow .dt, body:has(#cfg-drawer.open) .exprow .sz,
+  body:has(#fx-drawer.open) .exphead .col-dt, body:has(#fx-drawer.open) .exphead .col-sz,
+  body:has(#fx-drawer.open) .exprow .dt, body:has(#fx-drawer.open) .exprow .sz,
+  body.drawer-active .exphead .col-dt, body.drawer-active .exphead .col-sz,
+  body.drawer-active .exprow .dt, body.drawer-active .exprow .sz { display:none !important; }
+  body:has(#side-panel.open) .exphead, body:has(#side-panel.open) .exprow,
+  body:has(#cfg-drawer.open) .exphead, body:has(#cfg-drawer.open) .exprow,
+  body:has(#fx-drawer.open) .exphead, body:has(#fx-drawer.open) .exprow,
+  body.drawer-active .exphead, body.drawer-active .exprow { grid-template-columns:28px minmax(0,1fr) 176px !important; }
+}
 
 /* --- Trilho contextual por tela: abas do Lote × abas do Explorador --- */
 html[data-screen="explorer"] .drawer-tab.lote-only{display:none;}
@@ -1415,7 +1450,24 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   border-bottom:1px solid var(--accent-bd);background:var(--accent-bg);}
 .fx-prep-bar.on{display:flex;animation:fxPrepIn var(--t) cubic-bezier(.4,0,.2,1);}
 @keyframes fxPrepIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
-.fx-prep-count{font:600 12px/1.2 var(--sans);color:var(--tx-1);white-space:nowrap;}
+.fx-prep-count-btn{border:1px solid var(--accent-bd);background:var(--surface);color:var(--tx-1);
+  font:600 12px/1.2 var(--sans);padding:5px 10px;border-radius:var(--radius-sm);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:all var(--t-fast);white-space:nowrap;}
+.fx-prep-count-btn:hover{background:var(--accent-bg);border-color:var(--accent);}
+.cart-popover{position:absolute;top:calc(100% + 6px);left:0;z-index:100;width:280px;max-height:300px;
+  overflow-y:auto;background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);box-shadow:0 8px 24px rgba(0,0,0,0.35);padding:8px 0;display:none;
+  flex-direction:column;}
+.cart-popover.on{display:flex;animation:fxPrepIn var(--t-fast) var(--ease);}
+.cart-pop-hd{font:700 10px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);
+  padding:4px 12px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;
+  font:500 12px/1.2 var(--mono);color:var(--tx-1);transition:background var(--t-fast);}
+.cart-item:hover{background:var(--sec-tint);}
+.cart-item .ci-path{font:400 11px/1.2 var(--sans);color:var(--tx-3);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cart-rm{border:none;background:transparent;color:var(--tx-3);cursor:pointer;padding:2px 4px;border-radius:4px;font:600 13px/1 var(--sans);}
+.cart-rm:hover{color:var(--err);background:var(--err-bg);}
+.cart-empty{padding:16px;text-align:center;font:400 12px/1.4 var(--sans);color:var(--tx-3);}
 .fx-prep-lbl{font:700 10px/1.2 var(--sans);color:var(--tx-2);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;}
 .fx-prep-bar .segb{padding:8px 13px;font-family:var(--mono);font-weight:600;}
 .fx-prep-link{border:none;background:none;color:var(--brand-blue);font:600 12px/1.2 var(--sans);
@@ -1425,6 +1477,15 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
 .fxrow:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--info);}
 .fxrow.is-folder:focus-visible,.fxrow.active:focus-visible{box-shadow:inset 0 0 0 2px var(--info),inset 2px 0 0 var(--accent);}
 #fx-prep-btn.active{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--tx-1);}
+
+@keyframes arrived-pulse-kf {
+  0% { background-color: var(--accent-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+  70% { background-color: var(--accent-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+  100% { background-color: var(--surface); box-shadow: inset 0 0 0 0px transparent; }
+}
+.file-entry.arrived-pulse {
+  animation: arrived-pulse-kf 1.8s var(--ease) forwards;
+}
 
 /* --- Área de Trabalho (experimento): compositor sai do topo, lista em tela cheia --- */
 #sc-lote .lote-editor{display:none !important;} /* as 4 funções migram p/ a gaveta de configuração (Etapa 7) */
@@ -1485,6 +1546,9 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--tx-3);}
 .cfg-empty .eic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;}
 .cfg-empty p{font:400 12px/1.5 var(--sans);max-width:300px;}
+/* Resumo Vivo (Prévia em tempo real) */
+.cfg-live-summary{padding:10px 16px;background:var(--accent-bg);border-top:1px solid var(--accent-bd);
+  font:500 12px/1.4 var(--sans);color:var(--tx-1);display:none;align-items:center;gap:6px;flex-wrap:wrap;}
 /* Rodapé sticky com CTA terminal */
 .cfg-foot{flex:none;padding:var(--sp-12) var(--sp-16);border-top:1px solid var(--border);background:var(--surface-2);}
 .cfg-foot .btn.cta{width:100%;justify-content:center;}
@@ -1764,11 +1828,15 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
           <!-- Navegação esquerda -->
           <aside class="fx-nav" aria-label="Navegação de pastas">
             <div class="fx-nav-sec">
-              <div class="fx-nav-hd">Favoritos</div>
+              <div class="fx-nav-hd">Favoritos ⭐</div>
               <div id="fx-favs"></div>
             </div>
             <div class="fx-nav-sec">
-              <div class="fx-nav-hd">Recentes</div>
+              <div class="fx-nav-hd">Pastas recentes 🕒</div>
+              <div id="fx-recent-folders"></div>
+            </div>
+            <div class="fx-nav-sec">
+              <div class="fx-nav-hd">Programas recentes 🕒</div>
               <div id="fx-recents"></div>
             </div>
             <div class="fx-nav-sec">
@@ -1803,7 +1871,10 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
 
               <!-- Barra de preparação (aparece só no modo Preparar lote) -->
               <div class="fx-prep-bar" id="fx-prep-bar" role="region" aria-label="Preparação de lote">
-                <span class="fx-prep-count" id="fx-prep-count" role="status" aria-live="polite">0 selecionados</span>
+                <div style="position:relative;display:inline-flex;align-items:center;">
+                  <button type="button" class="fx-prep-count-btn" id="fx-prep-count" onclick="fxToggleCartPopover(event)" aria-haspopup="true" aria-expanded="false" title="Clique para ver ou remover os programas selecionados no carrinho multi-pasta">0 selecionados ▾</button>
+                  <div class="cart-popover" id="cart-popover" role="dialog" aria-label="Carrinho de programas selecionados"></div>
+                </div>
                 <button class="fx-prep-link" id="fx-prep-all" onclick="fxPrepAll()">Selecionar todos</button>
                 <span style="flex:1"></span>
                 <span class="fx-prep-lbl">Ponto zero</span>
@@ -1819,7 +1890,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
                 <div class="fxhead">
                   <div></div>
                   <div>Nome</div>
-                  <div>Tipo</div>
+                  <div>Códigos</div>
                   <div class="h-dt">Modificado</div>
                   <div class="h-sz">Tamanho</div>
                 </div>
@@ -2111,6 +2182,10 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
       Abrir no Verificador
     </button>
     <span class="exec-gap" aria-hidden="true"></span>
+    <button class="btn ghost" id="btn-conferir" onclick="openCheckReport()" title="Confira os avisos e a conversão automática do Ponto Zero antes de gravar">
+      <svg viewBox="0 0 18 18"><path d="M9 2a7 7 0 1 0 7 7 7 7 0 0 0-7-7zm-.5 10.5L5 9l1.4-1.4 2.1 2.1 4.1-4.1L14 7l-5.5 5.5z"/></svg>
+      Conferir
+    </button>
     <button class="btn cta" id="btn-exec" onclick="openConfirm()" disabled>
       <svg viewBox="0 0 18 18"><path d="M4 3l11 6-11 6V3z"/></svg>
       Executar
@@ -2133,14 +2208,13 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   <button class="drawer-tab lote-only" id="tab-imp" onclick="openImporter()" title="Adicionar programas" aria-label="Adicionar programas">
     <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
     <span class="dt-lbl">Adicionar pasta</span></button>
-  <!-- Abas do Explorador (experimento) -->
   <button class="drawer-tab fx-only" id="fxtab-editor" onclick="fxDrawerToggle('editor')" title="Editor rápido" aria-label="Editor rápido">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg>
     <span class="dt-lbl">Editor</span></button>
-  <button class="drawer-tab fx-only" id="fxtab-calc" onclick="fxDrawerToggle('calc')" title="Calculadora" aria-label="Calculadora">
+  <button class="drawer-tab" id="fxtab-calc" onclick="fxDrawerToggle('calc')" title="Calculadora" aria-label="Calculadora">
     <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
     <span class="dt-lbl">Calc.</span></button>
-  <button class="drawer-tab fx-only" id="fxtab-tables" onclick="fxDrawerToggle('tables')" title="Tabelas &amp; Parâmetros" aria-label="Tabelas e Parâmetros">
+  <button class="drawer-tab" id="fxtab-tables" onclick="fxDrawerToggle('tables')" title="Tabelas &amp; Parâmetros" aria-label="Tabelas e Parâmetros">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M3 14.5h18"/></svg>
     <span class="dt-lbl">Tabelas</span></button>
 </div>
@@ -2204,7 +2278,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
     <div class="sp-ic edit" id="fx-drawer-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></div>
     <div style="flex:1;min-width:0">
       <div class="sp-title" id="fx-drawer-title">Editor rápido</div>
-      <div class="sp-sub" id="fx-drawer-sub">Alterna entre os programas da pasta sem sair do Explorador</div>
+      <div class="sp-sub" id="fx-drawer-sub">Salvar grava direto no arquivo</div>
     </div>
     <button class="btn ghost" style="margin-left:auto;flex:none" onclick="fxDrawerClose()" aria-label="Fechar">
       <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg> Fechar</button>
@@ -2257,6 +2331,10 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
           <button class="fx-calc-key eq" onclick="fxCalcKey('=')" title="Calcular (Enter)">=</button>
         </div>
         <p style="font:400 11px/1.5 var(--sans);color:var(--tx-3)">Digite direto pelo teclado — Enter calcula, Backspace apaga.</p>
+        <button type="button" class="btn cta sm" id="btn-use-rpm" onclick="fxCalcUseInRpm()" style="margin-top:8px;width:100%;font:600 12px/1.2 var(--sans);padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <svg viewBox="0 0 16 16" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;"><path d="M3 8l3.5 3.5L13 4"/></svg>
+          Usar no campo RPM (S)
+        </button>
       </div>
       <div class="fx-calc-hist">
         <div class="hd">Histórico</div>
@@ -2299,7 +2377,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   <div class="cfg-mode">
     <div class="seg" role="group" aria-label="Formato do painel">
       <button class="segb on" id="cfgm-setup" onclick="cfgSetMode('setup')" style="font-family:var(--sans)">Setup</button>
-      <button class="segb" id="cfgm-simple" onclick="cfgSetMode('simple')" style="font-family:var(--sans)">4 funções</button>
+      <button class="segb" id="cfgm-simple" onclick="cfgSetMode('simple')" style="font-family:var(--sans)">Por código</button>
     </div>
     <span class="cfg-mode-hint" id="cfg-mode-hint">Você escolhe a intenção — o FlowNC converte em G-code.</span>
   </div>
@@ -2319,14 +2397,14 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
         <div class="cfg-block">
           <div class="cfg-blk-hd"><span class="t">Ferramenta &amp; compensação</span><button class="cfg-rep" onclick="cfgReplicate('tool')">Replicar no grupo</button></div>
           <div class="cfg-row">
-            <span class="cfg-mini-lbl">T</span><input class="fin num" id="cfg-t" type="number" min="1" max="99" placeholder="—" oninput="cfgToolAuto()">
-            <span class="cfg-mini-lbl">H</span><input class="fin num" id="cfg-h" type="number" min="0" max="99" placeholder="—">
+            <span class="cfg-mini-lbl">T</span><input class="fin num" id="cfg-t" type="number" min="1" max="99" placeholder="—" oninput="cfgToolAuto();cfgUpdateLiveSummary()">
+            <span class="cfg-mini-lbl">H</span><input class="fin num" id="cfg-h" type="number" min="0" max="99" placeholder="—" oninput="cfgUpdateLiveSummary()">
           </div>
           <div class="cfg-hint">Escolher a ferramenta preenche a compensação com o mesmo número (T5 → H5) — dá para ajustar depois.</div>
         </div>
         <div class="cfg-block">
           <div class="cfg-blk-hd"><span class="t">Rotação máxima (RPM)</span><button class="cfg-rep" onclick="cfgReplicate('rpm')">Replicar no grupo</button></div>
-          <div class="cfg-row"><span class="cfg-mini-lbl">S</span><input class="fin num" id="cfg-rpm" type="number" min="0" step="100" placeholder="—" style="width:120px"></div>
+          <div class="cfg-row"><span class="cfg-mini-lbl">S</span><input class="fin num" id="cfg-rpm" type="number" min="0" step="100" placeholder="—" style="width:120px" oninput="cfgUpdateLiveSummary()"><button type="button" class="btn ghost sm" onclick="fxDrawerOpen('calc')" title="Abrir Calculadora para calcular e preencher o RPM" style="margin-left:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px;color:var(--brand-blue);border:1px solid var(--accent-bd);font:600 11px/1.2 var(--sans);"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> Calc.</button></div>
           <div class="cfg-hint" id="cfg-rpm-hint">O valor substitui a rotação (S) existente no programa.</div>
         </div>
         <div class="cfg-block">
@@ -2348,7 +2426,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
             Girar o programa (G68)
           </label>
           <div class="cfg-row" id="cfg-rot-fields">
-            <span class="cfg-mini-lbl">Ângulo</span><input class="fin num" id="cfg-ang" type="number" step="0.1" value="45">
+            <span class="cfg-mini-lbl">Ângulo</span><input class="fin num" id="cfg-ang" type="number" step="0.1" value="45" oninput="cfgUpdateLiveSummary()">
             <span class="cfg-mini-lbl">°</span>
             <div class="seg" id="cfg-dir">
               <button class="segb on" data-dir="cw" onclick="cfgDirPick('cw')" style="font-family:var(--sans)">Direita</button>
@@ -2362,6 +2440,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
     <!-- Formato 4 funções (compositor transplantado via JS no boot) -->
     <div class="cfg-pane" id="cfg-pane-simple"></div>
   </div>
+  <div class="cfg-live-summary" id="cfg-live-summary" style="display:none;" role="status" aria-live="polite"></div>
   <div class="cfg-foot" id="cfg-foot">
     <button class="btn cta" id="cfg-apply" onclick="cfgApplyClick()" disabled>
       <svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg>
@@ -2395,6 +2474,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
     <div class="modal-title">Confirmar execução</div>
     <div class="modal-sub">As alterações planejadas serão aplicadas e os arquivos originais sobrescritos. Esta ação não pode ser desfeita.</div>
     <div class="modal-stats" id="modal-stats"></div>
+    <div class="modal-groups-sel" id="modal-groups-sel" style="margin:12px 0;display:flex;flex-direction:column;gap:8px;max-height:160px;overflow-y:auto;text-align:left;"></div>
     <div class="modal-actions">
       <button class="btn ghost" onclick="closeConfirm()">Cancelar</button>
       <button class="btn cta md" onclick="executeAll()">Confirmar e executar</button>
@@ -2419,8 +2499,9 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
     <div class="modal-title">Relatório de execução</div>
     <div class="modal-sub" id="report-sub"></div>
     <div class="report-list" id="report-list"></div>
-    <div class="modal-actions">
-      <button class="btn cta md" onclick="closeReport()">Fechar</button>
+    <div class="modal-actions" style="justify-content:flex-end;gap:8px;">
+      <button class="btn ghost md" onclick="reportClearCompleted()">Limpar concluídos da área</button>
+      <button class="btn cta md" onclick="reportBackToExplorer()">Voltar ao Explorador</button>
     </div>
   </div>
 </div>
@@ -3348,9 +3429,11 @@ function renderFiles(){
       return;
     }
     g.items.forEach(_it=>{
-    const f=_it.f, fi=_it.fi;
     const entry=document.createElement('div');
-    entry.className='file-entry';
+    entry.className='file-entry' + (f.justArrived ? ' arrived-pulse' : '');
+    if(f.justArrived){
+      setTimeout(()=>{ f.justArrived=false; if(entry)entry.classList.remove('arrived-pulse'); }, 1800);
+    }
     entry.draggable=true;
     entry.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/fi',String(fi));ev.dataTransfer.effectAllowed='move';});
     entry.addEventListener('dragover',ev=>{ev.preventDefault();ev.dataTransfer.dropEffect='move';entry.classList.add('drop-before');});
@@ -3742,26 +3825,85 @@ function editChip(e,fi,ci){
   removeChip(fi,ci);
   toast('Corrigindo alteração — ajuste os dados acima e confirme');
 }
+// ===== WCS CHECKS (Destino Declarado - 5 Regras Fanuc) =====
+function fxCheckWCS(f){
+  fxEnsureGC(f.id);
+  const txt = GC[f.id] || fxOriginal[f.id] || '';
+  const destWo = f.wo || 'G54';
+  
+  const wcsMatches = txt.match(/\bG(5[4-9]|54\.1\s*P\d+)\b/g) || [];
+  const wcsSet = new Set(wcsMatches.map(m => m.replace(/\s+/g,'')));
+  const wcsList = Array.from(wcsSet);
+  
+  const hasG92OrG10 = /\bG92\b|\bG10\s*L2\b/.test(txt);
+  
+  let status = 'ok';
+  let msg = '';
+  let convertedTxt = txt;
+  
+  if(hasG92OrG10){
+    status = 'warn';
+    msg = `Atenção: G92/G10 L2 detectado (programa altera offsets por conta própria — confira antes).`;
+  } else if(wcsList.length === 0){
+    status = 'warn';
+    msg = `Programa sem ponto zero declarado no arquivo (${destWo} será inserido no bloco seguro).`;
+    convertedTxt = `${destWo}\n` + txt;
+  } else if(wcsList.length > 1){
+    status = 'warn';
+    msg = `Conflito WCS: múltiplos pontos zero encontrados (${wcsList.join(', ')}). O operador deve revisar — sem troca automática para ${destWo}.`;
+  } else {
+    const foundWcs = wcsList[0];
+    const count = wcsMatches.length;
+    if(foundWcs === destWo){
+      status = 'ok';
+      msg = `Ponto zero confirmado em ${destWo} (${count}×).`;
+    } else {
+      status = 'convert';
+      msg = `Encontrado ${foundWcs} (${count}×) → será ${destWo}.`;
+      const regex = new RegExp(`\\b` + foundWcs.replace(/\./g, '\\.') + `\\b`, 'g');
+      convertedTxt = txt.replace(regex, destWo);
+    }
+  }
+  
+  return { status, msg, destWo, wcsList, convertedTxt };
+}
+
 // ===== BLOCKER =====
 function checkBlocker(){
   const seen={};let blocker=false;
   files.forEach(f=>f.chips.forEach(c=>{if(c.type==='ren'){if(seen[c.newName])blocker=true;seen[c.newName]=true;}}));
   hasBlocker=blocker;
   document.getElementById('blocker-banner').style.display=blocker?'':'none';
-  const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
-  document.getElementById('btn-exec').disabled=totalEdits===0||blocker;
-  document.getElementById('btn-clear').disabled=totalEdits===0;
+  let totalEdits=0;
+  files.forEach(f=>{
+    const wcs = fxCheckWCS(f);
+    totalEdits += f.chips.length + (wcs.status === 'convert' ? 1 : 0);
+  });
+  document.getElementById('btn-exec').disabled=(totalEdits===0 && !files.some(f=>fxCheckWCS(f).status!=='ok'))||blocker;
+  const btnConf = document.getElementById('btn-conferir');
+  if(btnConf) btnConf.disabled = files.length===0;
+  document.getElementById('btn-clear').disabled=files.reduce((s,f)=>s+f.chips.length,0)===0;
 }
 // ===== STATS =====
 function updateStats(){
-  const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
-  const warns=files.reduce((s,f)=>s+f.chips.filter(c=>c.conflict).length,0);
-  const progsWithEdits=files.filter(f=>f.chips.length>0).length;
-  document.getElementById('s-progs').textContent=progsWithEdits;
+  let totalEdits=0;
+  let warns=0;
+  let progsCount=0;
+  files.forEach(f=>{
+    const wcs = fxCheckWCS(f);
+    const hasChips = f.chips && f.chips.length > 0;
+    const hasWcsAction = wcs.status === 'convert' || wcs.status === 'warn';
+    if(hasChips || hasWcsAction) progsCount++;
+    totalEdits += f.chips.length + (wcs.status === 'convert' ? 1 : 0);
+    warns += f.chips.filter(c=>c.conflict).length + (wcs.status === 'warn' ? 1 : 0);
+  });
+  document.getElementById('s-progs').textContent=progsCount;
   document.getElementById('s-edits').textContent=totalEdits;
   document.getElementById('s-warns').textContent=warns;
-  document.getElementById('btn-exec').disabled=totalEdits===0||hasBlocker;
-  document.getElementById('btn-clear').disabled=totalEdits===0;
+  document.getElementById('btn-exec').disabled=(totalEdits===0 && !files.some(f=>fxCheckWCS(f).status!=='ok'))||hasBlocker;
+  const btnConf = document.getElementById('btn-conferir');
+  if(btnConf) btnConf.disabled = files.length===0;
+  document.getElementById('btn-clear').disabled=files.reduce((s,f)=>s+f.chips.length,0)===0;
 }
 
 // ===== PAINEL (shell + modos) =====
@@ -3775,7 +3917,7 @@ function setActiveTab(mode){
   document.getElementById('tab-edit').classList.toggle('active',mode==='edit');
   document.getElementById('tab-imp').classList.toggle('active',mode==='import');
 }
-function openPanelShell(){document.getElementById('side-panel').classList.add('open');setActiveTab(panelMode);}
+function openPanelShell(){document.getElementById('side-panel').classList.add('open');document.body.classList.add('drawer-active');setActiveTab(panelMode);}
 // Aba "Editor" do trilho: reabre o editor do programa atual (ou o primeiro da área).
 function openEditorTab(){
   if(!files||!files.length){toast('Nenhum programa na área de trabalho');return;}
@@ -3796,7 +3938,7 @@ function renderEditList(){
 function openEditor(fi){
   toggleEditor2D(fi);
 }
-function closePanel(){document.getElementById('side-panel').classList.remove('open');setActiveTab(null);}
+function closePanel(){document.getElementById('side-panel').classList.remove('open');document.body.classList.remove('drawer-active');setActiveTab(null);}
 
 function renderGCode(id){
   const lines=(GC[id]||'').split('\n');
@@ -3851,50 +3993,113 @@ function openConfirm(){
   if(b&&b.runCheck){b.runCheck('',s=>{_applyState(s);_openConfirmUI();});return;}
   _openConfirmUI();
 }
-function _openConfirmUI(){
-  const totalEdits=files.reduce((s,f)=>s+f.chips.length,0);
-  const warns=files.reduce((s,f)=>s+f.chips.filter(c=>c.conflict).length,0);
-  const progs=files.filter(f=>f.chips.length>0).length;
+function openCheckReport(){
+  const b=_bridge();
+  if(b&&b.runCheck){b.runCheck('',s=>{_applyState(s);buildReport();document.getElementById('modal-report').classList.add('on');});return;}
+  buildReport();
+  document.getElementById('modal-report').classList.add('on');
+}
+let modalExecCheckedGroups = new Set();
+function renderConfirmStatsAndGroups(){
+  let progsCount=0;
+  let totalEdits=0;
+  let totalWarns=0;
+  files.forEach(f=>{
+    const wcs = fxCheckWCS(f);
+    const g = woOf(f);
+    if(!modalExecCheckedGroups.has(g)) return;
+    const hasChips = f.chips && f.chips.length > 0;
+    const hasWcsAction = wcs.status === 'convert' || wcs.status === 'warn';
+    if(hasChips || hasWcsAction) progsCount++;
+    totalEdits += (f.chips ? f.chips.length : 0) + (wcs.status === 'convert' ? 1 : 0);
+    totalWarns += (f.chips ? f.chips.filter(c=>c.conflict).length : 0) + (wcs.status === 'warn' ? 1 : 0);
+  });
   document.getElementById('modal-stats').innerHTML=`
-    <div class="ms-item"><div class="ms-num">${progs}</div><div class="ms-lbl">Programas</div></div>
+    <div class="ms-item"><div class="ms-num">${progsCount}</div><div class="ms-lbl">Programas</div></div>
     <div class="modal-divider"></div>
     <div class="ms-item"><div class="ms-num">${totalEdits}</div><div class="ms-lbl">Alterações</div></div>
     <div class="modal-divider"></div>
-    <div class="ms-item"><div class="ms-num${warns>0?' warn-num':''}">${warns}</div><div class="ms-lbl">Avisos</div></div>`;
+    <div class="ms-item"><div class="ms-num${totalWarns>0?' warn-num':''}">${totalWarns}</div><div class="ms-lbl">Avisos</div></div>`;
+  const allGroups = Array.from(new Set(files.map(f => woOf(f))));
+  const groupsBox = document.getElementById('modal-groups-sel');
+  if(groupsBox){
+    groupsBox.innerHTML = `<div style="font:700 11px/1.2 var(--sans);color:var(--tx-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Executar por grupo (fixação)</div>` + 
+      allGroups.map(g => {
+        const gFiles = files.filter(f => woOf(f) === g);
+        const gProgs = gFiles.length;
+        const gEdits = gFiles.reduce((acc, f) => acc + (f.chips ? f.chips.length : 0) + (fxCheckWCS(f).status === 'convert' ? 1 : 0), 0);
+        const isChecked = modalExecCheckedGroups.has(g);
+        return `<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid ${isChecked ? 'var(--accent-bd)' : 'var(--border)'};border-radius:var(--radius-sm);cursor:pointer;user-select:none;font:500 12px/1.2 var(--sans);">
+          <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleModalExecGroup('${g}', this.checked)" style="accent-color:var(--brand-blue);width:15px;height:15px;cursor:pointer;">
+          <span style="font-weight:700;font-family:var(--mono);color:var(--brand-blue);">${g}</span>
+          <span style="color:var(--tx-2);font-size:11px;">(${gProgs} programa${gProgs===1?'':'s'} · ${gEdits} edição${gEdits===1?'':'ões'})</span>
+        </label>`;
+      }).join('');
+  }
+}
+function toggleModalExecGroup(g, checked){
+  if(checked) modalExecCheckedGroups.add(g);
+  else modalExecCheckedGroups.delete(g);
+  renderConfirmStatsAndGroups();
+}
+function _openConfirmUI(){
+  const allGroups = Array.from(new Set(files.map(f => woOf(f))));
+  modalExecCheckedGroups = new Set(allGroups);
+  renderConfirmStatsAndGroups();
   document.getElementById('modal-confirm').classList.add('on');
 }
 function closeConfirm(){document.getElementById('modal-confirm').classList.remove('on');}
-function buildReport(){
+let lastReportTargets = [];
+function buildReport(reportTargets){
+  const targetList = (reportTargets && reportTargets.length) ? reportTargets : files;
+  lastReportTargets = targetList;
   const rl=document.getElementById('report-list');rl.innerHTML='';
-  files.forEach(f=>{
-    if(!f.chips.length)return;
-    const warns=f.chips.filter(c=>c.conflict).length;
-    const ok=f.chips.length-warns;
+  let totalWarns=0;
+  targetList.forEach(f=>{
+    const wcs = fxCheckWCS(f);
+    const chipWarns = f.chips ? f.chips.filter(c=>c.conflict).length : 0;
+    const chipOk = f.chips ? f.chips.length - chipWarns : 0;
+    const wcsWarn = (wcs.status === 'warn' ? 1 : 0);
+    const fileWarns = chipWarns + wcsWarn;
+    totalWarns += fileWarns;
+    
     const item=document.createElement('div');
-    item.className='report-item '+(warns?'err':'ok');
-    item.innerHTML=`<span class="ri-icon ${warns?'err':'ok'}"><svg viewBox="0 0 16 16">${warns?'<path d="M8 4v5M8 12h.01"/>':'<path d="M3 8l3.5 3.5L13 4"/>'}</svg></span>
-      <span class="ri-name">${f.name}</span>
-      <span class="ri-msg">${warns?`${ok} aplicada(s) · ${warns} com aviso`:`${f.chips.length} alteração(ões) aplicada(s)`}</span>`;
+    item.className='report-item '+(fileWarns?'err':'ok');
+    
+    let detailsHtml = '';
+    if(wcs.status !== 'ok'){
+      detailsHtml += `<div style="font:400 11.5px/1.4 var(--sans);color:${wcs.status==='warn'?'var(--warn)':'var(--tx-1)'};margin-top:4px;">• ${wcs.msg}</div>`;
+    } else {
+      detailsHtml += `<div style="font:400 11.5px/1.4 var(--sans);color:var(--ok);margin-top:4px;">• ${wcs.msg}</div>`;
+    }
+    if(f.chips && f.chips.length > 0){
+      detailsHtml += `<div style="font:400 11.5px/1.4 var(--sans);color:var(--tx-2);margin-top:2px;">• ${f.chips.length} alteração(ões) manual(is) (${chipWarns ? chipWarns + ' aviso(s)' : 'sem conflitos'}).</div>`;
+    }
+
+    item.innerHTML=`<span class="ri-icon ${fileWarns?'err':'ok'}"><svg viewBox="0 0 16 16">${fileWarns?'<path d="M8 4v5M8 12h.01"/>':'<path d="M3 8l3.5 3.5L13 4"/>'}</svg></span>
+      <div style="flex:1;min-width:0;"><div class="ri-name" style="font-weight:600;">${f.name} <span style="font-weight:400;color:var(--tx-3);">(${f.wo || 'G54'})</span></div>${detailsHtml}</div>`;
     rl.appendChild(item);
   });
-  const totalWarns=files.reduce((s,f)=>s+f.chips.filter(c=>c.conflict).length,0);
-  document.getElementById('report-sub').textContent=totalWarns>0?`Concluído com ${totalWarns} aviso(s). Revise os itens em destaque.`:'Todas as alterações foram aplicadas com sucesso.';
+  document.getElementById('report-sub').textContent=totalWarns>0?`Concluído com ${totalWarns} aviso(s). Revise os itens em destaque.`:'Todas as verificações e conversões de Ponto Zero foram validadas com sucesso.';
 }
 function executeAll(){
+  const targetFiles = files.filter(f => modalExecCheckedGroups.has(woOf(f)));
+  if(!targetFiles.length){
+    toast('Selecione ao menos um grupo para executar.');
+    return;
+  }
   closeConfirm();
   {const _d=new Date();executedAt=String(_d.getHours()).padStart(2,'0')+':'+String(_d.getMinutes()).padStart(2,'0');}
-  // Programas que serão reescritos no disco: o cache do Editor 2D fica desatualizado
-  files.forEach(f=>{if(f.chips&&f.chips.length>0&&GC[f.id]!==undefined){staleGC[f.id]=true;}});
+  targetFiles.forEach(f=>{if(f.chips&&f.chips.length>0&&GC[f.id]!==undefined){staleGC[f.id]=true;}});
   const b=_bridge();
   if(b&&b.publish){
-    const FILL=700; // animação garantida da barra antes de mostrar o relatório
+    const FILL=700;
     document.getElementById('modal-progress').classList.add('on');
-    const total=files.filter(f=>f.chips.length>0).length;
+    const total=targetFiles.filter(f=>f.chips.length>0).length;
     const bar=document.getElementById('prog-bar');
     document.getElementById('prog-count').innerHTML=`<span class="mono">${total}</span> de <span class="mono">${total}</span> programas`;
-    // começa em 0 e enche suavemente até 100% ao longo de ~700ms
     bar.style.transition='none';bar.style.width='0%';
-    void bar.offsetWidth; // força reflow para a transição valer
+    void bar.offsetWidth;
     bar.style.transition='width '+FILL+'ms cubic-bezier(.4,0,.2,1)';
     bar.style.width='100%';
     const t0=performance.now();
@@ -3902,11 +4107,10 @@ function executeAll(){
       const st=JSON.parse(s);
       window.FlowNC.render(st);
       executed=true;
-      buildReport();
+      buildReport(targetFiles);
       if(b.clearSelection){b.clearSelection(_applyState);}
       const m=st.modal||{};
       if(m.erros&&m.erros.length){document.getElementById('report-sub').textContent='Concluído com erros: '+m.erros.join(' · ');}
-      // só fecha o progresso depois que a barra terminou de encher
       const wait=Math.max(0,FILL-(performance.now()-t0));
       setTimeout(()=>{
         document.getElementById('modal-progress').classList.remove('on');
@@ -3915,8 +4119,8 @@ function executeAll(){
     });
     return;
   }
-  const queue=files.filter(f=>f.chips.length>0);
-  const total=queue.length;
+  const queue=targetFiles;
+  const total=Math.max(1, queue.length);
   const bar=document.getElementById('prog-bar');
   const count=document.getElementById('prog-count');
   bar.style.width='0%';
@@ -3927,19 +4131,41 @@ function executeAll(){
     done++;
     bar.style.width=Math.round(done/total*100)+'%';
     count.innerHTML=`<span class="mono">${done}</span> de <span class="mono">${total}</span> programas`;
-    if(done<total){setTimeout(step,260);}
+    if(done<total){setTimeout(step,180);}
     else{setTimeout(()=>{
       document.getElementById('modal-progress').classList.remove('on');
       executed=true;
-      files.forEach(f=>f.sel=false);
-      buildReport();renderFiles();
+      queue.forEach(f=>{
+        const wcsRes = fxCheckWCS(f);
+        if(wcsRes.convertedTxt && wcsRes.convertedTxt !== GC[f.id]){
+          GC[f.id] = wcsRes.convertedTxt;
+          staleGC[f.id] = true;
+        }
+        f.sel=false;
+      });
+      buildReport(queue);renderFiles();
       document.getElementById('modal-report').classList.add('on');
     },360);}
   };
-  if(total>0)setTimeout(step,260);
-  else{document.getElementById('modal-progress').classList.remove('on');executed=true;buildReport();renderFiles();document.getElementById('modal-report').classList.add('on');}
+  setTimeout(step,180);
 }
 function closeReport(){document.getElementById('modal-report').classList.remove('on');}
+function reportClearCompleted(){
+  if(lastReportTargets && lastReportTargets.length){
+    const executedIds = new Set(lastReportTargets.map(f => f.id));
+    files = files.filter(f => !executedIds.has(f.id));
+  } else {
+    files = [];
+  }
+  renderFiles();
+  closeReport();
+  toast('Programas concluídos foram limpos da Área de Lote.');
+}
+function reportBackToExplorer(){
+  closeReport();
+  if(typeof showScreen === 'function') showScreen('explorer');
+  toast('Retornado ao Explorador.');
+}
 
 // ===== TOAST =====
 let toastT=null;
@@ -4001,6 +4227,7 @@ let fxHist = [FX_HOME], fxHistPos = 0;
 let fxExpanded = new Set(['C:\\','C:\\CNC\\','C:\\CNC\\FRESA_D800\\']);
 let fxFavs = ['C:\\CNC\\FRESA_D800\\FUROS\\','C:\\CNC\\FRESA_D800\\CAVIDADES\\','C:\\CNC\\TORNO_GL240\\EIXOS\\'];
 let fxRecents = [];   // [{id, path}] — programas abertos recentemente (mais novo primeiro)
+let fxRecentFolders = ['C:\\CNC\\FRESA_D800\\CAVIDADES\\','C:\\CNC\\TORNO_GL240\\EIXOS\\']; // pastas recentes
 let fxActiveProg = null;
 const fxRenderDebounced = debounce(()=>fxRenderList(), 200);
 
@@ -4016,8 +4243,11 @@ function fxNode(p){return FX_IDX[p]||null;}
 function fxGo(path, opts){
   if(!fxNode(path)) return;
   opts = opts||{};
-  if(fxCwd!==path && opts.push!==false){
-    fxHist = fxHist.slice(0, fxHistPos+1); fxHist.push(path); fxHistPos = fxHist.length-1;
+  if(fxCwd!==path){
+    if(opts.push!==false){
+      fxHist = fxHist.slice(0, fxHistPos+1); fxHist.push(path); fxHistPos = fxHist.length-1;
+    }
+    fxRecentFolders = [path].concat(fxRecentFolders.filter(p=>p!==path)).slice(0,3);
   }
   fxCwd = path;
   // Expande os ancestrais na árvore para o local ficar visível
@@ -4032,7 +4262,7 @@ function fxUp(){const n=fxNode(fxCwd); if(n&&n.parent) fxGo(n.parent);}
 function fxToggleTree(ev,path){ev.stopPropagation(); fxExpanded.has(path)?fxExpanded.delete(path):fxExpanded.add(path); fxRenderNav();}
 function fxOpenProg(id){
   fxActiveProg = id;
-  fxRecents = [{id:id, path:fxCwd}].concat(fxRecents.filter(r=>r.id!==id)).slice(0,5);
+  fxRecents = [{id:id, path:fxCwd}].concat(fxRecents.filter(r=>r.id!==id)).slice(0,3);
   fxRenderNav(); fxRenderList();
   fxEditorOpen(id);
 }
@@ -4049,7 +4279,17 @@ function fxRenderNav(){
       <span class="ic">${FX_ICONS.star}</span><span class="lbl">${n.name}</span>
       <span class="ct">${(n.progs||[]).length}</span></button>`;
   }).join('');
-  // Recentes
+  // Pastas recentes
+  const recFldEl = document.getElementById('fx-recent-folders');
+  if(recFldEl){
+    recFldEl.innerHTML = fxRecentFolders.length ? fxRecentFolders.map(p=>{
+      const n = fxNode(p); if(!n) return '';
+      return `<button class="fx-nav-it recent${p===fxCwd?' active':''}" onclick="fxGo('${p.replace(/\\/g,'\\\\')}')" title="${p}">
+        <span class="ic">${FX_ICONS.clock}</span><span class="lbl">${n.name}</span>
+        <span class="ct">${(n.progs||[]).length}</span></button>`;
+    }).join('') : '<div style="font:400 11px/1.4 var(--sans);color:var(--tx-3);padding:2px 8px 4px">Nenhuma pasta recente</div>';
+  }
+  // Programas recentes
   const recEl = document.getElementById('fx-recents');
   recEl.innerHTML = fxRecents.length ? fxRecents.map(r=>
     `<button class="fx-nav-it recent" onclick="fxGoRecent('${r.id}','${r.path.replace(/\\/g,'\\\\')}')" title="${r.path}${r.id}">
@@ -4071,10 +4311,26 @@ function fxRenderNav(){
   treeEl.innerHTML = html;
 }
 
+function fxToggleFavCurrent(){
+  const idx = fxFavs.indexOf(fxCwd);
+  if(idx >= 0){
+    fxFavs.splice(idx, 1);
+    toast('Pasta removida dos Favoritos ⭐');
+  } else {
+    fxFavs.push(fxCwd);
+    toast('Pasta adicionada aos Favoritos ⭐');
+  }
+  fxRenderNav();
+  fxRenderCrumb();
+}
 function fxRenderCrumb(){
   const el = document.getElementById('fx-crumb');
   const parts = fxCwd.split('\\').filter(Boolean);
   let acc='', html='';
+  const isFav = fxFavs.includes(fxCwd);
+  html += `<button class="fx-crumb-star" onclick="fxToggleFavCurrent()" title="${isFav ? 'Desfavoritar pasta atual' : 'Favoritar pasta atual'}" style="flex:none;border:none;background:transparent;cursor:pointer;padding:0 6px;color:${isFav ? '#e6a800' : 'var(--tx-3)'};display:flex;align-items:center;">
+    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:${isFav ? 'currentColor' : 'none'};stroke-width:2;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+  </button>`;
   parts.forEach((seg,i)=>{
     acc += seg+'\\';
     const esc=acc.replace(/\\/g,'\\\\');
@@ -4086,6 +4342,50 @@ function fxRenderCrumb(){
   document.getElementById('fx-back').disabled = fxHistPos<=0;
   document.getElementById('fx-fwd').disabled = fxHistPos>=fxHist.length-1;
   document.getElementById('fx-up').disabled = !fxNode(fxCwd)?.parent;
+}
+
+function fxScanCodesHTML(id){
+  fxEnsureGC(id);
+  const txt = GC[id] || '';
+  const wcsSet = new Set();
+  const wcsMatches = txt.match(/\bG(5[4-9]|54\.1\s*P\d+)\b/g) || [];
+  wcsMatches.forEach(m => wcsSet.add(m.replace(/\s+/g,'')));
+  const wcsList = Array.from(wcsSet);
+  
+  const toolSet = new Set();
+  const toolMatches = txt.match(/\bT(\d{1,2})\b/g) || [];
+  toolMatches.forEach(t => {
+    let num = parseInt(t.substring(1), 10);
+    toolSet.add('T' + (num < 10 && !t.startsWith('T0') ? '0' + num : t.substring(1)));
+  });
+  const toolList = Array.from(toolSet);
+  
+  const rpmSet = new Set();
+  const rpmMatches = txt.match(/\bS(\d{3,5})\b/g) || [];
+  rpmMatches.forEach(s => rpmSet.add(s));
+  const rpmList = Array.from(rpmSet);
+
+  let badges = '';
+  if(wcsList.length > 1){
+    badges += `<span class="fx-badge warn" title="Atenção: ${wcsList.length} pontos zero distintos encontrados (${wcsList.join(', ')})">⚠ ${wcsList[0]} +${wcsList.length-1}</span>`;
+  } else if(wcsList.length === 1){
+    badges += `<span class="fx-badge wcs" title="Ponto Zero: ${wcsList[0]}">${wcsList[0]}</span>`;
+  } else {
+    badges += `<span class="fx-badge warn" title="Nenhum ponto zero G54-G59 declarado">Sem WCS</span>`;
+  }
+
+  if(toolList.length > 0){
+    badges += `<span class="fx-badge tool" title="Ferramenta: ${toolList[0]}">${toolList[0]}</span>`;
+    if(toolList.length > 1){
+      badges += `<span class="fx-badge tool" title="Mais ${toolList.length-1} ferramenta(s): ${toolList.slice(1).join(', ')}">+${toolList.length-1}</span>`;
+    }
+  }
+
+  if(rpmList.length > 0){
+    badges += `<span class="fx-badge rpm" title="Rotação: ${rpmList[0]} RPM">${rpmList[0]}</span>`;
+  }
+
+  return `<div class="fx-badges">${badges}</div>`;
 }
 
 function fxRenderList(){
@@ -4107,6 +4407,7 @@ function fxRenderList(){
       <span class="fsz">${nKids?nKids+' pastas':nProgs+' prog.'}</span></div>`;
   });
   progs.forEach(p=>{
+    const badgesHtml = fxScanCodesHTML(p.id);
     if(fxPrep){
       // Modo preparação: clique em QUALQUER parte da linha marca/desmarca — nunca abre o editor
       const on = fxSel.has(p.id);
@@ -4114,7 +4415,7 @@ function fxRenderList(){
         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fxToggleSel('${p.id}')}">
         <span class="chk${on?' on':''}" aria-hidden="true">${on?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</span>
         <span class="fname">${p.id}.cnc</span>
-        <span class="ftype">Programa CNC</span>
+        ${badgesHtml}
         <span class="fdt">${p.mod}</span>
         <span class="fsz">${p.size}</span></div>`;
     } else {
@@ -4122,7 +4423,7 @@ function fxRenderList(){
         onkeydown="if(event.key==='Enter')fxOpenProg('${p.id}')">
         <span class="fic">${FX_ICONS.file}</span>
         <span class="fname">${p.id}.cnc</span>
-        <span class="ftype">Programa CNC</span>
+        ${badgesHtml}
         <span class="fdt">${p.mod}</span>
         <span class="fsz">${p.size}</span></div>`;
     }
@@ -4168,6 +4469,29 @@ function woGroups(query){
     .filter(it=>woOf(it.f)===wo && (!query||it.f.name.toLowerCase().includes(query)))}));
 }
 function woToggle(wo){ woCollapsed.has(wo)?woCollapsed.delete(wo):woCollapsed.add(wo); renderFiles(); }
+function fxFileHasWarning(f){
+  if(!f) return false;
+  if(f.chips && f.chips.some(c => c.conflict)) return true;
+  if(typeof fxCheckWCS === 'function'){
+    const chk = fxCheckWCS(f, woOf(f));
+    if(chk.conflicts > 0) return true;
+  }
+  fxEnsureGC(f.id);
+  const txt = GC[f.id] || '';
+  const wcsMatches = txt.match(/\bG(5[4-9]|54\.1\s*P\d+)\b/g) || [];
+  const wcsSet = new Set(wcsMatches.map(m=>m.replace(/\s+/g,'')));
+  return wcsSet.size > 1 || wcsSet.size === 0;
+}
+function woToggleSelectAll(wo, ev){
+  if(ev) ev.stopPropagation();
+  const groupItems = files.filter(f => woOf(f) === wo);
+  if(!groupItems.length) return;
+  const allSel = groupItems.every(f => f.sel);
+  groupItems.forEach(f => f.sel = !allSel);
+  renderFiles();
+  updateStats();
+  if(typeof cfgRefresh === 'function') cfgRefresh();
+}
 function woHeaderEl(g){
   const el=document.createElement('div');
   el.className='wo-head'+(woCollapsed.has(g.wo)?' closed':'');
@@ -4176,9 +4500,19 @@ function woHeaderEl(g){
   el.tabIndex=0;
   el.onclick=()=>woToggle(g.wo);
   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();woToggle(g.wo);}};
+  
+  const totalProgs = g.items.length;
+  const totalEdits = g.items.reduce((acc, it) => acc + (it.f.chips ? it.f.chips.length : 0), 0);
+  const totalWarns = g.items.reduce((acc, it) => acc + (fxFileHasWarning(it.f) ? 1 : 0), 0);
+  const allSel = totalProgs > 0 && g.items.every(it => it.f.sel);
+
   el.innerHTML=`<span class="wchev" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9l6 6 6-6"/></svg></span>
     <span class="wname">${g.wo}</span>
-    <span class="wcount">${g.items.length} programa${g.items.length===1?'':'s'}</span>`;
+    <span class="wcount" style="margin-left:6px;">${totalProgs} programa${totalProgs===1?'':'s'} · <span style="color:var(--brand-blue);font-weight:600;">${totalEdits} edição${totalEdits===1?'':'ões'}</span>${totalWarns ? ` · <span style="color:var(--warn);font-weight:600;">⚠ ${totalWarns} aviso${totalWarns===1?'':'s'}</span>` : ''}</span>
+    <span style="flex:1"></span>
+    <button type="button" class="btn ghost sm" onclick="woToggleSelectAll('${g.wo}', event)" title="${allSel ? 'Desmarcar todos de ' + g.wo : 'Marcar todos de ' + g.wo}" style="font:600 11px/1.2 var(--sans);color:var(--brand-blue);padding:4px 8px;border:1px solid var(--accent-bd);background:var(--surface);">
+      ${allSel ? 'Desmarcar grupo' : 'Marcar grupo'}
+    </button>`;
   el.addEventListener('dragover',ev=>{ev.preventDefault();ev.dataTransfer.dropEffect='move';el.classList.add('drop-hint');});
   el.addEventListener('dragleave',()=>el.classList.remove('drop-hint'));
   el.addEventListener('drop',ev=>{ev.preventDefault();el.classList.remove('drop-hint');woDropOn(g.wo,ev);});
@@ -4240,9 +4574,71 @@ function fxWoAdd(){
   if(parseInt(next.slice(1),10)>59){toast('Fanuc padrão vai até G59.');return;}
   fxWoList.push(next); fxWo=next; fxPrepUI();
 }
+function fxFindSelPrograms(){
+  const list = [];
+  Object.values(FX_IDX).forEach(node => {
+    if(node.progs){
+      node.progs.forEach(p => {
+        if(fxSel.has(p.id)){
+          list.push({ id: p.id, name: p.id + '.cnc', path: node.path, folderName: node.name });
+        }
+      });
+    }
+  });
+  return list;
+}
+function fxToggleCartPopover(e){
+  if(e) e.stopPropagation();
+  const pop = document.getElementById('cart-popover');
+  const btn = document.getElementById('fx-prep-count');
+  if(!pop) return;
+  const isOn = pop.classList.contains('on');
+  if(isOn){
+    pop.classList.remove('on');
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+  } else {
+    fxRenderCartPopover();
+    pop.classList.add('on');
+    if(btn) btn.setAttribute('aria-expanded', 'true');
+  }
+}
+function fxRenderCartPopover(){
+  const pop = document.getElementById('cart-popover');
+  if(!pop) return;
+  const list = fxFindSelPrograms();
+  if(!list.length){
+    pop.innerHTML = `<div class="cart-pop-hd"><span>Carrinho</span><span>0</span></div><div class="cart-empty">Nenhum programa selecionado.</div>`;
+    return;
+  }
+  let html = `<div class="cart-pop-hd"><span>Carrinho multi-pasta</span><span class="mono">${list.length}</span></div>`;
+  list.forEach(item => {
+    html += `<div class="cart-item">
+      <div style="display:flex;flex-direction:column;min-width:0;">
+        <span style="font-weight:600;">${item.name}</span>
+        <span class="ci-path" title="${item.path}">📁 ${item.folderName}</span>
+      </div>
+      <button class="cart-rm" onclick="fxUnselCart('${item.id}', event)" title="Remover do carrinho">✕</button>
+    </div>`;
+  });
+  pop.innerHTML = html;
+}
+function fxUnselCart(id, e){
+  if(e) e.stopPropagation();
+  fxSel.delete(id);
+  fxPrepUI();
+  fxRenderList();
+  fxRenderCartPopover();
+  if(fxSel.size === 0){
+    const pop = document.getElementById('cart-popover');
+    if(pop) pop.classList.remove('on');
+  }
+}
 function fxPrepUI(){
   const n=fxSel.size;
-  document.getElementById('fx-prep-count').textContent = n===0?'Nenhum selecionado':(n+' selecionado'+(n>1?'s':''));
+  const btn=document.getElementById('fx-prep-count');
+  if(btn){
+    btn.innerHTML = n===0 ? '0 selecionados ▾' : (`${n} selecionado${n>1?'s':''} ▾`);
+  }
   document.getElementById('fx-prep-send').disabled = n===0;
   const vis=fxVisibleProgs();
   document.getElementById('fx-prep-all').textContent =
@@ -4250,6 +4646,9 @@ function fxPrepUI(){
   document.getElementById('fx-prep-wo').innerHTML = fxWoList.map(g=>
     `<button class="segb${g===fxWo?' on':''}" onclick="fxWoPick('${g}')" aria-pressed="${g===fxWo}">${g}</button>`).join('')
     + '<button class="segb" onclick="fxWoAdd()" title="Adicionar ponto zero (G58, G59…)" aria-label="Adicionar ponto zero">+</button>';
+  if(document.getElementById('cart-popover') && document.getElementById('cart-popover').classList.contains('on')){
+    fxRenderCartPopover();
+  }
 }
 function fxPrepSend(){
   const ids=Array.from(fxSel);
@@ -4259,16 +4658,33 @@ function fxPrepSend(){
     fxEnsureGC(id);
     const p=(n&&n.progs||[]).find(x=>x.id===id)||{};
     const existing=files.find(f=>f.id===id);
-    if(existing){ existing.wo=fxWo; }
+    if(existing){ existing.wo=fxWo; existing.sel=true; existing.justArrived=true; }
     else files.push({id, name:id+'.cnc', path:fxCwd, mod:p.mod||'—', size:p.size||'—',
-      chips:[], sel:false, expanded:null, execucao:null, wo:fxWo});
+      chips:[], sel:true, justArrived:true, expanded:null, execucao:null, wo:fxWo});
   });
   const count=ids.length, wo=fxWo;
   fxPrepToggle();                      // sai do modo preparação (limpa seleção)
   refreshEmpty(); renderFiles(); updateStats();
   goScreen('lote');
+  cfgOpenFn(); cfgSetMode('setup');    // abre imediatamente no modo Setup com os itens já selecionados
   toast(count+' programa'+(count>1?'s':'')+' enviado'+(count>1?'s':'')+' para a Área de Trabalho — ponto zero '+wo);
 }
+document.addEventListener('click', e => {
+  const pop = document.getElementById('cart-popover');
+  const btn = document.getElementById('fx-prep-count');
+  if(pop && pop.classList.contains('on') && !pop.contains(e.target) && btn && !btn.contains(e.target)){
+    pop.classList.remove('on');
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', e => {
+  const pop = document.getElementById('cart-popover');
+  const btn = document.getElementById('fx-prep-count');
+  if(e.key === 'Escape' && pop && pop.classList.contains('on')){
+    pop.classList.remove('on');
+    if(btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
 
 // ============================================================
 // GAVETA MULTI-FUNÇÕES DO EXPLORADOR — trilho + Editor rápido
@@ -4279,7 +4695,7 @@ let fxCmView = null;          // instância própria do CodeMirror
 const fxOriginal = {};        // conteúdo salvo por programa (base do dirty)
 
 const FX_DRAWER_META = {
-  editor:{title:'Editor rápido', sub:'Alterna entre os programas da pasta sem sair do Explorador',
+  editor:{title:'Editor rápido', sub:'Salvar grava direto no arquivo',
     ic:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg>'},
   calc:{title:'Calculadora', sub:'Cálculos rápidos do dia a dia, sem sair do programa',
     ic:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>'},
@@ -4300,6 +4716,7 @@ function fxDrawerOpen(kind){
   document.getElementById('fx-drawer-sub').textContent = meta.sub;
   document.getElementById('fx-drawer-ic').innerHTML = meta.ic;
   d.classList.add('open');
+  document.body.classList.add('drawer-active');
   if(kind==='editor') fxEditorRender();
   else if(kind==='calc') fxCalcRender();
   else if(kind==='tables'){fxTbRender(); fxTbTab(fxTbCur);}
@@ -4307,6 +4724,7 @@ function fxDrawerOpen(kind){
 function fxDrawerClose(){
   fxDrawerKind = null;
   document.getElementById('fx-drawer').classList.remove('open');
+  document.body.classList.remove('drawer-active');
   document.querySelectorAll('.drawer-tab.fx-only').forEach(t=>t.classList.remove('active'));
 }
 document.addEventListener('keydown',e=>{
@@ -4383,9 +4801,16 @@ function fxEditorDirtyUI(){
 }
 function fxEditorSave(){
   if(!fxEdFile) return;
-  fxOriginal[fxEdFile] = GC[fxEdFile]||'';
+  const oldVal = fxOriginal[fxEdFile] || '';
+  const newVal = GC[fxEdFile] || '';
+  fxOriginal[fxEdFile] = newVal;
   fxEditorDirtyUI();
-  toast('Programa '+fxEdFile+'.cnc salvo (simulação).');
+  snackbar('Programa gravado direto em '+fxEdFile+'.cnc', 'Desfazer', () => {
+    GC[fxEdFile] = oldVal;
+    fxOriginal[fxEdFile] = oldVal;
+    fxEditorRender();
+    toast('Gravação desfeita — arquivo restaurado.');
+  });
 }
 function fxEditorRevert(){
   if(!fxEdFile) return;
@@ -4435,6 +4860,23 @@ function fxCalcRender(){
     `<div class="fx-hist-it" onclick="fxCalcExpr='${h.r}';fxCalcRender()" title="Usar este resultado">
       <div class="e">${h.e} =</div><div class="r">${h.r}</div></div>`).join('')
     : '<div class="fx-hist-empty">As contas feitas aqui ficam salvas para conferir depois.</div>';
+}
+function fxCalcUseInRpm(){
+  const resTxt = document.getElementById('fx-calc-res').textContent.replace(/[^0-9,.-]/g,'').replace(',', '.');
+  const rpmVal = Math.round(parseFloat(resTxt));
+  if(isNaN(rpmVal) || rpmVal <= 0){
+    toast('Calcule um valor numérico válido primeiro.');
+    return;
+  }
+  const rpmField = document.getElementById('cfg-rpm');
+  if(rpmField){
+    rpmField.value = rpmVal;
+    if(typeof cfgUpdateLiveSummary === 'function') cfgUpdateLiveSummary();
+    fxDrawerClose();
+    toast('Rotação definida para S' + rpmVal);
+  } else {
+    toast('Abra a gaveta de Setup para aplicar o RPM.');
+  }
 }
 // Teclado físico quando a calculadora está aberta (sem roubar foco de campos/editor)
 document.addEventListener('keydown',e=>{
@@ -4541,12 +4983,14 @@ function cfgToggle(){cfgOpen?cfgClose():cfgOpenFn();}
 function cfgOpenFn(){
   cfgOpen=true;
   document.getElementById('cfg-drawer').classList.add('open');
+  document.body.classList.add('drawer-active');
   document.getElementById('tab-config').classList.add('active');
   cfgRefresh();
 }
 function cfgClose(){
   cfgOpen=false;
   document.getElementById('cfg-drawer').classList.remove('open');
+  document.body.classList.remove('drawer-active');
   document.getElementById('tab-config').classList.remove('active');
 }
 document.addEventListener('keydown',e=>{
@@ -4561,9 +5005,61 @@ function cfgSetMode(m){
   document.getElementById('cfg-foot').style.display=(m==='setup')?'':'none';
   document.getElementById('cfg-mode-hint').textContent=(m==='setup')
     ?'Você escolhe a intenção — o FlowNC converte em G-code.'
-    :'As 4 funções clássicas: substituir, inserir, renomear e remover.';
+    :'Edite os códigos crus: substituir, inserir, renomear e remover.';
 }
 function cfgSelection(){return files.map((f,fi)=>({f,fi})).filter(x=>x.f.sel);}
+function cfgUpdateLiveSummary(){
+  const summaryBox = document.getElementById('cfg-live-summary');
+  const applyBtn = document.getElementById('cfg-apply');
+  if(!summaryBox || !applyBtn) return;
+  const sel = cfgSelection();
+  const fields = cfgFieldsFilled();
+  if(!sel.length || !fields.size){
+    summaryBox.style.display = 'none';
+    summaryBox.innerHTML = '';
+    applyBtn.disabled = true;
+    applyBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar ao setup dos selecionados`;
+    return;
+  }
+  const parts = [];
+  let editsPerProg = 0;
+  if(fields.has('wo') && cfgWoSel){
+    parts.push(`Grupo → ${cfgWoSel}`);
+    editsPerProg++;
+  }
+  if(fields.has('tool')){
+    const t = document.getElementById('cfg-t').value;
+    const h = document.getElementById('cfg-h').value;
+    if(t){ parts.push(`T → T${String(t).padStart(2,'0')}`); editsPerProg++; }
+    if(h){ parts.push(`H → H${String(h).padStart(2,'0')}`); editsPerProg++; }
+  }
+  if(fields.has('rpm')){
+    const r = document.getElementById('cfg-rpm').value;
+    if(r){ parts.push(`S → S${r}`); editsPerProg++; }
+  }
+  if(fields.has('cool') && cfgCool){
+    parts.push(`${cfgCool} no início`);
+    editsPerProg++;
+  }
+  if(fields.has('rot') && cfgRot){
+    const a = document.getElementById('cfg-ang').value || '0';
+    parts.push(`G68 ${cfgDir==='cw'?'-':'+'}${a}°`);
+    editsPerProg++;
+  }
+  
+  const totalProgs = sel.length;
+  const totalEdits = editsPerProg * totalProgs;
+  if(totalEdits === 0){
+    summaryBox.style.display = 'none';
+    applyBtn.disabled = true;
+    applyBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar ao setup dos selecionados`;
+    return;
+  }
+  summaryBox.style.display = 'flex';
+  summaryBox.innerHTML = `<span style="font-weight:700;color:var(--brand-blue)">Prévia viva:</span> Vai criar <span class="mono" style="font-weight:700">${totalEdits}</span> edição(ões) em <span class="mono" style="font-weight:700">${totalProgs}</span> programa(s) (${parts.join(' · ')}).`;
+  applyBtn.disabled = false;
+  applyBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Aplicar ${totalEdits} edição(ões) em ${totalProgs} programa(s)`;
+}
 function cfgRefresh(){
   if(!cfgOpen)return;
   const sel=cfgSelection();
@@ -4574,34 +5070,42 @@ function cfgRefresh(){
   document.getElementById('cfg-empty').style.display=sel.length?'none':'';
   document.getElementById('cfg-blocks').style.display=sel.length?'':'none';
   document.getElementById('cfg-apply').disabled=sel.length===0;
+  if(sel.length){
+    const g = woOf(sel[0].f);
+    const gCount = files.filter(x => woOf(x) === g).length;
+    document.querySelectorAll('#cfg-pane-setup .cfg-rep').forEach(b => {
+      b.textContent = `Replicar no grupo (${gCount})`;
+    });
+  }
   cfgWoRender();
   const hint=document.getElementById('cfg-rpm-hint');
   if(sel.length===1){
     fxEnsureGC(sel[0].f.id);
-    // Caso-limite do doc §10: múltiplos RPM no mesmo arquivo = aviso de conflito inline
     const vals=[...new Set(((GC[sel[0].f.id]||'').match(/S\d+/g))||[])];
     if(vals.length>1)hint.innerHTML='<span style="color:var(--warn);font-weight:600">⚠ Rotações diferentes neste programa ('+vals.join(', ')+') — definir um valor aqui unifica todas.</span>';
     else if(vals.length===1)hint.textContent='Detectado '+vals[0]+' no programa — o novo valor substitui.';
     else hint.textContent='O valor substitui a rotação (S) existente no programa.';
   } else hint.textContent='O valor substitui a rotação (S) existente no programa.';
+  cfgUpdateLiveSummary();
 }
 function cfgWoRender(){
   document.getElementById('cfg-wo').innerHTML=fxWoList.map(g=>
     `<button class="segb${g===cfgWoSel?' on':''}" onclick="cfgWoPick('${g}')" aria-pressed="${g===cfgWoSel}">${g}</button>`).join('')
     +'<button class="segb" onclick="cfgWoAddNew()" title="Adicionar ponto zero (G58, G59…)" aria-label="Adicionar ponto zero">+</button>';
 }
-function cfgWoPick(g){cfgWoSel=(cfgWoSel===g)?null:g;cfgWoRender();}
+function cfgWoPick(g){cfgWoSel=(cfgWoSel===g)?null:g;cfgWoRender();cfgUpdateLiveSummary();}
 function cfgWoAddNew(){
   const last=fxWoList[fxWoList.length-1];
   const next='G'+(parseInt(last.slice(1),10)+1);
   if(parseInt(next.slice(1),10)>59){toast('Fanuc padrão vai até G59.');return;}
-  fxWoList.push(next);cfgWoSel=next;cfgWoRender();
+  fxWoList.push(next);cfgWoSel=next;cfgWoRender();cfgUpdateLiveSummary();
 }
-function cfgToolAuto(){document.getElementById('cfg-h').value=document.getElementById('cfg-t').value;}
+function cfgToolAuto(){document.getElementById('cfg-h').value=document.getElementById('cfg-t').value;cfgUpdateLiveSummary();}
 function cfgCoolPick(m){
   cfgCool=(cfgCool===m)?null:m;
   document.querySelectorAll('#cfg-cool .segb').forEach(b=>b.classList.toggle('on',b.dataset.cool===cfgCool));
   document.getElementById('cfg-cool-lbl').textContent=({M07:'Ar comprimido',M08:'Fluido',M09:'Desligada'})[cfgCool]||'';
+  cfgUpdateLiveSummary();
 }
 function cfgRotToggle(ev){
   ev.preventDefault();
@@ -4611,8 +5115,9 @@ function cfgRotToggle(ev){
   c.setAttribute('aria-checked',String(cfgRot));
   c.innerHTML=cfgRot?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':'';
   document.getElementById('cfg-rot-fields').classList.toggle('on',cfgRot);
+  cfgUpdateLiveSummary();
 }
-function cfgDirPick(d){cfgDir=d;document.querySelectorAll('#cfg-dir .segb').forEach(b=>b.classList.toggle('on',b.dataset.dir===d));}
+function cfgDirPick(d){cfgDir=d;document.querySelectorAll('#cfg-dir .segb').forEach(b=>b.classList.toggle('on',b.dataset.dir===d));cfgUpdateLiveSummary();}
 
 function cfgFieldsFilled(){
   const s=new Set();
@@ -4626,7 +5131,7 @@ function cfgFieldsFilled(){
 // A conversão "intenção → código": cada campo preenchido vira uma edição planejada (chip)
 function cfgIntentChips(f,fields){
   const chips=[];
-  if(fields.has('wo')&&cfgWoSel&&woOf(f)!==cfgWoSel)chips.push({type:'sub',from:woOf(f),to:cfgWoSel,conflict:false});
+  // Ponto Zero (wo) não gera chip explícito — o grupo já é a representação única (Destino Declarado)
   if(fields.has('tool')){
     const t=document.getElementById('cfg-t').value,h=document.getElementById('cfg-h').value;
     if(t)chips.push({type:'sub',from:'T',to:'T'+String(t).padStart(2,'0'),conflict:false});
@@ -4644,9 +5149,10 @@ function cfgApplyTo(targets,fields){
   let n=0;
   targets.forEach(x=>{
     const chips=cfgIntentChips(x.f,fields);
-    if(fields.has('wo')&&cfgWoSel&&woOf(x.f)!==cfgWoSel)x.f.wo=cfgWoSel;
-    if(chips.length){x.f.chips.push(...chips);n++;}
-    else if(fields.has('wo')&&cfgWoSel)n++;
+    let changed=false;
+    if(fields.has('wo')&&cfgWoSel&&woOf(x.f)!==cfgWoSel){x.f.wo=cfgWoSel;changed=true;}
+    if(chips.length){x.f.chips.push(...chips);changed=true;}
+    if(changed)n++;
   });
   return n;
 }
@@ -4654,10 +5160,10 @@ function cfgApplyTo(targets,fields){
 function cfgApplyWithUndo(targets,fields,msgFn){
   const snap=targets.map(x=>({f:x.f,chipsLen:x.f.chips.length,wo:x.f.wo}));
   const n=cfgApplyTo(targets,fields);
-  renderFiles();updateStats();
+  renderFiles();updateStats();cfgRefresh();cfgUpdateLiveSummary();
   snackbar(msgFn(n),'Desfazer',()=>{
     snap.forEach(s=>{s.f.chips.length=s.chipsLen;s.f.wo=s.wo;});
-    renderFiles();updateStats();
+    renderFiles();updateStats();cfgRefresh();cfgUpdateLiveSummary();
     toast('Leva desfeita — nada foi alterado.');
   });
 }
