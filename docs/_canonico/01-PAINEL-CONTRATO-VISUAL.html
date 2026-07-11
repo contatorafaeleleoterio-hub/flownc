@@ -195,14 +195,13 @@ button{font-family:inherit;}
 
 /* ===== SIDEBAR ===== */
 .sbnav{width:232px;flex:none;background:var(--rail);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;padding:var(--sp-10) var(--sp-8);overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;padding:var(--sp-14) var(--sp-8) var(--sp-10);overflow-y:auto;overflow-x:hidden;
   transition:width var(--t-slow) cubic-bezier(.4,0,.2,1);position:relative;z-index:10;}
 .sbnav::-webkit-scrollbar{width:5px;}
 .sbnav::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
 .app.nav-col .sbnav{width:60px;padding-left:0;padding-right:0;align-items:center;}
-.sbnav__brand{display:flex;align-items:center;justify-content:flex-start;padding:var(--sp-12) var(--sp-16);margin-bottom:var(--sp-8);flex-none;transition:padding var(--t) var(--ease), justify-content var(--t) var(--ease);}
-.sbnav__logo{height:24px;width:auto;display:block;}
-.app.nav-col .sbnav__brand{justify-content:center;padding:var(--sp-12) 0;}
+.sbnav__brand{display:none !important;}
+.sbnav__logo{display:none !important;}
 
 .sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:1px;}
 .sbnav__grp{font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);
@@ -1345,9 +1344,6 @@ button{font-family:inherit;}
 
     <!-- ===== SIDEBAR (menu do Design System) ===== -->
     <nav class="sbnav" id="sbnav" aria-label="Navegação principal">
-      <div class="sbnav__brand">
-        <img class="sbnav__logo" src="../logo/marca_velocidade.png" alt="FlowNC">
-      </div>
       <div id="navInd" aria-hidden="true"></div>
       <ul class="sbnav__list" role="list">
 
