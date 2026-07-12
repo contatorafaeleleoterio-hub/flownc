@@ -5,7 +5,8 @@
 aplica, verifica, **atualiza os documentos** e registra. Rodando todo dia, o sistema **converge** —
 conserta divergências e refina, sem repetir nem regredir.
 
-**Gatilho (o Mestre digita):** *"refino diário"* → o agente executa este protocolo do início ao fim.
+**Gatilho (o Mestre digita):** *"refino diário do sistema"* → o agente executa este protocolo do início
+ao fim. (O "do sistema" é obrigatório para não confundir com o loop do **site** de vendas, doc 19.)
 
 ---
 
@@ -140,6 +141,11 @@ Use `-b` só quando a branch **ainda não existe**; nas rodadas seguintes é `ch
 
 ## 5. Relatório final da rodada (entrega ao Mestre)
 
+**Formato obrigatório: lista numerada clara, em linguagem simples (o Mestre não é técnico).**
+Cada item = uma alteração feita, dizendo em qual arquivo, o que mudou e o efeito prático
+(inclusive "nada muda na tela", quando for o caso). Sem jargão — usar analogia curta quando ajudar.
+O Mestre precisa ter certeza do que foi alterado só lendo a lista.
+
 Curto:
 - **Melhoria aplicada:** o quê e qual item da rubrica atacou (e se foi modo (a) direto ou (b) proposta).
 - **Antes → depois:** 1 frase cada + **screenshot do app** (obrigatório se atacou a rubrica nº1;
@@ -154,22 +160,32 @@ Curto:
 
 ---
 
-## 6. Comando único para o Mestre (cole no agente)
+## 6. Comandos curtos para o Mestre
 
+> Sempre com **"do sistema"** — é o que distingue do loop do **site** de vendas (doc 19). Alvo aqui = o
+> app FlowNC (contrato `01` + DS). Branch = `refino-sistema`.
+
+### Rodada normal (aplica + commita na branch refino-sistema, sem push)
 ```
-Leia docs/operacional/PROTOCOLO-REFINO-DIARIO-SISTEMA.md e execute UMA rodada completa de forma
-autônoma, sem parar pra me perguntar.
-
-Alvo: a UI real do FlowNC (contrato docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html + DS 03/04). Faça as
-Fases 1 a 6: audite app↔contrato pela rubrica, escolha a melhoria de maior impacto e menor risco que
-ainda não esteja no MELHORIAS-SISTEMA-LEDGER.md, aplique só ela pelo ciclo DS→Contrato→Bridge→Core,
-verifique (verificar_projeto.py + ruff + mypy + pytest verdes + revisão visual sem regressão), ATUALIZE
-os documentos (HANDOFF, 02-CONTEXTO, LESSONS/PLAN/MEMORY se aplicável, e o ledger), e commite na branch
-refino-sistema sem push. Se refinar a intenção de um contrato canônico, faça como PROPOSTA pra eu
-aprovar. Se já estiver conforme, diga que convergiu e pare.
-
-No fim me entregue só o relatório da seção 5.
+refino diário do sistema
 ```
+
+### Teste (aplica + verifica + mostra antes/depois, SEM commitar)
+```
+refino diário do sistema, modo teste
+```
+
+### Promover pra produção (merge refino-sistema → master; depois você builda o EXE se quiser)
+```
+promova o refino do sistema
+```
+
+**Como funciona:** o agente lê este arquivo e executa as Fases 1–6 sozinho (audita app↔contrato,
+escolhe 1 melhoria, aplica pelo ciclo DS→Contrato→Bridge→Core, verifica, atualiza os documentos,
+registra no ledger). Na **rodada normal** commita na branch `refino-sistema` sem push. No **modo teste**
+não commita — deixa a mudança na área de trabalho pra você inspecionar. Em nenhum caso toca `master` —
+promoção é manual (`promova o refino`). Se refinar a intenção de um contrato canônico, vira **proposta**
+pra você aprovar. Se o app já estiver conforme, declara "convergiu" e para.
 
 ## 7. Modelo recomendado
 **Gemini 3 Pro** ou **Claude Opus/Sonnet (Thinking)** — auditar fidelidade visual e detectar regressão

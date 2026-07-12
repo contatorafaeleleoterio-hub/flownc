@@ -1,14 +1,16 @@
-# Handoff — FlowNC — 2026-07-12 (Sessão: Refinamento de Copy baseado na Auditoria 360)
+# Handoff — FlowNC — 2026-07-12
 
-Status: frente REFATORACAO-PAGINA-VENDAS ativa — Proposta de Copy estruturada e salva no projeto.
+Status: frente REFATORACAO-PAGINA-VENDAS ativa (copy aguardando aprovação) + refino diário rodada 2 feita.
 
 Feito nesta sessão:
-- **Análise da Auditoria 360 concluída:** Revisamos a [AUDITORIA-360.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/AUDITORIA-360.md), identificando oportunidades de melhoria em 8 blocos de copy.
-- **Refinamento de Copy executado:** Criado e salvo o arquivo [REFINAMENTO-AUDITORIA-COPY.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/REFINAMENTO-AUDITORIA-COPY.md) no projeto, organizando as sugestões na ordem sequencial da página de vendas (Blocos 1 a 9) com 2 versões alternativas para cada item (foco em "Editor CNC" e segurança/suavização no download).
-- **Atividades atualizadas:** Backlog em [PLAN.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/PLAN.md) atualizado.
+- **Refino diário do sistema — rodada 2** (branch `refino-sistema`, commit `2c4d6a4`): sincronia contrato `01` ↔ DS `03` (DS `--sidepanel-maxw` 94vw→90vw; contrato passa a usar tokens `--sidebar-w`/`--sidepanel-w`/`--sidepanel-maxw`). Neutro em pixels; ruff+mypy+276 testes verdes. Branch com 2 rodadas pendentes de promoção pra master.
+- **Protocolo atualizado:** relatório final da rodada agora é obrigatoriamente lista numerada em linguagem simples (`PROTOCOLO-REFINO-DIARIO-SISTEMA.md` §5).
+- (Sessão anterior no mesmo dia) Refinamento de copy da auditoria 360 salvo em `docs/marketing/REFINAMENTO-AUDITORIA-COPY.md` (Blocos 1–9, 2 versões por item).
 
-Onde parou: Propostas de copy prontas para aprovação do Mestre e aplicação nas páginas HTML de produção.
+Onde parou: copy pronta pra aprovação do Mestre; refino do sistema com próximo candidato definido.
 
-Próximo passo: O Mestre deve selecionar e validar uma das duas variações refinadas por item de copy; em seguida, aplicar as mudanças no site (`site/index.html`, `site/mobile.html` e na pasta `site/v3/`).
+Próximo passo: Mestre escolher as variações de copy e aplicar em `site/` (desktop + mobile + v3). Refino: próxima rodada = tema escuro (DS tem, contrato não) → vira proposta modo (b).
+
+Blockers: nenhum. Porteiro avisa: HTML embutido do exe desatualizado → gerar build na promoção do refino.
 
 Retomar com: "continuar"

@@ -206,8 +206,8 @@
 | Subheadline | A fila de programas pronta e conferida em minutos — é isso que separa uma máquina parada de uma máquina rodando sem parar. |
 | CTA terminal (NO AR) | Baixar o FlowNC Beta (grátis) + micro "Grátis até 01/09/2026 · Windows · Offline · Sem cartão · Sem cadastro longo" |
 | CTA terminal (**v3**) | Experimentar grátis + micro "Teste gratuito durante o beta · Sem cartão · Sem compromisso" |
-| Rodapé | v4.0 · Beta · contato.flownc@gmail.com · Joinville, SC — Brasil · Termos de Uso · Política de Privacidade · © 2026 Rafael Eleotério · Todos os direitos reservados. |
-| Rodapé | v4.0 · Beta · Editor CNC com edição em lote · contato.flownc@gmail.com · Joinville, SC — Brasil · Termos de Uso · Política de Privacidade · © 2026 Rafael Eleotério · Todos os direitos reservados. | 🔶 PROPOSTA |
+| Rodapé | v4.0 · Beta · contato.flownc@gmail.com · Joinville, SC — Brasil · Termos de Uso · Política de Privacidade · © 2026 FlowNC · Todos os direitos reservados. |
+| Rodapé | v4.0 · Beta · Editor CNC com edição em lote · contato.flownc@gmail.com · Joinville, SC — Brasil · Termos de Uso · Política de Privacidade · © 2026 FlowNC · Todos os direitos reservados. | 🔶 PROPOSTA |
 
 ---
 
@@ -281,7 +281,7 @@ Como abrir (leva 1 minuto):
 O FlowNC está em teste aberto durante o beta. Em troca, pedimos só uma coisa: seu feedback. Achou um problema, sentiu falta de algo ou quer sugerir uma melhoria? É só RESPONDER este e-mail — cai direto comigo.
 
 Abraço,
-Rafael Eleotério
+Equipe FlowNC
 FlowNC — contato.flownc@gmail.com
 
 # PARTE D — Página Storytelling "A máquina que esperava" (`site/v3/d.html`)

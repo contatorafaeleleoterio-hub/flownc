@@ -229,9 +229,9 @@ Abaixo estão listadas as sugestões de copy na ordem correta de exibição da p
 * **Problema:** Falta de links explícitos e termo "Trial" incorreto. Devem ser listados termos legais em conformidade com o site.
 * **Versão A (Foco em Beta e Transparência Legal):**
   ```text
-  FlowNC v4.0 · Editor CNC em Beta Gratuito · contato.flownc@gmail.com · Joinville, SC — Brasil · [Termos de Uso](file:///site/termos.html) · [Política de Privacidade](file:///site/privacidade.html) · © 2026 Rafael Eleotério.
+  FlowNC v4.0 · Editor CNC em Beta Gratuito · contato.flownc@gmail.com · Joinville, SC — Brasil · [Termos de Uso](file:///site/termos.html) · [Política de Privacidade](file:///site/privacidade.html) · © 2026 FlowNC.
   ```
 * **Versão B (Foco em Licenciamento Local):**
   ```text
-  FlowNC v4.0 · Licença Beta Aberto (Software Local) · contato.flownc@gmail.com · [Termos e Condições](file:///site/termos.html) · [Política de Privacidade](file:///site/privacidade.html) · © 2026 Rafael Eleotério · Todos os direitos reservados.
+  FlowNC v4.0 · Licença Beta Aberto (Software Local) · contato.flownc@gmail.com · [Termos e Condições](file:///site/termos.html) · [Política de Privacidade](file:///site/privacidade.html) · © 2026 FlowNC · Todos os direitos reservados.
   ```

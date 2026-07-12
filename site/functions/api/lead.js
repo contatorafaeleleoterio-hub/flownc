@@ -96,7 +96,7 @@ Como abrir (leva 1 minuto):
 O beta é gratuito até 01/09/2026. Em troca, pedimos só uma coisa: seu feedback. Achou um problema, sentiu falta de algo ou quer sugerir uma melhoria? É só RESPONDER este e-mail — cai direto comigo.
 
 Abraço,
-Rafael Eleotério
+Equipe FlowNC
 FlowNC — contato.flownc@gmail.com`,
       });
     } catch (e) {

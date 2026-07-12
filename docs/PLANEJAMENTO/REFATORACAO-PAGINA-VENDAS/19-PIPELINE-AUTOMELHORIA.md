@@ -53,6 +53,11 @@ impacto e menor risco**.
 
 ## 3. O pipeline de UMA rodada (execute em sequência, sem parar pra perguntar)
 
+**Fase 0 — Preparar estado (auto-criação na 1ª vez).** Antes de tudo, verifique se
+`site/v3/MELHORIAS-LEDGER.md` existe. **Se NÃO existir, crie você mesmo** com o cabeçalho, a tabela e
+uma linha "baseline" — não peça ao Mestre, não pare. Se já existir, apenas leia a última linha e
+continue dela. (Mesma regra vale para qualquer arquivo de estado que o pipeline precise.)
+
 **Fase 1 — Auditar.** Leia o ledger (§1) e a rubrica (§2). Percorra `site/v3/index.html` + CSS + JS.
 Liste os candidatos a melhoria que **ainda não estão no ledger**. Ranqueie por (impacto ÷ risco).
 
@@ -101,20 +106,27 @@ Enquanto não aprovar, produção fica intocada.
 
 ---
 
-## 6. Comando único para o Mestre iniciar cada rodada (cole no Antigravity)
+## 6. Comandos curtos para o Mestre
 
+### Produção (sobe preview no Cloudflare)
 ```
-Leia docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/19-PIPELINE-AUTOMELHORIA.md e execute UMA rodada
-completa de forma autônoma, sem parar pra me perguntar.
-
-Alvo: site/v3/. Faça exatamente as Fases 1 a 6: audite contra a rubrica, escolha a melhoria de maior
-impacto e menor risco que ainda não esteja no MELHORIAS-LEDGER.md, aplique só ela, verifique (sem
-regressão; testes verdes se tocar o app; form de leads íntegro), registre no ledger, commite na branch
-preview-melhorias e suba pra gerar a URL de preview. NÃO toque em master nem publique em produção. Se a
-página já estiver conforme e não houver melhoria de alto valor, diga que convergiu e pare.
-
-No fim me entregue só o relatório da seção 4, com a URL de preview.
+Rode uma rodada do pipeline 19.
 ```
+
+### Teste local (commit local, sem push)
+```
+Rode uma rodada do pipeline 19, modo teste.
+```
+
+### Promover preview pra produção
+```
+Promova a preview-melhorias.
+```
+
+**Como funciona:** o agente lê este arquivo, executa as Fases 0–6 sozinho (audita, escolhe 1 melhoria,
+aplica, verifica, registra no ledger, commita). No modo teste, usa branch `refino-melhorias` e NÃO faz
+push. No modo normal, usa branch `preview-melhorias` e sobe pro Cloudflare pra gerar URL de preview.
+Em ambos os casos, nunca toca `master` — promoção é manual (comando "Promova").
 
 ## 7. Modelo recomendado
 Use **Gemini 3 Pro** (ou Claude Opus/Sonnet Thinking) — a fase de auditoria e de "não regredir" exige

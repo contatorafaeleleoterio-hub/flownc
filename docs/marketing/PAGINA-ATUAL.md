@@ -153,4 +153,4 @@
   * **H2:** *O gargalo não é a sua máquina. É o bloco de notas.*
   * **Subheadline:** *A fila de programas pronta e conferida em minutos — é isso que separa uma máquina parada de uma máquina rodando sem parar.*
   * **CTA Terminal:** *Baixar o FlowNC Beta (grátis)*
-  * **Rodapé:** *v4.0 · Beta · contato.flownc@gmail.com · Joinville, SC — Brasil · Termos de Uso · Política de Privacidade · © 2026 Rafael Eleotério · Todos os direitos reservados.*
+  * **Rodapé:** *v4.0 · Beta · contato.flownc@gmail.com · Joinville, SC — Brasil · Termos de Uso · Política de Privacidade · © 2026 FlowNC · Todos os direitos reservados.*
