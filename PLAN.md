@@ -8,16 +8,18 @@ Status: **ativo** · última revisão: 2026-07-06 (consolidação documental)
 > Relatório dos achados: `00-RELATORIO-AUDITORIA.md` na mesma pasta.
 
 ## Onde estamos
-- **REDESIGN GERAL (P1 Manual da Marca, P2 Site v2, P3 Imagens, P4 Painel): CONCLUÍDO** ✅ — site v2 publicado, build gerado (sessão 13).
-- **Auditoria 06/07:** o plano UX Explorer (dado como 28/28) tinha divergências; decisões refinadas com o Mestre viraram o backlog acima.
-- **Próximo passo (sessão dedicada):** **Pesquisa e Estratégia de Copy** da página de vendas (só planejamento). Depois retoma a tarefa **1 — Remover Acesso rápido do contrato** do backlog da auditoria.
+- **REDESIGN GERAL (P1 Manual da Marca, P2 Site v2, P3 Imagens, P4 Painel): CONCLUÍDO** ✅ — site v2 publicado, build gerado.
+- **Auditoria de Copy:** Análise e refinamento da [AUDITORIA-360.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/AUDITORIA-360.md) concluídos. Propostas salvas no projeto em [REFINAMENTO-AUDITORIA-COPY.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/REFINAMENTO-AUDITORIA-COPY.md) com 2 versões de copy refinada por bloco.
+- **Próximo passo:** Validação/escolha das versões de copy pelo Mestre e aplicação nos arquivos HTML (`site/index.html`, `site/mobile.html` e `site/v3/`).
 
-## Fila de frentes (ordem de prioridade — revista 06/07/2026)
-1. **PRÓXIMA SESSÃO: Pesquisa e Estratégia de Copy** — bloco da frente Refatoração da Página de Vendas (etapas 3–6 + `BANCO-DE-IDEIAS-COPY.md`) em `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md`. **Só pesquisa/estratégia/documentação** — sem implementação, layout ou copy final. Decisão do Mestre: vem antes de retomar a implementação técnica.
-2. **Correções da auditoria do painel** — `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` (tarefas 1–14). Retomar após a sessão de copy.
-3. **Refatoração da Página de Vendas — restante** (etapas 1–2 e 7–14) — após a base estratégica e a auditoria técnica.
+## Fila de frentes (ordem de prioridade — revista 12/07/2026)
+1. **Aprovação e Aplicação de Copy (Frente Refatoração da Página de Vendas):** Mestre aprova uma das duas versões do [REFINAMENTO-AUDITORIA-COPY.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/REFINAMENTO-AUDITORIA-COPY.md); em seguida, aplicar as mudanças no site real desktop/mobile.
+2. **Correções da auditoria do painel** — `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` (tarefas 1–14). Retomar após fechar a copy.
+3. **Refatoração da Página de Vendas — restante** (etapas 1–2 e 7–14) — após consolidar copy e auditoria técnica.
 
 ## Pendências fora do backlog (decisão do Mestre)
+- `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` — PENDENTE DE EXECUÇÃO desde 02/07; decidir se ainda será rodado ou arquivado.
+- `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` — pendências do Mestre (Resend/teste celular); prazo próprio "Remover até 18/07".
 - `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` — PENDENTE DE EXECUÇÃO desde 02/07; decidir se ainda será rodado ou arquivado.
 - `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` — pendências do Mestre (Resend/teste celular); prazo próprio "Remover até 18/07".
 
