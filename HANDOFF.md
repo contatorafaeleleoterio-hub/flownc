@@ -1,16 +1,15 @@
-# Handoff — FlowNC — 2026-07-12 (Sessão: Pipeline 19 rodadas 2–3 na página v3)
+# Handoff — FlowNC — 2026-07-12 (Sessão: Definição Oficial de Mercado e Ajustes de Copy)
 
-Status: frente REFATORACAO-PAGINA-VENDAS ativa — `site/v3/` em refino via pipeline 19. (Frente EXPERIMENTO-EXPLORER pausada: mockup rodada 2 concluído, aguarda validação do Mestre.)
+Status: frente REFATORACAO-PAGINA-VENDAS ativa — site/v3/ em refino. Pesquisa de posicionamento de mercado concluída e registrada.
 
 Feito nesta sessão:
-- **Rodada 2 do pipeline 19** (`site/v3/`, modo teste, branch `refino-melhorias`): hero conforme regra do `11` — placeholder de tela de sistema removido; foto real `cena1-hero-maquina-espera` como fundo tela cheia escurecido (`.hero--scene`), `srcset` c/ descritores `w` + `fetchpriority` (LCP). Verificado no Chrome desktop; mobile fica com o Mestre. Commit `8db86ba`.
-- **Rodada 3 (pedido do Mestre):** marca oficial no header da v3 — `logo_flownc.png` + badge `Beta v4.0` + header escuro, paridade com o site no ar. Commit `da377e9`. Ledger `site/v3/MELHORIAS-LEDGER.md` atualizado (rodadas + pendências).
+- **Pesquisa Estratégica de Categoria concluída:** Confirmado que a categoria "Editor CNC em lote" não existe comercialmente. A nomenclatura oficial consolidada de mercado é **Editor CNC** (EN: **CNC Editor**), e a **edição em lote** torna-se o diferencial e a proposição de valor comercial (não a categoria).
+- **Pasta de pesquisas criada:** `docs/pesquisas/` criada, e o relatório detalhado salvo em `docs/pesquisas/2026-07-12-PESQUISA-CATEGORIA-MERCADO.md` com dados de SEO, concorrentes, terminologia técnica e de busca de usuários.
+- **Documentos canônicos atualizados:** `02-CONTEXTO-FLOWNC.md`, `06-PRD.md` e `01-PAINEL-CONTRATO-VISUAL.html` (modal Sobre) revisados para refletir a nova categoria "Editor CNC".
+- **Contrato de Copy atualizado:** `docs/marketing/01-COPY-PAGINA.md` atualizado com as marcações `🔶 PROPOSTA` contendo as novas propostas de títulos, kickers, meta descriptions e rodapés reestruturados para aprovação.
+- **Memória atualizada:** `MEMORY.md` documentada com o avanço.
 
-Onde parou: v3 com hero e header prontos; pilares da Revelação (D5) ainda com placeholders.
-Próximo passo: **decisão do Mestre sobre a reorganização da pasta `site/` e dos docs de copy** (proposta apresentada no fim desta sessão: produção/em-refino/versões + doc de copy por seção com racional). Depois: ligar `hero-lote-completo` + `solucao-relatorio-auditoria` nos pilares D5 (próxima rodada do pipeline 19).
-Blockers: nenhum. Atenção: deploy Cloudflare publica da raiz `site/` na master — reorganização não pode mover os arquivos da raiz.
-Arquivos tocados: `site/v3/index.html`, `site/v3/assets/css/sections.css`, `site/v3/assets/css/components.css`, `site/v3/assets/img/logo_flownc.png`, `site/v3/MELHORIAS-LEDGER.md`, `HANDOFF.md`.
-
-Frente paralela — EXPERIMENTO-EXPLORER: retomar com "continuar" (ver `docs/experimento-explorer/PLANO-EXECUCAO-MOCKUP-RODADA-2.md`).
+Onde parou: Contrato de copy atualizado com as propostas prontas para validação do Mestre.
+Próximo passo: Após a aprovação das propostas de copy no contrato pelo Mestre, proceder com a implementação real do novo posicionamento nos arquivos da landing page (`site/index.html`, `site/mobile.html` e na pasta `site/v3/`).
 
 Retomar com: "continuar"

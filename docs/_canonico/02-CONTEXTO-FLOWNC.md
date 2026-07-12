@@ -14,7 +14,7 @@
 
 ## 1. O que é o FlowNC
 
-O **FlowNC** é, **inicialmente**, um sistema de **verificação, estabilização e edição em lote de programas CNC**. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Substitui o processo manual de abrir arquivo por arquivo no Bloco de Notas.
+O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verificação, estabilização e edição em lote de programas**. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Substitui o processo manual de abrir arquivo por arquivo no Bloco de Notas.
 
 **Essa é a primeira solução a ser entregue e o foco atual do desenvolvimento** — a base do sistema e o ponto de partida para validar o produto.
 
@@ -366,4 +366,9 @@ Abra **só** o que a tarefa exigir:
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.
 
+---
+
+**Posicionamento Oficial de Mercado (12/07/2026):** Após pesquisa de mercado abrangente nas frentes de concorrentes, busca de usuários, SEO e terminologia oficial da indústria, ficou definido que a categoria comercial do FlowNC é **Editor CNC** (em inglês, **CNC Editor** ou **CNC Program Editor**). O termo *"Editor CNC em lote"* foi descontinuado como categoria por não possuir reconhecimento no mercado ou volume de busca. A capacidade de **edição em lote** é mantida como a principal proposição de valor e diferencial competitivo do produto na copy de vendas e comunicação (não como categoria). A "verificação" textual do FlowNC não deve ser confundida com software de simulação cinemática 3D (ex: Vericut).
+
 > **Regra:** este `CONTEXTO-FLOWNC.md` é o **único documento de contexto / fonte da verdade**; o **mockup `01-PAINEL-CONTRATO-VISUAL.html` + design system** são o **contrato visual**. Os demais são apoio (detalhe sob demanda). Se algum conflitar com este, **este prevalece** — e a divergência deve ser corrigida.
+

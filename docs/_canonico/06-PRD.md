@@ -2,7 +2,7 @@
 
 ## Resumo
 
-FlowNC é um app desktop Windows para edição em lote de programas CNC: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` — que **é a própria interface executável do app** (carregado no QWebEngine), não um desenho de referência a reproduzir noutra tecnologia (tokens/componentes em `docs/_canonico/03-DESIGN-SYSTEM.html`). Este PRD trata de **o quê** o produto faz; o **como** a interface se organiza está definido no mockup-contrato (aprovado) — este documento não o represcreve.
+FlowNC é um **Editor CNC** desktop Windows especializado em **edição em lote** de programas: substituição de códigos por regras (origem → destino), inserção de blocos, **renomeação de programas**, edição manual por arquivo num editor integrado, conferência com números reais e publicação segura **in-place (sem backup), atômica e com dupla conferência SHA-256**. O **contrato visual** é o HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` — que **é a própria interface executável do app** (carregado no QWebEngine), não um desenho de referência a reproduzir noutra tecnologia (tokens/componentes em `docs/_canonico/03-DESIGN-SYSTEM.html`). Este PRD trata de **o quê** o produto faz; o **como** a interface se organiza está definido no mockup-contrato (aprovado) — este documento não o represcreve.
 
 ## Escopo atual validado
 
