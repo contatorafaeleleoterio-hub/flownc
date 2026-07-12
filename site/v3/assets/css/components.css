@@ -209,6 +209,19 @@ body.demo-lock { overflow: hidden; }
 @media (min-width: 900px) { .site-header__nav { display: flex; } }
 .site-header .btn-primary { height: 44px; font-size: var(--f-body); }
 
+/* Marca oficial + header escuro (paridade com o site no ar) */
+.site-header__logo { gap: var(--sp-12); }
+.site-header__logo img { width: 206px; height: 32px; }
+.badge-beta {
+  font-family: var(--mono); font-size: var(--f-xs); font-weight: 600;
+  color: var(--brand-blue);
+  border: 1px solid var(--border-dark); border-radius: var(--radius-pill);
+  padding: 2px var(--sp-8); background: var(--surface-dark-2); white-space: nowrap;
+}
+.site-header--dark { background: rgba(10,14,26,0.85); border-bottom-color: var(--border-dark); }
+.site-header--dark .site-header__nav { color: var(--tx-2-dark); }
+.site-header--dark .site-header__nav a:hover { color: var(--tx-1-dark); }
+
 /* ─────────────────────────── C-FOOTER ─────────────────────────── */
 .site-footer { background: var(--bg-dark); color: var(--tx-2-dark); padding-block: var(--sp-64); }
 .site-footer a { color: var(--tx-2-dark); }
