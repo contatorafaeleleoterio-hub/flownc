@@ -9,11 +9,13 @@ O agente lê este arquivo ANTES de cada rodada (não repetir, não desfazer) e e
 |---|------|----------|-----------------|----------|-----------|--------|
 | 0 | 2026-07-10 | Baseline — página única `index.html` composta no arco D1→D7 com a copy ⭐ aprovada; camada CSS/JS reusada. Imagens ainda em placeholder. | — | site/v3/index.html, sections.css | baseline | (sem commit) |
 | 1 | 2026-07-10 | Acessibilidade: `aria-hidden="true"` em 10 SVGs decorativos inline (ícones de check, cadeado, chevrons de accordion, botão fechar da demo). Impede leitores de tela de anunciar dados de path sem sentido. | 3 — Acessibilidade | site/v3/index.html | aplicada | (branch refino-melhorias) |
+| 2 | 2026-07-12 | Hero conforme a regra do `11` (beat 1): placeholder de tela de sistema (`SOL-01`) removido; imagem real `cena1-hero-maquina-espera` ligada como fundo em tela cheia (novo `.hero--scene`: overlay lateral p/ contraste, `--img-filter`, coluna única, `min-height 86vh`). `srcset` com descritores `w` + `width/height` + `fetchpriority=high` (LCP: desktop usa @2x, verificado no Chrome). Verificado: sem imagem quebrada, form de leads íntegro, variantes a/b/c/d intocadas (modificador novo). | 5 — Storytelling (hero sem sistema) | site/v3/index.html, site/v3/assets/css/sections.css | aplicada | (branch refino-melhorias) |
 
 ---
 
 ## Pendências conhecidas nesta baseline (candidatos das próximas rodadas)
-- Hero ainda usa placeholder de imagem de **sistema** (`SOL-01`) — deveria ser atmosfera de usinagem (regra do storytelling). **Alta prioridade.**
-- Placeholders de imagem com nomes antigos da página descartada.
-- Página nunca aberta em navegador — falta verificação visual real (layout/mobile).
-- Imagens reais (atmosfera + telas) ainda não ligadas.
+- ~~Hero ainda usa placeholder de imagem de **sistema** (`SOL-01`)~~ — resolvido na rodada 2.
+- Placeholders de imagem com nomes antigos nos pilares da Revelação (D5): mapa do `11` manda `hero-lote-completo` (pilar 1) + `solucao-relatorio-auditoria` (pilar 2) — telas reais existem em `site/v2/assets/img/`, faltam copiar pra v3 e ligar. **Próximo candidato.**
+- Cenas 2, 3 e 7 (dor/custo/fechamento) já geradas em `site/v3/assets/img/` e ainda não ligadas às seções.
+- Verificação mobile real pendente (Mestre verifica; desktop verificado na rodada 2).
+- Hero @2x é 1024px — em telas largas DPR-1 fica upscale; se notar moleza, gerar variante maior via pipeline 18.
