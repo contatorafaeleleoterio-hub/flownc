@@ -1301,34 +1301,17 @@ button{font-family:inherit;}
 @media(max-width:1280px){.fxhead .h-sz,.fxrow .fsz{display:none;}.fxhead,.fxrow{grid-template-columns:24px minmax(0,1fr) 150px 116px;}}
 @media(max-width:1080px){.fx-nav{width:180px;}.fxhead .h-dt,.fxrow .fdt{display:none;}.fxhead,.fxrow{grid-template-columns:24px minmax(0,1fr) 140px;}}
 
-/* Item 4.4 (B7) — compactação automática em telas ≤1366px quando gaveta aberta */
-@media(max-width:1366px){
-  body:has(#side-panel.open) .fxhead .h-dt, body:has(#side-panel.open) .fxhead .h-sz,
-  body:has(#side-panel.open) .fxrow .fdt, body:has(#side-panel.open) .fxrow .fsz,
-  body:has(#cfg-drawer.open) .fxhead .h-dt, body:has(#cfg-drawer.open) .fxhead .h-sz,
-  body:has(#cfg-drawer.open) .fxrow .fdt, body:has(#cfg-drawer.open) .fxrow .fsz,
-  body:has(#fx-drawer.open) .fxhead .h-dt, body:has(#fx-drawer.open) .fxhead .h-sz,
-  body:has(#fx-drawer.open) .fxrow .fdt, body:has(#fx-drawer.open) .fxrow .fsz,
-  body.drawer-active .fxhead .h-dt, body.drawer-active .fxhead .h-sz,
-  body.drawer-active .fxrow .fdt, body.drawer-active .fxrow .fsz { display:none !important; }
-  body:has(#side-panel.open) .fxhead, body:has(#side-panel.open) .fxrow,
-  body:has(#cfg-drawer.open) .fxhead, body:has(#cfg-drawer.open) .fxrow,
-  body:has(#fx-drawer.open) .fxhead, body:has(#fx-drawer.open) .fxrow,
-  body.drawer-active .fxhead, body.drawer-active .fxrow { grid-template-columns:24px minmax(0,1fr) 140px !important; }
+/* B7 ampliada — gaveta aberta compacta a lista em QUALQUER largura (padrão "lista
+   estreita" do Editor 2D): sobra só Nome; Códigos/Modificado/Tamanho voltam ao fechar.
+   Evita a gaveta cobrir colunas e elimina a redundância códigos×editor aberto. */
+body.drawer-active .fxhead .h-dt, body.drawer-active .fxhead .h-sz, body.drawer-active .fxhead .h-codes,
+body.drawer-active .fxrow .fdt, body.drawer-active .fxrow .fsz,
+body.drawer-active .fxrow .fx-badges, body.drawer-active .fxrow .ftype { display:none !important; }
+body.drawer-active .fxhead, body.drawer-active .fxrow { grid-template-columns:24px minmax(0,1fr) !important; }
 
-  body:has(#side-panel.open) .exphead .col-dt, body:has(#side-panel.open) .exphead .col-sz,
-  body:has(#side-panel.open) .exprow .dt, body:has(#side-panel.open) .exprow .sz,
-  body:has(#cfg-drawer.open) .exphead .col-dt, body:has(#cfg-drawer.open) .exphead .col-sz,
-  body:has(#cfg-drawer.open) .exprow .dt, body:has(#cfg-drawer.open) .exprow .sz,
-  body:has(#fx-drawer.open) .exphead .col-dt, body:has(#fx-drawer.open) .exphead .col-sz,
-  body:has(#fx-drawer.open) .exprow .dt, body:has(#fx-drawer.open) .exprow .sz,
-  body.drawer-active .exphead .col-dt, body.drawer-active .exphead .col-sz,
-  body.drawer-active .exprow .dt, body.drawer-active .exprow .sz { display:none !important; }
-  body:has(#side-panel.open) .exphead, body:has(#side-panel.open) .exprow,
-  body:has(#cfg-drawer.open) .exphead, body:has(#cfg-drawer.open) .exprow,
-  body:has(#fx-drawer.open) .exphead, body:has(#fx-drawer.open) .exprow,
-  body.drawer-active .exphead, body.drawer-active .exprow { grid-template-columns:28px minmax(0,1fr) 176px !important; }
-}
+body.drawer-active .exphead .col-dt, body.drawer-active .exphead .col-sz,
+body.drawer-active .exprow .dt, body.drawer-active .exprow .sz { display:none !important; }
+body.drawer-active .exphead, body.drawer-active .exprow { grid-template-columns:28px minmax(0,1fr) 176px !important; }
 
 /* --- Trilho contextual por tela: abas do Lote × abas do Explorador --- */
 html[data-screen="explorer"] .drawer-tab.lote-only{display:none;}
@@ -1886,7 +1869,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
                 <div class="fxhead">
                   <div></div>
                   <div>Nome</div>
-                  <div>Códigos</div>
+                  <div class="h-codes">Códigos</div>
                   <div class="h-dt">Modificado</div>
                   <div class="h-sz">Tamanho</div>
                 </div>
@@ -2283,7 +2266,8 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   <!-- Painel: Editor rápido -->
   <div class="fx-pane on" id="fx-pane-editor">
     <div class="fx-ed-split">
-      <div class="fx-ed-list" id="fx-ed-list"></div>
+      <!-- A lista da pasta NÃO se repete aqui: a lista principal do Explorador é o navegador
+           (clique numa linha troca o arquivo do editor) — uma lista, uma verdade. -->
       <div class="fx-ed-main">
         <div class="fx-ed-bar">
           <div class="fx-ed-file" id="fx-ed-file"><span class="lbl mono" id="fx-ed-file-name">—</span><span class="dot" aria-hidden="true"></span></div>
@@ -2492,10 +2476,14 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
 <!-- Report modal --><div class="modal-overlay" id="modal-report">
   <div class="modal-box" style="max-width:600px">
     <div class="modal-icon" style="background:var(--ok-bg);color:var(--ok)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg></div>
-    <div class="modal-title">Relatório de execução</div>
+    <div class="modal-title" id="report-title">Relatório de execução</div>
     <div class="modal-sub" id="report-sub"></div>
     <div class="report-list" id="report-list"></div>
-    <div class="modal-actions" style="justify-content:flex-end;gap:8px;">
+    <div class="modal-actions" id="report-actions-check" style="justify-content:flex-end;gap:8px;display:none;">
+      <button class="btn ghost md" onclick="closeReport()">Voltar e ajustar</button>
+      <button class="btn cta md" onclick="reportExecuteNow()">Executar agora</button>
+    </div>
+    <div class="modal-actions" id="report-actions-exec" style="justify-content:flex-end;gap:8px;">
       <button class="btn ghost md" onclick="reportClearCompleted()">Limpar concluídos da área</button>
       <button class="btn cta md" onclick="reportBackToExplorer()">Voltar ao Explorador</button>
     </div>
@@ -3424,7 +3412,7 @@ function renderFiles(){
       container.appendChild(emp);
       return;
     }
-    g.items.forEach(_it=>{
+    g.items.forEach(({f,fi})=>{
     const entry=document.createElement('div');
     entry.className='file-entry' + (f.justArrived ? ' arrived-pulse' : '');
     if(f.justArrived){
@@ -3913,7 +3901,7 @@ function setActiveTab(mode){
   document.getElementById('tab-edit').classList.toggle('active',mode==='edit');
   document.getElementById('tab-imp').classList.toggle('active',mode==='import');
 }
-function openPanelShell(){document.getElementById('side-panel').classList.add('open');document.body.classList.add('drawer-active');setActiveTab(panelMode);}
+function openPanelShell(){closeRightDrawers('side');document.getElementById('side-panel').classList.add('open');document.body.classList.add('drawer-active');setActiveTab(panelMode);}
 // Aba "Editor" do trilho: reabre o editor do programa atual (ou o primeiro da área).
 function openEditorTab(){
   if(!files||!files.length){toast('Nenhum programa na área de trabalho');return;}
@@ -3926,7 +3914,7 @@ function renderEditList(){
   if(!files||!files.length){el.innerHTML='';return;}
   el.innerHTML='<div class="edit-list-hd">Programas</div>'+files.map((f,i)=>{
     const n=(f.chips&&f.chips.length)||0;
-    const st=n?`<span class="el-st has">${n} edição${n>1?'ões':''}</span>`:'<span class="el-st">sem edição</span>';
+    const st=n?`<span class="el-st has">${n} ${n>1?'edições':'edição'}</span>`:'<span class="el-st">sem edição</span>';
     return `<div class="el-item${i===panelIdx?' sel':''}" onclick="openEditor(${i})" title="${f.name}">
       <span class="el-nm">${f.name}</span>${st}</div>`;
   }).join('');
@@ -3989,7 +3977,18 @@ function openConfirm(){
   if(b&&b.runCheck){b.runCheck('',s=>{_applyState(s);_openConfirmUI();});return;}
   _openConfirmUI();
 }
+// Conferência ≠ Execução: o mesmo modal serve aos dois momentos, mas com título,
+// subtítulo e saídas próprios (conferir nunca oferece "Limpar concluídos").
+let reportMode='exec';
+function setReportMode(mode){
+  reportMode=mode;
+  document.getElementById('report-title').textContent = mode==='check' ? 'Relatório de conferência' : 'Relatório de execução';
+  document.getElementById('report-actions-check').style.display = mode==='check' ? '' : 'none';
+  document.getElementById('report-actions-exec').style.display = mode==='exec' ? '' : 'none';
+}
+function reportExecuteNow(){ closeReport(); openConfirm(); }
 function openCheckReport(){
+  setReportMode('check');
   const b=_bridge();
   if(b&&b.runCheck){b.runCheck('',s=>{_applyState(s);buildReport();document.getElementById('modal-report').classList.add('on');});return;}
   buildReport();
@@ -4076,7 +4075,15 @@ function buildReport(reportTargets){
       <div style="flex:1;min-width:0;"><div class="ri-name" style="font-weight:600;">${f.name} <span style="font-weight:400;color:var(--tx-3);">(${f.wo || 'G54'})</span></div>${detailsHtml}</div>`;
     rl.appendChild(item);
   });
-  document.getElementById('report-sub').textContent=totalWarns>0?`Concluído com ${totalWarns} aviso(s). Revise os itens em destaque.`:'Todas as verificações e conversões de Ponto Zero foram validadas com sucesso.';
+  if(reportMode==='check'){
+    document.getElementById('report-sub').textContent=totalWarns>0
+      ?`Nada foi gravado ainda. ${totalWarns} aviso${totalWarns===1?'':'s'} para revisar antes de executar.`
+      :'Nada foi gravado ainda. Tudo pronto para executar.';
+  }else{
+    document.getElementById('report-sub').textContent=totalWarns>0
+      ?`Concluído com ${totalWarns} aviso${totalWarns===1?'':'s'}. Revise os itens em destaque.`
+      :'Todas as verificações e conversões de Ponto Zero foram validadas com sucesso.';
+  }
 }
 function executeAll(){
   const targetFiles = files.filter(f => modalExecCheckedGroups.has(woOf(f)));
@@ -4103,6 +4110,7 @@ function executeAll(){
       const st=JSON.parse(s);
       window.FlowNC.render(st);
       executed=true;
+      setReportMode('exec');
       buildReport(targetFiles);
       if(b.clearSelection){b.clearSelection(_applyState);}
       const m=st.modal||{};
@@ -4139,6 +4147,7 @@ function executeAll(){
         }
         f.sel=false;
       });
+      setReportMode('exec');
       buildReport(queue);renderFiles();
       document.getElementById('modal-report').classList.add('on');
     },360);}
@@ -4147,6 +4156,11 @@ function executeAll(){
 }
 function closeReport(){document.getElementById('modal-report').classList.remove('on');}
 function reportClearCompleted(){
+  // Guarda: só limpa depois de uma execução real — a conferência não conclui nada.
+  if(reportMode!=='exec' || !executed){
+    toast('Nada foi executado ainda — nada para limpar.');
+    return;
+  }
   if(lastReportTargets && lastReportTargets.length){
     const executedIds = new Set(lastReportTargets.map(f => f.id));
     files = files.filter(f => !executedIds.has(f.id));
@@ -4415,10 +4429,11 @@ function fxRenderList(){
         <span class="fdt">${p.mod}</span>
         <span class="fsz">${p.size}</span></div>`;
     } else {
+      const _pdirty = fxOriginal[p.id]!==undefined && GC[p.id]!==fxOriginal[p.id];
       html+=`<div class="fxrow${p.id===fxActiveProg?' active':''}" onclick="fxOpenProg('${p.id}')" role="button" tabindex="0"
         onkeydown="if(event.key==='Enter')fxOpenProg('${p.id}')">
         <span class="fic">${FX_ICONS.file}</span>
-        <span class="fname">${p.id}.cnc</span>
+        <span class="fname">${_pdirty?'<span class="edit-dot" title="edição não salva"></span>':''}${p.id}.cnc</span>
         ${badgesHtml}
         <span class="fdt">${p.mod}</span>
         <span class="fsz">${p.size}</span></div>`;
@@ -4699,8 +4714,16 @@ const FX_DRAWER_META = {
     ic:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M3 14.5h18"/></svg>'}
 };
 
+// Slot direito único: as gavetas (side-panel, fx-drawer, cfg-drawer) dividem a mesma
+// área fixa à esquerda do trilho — abrir uma SEMPRE fecha as outras (uma por vez).
+function closeRightDrawers(except){
+  if(except!=='side'){const sp=document.getElementById('side-panel');if(sp&&sp.classList.contains('open'))closePanel();}
+  if(except!=='fx' && fxDrawerKind) fxDrawerClose();
+  if(except!=='cfg' && typeof cfgOpen!=='undefined' && cfgOpen) cfgClose();
+}
 function fxDrawerToggle(kind){ (fxDrawerKind===kind) ? fxDrawerClose() : fxDrawerOpen(kind); }
 function fxDrawerOpen(kind){
+  closeRightDrawers('fx');
   fxDrawerKind = kind;
   const d = document.getElementById('fx-drawer');
   ['editor','calc','tables'].forEach(k=>{
@@ -4762,16 +4785,11 @@ function fxMedir(){
   requestAnimationFrame(()=>{ if(fxCmView) fxCmView.measure(); });
 }
 function fxEditorRender(){
-  // Lista da pasta atual (o editor navega os programas da pasta como um caderno)
+  // O navegador de programas é a lista principal do Explorador (sem lista duplicada aqui).
   const n = fxNode(fxCwd);
   const progs = (n&&n.progs)||[];
   if(!fxEdFile && progs.length) { fxEnsureGC(progs[0].id); fxEdFile = progs[0].id; }
-  const listEl = document.getElementById('fx-ed-list');
-  listEl.innerHTML = '<div class="fx-ed-lhd">'+((n&&n.name)||'Pasta')+'</div>' + (progs.length ? progs.map(p=>{
-    const dirty = fxOriginal[p.id]!==undefined && GC[p.id]!==fxOriginal[p.id];
-    return `<button class="fx-ed-item${p.id===fxEdFile?' active':''}${dirty?' dirty':''}" data-fxed="${p.id}"
-      onclick="fxEditorSwitch('${p.id}')"><span class="lbl">${p.id}.cnc</span><span class="dot" aria-hidden="true"></span></button>`;
-  }).join('') : '<div style="font:400 11px/1.5 var(--sans);color:var(--tx-3);padding:4px 8px">Nenhum programa nesta pasta</div>');
+  fxActiveProg = fxEdFile; fxRenderList();
   // Corpo
   if(!fxEdFile){ document.getElementById('fx-ed-file-name').textContent='—'; return; }
   document.getElementById('fx-ed-file-name').textContent = fxEdFile+'.cnc';
@@ -4977,6 +4995,7 @@ let cfgOpen=false, cfgMode='setup', cfgCool=null, cfgRot=false, cfgDir='cw', cfg
 
 function cfgToggle(){cfgOpen?cfgClose():cfgOpenFn();}
 function cfgOpenFn(){
+  closeRightDrawers('cfg');
   cfgOpen=true;
   document.getElementById('cfg-drawer').classList.add('open');
   document.body.classList.add('drawer-active');
