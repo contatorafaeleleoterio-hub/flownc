@@ -19,3 +19,13 @@ Blockers: decisões de monetização não travadas (anual vs. mensal, condição
 Arquivos tocados hoje: `tools/extrair_mensagens_mestre.py` · `docs/operacional/{PROTOCOLO-AUDITORIA-PADROES-v1.0.md, PROTOCOLO-DE-VALIDACAO-DE-ANALISE.md}` · `central_rafael/protocolos/*` · `~/.claude/CLAUDE.md` · `HANDOFF.md`.
 
 Retomar com: "continuar"
+
+---
+
+## Frente paralela — SITE / página de vendas (sessão 2026-07-12→13)
+Feito:
+- **Pipeline 19 rodadas 2–3** em `site/v3/` (branch `refino-melhorias`, sem push): hero com foto real `cena1-hero-maquina-espera` em tela cheia (`.hero--scene`, sem tela de sistema — regra do 11) + marca oficial no header (`logo_flownc.png` + badge Beta v4.0 + header escuro). Commits `8db86ba`, `da377e9`. Ledger `site/v3/MELHORIAS-LEDGER.md` atualizado.
+- **Novo protocolo** `docs/operacional/PROTOCOLO-DE-ORGANIZACAO-DO-SITE.md` (commit `fbf91d7`): idempotente, gatilho "organizar o site" — separa produção (raiz `site/`, intocável), refino (`site/_refino/`), versões (`site/_versoes/`) + espelhos de copy por seção com racional (ADR). Gatilho registrado em `docs/marketing/00-LEIA-ME.md`.
+Onde parou: protocolo criado mas **não executado** — pastas ainda não reorganizadas.
+Próximo passo (decisão do Mestre): rodar "organizar o site" p/ criar a estrutura e gerar os espelhos de seção; depois ligar `hero-lote-completo` + `solucao-relatorio-auditoria` nos pilares D5 (próxima rodada do pipeline 19).
+Atenção: deploy Cloudflare publica da raiz `site/` — não mover os arquivos da raiz.
