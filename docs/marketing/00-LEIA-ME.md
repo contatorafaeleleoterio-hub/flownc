@@ -23,3 +23,7 @@
 1. Texto → propor em `01-COPY-PAGINA.md` (marca `🔶 PROPOSTA`) · Visual → `02-DS-PAGINA.md` · Imagem → `03-SPEC-IMAGENS.md`.
 2. Mestre revisa e aprova.
 3. Aplicar em `site/` (desktop E mobile), remover a marca, registrar no changelog do doc.
+
+## Organização das pastas e docs por seção
+
+Gatilho **"organizar o site"** → `docs/operacional/PROTOCOLO-DE-ORGANIZACAO-DO-SITE.md` (idempotente: cria a estrutura se faltar, verifica/corrige se já existir). Ele separa **produção** (raiz de `site/`, intocável direto), **em refino** (`site/_refino/`) e **versões** (`site/_versoes/`), e mantém os espelhos de copy **por seção** com o **racional** de cada texto/imagem em `site-no-ar/` e `site-em-refino/`.
