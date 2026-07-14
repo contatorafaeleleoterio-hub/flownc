@@ -26,6 +26,10 @@
 
 **Criar/refazer copy do zero** (gerar variações novas a partir de briefing): seguir `central_rafael/protocolos/PROTOCOLO-COPY-POR-BRIEFING-v1.0.md` (pasta central do Mestre, fora deste repo) — briefing-fonte-única → variações ranqueadas com autocrítica → aprovação (⭐) → só então entra no contrato `01-COPY-PAGINA.md`.
 
+## Roteiro de vídeo / animação / demo
+
+Gatilho **"criar roteiro de vídeo"** (ou animação/demo/tutorial) → `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md`. Começa com a **Fase 0 de perguntas** (uso, objetivo, cenário, estados, formato) antes de escrever; roteiro tem que ser **espelho do fluxo real** (contrato `01-PAINEL-CONTRATO-VISUAL.html` vence). Roteiros ficam em `docs/marketing/recurso_visuais/roteiro_videos/` (briefing em `00-BRIEFING-VIDEO.md`, roteiro de cliques em `01-ROTEIRO-DEMO.md`).
+
 ## Organização das pastas e docs por seção
 
 Gatilho **"organizar o site"** → `docs/operacional/PROTOCOLO-DE-ORGANIZACAO-DO-SITE.md` (idempotente: cria a estrutura se faltar, verifica/corrige se já existir). Ele separa **produção** (raiz de `site/`, intocável direto), **em refino** (`site/_refino/`) e **versões** (`site/_versoes/`), e mantém os espelhos de copy **por seção** com o **racional** de cada texto/imagem em `site-no-ar/` e `site-em-refino/`.

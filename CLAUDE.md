@@ -30,6 +30,7 @@ Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de c
 |---|---|---|
 | `continuar` | `02-CONTEXTO-FLOWNC.md` + `HANDOFF.md` | resumir ≤3 linhas (onde parou + próximo) e executar; não varrer o projeto |
 | página de vendas / site / copy / marketing | `docs/marketing/00-LEIA-ME.md` + contrato relevante | texto só muda via contrato → aprovação → aplicar em `site/` (desktop E mobile) |
+| criar roteiro de vídeo / animação / demo / tutorial | `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md` | Fase 0 (perguntas) obrigatória → ler contrato/DS → roteiro fiel ao real → validar → entregar |
 | fazer os testes / testar o app / QA | `docs/operacional/PROTOCOLO-DE-TESTES.md` | rodar 1 comando; reportar em lista simples; só corrigir bug após aprovação |
 | limpar / arquivar docs | `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` | propor lista com motivos → aprovar → `git mv` para `_arquivo/` (nunca apagar) |
 | revisar/refinar plano do item N | `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md` | ≤6 leituras; reescreve o `ITEM-0N-*.md`, sem relatório |

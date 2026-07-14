@@ -1,3 +1,16 @@
+# Handoff — FlowNC — 2026-07-14 (Protocolo de criação de roteiro de vídeo/animação)
+
+Status: doc-only (operacional/marketing), não mexe no app. Branch `preview-melhorias`.
+Feito:
+- Criado `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md` (gatilho "criar roteiro de vídeo/animação/demo/tutorial"). 5 fases, começando pela **Fase 0 de perguntas obrigatória** (15 perguntas em 4 blocos: uso · tipo/fonte · conteúdo · entrega) — só depois escreve. Regra-mãe: roteiro é espelho do fluxo real, contrato `01-PAINEL-CONTRATO-VISUAL.html` vence. Inclui checklist de fidelidade + anti-padrões.
+- Gatilho registrado na tabela do `CLAUDE.md` e em seção nova de `docs/marketing/00-LEIA-ME.md`.
+Onde parou: protocolo pronto e registrado. Nada pendente.
+Próximo passo (decisão do Mestre): usar o protocolo no próximo roteiro OU retomar linha principal.
+Arquivos tocados: `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md` (novo) · `CLAUDE.md` · `docs/marketing/00-LEIA-ME.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Roteiro do vídeo-demo — validado contra o contrato)
 
 Status: doc-only (marketing), não mexe no app. Branch `preview-melhorias`.
