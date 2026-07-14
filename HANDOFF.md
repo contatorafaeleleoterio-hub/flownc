@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-14 (Refino do backlog de correções do painel — plano pronto)
+
+Status: `PLAN.md` com `status: pronto` — saiu do refino (`/plan-disambiguate` → `/plan-atomize` → `/plan-resilience` → `/plan-validate`, as 4 etapas rodadas nesta sessão). Nenhum arquivo do app/painel foi tocado, só documentos de planejamento.
+Feito nesta sessão:
+- `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`: anchors (IDs/classes/linhas) re-verificados contra o contrato atual (achado drift real de 8 dias — tarefas 1 e 4 podem já estar prontas, tarefas 3/5/7 tiveram anchors corrigidos); as 12 tarefas ativas (1–11, 14) quebradas em passos atômicos com 1 verbo + 1 critério mensurável cada; cada uma ganhou bloco de Resiliência (o que fazer se falhar, como confirmar sucesso) e passos `[CRÍTICO]` marcados.
+- Tarefas 12–13 (guia de primeiros passos) **arquivadas a pedido do Mestre** — a feature não existe hoje no contrato (botão Ajuda sem `onclick`, nenhum tutorial/tour no código) e não será construída agora.
+- `PLAN.md`: revisão final resolveu 2 ambiguidades reais — contagem de tarefas desatualizada no topo, e duas frentes de copy paralelas (aplicar `REFINAMENTO-AUDITORIA-COPY.md` vs. destino de `site/v3/d.html`) que não estavam diferenciadas nem tinham a dependência com o painel explícita. Referências à copy atual trocadas de rótulo de versão ("copy v2") para caminho de arquivo estável (`site/index.html`/`site/mobile.html`), a pedido do Mestre.
+- Lição registrada em `LESSONS.md` (drift de anchors em poucos dias + rótulo de versão vs. caminho estável).
+Onde parou: plano 100% pronto para execução por qualquer agente; nada das 12 tarefas foi executado ainda.
+Próximo passo: Mestre decide as 2 frentes de copy pendentes (qual versão de `REFINAMENTO-AUDITORIA-COPY.md` usar; destino de `site/v3/d.html`) — só depois começa a tarefa 1 do backlog do painel.
+Blockers: as 2 decisões de copy do Mestre (bloqueiam o início da frente do painel, conforme `PLAN.md`).
+Arquivos tocados: `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` · `PLAN.md` · `LESSONS.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Roteiro validado + demo do site em espera)
 
 Status: doc-only nesta frente + correção de memória. Branch `preview-melhorias`.
