@@ -372,3 +372,6 @@ Abra **só** o que a tarefa exigir:
 
 > **Regra:** este `CONTEXTO-FLOWNC.md` é o **único documento de contexto / fonte da verdade**; o **mockup `01-PAINEL-CONTRATO-VISUAL.html` + design system** são o **contrato visual**. Os demais são apoio (detalhe sob demanda). Se algum conflitar com este, **este prevalece** — e a divergência deve ser corrigida.
 
+> **Regra de Build da Animação-Demo (14/07/2026):** O arquivo de animação-demo da página de vendas (`site/v3/demo-anim.html`) é gerado automaticamente pelo script `tools/build_demo_anim.py` a partir do contrato visual `01-PAINEL-CONTRATO-VISUAL.html` injetando o auto-player JS. **Nunca edite `demo-anim.html` manualmente.** Toda alteração visual deve nascer no contrato e ser compilada para a demo rodando o script de build.
+
+

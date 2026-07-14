@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowNC — Painel Interativo de Entrega (Mesa de Trabalho)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM FLOWNC DARK — TOKENS E BASE CANÔNICA
+       Alinhado a docs/_canonico/03-DESIGN-SYSTEM.html e 04-DESIGN-SYSTEM.md
+       ========================================================================== */
+    :root {
+      --bg-dark: #0A0E1A;
+      --surface-dark: #111827;
+      --surface-dark-2: #1F2937;
+      --border-dark: #374151;
+      --tx-1-dark: #F9FAFB;
+      --tx-2-dark: #D1D5DB;
+      --tx-3-dark: #9CA3AF;
+      --brand-blue: #2E6BE6;
+      --brand-blue-hover: #1D4ED8;
+      --cta-orange: #F59E0B;
+      --cta-orange-hover: #D97706;
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --err: #EF4444;
+      --info: #3B82F6;
+      --mono: "Consolas", "Cascadia Code", "Courier New", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+      --t: 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--tx-1-dark);
+      font-family: var(--sans);
+      line-height: 1.6;
+      padding: 32px 20px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* HEADER DA ENTREGA */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header__brand { display: flex; align-items: center; gap: 12px; }
+    .header__logo {
+      background: var(--brand-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      letter-spacing: 0.05em;
+    }
+    .header__title { font-size: 24px; font-weight: 700; color: var(--tx-1-dark); }
+    .header__meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      font-size: 13px; font-weight: 600;
+      border-radius: 9999px;
+      border: 1px solid var(--border-dark);
+      background: var(--surface-dark);
+      color: var(--tx-2-dark);
+    }
+    .badge--ok { border-color: rgba(16, 185, 129, 0.4); color: var(--ok); background: rgba(16, 185, 129, 0.1); }
+    .badge--blue { border-color: rgba(46, 107, 230, 0.4); color: #60A5FA; background: rgba(46, 107, 230, 0.1); }
+
+    /* SEÇÕES E CARTÕES */
+    .section { margin-bottom: 40px; }
+    .section__title {
+      font-size: 18px; font-weight: 700;
+      color: var(--tx-1-dark);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section__title::before {
+      content: "";
+      width: 4px; height: 18px;
+      background: var(--brand-blue);
+      border-radius: 2px;
+    }
+
+    .card {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      transition: border-color var(--t);
+    }
+    .card:hover { border-color: var(--brand-blue); }
+
+    .summary-list {
+      list-style: none;
+    }
+    .summary-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      color: var(--tx-2-dark);
+    }
+    .summary-list li::before {
+      content: "✓";
+      position: absolute; left: 0; top: 0;
+      color: var.(--ok); font-weight: bold;
+    }
+
+    /* ITENS DE ARQUIVOS */
+    .file-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+    @media (min-width: 768px) {
+      .file-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    .file-item__info { flex: 1; }
+    .file-item__name {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #60A5FA;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .file-item__desc {
+      font-size: 13px;
+      color: var(--tx-3-dark);
+      margin-top: 4px;
+    }
+    .file-item__path {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--tx-3-dark);
+      background: #0D111D;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+      word-break: break-all;
+      display: inline-block;
+    }
+
+    /* BOTÕES DE AÇÃO */
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 14px;
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: var(--surface-dark);
+      color: var(--tx-1-dark);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--t);
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--tx-3-dark); }
+    .btn--primary { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+    .btn--primary:hover { background: var(--brand-blue-hover); border-color: var(--brand-blue-hover); }
+    .btn--orange { background: var(--cta-orange); border-color: var(--cta-orange); color: #000; }
+    .btn--orange:hover { background: var(--cta-orange-hover); border-color: var(--cta-orange-hover); }
+    .btn--ghost { background: transparent; }
+
+    /* COMANDOS E QA */
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0D111D;
+      border: 1px solid var(--border-dark);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ok);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* TOAST DE NOTIFICAÇÃO */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--brand-blue);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5);
+      font-weight: 600;
+      font-size: 14px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+
+  <script id="entrega-data" type="application/json">
+  {
+    "meta": {
+      "id_sessao": "BUILD-DEMO-ANIM",
+      "data": "2026-07-14",
+      "titulo": "Geração e Integração da Animação-Demo da Página de Vendas",
+      "status": "CONCLUÍDO",
+      "agente": "Antigravity"
+    },
+    "resumo_execucao": [
+      "Criado o script tools/build_demo_anim.py que compila o contrato visual 01-PAINEL-CONTRATO-VISUAL.html para site/v3/demo-anim.html, substituindo DEMO_STATE e GC, e injetando o auto-player JS.",
+      "Criada a coreografia completa do piloto automático (passos 1 a 7 do roteiro oficial) com legendas flutuantes elegantes e cursor simulado.",
+      "Corrigido o alvo de clique para expansão de detalhes de linha (badge .edited-mark.planned no lugar do .chip anterior).",
+      "Criado o script tools/capturar_contrato.py com Playwright para gerar os 7 PNGs correspondentes a cada passo da demo de forma automatizada.",
+      "Registradas as regras de build no 02-CONTEXTO-FLOWNC.md e atualizado o MEMORY.md."
+    ],
+    "arquivos": [
+      {
+        "nome": "build_demo_anim.py",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\tools\\build_demo_anim.py",
+        "tipo": "Script de Build",
+        "descricao": "Script que copia o contrato visual e injeta o player da demo",
+        "acao_padrao": "notepad"
+      },
+      {
+        "nome": "capturar_contrato.py",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\tools\\capturar_contrato.py",
+        "tipo": "Script de QA / Captura",
+        "descricao": "Script com Playwright para capturar os prints automáticos",
+        "acao_padrao": "notepad"
+      },
+      {
+        "nome": "demo-anim.html",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\site\\v3\\demo-anim.html",
+        "tipo": "Demo Animada",
+        "descricao": "Página da demo compilada executada em loop",
+        "acao_padrao": "browser",
+        "url_web": "file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/site/v3/demo-anim.html"
+      }
+    ],
+    "comandos_qa": [
+      {
+        "comando": "..\\flownc\\.venv\\Scripts\\python.exe build_demo_anim.py",
+        "descricao": "Compilar a animação-demo a partir do contrato"
+      },
+      {
+        "comando": "..\\flownc\\.venv\\Scripts\\python.exe capturar_contrato.py",
+        "descricao": "Rodar a captura automatizada de screenshots da demo"
+      }
+    ],
+    "proximos_passos": [
+      "Abrir site/v3/d.html no navegador e testar o modal 'Ver a demo'.",
+      "Confirmar a estética das legendas flutuantes e do cursor simulado.",
+      "Promover a branch preview-melhorias com as mudanças."
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header" id="app-header">
+      <div class="header__brand">
+        <span class="header__logo">FlowNC</span>
+        <div>
+          <h1 class="header__title" id="ui-titulo">Carregando Entrega...</h1>
+          <span style="font-size: 13px; color: var(--tx-3-dark);" id="ui-meta">Mesa de Trabalho · Sessão Isolada</span>
+        </div>
+      </div>
+      <div class="header__meta" id="ui-badges"></div>
+    </header>
+
+    <!-- RESUMO DA EXECUÇÃO -->
+    <section class="section">
+      <h2 class="section__title">O Que Foi Realizado</h2>
+      <div class="card">
+        <ul class="summary-list" id="ui-resumo"></ul>
+      </div>
+    </section>
+
+    <!-- ARQUIVOS ENTREGUES -->
+    <section class="section">
+      <h2 class="section__title">Arquivos Modificados & Criados</h2>
+      <div id="ui-arquivos"></div>
+    </section>
+
+    <!-- COMANDOS DE QA & TESTES -->
+    <section class="section" id="sec-qa">
+      <h2 class="section__title">Comandos de Verificação (QA)</h2>
+      <div class="card" id="ui-comandos"></div>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS -->
+    <section class="section">
+      <h2 class="section__title">Próximos Passos & Handoff</h2>
+      <div class="card">
+        <ul class="summary-list" id="ui-passos" style="color: var(--tx-1-dark);"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"><span>✓</span> <span id="toast-msg">Copiado para o clipboard!</span></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const payloadEl = document.getElementById("entrega-data");
+      if (!payloadEl) return;
+
+      let data;
+      try {
+        data = JSON.parse(payloadEl.textContent);
+      } catch (e) {
+        console.error("Erro ao ler JSON de entrega:", e);
+        return;
+      }
+
+      document.getElementById("ui-titulo").textContent = data.meta.titulo || "Resumo de Entrega";
+      document.getElementById("ui-meta").textContent = `ID: ${data.meta.id_sessao || "Sessão"} · Data: ${data.meta.data || ""} · Agente: ${data.meta.agente || "IA"}`;
+      
+      const badgesContainer = document.getElementById("ui-badges");
+      if (data.meta.status) {
+        badgesContainer.innerHTML += `<span class="badge badge--ok">● ${data.meta.status}</span>`;
+      }
+      badgesContainer.innerHTML += `<span class="badge badge--blue">⚡ Token-Optimized</span>`;
+
+      const resumoContainer = document.getElementById("ui-resumo");
+      resumoContainer.innerHTML = (data.resumo_execucao || []).map(item => `<li>${item}</li>`).join("");
+
+      const arquivosContainer = document.getElementById("ui-arquivos");
+      arquivosContainer.innerHTML = (data.arquivos || []).map((arq, idx) => {
+        const pathEscaped = arq.caminho_absoluto.replace(/\\/g, "/");
+        const pathWin = arq.caminho_absoluto;
+        
+        let btnPrincipal = "";
+        if (arq.acao_padrao === "browser" || arq.url_web) {
+          const url = arq.url_web || `file:///${pathEscaped}`;
+          btnPrincipal = `<a href="${url}" target="_blank" class="btn btn--primary">🌐 Abrir no Navegador</a>`;
+        } else if (arq.acao_padrao === "notepad" || arq.nome.endsWith(".md") || arq.nome.endsWith(".py") || arq.nome.endsWith(".txt") || arq.nome.endsWith(".html") || arq.nome.endsWith(".ps1")) {
+          btnPrincipal = `<button onclick="abrirOuCopiarNotepad('${pathWin.replace(/\\/g, '\\\\')}')" class="btn btn--primary">📝 Abrir no Bloco de Notas</button>`;
+        } else {
+          btnPrincipal = `<button onclick="abrirOuCopiarExplorer('${pathWin.replace(/\\/g, '\\\\')}')" class="btn btn--primary">📂 Abrir no Explorer</button>`;
+        }
+
+        return `
+          <div class="file-item">
+            <div class="file-item__info">
+              <div class="file-item__name">
+                <span>📄 ${arq.nome}</span>
+                <span style="font-size: 11px; color: #F59E0B; border: 1px solid #374151; padding: 2px 6px; border-radius: 4px;">${arq.tipo || "Arquivo"}</span>
+              </div>
+              <div class="file-item__desc">${arq.descricao || ""}</div>
+              <div class="file-item__path">${arq.caminho_absoluto}</div>
+            </div>
+            <div class="actions">
+              ${btnPrincipal}
+              <button onclick="abrirOuCopiarExplorer('${pathWin.replace(/\\/g, '\\\\')}')" class="btn" title="Seleciona o arquivo no Explorer do Windows">📂 Explorer (/select)</button>
+              <button onclick="copiarTexto('${pathWin.replace(/\\/g, '\\\\')}', 'Caminho absoluto copiado para o clipboard!')" class="btn" title="Copiar apenas o caminho do arquivo">📋 Copiar Caminho</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const qaSection = document.getElementById("sec-qa");
+      const comandosContainer = document.getElementById("ui-comandos");
+      if (data.comandos_qa && data.comandos_qa.length > 0) {
+        comandosContainer.innerHTML = data.comandos_qa.map(cmd => `
+          <div style="margin-bottom: 12px;">
+            <div style="font-size: 13px; color: var(--tx-2-dark); margin-bottom: 4px;">${cmd.descricao || "Executar comando:"}</div>
+            <div class="cmd-box">
+              <code>${cmd.comando}</code>
+              <button onclick="copiarTexto('${cmd.comando.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', 'Comando copiado!')" class="btn btn--ghost" style="color: var(--ok); border-color: var(--ok);">⚡ Copiar Comando</button>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        qaSection.style.display = "none";
+      }
+
+      const passosContainer = document.getElementById("ui-passos");
+      passosContainer.innerHTML = (data.proximos_passos || []).map(p => `<li>${p}</li>`).join("");
+    });
+
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = mensagem;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3500);
+    }
+
+    function copiarTexto(texto, msg) {
+      navigator.clipboard.writeText(texto).then(() => {
+        mostrarToast(msg || "Copiado com sucesso!");
+      }).catch(err => {
+        mostrarToast("Erro ao copiar. Selecione manualmente.");
+        console.error(err);
+      });
+    }
+
+    function abrirOuCopiarExplorer(caminhoWin) {
+      const protocoloUrl = `flownc-cmd://explorer/select?${encodeURIComponent(caminhoWin)}`;
+      const cmdPrompt = `explorer /select,"${caminhoWin}"`;
+      
+      copiarTexto(cmdPrompt, `Comando copiado ('explorer /select,...') — Win+R para abrir!`);
+      
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none";
+      iframe.src = protocoloUrl;
+      document.body.appendChild(iframe);
+      setTimeout(() => iframe.remove(), 500);
+    }
+
+    function abrirOuCopiarNotepad(caminhoWin) {
+      const protocoloUrl = `flownc-cmd://notepad?${encodeURIComponent(caminhoWin)}`;
+      const cmdPrompt = `notepad "${caminhoWin}"`;
+      
+      copiarTexto(cmdPrompt, `Comando copiado ('notepad ...') — Win+R para abrir no Bloco de Notas!`);
+      
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none";
+      iframe.src = protocoloUrl;
+      document.body.appendChild(iframe);
+      setTimeout(() => iframe.remove(), 500);
+    }
+  </script>
+</body>
+</html>

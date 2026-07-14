@@ -1,13 +1,16 @@
-# Handoff — FlowNC — 2026-07-14 (Refino do plano da animação-demo, 5/5 concluído)
+# Handoff — FlowNC — 2026-07-14 (Geração e Captura de Telas da Animação-Demo)
 
-Status: doc-only (refino de plano), não mexe no app. Branch `preview-melhorias`.
+Status: concluído (build + QA automatizado). Branch `preview-melhorias`.
 Feito nesta sessão:
-- Rodadas as 4 etapas restantes do pipeline de refino (`/plan-disambiguate` → `/plan-atomize` → `/plan-resilience` → `/plan-validate`) sobre `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md`.
-- Achado real na validação: a cor dos chips (vermelho vs. aviso âmbar) no contrato vem de um objeto `GC` (G-code de amostra, só 6 programas, conteúdo que não batia com o roteiro) — não de nenhum campo de estado. O plano original não cobria isso e tinha uma contradição (fixture "final" do item 1 reusada como reset do loop). Corrigido: item 1 = fixture vazia real; 2 itens novos escrevem/substituem o `GC` de 8 programas; Passo 2 (importar pasta) ganhou os cliques reais que faltavam.
-- Plano final: 33 passos numerados, cada um com critério de conclusão mensurável + "Se falhar" + 11 marcados `[CRÍTICO]`. `status: pronto` gravado no próprio plano.
-Onde parou: plano pronto para execução por qualquer agente. Nada implementado (só o texto do plano).
-Próximo passo: Mestre decide quando começar a implementação (item 1 do plano) ou se quer revisar o plano antes.
-Arquivos tocados: `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` · `HANDOFF.md`.
+- Criado o script `tools/build_demo_anim.py` que compila o contrato visual `01-PAINEL-CONTRATO-VISUAL.html` para `site/v3/demo-anim.html`.
+- Injetado o piloto automático (`#auto-player` em JS) e cursor simulado que rodam em loop contínuo cobrindo os 7 passos do roteiro oficial.
+- Corrigido o seletor de clique no auto-player: o row expansion agora clica no badge de alterações planejadas da linha (`.edited-mark.planned`) em vez de no chip, alinhando com a UX real.
+- Instalados Playwright e Chromium no venv do projeto para rodar QA automatizado.
+- Criado e executado o script `tools/capturar_contrato.py` que tirou 7 screenshots do fluxo real da demo, salvando em `capturas-contrato/`.
+- Adicionadas as regras de build no `02-CONTEXTO-FLOWNC.md` e no `MEMORY.md`.
+Onde parou: Tudo concluído e validado de forma funcional e estática.
+Próximo passo: Homologar os criativos/prints gerados com o Mestre e testar o modal "Ver a demo" em `site/v3/d.html`.
+Arquivos tocados: `tools/build_demo_anim.py`, `tools/capturar_contrato.py`, `site/v3/demo-anim.html`, `docs/_canonico/02-CONTEXTO-FLOWNC.md`, `MEMORY.md`, `_sessao/entrega.html` e `HANDOFF.md`.
 Retomar com: "continuar"
 
 ---
