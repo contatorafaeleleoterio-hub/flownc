@@ -1,3 +1,32 @@
+# Handoff — FlowNC — 2026-07-14 (Mestre gostou da página D — QA + WhatsApp)
+
+Status: `site/v3/d.html` decidido como direção preferida do Mestre ("gostei dessa nova, vamos continuar"). Copy principal continua CONGELADA (`02-CONGELAMENTO-COPY-D.md`) — só mexi no que o protocolo permite (QA/bugfix, sem tocar copy).
+Feito:
+- Rodapé: links mortos corrigidos — "Termos" → `../termos.html`, "Privacidade" → `../privacidade.html`, "Suporte" → e-mail `contato.flownc@gmail.com`.
+- Trocado "Contato" por **"WhatsApp"**, linkando pro número comercial do Mestre: `https://wa.me/5547988557114` (abre conversa direto, `target="_blank"`).
+- Identificada 1 pendência restante na página: modal "Ver a demo" (4 pontos de clique) mostra placeholder vazio `[ DEMO-01 · editor 2D · seletor de máquina · avisos ]` — precisa de conteúdo real (vídeo, GIF ou screenshot). Mestre ainda não decidiu o quê.
+Onde parou: `d.html` ainda não publicado em produção (segue em `site/v3/`, fora do `index.html` atual) — só ganhou os ajustes de QA acima. Falta decidir a demo e, depois, decidir a publicação (substituir `index.html`, A/B, ou manter).
+Próximo passo: (1) Mestre decide o conteúdo da demo → agente substitui o placeholder; (2) depois disso, decidir se `d.html` vai ao ar.
+Blockers: conteúdo da demo (decisão do Mestre) · decisão de publicação de `d.html`.
+Arquivos tocados: `site/v3/d.html` · `site/index.html` · `site/mobile.html` · `docs/marketing/01-COPY-PAGINA.md` · `PLAN.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
+# Handoff — FlowNC — 2026-07-14 (Correção "em tempo real" + esclarecimento do status da copy D)
+
+Status: doc+site, correção pontual. Branch `preview-melhorias`.
+Feito:
+- Corrigido `site/index.html` + `site/mobile.html` + contrato `01-COPY-PAGINA.md`: removida a frase "em tempo real" do hero-sub e do alt da imagem (contradizia o roadmap, que lista validação em tempo real como funcionalidade futura).
+- Esclarecido o status real da copy do Cenário 1 (D1–D7): **não está pendente de aplicação no `index.html` atual**. Já foi construída e está pronta em `site/v3/d.html` (página storytelling separada, `no-index`, ainda fora do ar), sob o protocolo de congelamento `docs/marketing/02-CONGELAMENTO-COPY-D.md`. O `index.html`/`mobile.html` de produção seguem com a copy v2 antiga (H1 "Edite 30 programas... sem medo de errar"), que é outra frente (linha 1 do PLAN.md, ligada a `REFINAMENTO-AUDITORIA-COPY.md`).
+Onde parou: Mestre decidiu **não publicar `d.html` agora** — decisão adiada (opções eram: substituir `index.html`, rodar A/B, ou deixar parado). Ficou parado.
+Próximo passo (decisão do Mestre, quando retomar): publicar `d.html` no lugar do `index.html`, OU rodar como A/B, OU seguir com a copy v2 atual e arquivar/descongelar o `d.html` depois.
+Blockers: nenhum técnico — só decisão de negócio (qual copy vai ao ar).
+Arquivos tocados: `site/index.html` · `site/mobile.html` · `docs/marketing/01-COPY-PAGINA.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Copy 2 cenários + protocolo de copy na central)
 
 Status: doc-only, não mexe no app. Branch `preview-melhorias`.

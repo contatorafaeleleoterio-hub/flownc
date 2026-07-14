@@ -50,7 +50,7 @@
 | Kicker (linha acima do H1) | Editor CNC com Edição em Lote · 100% em português | 🔶 PROPOSTA |
 | H1 (✅ NO AR — site v2, desde a troca de 06/07/2026) | Edite 30 programas CNC de uma vez — **sem medo de errar.** |
 | H1 (fora do ar — era o v1; hoje candidata a teste A/B) | Sua máquina foi feita pra rodar a noite inteira. **Seus programas estão prontos pra isso?** |
-| Subheadline (✅ NO AR) | A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração em tempo real antes de gravar. — ⚠ "em tempo real" beira o roadmap (validação em tempo real ainda não existe); candidato a revisar. |
+| Subheadline (✅ NO AR — corrigido 2026-07-14, "em tempo real" removido por conflitar com o roadmap) | A mesma troca, em quantos arquivos você quiser, com visualização de cada alteração antes de gravar. |
 | CTA primário (✅ NO AR) | Baixar o FlowNC Beta (grátis) |
 | CTA primário (**v3 — aprovado**) | **Experimentar grátis** |
 | Microtexto sob o CTA (✅ NO AR) | Experimente a primeira versão de teste gratuita até 01/09/2026 · Sistema para Desktop Windows · Offline · Sem cartão |
@@ -287,6 +287,8 @@ FlowNC — contato.flownc@gmail.com
 # PARTE D — Página Storytelling "A máquina que esperava" (`site/v3/d.html`)
 
 > **Status: copy APROVADA pelo Mestre em 2026-07-11 · AINDA NÃO PUBLICADA** (variante em teste, `no-index`, sandbox `site/v3/`). Não substitui a Parte 1 (site v2 no ar). Fonte: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/14-COPY-DOIS-CENARIOS.md` (Cenário 1 — Aquisição, variações ⭐). Arco de 7 beats + FAQ, usinagem protagonista, sistema no máximo 2 telas no corpo (resto na demo).
+>
+> ⚠️ **CONGELAMENTO:** headline, sub-headline, eyebrow e blocos principais são FIXOS — não podem ser alterados no arquivo `d.html`. Teste A/B permitido em arquivo separado. Ver protocolo completo em `02-CONGELAMENTO-COPY-D.md`.
 
 | Beat / Elemento | Texto |
 |---|---|
@@ -316,6 +318,7 @@ FlowNC — contato.flownc@gmail.com
 
 # Changelog
 
+- **2026-07-12 (congelamento da copy D):** documento `02-CONGELAMENTO-COPY-D.md` criado; headline, sub-headline, eyebrow e blocos principais travados. Teste A/B permitido em arquivo separado. Referência adicionada ao topo da Parte D.
 - **2026-07-11 (Parte D — página Storytelling):** copy do Cenário 1 (Aquisição, variações ⭐) aprovada pelo Mestre e registrada como Parte D; construída em `site/v3/d.html` (no-index, sandbox). Menção ao fundador (D6) removida a pedido do Mestre e substituída por prova de transparência ("copie uma pasta e compare"). Cenário 2 (assinatura) congelado. Não publicada.
 - **2026-07-09 (diretriz de CTA v3):** nova política de CTA e escassez (decisão do Mestre): CTA "Experimentar grátis" (padrão SaaS B2B); "grátis até [data]" proibido em superfície visível — escassez via "beta" + fine-print "Teste gratuito durante o beta · Sem cartão · Sem compromisso"; data de expiração só em Termos/FAQ/rodapé mínimo. Linhas v3 adicionadas ao lado das linhas NO AR em cada seção; e-mail transacional e FAQ atualizados.
 - **2026-07-03 (v1.0):** copy escrita na sessão P1 e implementada no site.

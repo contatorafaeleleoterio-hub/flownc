@@ -12,8 +12,8 @@ Status: **ativo** · última revisão: 2026-07-06 (consolidação documental)
 - **Auditoria de Copy:** Análise e refinamento da [AUDITORIA-360.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/AUDITORIA-360.md) concluídos. Propostas salvas no projeto em [REFINAMENTO-AUDITORIA-COPY.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/REFINAMENTO-AUDITORIA-COPY.md) com 2 versões de copy refinada por bloco.
 - **Próximo passo:** Validação/escolha das versões de copy pelo Mestre e aplicação nos arquivos HTML (`site/index.html`, `site/mobile.html` e `site/v3/`).
 
-## Fila de frentes (ordem de prioridade — revista 12/07/2026)
-1. **Aprovação e Aplicação de Copy (Frente Refatoração da Página de Vendas):** Mestre aprova uma das duas versões do [REFINAMENTO-AUDITORIA-COPY.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/marketing/REFINAMENTO-AUDITORIA-COPY.md); em seguida, aplicar as mudanças no site real desktop/mobile.
+## Fila de frentes (ordem de prioridade — revista 14/07/2026)
+1. **Decidir o destino da página storytelling `site/v3/d.html`** (copy Cenário 1 D1–D7, aprovada e congelada, pronta mas fora do ar): publicar no lugar do `index.html` atual, rodar A/B, ou manter parado. Enquanto isso, `index.html`/`mobile.html` seguem com a copy v2 (`REFINAMENTO-AUDITORIA-COPY.md`) — decisão do Mestre pendente separadamente.
 2. **Correções da auditoria do painel** — `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` (tarefas 1–14). Retomar após fechar a copy.
 3. **Refatoração da Página de Vendas — restante** (etapas 1–2 e 7–14) — após consolidar copy e auditoria técnica.
 
