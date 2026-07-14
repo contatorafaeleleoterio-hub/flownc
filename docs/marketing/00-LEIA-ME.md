@@ -24,6 +24,8 @@
 2. Mestre revisa e aprova.
 3. Aplicar em `site/` (desktop E mobile), remover a marca, registrar no changelog do doc.
 
+**Criar/refazer copy do zero** (gerar variações novas a partir de briefing): seguir `central_rafael/protocolos/PROTOCOLO-COPY-POR-BRIEFING-v1.0.md` (pasta central do Mestre, fora deste repo) — briefing-fonte-única → variações ranqueadas com autocrítica → aprovação (⭐) → só então entra no contrato `01-COPY-PAGINA.md`.
+
 ## Organização das pastas e docs por seção
 
 Gatilho **"organizar o site"** → `docs/operacional/PROTOCOLO-DE-ORGANIZACAO-DO-SITE.md` (idempotente: cria a estrutura se faltar, verifica/corrige se já existir). Ele separa **produção** (raiz de `site/`, intocável direto), **em refino** (`site/_refino/`) e **versões** (`site/_versoes/`), e mantém os espelhos de copy **por seção** com o **racional** de cada texto/imagem em `site-no-ar/` e `site-em-refino/`.

@@ -1,3 +1,17 @@
+# Handoff — FlowNC — 2026-07-14 (Copy 2 cenários + protocolo de copy na central)
+
+Status: doc-only, não mexe no app. Branch `preview-melhorias`.
+Feito:
+- `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/14-COPY-DOIS-CENARIOS.md`: copy completa em 2 cenários (Aquisição beta / Monetização assinatura), 7 seções D1–D7 × 3 variações ranqueadas (ângulo/hipótese/risco) + autocrítica dupla persona. **Mestre aprovou o Cenário 1** (variações ⭐ = copy oficial da página de aquisição); **Cenário 2 PAUSADO** com 5 pendências comerciais listadas no fim do doc (cancelamento, limite do grátis, portabilidade da licença, exigência de internet, história de origem).
+- Protocolo reutilizável criado na central: `central_rafael/protocolos/PROTOCOLO-COPY-POR-BRIEFING-v1.0.md` (briefing-fonte-única → variações ranqueadas → aprovação ⭐ → kit de coerência → contrato) + linha no README da central + ponteiro no fluxo de `docs/marketing/00-LEIA-ME.md`.
+Onde parou: copy do Cenário 1 aprovada mas **ainda fora do contrato `01-COPY-PAGINA.md` e do site** — publicar = Fase 3 do protocolo (kit de coerência sobre o conjunto ⭐ → contrato → aplicar em `site/` desktop E mobile).
+Próximo passo (decisão do Mestre): levar as ⭐ do Cenário 1 ao contrato `01` OU resolver as 5 pendências e liberar o Cenário 2.
+Blockers: 5 pendências comerciais do Cenário 2 (decisão do Mestre).
+Arquivos tocados: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/14-COPY-DOIS-CENARIOS.md` · `docs/marketing/00-LEIA-ME.md` · `central_rafael/protocolos/{PROTOCOLO-COPY-POR-BRIEFING-v1.0.md, README.md}` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Revisão do protocolo de refino diário)
 
 Status: doc-only, não mexe no app. Branch `preview-melhorias`.
