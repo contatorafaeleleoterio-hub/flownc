@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-14 (Build sandbox site/v3 — infra de componentes + ⚠ A/B/C x pivô página única)
+
+Status: frente REFATORACAO-PAGINA-VENDAS — planejamento 12→14 fechado e build S1→S7 executado no sandbox `site/v3/`. Produção intocada.
+Feito nesta sessão:
+- Docs de planejamento: `12-COMPONENTES.md` (15 componentes), `13-PLANO-IMPLEMENTACAO.md`, handoff da etapa 14 no `00-PLANO-EXECUCAO.md` — índice 1–14 riscado (1 e 2 adiadas). Vários revisados pelo Mestre no meio da sessão.
+- Build sandbox `site/v3/`: `tokens.css` (S1, :root do DS 02), `base.css` (C-SECTION/C-EYEBROW), `components.css` (S2/S4/S6: CTAs, card, shot, svg, badge, header, footer, form, table, accordion, demo), `sections.css` (S4/S5 beats), JS `form.js` (posta em /api/lead com versao+honeypot), `accordion.js`, `demo.js`, `sticky.js`. Previews `_preview-s1..s6.html`. Páginas `a.html`/`b.html`/`c.html` (S7, no-index).
+⚠ CONTRADIÇÃO A RESOLVER: construí `a/b/c.html` (modelo A/B/C) mas o `13-PLANO-IMPLEMENTACAO.md` foi PIVOTADO nesta sessão (2026-07-10 no changelog) para **página Storytelling ÚNICA** (`index.html`, arco D1→D7) — A/B/C está CONGELADO. Além disso o HANDOFF anterior mostra que a página de aquisição preferida do Mestre JÁ EXISTE: `site/v3/d.html` (copy D1–D7 congelada em `02-CONGELAMENTO-COPY-D.md`). Ou seja: os componentes S1–S6 (camada única) servem, mas `a/b/c.html` colidem com a direção atual e com `d.html`.
+Onde parou: build A/B/C entregue, mas provavelmente é a abordagem errada dado o pivô + a existência do `d.html` preferido.
+Próximo passo (decisão do Mestre): (a) descartar `a/b/c.html` e usar a camada de componentes S1–S6 para refatorar/consolidar o `d.html`; OU (b) confirmar se ainda quer o A/B/C. NÃO buildar S8/QA nem publicar antes dessa decisão.
+Blockers: qual página vai ao ar (`d.html` já pronto vs. A/B/C novo); conteúdo real da demo (placeholder); copy definitiva pelo contrato 01.
+Arquivos tocados: `site/v3/{tokens,base,components,sections}.css` · `site/v3/assets/js/{form,accordion,demo,sticky}.js` · `site/v3/{a,b,c,_preview-s1..s6}.html` · `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/{00,12,13}*.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Mestre gostou da página D — QA + WhatsApp)
 
 Status: `site/v3/d.html` decidido como direção preferida do Mestre ("gostei dessa nova, vamos continuar"). Copy principal continua CONGELADA (`02-CONGELAMENTO-COPY-D.md`) — só mexi no que o protocolo permite (QA/bugfix, sem tocar copy).

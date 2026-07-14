@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowNC — Demonstração Animada do Roteiro (6 Programas)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM FLOWNC DARK — TOKENS E BASE CANÔNICA
+       Alinhado a docs/_canonico/03-DESIGN-SYSTEM.html e 04-DESIGN-SYSTEM.md
+       ========================================================================== */
+    :root {
+      --bg: #080C14;
+      --surface: #111827;
+      --surface-2: #1F2937;
+      --surface-3: #374151;
+      --border: #2A3447;
+      --border-hl: #4B5563;
+      --tx-1: #F9FAFB;
+      --tx-2: #D1D5DB;
+      --tx-3: #9CA3AF;
+      --accent: #E85D04;
+      --accent-hover: #F97316;
+      --accent-bg: rgba(232, 93, 4, 0.15);
+      --blue: #2E6BE6;
+      --blue-bg: rgba(46, 107, 230, 0.15);
+      --green: #10B981;
+      --green-bg: rgba(16, 185, 129, 0.15);
+      --err: #EF4444;
+      --err-bg: rgba(239, 68, 68, 0.15);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --mono: "Consolas", "Cascadia Code", "Courier New", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      background: var(--bg);
+      color: var(--tx-1);
+      font-family: var(--sans);
+      line-height: 1.5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Bar / App Header */
+    .app-header {
+      height: 48px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      flex-shrink: 0;
+      z-index: 100;
+    }
+    .app-header__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--tx-1);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-logo span {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .app-header__title {
+      font-size: 13px;
+      color: var(--tx-2);
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .badge-status__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Main Area Container */
+    .main-container {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Left Navigation Rail (Mini) */
+    .nav-rail {
+      width: 52px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .nav-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--tx-3);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-icon.active {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border-hl);
+    }
+    .nav-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* Work Area Column */
+    .work-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Lote Editor Card (Top) */
+    .editor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--tx-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: rgba(232, 93, 4, 0.4);
+    }
+    .tab-content { display: none; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+    .tab-content.active { display: flex; }
+
+    .fld {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .flbl { font-size: 11px; font-weight: 600; color: var(--tx-3); text-transform: uppercase; }
+    .fin {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--tx-1);
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 6px 10px;
+      width: 140px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .fin:focus, .fin.highlight { border-color: var(--blue); }
+    .fin.typing { border-color: var(--accent); background: rgba(232, 93, 4, 0.05); }
+
+    .btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--tx-1);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--surface-3); }
+    .btn.cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.cta:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .ren-preview {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--blue);
+      min-width: 220px;
+    }
+
+    /* Blocker Banner */
+    .blocker-banner {
+      display: none;
+      background: var(--err-bg);
+      border: 1px solid var(--err);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      align-items: flex-start;
+      gap: 12px;
+      animation: slideDown 0.25s ease;
+    }
+    .blocker-banner.active { display: flex; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .blocker-banner__ic {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--err);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .blocker-banner__title { font-size: 13px; font-weight: 700; color: var(--err); margin-bottom: 2px; }
+    .blocker-banner__desc { font-size: 12px; color: var(--tx-2); }
+
+    /* Explorer / Table Card */
+    .work-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .work-toolbar {
+      height: 40px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: var(--surface-2);
+    }
+    .work-title { font-size: 12px; font-weight: 700; color: var(--tx-2); display: flex; align-items: center; gap: 8px; }
+
+    /* Empty State */
+    .empty-state {
+      position: absolute;
+      inset: 40px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--surface);
+      z-index: 10;
+      transition: opacity 0.3s;
+    }
+    .empty-state.hidden { opacity: 0; pointer-events: none; }
+    .empty-state__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); display: flex; align-items: center; justify-content: center; color: var(--tx-3); }
+    .empty-state__icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+    /* File List Table */
+    .table-header {
+      display: grid;
+      grid-template-columns: 36px 200px 1fr 110px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tx-3);
+      text-transform: uppercase;
+      background: var(--bg);
+    }
+    .file-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .file-row-wrapper {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .file-row {
+      display: grid;
+      grid-template-columns: 36px 200px 1fr 110px;
+      padding: 10px 14px;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .file-row:hover { background: var(--surface-2); }
+    .file-row.selected { background: rgba(46, 107, 230, 0.08); }
+    
+    .chk {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--border-hl);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chk.on { background: var(--blue); border-color: var(--blue); }
+    .chk svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+    .file-name { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--tx-1); display: flex; align-items: center; gap: 8px; }
+    .file-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .file-meta { font-family: var(--mono); font-size: 11px; color: var(--tx-3); }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .chip.sub { background: var(--accent-bg); border-color: rgba(232, 93, 4, 0.4); color: var(--accent); }
+    .chip.ins { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.4); color: var(--green); }
+    .chip.ren { background: var(--blue-bg); border-color: rgba(46, 107, 230, 0.4); color: #60A5FA; }
+    .chip.conflict { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .chip.applied { background: var(--surface-2); border-color: var(--border-hl); color: var(--green); }
+    .chip-btn {
+      background: none; border: 0; color: inherit; cursor: pointer; padding: 1px; display: flex; opacity: 0.8;
+    }
+    .chip-btn:hover { opacity: 1; transform: scale(1.15); }
+    .chip-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* Exprow Expand Drawer */
+    .exprow-expand {
+      display: none;
+      background: var(--bg);
+      padding: 10px 14px 12px 50px;
+      border-top: 1px dashed var(--border);
+      flex-direction: column;
+      gap: 8px;
+      animation: slideDown 0.2s ease;
+    }
+    .exprow-expand.open { display: flex; }
+    .exprow-header { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--tx-3); text-transform: uppercase; }
+
+    /* Resumo Bar (Footer) */
+    .resumo-bar {
+      height: 46px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+    .resumo-stats { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--tx-2); font-weight: 500; }
+    .resumo-stat span.num { font-family: var(--mono); font-weight: 700; color: var(--tx-1); background: var(--surface-2); padding: 1px 6px; border-radius: 3px; margin-right: 4px; }
+    .resumo-stat.warn span.num { background: var(--err-bg); color: var(--err); }
+
+    /* Side Panel (Importar) */
+    .side-panel {
+      position: absolute;
+      top: 16px;
+      right: -360px;
+      bottom: 16px;
+      width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .side-panel.open { right: 16px; }
+    .side-header { height: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-weight: 700; font-size: 13px; }
+    .side-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .imp-folder { display: flex; align-items: center; justify-content: space-between; background: var(--bg); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; color: var(--blue); }
+    .imp-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 12px; font-family: var(--mono); }
+    .side-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+
+    /* Modals Overlay */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 20, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-overlay.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 420px;
+      max-width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    }
+    .modal-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+    .modal-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .modal-title { font-size: 16px; font-weight: 800; color: var(--tx-1); }
+    .modal-sub { font-size: 13px; color: var(--tx-2); line-height: 1.4; }
+    .prog-bar-wrap { width: 100%; height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+    .prog-bar { height: 100%; background: var(--green); width: 0%; transition: width 0.3s ease; }
+
+    /* ==========================================================================
+       ANIMATION HUD / PLAYER CONTROLS (RODAPÉ DE CONTROLE)
+       ========================================================================== */
+    .hud-controller {
+      height: 72px;
+      background: #0D1322;
+      border-top: 1px solid var(--blue);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+      z-index: 200;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+    }
+    .hud-controls { display: flex; align-items: center; gap: 8px; }
+    .hud-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--tx-1);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .hud-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: scale(1.05); }
+    .hud-btn.play-btn { width: 44px; background: var(--blue); border-color: var(--blue); }
+    .hud-btn.play-btn:hover { background: #1D4ED8; }
+
+    .hud-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .hud-step-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-narration { font-size: 13px; font-weight: 600; color: var(--tx-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .hud-scrubber { display: flex; align-items: center; gap: 12px; width: 280px; }
+    .hud-time { font-family: var(--mono); font-size: 12px; color: var(--tx-3); width: 45px; text-align: right; }
+    input[type=range].scrubber {
+      flex: 1;
+      height: 6px;
+      -webkit-appearance: none;
+      background: var(--surface-3);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type=range].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--blue);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--blue);
+    }
+
+    .hud-mode-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid var(--warn);
+      color: var(--warn);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .hud-mode-toggle:hover { background: var(--warn); color: #000; }
+    .hud-mode-toggle.active { background: var(--green); border-color: var(--green); color: #000; }
+
+    /* Simulated Vector Cursor */
+    #sim-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      z-index: 9999;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+    }
+    #sim-cursor.hidden { opacity: 0; transition: opacity 0.2s; }
+    #sim-cursor svg { width: 100%; height: 100%; }
+    
+    .click-ripple {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      top: -4px;
+      left: -4px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      0% { transform: scale(0.3); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    #sim-cursor.clicking .click-ripple { animation: rippleAnim 0.4s ease-out; }
+    #sim-cursor.clicking { transform: scale(0.85); }
+  </style>
+</head>
+<body>
+
+  <!-- SIMULATED VECTOR CURSOR -->
+  <div id="sim-cursor">
+    <div class="click-ripple"></div>
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M5.5 3.21V20.8C5.5 21.6 6.45 22.03 7.05 21.5L11.4 17.5H18.5C19.33 17.5 19.8 16.53 19.28 15.93L6.78 2.53C6.22 1.93 5.5 2.33 5.5 3.21Z" fill="#F9FAFB" stroke="#080C14" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="app-header__left">
+      <div class="brand-logo">FlowNC <span>v4</span></div>
+      <div class="app-header__title">Edições em Lote — Demonstração Animada do Roteiro</div>
+    </div>
+    <div>
+      <span class="badge-status" id="badge-status"><span class="badge-status__dot"></span> Modo Roteiro Automático (6 Programas)</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="main-container">
+    
+    <!-- Navigation Rail -->
+    <nav class="nav-rail">
+      <div class="nav-icon" title="Painel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+      <div class="nav-icon active" title="Edições em Lote" id="rail-lote"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3 8-8 9-5-1-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="nav-icon" title="Verificador"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    </nav>
+
+    <!-- Work Area Column -->
+    <div class="work-col">
+      
+      <!-- Editor Card (Top) -->
+      <div class="editor-card" id="editor-card">
+        <div class="tabs-bar">
+          <button class="tab-btn active" id="tab-sub" onclick="setTab('sub')">Substituir</button>
+          <button class="tab-btn" id="tab-ins" onclick="setTab('ins')">Inserir</button>
+          <button class="tab-btn" id="tab-ren" onclick="setTab('ren')">Renomear</button>
+        </div>
+
+        <!-- Substituir Form -->
+        <div class="tab-content active" id="form-sub">
+          <div class="fld">
+            <label class="flbl">De (código atual)</label>
+            <input class="fin" id="sub-from" placeholder="ex: G54" readonly>
+          </div>
+          <div style="color:var(--tx-3);font-weight:700;padding-bottom:6px">→</div>
+          <div class="fld">
+            <label class="flbl">Para (novo código)</label>
+            <input class="fin" id="sub-to" placeholder="ex: G55" readonly>
+          </div>
+          <button class="btn cta" id="btn-add-sub" onclick="applyEdit('sub')" disabled style="margin-left:auto">+ Adicionar edição aos arquivos</button>
+        </div>
+
+        <!-- Inserir Form -->
+        <div class="tab-content" id="form-ins">
+          <div class="fld">
+            <label class="flbl">Bloco a inserir</label>
+            <input class="fin" id="ins-block" placeholder="ex: M08" readonly>
+          </div>
+          <div class="fld">
+            <label class="flbl">Posição</label>
+            <input class="fin" id="ins-pos" value="Após um código" readonly style="width:150px">
+          </div>
+          <div class="fld">
+            <label class="flbl">Após qual código?</label>
+            <input class="fin" id="ins-anchor" placeholder="ex: T05" readonly>
+          </div>
+          <button class="btn cta" id="btn-add-ins" onclick="applyEdit('ins')" disabled style="margin-left:auto">+ Adicionar edição aos arquivos</button>
+        </div>
+
+        <!-- Renomear Form -->
+        <div class="tab-content" id="form-ren">
+          <div class="fld">
+            <label class="flbl">Prefixo</label>
+            <input class="fin" id="ren-prefix" placeholder="ex: PECA_" readonly style="width:130px">
+          </div>
+          <div class="fld">
+            <label class="flbl">Nº inicial</label>
+            <input class="fin" id="ren-num" value="1" readonly style="width:70px">
+          </div>
+          <div class="fld">
+            <label class="flbl">Prévia (1º selecionado)</label>
+            <div class="ren-preview" id="ren-preview">Selecione um programa</div>
+          </div>
+          <button class="btn cta" id="btn-add-ren" onclick="applyEdit('ren')" disabled style="margin-left:auto">+ Adicionar edição aos arquivos</button>
+        </div>
+      </div>
+
+      <!-- Blocker Banner (Passo 7) -->
+      <div class="blocker-banner" id="blocker-banner">
+        <div class="blocker-banner__ic">!</div>
+        <div>
+          <div class="blocker-banner__title">Erro bloqueante — Renomear: colisão de nomes</div>
+          <div class="blocker-banner__desc">Dois ou mais programas receberiam o mesmo nome (PECA_LOTE07_001). Resolva o conflito antes de Executar.</div>
+        </div>
+      </div>
+
+      <!-- Explorer Table Card (Middle) -->
+      <div class="work-card">
+        <div class="work-toolbar">
+          <div class="work-title">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Área de Trabalho (Explorer)
+          </div>
+          <div>
+            <button class="btn ghost" id="btn-open-importer" onclick="openSidePanel()">+ Adicionar Programas</button>
+          </div>
+        </div>
+
+        <!-- Empty State (Passo 1 & 2.1) -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-state__icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div style="font-weight:700;font-size:14px;color:var(--tx-1)">Nenhum programa na área de trabalho</div>
+          <div style="font-size:12px;color:var(--tx-3)">Importe uma pasta ou arquivos individuais para começar as edições em lote.</div>
+          <button class="btn cta" id="btn-empty-add" onclick="openSidePanel()" style="margin-top:4px">Adicionar Programas ao Editor</button>
+        </div>
+
+        <!-- Table Header -->
+        <div class="table-header">
+          <div><div class="chk" id="chk-all" onclick="toggleSelectAll()"></div></div>
+          <div>Arquivo</div>
+          <div>Alterações Planejadas</div>
+          <div style="text-align:right">Tamanho</div>
+        </div>
+
+        <!-- File List Body -->
+        <div class="file-list" id="file-list">
+          <!-- Rows will be injected here via JS -->
+        </div>
+      </div>
+
+      <!-- Footer Resumo Bar -->
+      <div class="resumo-bar">
+        <div class="resumo-stats">
+          <div class="resumo-stat"><span class="num" id="stat-area">0</span> programas na área</div>
+          <span>·</span>
+          <div class="resumo-stat"><span class="num" id="stat-progs">0</span> programas com edição</div>
+          <span>·</span>
+          <div class="resumo-stat"><span class="num" id="stat-edits">0</span> alterações planejadas</div>
+          <span>·</span>
+          <div class="resumo-stat warn" id="stat-warn-box"><span class="num" id="stat-warns">0</span> avisos</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn ghost" id="btn-select-all-footer" onclick="toggleSelectAll()">Selecionar tudo</button>
+          <button class="btn cta" id="btn-exec" onclick="startExecution()" disabled style="background:var(--accent);border-color:var(--accent)">Executar (0)</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SIDE PANEL (MODO IMPORTAR) -->
+  <div class="side-panel" id="side-panel">
+    <div class="side-header">
+      <span>Importar Programas da Pasta</span>
+      <button class="btn ghost" onclick="closeSidePanel()" style="padding:4px 8px">✕</button>
+    </div>
+    <div class="side-body">
+      <div class="imp-folder">
+        <span>📁 PECAS_LOTE_07</span>
+        <button class="btn ghost" id="btn-change-folder" style="padding:3px 8px;font-size:11px">Trocar pasta…</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0">
+        <span style="font-size:11px;color:var(--tx-3)">6 arquivos encontrados</span>
+        <button class="btn ghost" id="btn-imp-selvis" onclick="selectVisibleImports()" style="padding:3px 8px;font-size:11px">Selecionar visíveis</button>
+      </div>
+      <div id="imp-list" style="display:flex;flex-direction:column;gap:6px">
+        <!-- Import check items -->
+      </div>
+    </div>
+    <div class="side-footer">
+      <button class="btn cta" id="btn-imp-add" onclick="addImportsToWorkspace()" disabled style="width:100%;justify-content:center">Adicionar à área de trabalho (0)</button>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal-box">
+      <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3 8-8 9-5-1-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="modal-title">Confirmar execução</div>
+      <div class="modal-sub">As alterações planejadas serão aplicadas e os arquivos originais sobrescritos em disco. Esta ação não pode ser desfeita.</div>
+      <div style="display:flex;gap:12px;width:100%;margin-top:8px">
+        <button class="btn ghost" onclick="closeModal('modal-confirm')" style="flex:1;justify-content:center">Cancelar</button>
+        <button class="btn cta" id="btn-confirm-exec" onclick="runProgress()" style="flex:1;justify-content:center">Confirmar e executar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-progress">
+    <div class="modal-box">
+      <div class="modal-icon" style="background:rgba(16, 185, 129, 0.15);color:var(--green)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div class="modal-title">Gravando programas</div>
+      <div class="modal-sub">Gravação atômica com verificação SHA-256. Não feche o aplicativo.</div>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--tx-2)" id="prog-text">Gravando 0 de 6...</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-report">
+    <div class="modal-box">
+      <div class="modal-icon" style="background:rgba(16, 185, 129, 0.2);color:var(--green)"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="modal-title">Relatório de execução</div>
+      <div class="modal-sub">Gravação concluída com 100% de sucesso. Todos os 6 arquivos foram atualizados na pasta PECAS_LOTE_07.</div>
+      <button class="btn cta" id="btn-close-report" onclick="finishDemo()" style="width:100%;justify-content:center;margin-top:10px">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ANIMATION HUD CONTROLLER (BOTTOM)
+       ========================================================================== -->
+  <footer class="hud-controller">
+    <div class="hud-controls">
+      <button class="hud-btn" onclick="prevStep()" title="Passo anterior"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+      <button class="hud-btn play-btn" id="btn-play-pause" onclick="togglePlay()" title="Reproduzir / Pausar"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+      <button class="hud-btn" onclick="nextStep()" title="Próximo passo"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+      <button class="hud-btn" onclick="restartDemo()" title="Reiniciar do começo"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+    </div>
+
+    <div class="hud-info">
+      <div class="hud-step-badge" id="hud-step-num"><span>▶ PASSO 1 DE 9</span> · INTRODUÇÃO</div>
+      <div class="hud-narration" id="hud-narration">Tela inicial de Edições em Lote aberta. Área de trabalho vazia pronta para importação.</div>
+    </div>
+
+    <div class="hud-scrubber">
+      <input type="range" class="scrubber" id="timeline-slider" min="0" max="90" value="0" oninput="onScrubberSeek(this.value)">
+      <span class="hud-time" id="hud-timer">0:00</span>
+    </div>
+
+    <div>
+      <button class="hud-mode-toggle" id="btn-mode-toggle" onclick="toggleInteractiveMode()">
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span>🖱️ Assumir Controle (Interativo)</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       FLOWNC DEMO ENGINE & STATE MANAGEMENT
+       ========================================================================== */
+    const FILES_DATA = [
+      { id: 'O1001.nc', size: '2,4 KB', mod: 'Hoje 08:12', sel: false, chips: [] },
+      { id: 'O1002.nc', size: '1,8 KB', mod: 'Hoje 08:14', sel: false, chips: [] },
+      { id: 'O1003.nc', size: '3,1 KB', mod: 'Hoje 08:15', sel: false, chips: [] },
+      { id: 'O1004.nc', size: '2,0 KB', mod: 'Hoje 08:18', sel: false, chips: [] },
+      { id: 'O1005.nc', size: '4,5 KB', mod: 'Hoje 08:22', sel: false, chips: [] },
+      { id: 'O1006.nc', size: '1,9 KB', mod: 'Hoje 08:25', sel: false, chips: [] }
+    ];
+
+    let state = {
+      inWorkspace: false,
+      files: JSON.parse(JSON.stringify(FILES_DATA)),
+      activeTab: 'sub',
+      impSel: { 'O1001.nc': true, 'O1002.nc': true, 'O1003.nc': true, 'O1004.nc': true, 'O1005.nc': true, 'O1006.nc': true },
+      blockerActive: false,
+      interactiveMode: false
+    };
+
+    function renderAll() {
+      const emptyEl = document.getElementById('empty-state');
+      if (state.inWorkspace) {
+        emptyEl.classList.add('hidden');
+      } else {
+        emptyEl.classList.remove('hidden');
+      }
+
+      // Render Table
+      const listEl = document.getElementById('file-list');
+      listEl.innerHTML = '';
+      state.files.forEach((f, idx) => {
+        const rowWrap = document.createElement('div');
+        rowWrap.className = 'file-row-wrapper';
+        
+        let chipsHtml = f.chips.map((c, cidx) => {
+          if (c.type === 'sub') return `<span class="chip sub">Substituir: ${c.from} → ${c.to}</span>`;
+          if (c.type === 'ins') return `<span class="chip ins">Inserir: ${c.block} · após ${c.anchor}</span>`;
+          if (c.type === 'ren') {
+            const cls = c.conflict ? 'chip conflict' : 'chip ren';
+            const acts = c.conflict ? `<button class="chip-btn" onclick="fixChip(${idx}, ${cidx})"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>` : '';
+            return `<span class="${cls}" id="chip-ren-${idx}">→ ${c.newName} ${acts}</span>`;
+          }
+          if (c.type === 'applied') return `<span class="chip applied">✓ Aplicado no disco</span>`;
+          return '';
+        }).join('');
+
+        if (f.chips.length === 0) chipsHtml = `<span style="color:var(--tx-3)">—</span>`;
+
+        rowWrap.innerHTML = `
+          <div class="file-row ${f.sel ? 'selected' : ''}" id="row-${idx}" onclick="toggleRowSel(${idx})">
+            <div><div class="chk ${f.sel ? 'on' : ''}"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg></div></div>
+            <div class="file-name"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> ${f.id}</div>
+            <div class="file-chips">${chipsHtml}</div>
+            <div class="file-meta" style="text-align:right">${f.size}</div>
+          </div>
+          <div class="exprow-expand" id="exp-${idx}">
+            <div class="exprow-header">
+              <span>Detalhes de Edições · ${f.id}</span>
+              <button class="btn ghost" style="padding:2px 8px;font-size:10px" onclick="closeExp(${idx}, event)">Fechar</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${f.chips.map(c => {
+                if (c.type === 'sub') return `<div class="chip sub">✎ Substituir: ${c.from} → ${c.to}</div>`;
+                if (c.type === 'ins') return `<div class="chip ins">✎ Inserir: ${c.block} · Posição: após ${c.anchor}</div>`;
+                return '';
+              }).join('')}
+            </div>
+          </div>
+        `;
+        listEl.appendChild(rowWrap);
+      });
+
+      // Update Importer Checks
+      const impList = document.getElementById('imp-list');
+      impList.innerHTML = Object.keys(state.impSel).map(id => `
+        <div class="imp-row">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="chk on"><svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg></div>
+            <span>${id}</span>
+          </div>
+          <span style="color:var(--tx-3)">2,0 KB</span>
+        </div>
+      `).join('');
+      const impCount = Object.keys(state.impSel).length;
+      const btnImpAdd = document.getElementById('btn-imp-add');
+      btnImpAdd.textContent = `Adicionar à área de trabalho (${impCount})`;
+      btnImpAdd.disabled = impCount === 0;
+
+      // Check Blocker Banner
+      let hasConflict = false;
+      state.files.forEach(f => f.chips.forEach(c => { if (c.conflict) hasConflict = true; }));
+      state.blockerActive = hasConflict;
+      const banner = document.getElementById('blocker-banner');
+      if (hasConflict) banner.classList.add('active');
+      else banner.classList.remove('active');
+
+      // Update Stats Footer
+      const selCount = state.files.filter(f => f.sel).length;
+      const totalEdits = state.files.reduce((acc, f) => acc + f.chips.filter(c => c.type !== 'applied').length, 0);
+      const warnsCount = hasConflict ? 1 : 0;
+
+      document.getElementById('stat-area').textContent = state.inWorkspace ? state.files.length : 0;
+      document.getElementById('stat-progs').textContent = state.files.filter(f => f.chips.length > 0).length;
+      document.getElementById('stat-edits').textContent = totalEdits;
+      document.getElementById('stat-warns').textContent = warnsCount;
+
+      const chkAll = document.getElementById('chk-all');
+      if (state.files.length > 0 && selCount === state.files.length) chkAll.classList.add('on');
+      else chkAll.classList.remove('on');
+
+      const btnExec = document.getElementById('btn-exec');
+      btnExec.textContent = `Executar (${totalEdits})`;
+      btnExec.disabled = !state.inWorkspace || totalEdits === 0 || state.blockerActive;
+
+      // Update Buttons Enabled state
+      document.getElementById('btn-add-sub').disabled = selCount === 0;
+      document.getElementById('btn-add-ins').disabled = selCount === 0;
+      document.getElementById('btn-add-ren').disabled = selCount === 0;
+      updateRenPreview();
+    }
+
+    function setTab(t) {
+      state.activeTab = t;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById(`tab-${t}`).classList.add('active');
+      document.getElementById(`form-${t}`).classList.add('active');
+    }
+
+    function toggleRowSel(idx) {
+      if (!state.interactiveMode && isPlaying) return; // ignore manual click during auto-play
+      state.files[idx].sel = !state.files[idx].sel;
+      renderAll();
+    }
+
+    function toggleSelectAll() {
+      if (!state.interactiveMode && isPlaying) return;
+      const allSel = state.files.every(f => f.sel);
+      state.files.forEach(f => f.sel = !allSel);
+      renderAll();
+    }
+
+    function openSidePanel() { document.getElementById('side-panel').classList.add('open'); }
+    function closeSidePanel() { document.getElementById('side-panel').classList.remove('open'); }
+    function selectVisibleImports() {}
+    function addImportsToWorkspace() {
+      state.inWorkspace = true;
+      closeSidePanel();
+      renderAll();
+    }
+
+    function updateRenPreview() {
+      const pref = document.getElementById('ren-prefix').value || 'PECA_LOTE07_';
+      const num = parseInt(document.getElementById('ren-num').value) || 1;
+      const sel = state.files.filter(f => f.sel);
+      const el = document.getElementById('ren-preview');
+      if (sel.length === 0) { el.textContent = 'Selecione um programa'; return; }
+      el.textContent = `${sel[0].id} → ${pref}${String(num).padStart(3, '0')}`;
+    }
+
+    function applyEdit(type) {
+      const sel = state.files.filter(f => f.sel);
+      if (sel.length === 0) return;
+
+      if (type === 'sub') {
+        const from = document.getElementById('sub-from').value || 'T02';
+        const to = document.getElementById('sub-to').value || 'T05';
+        sel.forEach(f => f.chips.push({ type: 'sub', from, to }));
+      } else if (type === 'ins') {
+        const block = document.getElementById('ins-block').value || 'M08';
+        const anchor = document.getElementById('ins-anchor').value || 'T05';
+        sel.forEach(f => f.chips.push({ type: 'ins', block, anchor }));
+      } else if (type === 'ren') {
+        const prefix = document.getElementById('ren-prefix').value || 'PECA_LOTE07_';
+        const num = parseInt(document.getElementById('ren-num').value) || 1;
+        sel.forEach((f, idx) => {
+          const newName = `${prefix}${String(num + idx).padStart(3, '0')}`;
+          // check if another file already has this exact newName or if it collides propositalmente
+          const conflict = (newName === 'PECA_LOTE07_001' && f.id === 'O1005.nc');
+          f.chips.push({ type: 'ren', prefix, newName, conflict });
+        });
+      }
+
+      // auto deselect after apply
+      state.files.forEach(f => f.sel = false);
+      renderAll();
+    }
+
+    function fixChip(fileIdx, chipIdx) {
+      const chip = state.files[fileIdx].chips[chipIdx];
+      setTab('ren');
+      document.getElementById('ren-prefix').value = chip.prefix;
+      document.getElementById('ren-num').value = 2; // user will fix to 2
+      state.files[fileIdx].chips.splice(chipIdx, 1);
+      renderAll();
+    }
+
+    function closeExp(idx, e) {
+      if (e) e.stopPropagation();
+      document.getElementById(`exp-${idx}`).classList.remove('open');
+    }
+
+    function startExecution() {
+      document.getElementById('modal-confirm').classList.add('active');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    function runProgress() {
+      closeModal('modal-confirm');
+      document.getElementById('modal-progress').classList.add('active');
+      const bar = document.getElementById('prog-bar');
+      const text = document.getElementById('prog-text');
+      let p = 0;
+      const intv = setInterval(() => {
+        p += 20;
+        bar.style.width = p + '%';
+        text.textContent = `Gravando ${Math.round(p / 100 * 6)} de 6 programas...`;
+        if (p >= 100) {
+          clearInterval(intv);
+          setTimeout(() => {
+            closeModal('modal-progress');
+            document.getElementById('modal-report').classList.add('active');
+          }, 400);
+        }
+      }, 150);
+    }
+    function finishDemo() {
+      closeModal('modal-report');
+      state.files.forEach(f => {
+        f.chips = [{ type: 'applied' }];
+        f.sel = false;
+      });
+      renderAll();
+    }
+
+    /* ==========================================================================
+       ANIMATION TIMELINE & SIMULATED CURSOR ENGINE
+       ========================================================================== */
+    const cursorEl = document.getElementById('sim-cursor');
+    let isPlaying = true;
+    let currTime = 0;
+    const MAX_TIME = 88;
+    let timerIntv = null;
+
+    function moveCursorTo(selector, offsetX = 10, offsetY = 10) {
+      if (state.interactiveMode) return;
+      const el = typeof selector === 'string' ? document.querySelector(selector) : selector;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      cursorEl.classList.remove('hidden');
+      cursorEl.style.transform = `translate(${rect.left + offsetX}px, ${rect.top + offsetY}px)`;
+    }
+
+    function clickCursor(cb) {
+      if (state.interactiveMode) { if (cb) cb(); return; }
+      cursorEl.classList.add('clicking');
+      setTimeout(() => {
+        cursorEl.classList.remove('clicking');
+        if (cb) cb();
+      }, 250);
+    }
+
+    function typeText(selector, text, cb) {
+      if (state.interactiveMode) { if (cb) cb(); return; }
+      const el = typeof selector === 'string' ? document.querySelector(selector) : selector;
+      if (!el) return;
+      el.classList.add('typing');
+      let i = 0;
+      el.value = '';
+      const tInt = setInterval(() => {
+        el.value += text[i];
+        i++;
+        if (i >= text.length) {
+          clearInterval(tInt);
+          el.classList.remove('typing');
+          if (cb) cb();
+        }
+      }, 60);
+    }
+
+    // Timeline Event Definition
+    const TIMELINE_EVENTS = [
+      { t: 0, step: 1, title: 'PASSO 1 DE 9 · TELA DE EDIÇÕES EM LOTE', desc: 'Tela inicial de Edições em Lote aberta. Área de trabalho vazia pronta para importação.',
+        run: () => { state.inWorkspace = false; state.files.forEach(f => { f.sel = false; f.chips = []; }); renderAll(); moveCursorTo('#btn-empty-add', 40, 15); } },
+      
+      { t: 3, step: 2, title: 'PASSO 2 DE 9 · IMPORTAR PASTA DE PROGRAMAS', desc: 'Clique em "Adicionar Programas ao Editor" para abrir a gaveta lateral de importação.',
+        run: () => { clickCursor(() => { openSidePanel(); moveCursorTo('#btn-imp-add', 80, 15); }); } },
+      
+      { t: 6, step: 2, title: 'PASSO 2 DE 9 · CONFIRMAR IMPORTAÇÃO DOS 6 ARQUIVOS', desc: 'A pasta PECAS_LOTE_07 exibe 6 programas. Clique para adicionar à área de trabalho.',
+        run: () => { clickCursor(() => { addImportsToWorkspace(); moveCursorTo('#chk-all', 8, 8); }); } },
+      
+      { t: 10, step: 3, title: 'PASSO 3 DE 9 · MARCAR TODOS PARA A 1ª ALTERAÇÃO', desc: 'Clique no checkbox mestre no cabeçalho da tabela para marcar os 6 programas simultaneamente.',
+        run: () => { clickCursor(() => { toggleSelectAll(); moveCursorTo('#sub-from', 30, 12); }); } },
+      
+      { t: 14, step: 4, title: 'PASSO 4 DE 9 · ABA SUBSTITUIR (TROCAR FERRAMENTA T02 → T05)', desc: 'Na aba Substituir, preencha o código atual (De: T02) e o novo código (Para: T05).',
+        run: () => { setTab('sub'); typeText('#sub-from', 'T02', () => { moveCursorTo('#sub-to', 30, 12); setTimeout(() => typeText('#sub-to', 'T05', () => moveCursorTo('#btn-add-sub', 60, 15)), 400); }); } },
+      
+      { t: 20, step: 4, title: 'PASSO 4 DE 9 · APLICAR SUBSTITUIÇÃO AOS 6 PROGRAMAS', desc: 'Clique em "+ Adicionar edição aos arquivos". As 6 linhas ganham o chip laranja instantaneamente.',
+        run: () => { clickCursor(() => { applyEdit('sub'); moveCursorTo('#row-0', 10, 15); }); } },
+      
+      { t: 25, step: 5, title: 'PASSO 5 DE 9 · ABA INSERIR (SELECIONAR 4 PROGRAMAS)', desc: 'Marque apenas os programas O1001 a O1004 para inserir um bloco de refrigeração M08.',
+        run: () => { state.files[0].sel = true; state.files[1].sel = true; state.files[2].sel = true; state.files[3].sel = true; state.files[4].sel = false; state.files[5].sel = false; renderAll(); moveCursorTo('#tab-ins', 20, 10); } },
+      
+      { t: 29, step: 5, title: 'PASSO 5 DE 9 · CONFIGURAR INSERÇÃO M08 APÓS T05', desc: 'Clique na aba Inserir, digite o bloco M08 e a âncora após qual código inserir (T05).',
+        run: () => { clickCursor(() => { setTab('ins'); moveCursorTo('#ins-block', 30, 12); typeText('#ins-block', 'M08', () => { moveCursorTo('#ins-anchor', 30, 12); setTimeout(() => typeText('#ins-anchor', 'T05', () => moveCursorTo('#btn-add-ins', 60, 15)), 400); }); }); } },
+      
+      { t: 35, step: 5, title: 'PASSO 5 DE 9 · APLICAR INSERÇÃO NOS 4 PROGRAMAS', desc: 'Os 4 primeiros arquivos ganham o chip verde "Inserir", empilhado junto com a substituição.',
+        run: () => { clickCursor(() => { applyEdit('ins'); moveCursorTo('#row-5', 10, 15); }); } },
+      
+      { t: 40, step: 6, title: 'PASSO 6 DE 9 · ABA RENOMEAR (SELECIONAR O1006.NC)', desc: 'Marque apenas O1006.nc e clique na aba Renomear para alterar seu prefixo em lote.',
+        run: () => { state.files.forEach(f => f.sel = false); state.files[5].sel = true; renderAll(); moveCursorTo('#tab-ren', 20, 10); } },
+      
+      { t: 44, step: 6, title: 'PASSO 6 DE 9 · PREFIXO PECA_LOTE07_ E PRÉVIA AO VIVO', desc: 'Digite o prefixo PECA_LOTE07_. A prévia mostra: O1006.nc → PECA_LOTE07_001. Clique em Adicionar.',
+        run: () => { clickCursor(() => { setTab('ren'); typeText('#ren-prefix', 'PECA_LOTE07_', () => { document.getElementById('ren-num').value = '1'; updateRenPreview(); moveCursorTo('#btn-add-ren', 60, 15); }); }); } },
+      
+      { t: 50, step: 6, title: 'PASSO 6 DE 9 · RENOMEAÇÃO ADICIONADA AO O1006.NC', desc: 'O programa O1006.nc recebe o chip azul com o novo nome e sai automaticamente da seleção.',
+        run: () => { clickCursor(() => { applyEdit('ren'); moveCursorTo('#row-4', 10, 15); }); } },
+      
+      { t: 54, step: 7, title: 'PASSO 7 DE 9 · DEMONSTRAR BLOQUEIO POR COLISÃO DE NOMES', desc: 'Marque O1005.nc e tente aplicar o mesmo prefixo começando com Nº 1 (colidindo com O1006.nc).',
+        run: () => { state.files[4].sel = true; renderAll(); moveCursorTo('#btn-add-ren', 60, 15); } },
+      
+      { t: 58, step: 7, title: 'PASSO 7 DE 9 · ALERTA BLOQUEANTE ATIVADO (COLISÃO DETECTADA)', desc: 'O banner vermelho dispara avisando colisão repetida! O botão Executar no rodapé fica desabilitado (P4).',
+        run: () => { clickCursor(() => { applyEdit('ren'); moveCursorTo('#chip-ren-4', 30, 8); }); } },
+      
+      { t: 65, step: 7, title: 'PASSO 7 DE 9 · CORRIGIR O CONFLITO DIRETO NO CHIP (LÁPIS)', desc: 'Passe o cursor no chip em colisão de O1005.nc e clique no lápis (Corrigir dados) para destravá-lo.',
+        run: () => { clickCursor(() => { fixChip(4, 0); moveCursorTo('#ren-num', 20, 12); }); } },
+      
+      { t: 70, step: 7, title: 'PASSO 7 DE 9 · ALTERAR Nº INICIAL PARA 2 E REAPLICAR', desc: 'Mude o Nº inicial para 2 (PECA_LOTE07_002), selecione O1005.nc e clique em Adicionar edição.',
+        run: () => { document.getElementById('ren-num').value = '2'; state.files[4].sel = true; renderAll(); moveCursorTo('#btn-add-ren', 60, 15); } },
+      
+      { t: 74, step: 7, title: 'PASSO 7 DE 9 · CONFLITO RESOLVIDO COM SUCESSO', desc: 'O banner vermelho desaparece e o botão Executar no rodapé volta a ficar habilitado em laranja.',
+        run: () => { clickCursor(() => { document.getElementById('ren-prefix').value = 'PECA_LOTE07_'; applyEdit('ren'); moveCursorTo('#row-0', 100, 15); }); } },
+      
+      { t: 78, step: 8, title: 'PASSO 8 DE 9 · EXPANDIR GAVETA DE DETALHES NA LINHA', desc: 'Clique num programa (O1001.nc) para abrir a gaveta inline com a lista legível das edições.',
+        run: () => { clickCursor(() => { document.getElementById('exp-0').classList.add('open'); moveCursorTo('#btn-exec', 60, 18); }); } },
+      
+      { t: 83, step: 9, title: 'PASSO 9 DE 9 · CONFERIR RESUMO E EXECUTAR GRAVAÇÃO', desc: 'O resumo exibe 12 alterações em 6 arquivos e 0 avisos. Clique no botão laranja "Executar".',
+        run: () => { clickCursor(() => { startExecution(); moveCursorTo('#btn-confirm-exec', 60, 15); }); } },
+      
+      { t: 86, step: 9, title: 'PASSO 9 DE 9 · CONFIRMAR E GRAVAR ATOMICAMENTE (SHA-256)', desc: 'Clique em "Confirmar e executar". O app realiza a gravação atômica segura no disco.',
+        run: () => { clickCursor(() => { runProgress(); }); } }
+    ];
+
+    function updateHud(time) {
+      document.getElementById('timeline-slider').value = time;
+      const mins = Math.floor(time / 60);
+      const secs = Math.floor(time % 60);
+      document.getElementById('hud-timer').textContent = `${mins}:${secs < 10 ? '0' + secs : secs}`;
+
+      // find active event
+      let activeEvt = TIMELINE_EVENTS[0];
+      for (let i = TIMELINE_EVENTS.length - 1; i >= 0; i--) {
+        if (time >= TIMELINE_EVENTS[i].t) {
+          activeEvt = TIMELINE_EVENTS[i];
+          break;
+        }
+      }
+      document.getElementById('hud-step-num').innerHTML = `<span>▶ PASSO ${activeEvt.step} DE 9</span> · ${activeEvt.title.split('·')[1] || ''}`;
+      document.getElementById('hud-narration').textContent = activeEvt.desc;
+    }
+
+    function tick() {
+      if (!isPlaying || state.interactiveMode) return;
+      currTime += 0.2;
+      if (currTime > MAX_TIME) {
+        currTime = 0;
+        restartDemo();
+        return;
+      }
+      updateHud(currTime);
+
+      // Check if any event triggers exact right now
+      TIMELINE_EVENTS.forEach(evt => {
+        if (Math.abs(currTime - evt.t) < 0.15) {
+          evt.run();
+        }
+      });
+    }
+
+    function togglePlay() {
+      if (state.interactiveMode) {
+        toggleInteractiveMode();
+        return;
+      }
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('btn-play-pause');
+      if (isPlaying) {
+        btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+      } else {
+        btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+      }
+    }
+
+    function onScrubberSeek(val) {
+      currTime = parseFloat(val);
+      updateHud(currTime);
+      // reset to exact state up to this time
+      restartStateOnly();
+      TIMELINE_EVENTS.forEach(evt => {
+        if (evt.t <= currTime) evt.run();
+      });
+    }
+
+    function prevStep() {
+      let targetT = 0;
+      for (let i = TIMELINE_EVENTS.length - 1; i >= 0; i--) {
+        if (TIMELINE_EVENTS[i].t < currTime - 1.5) {
+          targetT = TIMELINE_EVENTS[i].t;
+          break;
+        }
+      }
+      onScrubberSeek(targetT);
+    }
+
+    function nextStep() {
+      for (let i = 0; i < TIMELINE_EVENTS.length; i++) {
+        if (TIMELINE_EVENTS[i].t > currTime + 0.5) {
+          onScrubberSeek(TIMELINE_EVENTS[i].t);
+          break;
+        }
+      }
+    }
+
+    function restartStateOnly() {
+      state.inWorkspace = false;
+      state.files = JSON.parse(JSON.stringify(FILES_DATA));
+      state.activeTab = 'sub';
+      state.blockerActive = false;
+      closeSidePanel();
+      closeModal('modal-confirm');
+      closeModal('modal-progress');
+      closeModal('modal-report');
+      renderAll();
+    }
+
+    function restartDemo() {
+      currTime = 0;
+      isPlaying = true;
+      document.getElementById('btn-play-pause').innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+      restartStateOnly();
+      TIMELINE_EVENTS[0].run();
+    }
+
+    function toggleInteractiveMode() {
+      state.interactiveMode = !state.interactiveMode;
+      const btnToggle = document.getElementById('btn-mode-toggle');
+      const badgeStatus = document.getElementById('badge-status');
+      if (state.interactiveMode) {
+        isPlaying = false;
+        cursorEl.classList.add('hidden');
+        btnToggle.classList.add('active');
+        btnToggle.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><span>✕ Sair do Modo Livre (Voltar ao Roteiro)</span>`;
+        badgeStatus.innerHTML = `<span class="badge-status__dot" style="background:var(--warn)"></span> Modo Livre Interativo (Você está no controle)`;
+        badgeStatus.style.color = 'var(--warn)';
+        badgeStatus.style.borderColor = 'var(--warn)';
+        document.getElementById('hud-step-num').innerHTML = `<span>⚡ MODO LIVRE INTERATIVO</span> · TESTE À VONTADE`;
+        document.getElementById('hud-narration').textContent = `Clique nas abas Substituir/Inserir/Renomear, selecione arquivos e teste o comportamento em tempo real.`;
+        // enable inputs for user typing
+        document.querySelectorAll('.fin').forEach(inp => inp.removeAttribute('readonly'));
+      } else {
+        isPlaying = true;
+        cursorEl.classList.remove('hidden');
+        btnToggle.classList.remove('active');
+        btnToggle.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>🖱️ Assumir Controle (Interativo)</span>`;
+        badgeStatus.innerHTML = `<span class="badge-status__dot"></span> Modo Roteiro Automático (6 Programas)`;
+        badgeStatus.style.color = 'var(--green)';
+        badgeStatus.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+        document.querySelectorAll('.fin').forEach(inp => inp.setAttribute('readonly', 'true'));
+        restartDemo();
+      }
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      setTimeout(() => {
+        TIMELINE_EVENTS[0].run();
+        timerIntv = setInterval(tick, 200);
+      }, 500);
+    });
+  </script>
+</body>
+</html>
