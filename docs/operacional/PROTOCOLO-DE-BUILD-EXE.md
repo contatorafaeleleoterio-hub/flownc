@@ -33,29 +33,49 @@ flownc\build_exe.ps1
 ```
 Aguardar "Build complete!". Avisos amarelos do PyInstaller sobre plugin QML inexistente são inofensivos.
 
-> **⚠️ Armadilha do PowerShell (08/07/2026):** o `build_exe.ps1` tem `$ErrorActionPreference="Stop"` e o PowerShell 5.1 trata as linhas `INFO:` que o PyInstaller manda para o stderr como **erro terminante** → o script aborta logo na primeira linha, sem buildar. Se cair nisso, rodar o PyInstaller direto pelo **Bash** (que não embrulha o stderr) e depois copiar os presets à mão:
+> **⚠️ Armadilha do PowerShell (08/07/2026):** o `build_exe.ps1` tem `$ErrorActionPreference="Stop"` e o PowerShell 5.1 trata as linhas `INFO:` que o PyInstaller manda para o stderr como **erro terminante** → o script aborta logo na primeira linha, sem buildar. Se cair nisso, rodar o PyInstaller direto pelo **Bash** (que não embrulha o stderr):
 > ```
 > cd flownc
 > ./.venv/Scripts/python.exe -m PyInstaller --noconfirm --distpath ./dist --workpath ./build ./FlowNC.spec
-> cp -rf ./data ./dist/FlowNC/data
-> cp -f ./PORTATIL_LEIA-ME.txt ./dist/FlowNC/LEIA-ME.txt
 > ```
 > Obs.: `-ExecutionPolicy Bypass` é bloqueado pelo classificador de segurança — não usar; rodar o `.ps1` direto ou o PyInstaller pelo Bash.
+>
+> **⚠️ Armadilha do `cd flownc` no Bash (14/07/2026):** buildar pelo Bash exige `cd flownc`, e esse diretório **fica preso** nas chamadas Bash seguintes. Como o hook `guard_bash.py` é procurado em `.claude/hooks/` **relativo à raiz do projeto**, qualquer comando Bash posterior falha com "can't open file ...\flownc\.claude\hooks\guard_bash.py". **Solução:** depois do build, faça a **cópia dos presets e todas as conferências pelo PowerShell** (cujo cwd fica na raiz), não pelo Bash. Copiar os presets pelo PowerShell:
+> ```
+> $B="C:\Users\USUARIO\Desktop\Projetos\Sistema_verificador_codigos_cnc"
+> Copy-Item "$B\flownc\data" "$B\flownc\dist\FlowNC\data" -Recurse -Force
+> Copy-Item "$B\flownc\PORTATIL_LEIA-ME.txt" "$B\flownc\dist\FlowNC\LEIA-ME.txt" -Force
+> ```
 
 **5) Conferência pós-build (obrigatória).** Confirmar que o HTML embutido = o atual:
 - `flownc\dist\FlowNC\_internal\docs\_canonico\01-PAINEL-CONTRATO-VISUAL.html` tem o **mesmo número de linhas** do contrato fonte.
 - A data do `FlowNC.exe` é de **agora**.
-O `verificar_projeto.py` também checa isso ao final.
+
+> **Conte pelo mesmo lado.** `wc -l` (Bash) e `Measure-Object -Line` (PowerShell) contam linhas de forma diferente (última linha sem `\n`), então comparar fonte-Bash com embutido-PowerShell dá falso "divergente". Meça os dois com a **mesma ferramenta**, ou — mais simples — **confie no `verificar_projeto.py`**, que faz a comparação canônica ao final. É o número dele que vale.
 
 **6) Entregar o caminho.** Informar ao Mestre **somente** o caminho do passo 0, em bloco de código.
 
-**7) Publicação (se for versão de entrega).** Gerar o `.exe` **não** atualiza o que as pessoas baixam do site. O site aponta para o **GitHub Releases** (repo `contatorafaeleleoterio-hub/flownc`). Passos:
-- Zipar a pasta `flownc\dist\FlowNC` inteira, com **a própria pasta `FlowNC/` como raiz do zip** e o **mesmo nome de arquivo que o site espera** (`FlowNC-Beta-4.0.1.zip`). Gerar num local temporário, não dentro de `flownc\dist`. Ex. (PowerShell): `Compress-Archive -Path flownc\dist\FlowNC -DestinationPath <tmp>\FlowNC-Beta-4.0.1.zip`.
-- Substituir o asset na release existente **mantendo o nome** (assim nenhuma URL do site muda):
-  ```
-  gh release upload v4.0.1-beta <tmp>\FlowNC-Beta-4.0.1.zip --clobber -R contatorafaeleleoterio-hub/flownc
-  ```
-  Conferir com `gh release view v4.0.1-beta -R contatorafaeleleoterio-hub/flownc` (data/tamanho novos). O `.zip` tem ~213 MB — upload leva alguns minutos.
+**7) Publicação (se for versão de entrega).** Gerar o `.exe` **não** atualiza o que as pessoas baixam do site. O site aponta para o **GitHub Releases** (repo `contatorafaeleleoterio-hub/flownc`). Sequência testada (14/07/2026), toda em **PowerShell**:
+
+1. **Zipar** a pasta `flownc\dist\FlowNC` inteira, com **a própria pasta `FlowNC/` como raiz do zip** e o **mesmo nome que o site espera** (`FlowNC-Beta-4.0.1.zip`). O zip vai no **`%TEMP%`** (nunca dentro de `flownc\dist`, senão entra no próprio pacote):
+   ```
+   $zip="$env:TEMP\FlowNC-Beta-4.0.1.zip"
+   if (Test-Path $zip) { Remove-Item $zip -Force }
+   Compress-Archive -Path flownc\dist\FlowNC -DestinationPath $zip
+   ```
+   Confira o tamanho: deve dar **~213 MB**. Muito menor = build incompleto (presets não copiados).
+2. **Subir** substituindo o asset **mantendo o nome** (assim nenhuma URL do site muda). Upload leva alguns minutos; sem saída = sucesso:
+   ```
+   gh release upload v4.0.1-beta $zip --clobber -R contatorafaeleleoterio-hub/flownc
+   ```
+3. **Conferir** que o asset foi trocado (data/tamanho novos):
+   ```
+   gh release view v4.0.1-beta -R contatorafaeleleoterio-hub/flownc --json assets
+   ```
+4. **Limpar** o zip temporário (não deixar 213 MB no `%TEMP%`):
+   ```
+   Remove-Item $zip -Force
+   ```
 - Só bumpar versão (ex.: `v4.0.2-beta`) se quiser histórico limpo — aí é preciso atualizar as URLs de download em `site/mobile.html`, `site/js/mobile.js`, `site/js/script.js` e `site/functions/api/lead.js` e **redeployar o site** (ver `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md`).
 
 Sem esse passo, o site continua distribuindo a versão antiga — **avisar o Mestre explicitamente** quando o build ficar pronto sem publicação. **Lembrete:** o download no site só dispara **depois** do cadastro de e-mail; se o download "não funciona", o problema costuma ser a Function de leads, não o Release — ver o protocolo de deploy do site.
