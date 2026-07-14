@@ -2,8 +2,9 @@
 
 Status: doc-only, não mexe no app. Branch `preview-melhorias`.
 Feito: revisei e corrigi `docs/operacional/PROTOCOLO-REFINO-DIARIO-SISTEMA.md` — 5 furos fechados: (1) docs vivos (HANDOFF/CONTEXTO/LEDGER) ficam presos na branch `refino-sistema` → aviso + 2 saídas de promoção; (2) verificação visual agora exige screenshot real do app e proíbe rodada headless de atacar a rubrica nº1 (app↔contrato); (3) baseline do ledger vira "crie se não existir, senão continue"; (4) `git checkout -B` (apagava rodadas antigas) → criar-só-se-não-existir + "aplicar direto" esclarecido; (5) teto de escopo ~40 linhas/1 componente. §5 (relatório) pede screenshot + estado de promoção.
-Onde parou: revisão aplicada, não commitada ainda nesta branch.
-Próximo passo (decisão do Mestre): promover/usar o protocolo revisado OU retomar linha principal (Etapa 2 mockup Explorer / publicar .exe).
+Também nesta sessão: **rebuild do `.exe` + publicação no Releases**. Build do contrato commitado (HTML embutido 4463 = fonte), presets/LEIA-ME copiados, `verificar_projeto.py` **limpo** (sumiu o erro bloqueante do HTML defasado e o aviso de exe desatualizado). Zipado (`FlowNC-Beta-4.0.1.zip`, 213,8 MB) e publicado com `gh release upload v4.0.1-beta --clobber` — mesmo nome, nenhuma URL do site mudou. **Site já distribui a versão nova (com as otimizações de desempenho).**
+Onde parou: protocolo revisado commitado (`preview-melhorias`); .exe novo publicado no Releases. Nada pendente.
+Próximo passo (decisão do Mestre): retomar linha principal — Etapa 2 do mockup Explorer OU promover a branch `preview-melhorias`.
 
 ---
 
