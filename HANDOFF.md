@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-14 (Plano da animação-demo da página de vendas)
+
+Status: doc-only (plano de execução), não mexe no app. Branch `preview-melhorias`.
+Feito:
+- Criado o plano `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` (10 etapas) para a animação do modal "Ver a demo" do `site/v3/d.html`, com base no `01-ROTEIRO-DEMO.md`. Inclui a etapa de **coleta de imagens do contrato real** (etapa 7).
+- Decisões do Mestre: (1) formato = **animação HTML no navegador** (sem vídeo); (2) fidelidade = **usar o app real como base** — dirigir o próprio contrato `01-PAINEL-CONTRATO-VISUAL.html` com um piloto automático, em vez de recriar um sósia.
+- Descoberta-chave: o contrato **já roda sozinho no navegador** (`DEMO_STATE`/`seedDemo()`/`window.FlowNC.render()`, fallback sem ponte Python). A animação será GERADA do contrato por `tools/build_demo_anim.py` (contrato canônico nunca editado; re-sync = rodar o build).
+- Diagnóstico: a `site/v3/demo-anim.html` atual está DESALINHADA (tema escuro, 6 arquivos, Inserir/Renomear + banner vermelho de bloqueio) — será substituída pela gerada.
+Onde parou: plano pronto e salvo. Nada implementado (o Mestre pediu "plano completo sem execução").
+Próximo passo (decisão do Mestre): "pode seguir" → começar pela Etapa 1 (fixtures do cenário).
+Arquivos tocados: `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` (novo) · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Protocolo de criação de roteiro de vídeo/animação)
 
 Status: doc-only (operacional/marketing), não mexe no app. Branch `preview-melhorias`.
