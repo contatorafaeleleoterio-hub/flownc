@@ -1,3 +1,17 @@
+# Handoff — FlowNC — 2026-07-14 (Refino do plano da animação-demo, 5/5 concluído)
+
+Status: doc-only (refino de plano), não mexe no app. Branch `preview-melhorias`.
+Feito nesta sessão:
+- Rodadas as 4 etapas restantes do pipeline de refino (`/plan-disambiguate` → `/plan-atomize` → `/plan-resilience` → `/plan-validate`) sobre `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md`.
+- Achado real na validação: a cor dos chips (vermelho vs. aviso âmbar) no contrato vem de um objeto `GC` (G-code de amostra, só 6 programas, conteúdo que não batia com o roteiro) — não de nenhum campo de estado. O plano original não cobria isso e tinha uma contradição (fixture "final" do item 1 reusada como reset do loop). Corrigido: item 1 = fixture vazia real; 2 itens novos escrevem/substituem o `GC` de 8 programas; Passo 2 (importar pasta) ganhou os cliques reais que faltavam.
+- Plano final: 33 passos numerados, cada um com critério de conclusão mensurável + "Se falhar" + 11 marcados `[CRÍTICO]`. `status: pronto` gravado no próprio plano.
+Onde parou: plano pronto para execução por qualquer agente. Nada implementado (só o texto do plano).
+Próximo passo: Mestre decide quando começar a implementação (item 1 do plano) ou se quer revisar o plano antes.
+Arquivos tocados: `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Plano da animação-demo da página de vendas)
 
 Status: doc-only (plano de execução), não mexe no app. Branch `preview-melhorias`.

@@ -290,7 +290,7 @@ O **mockup (`01-PAINEL-CONTRATO-VISUAL.html`)** + o **design system (`03-DESIGN-
   - **K1 (Microinterações):** catálogo das 10 superfícies animadas do contrato em `04-DESIGN-SYSTEM.md` §4.7 — todas já ligadas a evento/estado real e cobertas pela regra global `prefers-reduced-motion`; nenhuma mudança de código necessária.
   - **Z1 (Fechamento):** 276 testes pytest verdes, ruff/mypy sem regressão (baseline mantido), `qa_agent_test.py` 17/17 PASS.
   - Doc `docs/PLANEJAMENTO/PLANO-UNIFICADO-UX-EXPLORER-EXECUCAO-GRANULAR.md` (+ o plano-base `PLANO-UNIFICADO-UX-EXPLORER.md`) pode ser arquivado no próximo ciclo de limpeza — está 100% executado, não é mais fonte de tarefas pendentes.
-
+- **`GC` decide os avisos do contrato em modo sem ponte, não `DEMO_STATE.chips[].conflict` (14/07/2026):** no modo "preview no navegador" (sem `window.qt`), `addEdit()` (`01-PAINEL-CONTRATO-VISUAL.html:3128-3146`) calcula a cor do chip (vermelho vs. aviso âmbar "não encontrado") checando, no clique, se o texto de `GC[id_do_programa]` (const `GC`, linha 1989, G-code de amostra só com 6 programas `O2500`–`O2505`) contém o código digitado — **não** existe campo `conflict` para setar direto numa fixture de estado. Achado durante o refino de `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md`: qualquer simulação/demo que rode sobre o contrato sem a ponte Python e precise de avisos "código não encontrado" corretos tem que também substituir/estender o `GC`, não só o `DEMO_STATE`.
 
 
 
