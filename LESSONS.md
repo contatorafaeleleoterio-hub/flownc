@@ -1,5 +1,12 @@
 # Lessons — FlowNC
 
+## 2026-07-14 (desempenho — travamento com muitos programas)
+- **O gargalo do FlowNC quase sempre é a fronteira JS↔Python, não o algoritmo.** O pior travamento era "selecionar todos" fazer **1 chamada à ponte por programa**, cada uma devolvendo o estado inteiro e redesenhando a lista → custo **quadrático** (N×N). O método em lote (`selectPrograms`) já existia na ponte; o painel só não o usava. Medido: 300 programas 248 ms → 0,9 ms. **Regra:** antes de otimizar lógica, contar quantas idas ao Python uma ação dispara e quanto estado ela reserializa.
+- **Ler disco na thread da UI congela a janela.** `_rebuild_derived → _scan_lote` relia todos os arquivos do escopo a cada criação/remoção de edição. Cache de texto por `st_mtime_ns` (`{id:(mtime,texto)}`, invalidado ao apagar/renomear/remover) só relê o que mudou — 217 ms → 75 ms. Publish/verificador usam o mesmo cache e pulam programas fora do escopo.
+- **Não tornar `publish` assíncrono só por desempenho:** quebra a suíte que o chama de forma síncrona por ganho pequeno. A **primeira leitura** de pasta grande (~1 s/centena) é custo de disco inevitável (já roda em thread com overlay) — não confundir com travamento.
+- **`ajustaOverflow` medindo largura chip a chip força reflow por elemento.** Separar em 3 fases (resets → medições → ocultamentos) evita o layout-thrashing. E render incremental: se só a seleção mudou (hash de `state.programs` igual), atualizar as caixinhas via `data-fi` sem reconstruir o DOM.
+- Receita completa virou `docs/operacional/PROTOCOLO-DE-DESEMPENHO.md` (gatilho "está travando/lento").
+
 ## 2026-07-12 (refino do sistema com árvore suja)
 - **Commitar rodada do refino com trabalho não commitado em outra branch: usar worktree + patch.** `git checkout refino-sistema` com árvore suja falha/mistura trabalho alheio. Caminho seguro: `git diff --output=patch` só dos arquivos da rodada → `git worktree add` da `refino-sistema` → `git apply --3way` → commit lá → remover worktree → `git checkout --` dos arquivos locais. Atenção: no PowerShell 5.1, `git diff > arquivo` gera UTF-16 e o patch não aplica — usar `--output=`.
 - **O ledger/HANDOFF que valem são os da branch `refino-sistema`**, não os do master/branch de trabalho (docs vivos ficam presos na branch até a promoção). Ler o ledger DA BRANCH antes de numerar a rodada.

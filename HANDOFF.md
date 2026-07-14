@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-14 (Desempenho: fim do travamento com muitos programas)
+
+Status: otimização de desempenho concluída e verificada. `.exe` novo gerado (não publicado no site).
+
+Feito (sessão desempenho — mexe no app):
+- Auditoria do caminho quente (painel → `web_bridge.py` → core) → 8 gargalos. Corrigidos em 7 loops: seleção em lote (era 1 chamada por programa, quadrático), cache de texto por `mtime_ns` no scan/publish/verificador, escopos pré-computados, render duplo removido em 6 slots, caminho rápido de seleção no painel (sem reconstruir DOM), `ajustaOverflow` em 3 fases, monitor sem watcher por arquivo.
+- Medido com 300 programas: selecionar todos 248 ms → 0,9 ms (99,6%); criar edição 217 ms → 75 ms (65%). 276 testes verdes, ruff/mypy ok.
+- Commit `67e5995` (`refino-melhorias`, sem push). `.exe` rebuildado em `flownc/dist/FlowNC/` — HTML embutido = contrato (4467 linhas), `verificar_projeto.py` limpo. **Site ainda distribui a versão antiga** (publicar no Releases é passo separado, não feito).
+- Criado `docs/operacional/PROTOCOLO-DE-DESEMPENHO.md` (gatilho "está travando/lento") + linha na tabela do `CLAUDE.md`.
+
+Onde parou: otimização entregue; falta o Mestre testar com pasta grande real e decidir se publica o `.exe` no GitHub Releases.
+Próximo passo (decisão do Mestre): publicar `.exe` no Releases OU voltar à Etapa 2 do mockup Explorer (abaixo).
+Arquivos tocados: `flownc/ui/web_bridge.py` · `flownc/core/folder_monitor.py` · `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` · `docs/operacional/PROTOCOLO-DE-DESEMPENHO.md` · `CLAUDE.md` · `HANDOFF.md`.
+
+---
+
 # Handoff — FlowNC — 2026-07-13 (Sessões paralelas: protocolos/central_rafael + análise de monetização)
 
 Status: infra de protocolos consolidada + análise crítica de monetização entregue. Linha principal (mockup Explorer) intocada, aguardando Etapa 2.

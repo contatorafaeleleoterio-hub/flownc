@@ -34,8 +34,10 @@ Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de c
 | limpar / arquivar docs | `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` | propor lista com motivos → aprovar → `git mv` para `_arquivo/` (nunca apagar) |
 | revisar/refinar plano do item N | `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md` | ≤6 leituras; reescreve o `ITEM-0N-*.md`, sem relatório |
 | implementar melhorias / UX | `docs/operacional/PROTOCOLO-DE-MELHORIAS.md` | ciclo DS → Contrato → Bridge → Core + verificação |
+| está travando/lento / otimizar desempenho / reduzir CPU | `docs/operacional/PROTOCOLO-DE-DESEMPENHO.md` | diagnosticar caminho quente → críticas com evidência → corrigir em loops → benchmark antes/depois até a meta |
 | revisão visual (sugerir sempre pós-UI) | `docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md` | app↔contrato só nas áreas tocadas; homologa com ruff+mypy+pytest verdes |
 | atualizar/gerar o exe / buildar | `docs/operacional/PROTOCOLO-DE-BUILD-EXE.md` | entrega única = `flownc/dist/FlowNC/`; porteiro `tools/verificar_projeto.py` antes |
+| abrir arquivo/entrega no navegador ou abrir pasta no Explorer | `docs/operacional/PROTOCOLO-DE-ABERTURA-DE-ENTREGA.md` | seguir os comandos exatos do protocolo (não "simular" abertura) |
 
 ### Fim de sessão (gatilho: "fim de sessão" / "encerrar sessão")
 1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo).
