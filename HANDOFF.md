@@ -6,9 +6,11 @@ Feito:
 - Novo cenário aprovado pelo Mestre: 8 programas (`O2500.cnc`…`O2507.cnc`, pasta `C:\CNC\FUROS\` — exatamente como o contrato), 3 alterações: Substituir T1→T2 (8), Substituir G54→G55 (8), Remover M9 (3). Os 2 avisos âmbar "M9 não encontrado" nascem da remoção (2 dos 3 não têm M9) — âmbar = atenção, não trava o Executar. Sem Renomear/banner de bloqueio.
 - Correção de fidelidade: a aba Remover no contrato NÃO tem campo de Prévia (só "Código a remover" + dica de Regra) — o guia menciona prévia mas o contrato vence.
 - Arquivo renomeado para `01-ROTEIRO-DEMO.md` (sem número) e título → "Roteiro de vídeo — Demo do FlowNC".
-Onde parou: roteiro pronto para gravação. Ainda falta gravar/produzir o vídeo e trocar o placeholder `[ DEMO-01 ... ]` no `d.html` pelo conteúdo real.
-Próximo passo (decisão do Mestre): produzir a captura de tela seguindo o roteiro e inserir no `d.html`.
-Arquivos tocados: `docs/marketing/recurso_visuais/roteiro_videos/01-ROTEIRO-DEMO.md` (novo/renomeado) · `HANDOFF.md`.
+- Definido: fonte da gravação é o **app real** (FlowNC.exe + contrato), NÃO cópia de demo. `site/v3/demo.html` (243 KB, tracked) **apagado** via `git rm` — nenhum link no site apontava pra ele.
+- Criado briefing `00-BRIEFING-VIDEO.md`: objetivo, formato, ritmo para caber em **<1min30**, mensagem, duas saídas (site loop mudo / marketing com moldura), specs técnicas.
+Onde parou: roteiro + briefing prontos para gravação. Ainda falta gravar/produzir o vídeo e trocar o placeholder `[ DEMO-01 ... ]` no `d.html` pelo conteúdo real.
+Próximo passo (decisão do Mestre): produzir a captura de tela (app real) seguindo o roteiro e inserir no `d.html`.
+Arquivos tocados: `docs/marketing/recurso_visuais/roteiro_videos/{00-BRIEFING-VIDEO.md, 01-ROTEIRO-DEMO.md}` · `site/v3/demo.html` (apagado) · `HANDOFF.md`.
 Retomar com: "continuar"
 
 ---

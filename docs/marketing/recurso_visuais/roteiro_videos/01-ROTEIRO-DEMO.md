@@ -9,7 +9,7 @@ Uso: gravar a tela seguindo a ordem exata. Cada passo = 1 ação + o que aparece
 ## Contexto e objetivo do vídeo
 Não é peça de vendas emocional — é **tutorial curto** de como o FlowNC funciona na prática, pra quem nunca usou. Substitui o placeholder da demo em `site/v3/d.html` (modal "Ver a demo").
 
-- **Formato:** captura de tela do app rodando de verdade (ou de `site/v3/demo.html`, cópia interativa do contrato). Sem apresentador — só cursor + cliques + texto na tela.
+- **Formato:** captura de tela do **app real** — o FlowNC (`FlowNC.exe`) rodando o contrato `01-PAINEL-CONTRATO-VISUAL.html`. **Não usar** cópia de demonstração (`site/v3/demo.html` descartada como fonte): a gravação tem que ser o app de verdade. Sem apresentador — só cursor + cliques + texto na tela.
 - **Tom:** direto e funcional ("olha como se faz"), não institucional.
 - **Duração-alvo:** < 3 min. O visitante entende o fluxo sem ler nada além do que já está na tela.
 - **O que precisa ficar claro:** (1) importa a pasta **uma vez só**; (2) monta alterações (**Substituir / Remover**) que valem para **vários arquivos de uma vez**; (3) o app **avisa** quando um código não existe naquele programa (aviso âmbar, sem travar); (4) só grava quando o operador **confirma de forma deliberada** (barreira de execução).
