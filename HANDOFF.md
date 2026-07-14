@@ -1,3 +1,16 @@
+# Handoff — FlowNC — 2026-07-14 (Roteiro validado + demo do site em espera)
+
+Status: doc-only nesta frente + correção de memória. Branch `preview-melhorias`.
+Feito:
+- Roteiro do vídeo/demo (`docs/marketing/recurso_visuais/roteiro_videos/01-ROTEIRO-DEMO.md`) revisado e validado contra o contrato visual e o guia de interações (passo de bloqueio de colisão de nome incluído; contexto/objetivo "tutorial rápido" documentado); prompt de validação pro Gemini fornecido e já rodado (arquivo saiu refinado, nomes literais de botão corrigidos).
+- **Correção de memória:** `flownc/core/beta_guard.py` **já existe e está implementado** (expira 2026-09-01, aviso 7 dias antes, anti-manipulação de relógio, testado) — memória antiga que dizia "sem trava" estava desatualizada, corrigida. `license_engine.py` (cobrança) ainda não existe.
+- **EM ESPERA (pedido do Mestre): publicar/integrar a demo no site** (`site/v3/d.html`, modal "Ver a demo") — não mexer nisso até o Mestre destravar. A frente paralela de animação-demo (`tools/build_demo_anim.py`, `site/v3/demo-anim.html`, capturas em `capturas-contrato/`) seguiu adiantando nos bastidores (ver entrada abaixo), mas a integração final/publicação no `d.html` fica parada.
+Onde parou: roteiro pronto e validado; demo (imagem/animação) tecnicamente avançada (ver abaixo) mas publicação **pausada** por decisão do Mestre.
+Próximo passo: quando o Mestre liberar, plugar a demo pronta no modal de `site/v3/d.html` e decidir publicação de `d.html`. Até lá, seguir outra frente (Explorer Etapa 2 ou destravar decisões de monetização).
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Geração e Captura de Telas da Animação-Demo)
 
 Status: concluído (build + QA automatizado). Branch `preview-melhorias`.
