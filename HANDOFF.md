@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-14 (Roteiro do vídeo-demo — validado contra o contrato)
+
+Status: doc-only (marketing), não mexe no app. Branch `preview-melhorias`.
+Feito:
+- Reescrevi e validei o roteiro do vídeo-demo (substitui o placeholder da demo em `site/v3/d.html`, modal "Ver a demo") contra o contrato visual `01-PAINEL-CONTRATO-VISUAL.html` + guia `09-GUIA-INTERACOES.md` v3.0.0.
+- Novo cenário aprovado pelo Mestre: 8 programas (`O2500.cnc`…`O2507.cnc`, pasta `C:\CNC\FUROS\` — exatamente como o contrato), 3 alterações: Substituir T1→T2 (8), Substituir G54→G55 (8), Remover M9 (3). Os 2 avisos âmbar "M9 não encontrado" nascem da remoção (2 dos 3 não têm M9) — âmbar = atenção, não trava o Executar. Sem Renomear/banner de bloqueio.
+- Correção de fidelidade: a aba Remover no contrato NÃO tem campo de Prévia (só "Código a remover" + dica de Regra) — o guia menciona prévia mas o contrato vence.
+- Arquivo renomeado para `01-ROTEIRO-DEMO.md` (sem número) e título → "Roteiro de vídeo — Demo do FlowNC".
+Onde parou: roteiro pronto para gravação. Ainda falta gravar/produzir o vídeo e trocar o placeholder `[ DEMO-01 ... ]` no `d.html` pelo conteúdo real.
+Próximo passo (decisão do Mestre): produzir a captura de tela seguindo o roteiro e inserir no `d.html`.
+Arquivos tocados: `docs/marketing/recurso_visuais/roteiro_videos/01-ROTEIRO-DEMO.md` (novo/renomeado) · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Build sandbox site/v3 — infra de componentes + ⚠ A/B/C x pivô página única)
 
 Status: frente REFATORACAO-PAGINA-VENDAS — planejamento 12→14 fechado e build S1→S7 executado no sandbox `site/v3/`. Produção intocada.
