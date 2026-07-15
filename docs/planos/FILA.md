@@ -10,7 +10,7 @@
 
 | # | Plano | Status | Onde está hoje |
 |---|---|---|---|
-| 1 | **Animação-demo da página de vendas** — plugar a demo no modal "Ver a demo" do `d.html` | 🟢 pronto | `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` |
+| 1 | ~~**Animação-demo da página de vendas** — plugar a demo no modal "Ver a demo" do `d.html`~~ | ✅ concluída | `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` |
 | 2 | **Página de vendas** — refatoração (etapas restantes) + decisões de copy (`REFINAMENTO-AUDITORIA-COPY.md` + destino do `d.html`) | ▶️ em execução | `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md` · `docs/marketing/REFINAMENTO-AUDITORIA-COPY.md` |
 | 3 | **Explorer Rodada 3** — correções da maquete do próximo painel (7 etapas; etapa 0 feita) | ▶️ em execução | `docs/experimento-explorer/PLANO-EXECUCAO-MOCKUP-RODADA-3.md` |
 | 4 | **Correções do painel** — backlog da auditoria (tarefas 1–11 e 14) | ⏸️ bloqueado (depende das decisões de copy do item 2) | `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` |
