@@ -3,7 +3,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEMO_HTML = f"file:///{os.path.join(PROJECT_ROOT, 'site', 'v3', 'demo-anim.html').replace(os.sep, '/')}"
+DEMO_HTML = f"file:///{os.path.join(PROJECT_ROOT, 'docs', 'site', 'v3', 'demo-anim.html').replace(os.sep, '/')}"
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'docs', 'marketing', 'recurso_visuais', 'roteiro_videos', 'capturas-contrato')
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

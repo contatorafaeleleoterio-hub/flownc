@@ -12,9 +12,9 @@
 
 | Estado | Analogia de mercado | No FlowNC |
 |---|---|---|
-| **Produção / canônico** | Ambiente de produção — ninguém edita direto | A **raiz** de `site/` (o que o Cloudflare publica) e o espelho `docs/marketing/site-no-ar/` |
-| **Em refino** | Staging / homologação — cópia de trabalho até promover | `site/_refino/` e o espelho `docs/marketing/site-em-refino/` |
-| **Versões** | Arquivo / releases antigas | `site/_versoes/` (não se consulta, nunca interrompe) |
+| **Produção / canônico** | Ambiente de produção — ninguém edita direto | A **raiz** de `docs/site/` (o que o Cloudflare publica) e o espelho `docs/marketing/site-no-ar/` |
+| **Em refino** | Staging / homologação — cópia de trabalho até promover | `docs/site/_refino/` e o espelho `docs/marketing/site-em-refino/` |
+| **Versões** | Arquivo / releases antigas | `docs/site/_versoes/` (não se consulta, nunca interrompe) |
 | **Racional por seção** | ADR (Architecture Decision Record) — guarda o *porquê*, não só o *o quê* | Um arquivo por seção, campo **Racional** |
 
 **Promoção** = quando o Mestre aprova, o conteúdo de _refino_ substitui o de _produção_. É a única forma de mexer no que está no ar (ver `PROTOCOLO-DE-DEPLOY-SITE.md`).
@@ -23,8 +23,8 @@
 
 ## 1. ⚠️ Regras invioláveis (ler antes de mover qualquer coisa)
 
-1. **NUNCA mover os arquivos da raiz de `site/`.** O Cloudflare Pages publica a raiz (`index.html`, `mobile.html`, `style.css`, `js/`, `functions/`, `assets/`, `wrangler.toml`). Tirar qualquer um da raiz **derruba o site no ar**. "Canônico" aqui é uma **regra escrita**, não uma pasta — a raiz permanece onde está.
-2. **Subpastas de `site/` com prefixo `_`** (`_refino/`, `_versoes/`) o Cloudflare até sobe como arquivos estáticos, mas são **inertes** (não são a página servida). O `_` sinaliza "não é produção".
+1. **NUNCA mover os arquivos da raiz de `docs/site/`.** O Cloudflare Pages publica a raiz (`index.html`, `mobile.html`, `style.css`, `js/`, `functions/`, `assets/`, `wrangler.toml`). Tirar qualquer um da raiz **derruba o site no ar**. "Canônico" aqui é uma **regra escrita**, não uma pasta — a raiz permanece onde está.
+2. **Subpastas de `docs/site/` com prefixo `_`** (`_refino/`, `_versoes/`) o Cloudflare até sobe como arquivos estáticos, mas são **inertes** (não são a página servida). O `_` sinaliza "não é produção".
 3. **Só `git mv`, nunca apagar.** Toda reorganização preserva histórico.
 4. **Texto do site continua saindo do contrato** `docs/marketing/01-COPY-PAGINA.md` + os espelhos por seção. Proibido editar HTML de produção direto (ver §5 do fluxo).
 5. Em dúvida sobre qual arquivo é "o que está no ar", conferir em `PROTOCOLO-DE-DEPLOY-SITE.md` §0.
@@ -33,9 +33,9 @@
 
 ## 2. Estrutura-alvo
 
-### 2.1 Código — `site/`
+### 2.1 Código — `docs/site/`
 ```
-site/
+docs/site/
 ├── LEIA-ME.md              ← declara: "a RAIZ é produção/canônico; não editar direto"
 ├── index.html  mobile.html  style.css  js/  functions/  assets/  wrangler.toml
 │                           ← PRODUÇÃO (canônico — intocável direto, promoção só via deploy)
@@ -68,19 +68,19 @@ docs/marketing/
 ## 3. Modo de operação (idempotente — execute em ordem)
 
 **Fase A — Detectar.** Verifique o que já existe:
-- `site/LEIA-ME.md`, `site/_refino/`, `site/_versoes/` existem?
+- `docs/site/LEIA-ME.md`, `docs/site/_refino/`, `docs/site/_versoes/` existem?
 - `docs/marketing/site-no-ar/` e `site-em-refino/` existem e têm `00-INDICE.md`?
-- Onde está hoje a página em refino (ex.: `site/v3/`) e as versões antigas (`site/v2/`, `a/b/c/d.html`, `_preview-*.html`)?
+- Onde está hoje a página em refino (ex.: `docs/site/v3/`) e as versões antigas (`docs/site/v2/`, `a/b/c/d.html`, `_preview-*.html`)?
 
 **Fase B — Criar o que falta.**
-- Criar `site/LEIA-ME.md` (regra da §1.1) se não existir.
-- `git mv` da página em refino para `site/_refino/` (ex.: `git mv site/v3 site/_refino`). Atualizar referências que apontavam pro caminho antigo (ledger `MELHORIAS-LEDGER.md`, doc do pipeline 19, `HANDOFF.md`).
-- `git mv` das versões antigas para `site/_versoes/` (`site/v2` → `site/_versoes/v2`; rascunhos soltos → `site/_versoes/rascunhos/`).
+- Criar `docs/site/LEIA-ME.md` (regra da §1.1) se não existir.
+- `git mv` da página em refino para `docs/site/_refino/` (ex.: `git mv docs/site/v3 docs/site/_refino`). Atualizar referências que apontavam pro caminho antigo (ledger `MELHORIAS-LEDGER.md`, doc do pipeline 19, `HANDOFF.md`).
+- `git mv` das versões antigas para `docs/site/_versoes/` (`docs/site/v2` → `docs/site/_versoes/v2`; rascunhos soltos → `docs/site/_versoes/rascunhos/`).
 - Criar as pastas de docs e os `00-INDICE.md`.
 
 **Fase C — Popular os espelhos de seção (só onde faltar).**
-- Para **produção**: percorrer o HTML no ar (`site/index.html`), bloco a bloco, e gerar `docs/marketing/site-no-ar/NN-<secao>.md` fiel (usar o template §4). Fonte do texto/racional: `01-COPY-PAGINA.md` + `04-PESQUISA-PAGINA-VENDAS.md`.
-- Para **refino**: mesmo processo sobre `site/_refino/index.html`.
+- Para **produção**: percorrer o HTML no ar (`docs/site/index.html`), bloco a bloco, e gerar `docs/marketing/site-no-ar/NN-<secao>.md` fiel (usar o template §4). Fonte do texto/racional: `01-COPY-PAGINA.md` + `04-PESQUISA-PAGINA-VENDAS.md`.
+- Para **refino**: mesmo processo sobre `docs/site/_refino/index.html`.
 - Preencher `00-INDICE.md` com o mapa `NN → id/âncora`.
 
 **Fase D — Verificar e corrigir (quando a estrutura já existe).**
@@ -99,7 +99,7 @@ docs/marketing/
 # Seção NN — <Nome> · [no ar | em refino | removido do ar]
 
 **Bloco no HTML:** `<id ou âncora>` (ex.: `#inicio`, `<!-- D1 · HERÓI -->`)
-**Arquivo(s):** site/index.html  ·  (mobile: site/mobile.html se houver)
+**Arquivo(s):** docs/site/index.html  ·  (mobile: docs/site/mobile.html se houver)
 
 ## Texto exato (o que aparece)
 - **Sobrelinha:** "<texto>"
@@ -137,8 +137,8 @@ Curto, em lista:
 
 ## 6. Ordem de execução resumida (checklist)
 1. Detectar estado atual (Fase A).
-2. Criar `site/LEIA-ME.md` + pastas faltantes.
-3. `git mv` refino → `site/_refino/`; versões → `site/_versoes/`; atualizar referências.
+2. Criar `docs/site/LEIA-ME.md` + pastas faltantes.
+3. `git mv` refino → `docs/site/_refino/`; versões → `docs/site/_versoes/`; atualizar referências.
 4. Criar `docs/marketing/site-no-ar/` e `site-em-refino/` + `00-INDICE.md`.
 5. Popular os espelhos de seção (template §4), só onde faltar.
 6. Se já existia: verificar sincronia, numeração, órfãos (Fase D) e corrigir com `git mv`.

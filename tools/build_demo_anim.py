@@ -5,7 +5,7 @@ import re
 # Absolute paths
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_HTML = os.path.join(PROJECT_ROOT, 'docs', '_canonico', '01-PAINEL-CONTRATO-VISUAL.html')
-DST_HTML = os.path.join(PROJECT_ROOT, 'site', 'v3', 'demo-anim.html')
+DST_HTML = os.path.join(PROJECT_ROOT, 'docs', 'site', 'v3', 'demo-anim.html')
 
 EMPTY_DEMO_STATE = """{
   version: 1,

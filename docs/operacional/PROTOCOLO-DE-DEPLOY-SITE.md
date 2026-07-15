@@ -1,15 +1,15 @@
 # PROTOCOLO — Publicar o site (página de vendas) e verificar leads
 > Gatilho: o Mestre diz **"subir o site"**, **"publicar a página"**, **"colocar no ar"**, **"deploy do site"** ou pede para verificar/ver os **leads**.
-> Objetivo: publicar o `site/` em produção sem cair nas armadilhas do Cloudflare Pages e saber conferir os cadastros.
+> Objetivo: publicar o `docs/site/` em produção sem cair nas armadilhas do Cloudflare Pages e saber conferir os cadastros.
 
 ---
 
 ## 0. Onde o site vive (mapa rápido)
 - **Hospedagem:** Cloudflare Pages, projeto **`flownc-site`** → domínio **https://flownc-site.pages.dev**.
-- **Código:** pasta `site/` do repo. Desktop = `site/index.html`; mobile = `site/mobile.html`; estilos = `site/style.css`; JS = `site/js/`.
-- **Backend (Functions):** `site/functions/api/` — `lead.js` (captura de e-mail) e `bug-report.js`. Rodam como Cloudflare Workers.
-- **Banco:** Cloudflare **D1** `flownc_leads` (tabelas `leads` e `bug_reports`). O binding `DB` está declarado em **`site/wrangler.toml`**.
-- **Download do app:** NÃO é servido pelo Pages — vem do **GitHub Releases** (ver `PROTOCOLO-DE-BUILD-EXE.md` §7). Sandbox de rascunhos em `site/v2/` **não** é o que está no ar.
+- **Código:** pasta `docs/site/` do repo. Desktop = `docs/site/index.html`; mobile = `docs/site/mobile.html`; estilos = `docs/site/style.css`; JS = `docs/site/js/`.
+- **Backend (Functions):** `docs/site/functions/api/` — `lead.js` (captura de e-mail) e `bug-report.js`. Rodam como Cloudflare Workers.
+- **Banco:** Cloudflare **D1** `flownc_leads` (tabelas `leads` e `bug_reports`). O binding `DB` está declarado em **`docs/site/wrangler.toml`**.
+- **Download do app:** NÃO é servido pelo Pages — vem do **GitHub Releases** (ver `PROTOCOLO-DE-BUILD-EXE.md` §7). Sandbox de rascunhos em `docs/site/v2/` **não** é o que está no ar.
 
 ---
 
@@ -18,19 +18,19 @@
 **1) Branch de produção é `master`, NÃO `main`.**
 Publicar com `--branch main` gera só um **Preview** (URL tipo `main.flownc-site.pages.dev`) — o domínio principal **não muda**. Produção exige `--branch master`.
 
-**2) Rodar o deploy de DENTRO de `site/`, nunca da raiz do repo.**
-O `wrangler.toml` (com o binding do D1 **e** a config das Functions) fica em `site/`. Se rodar `wrangler pages deploy site` da raiz, o Wrangler **não lê esse arquivo** → publica o HTML mas **sem as Functions e sem o banco**. Sintoma: `GET /api/lead` responde **200** (servido como estático) e `POST /api/lead` dá **405** → o formulário de e-mail falha e, como **o download só dispara depois do cadastro (200)**, o download nunca começa. Deploy correto imprime **"Compiled Worker successfully"** + **"Uploading Functions bundle"**; se essas linhas não aparecem, as Functions ficaram de fora.
+**2) Rodar o deploy de DENTRO de `docs/site/`, nunca da raiz do repo.**
+O `wrangler.toml` (com o binding do D1 **e** a config das Functions) fica em `docs/site/`. Se rodar `wrangler pages deploy site` da raiz, o Wrangler **não lê esse arquivo** → publica o HTML mas **sem as Functions e sem o banco**. Sintoma: `GET /api/lead` responde **200** (servido como estático) e `POST /api/lead` dá **405** → o formulário de e-mail falha e, como **o download só dispara depois do cadastro (200)**, o download nunca começa. Deploy correto imprime **"Compiled Worker successfully"** + **"Uploading Functions bundle"**; se essas linhas não aparecem, as Functions ficaram de fora.
 
 ---
 
 ## 2. Passo a passo do deploy (produção)
 ```
-cd site
+cd docs/site
 npx wrangler pages deploy . --project-name flownc-site --branch master --commit-dirty=true
 ```
 Conferir na saída as linhas **"Compiled Worker successfully"** e **"Uploading Functions bundle"**.
 
-Regra do projeto: **sem `git push`** (a publicação é o deploy do Cloudflare + o Release, não o Git). Commitar as mudanças de `site/` localmente é opcional/normal, mas não é o que coloca no ar.
+Regra do projeto: **sem `git push`** (a publicação é o deploy do Cloudflare + o Release, não o Git). Commitar as mudanças de `docs/site/` localmente é opcional/normal, mas não é o que coloca no ar.
 
 ## 3. Verificação pós-deploy (obrigatória)
 ```
@@ -43,7 +43,7 @@ Esperado: **POST → 200 `{"ok":true}`**. (GET pode ser 405 quando as Functions 
 - Cache da CDN pode levar 1–2 min no domínio principal; o alias do deploy (`<hash>.flownc-site.pages.dev`) já mostra na hora.
 
 ## 4. Fluxo do download (para entender o "não está funcionando")
-No site, o botão **não baixa direto**: o usuário informa o e-mail → JS faz `POST /api/lead` → só com resposta **OK** o `window.location.href` aponta para o `.zip` no GitHub Releases. Ou seja, **qualquer falha na Function trava o download**. Desktop (`site/js/script.js`) e mobile (`site/js/mobile.js` + `site/mobile.html`) apontam todos para a mesma URL do Release `v4.0.1-beta/FlowNC-Beta-4.0.1.zip`.
+No site, o botão **não baixa direto**: o usuário informa o e-mail → JS faz `POST /api/lead` → só com resposta **OK** o `window.location.href` aponta para o `.zip` no GitHub Releases. Ou seja, **qualquer falha na Function trava o download**. Desktop (`docs/site/js/script.js`) e mobile (`docs/site/js/mobile.js` + `docs/site/mobile.html`) apontam todos para a mesma URL do Release `v4.0.1-beta/FlowNC-Beta-4.0.1.zip`.
 
 ---
 
@@ -52,9 +52,9 @@ No site, o botão **não baixa direto**: o usuário informa o e-mail → JS faz 
 ```
 https://dash.cloudflare.com/6b8c90369455a504e560d9fac74eea0c/workers/d1/databases/4c6795cf-e0b7-4f14-a719-187be6ab74e5/console
 ```
-**Linha de comando** (de dentro de `site/`, o `--remote` é obrigatório — sem ele consulta um banco local vazio):
+**Linha de comando** (de dentro de `docs/site/`, o `--remote` é obrigatório — sem ele consulta um banco local vazio):
 ```
-cd site
+cd docs/site
 npx wrangler d1 execute flownc_leads --remote --command "SELECT * FROM leads ORDER BY id DESC;"
 ```
 Colunas da tabela `leads`: `id, email, nome, versao, origem` (+ carimbo de criação). Apagar um teste: `... --command "DELETE FROM leads WHERE email='teste@exemplo.com';"`.
@@ -65,4 +65,4 @@ Todo texto que vai ao ar passa pelo contrato `docs/marketing/01-COPY-PAGINA.md` 
 ---
 
 ## 7. Resumo de uma linha
-Deploy de dentro de `site/`, sempre `--branch master`, confirmar "Uploading Functions bundle" e `POST /api/lead → 200`; download é servido pelo GitHub Releases e destravado só após o lead; leads conferidos no D1 `flownc_leads` com `--remote`.
+Deploy de dentro de `docs/site/`, sempre `--branch master`, confirmar "Uploading Functions bundle" e `POST /api/lead → 200`; download é servido pelo GitHub Releases e destravado só após o lead; leads conferidos no D1 `flownc_leads` com `--remote`.
