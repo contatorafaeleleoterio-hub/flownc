@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-15 (site/ movido para docs/site/)
+
+Status: concluído. Branch `preview-melhorias`. Commit `383eea7`.
+Feito nesta sessão:
+- **Reorganização de pasta:** `site/` inteira movida para `docs/site/` via `git mv` (histórico preservado, 239 arquivos renomeados). Restaurado antes um `og-image.png` que estava deletado sem commit, pra ir junto.
+- **Referências corrigidas:** `tools/build_demo_anim.py`, `tools/capturar_contrato.py`, `docs/marketing/02-DS-PAGINA.html` (caminho relativo das imagens). Protocolos `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md` e `PROTOCOLO-DE-ORGANIZACAO-DO-SITE.md` atualizados para `docs/site/`.
+- **Memória `flownc-deploy-site-cloudflare.md` atualizada:** deploy agora roda de dentro de `docs/site/`, não mais `site/`.
+- Porteiro (`tools/verificar_projeto.py`) rodou limpo após a mudança.
+Onde parou: mudança de pasta concluída e commitada; nada além disso mexido nesta sessão.
+Próximo passo: retomar item 2 da fila (Página de vendas) ou o refino de copy pendente (ver entrada de handoff abaixo, itens 2–4 do `REFINAMENTO-COPY-PAGINA-D.md`). Ao publicar de novo, usar `cd docs/site && npx wrangler pages deploy . --project-name flownc-site --branch master --commit-dirty=true`.
+Arquivos tocados: `docs/site/*` (rename em massa) · `tools/build_demo_anim.py` · `tools/capturar_contrato.py` · `docs/marketing/02-DS-PAGINA.html` · `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md` · `PROTOCOLO-DE-ORGANIZACAO-DO-SITE.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (Página D publicada como canônica + refino de copy iniciado)
 
 Status: **página D no ar em produção**. Branch `preview-melhorias`. Commit `7309a38`.
