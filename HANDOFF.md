@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-15 (Página D publicada como canônica + refino de copy iniciado)
+
+Status: **página D no ar em produção**. Branch `preview-melhorias`. Commit `7309a38`.
+Feito nesta sessão:
+- **Promoção da página D:** `site/v3/d.html` (storytelling) virou a raiz canônica `site/index.html` — caminhos ajustados p/ raiz (CSS/JS de `v3/assets/`, imgs de `assets/img/`, demo `v3/demo-anim.html`), `noindex` removido, favicon add. Formulário de leads intacto (`/api/lead`).
+- **Página antiga arquivada:** `index.html` + `mobile.html` + `style.css` movidos p/ `site/_paginas-arquivadas/` (git mv). ATENÇÃO: `/mobile.html` agora dá 404 — a D é responsiva e não tem redirect mobile; conferir se algum anúncio linka `/mobile.html`.
+- **Deploy real feito:** `npx wrangler pages deploy . --branch master` de dentro de `site/` (Functions+D1 confirmados). Verificado: `POST /api/lead → 200 {"ok":true}`; H1 no ar = "A mesma troca em 30 programas. De uma vez." Lead de teste removido do D1.
+- **Refino de copy (novo doc `docs/marketing/REFINAMENTO-COPY-PAGINA-D.md`):** análise da D bloco a bloco, 2 versões cada. **Item 1 (Hero) APLICADO:** eyebrow "Editor CNC · Para quem edita programa um por um" + subtítulo enxuto (3 frases). Itens 2–4 (D3 custo, D5 compatibilidade, D6b fundador) pendentes de escolha do Mestre.
+- FILA atualizada: item 1 (Animação-demo) ✅; item 2 (Página de vendas) ▶️.
+Onde parou: D publicada e Hero refinado; itens 2–4 do refino de copy aguardando decisão A/B do Mestre.
+Próximo passo: decidir **Item 2 (D3 — custo)** — manter "vira uma tarde" (A) ou devolver âncora R$ 150–250 (B, recomendada). Depois aplicar e republicar (deploy) uma vez só.
+Arquivos tocados: `site/index.html` (novo) · `site/_paginas-arquivadas/*` · `docs/marketing/REFINAMENTO-COPY-PAGINA-D.md` (novo) · `docs/planos/FILA.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (Categoria oficial "Editor CNC" travada nos docs)
 
 Status: concluído. Branch `preview-melhorias`.
