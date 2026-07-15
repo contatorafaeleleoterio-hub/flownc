@@ -1,0 +1,26 @@
+# FILA — ordem de prioridade dos planos
+
+> **Fonte da verdade da ordem.** Número = prioridade (1 = próximo a executar). Ler este arquivo no início da sessão, pegar o item 1 que estiver 🟢 e continuar dele. Regras em `README.md`.
+>
+> Status: 🟢 pronto · ⏸️ bloqueado (motivo) · ▶️ em execução · ✅ concluído (mover pra `executados/`).
+>
+> Ordem confirmada pelo Mestre em 2026-07-15 (animação → página de vendas no topo).
+
+## Fila
+
+| # | Plano | Status | Onde está hoje |
+|---|---|---|---|
+| 1 | **Animação-demo da página de vendas** — plugar a demo no modal "Ver a demo" do `d.html` | 🟢 pronto | `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` |
+| 2 | **Página de vendas** — refatoração (etapas restantes) + decisões de copy (`REFINAMENTO-AUDITORIA-COPY.md` + destino do `d.html`) | ▶️ em execução | `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md` · `docs/marketing/REFINAMENTO-AUDITORIA-COPY.md` |
+| 3 | **Explorer Rodada 3** — correções da maquete do próximo painel (7 etapas; etapa 0 feita) | ▶️ em execução | `docs/experimento-explorer/PLANO-EXECUCAO-MOCKUP-RODADA-3.md` |
+| 4 | **Correções do painel** — backlog da auditoria (tarefas 1–11 e 14) | ⏸️ bloqueado (depende das decisões de copy do item 2) | `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` |
+| 5 | **Captura de e-mail** — pendências Resend/teste celular | ⏸️ bloqueado (decisão do Mestre) | `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` |
+| 6 | **Verificação da refatoração** — decidir se roda ou arquiva | ⏸️ bloqueado (decisão do Mestre) | `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` |
+| 7 | **Monetização / licença** — mecanismo de cobrança (`license_engine` não existe) | ⏸️ futuro | `docs/monetizacao/` · `docs/PLANEJAMENTO/PLANO-BETA-TESTADORES.md` |
+| 8 | **Painel Admin** — v2 | ⏸️ futuro | `docs/PLANEJAMENTO/PLANO-PAINEL-ADMIN.md` |
+
+## Concluídos recentes (referência)
+
+- ~~Change OpenSpec `chip-vs-aviso`~~ ✅ 2026-07-15 (arquivada em `openspec/changes/archive/`).
+- ~~Refino do backlog do painel (disambiguate→atomize→resilience→validate)~~ ✅ 2026-07-14.
+- ~~Desempenho: fim do travamento com muitos programas~~ ✅ 2026-07-14.

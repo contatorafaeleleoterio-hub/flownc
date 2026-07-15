@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-15 (Organizador de fila de planos criado)
+
+Status: doc-only (organização), não mexe no app. Branch `preview-melhorias`.
+Feito nesta sessão:
+- Criada a pasta-organizadora `docs/planos/` (decisão do Mestre: pasta-mãe agrupada em vez de dois nomes soltos). Peças: `README.md` (manual + ritual de prioridade), `FILA.md` (índice numerado = prioridade, fonte da verdade da ordem), subpastas `fila/` (planos aprovados aguardando) e `executados/` (já implementados), cada uma com LEIA-ME.
+- **Abordagem definida:** prioridade mora no `FILA.md` de forma permanente; o agente lê só esse arquivo no início da sessão e pega o item 1 🟢 — não repergunta ordem toda sessão. Só pergunta prioridade quando entra plano NOVO ou o Mestre pede reordenar. Cada item tem status (🟢 pronto / ⏸️ bloqueado+motivo / ▶️ em execução).
+- **Ordem confirmada pelo Mestre:** 1º Animação-demo · 2º Página de vendas · 3º Explorer Rodada 3 · depois Correções do painel, Captura de e-mail, Verificação refatoração, Monetização/licença, Painel Admin.
+- `PLAN.md`: seção "Fila de frentes" agora aponta pra `docs/planos/FILA.md` (evita duas filas concorrentes); conteúdo antigo virou "Histórico".
+- Os ~20 planos espalhados NÃO foram movidos ainda — o `FILA.md` aponta pra onde cada um está hoje (coluna "Onde está hoje"). Migração física = passo separado futuro.
+Onde parou: fila montada e priorizada; nada de código do app tocado.
+Próximo passo: começar o item 1 da fila — **Animação-demo** (`docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md`, plugar demo no modal "Ver a demo" do `site/v3/d.html`).
+Arquivos tocados: `docs/planos/{README.md, FILA.md, fila/LEIA-ME.md, executados/LEIA-ME.md}` (novos) · `PLAN.md` · `HANDOFF.md` · `LESSONS.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (Change chip-vs-aviso concluída e arquivada)
 
 Status: OpenSpec `chip-vs-aviso` fechada (12/12 tarefas). Branch `preview-melhorias`.
