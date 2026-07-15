@@ -1,3 +1,17 @@
+# Handoff — FlowNC — 2026-07-15 (Change chip-vs-aviso concluída e arquivada)
+
+Status: OpenSpec `chip-vs-aviso` fechada (12/12 tarefas). Branch `preview-melhorias`.
+Feito nesta sessão:
+- `/opsx:apply chip-vs-aviso`: última tarefa pendente (4.2, revisão visual app↔contrato) aprovada pelo Mestre.
+- `/opsx:archive chip-vs-aviso`: criada spec principal `openspec/specs/chip-vs-aviso/spec.md` (capability nova, 3 requisitos ADDED) e change movida para `openspec/changes/archive/2026-07-15-chip-vs-aviso/`.
+- Nova memória registrada pelo Mestre: `decisao-obvia-nao-perguntar` (quando há opção recomendada/sem risco, seguir sem perguntar) — aplicada nesta mesma sessão como teste.
+Onde parou: chip-vs-aviso 100% concluída; nenhum código do app tocado nesta sessão (só OpenSpec).
+Próximo passo: retomar linha principal — Etapa 2 do mockup Explorer OU o backlog de correções do painel (`docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md`, plano pronto, bloqueado por 2 decisões de copy do Mestre).
+Arquivos tocados: `openspec/changes/chip-vs-aviso/*` (removidos) · `openspec/changes/archive/2026-07-15-chip-vs-aviso/*` (novo) · `openspec/specs/chip-vs-aviso/spec.md` (novo) · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-14 (Refino do backlog de correções do painel — plano pronto)
 
 Status: `PLAN.md` com `status: pronto` — saiu do refino (`/plan-disambiguate` → `/plan-atomize` → `/plan-resilience` → `/plan-validate`, as 4 etapas rodadas nesta sessão). Nenhum arquivo do app/painel foi tocado, só documentos de planejamento.

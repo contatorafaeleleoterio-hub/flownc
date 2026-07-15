@@ -20,4 +20,4 @@
 ## 4. Verificação
 
 - [x] 4.1 `pytest` verde (248) — zero regressão
-- [ ] 4.2 Revisão visual app↔contrato nas áreas tocadas (aprovação do Mestre)
+- [x] 4.2 Revisão visual app↔contrato nas áreas tocadas (aprovação do Mestre)
