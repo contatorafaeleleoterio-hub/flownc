@@ -15,6 +15,9 @@ Checagens:
   5. .exe desatualizado: se houver commits novos em flownc/ ou no contrato visual
      depois da data do FlowNC.exe, AVISA para gerar um novo build (>=3 commits ou
      contrato tocado = sugestao forte) e lembra de publicar no GitHub Releases.
+  6. Versao bumpada (REGRA VINCULANTE): toda alteracao commitada que afeta o app
+     exige subir VERSION (+1 no patch) em flownc/core/beta_guard.py. Se houver
+     commit(s) tocando o app depois do bump da versao atual = ERRO bloqueante.
 """
 from __future__ import annotations
 
@@ -28,6 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_DIST = ROOT / "flownc" / "dist" / "FlowNC"
 CONTRACT = ROOT / "docs" / "_canonico" / "01-PAINEL-CONTRATO-VISUAL.html"
 EMBEDDED = CANONICAL_DIST / "_internal" / "docs" / "_canonico" / "01-PAINEL-CONTRATO-VISUAL.html"
+VERSION_FILE = ROOT / "flownc" / "core" / "beta_guard.py"
+# Caminhos cuja alteracao "afeta o app" e portanto exige bump de versao
+APP_PATHS = ["flownc", "docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html"]
 
 erros: list[str] = []
 avisos: list[str] = []
@@ -148,6 +154,60 @@ def check_exe_desatualizado() -> None:
         )
 
 
+def _versao_atual() -> str | None:
+    """Le VERSION = "x.y.z-beta" de flownc/core/beta_guard.py."""
+    try:
+        txt = VERSION_FILE.read_text(encoding="utf-8", errors="ignore")
+    except Exception:  # noqa: BLE001
+        return None
+    m = re.search(r'VERSION\s*=\s*["\']([^"\']+)["\']', txt)
+    return m.group(1) if m else None
+
+
+def check_versao_bumpada() -> None:
+    """REGRA VINCULANTE: toda alteracao commitada que afeta o app exige bump.
+
+    O valor unico da versao vive em flownc/core/beta_guard.py (VERSION). A cada
+    commit que toca o app/contrato, a versao deve subir +1 no patch
+    (ex.: 4.0.1-beta -> 4.0.2-beta). Trava: acha o commit que definiu a VERSION
+    atual e, se houver commit(s) posteriores tocando o app, BLOQUEIA — sinal de
+    que a versao ficou para tras e precisa subir antes de buildar/entregar.
+    """
+    versao = _versao_atual()
+    if versao is None:
+        avisos.append("Nao foi possivel ler VERSION de flownc/core/beta_guard.py.")
+        return
+    try:
+        # Commit mais recente que introduziu a string da VERSION atual (pickaxe).
+        bump = subprocess.run(
+            ["git", "log", "-1", "--format=%H", f"-S{versao}",
+             "--", str(VERSION_FILE.relative_to(ROOT))],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+    except Exception as exc:  # noqa: BLE001
+        avisos.append(f"Nao foi possivel checar o bump de versao: {exc}")
+        return
+    if not bump:
+        # Versao atual ainda nao foi commitada (bump em andamento) — ok.
+        return
+    try:
+        posteriores = subprocess.run(
+            ["git", "log", "--oneline", f"{bump}..HEAD", "--", *APP_PATHS],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+    except Exception as exc:  # noqa: BLE001
+        avisos.append(f"Nao foi possivel listar commits pos-bump: {exc}")
+        return
+    commits = [ln for ln in posteriores.splitlines() if ln.strip()]
+    if commits:
+        erros.append(
+            f"VERSAO NAO BUMPADA: {len(commits)} commit(s) tocaram o app/contrato "
+            f"depois que a versao foi definida como {versao}.\n"
+            f"   -> Suba VERSION em flownc/core/beta_guard.py (patch +1) antes de "
+            f"buildar/entregar. Regra vinculante (CLAUDE.md)."
+        )
+
+
 def check_planos_vencidos() -> None:
     pat = re.compile(r"Remover at[eé]:\s*(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
     alvos = list(ROOT.glob("*.md")) + list((ROOT / "docs" / "PLANEJAMENTO").rglob("*.md"))
@@ -177,6 +237,7 @@ def main() -> int:
     check_contrato_commitado()
     check_html_embutido()
     check_exe_desatualizado()
+    check_versao_bumpada()
     check_planos_vencidos()
 
     print("=" * 60)

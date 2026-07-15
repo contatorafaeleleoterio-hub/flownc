@@ -15,6 +15,11 @@ C:\Users\USUARIO\Desktop\Projetos\Sistema_verificador_codigos_cnc\flownc\dist\Fl
 
 ---
 
+## 0.1 REGRA VINCULANTE — versão sobe a cada commit que afeta o app
+Toda alteração commitada que toque `flownc/` ou o contrato visual `01-PAINEL-CONTRATO-VISUAL.html` **deve subir a versão +1 no patch** (ex.: `4.0.1-beta` → `4.0.2-beta`). Fonte única = `flownc/core/beta_guard.py` (`VERSION`). Commit de doc/marketing puro não bumpa. O `verificar_projeto.py` **bloqueia o build** (ERRO) se a versão não subiu desde o último commit que mexeu no app — por isso, **bumpe a `VERSION` antes de commitar a mudança** (ideal: bump + mudança no mesmo commit). O nome do release/zip (`v4.0.1-beta` / `FlowNC-Beta-4.0.1.zip`) **pode ficar estável** para não quebrar URLs do site; só renomeie o release conscientemente (ver §7, último parágrafo).
+
+---
+
 ## 1. PASSO A PASSO (execução do build)
 
 **1) Verificação prévia (camada de proteção).** Rodar:

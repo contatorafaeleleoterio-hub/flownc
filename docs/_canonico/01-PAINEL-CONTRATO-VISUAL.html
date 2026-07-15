@@ -1186,6 +1186,8 @@ button{font-family:inherit;}
 /* Breakpoint responsivo para o Editor 2D colapsado */
 @media(max-width:1280px){
   .screen#sc-lote.editing .file-list-wrap { display: none !important; }
+  /* Sem a lista, o editor estica pra ocupar todo o espaço (senão sobra vazio à direita) */
+  .screen#sc-lote.editing .editwrap { width: 100% !important; flex: 1 !important; }
 }
 @media(max-width:1080px){
   .toolrail { display: none !important; }
