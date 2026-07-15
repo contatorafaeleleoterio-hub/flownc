@@ -50,6 +50,7 @@
 
 ## Índice
 
+- **15 Ajustes na Simulação Animada e Fila de Planos (15/07/2026):** implementados no arquivo da demo animada (`site/v3/demo-anim.html` / `demo-anim-improved.html`) os 15 pontos do plano: calibração via constante global `SPEED`, logo em base64, overlay de abertura/fechamento suave do loop (`#demo-intro-overlay`), legendas reescritas e reestilizadas com pílula contadora (`Passo X de 7`), pop-up de progresso da importação (`#modal-progress`), anel âmbar pulsante nos avisos M9 (`.amber-pulse-highlight`), halo pré-clique (`.target-halo`), cursor nascendo centralizado, caret fake na digitação, isenção ao `prefers-reduced-motion` e botões flutuantes de Pausar/Continuar/Recomeçar. Criada estrutura `docs/planos/` (`FILA.md`) para ordenar execução das frentes acumuladas.
 - **Plano único e canônico: `PLAN.md` (raiz)** — segue apenas ele. Laudo `docs/AUDITORIA-EDITOR-LOTE-2026-06-15.md` = apenas referência detalhada de auditoria.
 - Estado atual e próximos passos: `HANDOFF.md` + `docs/_canonico/02-CONTEXTO-FLOWNC.md`
 - **Contrato visual (fonte única — 2026-06-24):** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` — o mockup refinado e aprovado.

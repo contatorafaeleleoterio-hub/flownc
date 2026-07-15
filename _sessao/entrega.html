@@ -126,7 +126,7 @@
     .summary-list li::before {
       content: "✓";
       position: absolute; left: 0; top: 0;
-      color: var.(--ok); font-weight: bold;
+      color: var(--ok); font-weight: bold;
     }
 
     /* ITENS DE ARQUIVOS */
@@ -174,7 +174,7 @@
       display: inline-block;
     }
 
-    /* BOTÕES DE AÇÃO */
+    /* BOTÕES DE AÇÃO — NOMES VERDADEIROS E EFEITOS CLAROS */
     .actions {
       display: flex;
       gap: 8px;
@@ -236,60 +236,61 @@
     .toast.show { transform: translateY(0); opacity: 1; }
   </style>
 
+  <!-- ==========================================================================
+       PAYLOAD JSON DO AGENTE (ECONOMIA DE TOKENS)
+       O agente edita SOMENTE o JSON dentro desta tag <script>. O JS do painel
+       lê automaticamente e monta todos os cartões e botões com zero erro.
+       ========================================================================== -->
   <script id="entrega-data" type="application/json">
   {
     "meta": {
-      "id_sessao": "BUILD-DEMO-ANIM",
-      "data": "2026-07-14",
-      "titulo": "Geração e Integração da Animação-Demo da Página de Vendas",
+      "id_sessao": "SESSAO-EXEMPLO-01",
+      "data": "2026-07-13",
+      "titulo": "Modelo Canônico de Entrega Interativa — Mesa de Trabalho",
       "status": "CONCLUÍDO",
-      "agente": "Antigravity"
+      "agente": "Gemini 3 Pro (High)"
     },
     "resumo_execucao": [
-      "Criado o script tools/build_demo_anim.py que compila o contrato visual 01-PAINEL-CONTRATO-VISUAL.html para site/v3/demo-anim.html, substituindo DEMO_STATE e GC, e injetando o auto-player JS.",
-      "Criada a coreografia completa do piloto automático (passos 1 a 7 do roteiro oficial) com legendas flutuantes elegantes e cursor simulado.",
-      "Corrigido o alvo de clique para expansão de detalhes de linha (badge .edited-mark.planned no lugar do .chip anterior).",
-      "Criado o script tools/capturar_contrato.py com Playwright para gerar os 7 PNGs correspondentes a cada passo da demo de forma automatizada.",
-      "Registradas as regras de build no 02-CONTEXTO-FLOWNC.md e atualizado o MEMORY.md."
+      "Criação do Painel Canônico de Entrega Interativa (docs/_canonico/11-ENTREGA-INTERATIVA.html) para padronizar e agilizar o handoff de todas as sessões.",
+      "Arquitetura de isolamento de sessão (_sessao/) implementada para concentrar os artefatos de trabalho e manter a raiz limpa durante a execução.",
+      "Botões inteligentes de 1 clique com suporte nativo ao protocolo Windows (flownc-cmd://) e cópia de comando para o Explorer e Bloco de Notas."
     ],
     "arquivos": [
       {
-        "nome": "build_demo_anim.py",
-        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\tools\\build_demo_anim.py",
-        "tipo": "Script de Build",
-        "descricao": "Script que copia o contrato visual e injeta o player da demo",
-        "acao_padrao": "notepad"
-      },
-      {
-        "nome": "capturar_contrato.py",
-        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\tools\\capturar_contrato.py",
-        "tipo": "Script de QA / Captura",
-        "descricao": "Script com Playwright para capturar os prints automáticos",
-        "acao_padrao": "notepad"
-      },
-      {
-        "nome": "demo-anim.html",
-        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\site\\v3\\demo-anim.html",
-        "tipo": "Demo Animada",
-        "descricao": "Página da demo compilada executada em loop",
+        "nome": "11-ENTREGA-INTERATIVA.html",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
+        "tipo": "HTML Canônico",
+        "descricao": "Contrato visual e estrutural do painel interativo de entregas.",
         "acao_padrao": "browser",
-        "url_web": "file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/site/v3/demo-anim.html"
+        "url_web": "file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/11-ENTREGA-INTERATIVA.html"
+      },
+      {
+        "nome": "LEIA-ME-SESSAO.md",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\LEIA-ME-SESSAO.md",
+        "tipo": "Contexto",
+        "descricao": "Guia explicativo da mesa de trabalho isolada (_sessao/).",
+        "acao_padrao": "notepad",
+        "url_web": ""
+      },
+      {
+        "nome": "AGENTS.md",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\AGENTS.md",
+        "tipo": "Regra Global",
+        "descricao": "Atualizado com as regras obrigatórias de entrega em HTML para Claude, Gemini e Codex.",
+        "acao_padrao": "notepad",
+        "url_web": ""
       }
     ],
     "comandos_qa": [
       {
-        "comando": "..\\flownc\\.venv\\Scripts\\python.exe build_demo_anim.py",
-        "descricao": "Compilar a animação-demo a partir do contrato"
-      },
-      {
-        "comando": "..\\flownc\\.venv\\Scripts\\python.exe capturar_contrato.py",
-        "descricao": "Rodar a captura automatizada de screenshots da demo"
+        "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/",
+        "descricao": "Suíte completa de testes (276 testes com zero regressão)"
       }
     ],
     "proximos_passos": [
-      "Abrir site/v3/d.html no navegador e testar o modal 'Ver a demo'.",
-      "Confirmar a estética das legendas flutuantes e do cursor simulado.",
-      "Promover a branch preview-melhorias com as mudanças."
+      "Manter a aba da mesa de trabalho (_sessao/entrega.html) aberta no navegador durante o desenvolvimento.",
+      "Dar F5 sempre que o agente responder que concluiu a etapa da sessão.",
+      "Ao encerrar a sessão, rodar o protocolo de arquivamento para mover o resumo para docs/entregas_realizadas/."
     ]
   }
   </script>
@@ -341,6 +342,9 @@
   <div class="toast" id="toast"><span>✓</span> <span id="toast-msg">Copiado para o clipboard!</span></div>
 
   <script>
+    // ==========================================================================
+    // MOTOR DO PAINEL — LEITURA JSON E INTERATIVIDADE 1 CLIQUE
+    // ==========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       const payloadEl = document.getElementById("entrega-data");
       if (!payloadEl) return;
@@ -353,6 +357,7 @@
         return;
       }
 
+      // 1. Render Header & Badges
       document.getElementById("ui-titulo").textContent = data.meta.titulo || "Resumo de Entrega";
       document.getElementById("ui-meta").textContent = `ID: ${data.meta.id_sessao || "Sessão"} · Data: ${data.meta.data || ""} · Agente: ${data.meta.agente || "IA"}`;
       
@@ -362,19 +367,23 @@
       }
       badgesContainer.innerHTML += `<span class="badge badge--blue">⚡ Token-Optimized</span>`;
 
+      // 2. Render Resumo
       const resumoContainer = document.getElementById("ui-resumo");
       resumoContainer.innerHTML = (data.resumo_execucao || []).map(item => `<li>${item}</li>`).join("");
 
+      // 3. Render Arquivos
       const arquivosContainer = document.getElementById("ui-arquivos");
       arquivosContainer.innerHTML = (data.arquivos || []).map((arq, idx) => {
         const pathEscaped = arq.caminho_absoluto.replace(/\\/g, "/");
         const pathWin = arq.caminho_absoluto;
         
+        // Botão primário com base na ação padrão
         let btnPrincipal = "";
         if (arq.acao_padrao === "browser" || arq.url_web) {
           const url = arq.url_web || `file:///${pathEscaped}`;
           btnPrincipal = `<a href="${url}" target="_blank" class="btn btn--primary">🌐 Abrir no Navegador</a>`;
-        } else if (arq.acao_padrao === "notepad" || arq.nome.endsWith(".md") || arq.nome.endsWith(".py") || arq.nome.endsWith(".txt") || arq.nome.endsWith(".html") || arq.nome.endsWith(".ps1")) {
+        } else if (arq.acao_padrao === "notepad" || arq.nome.endsWith(".md") || arq.nome.endsWith(".py") || arq.nome.endsWith(".txt") || arq.nome.endsWith(".html")) {
+          // Tenta protocolo customizado, se não, copia comando notepad e avisa
           btnPrincipal = `<button onclick="abrirOuCopiarNotepad('${pathWin.replace(/\\/g, '\\\\')}')" class="btn btn--primary">📝 Abrir no Bloco de Notas</button>`;
         } else {
           btnPrincipal = `<button onclick="abrirOuCopiarExplorer('${pathWin.replace(/\\/g, '\\\\')}')" class="btn btn--primary">📂 Abrir no Explorer</button>`;
@@ -399,6 +408,7 @@
         `;
       }).join("");
 
+      // 4. Render Comandos QA
       const qaSection = document.getElementById("sec-qa");
       const comandosContainer = document.getElementById("ui-comandos");
       if (data.comandos_qa && data.comandos_qa.length > 0) {
@@ -415,10 +425,14 @@
         qaSection.style.display = "none";
       }
 
+      // 5. Render Próximos Passos
       const passosContainer = document.getElementById("ui-passos");
       passosContainer.innerHTML = (data.proximos_passos || []).map(p => `<li>${p}</li>`).join("");
     });
 
+    // ==========================================================================
+    // UTILITÁRIOS DE 1 CLIQUE E NOTIFICAÇÕES TOAST
+    // ==========================================================================
     function mostrarToast(mensagem) {
       const toast = document.getElementById("toast");
       document.getElementById("toast-msg").textContent = mensagem;
@@ -436,11 +450,13 @@
     }
 
     function abrirOuCopiarExplorer(caminhoWin) {
+      // Tenta abrir via protocolo flownc-cmd:// se registrado; sempre copia comando explorer /select como garantia
       const protocoloUrl = `flownc-cmd://explorer/select?${encodeURIComponent(caminhoWin)}`;
       const cmdPrompt = `explorer /select,"${caminhoWin}"`;
       
       copiarTexto(cmdPrompt, `Comando copiado ('explorer /select,...') — Win+R para abrir!`);
       
+      // Tentativa silenciosa de disparo de protocolo
       const iframe = document.createElement("iframe");
       iframe.style.display = "none";
       iframe.src = protocoloUrl;

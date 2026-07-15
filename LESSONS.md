@@ -1,5 +1,8 @@
 # Lessons — FlowNC
 
+## 2026-07-15 (animações simuladas vs. prefers-reduced-motion em gravações automatizadas)
+- **CSS `prefers-reduced-motion` pode congelar animações simuladas de cursor ou modais durante capturas automatizadas (Playwright ou gravadores de tela).** Se o sistema operacional ou browser de teste/captura estiver configurado para redução de movimento, regras globais do Design System que zeram `transition` e `animation` (`transition: none !important; animation: none !important;`) impedirão que cursores simulados (`#sim-cursor`), barras de progresso e halos funcionem na gravação do vídeo. **Regra:** ao construir demonstrações animadas via DOM/JS, isentar explicitamente os elementos de simulação na regra `@media (prefers-reduced-motion: reduce)` do script de gravação, garantindo que a captura de vídeo aconteça perfeitamente em qualquer máquina.
+
 ## 2026-07-15 (fila de planos — índice permanente, não repriorizar toda sessão)
 - **Planos de execução acumulados (~20 espalhados) pedem um organizador físico com prioridade persistente.** Solução aprovada: pasta `docs/planos/` com `FILA.md` (índice numerado = ordem = fonte da verdade), `fila/` e `executados/`. A melhoria sobre "perguntar a ordem" é **gravar a prioridade** e só reperguntar quando entra plano novo ou o Mestre pede reordenar — no dia a dia o agente lê o item 1 🟢 e segue. Cada item carrega status (🟢/⏸️+motivo/▶️) pra fila não "mentir" que dá pra começar algo bloqueado.
 - **Evitar duas filas concorrentes:** ao criar o `FILA.md`, apontar o `PLAN.md` pra ele e rebaixar a antiga "Fila de frentes" a histórico — senão as duas divergem.

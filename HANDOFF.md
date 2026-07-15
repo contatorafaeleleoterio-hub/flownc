@@ -1,3 +1,22 @@
+# Handoff — FlowNC — 2026-07-15 (15 Ajustes na Simulação Animada concluídos e validados)
+
+Status: concluído (15/15 itens do plano implementados no arquivo da demo animada). Branch `preview-melhorias`.
+Feito nesta sessão:
+- Implementados os 15 pontos de ajuste em `demo-anim-improved.html` seguindo estritamente o espelho do contrato visual (nenhuma linha acima da ~4700 tocada, exceto os 3 `src` da logo).
+- **Logo e Ritmo:** Logo convertida em base64 e embutida; criada constante global `SPEED` para controle de ritmo de animação/digitação.
+- **Fechamento de Loop e Introdução:** Overlay `#demo-intro-overlay` disparado no reset e ao final do passo 7 com fade suave, eliminando cortes bruscos.
+- **Copy e Estilo:** 7 legendas reescritas com acentuação, tom editorial/vendas, fonte 17px/600 no rodapé (`bottom: 24px`) com contador "Passo X de 7".
+- **Progresso e Destaque:** Abertura do `#modal-progress` real na importação (0→4→8 arquivos analisados) e pulsar de anel laranja por 6s nos avisos M9 (Passo 5).
+- **UX e Acessibilidade:** Halo (.target-halo) 300ms antes do clique; cursor nascendo no centro; `typeInto` com caret fake piscando (`#sim-fake-caret`); regras de `prefers-reduced-motion` isentadas para os elementos simulados; tratamento de erro com `console.warn` e pulo gracioso se seletor não existir.
+- **Selo e Controles:** Selo "Simulação de uso · FlowNC" (inferior direito) e botões flutuantes Pausar/Continuar/Recomeçar (inferior esquerdo).
+- **Arquivamento e Promoção:** `demo-anim-improved.html` promovido para `site/v3/demo-anim.html` e `site/v3/demo-anim-improved.html`; entrega interativa salva em `docs/entregas_realizadas/2026-07-15-implementacao-15-ajustes-demo-flownc.html`.
+Onde parou: 100% dos ajustes e QA de sintaxe JS concluídos com sucesso.
+Próximo passo: Mestre validar visualmente/gravar os vídeos ou seguir para o item 2 da fila de planos (`Página de vendas`).
+Arquivos tocados: `site/v3/{demo-anim.html, demo-anim-improved.html}` · `docs/entregas_realizadas/2026-07-15-implementacao-15-ajustes-demo-flownc.html` · `_sessao/entrega.html` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (Organizador de fila de planos criado)
 
 Status: doc-only (organização), não mexe no app. Branch `preview-melhorias`.
