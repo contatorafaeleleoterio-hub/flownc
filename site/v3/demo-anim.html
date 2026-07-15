@@ -450,7 +450,7 @@ button{font-family:inherit;}
 .exprow .nm-line .mono{font:600 13px/1.2 var(--mono);white-space:nowrap;color:var(--tx-1);flex:none;min-width:120px;}
 .exprow .dt{font:600 12px/1 var(--sans);color:var(--tx-2);white-space:nowrap;}
 .exprow .sz{font:600 12px/1 var(--mono);color:var(--tx-2);text-align:right;white-space:nowrap;}
-.chips-cell{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;min-width:0;overflow:hidden;}
+.chips-cell{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;overflow:visible;}
 .exprow .act{display:flex;justify-content:flex-end;align-items:center;gap:6px;}
 
 /* Gaveta de detalhe da edição — nitidamente aninhada na linha (não é outra linha) */
@@ -2858,6 +2858,11 @@ function updateSelectionUI(){
 
 // ===== ITEM-02: Overflow e Popover dos chips ocultados =====
 function ajustaOverflow() {
+  // Demo: mostrar todas as edições lado a lado, sem colapsar em "+N".
+  // (o contador "+N" foi descartado do contrato)
+  document.querySelectorAll('.chips-cell .chip-more').forEach(m => { m.style.display = 'none'; });
+  document.querySelectorAll('.chips-cell .chip, .chips-cell .aviso').forEach(c => { c.style.display = ''; });
+  return;
   // Em 3 fases para evitar reflow por célula: primeiro todos os resets
   // (escritas), depois todas as medições (leituras), depois os ocultamentos.
   const cells = Array.from(document.querySelectorAll('.chips-cell'));
@@ -4995,8 +5000,8 @@ const logoEl = document.querySelector('.topbar__logo');
 const introLogoSrc = (logoEl && logoEl.getAttribute('src')) || '../logo/logo_flownc.png';
 introDiv.innerHTML = `
   <img class="intro-logo" src="${introLogoSrc}" alt="FlowNC" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'FlowNC',style:'font:800 48px/1 var(--sans);font-style:italic;color:var(--brand-blue)'}))">
-  <div class="intro-title">FlowNC v4.0</div>
-  <div class="intro-sub">Simulação de Uso &middot; Edição de G-code em Lote</div>
+  <div class="intro-title">FlowNC</div>
+  <div class="intro-sub">Simulação de uso — edição de programas CNC em lote</div>
 `;
 document.body.appendChild(introDiv);
 
@@ -5104,9 +5109,18 @@ const easing = {
 
 async function smoothMoveCursorTo(selector, offsetX = 10, offsetY = 10, duration = 800) {
   const el = typeof selector === 'string' ? document.querySelector(selector) : selector;
-  if (!el) return;
-  
+  if (!el) {
+    console.warn(`[AutoPlayer] Alvo do cursor não encontrado: "${selector}". Cursor não se move.`);
+    return;
+  }
+
   const rect = el.getBoundingClientRect();
+  // Elemento oculto (rect zerado) → não mandar o cursor para o canto (0,0)
+  if (rect.width === 0 && rect.height === 0 && rect.left === 0 && rect.top === 0) {
+    console.warn(`[AutoPlayer] Alvo oculto (rect zerado): "${selector}". Cursor não se move.`);
+    return;
+  }
+
   const targetX = rect.left + offsetX;
   const targetY = rect.top + offsetY;
   
@@ -5242,12 +5256,23 @@ async function typeInto(selector, text, baseDelay = 80) {
 async function runAutoPlayer() {
   while (true) {
     if (isRestarting) isRestarting = false;
-    
+
+    // Zerar o estado de execução a cada volta: sem isso, da 2ª volta em diante
+    // a global `executed` continua true e os chips/badges nascem "aplicados"
+    // (✓ verde) antes de executar.
+    executed = false;
+    executedAt = '';
+
     // Item 2: Tela de abertura disparada no início
     introEl.classList.add('show');
     await wait(600);
     
-    // 1. Reset para o estado inicial vazio underneath o overlay
+    // 1. Reset para o estado inicial vazio underneath o overlay.
+    // Zerar _progJson força o render a reconstruir a lista (senão o caminho
+    // rápido _selOnly enxerga "programs:[]" == "programs:[]" e NÃO limpa as
+    // linhas montadas direto no array global `files` na volta anterior).
+    window.FlowNC._progJson = null;
+    files = [];
     window.FlowNC.render({
       version: 1,
       screen: 'lote',
@@ -5272,76 +5297,25 @@ async function runAutoPlayer() {
     if (isRestarting) continue;
 
     // Passo 1: Apresentação (Edições em Lote)
-    showSubtitle("FlowNC: O editor CNC em lote com gravação atômica ultrasegura.", 1);
+    showSubtitle("Edite dezenas de programas CNC de uma vez.", 1);
     await wait(3200);
     if (isRestarting) continue;
 
     // Passo 2: Importar pasta
     hideSubtitle();
     await wait(600);
-    showSubtitle("Importe dezenas de programas CNC de qualquer pasta em menos de 1 segundo.", 2);
+    showSubtitle("Abra a pasta da máquina. Os programas entram juntos.", 2);
     await wait(1200);
     
-    if (!(await clickSel('#btn-empty-add', 40, 15, 400))) { if (isRestarting) continue; }
+    // Estado inicial VAZIO: clicar em "Adicionar Programas" (empty-state) abre a
+    // gaveta lateral direita de importação — é aí que o usuário escolhe os programas.
+    if (!(await clickSel('#empty-state button', 40, 15, 500))) { if (isRestarting) continue; }
     if (isRestarting) continue;
-    
-    // Item 5: Pop-up de processamento na importação (abrindo modal-progress real do app)
-    const progModal = document.getElementById('modal-progress');
-    if (progModal) {
-      const progTitle = progModal.querySelector('.modal-title');
-      const progSub = progModal.querySelector('.modal-sub');
-      const progBar = document.getElementById('prog-bar');
-      const progCount = document.getElementById('prog-count');
-      
-      const oldTitle = progTitle ? progTitle.textContent : '';
-      const oldSub = progSub ? progSub.textContent : '';
-      if (progTitle) progTitle.textContent = "Importando programas";
-      if (progSub) progSub.textContent = "Lendo e indexando blocos G-code da pasta selecionada...";
-      if (progBar) progBar.style.width = "0%";
-      if (progCount) progCount.innerHTML = '<span class="mono">0</span> de <span class="mono">8</span> arquivos analisados';
-      
-      progModal.classList.add('on');
-      await wait(300);
-      if (progBar) progBar.style.width = "45%";
-      if (progCount) progCount.innerHTML = '<span class="mono">4</span> de <span class="mono">8</span> arquivos analisados';
-      await wait(350);
-      if (progBar) progBar.style.width = "100%";
-      if (progCount) progCount.innerHTML = '<span class="mono">8</span> de <span class="mono">8</span> arquivos analisados';
-      await wait(250);
-      progModal.classList.remove('on');
-      
-      if (progTitle) progTitle.textContent = oldTitle;
-      if (progSub) progSub.textContent = oldSub;
-    } else {
-      window.FlowNC.render({ ...window.FlowNC.lastState, loadingFolder: true });
-      await wait(800);
-    }
-    if (isRestarting) continue;
-    
-    const programsFixture = [
-      {id:'O2500', name:'O2500.cnc', mod:'20/06 14:32', size:'2,1 KB'},
-      {id:'O2501', name:'O2501.cnc', mod:'20/06 11:15', size:'1,8 KB'},
-      {id:'O2502', name:'O2502.cnc', mod:'19/06 09:00', size:'2,4 KB'},
-      {id:'O2503', name:'O2503.cnc', mod:'18/06 16:45', size:'1,6 KB'},
-      {id:'O2504', name:'O2504.cnc', mod:'17/06 08:20', size:'1,2 KB'},
-      {id:'O2505', name:'O2505.cnc', mod:'16/06 13:05', size:'1,9 KB'},
-      {id:'O2506', name:'O2506.cnc', mod:'16/06 11:00', size:'1,7 KB'},
-      {id:'O2507', name:'O2507.cnc', mod:'15/06 10:15', size:'2,0 KB'}
-    ];
-
-    window.FlowNC.render({
-      ...window.FlowNC.lastState,
-      loadingFolder: false,
-      importFolder: {
-        path: 'C:\\CNC\\FUROS\\',
-        programs: programsFixture
-      }
-    });
-    await wait(700);
+    await wait(900); // gaveta lateral desliza e mostra os programas da pasta
     if (isRestarting) continue;
 
-    await clickSel('#imp-selvis', 40, 10, 300);
-    await wait(200);
+    await clickSel('#imp-selvis', 40, 10, 400);
+    await wait(400);
     await clickSel('#imp-add', 80, 15, 600);
     await wait(1400);
     if (isRestarting) continue;
@@ -5349,7 +5323,7 @@ async function runAutoPlayer() {
     // Passo 3: Substituir T1 -> T2
     hideSubtitle();
     await wait(500);
-    showSubtitle("A mesma troca em 8 programas. De uma vez. Sem abrir arquivo por arquivo.", 3);
+    showSubtitle("Troque T1 por T2 em todos os programas. Um clique.", 3);
     await wait(1000);
     
     await clickSel('#chk-all', 8, 8, 300);
@@ -5367,7 +5341,7 @@ async function runAutoPlayer() {
     // Passo 4: Substituir G54 -> G55
     hideSubtitle();
     await wait(400);
-    showSubtitle("Empilhe múltiplas regras de substituição na fila antes de aplicar as mudanças.", 4);
+    showSubtitle("Monte várias trocas antes de aplicar.", 4);
     await wait(1000);
     
     await clickSel('#chk-all', 8, 8, 300);
@@ -5383,7 +5357,7 @@ async function runAutoPlayer() {
     // Passo 5: Remover M9 (só em 3 programas para gerar avisos)
     hideSubtitle();
     await wait(400);
-    showSubtitle("O FlowNC analisa cada código: onde o M9 não existe, ele avisa com precisão em vez de travar.", 5);
+    showSubtitle("Onde o código não existe, o FlowNC avisa antes. Nada falha em silêncio.", 5);
     await wait(1200);
     
     await clickSel('.file-entry:nth-child(1) .chk', 8, 8, 250);
@@ -5410,21 +5384,19 @@ async function runAutoPlayer() {
     // Passo 6: Conferir programa (gaveta)
     hideSubtitle();
     await wait(500);
-    showSubtitle("Abra a gaveta e confira o antes e depois exato de cada programa antes de tocar no disco.", 6);
+    showSubtitle("Confira cada alteração, linha por linha, antes de gravar.", 6);
     await wait(1200);
     
     await clickSel('.file-entry:nth-child(1) .edited-mark.planned', 10, 10, 400);
-    await wait(2800);
-    if (isRestarting) continue;
-    
-    await clickSel('.exprow-expand button', 30, 10, 400);
-    await wait(1200);
+    // Deixa a gaveta aberta para o espectador ler o antes/depois
+    // (não clicar em botão da gaveta: o 1º é "Fechar" e recolheria o que acabou de abrir)
+    await wait(4000);
     if (isRestarting) continue;
 
     // Passo 7: Executar
     hideSubtitle();
     await wait(400);
-    showSubtitle("Gravação atômica com verificação SHA-256: segurança máxima na alteração dos seus arquivos no disco.", 7);
+    showSubtitle("Aplicou. Todos os programas atualizados de uma vez.", 7);
     await wait(1400);
     
     await clickSel('#chk-all', 8, 8, 300);
@@ -5441,9 +5413,14 @@ async function runAutoPlayer() {
     
     await clickSel('#modal-report button[onclick="closeReport()"]', 40, 15, 500);
     if (isRestarting) continue;
-    
+
+    // Fechamento
     hideSubtitle();
-    await wait(4000); // Tempo para admirar o resultado
+    await wait(500);
+    showSubtitle("FlowNC — sua máquina não espera.");
+    await wait(3500); // Tempo para admirar o resultado
+    hideSubtitle();
+    await wait(400);
     if (isRestarting) continue;
 
     introEl.classList.add('show');

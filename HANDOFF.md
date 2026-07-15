@@ -1,3 +1,22 @@
+# Handoff — FlowNC — 2026-07-15 (Correções da simulação animada: indicadores + reset + aba lateral)
+
+Status: correções aplicadas e sincronizadas na pasta de produção. Branch `preview-melhorias`.
+Feito nesta sessão (mexe só na demo animada, não no app):
+- **Bug do cursor perdido:** `smoothMoveCursorTo` agora não move o cursor se o seletor não existe ou o elemento está oculto (rect zerado) — antes viajava pro canto (0,0); solta `console.warn`.
+- **Textos:** abertura, 7 passos e fechamento reescritos exatamente como o Mestre pediu (sem jargão "gravação atômica"/"SHA-256"); frases curtas.
+- **Passo 6:** removido o clique em `.exprow-expand button` (pegava o "Fechar" e recolhia a gaveta recém-aberta); gaveta fica aberta pro espectador ler.
+- **✓ verde antes de executar:** causa = global `executed` nunca voltava a `false` entre voltas do loop; agora zerado no início. ✓ verde só aparece após Executar.
+- **"+1" (chip-more):** desligado — as edições aparecem lado a lado (contador descartado do contrato); célula não corta mais o 2º chip.
+- **Painel começava cheio:** reset caía no caminho rápido `_selOnly` que não limpava a lista (programas vivem no array global `files`, não no estado); agora força reconstrução → Passo 1 mostra área vazia.
+- **Aba lateral não abria:** Passo 2 apontava pra `#btn-empty-add` (inexistente) e a gaveta nunca abria de fato; reescrito pro fluxo real: clicar "Adicionar Programas" → gaveta `#side-panel` abre → "Selecionar visíveis" → "Adicionar à área de trabalho".
+- **Sincronizado:** versão corrigida copiada de `_sessao/demo-anim.html` para `site/v3/demo-anim.html` (produção, iframe do `d.html`) e `site/v3/demo-anim-improved.html` — os 3 idênticos.
+Onde parou: correções aplicadas; sintaxe JS conferida (node --check OK). Falta o Mestre validar 1 loop completo visual (Ctrl+F5).
+Próximo passo: Mestre confirmar visualmente; se ok, seguir item 2 da fila (Página de vendas) ou plugar/publicar `d.html`.
+Arquivos tocados: `_sessao/demo-anim.html` · `site/v3/demo-anim.html` · `site/v3/demo-anim-improved.html` · `HANDOFF.md` · `LESSONS.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (15 Ajustes na Simulação Animada concluídos e validados)
 
 Status: concluído (15/15 itens do plano implementados no arquivo da demo animada). Branch `preview-melhorias`.
