@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>FlowNC</title>
+  <!-- A página principal (index.html) é responsiva e atende celular sozinha.
+       Este arquivo existe só para não quebrar links antigos que apontam para /mobile.html
+       (ex.: anúncios). Redireciona para a raiz preservando os parâmetros de campanha. -->
+  <link rel="canonical" href="/">
+  <script>
+    (function () {
+      try { location.replace('/' + (location.search || '') + (location.hash || '')); }
+      catch (e) { location.href = '/'; }
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=/">
+</head>
+<body>
+  <p>Redirecionando… Se não abrir automaticamente, <a href="/">clique aqui</a>.</p>
+</body>
+</html>
