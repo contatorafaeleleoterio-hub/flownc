@@ -14,7 +14,7 @@
 
 ## 1. O que é o FlowNC
 
-O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verificação, estabilização e edição em lote de programas**. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Substitui o processo manual de abrir arquivo por arquivo no Bloco de Notas.
+O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verificação, estabilização e edição em lote de programas** _(categoria = "Editor CNC"; "edição em lote" é o **diferencial**, nunca a categoria — nunca chamar de "editor em lote". Ver § Posicionamento Oficial de Mercado e `08-DECISOES.md` `#16`)_. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Substitui o processo manual de abrir arquivo por arquivo no Bloco de Notas.
 
 **Essa é a primeira solução a ser entregue e o foco atual do desenvolvimento** — a base do sistema e o ponto de partida para validar o produto.
 

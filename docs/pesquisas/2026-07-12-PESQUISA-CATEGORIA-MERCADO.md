@@ -1,8 +1,8 @@
 # Pesquisa Estratégica — Definição Oficial de Mercado do FlowNC
 
 > **Data:** 12/07/2026  
-> **Status:** ✅ Concluída  
-> **Resultado:** Categoria recomendada = **Editor CNC** (diferencial: edição em lote)  
+> **Status:** ✅ Concluída · **RATIFICADA como decisão oficial** em `docs/_canonico/08-DECISOES.md` `#16` (15/07/2026)  
+> **Resultado:** Categoria oficial = **Editor CNC** (diferencial: edição em lote) — vinculante; "editor em lote" descontinuado como categoria  
 > **Metodologia:** 4 agentes de pesquisa paralelos investigando: (1) autodefinição dos líderes de mercado, (2) comportamento real de busca dos usuários, (3) paisagem SEO e viabilidade comercial, (4) terminologia oficial da indústria.
 
 ---

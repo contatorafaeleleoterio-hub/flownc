@@ -48,4 +48,5 @@
 | ID | Decisão |
 | --- | --- |
 | `#15` | A landing page do FlowNC vive dentro do próprio repositório na pasta `site/` por simplicidade (deploy futuro independente é possível sem refatorar). |
+| `#16` | **★ Posicionamento de mercado (12/07/2026 — vinculante):** a categoria comercial oficial do FlowNC é **"Editor CNC"**. A **edição em lote** é o **diferencial competitivo**, **não** a categoria. O termo **"Editor CNC em lote"** (e variantes "editor em lote" / "editor de G-code em lote" como rótulo de categoria) está **descontinuado** — a pesquisa provou que essa categoria não existe no mercado (volume de busca zero). Todo texto voltado ao cliente (copy, meta, tagline, pitch) deve nomear a categoria como "Editor CNC" e tratar "edição em lote" como feature/diferencial. Fonte: `docs/pesquisas/2026-07-12-PESQUISA-CATEGORIA-MERCADO.md`; âncora canônica em `02-CONTEXTO-FLOWNC.md` (§ Posicionamento Oficial de Mercado). |
 

@@ -23,6 +23,7 @@
 - **Escassez:** implícita via "beta" (não dura pra sempre) + fine-print discreto ("Teste gratuito durante o beta · Sem cartão · Sem compromisso"). **Proibido:** data explícita ("grátis até 01/09/2026") em títulos, botões ou texto de destaque — data de expiração pertence aos Termos de Uso, FAQ (resposta) e rodapé em letra mínima. Countdown falso/escassez artificial = proibido.
 - **Microcopy sob CTA (v3):** "Teste gratuito durante o beta · Sem cartão · Sem compromisso" (substitui a microcopy v2 "Grátis até 01/09/2026 · Windows · Offline · Sem cartão").
 - **Vocabulário padronizado (2026-07-04):** usar **"fábrica"** no lugar de "oficina" em copy nova (padrão definido pelo Mestre).
+- **Categoria = "Editor CNC" (fixo — decisão vinculante 12/07/2026, `08-DECISOES.md` `#16`):** a categoria do produto é sempre **"Editor CNC"**; **"edição em lote"** entra como **diferencial**, nunca como categoria. **Proibido** usar "editor em lote" / "editor de G-code em lote" / "Editor CNC em lote" como rótulo de categoria em headline, tagline, meta, pitch ou qualquer copy. Fonte: `docs/pesquisas/2026-07-12-PESQUISA-CATEGORIA-MERCADO.md`.
 
 ---
 
@@ -39,6 +40,7 @@
 | Badge da marca (navbar) | Beta v4.0 |
 | Links do menu | O Problema · Solução · Economia · FAQ |
 | Botão do menu (sticky) | Baixar grátis |
+| Tagline da marca (uso geral: redes sociais, bio, footer) | Edite múltiplos programas em poucos cliques. | ✅ APROVADA pelo Mestre (2026-07-15) |
 
 ## §1. Hero (Bloco 1 — Atenção)
 
@@ -318,6 +320,7 @@ FlowNC — contato.flownc@gmail.com
 
 # Changelog
 
+- **2026-07-15 (categoria oficial travada):** adicionada regra inviolável "Categoria = Editor CNC (fixo)" — "edição em lote" é diferencial, nunca categoria; proibido "editor em lote"/"editor de G-code em lote" como rótulo de categoria. Ratifica a decisão `08-DECISOES.md` `#16` (fonte: pesquisa de categoria de 12/07/2026). Slogan da marca "Edite múltiplos programas em poucos cliques." aprovado pelo Mestre e registrado em §0 (tagline da marca — não altera o H1 do site).
 - **2026-07-12 (congelamento da copy D):** documento `02-CONGELAMENTO-COPY-D.md` criado; headline, sub-headline, eyebrow e blocos principais travados. Teste A/B permitido em arquivo separado. Referência adicionada ao topo da Parte D.
 - **2026-07-11 (Parte D — página Storytelling):** copy do Cenário 1 (Aquisição, variações ⭐) aprovada pelo Mestre e registrada como Parte D; construída em `site/v3/d.html` (no-index, sandbox). Menção ao fundador (D6) removida a pedido do Mestre e substituída por prova de transparência ("copie uma pasta e compare"). Cenário 2 (assinatura) congelado. Não publicada.
 - **2026-07-09 (diretriz de CTA v3):** nova política de CTA e escassez (decisão do Mestre): CTA "Experimentar grátis" (padrão SaaS B2B); "grátis até [data]" proibido em superfície visível — escassez via "beta" + fine-print "Teste gratuito durante o beta · Sem cartão · Sem compromisso"; data de expiração só em Termos/FAQ/rodapé mínimo. Linhas v3 adicionadas ao lado das linhas NO AR em cada seção; e-mail transacional e FAQ atualizados.

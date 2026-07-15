@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-15 (Categoria oficial "Editor CNC" travada nos docs)
+
+Status: concluído. Branch `preview-melhorias`.
+Feito nesta sessão (só documentação — não mexe no app):
+- **Decisão de posicionamento ratificada:** a pesquisa `docs/pesquisas/2026-07-12-PESQUISA-CATEGORIA-MERCADO.md` provou que "Editor CNC em lote" não existe como categoria. Categoria oficial = **"Editor CNC"**; edição em lote = **diferencial**, nunca categoria.
+- **Regra gravada em todos os docs que agentes leem:** `08-DECISOES.md` `#16` (vinculante), raiz `CLAUDE.md` (top-line + Conventions), `AGENTS.md`, `01-COPY-PAGINA.md` (Regras de copy + changelog).
+- **Correções de mislabel:** `02-DS-PAGINA.html` ("Editor de G-code em lote" → "Editor CNC com edição em lote"); `REFINAMENTO-COPY-PAGINA-D.md` (2 sugestões antigas marcadas superadas e corrigidas); reforço inline em `02-CONTEXTO-FLOWNC.md:17`; pesquisa marcada como ratificada.
+- **Slogan da marca** aprovado pelo Mestre e registrado em §0 do `01-COPY` ("Edite múltiplos programas em poucos cliques.") — tagline da marca, NÃO altera o H1 do site.
+- Memória `flownc-categoria-oficial.md` criada + pointer no MEMORY.md.
+Onde parou: tudo aplicado; grep de verificação confirma que o termo só sobra como "proibido"/"descontinuado"/riscado.
+Próximo passo: retomar item 1 da fila (`docs/planos/FILA.md`) — Animação-demo/validação visual do Mestre — ou aplicar o slogan no rodapé do site se o Mestre pedir.
+Arquivos tocados: `08-DECISOES.md` · `CLAUDE.md` · `AGENTS.md` · `01-COPY-PAGINA.md` · `02-DS-PAGINA.html` · `02-CONTEXTO-FLOWNC.md` · `REFINAMENTO-COPY-PAGINA-D.md` · pesquisa · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (Correções da simulação animada: indicadores + reset + aba lateral)
 
 Status: correções aplicadas e sincronizadas na pasta de produção. Branch `preview-melhorias`.

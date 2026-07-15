@@ -10,6 +10,8 @@
 
 > **Regra de versão:** o v4 é o único alvo. Material antigo está em `_descarte/` e não se menciona mais (ver memória `arquivar-obsoleto-versao-antiga`).
 
+> **Regra de posicionamento (vinculante, 12/07/2026 — `08-DECISOES.md` `#16`):** a categoria oficial do produto é **"Editor CNC"**. "Edição em lote" é **diferencial/feature, nunca a categoria**. Proibido chamar o produto de "editor em lote" / "editor de G-code em lote" / "Editor CNC em lote" em texto voltado ao cliente. Fonte: `docs/pesquisas/2026-07-12-PESQUISA-CATEGORIA-MERCADO.md`.
+
 > **Regra de processo — MOCKUP PRIMEIRO:** o mockup `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` é o **contrato** de design. Toda alteração de interface nasce **primeiro no mockup**; só depois vai ao app (`flownc/`). Divergência = dívida de sincronia a quitar.
 
 ## Estrutura
@@ -22,18 +24,29 @@
 
 ## Continuidade — protocolos de sessão
 
-### Início de sessão (gatilho: "continuar")
-Ler **apenas** este `AGENTS.md` (automático) + **`docs/_canonico/02-CONTEXTO-FLOWNC.md`** + `HANDOFF.md`. Resumir em ≤3 linhas (onde parou + próximo passo) e executar. **Não varrer o projeto**; só abrir outros arquivos se a tarefa exigir. (Objetivo: economizar tokens — todo o contexto está no doc consolidado.)
+### Início de sessão (gatilho: "continuar" ou nova tarefa)
+1. Ler **apenas** este `AGENTS.md` (automático) + **`docs/_canonico/02-CONTEXTO-FLOWNC.md`** + `HANDOFF.md`. Resumir em ≤3 linhas (onde parou + próximo passo) e executar. **Não varrer o projeto**; só abrir outros arquivos se a tarefa exigir.
+2. **Mesa de Trabalho (`_sessao/`):** Toda nova mudança, refatoração, planejamento ou rascunho de arquivo canônico deve nascer isolado dentro da pasta `_sessao/`. Nunca crie arquivos soltos ou temporários na raiz do projeto.
 
 ### Fim de sessão (gatilho: "fim de sessão" ou "encerrar sessão")
-1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo passo).
-2. **Consolidar** em `docs/_canonico/02-CONTEXTO-FLOWNC.md` o que mudou de duradouro (decisões, padrões, aprendizados, o-que-não-fazer) — enxuto, sem duplicar.
-3. Registrar lição em `LESSONS.md` se houver erro/correção relevante.
-4. Atualizar `MEMORY.md` se mudou o estado macro.
-5. `git add` + `commit` (sem push, salvo pedido).
-6. Confirmar em 2–3 linhas o que foi salvo.
+1. **Limpeza da Mesa e Arquivamento da Entrega:**
+   - Mova/promova os arquivos aprovados de `_sessao/` para os destinos definitivos (`flownc/`, `site/`, `docs/`).
+   - Mova o arquivo interativo `_sessao/entrega.html` para `docs/entregas_realizadas/YYYY-MM-DD-nome-da-tarefa.html` (histórico permanente).
+   - Resete a pasta `_sessao/` para o estado limpo (`LEIA-ME-SESSAO.md` + `entrega.html` modelo zerado).
+2. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo passo).
+3. **Consolidar** em `docs/_canonico/02-CONTEXTO-FLOWNC.md` o que mudou de duradouro (decisões, padrões, aprendizados, o-que-não-fazer) — enxuto, sem duplicar.
+4. Registrar lição em `LESSONS.md` se houver erro/correção relevante.
+5. Atualizar `MEMORY.md` se mudou o estado macro.
+6. `git add` + `commit` (sem push, salvo pedido).
+7. Confirmar em 2–3 linhas o que foi salvo.
 
-## Regras de Entrega de Arquivos / Interação
-- **Localização de Arquivos:** Sempre que o usuário pedir um documento, imagem ou qualquer arquivo, forneça o **caminho absoluto e local exato** formatado obrigatoriamente dentro de um bloco de código (code block: ```). Isso garante que a interface exiba o botão de "Copiar" automático ao lado do texto. Explique que os links `file://` abrem apenas abas internas no chat e não o Windows Explorer diretamente, sendo o caminho no bloco de código a forma ideal para copiar e colar no Explorer do Windows.
+## Regras de Entrega de Arquivos / Interação Canônica (`entrega.html`)
+- **Entrega Interativa Obrigatória:** Todas as vezes que qualquer agente (Gemini, Claude, Codex) concluir uma atividade, etapa ou objetivo, ele DEVE atualizar o arquivo **`_sessao/entrega.html`** (com base no modelo canônico `docs/_canonico/11-ENTREGA-INTERATIVA.html`).
+- **Economia Máxima de Tokens (Injeção via JSON):** O agente NUNCA deve recriar o HTML/CSS da página de entrega. Deve editar EXCLUSIVAMENTE o bloco `<script id="entrega-data" type="application/json">` no topo de `_sessao/entrega.html`, trocando apenas as ~20 linhas do JSON (`meta`, `resumo_execucao`, `arquivos`, `comandos_qa`, `proximos_passos`). O JavaScript da página renderiza a interface automaticamente.
+- **Formato de Envio no Chat:** Sempre termine a resposta do chat avisando o Mestre para atualizar (F5) a aba de entrega e forneça o link no formato de bloco de código para cópia/clique imediato:
+  ```text
+  file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/_sessao/entrega.html
+  ```
+- **Localização de Arquivos Avulsos:** Se o usuário pedir um arquivo específico ou comando, forneça sempre o caminho Windows absoluto exato (`c:\Users\USUARIO\...`) dentro de um bloco de código (```) com botão de copiar. Explique que o protocolo `flownc-cmd://` (instalável via `scripts/instalar_protocolo_entrega.ps1`) permite abrir pastas e o Bloco de Notas com 1 clique direto no navegador.
 
 

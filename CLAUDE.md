@@ -1,6 +1,6 @@
 # CLAUDE.md — FlowNC
 
-App desktop Windows para substituição em lote de G-code CNC. Objetivo atual: **finalizar o FlowNC para lançamento** (app já funcional — 4 telas, Conferir→Publicar real). Falta padronizar cartões/ações, logo no rail, sincronizar mockup↔app e atualizar docs.
+**Editor CNC** desktop Windows (categoria oficial de mercado), especializado em **edição em lote** de G-code (diferencial competitivo — nunca a categoria; ver `docs/_canonico/08-DECISOES.md` `#16`). Objetivo atual: **finalizar o FlowNC para lançamento** (app já funcional — 4 telas, Conferir→Publicar real). Falta padronizar cartões/ações, logo no rail, sincronizar mockup↔app e atualizar docs.
 
 **LER PRIMEIRO:** `docs/_canonico/02-CONTEXTO-FLOWNC.md` (fonte de verdade única) + `HANDOFF.md` (estado atual) + `PLAN.md` (plano vivo, raiz).
 
@@ -22,6 +22,7 @@ App desktop Windows para substituição em lote de G-code CNC. Objetivo atual: *
 - **Mockup primeiro:** toda mudança de UI nasce no mockup `01`; só depois vai ao app. Divergência = dívida de sincronia.
 - **Anti-histórico:** o que fazer está SOMENTE em `HANDOFF.md` + `PLAN.md` + `docs/PLANEJAMENTO/`. Proibido reconstruir tarefas do histórico do git ou de mockups/planos fora de `docs/_canonico/`. Em dúvida, perguntar ao Mestre — nunca inventar item de commit antigo.
 - v4 é o único alvo; material anterior está superado.
+- **Categoria oficial = "Editor CNC" (decisão vinculante 12/07/2026, `08-DECISOES.md` `#16`).** "Edição em lote" é diferencial/feature, **nunca** a categoria. Proibido descrever o produto como "editor em lote" / "editor de G-code em lote" / "Editor CNC em lote" em qualquer texto voltado ao cliente (copy, meta, tagline, pitch). Menção a "edição em lote" como feature/benefício é permitida.
 
 ## Workflow — protocolos de sessão
 Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de contexto). Fluxo padrão: propor → Mestre aprova → aplicar → registrar.
