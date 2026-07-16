@@ -246,7 +246,7 @@ Os **tokens e componentes** (cor, tipografia, estados, peças de UI) vêm do des
   - **Exceção aprovada (bloco I do plano UX/Explorer — Fase 13, contrato fechado 06/07/2026):** o **Report de bugs** também sai do "em breve" e entra no v4, no padrão **offline-first store-and-forward**:
     - **Fila local:** JSON em `base_dir()/data/bug_reports_queue.json` (mesma raiz de dados do `beta_guard`). Lista de itens `{id (uuid4), criado_em (ISO), descricao, contexto: {versao, maquina_ativa, tela}, tentativas (int), status ("pending"|"sent")}`. Escrita atômica (`tmp` + `os.replace`, mesmo padrão de `_write_meta`). O modal grava o item como `pending` e fecha imediatamente — nunca espera a rede.
     - **Gatilhos de retry (silenciosos, nunca bloqueiam o app):** (1) no boot, logo após `beta_guard.check()`; (2) quando o JS detectar `window.ononline` (volta de conectividade) e chamar a bridge; (3) tentativa periódica em background a cada 10 minutos enquanto houver item `pending` na fila. Cada tentativa incrementa `tentativas`; sem limite de tentativas (o item só sai da fila quando enviado com sucesso).
-    - **Payload enviado:** POST JSON para `https://flownc-site.pages.dev/api/bug-report` (nova Pages Function, mesmo pipeline Cloudflare Worker/D1 dos leads — ver `site/functions/api/lead.js` como referência de padrão) com `{descricao, versao, maquina_ativa, tela, criado_em, origem: "desktop"}`. Resposta 200 remove o item da fila; qualquer falha (rede/erro 5xx) mantém `pending` e tenta de novo no próximo gatilho — nunca perde o reporte aceito pelo modal.
+    - **Payload enviado:** POST JSON para `https://flownc-site.pages.dev/api/bug-report` (nova Pages Function, mesmo pipeline Cloudflare Worker/D1 dos leads — ver `docs/site/functions/api/lead.js` como referência de padrão) com `{descricao, versao, maquina_ativa, tela, criado_em, origem: "desktop"}`. Resposta 200 remove o item da fila; qualquer falha (rede/erro 5xx) mantém `pending` e tenta de novo no próximo gatilho — nunca perde o reporte aceito pelo modal.
     - **Modal:** reaproveita a moldura de modal existente do DS; campos = descrição (obrigatória) + contexto automático (versão/máquina ativa/tela, somente leitura, sem input do usuário).
 
 ---
@@ -362,7 +362,8 @@ Abra **só** o que a tarefa exigir:
 - **Testes práticos / QA (só abrir quando o Mestre pedir para testar):** `docs/operacional/PROTOCOLO-DE-TESTES.md` — protocolo executável (`flownc/tests/qa_agent_test.py`), o que já foi testado, armadilhas e histórico.
 - **Limpeza / arquivamento de docs (só abrir quando o Mestre pedir limpeza):** `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` — como arquivar (não apagar) documentos obsoletos em `_arquivo/`, com proposta+aprovação e manifesto.
 - **Build/atualização do `.exe` (só quando pedir buildar/empacotar):** `docs/operacional/PROTOCOLO-DE-BUILD-EXE.md` — porteiro → build → conferência do HTML embutido → publicar no GitHub Releases.
-- **Publicar o site / ver leads (quando pedir subir a página, deploy do site ou ver os cadastros):** `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md` — deploy Cloudflare Pages (branch `master`, de dentro de `site/`), armadilhas das Functions/D1 e como consultar os leads.
+- **Publicar o site / ver leads (quando pedir subir a página, deploy do site ou ver os cadastros):** `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md` — deploy Cloudflare Pages (branch `master`, de dentro de `docs/site/`), armadilhas das Functions/D1 e como consultar os leads.
+- **Criar página de vendas nova / reformar estruturalmente (blueprint seção a seção):** `docs/operacional/protocolo_pagina_vendas_flownc/PROTOCOLO.md` — protocolo próprio do FlowNC (não o genérico SaaS/B2B), ficha do produto pré-preenchida, branches fixos, 2 gates do Mestre (blueprint → contratos 🔶 → HTML).
 - **Plano de execução vivo:** `PLAN.md` (raiz).
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.
@@ -373,6 +374,6 @@ Abra **só** o que a tarefa exigir:
 
 > **Regra:** este `CONTEXTO-FLOWNC.md` é o **único documento de contexto / fonte da verdade**; o **mockup `01-PAINEL-CONTRATO-VISUAL.html` + design system** são o **contrato visual**. Os demais são apoio (detalhe sob demanda). Se algum conflitar com este, **este prevalece** — e a divergência deve ser corrigida.
 
-> **Regra de Build da Animação-Demo (14/07/2026):** O arquivo de animação-demo da página de vendas (`site/v3/demo-anim.html`) é gerado automaticamente pelo script `tools/build_demo_anim.py` a partir do contrato visual `01-PAINEL-CONTRATO-VISUAL.html` injetando o auto-player JS. **Nunca edite `demo-anim.html` manualmente.** Toda alteração visual deve nascer no contrato e ser compilada para a demo rodando o script de build.
+> **Regra de Build da Animação-Demo (14/07/2026):** O arquivo de animação-demo da página de vendas (`docs/site/v3/demo-anim.html`) é gerado automaticamente pelo script `tools/build_demo_anim.py` a partir do contrato visual `01-PAINEL-CONTRATO-VISUAL.html` injetando o auto-player JS. **Nunca edite `demo-anim.html` manualmente.** Toda alteração visual deve nascer no contrato e ser compilada para a demo rodando o script de build.
 
 

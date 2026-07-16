@@ -1,3 +1,20 @@
+# Handoff — FlowNC — 2026-07-16 (Revisão do protocolo de vendas + 5 pendências institucionais resolvidas + refino copy D6 + deploy)
+
+Status: CONCLUÍDO e publicado. Branch `preview-melhorias`.
+Feito nesta sessão:
+- Revisão independente dos 13/13 itens do protocolo especializado contra o `PLANO-DE-EXECUCAO.md`: tudo fiel, varredura §K limpa (2x, antes e depois da mudança de pasta), todo caminho citado existe.
+- As 5 pendências institucionais resolvidas com aprovação do Mestre: pasta movida `docs/site/Guia_landing_page/` → `docs/operacional/protocolo_pagina_vendas_flownc/`; `docs/marketing/00-LEIA-ME.md` corrigido (`site/`→`docs/site/`, referencia o novo protocolo); `CLAUDE.md` com gatilho novo + path corrigido; `docs/_canonico/02-CONTEXTO-FLOWNC.md` corrigido em 3 pontos + bullet novo apontando pro protocolo; `MEMORY.md`/memórias atualizadas.
+- Refino do bloco "Prova social" (D6): headline mantida, corpo reescrito e encurtado (achado: "dez minutos" não era medido, só a copy repetia) — aplicado no contrato `01-COPY-PAGINA.md` (+ changelog) e em `docs/site/index.html`.
+- Deploy no Cloudflare Pages feito e verificado (`POST /api/lead`→200, H1 correto, texto novo confirmado no ar); lead de teste removido do D1.
+- Lições registradas em `LESSONS.md` (migração de pasta incompleta driftou por 5 arquivos; número "já publicado" não é prova de medição).
+Onde parou: tudo aplicado, publicado e commitado.
+Próximo passo: coleta de depoimentos de beta-testers (destrava "Prova social" com prova real — só quando houver beta-testers reais); ou retomar item 2 da fila (`docs/planos/FILA.md`).
+Blockers: nenhum.
+Arquivos tocados: `docs/operacional/protocolo_pagina_vendas_flownc/*` (movida + ajustada) · `CLAUDE.md` · `docs/marketing/00-LEIA-ME.md` · `docs/marketing/01-COPY-PAGINA.md` · `docs/site/index.html` · `docs/_canonico/02-CONTEXTO-FLOWNC.md` · `LESSONS.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-16 (Protocolo de página de vendas especializado — 13/13 itens executados)
 
 Status: especialização CONCLUÍDA. Branch `preview-melhorias`, não commitado ainda.

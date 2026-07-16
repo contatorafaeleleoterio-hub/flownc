@@ -161,6 +161,6 @@ Adicionar ao checklist do `ref/qualidade.md` (mantendo os genéricos):
 
 1. `docs/marketing/00-LEIA-ME.md` ainda aponta `site/index.html` e `site/mobile.html` — o site mora em `docs/site/` e `mobile.html` virou redirect. Atualizar o LEIA-ME é mudança em doc canônico → propor ao Mestre.
 2. Confirmar o deploy do Cloudflare Pages pós-mudança de pasta (memória antiga manda publicar de dentro de `site/`).
-3. Decidir destino final da pasta do protocolo: permanecer em `docs/site/Guia_landing_page/` ou mover para `docs/operacional/` (onde vivem os protocolos) / `central_rafael/protocolos/` (se for reutilizável entre projetos — este é específico do FlowNC, então operacional é o recomendado).
+3. ~~Decidir destino final da pasta do protocolo~~ — movida para `docs/operacional/protocolo_pagina_vendas_flownc/` em 2026-07-16 (aprovado pelo Mestre).
 4. Adicionar linha na tabela de gatilhos do `CLAUDE.md` do projeto ("criar/reformar página de vendas" → este protocolo) — CLAUDE.md só muda com aprovação.
 5. Iniciar coleta de depoimentos de beta-testers (destrava §F no futuro).

@@ -43,7 +43,7 @@
 
 1. `docs/marketing/00-LEIA-ME.md` aponta caminhos antigos (`site/` em vez de `docs/site/`) — atualizar é mudança em doc canônico → precisa da sua aprovação.
 2. Confirmar o deploy Cloudflare Pages depois da mudança de pasta `site/` → `docs/site/`.
-3. Decidir destino final desta pasta: fica em `docs/site/Guia_landing_page/` ou vai pra `docs/operacional/` (onde vivem os protocolos). Recomendado: operacional, por ser específico do FlowNC.
+3. ~~Decidir destino final desta pasta~~ — movida para `docs/operacional/protocolo_pagina_vendas_flownc/` em 2026-07-16 (aprovado pelo Mestre).
 4. Adicionar linha na tabela de gatilhos do `CLAUDE.md` do projeto ("criar/reformar página de vendas" → este protocolo).
 5. Iniciar coleta de depoimentos de beta-testers (destrava a seção de prova social, hoje vazia por não haver prova real).
 

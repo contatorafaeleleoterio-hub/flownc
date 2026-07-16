@@ -6,7 +6,7 @@
 
 | Doc | Papel | Regra |
 |---|---|---|
-| **`01-COPY-PAGINA.md`** ★ | **CONTRATO da copy** — todo texto que está NO AR em `site/index.html` e `site/mobile.html` | Mudança de texto: propor no doc → Mestre aprova → aplicar no HTML. Proibido editar HTML direto. |
+| **`01-COPY-PAGINA.md`** ★ | **CONTRATO da copy** — todo texto que está NO AR em `docs/site/index.html` (`docs/site/mobile.html` é só redirect, sem texto próprio) | Mudança de texto: propor no doc → Mestre aprova → aplicar no HTML. Proibido editar HTML direto. |
 | **`02-DS-PAGINA.md`** + **`02-DS-PAGINA.html`** | **CONTRATO visual da página** — o `.md` é a fonte dos tokens; o `.html` é a versão navegável (menu lateral, capa de marca, tema claro VC, componentes demonstrados ao vivo, diretrizes de imagem) | Mudança visual do site nasce aqui (par espelhado, como `03-DESIGN-SYSTEM.html`+`04-DESIGN-SYSTEM.md` no app). Divergência .md ↔ .html = dívida. |
 | **`03-SPEC-IMAGENS.md`** | **CONTRATO das imagens** — ficha de produção de cada captura/SVG da página | Imagem nova ou refeita = ficha atualizada aqui primeiro. |
 | `04-PESQUISA-PAGINA-VENDAS.md` | **Estratégia-mãe** (referência) — mercado, concorrentes, ângulos, princípios de CRO, testes A/B | Consulta; não muda sem nova pesquisa. Fundamenta os contratos. |
@@ -15,14 +15,16 @@
 ## O que NÃO mora aqui
 
 - **Planos de execução** (coisas a fazer): `docs/PLANEJAMENTO/PLANO-EXECUCAO-PAGINA-VENDAS.md`, `PLANO-BETA-TESTADORES.md`, `PLANO-PAINEL-ADMIN.md`, `PLANO-CAPTURA-EMAIL.md`.
-- **O site em si:** `site/` (HTML/CSS/JS e imagens).
+- **O site em si:** `docs/site/` (HTML/CSS/JS e imagens).
 - Contratos do produto/app: `docs/_canonico/`.
 
 ## Fluxo padrão de uma alteração na página
 
 1. Texto → propor em `01-COPY-PAGINA.md` (marca `🔶 PROPOSTA`) · Visual → `02-DS-PAGINA.md` · Imagem → `03-SPEC-IMAGENS.md`.
 2. Mestre revisa e aprova.
-3. Aplicar em `site/` (desktop E mobile), remover a marca, registrar no changelog do doc.
+3. Aplicar em `docs/site/index.html` (página única responsiva — `mobile.html` é só redirect), remover a marca, registrar no changelog do doc.
+
+**Criar página nova ou reformar estruturalmente** (blueprint seção a seção, não texto pontual): `docs/operacional/protocolo_pagina_vendas_flownc/PROTOCOLO.md`.
 
 **Criar/refazer copy do zero** (gerar variações novas a partir de briefing): seguir `central_rafael/protocolos/PROTOCOLO-COPY-POR-BRIEFING-v1.0.md` (pasta central do Mestre, fora deste repo) — briefing-fonte-única → variações ranqueadas com autocrítica → aprovação (⭐) → só então entra no contrato `01-COPY-PAGINA.md`.
 

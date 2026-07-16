@@ -31,7 +31,8 @@ Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de c
 | Gatilho | Abrir | Resumo |
 |---|---|---|
 | `continuar` | `02-CONTEXTO-FLOWNC.md` + `HANDOFF.md` | resumir ≤3 linhas (onde parou + próximo) e executar; não varrer o projeto |
-| página de vendas / site / copy / marketing | `docs/marketing/00-LEIA-ME.md` + contrato relevante | texto só muda via contrato → aprovação → aplicar em `site/` (desktop E mobile) |
+| página de vendas / site / copy / marketing | `docs/marketing/00-LEIA-ME.md` + contrato relevante | texto só muda via contrato → aprovação → aplicar em `docs/site/index.html` (`mobile.html` é só redirect) |
+| criar/reformar página de vendas estruturalmente (blueprint seção a seção) | `docs/operacional/protocolo_pagina_vendas_flownc/PROTOCOLO.md` | ficha do produto pré-preenchida, branches fixos, 2 gates do Mestre (blueprint → contratos 🔶 → HTML) |
 | criar roteiro de vídeo / animação / demo / tutorial | `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md` | Fase 0 (perguntas) obrigatória → ler contrato/DS → roteiro fiel ao real → validar → entregar |
 | fazer os testes / testar o app / QA | `docs/operacional/PROTOCOLO-DE-TESTES.md` | rodar 1 comando; reportar em lista simples; só corrigir bug após aprovação |
 | limpar / arquivar docs | `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` | propor lista com motivos → aprovar → `git mv` para `_arquivo/` (nunca apagar) |

@@ -113,15 +113,14 @@ para a área de refino do protocolo de organização do site, nunca direto em pr
 marcas 🔶, registrar changelog no contrato. Deploy: Cloudflare Pages — confirmar o diretório de
 publicação em `docs/site/wrangler.toml` antes.
 
-## NOTA — encaixe institucional (proposta 🔶, não aplicada)
+## NOTA — encaixe institucional (aplicado em 2026-07-16, aprovado pelo Mestre)
 
-Este protocolo especializado ainda não está referenciado nos gatilhos oficiais do projeto. Fica
-registrada aqui a **proposta** — sem aplicar — de duas mudanças que dependem de aprovação do
-Mestre:
+Este protocolo especializado está referenciado nos gatilhos oficiais do projeto:
 
-1. `CLAUDE.md` do projeto (tabela de gatilhos): adicionar a linha "criar/reformar página de vendas
-   estruturalmente" → apontar para este `PROTOCOLO.md`.
-2. `docs/marketing/00-LEIA-ME.md`: referenciar este protocolo como o fluxo correto para páginas
-   novas/reformas estruturais (hoje ele só documenta o papel dos contratos 01/02/03).
+1. `CLAUDE.md` do projeto (tabela de gatilhos): linha "criar/reformar página de vendas
+   estruturalmente" aponta para este `PROTOCOLO.md`.
+2. `docs/marketing/00-LEIA-ME.md`: referencia este protocolo como o fluxo correto para páginas
+   novas/reformas estruturais.
 
-🔶 Nenhum dos dois arquivos foi tocado por esta nota — só o Mestre aprova e aplica.
+A pasta também foi movida de `docs/site/Guia_landing_page/` para `docs/operacional/` (destino
+recomendado no `00-MAPEAMENTO-AJUSTES.md`, por ser específico do FlowNC).

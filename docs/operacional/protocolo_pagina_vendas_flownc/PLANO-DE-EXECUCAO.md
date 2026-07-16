@@ -7,7 +7,8 @@ status: pronto
 Existe um protocolo **genérico** de página de vendas SaaS/B2B em
 `docs/site/Guia_landing_page/protocolo_pagina_vendas/` (PROTOCOLO.md + 5 `ref/*`).
 Numa sessão anterior o Fable 5 copiou esse protocolo para esta pasta —
-`docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/` — e entregou o
+`docs/operacional/protocolo_pagina_vendas_flownc/` (movida de `docs/site/Guia_landing_page/`
+em 2026-07-16, aprovado pelo Mestre) — e entregou o
 `00-MAPEAMENTO-AJUSTES.md`: um mapa com **todas as decisões já tomadas** (7 decisões
 vinculantes, índice de 13 itens, detalhamento §A–§K) para transformar a cópia genérica
 no protocolo **específico do FlowNC**.
@@ -36,7 +37,7 @@ provas sociais disponíveis, entrega sem gate humano) — todas erradas no FlowN
 ## Trabalho — passos atômicos (agrupados pelo índice de 13 itens do `00-MAPEAMENTO-AJUSTES.md`)
 
 Todos os arquivos ficam nesta pasta
-(`docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/`). Cada passo abaixo tem 1 verbo
+(`docs/operacional/protocolo_pagina_vendas_flownc/`). Cada passo abaixo tem 1 verbo
 de ação e 1 critério de conclusão mensurável. **Ao concluir TODOS os passos de um item numerado,
 marcar ~~riscado~~ esse item no índice do `00-MAPEAMENTO-AJUSTES.md`** (não marcar por passo
 parcial).
