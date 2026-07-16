@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-16 (Protocolo de página de vendas especializado para o FlowNC — mapeamento pronto)
+
+Status: mapeamento estratégico concluído; especialização dos arquivos ainda não executada. Branch `preview-melhorias`.
+Feito nesta sessão:
+- Copiado o protocolo genérico `docs/site/Guia_landing_page/protocolo_pagina_vendas/` (PROTOCOLO.md + ref/secoes,copywriting,psicologia,ux,qualidade) para nova pasta `docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/`, preservando o original intacto.
+- Criado `00-MAPEAMENTO-AJUSTES.md`: 7 decisões vinculantes (categoria "Editor CNC", texto só via contrato 01, nunca inventar prova — hoje o FlowNC não tem NENHUMA prova social real, gate de aprovação do Mestre, PT-BR fixo, versão não bumpa em commit de marketing, uma fonte por assunto), índice de 13 itens de execução com modelo mínimo sugerido, e detalhamento §A–§K (ficha do produto pré-preenchida, branches resolvidos — conversão=download-beta / ticket=baixo / canal=orgânico —, ordem de seções + 5 seções novas: Demo, Guia SmartScreen, Aviso Beta, Gate de e-mail, Segurança do arquivo/backup, glossário proibido→permitido, contrato de saída em 3 estágios com 2 gates).
+- Criado `LEIA-ME-CONTINUIDADE.md`: ponto de retomada com inventário da pasta, fontes lidas, 2 caminhos de continuação e gatilho ("continuar a especialização do protocolo FlowNC").
+Onde parou: mapeamento pronto e revisado; os 7 arquivos do protocolo (PROTOCOLO.md + ref/*) ainda estão na versão GENÉRICA — a especialização (itens 1–13 do índice) não foi executada.
+Próximo passo: rodar os 13 itens do índice do `00-MAPEAMENTO-AJUSTES.md` (agente menor pode executar; cada item já tem o conteúdo estratégico decidido em §A–§K). Depois rodar a varredura §K (greps de vocabulário proibido/residual) antes de considerar pronto.
+Blockers: nenhum técnico. 5 pendências que dependem do Mestre estão listadas no fim do `00-MAPEAMENTO-AJUSTES.md` (atualizar caminhos em `00-LEIA-ME.md`, confirmar deploy Cloudflare pós-mudança de pasta, decidir destino final da pasta do protocolo, gatilho novo no CLAUDE.md, iniciar coleta de depoimentos de beta-testers).
+Arquivos tocados: `docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/*` (novo) · `HANDOFF.md`.
+Retomar com: "continuar a especialização do protocolo FlowNC"
+
+---
+
 # Handoff — FlowNC — 2026-07-15 (site/ movido para docs/site/)
 
 Status: concluído. Branch `preview-melhorias`. Commit `383eea7`.
