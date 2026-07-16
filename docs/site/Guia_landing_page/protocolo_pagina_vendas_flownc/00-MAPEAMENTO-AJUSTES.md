@@ -24,19 +24,19 @@ O FlowNC é um **Editor CNC** desktop Windows (app local, .exe portátil — NÃ
 
 Formato: `N. Título — o quê — **modelo mínimo**`
 
-1. Criar `ref/flownc.md` (ficha do produto) — inputs da FASE 1 pré-preenchidos com fatos + fontes da tabela §A — **intermediário**
-2. Reescrever cabeçalho + escopo/fronteiras do `PROTOCOLO.md` — título FlowNC, quando usar este protocolo vs. os 4 fluxos vizinhos (tabela §B) — **intermediário**
-3. Reescrever FASE 1 do `PROTOCOLO.md` — de "coletar inputs" para "carregar `ref/flownc.md` + confirmar só deltas" — **intermediário**
-4. Reescrever FASE 2 do `PROTOCOLO.md` — branches resolvidos (§C): conversão=download-beta, ticket=baixo/decisão individual, canal=orgânico; pago/ABM viram apêndice dormente — **pequeno**
-5. Reescrever FASE 3 do `PROTOCOLO.md` — ordem de seções FlowNC (§D) + mapa de carregamento incluindo `ref/flownc.md` — **intermediário**
-6. Reescrever FASES 4–5 do `PROTOCOLO.md` — inserir os 2 gates do Mestre e o novo contrato de saída (§E): blueprint → 🔶 nos contratos 01/02/03 → aprovação → HTML em `docs/site/` — **intermediário**
-7. Especializar `ref/secoes.md` — vocabulário CNC nos blocos existentes + 5 seções novas (§D.2) + bloco "Prova social" reescrito para o estado sem-provas (§F) — **intermediário**
-8. Especializar `ref/copywriting.md` — CTAs reais do FlowNC, padrões de headline com exemplos CNC, glossário proibido/permitido (§G), tom "chão de fábrica" — **intermediário**
-9. Ajustar `ref/psicologia.md` — mapear cada princípio ao fato FlowNC real (§H); marcar os indisponíveis — **pequeno**
-10. Ajustar `ref/ux.md` — realidade do site (§I): página única responsiva, gate de e-mail como formulário, Cloudflare Pages, DS 02 manda no visual — **pequeno**
-11. Ajustar `ref/qualidade.md` — adicionar ao checklist os 8 itens FlowNC (§J) — **pequeno**
-12. Varredura final — greps de vocabulário proibido/residual (§K) + teste de mesa + conferir que todo caminho citado existe — **pequeno**
-13. Nota de encaixe institucional — seção final no `PROTOCOLO.md` propondo (sem aplicar) atualização do gatilho no `CLAUDE.md` do projeto e no `00-LEIA-ME.md` — **pequeno**
+1. ~~Criar `ref/flownc.md` (ficha do produto) — inputs da FASE 1 pré-preenchidos com fatos + fontes da tabela §A — **intermediário**~~
+2. ~~Reescrever cabeçalho + escopo/fronteiras do `PROTOCOLO.md` — título FlowNC, quando usar este protocolo vs. os 4 fluxos vizinhos (tabela §B) — **intermediário**~~
+3. ~~Reescrever FASE 1 do `PROTOCOLO.md` — de "coletar inputs" para "carregar `ref/flownc.md` + confirmar só deltas" — **intermediário**~~
+4. ~~Reescrever FASE 2 do `PROTOCOLO.md` — branches resolvidos (§C): conversão=download-beta, ticket=baixo/decisão individual, canal=orgânico; pago/ABM viram apêndice dormente — **pequeno**~~
+5. ~~Reescrever FASE 3 do `PROTOCOLO.md` — ordem de seções FlowNC (§D) + mapa de carregamento incluindo `ref/flownc.md` — **intermediário**~~
+6. ~~Reescrever FASES 4–5 do `PROTOCOLO.md` — inserir os 2 gates do Mestre e o novo contrato de saída (§E): blueprint → 🔶 nos contratos 01/02/03 → aprovação → HTML em `docs/site/` — **intermediário**~~
+7. ~~Especializar `ref/secoes.md` — vocabulário CNC nos blocos existentes + 5 seções novas (§D.2) + bloco "Prova social" reescrito para o estado sem-provas (§F) — **intermediário**~~
+8. ~~Especializar `ref/copywriting.md` — CTAs reais do FlowNC, padrões de headline com exemplos CNC, glossário proibido/permitido (§G), tom "chão de fábrica" — **intermediário**~~
+9. ~~Ajustar `ref/psicologia.md` — mapear cada princípio ao fato FlowNC real (§H); marcar os indisponíveis — **pequeno**~~
+10. ~~Ajustar `ref/ux.md` — realidade do site (§I): página única responsiva, gate de e-mail como formulário, Cloudflare Pages, DS 02 manda no visual — **pequeno**~~
+11. ~~Ajustar `ref/qualidade.md` — adicionar ao checklist os 8 itens FlowNC (§J) — **pequeno**~~
+12. ~~Varredura final — greps de vocabulário proibido/residual (§K) + teste de mesa + conferir que todo caminho citado existe — **pequeno**~~
+13. ~~Nota de encaixe institucional — seção final no `PROTOCOLO.md` propondo (sem aplicar) atualização do gatilho no `CLAUDE.md` do projeto e no `00-LEIA-ME.md` — **pequeno**~~
 
 ---
 

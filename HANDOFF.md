@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-16 (Protocolo de página de vendas especializado — 13/13 itens executados)
+
+Status: especialização CONCLUÍDA. Branch `preview-melhorias`, não commitado ainda.
+Feito nesta sessão:
+- Executado o `PLANO-DE-EXECUCAO.md` inteiro (13/13 itens riscados no índice do `00-MAPEAMENTO-AJUSTES.md`) na pasta `docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/`.
+- Criado `ref/flownc.md` (ficha do produto pré-preenchida, 9 campos + 6 objeções). `PROTOCOLO.md` reescrito por inteiro: título FlowNC, tabela de despacho pros 4 fluxos vizinhos, FASE 1 carrega a ficha (não coleta do zero), FASE 2 com branches fixos (`download-beta`/`baixo`/`orgânico`), FASE 3 com a ordem de 11 seções + mapa de carregamento (6 refs), FASE 5 em 3 estágios com 2 GATE do Mestre (blueprint → contratos 🔶 → HTML), e nota final propondo (sem aplicar) atualizar `CLAUDE.md`/`00-LEIA-ME.md`.
+- Os 5 `ref/*.md` restantes especializados: `secoes.md` (vocabulário CNC + 5 seções novas: Demo/Animação, Guia SmartScreen, Aviso Beta, Segurança do arquivo, Gate de e-mail; "Prova social" reescrita para estado zero-provas; ROI/Cases dormentes), `copywriting.md` (glossário proibido→permitido, exemplos de headline CNC, CTA fixo download-beta), `psicologia.md` (status FlowNC nos 8 princípios), `ux.md` (gate de e-mail 1 campo, página única responsiva, Cloudflare Pages), `qualidade.md` (+8 itens de checklist FlowNC).
+- Varredura final (§K) passou: zero vocabulário SaaS/proibido fora de glossário/contra-exemplo nos 7 arquivos; todos os caminhos citados conferidos que existem no repo; `CLAUDE.md`/`00-LEIA-ME.md` do projeto confirmados intocados (`git status --short` limpo neles).
+Onde parou: os 7 arquivos da pasta especializada estão prontos para uso; nada commitado ainda.
+Próximo passo: revisar o `PROTOCOLO.md` + `ref/*` especializados (ver prompt de continuidade abaixo) e decidir as 5 pendências do Mestre no fim do `00-MAPEAMENTO-AJUSTES.md` (mover a pasta pra `docs/operacional/`? atualizar `00-LEIA-ME.md`/`CLAUDE.md`? confirmar deploy Cloudflare?). Depois `git add`+commit.
+Blockers: nenhum técnico — só as 5 decisões institucionais do Mestre.
+Arquivos tocados: `docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/{PROTOCOLO.md, 00-MAPEAMENTO-AJUSTES.md, ref/flownc.md (novo), ref/secoes.md, ref/copywriting.md, ref/psicologia.md, ref/ux.md, ref/qualidade.md}` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff
 
 etapa_concluida: 5-validate

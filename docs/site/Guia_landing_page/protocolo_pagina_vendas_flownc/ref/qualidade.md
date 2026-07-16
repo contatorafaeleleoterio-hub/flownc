@@ -28,6 +28,16 @@ Rodar antes de entregar. Item reprovado → corrigir, não entregar.
 - [ ] Sem redundância; sem enchimento.
 - [ ] Wireframe textual e lista de lacunas incluídos na entrega.
 
+## Checklist FlowNC (adicional, mantendo o de cima)
+- [ ] Categoria = "Editor CNC" em toda copy; zero ocorrência dos termos proibidos da decisão #16.
+- [ ] Nenhum vocabulário SaaS/nuvem/conta (glossário `ref/copywriting.md`).
+- [ ] Todo texto proposto passou (ou vai passar) pelo contrato 01 com 🔶 — nada aplicado direto no HTML.
+- [ ] Nenhuma prova social/número de uso na página enquanto não existir prova real coletada.
+- [ ] Objeções SmartScreen + segurança do arquivo (backup) respondidas na página.
+- [ ] Beta: expiração real informada; gate de e-mail com microcopy de privacidade + link para `privacidade.html`.
+- [ ] Página única responsiva (sem editar `mobile.html`); testar visual em largura mobile e desktop.
+- [ ] Blueprint salvo em `docs/marketing/` e aprovado pelo Mestre antes de tocar contrato.
+
 ## Perguntas de revisão (responder antes de fechar)
 - Há ambiguidade ou promessa não sustentada?
 - Alguma recomendação virou regra absoluta ignorando o contexto/branch?

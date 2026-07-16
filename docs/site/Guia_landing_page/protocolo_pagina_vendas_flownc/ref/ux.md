@@ -1,6 +1,8 @@
-# ref/ux.md — UX / layout / mobile / form / performance
+# ref/ux.md — UX / layout / responsivo / form / performance (FlowNC)
 
 Bullets imperativos. Objetivo único da página guia toda decisão visual.
+Tokens visuais (cor, fonte, espaçamento) vêm de `docs/marketing/02-DS-PAGINA.md` — este arquivo
+não redefine visual, aponta para o contrato.
 
 ## Hierarquia
 - 1 mensagem dominante por dobra; olho vê headline → depois CTA.
@@ -13,22 +15,24 @@ Bullets imperativos. Objetivo único da página guia toda decisão visual.
 - CTA repetido: hero + meio + final; sticky no mobile.
 - Alto contraste no botão; texto claro; área de toque grande.
 
-## Mobile-first
-- Projetar para mobile primeiro; testar mobile e desktop.
+## Responsivo (não existe mobile separado)
+- Desktop e mobile são a **mesma página responsiva** — não existe `mobile.html` com conteúdo
+  próprio para editar (é só redirect). Testar visual em largura mobile e desktop no mesmo `index.html`.
 - Menu mínimo (logo + CTA); hambúrguer enxuto.
 - Campos e botões grandes; carrosséis responsivos.
 
 ## Comprimento
-- ticket alto/complexo: página longa com todas as seções.
-- ticket baixo: página curta e direta.
+- Ticket baixo, mas página pode ser longa: comprimento ditado pela desconfiança da persona
+  (SmartScreen, segurança do arquivo), não pelo preço — ver `PROTOCOLO.md` FASE 2.
 - Nunca cortar informação essencial à decisão; nunca encher.
 
-## Formulário
-- Mínimo de campos (idealmente <5); pedir só o necessário à etapa.
-- Validação inline; autofill; microcopy de risco-zero.
-- lead: qualificar com poucos campos; trial: fricção mínima; venda: checkout curto.
+## Formulário (gate de e-mail)
+- Exatamente **1 campo** (e-mail) antes do download — não "idealmente <5 campos".
+- Validação inline; microcopy de risco-zero + link para `privacidade.html`.
+- Feedback claro pós-envio (link de download chega por e-mail).
 
 ## Performance / acessibilidade
-- Página leve; minimizar scripts pesados (redes lentas existem).
+- Página estática publicada no Cloudflare Pages a partir de `docs/site/`.
+- Imagens otimizadas conforme `docs/marketing/03-SPEC-IMAGENS.md`.
 - Contraste legível; texto sobre imagem com overlay.
-- Imagens com legenda/callout de contexto.
+- Sticky CTA no mobile mantido; attention ratio 1:1 (única macroconversão = download).
