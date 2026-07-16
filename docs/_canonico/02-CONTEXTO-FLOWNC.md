@@ -364,6 +364,7 @@ Abra **só** o que a tarefa exigir:
 - **Build/atualização do `.exe` (só quando pedir buildar/empacotar):** `docs/operacional/PROTOCOLO-DE-BUILD-EXE.md` — porteiro → build → conferência do HTML embutido → publicar no GitHub Releases.
 - **Publicar o site / ver leads (quando pedir subir a página, deploy do site ou ver os cadastros):** `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md` — deploy Cloudflare Pages (branch `master`, de dentro de `docs/site/`), armadilhas das Functions/D1 e como consultar os leads.
 - **Criar página de vendas nova / reformar estruturalmente (blueprint seção a seção):** `docs/operacional/protocolo_pagina_vendas_flownc/PROTOCOLO.md` — protocolo próprio do FlowNC (não o genérico SaaS/B2B), ficha do produto pré-preenchida, branches fixos, 2 gates do Mestre (blueprint → contratos 🔶 → HTML).
+- **LP v4 (frente ativa, 2026-07-16):** nova página de vendas com copy aprovada 10/10 seções em `docs/site/LP_v4/LP_v4_copy-secoes.md` (fonte da copy) + decisões em `LP_v4_aprovado.md`. Regras vinculantes do Mestre: persona = fresador/operador; copy curta sem storytelling; página 100% anônima (zero menção ao criador); backup NÃO é argumento de venda; "salvar" nunca "gravar"; visual = 2 fotos do setor de fundo + 1 vídeo demo + tipografia (print só no guia de instalação). Próximo: HTML em área de refino.
 - **Plano de execução vivo:** `PLAN.md` (raiz).
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.

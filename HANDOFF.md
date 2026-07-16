@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-16 (LP v4 — copy da nova página de vendas aprovada 10/10 seções)
+
+Status: copy COMPLETA e aprovada seção a seção pelo Mestre. Branch `preview-melhorias`.
+Feito nesta sessão:
+- Mapeadas todas as 28 seções possíveis (protocolo + contratos + pesquisa + monetização) → `docs/site/LP_v4/MAPEAMENTO-TODAS-AS-SESSOES.md`.
+- Decisões estratégicas fechadas em `docs/site/LP_v4/LP_v4_aprovado.md`: persona única = fresador/operador; técnica "usuários fundadores"; copy curta sem storytelling; visual = 2 fotos do setor como fundo + 1 vídeo demo + tipografia (print só no guia de instalação); 4 infos obrigatórias (Windows desktop, lançamento+atualização constante, sem instalação/pendrive, offline).
+- Copy final aprovada seção a seção (10 seções) em `docs/site/LP_v4/LP_v4_copy-secoes.md` — H1 novo "Corrija 30 programas de uma vez — sem medo de errar."; dores reais validadas (plano de processo / troca de máquina / magazine T por T); seções "Segurança do arquivo" e "Convite do fundador" CORTADAS (backup não é argumento; página 100% anônima).
+- Regras novas do Mestre na memória (`flownc-copy-vocabulario-lp-v4`): "salvar" nunca "gravar"; backup fora da copy; card "inserto" não representa a realidade; anonimato total.
+Onde parou: copy 10/10 aprovada; HTML ainda não montado.
+Próximo passo: montar o HTML da LP v4 em área de refino (sem tocar a página no ar), seguindo `LP_v4_copy-secoes.md` + receita visual do `LP_v4_aprovado.md`.
+Blockers: vídeo demo final (animação de 33 passos) ainda não produzido — usar `hero-demo-loop` como provisório.
+Arquivos tocados: `docs/site/LP_v4/{MAPEAMENTO-TODAS-AS-SESSOES.md, LP_v4_aprovado.md, LP_v4_copy-secoes.md}` (novos) · `docs/_canonico/02-CONTEXTO-FLOWNC.md` · `LESSONS.md` · memória · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-16 (Revisão do protocolo de vendas + 5 pendências institucionais resolvidas + refino copy D6 + deploy)
 
 Status: CONCLUÍDO e publicado. Branch `preview-melhorias`.
