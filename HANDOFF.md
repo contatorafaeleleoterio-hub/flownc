@@ -1,3 +1,17 @@
+# Handoff
+
+etapa_concluida: 5-validate
+proximo_comando: nenhum
+status: pronto
+
+## Resumo da sessão
+Rodado `/plan-validate` em `docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/PLANO-DE-EXECUCAO.md` (mesmo arquivo das etapas 2–4, não o `PLAN.md` da raiz). Corrigidas 5 falhas reais encontradas na releitura como agente de baixa inferência: contagem errada de objeções (dizia 7, eram 6), título quebrado do item 3, instrução ambígua sobre a legenda "01/02/03" (podia vazar referência a este plano para dentro do `PROTOCOLO.md`), regex inválido num passo de resiliência, nome de arquivo desatualizado (`d.html` → `docs/site/index.html`) e contagem errada de arquivos `ref/` (dizia 5, são 6 contando o novo `ref/flownc.md`). Adicionado `status: pronto` no topo do arquivo.
+
+## Plano aprovado
+O `PLANO-DE-EXECUCAO.md` (pasta `docs/site/Guia_landing_page/protocolo_pagina_vendas_flownc/`) está pronto para execução por qualquer agente.
+
+---
+
 # Handoff — FlowNC — 2026-07-16 (Protocolo de página de vendas especializado para o FlowNC — mapeamento pronto)
 
 Status: mapeamento estratégico concluído; especialização dos arquivos ainda não executada. Branch `preview-melhorias`.
