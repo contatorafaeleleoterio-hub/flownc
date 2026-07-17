@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-17b (Validador — revisão estrutural + DASHBOARD.html)
+
+Status: doc-only (operacional), não mexe no app. Branch `preview-melhorias`.
+Feito nesta sessão (tudo em `docs/operacional/protocolo_validador_pagina_vendas/`):
+- `PROTOCOLO.md` reescrito com **estrutura de coleta fixa em 4 categorias** (§2): métricas objetivas (dado bruto obrigatório: valor+unidade+fonte+tolerância), avaliações qualificadas (só com rubrica escrita + justificativa com evidência), contexto da alteração (mudança/motivo/hipótese/critérios-alvo; sem isso = "mudança cega") e sinais de regressão/ganho (Δ item a item; regressão listada mesmo com score total subindo; crônico = 3 rodadas; comparação só na mesma versão+página). Checklist v1 virou camada trocável por cima — calibrar não redesenha a coleta; o dado bruto permite re-pontuar rodadas antigas.
+- Rubricas dos 4 itens 🔎 (A2/B3/E2/F2) escritas em §3.1; template do documento da rodada (§5) → `historico/AAAA-MM-DD-validacao.md` (corrigida inconsistência que mandava salvar em `docs/site/_refino/`).
+- **`DASHBOARD.html` criado** (painel autocontido, abre offline): gauge do score + faixa, cards por categoria (principais ×3/×2 e apoio ×1; clique abre itens com evidência), fila de correção sugerida, gráfico de evolução, comparação entre 2 rodadas quaisquer (Δ por item + métricas + veredito da hipótese), histórico. Agente só adiciona dados brutos ao array `RODADAS` — score/deltas/regressões/veredito o painel calcula sozinho. Carregado com 3 rodadas `demo:true` (apagar na 1ª rodada real). JS testado via node com DOM simulado (score demo 90,7 renderiza ok).
+- §5.1 novo: atualizar o dashboard é obrigatório em toda rodada + entregar o caminho ao Mestre; `LEIA-ME.md` sincronizado (índice, passo a passo em 7 passos, log de calibrações).
+Onde parou: revisão aprovada pelo Mestre ("ótimo"); dashboard criado, avaliação visual dele ainda pendente.
+Próximo passo: colar a lista Deep Research em `REFERENCIAS-PAGINAS-VALIDADAS.md` → calibrar (→ v2) → 1ª validação real da LP.
+Pendência menor: gatilho "validar a página de vendas" ainda fora da tabela do `CLAUDE.md` (aguarda ok do Mestre).
+Arquivos tocados: `protocolo_validador_pagina_vendas/{PROTOCOLO.md, LEIA-ME.md, DASHBOARD.html (novo)}` · `HANDOFF.md` · memória.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-17 (Validador de página de vendas — protocolo criado)
 
 Status: doc-only (operacional), não mexe no app. Branch `preview-melhorias`.

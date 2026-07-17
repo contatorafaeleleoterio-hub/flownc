@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowNC — Validador da Página de Vendas</title>
+<!-- ================================================================
+AGENTE (Claude): COMO ATUALIZAR ESTE PAINEL após cada validação
+1. Adicione UM objeto ao FINAL do array RODADAS (schema comentado lá).
+2. Registre só dados brutos: pontos por item, evidências, métricas,
+   contexto e observações. NÃO escreva score, %, deltas, regressões
+   nem veredito — o painel calcula tudo sozinho.
+3. Na PRIMEIRA rodada real: apague todas as rodadas com demo:true.
+4. Se o checklist mudar de versão (§7 do PROTOCOLO.md), atualize o
+   bloco CHECKLIST junto, no mesmo commit.
+5. Abra este arquivo no navegador e confira que renderizou sem erro.
+================================================================ -->
+<style>
+:root{
+  --bg:#0d1117; --bg2:#10161f; --card:#161c26; --card2:#1b2330;
+  --line:#232b38; --txt:#e6e9ef; --mut:#8b93a3; --mut2:#5d6675;
+  --azul:#2E6BE6; --azul2:#5b9cf5; --lar:#E85D04; --lar2:#f5822e;
+  --ok:#2fbf71; --warn:#e8b93c; --bad:#e5484d;
+  --r:12px; --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}
+h2 .tag{font-size:11px;letter-spacing:.04em;color:var(--mut2);text-transform:none;font-weight:400}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.brand{font-size:16px;color:var(--mut)}
+.brand b{color:var(--txt)}
+.brand .fx{color:var(--azul2);font-weight:700}
+.meta{font-size:13px;color:var(--mut);font-family:var(--mono)}
+.banner{background:linear-gradient(90deg,#3a2410,#2b1c0e);border-bottom:1px solid #6b3d12;color:var(--lar2);padding:8px 20px;font-size:13px;letter-spacing:.03em}
+/* hero */
+.hero{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.gaugebox{display:flex;flex-direction:column;align-items:center;text-align:center}
+.gaugebox svg{width:100%;max-width:240px}
+.score-big{font-size:44px;font-weight:700;line-height:1;font-family:var(--mono)}
+.score-big small{font-size:16px;color:var(--mut);font-weight:400}
+.faixa{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;font-size:12.5px;font-weight:600;letter-spacing:.03em}
+.f-ok{background:#12351f;color:var(--ok)} .f-warn{background:#37300f;color:var(--warn)}
+.f-lar{background:#3a2410;color:var(--lar2)} .f-bad{background:#3a1518;color:var(--bad)}
+.delta{font-family:var(--mono);font-size:13px}
+.up{color:var(--ok)} .down{color:var(--bad)} .neu{color:var(--mut2)}
+.regua{display:flex;gap:4px;margin-top:14px;width:100%;max-width:240px}
+.regua i{height:6px;flex:1;border-radius:3px;opacity:.28}
+.regua i.on{opacity:1}
+.ctxgrid{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:13.5px;margin-top:10px}
+.ctxgrid dt{color:var(--mut2);text-align:right}
+.ctxgrid dd{color:var(--txt)}
+.kpis{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:2px}
+.kpi b{font-size:22px;font-family:var(--mono);display:block;line-height:1.1}
+.kpi span{font-size:12px;color:var(--mut)}
+.vered{margin-top:12px;font-size:13.5px;padding:8px 12px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+.vered b{font-weight:600}
+/* cards de categoria */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;transition:border-color .15s}
+.cat:hover{border-color:#31405a}
+.cat.main{border-top:2px solid var(--lar);background:linear-gradient(180deg,#1a2029,var(--card) 60%)}
+.cat .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cat .nm{font-size:14px;font-weight:600}
+.cat .nm i{font-style:normal;color:var(--mut2);font-family:var(--mono);font-size:12px;margin-right:6px}
+.peso{font-size:11px;font-family:var(--mono);color:var(--lar2);background:#2b1c0e;border:1px solid #4a2c10;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.peso.p1{color:var(--mut);background:var(--card2);border-color:var(--line)}
+.cat .val{display:flex;align-items:baseline;gap:10px;margin:10px 0 8px}
+.cat .pct{font-size:27px;font-weight:700;font-family:var(--mono);line-height:1}
+.cat .pct small{font-size:13px;color:var(--mut2);font-weight:400}
+.bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.cat .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.spark{opacity:.9}
+.chev{color:var(--mut2);font-size:11px;transition:transform .15s}
+.cat.open .chev{transform:rotate(180deg)}
+.itens{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.cat.open .itens{display:block}
+.item{padding:7px 0;border-bottom:1px dashed #202836;font-size:13px}
+.item:last-child{border-bottom:0}
+.item .l1{display:flex;justify-content:space-between;gap:10px}
+.item .id{font-family:var(--mono);color:var(--mut2);margin-right:6px}
+.item .pts{font-family:var(--mono);white-space:nowrap}
+.pts.full{color:var(--ok)} .pts.part{color:var(--warn)} .pts.zero{color:var(--bad)}
+.ev{color:var(--mut);font-style:italic;margin-top:2px}
+.fix{color:var(--lar2);margin-top:2px}
+.fix::before{content:"→ "}
+/* fila */
+.fila{list-style:none;counter-reset:f;display:flex;flex-direction:column;gap:8px}
+.fila li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:baseline;font-size:13.5px}
+.fila li::before{content:counter(f);font-family:var(--mono);color:var(--mut2);font-size:12px;min-width:14px}
+.badge{font-size:10.5px;font-family:var(--mono);padding:1px 7px;border-radius:99px;white-space:nowrap}
+.b-reg{background:#3a1518;color:var(--bad)} .b-rep{background:#3a2410;color:var(--lar2)} .b-par{background:#37300f;color:var(--warn)}
+/* evolução */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-size:12px;font-family:var(--mono);padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
+.chip.on{color:var(--txt);border-color:currentColor}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.chartbox svg{width:100%;height:auto;display:block}
+/* comparação */
+.cmpbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:13.5px}
+select{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;font-family:inherit}
+.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--mut2);font-weight:500;text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td{padding:7px 10px;border-bottom:1px solid #1c2431}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+.regbox{border:1px solid #4a1d22;background:#241014;border-radius:10px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+.regbox.ok{border-color:#1d3a28;background:#0f1f16;color:var(--ok)}
+.regbox b{color:var(--bad)}
+.regbox.ok b{color:var(--ok)}
+.mini{font-size:12px;color:var(--mut2)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:20px;color:var(--mut2);font-size:12.5px}
+footer pre{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12px;margin-top:10px;color:var(--mut)}
+details summary{cursor:pointer}
+.empty{padding:60px 20px;text-align:center;color:var(--mut)}
+.empty b{color:var(--txt)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.cmpgrid{grid-template-columns:1fr}.ctxgrid{grid-template-columns:90px 1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="fx">Flow</span>NC · <b>Validador da Página de Vendas</b></div>
+  <div class="meta" id="meta-top"></div>
+</header>
+<div class="banner" id="banner-demo" hidden>⚠ DADOS DE EXEMPLO — apenas para demonstrar o painel. Serão apagados na primeira validação real.</div>
+
+<main id="app">
+  <section class="hero" id="sec-hero">
+    <div class="panel gaugebox" id="gauge"></div>
+    <div class="panel" id="resumo"></div>
+  </section>
+
+  <section id="sec-principais">
+    <h2>Indicadores principais <span class="tag">peso ×3 e ×2 no score — clique para ver os itens e as evidências</span></h2>
+    <div class="grid" id="grid-principais"></div>
+  </section>
+
+  <section id="sec-apoio">
+    <h2>Indicadores de apoio <span class="tag">peso ×1</span></h2>
+    <div class="grid" id="grid-apoio"></div>
+  </section>
+
+  <section id="sec-fila">
+    <h2>Fila de correção sugerida <span class="tag">regressões primeiro, depois peso maior — o Mestre decide</span></h2>
+    <ol class="fila" id="fila"></ol>
+  </section>
+
+  <section id="sec-evolucao">
+    <h2>Evolução por rodada <span class="tag">score final sempre; clique nas categorias para sobrepor</span></h2>
+    <div class="chips" id="chips"></div>
+    <div class="chartbox"><svg id="chart" viewBox="0 0 760 280" preserveAspectRatio="xMidYMid meet"></svg></div>
+  </section>
+
+  <section id="sec-cmp">
+    <h2>Comparação entre rodadas</h2>
+    <div class="cmpbar">
+      <span class="mini">Comparar</span> <select id="selA"></select>
+      <span class="mini">com</span> <select id="selB"></select>
+    </div>
+    <div id="cmp-vered"></div>
+    <div id="cmp-reg"></div>
+    <div class="cmpgrid">
+      <div class="panel"><h2 style="margin-top:0">Itens que mudaram</h2><div id="cmp-itens"></div></div>
+      <div class="panel"><h2 style="margin-top:0">Métricas objetivas</h2><div id="cmp-met"></div></div>
+    </div>
+  </section>
+
+  <section id="sec-hist">
+    <h2>Histórico de rodadas</h2>
+    <div class="panel" style="padding:6px 4px;overflow-x:auto"><table id="hist"></table></div>
+  </section>
+</main>
+
+<footer>
+  <details>
+    <summary>Para o agente: como registrar uma nova rodada</summary>
+    <pre>Adicionar ao final do array RODADAS (script abaixo):
+{
+  // demo: true,                  // SÓ nos exemplos — nunca em rodada real
+  data: "AAAA-MM-DD",
+  pagina: "docs/site/index.html",
+  checklist: "v1",                // versão do checklist usada (PROTOCOLO.md)
+  itens: {                        // TODOS os itens A1…H3 (ver CHECKLIST)
+    A1: 4,                        // número simples = só os pontos
+    A2: { p: 2, ev: "evidência de 1 linha", fix: "hipótese de correção" },
+    ...                           // 🔎 e reprovados: SEMPRE com ev
+  },
+  metricas: [                     // dados brutos da §2.1 do protocolo
+    { n: "LCP (mediana de 3)", v: 2.1, u: "s", b: "menor" },  // b = melhor: "menor"|"maior"
+    ...
+  ],
+  contexto: { mudanca: "…", motivo: "…", hipotese: "…", alvo: ["A1","B1"] },
+  obs: "1 a 2 linhas"
+}
+Score, %, deltas, regressões, veredito e crônicos são calculados pelo painel.</pre>
+  </details>
+</footer>
+
+<script>
+"use strict";
+
+/* ================= CHECKLIST v1 (espelho do PROTOCOLO.md §3) ================= */
+const CHECKLIST = {
+  B: { nome:"Proposta de valor", peso:3, itens:{
+    B1:{t:"Promessa específica (número/prazo/resultado)",max:5},
+    B2:{t:"Diferencial explícito frente à alternativa",max:5},
+    B3:{t:"Linguagem do cliente, sem jargão interno",max:4,q:true} } },
+  A: { nome:"Primeira dobra", peso:2, itens:{
+    A1:{t:"H1 promete benefício/resultado",max:4},
+    A2:{t:"Teste dos 5 segundos (o quê, pra quem, por quê)",max:4,q:true},
+    A3:{t:"CTA visível sem rolar",max:4},
+    A4:{t:"LCP < 2,5 s",max:4} } },
+  E: { nome:"Redução de ansiedade", peso:2, itens:{
+    E1:{t:"Garantia/segurança encostada no CTA",max:4},
+    E2:{t:"3 objeções principais respondidas no corpo",max:5,q:true},
+    E3:{t:"FAQ cobre as objeções restantes",max:2},
+    E4:{t:"Confiança técnica (ex.: guia SmartScreen)",max:3} } },
+  G: { nome:"Fricção e distração", peso:2, itens:{
+    G1:{t:"Formulário pede o mínimo (até 2 campos)",max:3},
+    G2:{t:"Sem menu completo / links de fuga",max:3},
+    G3:{t:"Nada compete com o CTA",max:2} } },
+  C: { nome:"CTA", peso:1, itens:{
+    C1:{t:"Um objetivo único na página",max:5},
+    C2:{t:"Botão com verbo de ação específico",max:3},
+    C3:{t:"CTA se repete após prova e oferta",max:3},
+    C4:{t:"Cor de ação exclusiva e contraste forte",max:3} } },
+  D: { nome:"Prova", peso:1, itens:{
+    D1:{t:"Depoimentos com nome + contexto",max:5},
+    D2:{t:"Números concretos de uso/resultado",max:4},
+    D3:{t:"Sinais de terceiros (logos, selos, avaliações)",max:3},
+    D4:{t:"Demonstração real do produto",max:4} } },
+  F: { nome:"Estrutura narrativa", peso:1, itens:{
+    F1:{t:"Arco problema → solução → prova → oferta → CTA",max:5},
+    F2:{t:"Cada seção com um único trabalho",max:3,q:true},
+    F3:{t:"Página termina em CTA",max:2} } },
+  H: { nome:"Legibilidade e técnica", peso:1, itens:{
+    H1:{t:"Corpo ≥16 px, linha 50–75 chars, hierarquia clara",max:3},
+    H2:{t:"Mobile impecável (toque ≥44 px, sem scroll lateral)",max:3},
+    H3:{t:"Lighthouse: Perf ≥90 e A11y ≥90",max:2} } },
+};
+const CORES = { B:"#E85D04", A:"#5b9cf5", E:"#e8b93c", G:"#e5628f", C:"#8b7cf7", D:"#2fbf71", F:"#4fc3d9", H:"#98a3b5" };
+
+/* ================= DADOS DAS RODADAS =================
+   Uma entrada por validação, em ordem cronológica.
+   Schema completo no rodapé da página (details). */
+const RODADAS = [
+  { demo:true, data:"2026-06-20", pagina:"docs/site/index.html", checklist:"v1",
+    itens:{
+      A1:{p:0, ev:"H1 era o nome do produto", fix:"H1 de benefício"},
+      A2:{p:2, ev:"Dobra diz o quê, não diz pra quem", fix:"citar o público no subtítulo"},
+      A3:4,
+      A4:{p:0, ev:"LCP 3,4 s (limite 2,5)", fix:"otimizar imagem do hero"},
+      B1:{p:0, ev:"Promessa genérica, sem número", fix:"número/prazo na promessa"},
+      B2:5,
+      B3:{p:2, ev:"2 trechos com jargão interno ('parser', 'engine')", fix:"trocar por palavras do chão de fábrica"},
+      C1:5, C2:{p:0, ev:"Botão 'Saiba mais'", fix:"verbo de ação"}, C3:3, C4:3,
+      D1:{p:0, ev:"Sem depoimentos"}, D2:{p:0, ev:"Sem números de uso"},
+      D3:{p:0, ev:"Sem selos/menções"}, D4:4,
+      E1:{p:0, ev:"Garantia só no rodapé", fix:"repetir junto ao CTA"},
+      E2:{p:1, ev:"Só 1 das 3 objeções respondida no corpo"}, E3:2, E4:3,
+      F1:5, F2:{p:1.5, ev:"Seção 'Recursos' mistura prova com oferta"},
+      F3:{p:0, ev:"Termina em rodapé institucional", fix:"CTA final"},
+      G1:3, G2:3, G3:2,
+      H1:3, H2:{p:1.5, ev:"Alvos de toque < 44 px no mobile"}, H3:2 },
+    metricas:[
+      {n:"LCP (mediana de 3)", v:3.4, u:"s", b:"menor"},
+      {n:"Peso da página", v:4.8, u:"MB", b:"menor"},
+      {n:"Lighthouse Performance", v:71, u:"", b:"maior"},
+      {n:"Lighthouse Accessibility", v:88, u:"", b:"maior"},
+      {n:"CTAs na página", v:2, u:"un"},
+      {n:"Campos do formulário", v:2, u:"un", b:"menor"},
+      {n:"Depoimentos", v:0, u:"un", b:"maior"},
+      {n:"Seções", v:8, u:"un"} ],
+    contexto:{ mudanca:"—", motivo:"Primeira medição (baseline)", hipotese:"—", alvo:[] },
+    obs:"Baseline antes do refino da LP v4." },
+
+  { demo:true, data:"2026-06-28", pagina:"docs/site/index.html", checklist:"v1",
+    itens:{
+      A1:4, A2:4, A3:4,
+      A4:{p:0, ev:"LCP 3,1 s — melhorou, ainda acima do limite", fix:"comprimir o hero"},
+      B1:5, B2:5, B3:{p:2, ev:"1 trecho de jargão restante ('parser')"},
+      C1:5, C2:3, C3:3, C4:3,
+      D1:{p:0, ev:"Sem depoimentos"}, D2:{p:0}, D3:{p:0},
+      D4:{p:2, ev:"Vídeo demo saiu do ar na troca do player — só screenshot", fix:"restaurar o vídeo"},
+      E1:{p:0, ev:"Garantia só no rodapé"}, E2:{p:1}, E3:2, E4:3,
+      F1:5, F2:{p:1.5}, F3:2,
+      G1:3, G2:3, G3:2,
+      H1:3, H2:{p:1.5}, H3:2 },
+    metricas:[
+      {n:"LCP (mediana de 3)", v:3.1, u:"s", b:"menor"},
+      {n:"Peso da página", v:4.2, u:"MB", b:"menor"},
+      {n:"Lighthouse Performance", v:78, u:"", b:"maior"},
+      {n:"Lighthouse Accessibility", v:92, u:"", b:"maior"},
+      {n:"CTAs na página", v:3, u:"un"},
+      {n:"Campos do formulário", v:2, u:"un", b:"menor"},
+      {n:"Depoimentos", v:0, u:"un", b:"maior"},
+      {n:"Seções", v:8, u:"un"} ],
+    contexto:{ mudanca:"Hero reescrito (H1 + subtítulo) e botões de CTA",
+      motivo:"A1 e B1 reprovados na baseline",
+      hipotese:"H1 de benefício sobe a nota da dobra e da promessa",
+      alvo:["A1","B1","A2"] },
+    obs:"Score subiu 16 pts, mas houve regressão: o vídeo demo saiu do ar na troca do player (D4)." },
+
+  { demo:true, data:"2026-07-10", pagina:"docs/site/index.html", checklist:"v1",
+    itens:{
+      A1:4, A2:4, A3:4, A4:4,
+      B1:5, B2:5,
+      B3:{p:2, ev:"1 trecho de jargão restante ('parser')", fix:"trocar por 'leitura do programa'"},
+      C1:5, C2:3, C3:3, C4:3,
+      D1:{p:2.5, ev:"2 depoimentos beta, sem foto", fix:"pedir foto/máquina aos beta-testers"},
+      D2:4, D3:{p:0, ev:"Sem selos/menções de terceiros", fix:"registrar avaliações dos beta"}, D4:4,
+      E1:4, E2:{p:3, ev:"2 das 3 objeções no corpo; preço só no FAQ", fix:"responder preço no corpo"},
+      E3:2, E4:3,
+      F1:5, F2:{p:1.5, ev:"Seção 'Recursos' ainda mistura prova com oferta", fix:"separar em duas seções"}, F3:2,
+      G1:3, G2:3, G3:2,
+      H1:3, H2:3, H3:2 },
+    metricas:[
+      {n:"LCP (mediana de 3)", v:2.1, u:"s", b:"menor"},
+      {n:"Peso da página", v:1.9, u:"MB", b:"menor"},
+      {n:"Lighthouse Performance", v:94, u:"", b:"maior"},
+      {n:"Lighthouse Accessibility", v:96, u:"", b:"maior"},
+      {n:"CTAs na página", v:4, u:"un"},
+      {n:"Campos do formulário", v:2, u:"un", b:"menor"},
+      {n:"Depoimentos", v:2, u:"un", b:"maior"},
+      {n:"Seções", v:9, u:"un"} ],
+    contexto:{ mudanca:"Depoimentos dos beta + vídeo demo real + otimização de imagens",
+      motivo:"Regressão do vídeo (D4) e LCP acima do limite",
+      hipotese:"Prova social e carregamento entram no padrão",
+      alvo:["D1","D4","A4"] },
+    obs:"Regressão do vídeo corrigida; página entrou na faixa verde. Faltam prova de terceiros (D3) e foto nos depoimentos." },
+];
+
+/* ================= MOTOR DE CÁLCULO ================= */
+const $ = id => document.getElementById(id);
+const fmt = (v,d=1) => Number(v).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:d});
+const sgn = v => (v>0?"+":"") + fmt(v);
+const fdata = (iso,curta) => { const [a,m,d]=iso.split("-"); return curta ? `${d}/${m}` : `${d}/${m}/${a}`; };
+const norm = x => x==null ? {p:0} : (typeof x==="number" ? {p:x} : {p:x.p||0, ev:x.ev, fix:x.fix});
+
+function calc(r){
+  const cats={}; let num=0, den=0;
+  for(const [cid,cat] of Object.entries(CHECKLIST)){
+    let got=0,max=0;
+    for(const [iid,idef] of Object.entries(cat.itens)){ got+=norm(r.itens[iid]).p; max+=idef.max; }
+    cats[cid]={got,max,pct:got/max*100};
+    num+=cats[cid].pct*cat.peso; den+=cat.peso;
+  }
+  return {cats, score:num/den};
+}
+function faixa(s){
+  if(s>=85) return {cls:"f-ok",  cor:"var(--ok)",  hex:"#2fbf71", label:"Padrão de página validada"};
+  if(s>=70) return {cls:"f-warn",cor:"var(--warn)",hex:"#e8b93c", label:"Boa, com gaps"};
+  if(s>=50) return {cls:"f-lar", cor:"var(--lar2)",hex:"#f5822e", label:"Abaixo do padrão"};
+  return {cls:"f-bad", cor:"var(--bad)", hex:"#e5484d", label:"Reprovada"};
+}
+function itemDef(id){ for(const cat of Object.values(CHECKLIST)) if(cat.itens[id]) return cat.itens[id]; return null; }
+function catDe(id){ for(const [cid,cat] of Object.entries(CHECKLIST)) if(cat.itens[id]) return cid; return null; }
+function falhas(r){ // itens com p < max
+  const out=[];
+  for(const [cid,cat] of Object.entries(CHECKLIST))
+    for(const [iid,idef] of Object.entries(cat.itens)){
+      const it=norm(r.itens[iid]);
+      if(it.p<idef.max) out.push({id:iid,cat:cid,peso:cat.peso,p:it.p,max:idef.max,ev:it.ev,fix:it.fix,zero:it.p===0});
+    }
+  return out;
+}
+function regsEntre(a,b){ // b piorou vs a
+  const out=[];
+  for(const cat of Object.values(CHECKLIST))
+    for(const iid of Object.keys(cat.itens)){
+      const pa=norm(a.itens[iid]).p, pb=norm(b.itens[iid]).p;
+      if(pb<pa) out.push({id:iid,de:pa,para:pb});
+    }
+  return out;
+}
+function ganhosEntre(a,b){
+  const out=[];
+  for(const cat of Object.values(CHECKLIST))
+    for(const iid of Object.keys(cat.itens)){
+      const pa=norm(a.itens[iid]).p, pb=norm(b.itens[iid]).p;
+      if(pb>pa) out.push({id:iid,de:pa,para:pb});
+    }
+  return out;
+}
+function veredito(idx){ // hipótese registrada na rodada idx, comparada com idx-1
+  if(idx<=0) return null;
+  const r=RODADAS[idx], prev=RODADAS[idx-1], alvo=(r.contexto&&r.contexto.alvo)||[];
+  if(!alvo.length) return null;
+  const subiu=alvo.filter(id=>norm(r.itens[id]).p>norm(prev.itens[id]).p);
+  const s = subiu.length===alvo.length ? "confirmada" : (subiu.length===0 ? "refutada" : "parcial");
+  return {s, txt:`${subiu.length} de ${alvo.length} critérios-alvo subiram (${alvo.join(", ")})`};
+}
+function cronicos(){
+  if(RODADAS.length<3) return [];
+  const ult3=RODADAS.slice(-3), out=[];
+  for(const cat of Object.values(CHECKLIST))
+    for(const [iid,idef] of Object.entries(cat.itens))
+      if(ult3.every(r=>norm(r.itens[iid]).p<idef.max)) out.push(iid);
+  return out;
+}
+
+/* ================= RENDER ================= */
+const chipsOn=new Set(); // categorias sobrepostas no gráfico de evolução
+const CALC = RODADAS.map(calc);
+const N = RODADAS.length;
+const last = N-1;
+
+$("meta-top").textContent = N
+  ? `${RODADAS[last].pagina} · checklist ${RODADAS[last].checklist} · ${N} rodada${N>1?"s":""} · última: ${fdata(RODADAS[last].data)}`
+  : "nenhuma rodada registrada";
+if(RODADAS.some(r=>r.demo)) $("banner-demo").hidden=false;
+
+if(!N){
+  $("app").innerHTML = `<div class="empty"><b>Nenhuma rodada registrada ainda.</b><br>
+  Rode a 1ª validação (PROTOCOLO.md) — o agente adiciona os dados aqui e o painel monta tudo sozinho.</div>`;
+}else{
+  renderHero(); renderCards(); renderFila(); renderChips(); renderChart(); buildCmp(); renderHist();
+}
+
+function gaugeSVG(score,fx){
+  const frac=Math.max(0,Math.min(100,score));
+  return `<svg viewBox="0 0 220 128">
+    <path d="M20 115 A 90 90 0 0 1 200 115" fill="none" stroke="var(--card2)" stroke-width="15" stroke-linecap="round" pathLength="100"/>
+    <path d="M20 115 A 90 90 0 0 1 200 115" fill="none" stroke="${fx.hex}" stroke-width="15" stroke-linecap="round"
+      pathLength="100" stroke-dasharray="${frac} 100"/>
+    <text x="110" y="92" text-anchor="middle" fill="var(--txt)" font-size="40" font-weight="700" font-family="var(--mono)">${fmt(score)}</text>
+    <text x="110" y="114" text-anchor="middle" fill="var(--mut2)" font-size="12">de 100 · checklist ${RODADAS[last].checklist}</text>
+  </svg>`;
+}
+function deltaHTML(d,suf=""){
+  if(d===null||d===undefined) return `<span class="neu">—</span>`;
+  if(Math.abs(d)<0.05) return `<span class="neu">= estável</span>`;
+  return d>0 ? `<span class="up">▲ ${sgn(d)}${suf}</span>` : `<span class="down">▼ ${sgn(d)}${suf}</span>`;
+}
+
+function renderHero(){
+  const s=CALC[last].score, fx=faixa(s);
+  const dPrev = last>0 ? s-CALC[last-1].score : null;
+  const seg=[[85,"f-ok"],[70,"f-warn"],[50,"f-lar"],[0,"f-bad"]];
+  $("gauge").innerHTML = gaugeSVG(s,fx) + `
+    <span class="faixa ${fx.cls}">${fx.label}</span>
+    <div class="delta" style="margin-top:8px">${last>0?`vs rodada anterior: ${deltaHTML(dPrev," pts")}`:"primeira rodada (baseline)"}</div>
+    <div class="regua" title="Régua: <50 reprovada · 50–69 abaixo · 70–84 boa · ≥85 validada">
+      <i style="background:var(--bad)" class="${s<50?"on":""}"></i>
+      <i style="background:var(--lar2)" class="${s>=50&&s<70?"on":""}"></i>
+      <i style="background:var(--warn)" class="${s>=70&&s<85?"on":""}"></i>
+      <i style="background:var(--ok)" class="${s>=85?"on":""}"></i>
+    </div>`;
+  const r=RODADAS[last], f=falhas(r), regs=last>0?regsEntre(RODADAS[last-1],r):[];
+  const cro=cronicos(), v=veredito(last);
+  const vermap={confirmada:["var(--ok)","✔ Hipótese confirmada"],refutada:["var(--bad)","✘ Hipótese refutada"],parcial:["var(--warn)","◐ Hipótese parcialmente confirmada"]};
+  $("resumo").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><b>${fdata(r.data)}</b><span>rodada #${N}</span></div>
+      <div class="kpi"><b style="color:${f.filter(x=>x.zero).length?"var(--bad)":"var(--ok)"}">${f.filter(x=>x.zero).length}</b><span>reprovados</span></div>
+      <div class="kpi"><b style="color:var(--warn)">${f.filter(x=>!x.zero).length}</b><span>parciais</span></div>
+      <div class="kpi"><b style="color:${regs.length?"var(--bad)":"var(--ok)"}">${regs.length}</b><span>regressões</span></div>
+      <div class="kpi"><b style="color:${cro.length?"var(--lar2)":"var(--ok)"}">${cro.length}</b><span>crônicos (3+ rodadas)</span></div>
+    </div>
+    <dl class="ctxgrid">
+      <dt>Mudança</dt><dd>${r.contexto?.mudanca||"—"}</dd>
+      <dt>Motivo</dt><dd>${r.contexto?.motivo||"—"}</dd>
+      <dt>Hipótese</dt><dd>${r.contexto?.hipotese||"—"}${r.contexto?.alvo?.length?` <span class="mini">(alvo: ${r.contexto.alvo.join(", ")})</span>`:""}</dd>
+      <dt>Observações</dt><dd>${r.obs||"—"}</dd>
+    </dl>
+    ${v?`<div class="vered" style="border-left:3px solid ${vermap[v.s][0]}"><b style="color:${vermap[v.s][0]}">${vermap[v.s][1]}</b> — ${v.txt}</div>`:""}`;
+}
+
+function sparkSVG(vals,cor){
+  const w=84,h=26;
+  if(vals.length<2) return `<svg class="spark" width="${w}" height="${h}"><circle cx="${w/2}" cy="${h/2}" r="2.5" fill="${cor}"/></svg>`;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1))*(w-6)+3},${h-3-(v/100)*(h-6)}`).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}"><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+function renderCards(){
+  const gp=$("grid-principais"), ga=$("grid-apoio");
+  gp.innerHTML=""; ga.innerHTML="";
+  for(const [cid,cat] of Object.entries(CHECKLIST)){
+    const c=CALC[last].cats[cid], main=cat.peso>1;
+    const d=last>0 ? c.pct-CALC[last-1].cats[cid].pct : null;
+    const serie=CALC.map(x=>x.cats[cid].pct);
+    const fx=faixa(c.pct);
+    const itensHTML=Object.entries(cat.itens).map(([iid,idef])=>{
+      const it=norm(RODADAS[last].itens[iid]);
+      const cls=it.p===idef.max?"full":(it.p===0?"zero":"part");
+      return `<div class="item">
+        <div class="l1"><span><span class="id">${iid}</span>${idef.t}${idef.q?" 🔎":""}</span>
+        <span class="pts ${cls}">${fmt(it.p)}/${idef.max}</span></div>
+        ${it.ev?`<div class="ev">${it.ev}</div>`:""}
+        ${it.fix?`<div class="fix">${it.fix}</div>`:""}</div>`;
+    }).join("");
+    const el=document.createElement("div");
+    el.className="cat"+(main?" main":"");
+    el.innerHTML=`<div class="hd"><span class="nm"><i>${cid}</i>${cat.nome}</span><span class="peso${main?"":" p1"}">peso ×${cat.peso}</span></div>
+      <div class="val"><span class="pct">${fmt(c.pct)}<small>%</small></span><span class="delta">${deltaHTML(d," pp")}</span></div>
+      <div class="bar"><i style="width:${c.pct}%;background:${fx.hex}"></i></div>
+      <div class="ft">${sparkSVG(serie,CORES[cid])}<span class="chev">▼ itens</span></div>
+      <div class="itens">${itensHTML}</div>`;
+    el.addEventListener("click",()=>el.classList.toggle("open"));
+    (main?gp:ga).appendChild(el);
+  }
+}
+
+function renderFila(){
+  const r=RODADAS[last];
+  const regs=last>0?regsEntre(RODADAS[last-1],r):[];
+  const regIds=new Set(regs.map(x=>x.id));
+  const lista=falhas(r).map(f=>({...f, reg:regIds.has(f.id)}))
+    .sort((a,b)=> (b.reg-a.reg) || (b.peso-a.peso) || ((b.max-b.p)-(a.max-a.p)));
+  $("fila").innerHTML = lista.slice(0,6).map(f=>{
+    const bd=f.reg?`<span class="badge b-reg">REGRESSÃO</span>`:(f.zero?`<span class="badge b-rep">reprovado</span>`:`<span class="badge b-par">parcial</span>`);
+    return `<li><span><span class="id" style="font-family:var(--mono);color:var(--mut2)">${f.id}</span> ${itemDef(f.id).t}
+      ${f.fix?`<span class="fix" style="display:inline;margin-left:6px">${f.fix}</span>`:""}</span>
+      <span style="margin-left:auto;display:flex;gap:8px;align-items:center">${bd}
+      <span class="mini" style="font-family:var(--mono)">×${f.peso} · ${fmt(f.p)}/${f.max}</span></span></li>`;
+  }).join("") || `<li>Nenhum item falhou — página no teto do checklist ✔</li>`;
+}
+
+/* -------- evolução -------- */
+function renderChips(){
+  $("chips").innerHTML = Object.entries(CHECKLIST).map(([cid,cat])=>
+    `<button class="chip" data-c="${cid}" style="--cc:${CORES[cid]}">${cid} · ${cat.nome}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const c=b.dataset.c;
+      if(chipsOn.has(c)){chipsOn.delete(c);b.classList.remove("on");b.style.color="";}
+      else{chipsOn.add(c);b.classList.add("on");b.style.color=CORES[c];}
+      renderChart();
+    });
+  });
+}
+function renderChart(){
+  const W=760,H=280,pl=42,pr=14,pt=16,pb=34;
+  const x=i=> N>1 ? pl+i*((W-pl-pr)/(N-1)) : (W/2);
+  const y=v=> H-pb-(v/100)*(H-pt-pb);
+  let s="";
+  // guias da régua
+  for(const g of [50,70,85,100]){
+    s+=`<line x1="${pl}" y1="${y(g)}" x2="${W-pr}" y2="${y(g)}" stroke="var(--line)" stroke-dasharray="${g===100?"":"4 5"}" stroke-width="1"/>
+        <text x="${pl-8}" y="${y(g)+4}" text-anchor="end" fill="var(--mut2)" font-size="11" font-family="var(--mono)">${g}</text>`;
+  }
+  // linhas de categoria ativas
+  for(const cid of chipsOn){
+    const pts=CALC.map((c,i)=>`${x(i)},${y(c.cats[cid].pct)}`).join(" ");
+    s+=`<polyline points="${pts}" fill="none" stroke="${CORES[cid]}" stroke-width="1.8" opacity=".75"/>`;
+  }
+  // score final
+  const pts=CALC.map((c,i)=>`${x(i)},${y(c.score)}`).join(" ");
+  s+=`<polyline points="${pts}" fill="none" stroke="var(--txt)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  CALC.forEach((c,i)=>{
+    const fx=faixa(c.score);
+    s+=`<circle cx="${x(i)}" cy="${y(c.score)}" r="5.5" fill="${fx.hex}" stroke="var(--bg)" stroke-width="2"><title>Rodada #${i+1} · ${fdata(RODADAS[i].data)} — score ${fmt(c.score)}</title></circle>
+        <text x="${x(i)}" y="${y(c.score)-12}" text-anchor="middle" fill="var(--txt)" font-size="12.5" font-weight="600" font-family="var(--mono)">${fmt(c.score)}</text>
+        <text x="${x(i)}" y="${H-12}" text-anchor="middle" fill="var(--mut)" font-size="11.5" font-family="var(--mono)">#${i+1} · ${fdata(RODADAS[i].data,true)}</text>`;
+  });
+  $("chart").innerHTML=s;
+}
+
+/* -------- comparação -------- */
+function buildCmp(){
+  const opts=RODADAS.map((r,i)=>`<option value="${i}">#${i+1} · ${fdata(r.data)} · ${fmt(CALC[i].score)} pts</option>`).join("");
+  $("selA").innerHTML=opts; $("selB").innerHTML=opts;
+  $("selA").value=Math.max(0,N-2); $("selB").value=last;
+  $("selA").addEventListener("change",renderCmp);
+  $("selB").addEventListener("change",renderCmp);
+  renderCmp();
+}
+function renderCmp(){
+  const ia=+$("selA").value, ib=+$("selB").value;
+  const A=RODADAS[ia], B=RODADAS[ib];
+  // veredito (só quando B é a rodada imediatamente seguinte a A)
+  const v = (ib===ia+1) ? veredito(ib) : null;
+  const vermap={confirmada:["var(--ok)","✔ confirmada"],refutada:["var(--bad)","✘ refutada"],parcial:["var(--warn)","◐ parcial"]};
+  $("cmp-vered").innerHTML = v
+    ? `<div class="vered" style="margin-bottom:14px;border-left:3px solid ${vermap[v.s][0]}">Hipótese da rodada #${ib+1} (<i>${B.contexto.hipotese}</i>): <b style="color:${vermap[v.s][0]}">${vermap[v.s][1]}</b> — ${v.txt}</div>`
+    : (ib===ia+1 && ib>0 ? `<div class="vered" style="margin-bottom:14px">Rodada #${ib+1} sem hipótese registrada (mudança cega ou baseline).</div>` : "");
+  // regressões
+  if(ia===ib){ $("cmp-reg").innerHTML=`<div class="regbox ok">Mesma rodada nos dois lados — escolha rodadas diferentes.</div>`; }
+  else{
+    const regs=regsEntre(A,B), gan=ganhosEntre(A,B);
+    $("cmp-reg").innerHTML = regs.length
+      ? `<div class="regbox"><b>⚠ ${regs.length} regressão(ões)</b> — mesmo que o score total tenha subido: ${regs.map(g=>`<span style="font-family:var(--mono)">${g.id}</span> (${fmt(g.de)}→${fmt(g.para)})`).join(" · ")}</div>`
+      : `<div class="regbox ok"><b>✔ Nenhuma regressão</b> entre as rodadas selecionadas${gan.length?` · ${gan.length} item(ns) subiram`:""}.</div>`;
+  }
+  // tabela de itens que mudaram
+  let rows="";
+  for(const [cid,cat] of Object.entries(CHECKLIST))
+    for(const [iid,idef] of Object.entries(cat.itens)){
+      const pa=norm(A.itens[iid]).p, pb=norm(B.itens[iid]).p;
+      if(pa!==pb){
+        const d=pb-pa;
+        rows+=`<tr><td><span class="id" style="font-family:var(--mono);color:var(--mut2)">${iid}</span> ${idef.t}</td>
+          <td class="num">${fmt(pa)}</td><td class="num">${fmt(pb)}</td>
+          <td class="num ${d>0?"up":"down"}">${sgn(d)}</td></tr>`;
+      }
+    }
+  $("cmp-itens").innerHTML = rows
+    ? `<table><thead><tr><th>Item</th><th class="num">#${ia+1}</th><th class="num">#${ib+1}</th><th class="num">Δ</th></tr></thead><tbody>${rows}</tbody></table>`
+    : `<p class="mini">Nenhum item mudou entre as rodadas.</p>`;
+  // métricas objetivas
+  const nomes=[...new Set([...(A.metricas||[]).map(m=>m.n), ...(B.metricas||[]).map(m=>m.n)])];
+  let mr="";
+  for(const nm of nomes){
+    const ma=(A.metricas||[]).find(m=>m.n===nm), mb=(B.metricas||[]).find(m=>m.n===nm);
+    let dh=`<span class="neu">—</span>`;
+    if(ma&&mb&&typeof ma.v==="number"&&typeof mb.v==="number"){
+      const d=mb.v-ma.v, ref=mb.b||ma.b;
+      const bom = ref==="menor" ? d<0 : (ref==="maior" ? d>0 : null);
+      dh = Math.abs(d)<1e-9 ? `<span class="neu">=</span>`
+        : `<span class="${bom===null?"neu":(bom?"up":"down")}">${sgn(d)}</span>`;
+    }
+    mr+=`<tr><td>${nm}</td><td class="num">${ma?fmt(ma.v)+(ma.u?" "+ma.u:""):"—"}</td>
+      <td class="num">${mb?fmt(mb.v)+(mb.u?" "+mb.u:""):"—"}</td><td class="num">${dh}</td></tr>`;
+  }
+  $("cmp-met").innerHTML = `<table><thead><tr><th>Métrica</th><th class="num">#${ia+1}</th><th class="num">#${ib+1}</th><th class="num">Δ</th></tr></thead><tbody>${mr}</tbody></table>`;
+}
+
+function renderHist(){
+  let rows="";
+  RODADAS.forEach((r,i)=>{
+    const s=CALC[i].score, fx=faixa(s);
+    const d=i>0 ? s-CALC[i-1].score : null;
+    const f=falhas(r), regs=i>0?regsEntre(RODADAS[i-1],r).length:0;
+    rows+=`<tr>
+      <td class="num">#${i+1}</td><td>${fdata(r.data)}${r.demo?' <span class="mini">(demo)</span>':""}</td>
+      <td class="num" style="font-weight:700">${fmt(s)}</td>
+      <td class="num">${i>0?deltaHTML(d):'<span class="neu">—</span>'}</td>
+      <td><span class="faixa ${fx.cls}" style="font-size:11px;padding:2px 9px">${fx.label}</span></td>
+      <td class="num">${f.filter(x=>x.zero).length}</td>
+      <td class="num ${regs?"down":""}">${regs||"—"}</td>
+      <td class="mini">${r.obs||""}</td></tr>`;
+  });
+  $("hist").innerHTML=`<thead><tr><th>#</th><th>Data</th><th class="num">Score</th><th class="num">Δ</th><th>Faixa</th><th class="num">Reprov.</th><th class="num">Regress.</th><th>Observações</th></tr></thead><tbody>${rows}</tbody>`;
+}
+</script>
+</body>
+</html>
