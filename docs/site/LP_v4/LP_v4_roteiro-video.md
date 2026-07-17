@@ -168,8 +168,10 @@ fresador (troca de origem/offset).
   contraste ≥4.5:1 — legível no celular (o vídeo será visto pequeno).
 - **Cursor:** sempre visível; halo (`.target-halo`) 300ms antes de cada clique; movimento
   suavizado (ease), nunca teleporte.
-- **Peso-alvo:** MP4 H.264 ≤8MB (41s) + WebM; teaser ≤1,5MB (substitui o atual
-  `hero-demo-loop.mp4`).
+- **Peso-alvo:** MP4 H.264 ≤8MB (41s) + WebM; teaser 720p ≤1,5MB (substitui o atual
+  `hero-demo-loop.mp4`). **Encode e embed:** seguir a ficha 🎬 VIDEO-01 do `03-SPEC-IMAGENS.md`
+  §5 + `02-DS-PAGINA.md` §8.1 (sem faixa de áudio, faststart, `preload="none"` no principal,
+  posters obrigatórios).
 - **Sem som** (nem trilha) — autoplay silencioso é regra de navegador e o chão de fábrica não
   ouve vídeo.
 

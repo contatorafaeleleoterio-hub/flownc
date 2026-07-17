@@ -234,12 +234,49 @@ Componentes novos a espelhar em `02-DS-PAGINA.html` quando aprovado: microlinha 
 micro-animação G54→G55, container de vídeo com legendas, badge de data do beta. Os demais
 (btn-primary, card, accordion, form) já estão cobertos nos §2–§4.
 
+### 8.1 Performance — especificações vinculantes da LP v4 (aplicar no Estágio 3/HTML)
+
+> Meta: página leve no 4G do chão de fábrica. **Orçamento:** carga inicial (HTML + CSS + JS +
+> fontes + mídia acima da dobra) ≤ **1,5 MB** · **LCP < 2,5s** em 4G · **CLS < 0,1** ·
+> Lighthouse mobile ≥ **90**.
+
+**Vídeo (regras de embed):**
+- **Seção 2 (principal):** `<video controls playsinline preload="none" poster="…">` — o vídeo
+  **não baixa no carregamento da página**; só quando o lead aperta play. Poster = frame real
+  (WebP q80). É a regra de maior impacto na performance.
+- **Topo (teaser):** `<video autoplay muted loop playsinline preload="metadata" poster="…">`,
+  720p, ≤1,5 MB. Com `prefers-reduced-motion`: sem autoplay — mostra o poster com botão play.
+- **Duas fontes por vídeo:** `<source>` WebM primeiro, MP4 depois (o navegador escolhe a menor
+  que ele suporta).
+- **Encode:** ficha 🎬 VIDEO-01 no `03-SPEC-IMAGENS.md` §5 (H.264 faststart, sem faixa de
+  áudio, CRF, comandos prontos).
+
+**Imagens:**
+- WebP q82, par @2x/@1x (regra do §4); `width`/`height` explícitos em TODA `<img>` (zero CLS).
+- Abaixo da dobra (print SmartScreen, fundo da Seção 9): `loading="lazy" decoding="async"`.
+- Fundo do hero = elemento LCP: **nunca lazy** — servir @1x por padrão e @2x só em tela retina
+  (`image-set()`/media query) + prioridade alta (`fetchpriority="high"` ou preload).
+
+**Fontes:**
+- IBM Plex Sans/Mono **locais**, só WOFF2, `font-display: swap`; máximo 2 famílias / 4 pesos;
+  `<link rel="preload" as="font">` apenas no peso usado pelo H1.
+
+**CSS/JS:**
+- CSS próprio, único e minificado (tokens deste DS) — **sem framework**. JS vanilla com
+  `defer`, alvo ≤ ~10 KB (IntersectionObserver das animações + formulário + sync do vídeo) —
+  **sem jQuery/GSAP/biblioteca externa**. Nenhum terceiro além do Cloudflare Web Analytics
+  (sem cookies), se usado.
+
+**Hospedagem (Cloudflare Pages):** limite de 25 MB por arquivo — vídeos ≤8 MB passam folgados;
+deploy conforme `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md`.
+
 ---
 
 ## 9. Changelog
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.3 | 2026-07-17 | §8.1 novo: especificações vinculantes de PERFORMANCE da LP v4 (orçamento de página, embed de vídeo com `preload="none"`/teaser 720p, imagens LCP/lazy, fontes WOFF2, JS ≤10KB sem lib, Cloudflare). Encode do vídeo detalhado na ficha VIDEO-01 do `03-SPEC` §5. |
 | v2.2 | 2026-07-17 | Decisão do Mestre: **imagem gerada por IA liberada** no site (antipadrão do §5 revogado; §7.2 ajustado) — permanece proibido IA simulando tela do app/prova. |
 | v2.1 🔶 | 2026-07-17 | §8 novo: receita visual e mapa de seções da LP v4 (🔶 PROPOSTA, Estágio 2 do protocolo especializado) — fundos claro/escuro por seção, vídeo demo como única tela do app, 2 fotos industriais de fundo, print só no SmartScreen; changelog renumerado para §9. |
 | v2.0 | 2026-07-04 | Refatoração: criado o par navegável `02-DS-PAGINA.html` (menu lateral, capa de marca, demos vivas); tokens do Tema Claro VC (§6); tokens e diretrizes de fotografia industrial e estilo de imagem (§7); antipadrões ampliados (IA, emoji estrutural, laranja fora de papel); componentes do plano de melhorias documentados no HTML (roi-lead, chip-alt, smartscreen-details, badge SVG) com status 🔶 até aprovação. |

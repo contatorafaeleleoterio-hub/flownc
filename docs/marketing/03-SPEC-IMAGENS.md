@@ -182,6 +182,23 @@ Como as imagens são telas do aplicativo real rodando no Windows, o agente ou op
 | **ICON-LP-04..08** | 4 e 5 | Ícones pequenos dos 3 passos e das 5 funções (mesmo padrão §4) | A produzir (inline) |
 | **ANIM-01** | 4 · Passo 2 | Micro-animação `G54 → G55` numa lista de arquivos — HTML/CSS puro (não é imagem); respeitar `prefers-reduced-motion` | A produzir (código) |
 
+### 🎬 VIDEO-01 — Especificação técnica de entrega (encode e embed)
+
+- **Principal (Seção 2):** 1920×1080, 30fps, H.264 (perfil High, `yuv420p`), CRF ~23, **sem
+  faixa de áudio** (`-an` — não é só "mudo": a faixa é removida, arquivo menor e autoplay nunca
+  bloqueia), **`-movflags +faststart`** (índice no início — começa a tocar antes de baixar
+  inteiro), alvo **≤8 MB**. Segunda fonte WebM/VP9 (CRF ~32), ~30% menor.
+- **Teaser (Topo):** corte do mesmo vídeo, **1280×720**, 30fps, mesmas regras, alvo **≤1,5 MB**.
+- **Posters (obrigatórios):** 1 frame real de cada (principal = cena 2 do roteiro; teaser =
+  momento-wow dos chips), WebP q80, no tamanho do player.
+- **Comandos de referência (ffmpeg):**
+  - MP4: `ffmpeg -i entrada.mp4 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart saida.mp4`
+  - WebM: `ffmpeg -i entrada.mp4 -an -c:v libvpx-vp9 -crf 32 -b:v 0 saida.webm`
+  - Poster: `ffmpeg -i saida.mp4 -ss 00:00:03 -frames:v 1 poster.png` (converter para WebP q80)
+- **Embed no HTML:** regras vinculantes no `02-DS-PAGINA.md` §8.1 — `preload="none"` + poster
+  no principal (não baixa junto com a página); `autoplay muted loop playsinline
+  preload="metadata"` só no teaser; `<source>` WebM antes do MP4; GIF proibido para vídeo.
+
 ---
 
 ## 6. Checklist de Verificação para Sessões de Design
