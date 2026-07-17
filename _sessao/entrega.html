@@ -244,53 +244,97 @@
   <script id="entrega-data" type="application/json">
   {
     "meta": {
-      "id_sessao": "SESSAO-EXEMPLO-01",
-      "data": "2026-07-13",
-      "titulo": "Modelo Canônico de Entrega Interativa — Mesa de Trabalho",
-      "status": "CONCLUÍDO",
-      "agente": "Gemini 3 Pro (High)"
+      "id_sessao": "REFINO-LP-V4-ETAPAS-1-5",
+      "data": "2026-07-17",
+      "titulo": "Refino LP v4 — Etapas 1 a 5 concluídas (aguarda GATE do Mestre)",
+      "status": "AGUARDA GATE",
+      "agente": "Claude"
     },
     "resumo_execucao": [
-      "Criação do Painel Canônico de Entrega Interativa (docs/_canonico/11-ENTREGA-INTERATIVA.html) para padronizar e agilizar o handoff de todas as sessões.",
-      "Arquitetura de isolamento de sessão (_sessao/) implementada para concentrar os artefatos de trabalho e manter a raiz limpa durante a execução.",
-      "Botões inteligentes de 1 clique com suporte nativo ao protocolo Windows (flownc-cmd://) e cópia de comando para o Explorer e Bloco de Notas."
+      "Etapas 1-5 do refino executadas: relatório de auditoria + fundação técnica (IBM Plex local, :root canônico do DS, 6 copy-fixes, bugs mobile) + tipografia/ritmo (escala DS, fechos grandes, eyebrows mono) + componentes (ícones novos, mini-diff, mock SmartScreen fiel, chevron FAQ, microinterações do form, footer 3 colunas).",
+      "QA verde: fontes ativas, overflow 0px em 1366/390, âncoras ok, accordion via teclado, form validado (erro+shake / caminho 404), peso inicial 303 KB de 1536 KB.",
+      "Falta a Etapa 6 (GATE): Mestre revisa no navegador e decide as animações por número (1, 2, 4, 7, 8, 10, 12). VIDEO-01 e SMART-02 seguem como placeholders."
     ],
     "arquivos": [
       {
-        "nome": "11-ENTREGA-INTERATIVA.html",
-        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
-        "tipo": "HTML Canônico",
-        "descricao": "Contrato visual e estrutural do painel interativo de entregas.",
+        "nome": "Relatório de Auditoria e Refino — LP v4",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\relatorio-refino-lp-v4.html",
+        "tipo": "Relatório HTML",
+        "descricao": "Auditoria da execução do Gemini (conformidade, copy, DS, bugs, design) + receita do refino em 6 etapas + capturas atuais.",
         "acao_padrao": "browser",
-        "url_web": "file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/_canonico/11-ENTREGA-INTERATIVA.html"
+        "url_web": ""
       },
       {
-        "nome": "LEIA-ME-SESSAO.md",
-        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\LEIA-ME-SESSAO.md",
-        "tipo": "Contexto",
-        "descricao": "Guia explicativo da mesa de trabalho isolada (_sessao/).",
+        "nome": "PLANO-EXECUCAO-LP-V4.md",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\PLANO-EXECUCAO-LP-V4.md",
+        "tipo": "Plano de execução",
+        "descricao": "Roteiro completo para outro agente criar, validar, promover e publicar a LP v4 sem reabrir decisões já aprovadas.",
         "acao_padrao": "notepad",
         "url_web": ""
       },
       {
-        "nome": "AGENTS.md",
-        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\AGENTS.md",
-        "tipo": "Regra Global",
-        "descricao": "Atualizado com as regras obrigatórias de entrega em HTML para Claude, Gemini e Codex.",
+        "nome": "LP v4 em refino - index.html",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\site\\_refino\\lp-v4\\index.html",
+        "tipo": "HTML",
+        "descricao": "Primeira versão funcional da LP v4 em área de refino, com copy aprovada e placeholders controlados para vídeo e SmartScreen.",
+        "acao_padrao": "browser",
+        "url_web": ""
+      },
+      {
+        "nome": "lp-v4.css",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\site\\_refino\\lp-v4\\assets\\css\\lp-v4.css",
+        "tipo": "CSS",
+        "descricao": "Estilos responsivos da LP v4 seguindo os tokens do DS da página de vendas.",
         "acao_padrao": "notepad",
+        "url_web": ""
+      },
+      {
+        "nome": "lp-v4.js",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\site\\_refino\\lp-v4\\assets\\js\\lp-v4.js",
+        "tipo": "JavaScript",
+        "descricao": "JS vanilla para reveal, accordion, sticky CTA, teaser, micro-animação G54→G55 e formulário de lead.",
+        "acao_padrao": "notepad",
+        "url_web": ""
+      },
+      {
+        "nome": "Screenshot desktop QA",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\lp-v4-refino-1366-scrolled.png",
+        "tipo": "PNG",
+        "descricao": "Captura desktop 1366px após rolagem para disparar as animações de entrada.",
+        "acao_padrao": "browser",
+        "url_web": ""
+      },
+      {
+        "nome": "Screenshot mobile QA",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\lp-v4-refino-390-scrolled.png",
+        "tipo": "PNG",
+        "descricao": "Captura mobile 390px após rolagem para validar responsividade e ausência de overflow.",
+        "acao_padrao": "browser",
+        "url_web": ""
+      },
+      {
+        "nome": "entrega.html",
+        "caminho_absoluto": "c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\entrega.html",
+        "tipo": "Entrega interativa",
+        "descricao": "Painel de entrega atualizado com o resumo e o link do plano criado.",
+        "acao_padrao": "browser",
         "url_web": ""
       }
     ],
     "comandos_qa": [
       {
-        "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/",
-        "descricao": "Suíte completa de testes (276 testes com zero regressão)"
+        "comando": "node --check docs/site/_refino/lp-v4/assets/js/lp-v4.js",
+        "descricao": "Validar sintaxe do JS da LP v4"
+      },
+      {
+        "comando": "rg -n \"editor em lote|editor de G-code em lote|Editor CNC em lote|backup|gravar\" docs/site/_refino/lp-v4",
+        "descricao": "Confirmar que a área de refino não contém termos proibidos da LP v4"
       }
     ],
     "proximos_passos": [
-      "Manter a aba da mesa de trabalho (_sessao/entrega.html) aberta no navegador durante o desenvolvimento.",
-      "Dar F5 sempre que o agente responder que concluiu a etapa da sessão.",
-      "Ao encerrar a sessão, rodar o protocolo de arquivamento para mover o resumo para docs/entregas_realizadas/."
+      "Revisar visualmente docs/site/_refino/lp-v4/index.html no navegador.",
+      "Produzir o VIDEO-01 final e o print real SMART-02 para substituir os placeholders.",
+      "Depois da aprovação, promover para docs/site/index.html, atualizar o e-mail em functions/api/lead.js e publicar seguindo o protocolo de deploy."
     ]
   }
   </script>

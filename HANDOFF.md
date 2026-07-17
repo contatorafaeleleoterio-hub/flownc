@@ -1,3 +1,21 @@
+# Handoff — FlowNC — 2026-07-17c (Refino LP v4 — 6/6 etapas concluídas)
+
+Status: doc/marketing (não bumpa versão). Branch `preview-melhorias`.
+Feito nesta sessão (plano `_sessao/PLANO-REFINO-LP-V4.md`, auditoria da execução do Gemini):
+- Etapa 1: relatório interativo `_sessao/relatorio-refino-lp-v4.html` (auditoria + antes/depois) + `entrega.html`.
+- Etapa 2: IBM Plex local (4 WOFF2 Latin1 + OFL em `docs/site/assets/fonts/`), `:root` canônico do DS, 6 copy-fixes, bugs mobile/fallback/interval, logo cinza no rodapé.
+- Etapa 3: escala `--f-h1/h2/h3`, fechos como momentos grandes, eyebrows mono `01 / Demo`…`06 / FAQ`, ritmo 80/120px, moldura canônica do vídeo.
+- Etapa 4: 8 ícones SVG novos (grid 24/stroke 2), Problema em blocos tipográficos, mini-lista + mini-diff nos passos, mock fiel do SmartScreen, chevron FAQ, microinterações do form, footer 3 colunas.
+- Etapa 5: QA verde (fontes ativas, overflow 0, âncoras ok, form 2 caminhos, peso 303 KB/1,5 MB) via `_sessao/capturar_refino_qa.py`.
+- Etapa 6 (GATE): Mestre aprovou animações 1, 2, 4 (implementadas) + ratificou 10; 7/8/12 reprovadas — `docs/site/LP_v4/LP_v4_animacoes.md` atualizado. Anim. 6 aguarda VIDEO-01.
+Onde parou: refino 6/6 pronto em `docs/site/_refino/lp-v4/`; Mestre relatou "não vi animação" — provável rapidez/one-shot; teste sugerido (G54→G55 do passo 2 roda em loop), sem resposta ainda.
+Próximo passo: confirmar animações com o Mestre → VIDEO-01 (Mestre produzindo) + SMART-02 → promoção a `docs/site/index.html` + `lead.js` + deploy só com ordem.
+Blockers: nenhum.
+Arquivos: `docs/site/_refino/lp-v4/*` · `docs/site/assets/fonts/*` (novos) · `_sessao/{relatorio-refino-lp-v4.html, capturar_refino_qa.py, entrega.html, capturas}` · `LP_v4_animacoes.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-17b (Validador — revisão estrutural + DASHBOARD.html)
 
 Status: doc-only (operacional), não mexe no app. Branch `preview-melhorias`.

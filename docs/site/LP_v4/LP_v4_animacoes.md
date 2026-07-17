@@ -1,7 +1,7 @@
 # LP_v4_animacoes — Sugestões de animação da página de vendas
 
 Data: 2026-07-17 · Origem: sessão de refinamento visual com o Mestre.
-Status: **SUGESTÕES PROPOSTAS** — o Mestre aprova por número; item aprovado fica ✅, reprovado fica ~~riscado~~.
+Status: **DECIDIDO PELO MESTRE (2026-07-17, gate do refino)** — item aprovado fica ✅, reprovado fica ~~riscado~~.
 Objetivo: prender o lead com animação profissional e sóbria (B2B industrial), nunca "parque de diversões".
 
 Documentos-irmãos: `LP_v4_aprovado.md` (estrutura/receita visual) · `LP_v4_copy-secoes.md` (copy) ·
@@ -19,18 +19,18 @@ contratos `docs/marketing/01-COPY` (PARTE E) / `02-DS` (§8) / `03-SPEC` (§5).
 
 | # | Animação | Onde | Esforço | Status |
 |---|---|---|---|---|
-| 1 | Entrada em cascata no Topo | Seção 1 | pequeno | 🔶 proposta |
-| 2 | Sublinhado que se desenha no H1 | Seção 1 | pequeno | 🔶 proposta |
-| 3 | Revelação ao rolar (base da página) | todas | pequeno | 🔶 proposta |
-| 4 | Dores em sequência | Seção 3 | pequeno | 🔶 proposta |
-| 5 ⭐ | Micro-animação G54→G55 | Seção 4 | intermediário | 🔶 proposta |
-| 6 ⭐ | Legendas sincronizadas com o vídeo | Seção 2 | intermediário | 🔶 proposta |
-| 7 | Números que se desenham | Seção 4 | pequeno | 🔶 proposta |
-| 8 | Pulso no botão final | Seção 9 + botão fixo | pequeno | 🔶 proposta |
-| 9 | Botão fixo inteligente | global | pequeno | 🔶 proposta |
-| 10 | Header que encolhe ao rolar | global | pequeno | 🔶 proposta |
-| 11 | Microinterações do formulário | Seção 9 | pequeno | 🔶 proposta |
-| 12 | Respiração do fundo do topo (opcional) | Seção 1 | pequeno | 🔶 proposta |
+| 1 | Entrada em cascata no Topo | Seção 1 | pequeno | ✅ aprovada + implementada |
+| 2 | Sublinhado que se desenha no H1 | Seção 1 | pequeno | ✅ aprovada + implementada |
+| 3 | Revelação ao rolar (base da página) | todas | pequeno | ✅ prevista no contrato, implementada |
+| 4 | Dores em sequência | Seção 3 | pequeno | ✅ aprovada + implementada |
+| 5 ⭐ | Micro-animação G54→G55 | Seção 4 | intermediário | ✅ prevista no contrato, implementada |
+| 6 ⭐ | Legendas sincronizadas com o vídeo | Seção 2 | intermediário | 🔶 aguarda VIDEO-01 (legendas estáticas até lá) |
+| ~~7~~ | ~~Números que se desenham~~ | Seção 4 | pequeno | ~~reprovada (sobriedade)~~ |
+| ~~8~~ | ~~Pulso no botão final~~ | Seção 9 + botão fixo | pequeno | ~~reprovada (sobriedade)~~ |
+| 9 | Botão fixo inteligente | global | pequeno | ✅ prevista no contrato, implementada |
+| 10 | Header que encolhe ao rolar | global | pequeno | ✅ ratificada (já implementada) |
+| 11 | Microinterações do formulário | Seção 9 | pequeno | ✅ prevista no contrato, implementada |
+| ~~12~~ | ~~Respiração do fundo do topo (opcional)~~ | Seção 1 | pequeno | ~~reprovada (sobriedade)~~ |
 
 ⭐ = maior impacto para prender o lead (recomendação do agente).
 

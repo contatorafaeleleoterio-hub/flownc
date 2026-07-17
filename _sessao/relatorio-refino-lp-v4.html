@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowNC — Relatório de Auditoria e Refino · LP v4</title>
+  <style>
+    :root {
+      --bg-dark: #0A0E1A;
+      --surface-dark: #111827;
+      --surface-dark-2: #1F2937;
+      --border-dark: #374151;
+      --tx-1-dark: #F9FAFB;
+      --tx-2-dark: #D1D5DB;
+      --tx-3-dark: #9CA3AF;
+      --brand-blue: #2E6BE6;
+      --cta-orange: #F59E0B;
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --err: #EF4444;
+      --info: #3B82F6;
+      --mono: "Consolas", "Cascadia Code", "Courier New", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-dark); color: var(--tx-2-dark); font-family: var(--sans); line-height: 1.65; padding: 32px 20px 80px; }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header.rel { border-bottom: 1px solid var(--border-dark); padding-bottom: 24px; margin-bottom: 36px; }
+    .logo { display:inline-block; background: var(--brand-blue); color:#fff; font-weight:800; font-size:16px; padding:5px 12px; border-radius: var(--radius-md); letter-spacing:.05em; margin-bottom:14px; }
+    h1 { color: var(--tx-1-dark); font-size: 28px; line-height: 1.25; margin-bottom: 8px; }
+    .sub { color: var(--tx-3-dark); font-size: 14px; }
+    .badges { margin-top: 14px; display:flex; gap:8px; flex-wrap:wrap; }
+    .badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid var(--border-dark); }
+    .badge--ok { color: var(--ok); border-color: rgba(16,185,129,.4); }
+    .badge--warn { color: var(--warn); border-color: rgba(245,158,11,.4); }
+    .badge--err { color: var(--err); border-color: rgba(239,68,68,.4); }
+    .badge--blue { color: var(--info); border-color: rgba(59,130,246,.4); }
+
+    nav.toc { background: var(--surface-dark); border:1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 18px 22px; margin-bottom: 40px; font-size: 14px; }
+    nav.toc a { color: var(--info); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    nav.toc li { margin: 4px 0 4px 18px; }
+
+    section { margin-bottom: 48px; }
+    h2 { color: var(--tx-1-dark); font-size: 21px; margin-bottom: 6px; padding-top: 8px; }
+    h2 .num { color: var(--cta-orange); font-family: var(--mono); font-size: 15px; margin-right: 8px; }
+    .lead { color: var(--tx-3-dark); font-size: 14px; margin-bottom: 18px; }
+    h3 { color: var(--tx-1-dark); font-size: 16px; margin: 22px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface-dark); border-radius: var(--radius-md); overflow: hidden; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border-dark); border-radius: var(--radius-md); }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border-dark); vertical-align: top; }
+    th { background: var(--surface-dark-2); color: var(--tx-1-dark); font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    .st { font-weight: 700; white-space: nowrap; }
+    .st--ok { color: var(--ok); } .st--warn { color: var(--warn); } .st--err { color: var(--err); } .st--na { color: var(--tx-3-dark); }
+
+    ul.itens { margin: 8px 0 0 20px; }
+    ul.itens li { margin-bottom: 9px; }
+    code { font-family: var(--mono); font-size: 13px; background: var(--surface-dark-2); border: 1px solid var(--border-dark); padding: 1px 6px; border-radius: 4px; color: var(--tx-1-dark); }
+    .card { background: var(--surface-dark); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 16px; }
+    .card h3 { margin-top: 0; }
+    .pill { font-family: var(--mono); font-size: 12px; color: var(--cta-orange); }
+
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    figure { background: var(--surface-dark); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 10px; }
+    figure img { width: 100%; display: block; border-radius: 4px; }
+    figcaption { font-size: 12px; color: var(--tx-3-dark); margin-top: 8px; }
+
+    .receita li { margin-bottom: 6px; }
+    .footer-note { border-top: 1px solid var(--border-dark); padding-top: 18px; color: var(--tx-3-dark); font-size: 13px; }
+    @media (max-width: 600px) { h1 { font-size: 22px; } body { padding: 20px 14px 60px; } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header class="rel">
+    <span class="logo">FlowNC</span>
+    <h1>Auditoria da execução do Gemini — LP v4 <span style="color:var(--tx-3-dark)">·</span> Relatório de Refino</h1>
+    <p class="sub">Alvo: <code>docs/site/_refino/lp-v4/</code> (index.html + lp-v4.css + lp-v4.js) · Data: 2026-07-17 · Agente: Claude (mesa <code>_sessao/</code>)</p>
+    <div class="badges">
+      <span class="badge badge--ok">● Copy ~95% fiel à Parte E</span>
+      <span class="badge badge--err">● Fontes IBM Plex ausentes</span>
+      <span class="badge badge--warn">● Visual abaixo do padrão premium</span>
+      <span class="badge badge--blue">● Plano de refino em 6 etapas</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <strong style="color:var(--tx-1-dark)">Índice</strong>
+    <ul>
+      <li><a href="#veredito">0. Veredito em uma linha</a></li>
+      <li><a href="#conformidade">A. Conformidade com o plano de execução (12 etapas)</a></li>
+      <li><a href="#copy">B. Defeitos de copy (contrato Parte E)</a></li>
+      <li><a href="#ds">C. Divergências do Design System</a></li>
+      <li><a href="#bugs">D. Bugs funcionais</a></li>
+      <li><a href="#design">E. Diagnóstico de design — por que parece amador</a></li>
+      <li><a href="#capturas">F. Capturas atuais (antes do refino)</a></li>
+      <li><a href="#receita">G. Receita do refino (Etapas 2–5)</a></li>
+      <li><a href="#pendencias">H. Pendências fora do refino</a></li>
+    </ul>
+  </nav>
+
+  <section id="veredito">
+    <h2><span class="num">00</span>Veredito</h2>
+    <div class="card">
+      <p><strong style="color:var(--tx-1-dark)">A página funciona e respeita a copy congelada, mas o acabamento visual é amador.</strong> A estrutura (10 seções, âncoras, formulário, placeholders declarados) está correta. O que falta é exatamente o que separa uma página comum de uma página de vendas de alto valor: a fonte da marca nunca é carregada, os tokens divergem do DS, o miolo é genérico (cartões vazios, ícones toscos) e há bugs de mobile. Tudo corrigível sem reabrir copy nem estrutura — é trabalho de <em>craft</em>, não de reconstrução.</p>
+    </div>
+  </section>
+
+  <section id="conformidade">
+    <h2><span class="num">A</span>Conformidade com o plano de execução</h2>
+    <p class="lead">Verificação das 12 etapas de <code>_sessao/PLANO-EXECUCAO-LP-V4.md</code> contra o que existe em <code>_refino/lp-v4/</code>.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Etapa</th><th>Status</th><th>Observação</th></tr>
+      <tr><td>0 · Área de refino</td><td class="st st--ok">✅ ok</td><td>Criada; falta só <code>assets/media/</code>.</td></tr>
+      <tr><td>1 · HTML 10 seções</td><td class="st st--ok">✅ ok</td><td>Ordem e âncoras corretas, <code>data-versao</code> presente.</td></tr>
+      <tr><td>2 · CSS visual</td><td class="st st--warn">⚠️ parcial</td><td>Tema escuro/claro ok, mas tokens divergem do DS (seção C).</td></tr>
+      <tr><td>3 · Componentes</td><td class="st st--warn">⚠️ parcial</td><td>Todos existem; qualidade baixa (seção E).</td></tr>
+      <tr><td>4 · Formulário</td><td class="st st--ok">✅ ok</td><td>Payload/honeypot/mensagens corretos; <code>lead.js</code> corretamente adiado para a promoção.</td></tr>
+      <tr><td>5 · Ativos</td><td class="st st--na">⏳ pendente</td><td>VIDEO-01 (Mestre está produzindo) e SMART-02 são pendências conhecidas; placeholders declarados — ok em refino.</td></tr>
+      <tr><td>6 · Animações</td><td class="st st--warn">⚠️ violação leve</td><td>Implementou a nº 10 (header encolhe) sem aprovação por número.</td></tr>
+      <tr><td>7 · Performance</td><td class="st st--err">❌ falha grave</td><td><strong>Fontes IBM Plex não carregadas</strong> (nenhum <code>@font-face</code>); preload/defer/lazy ok.</td></tr>
+      <tr><td>8 · QA</td><td class="st st--err">❌ falhou</td><td>Bug de CTA no mobile, acentos errados, copy divergente no SmartScreen.</td></tr>
+      <tr><td>9–12 · Promoção/deploy</td><td class="st st--na">➖ n/a</td><td>Corretamente não executadas (dependem de aprovação do Mestre).</td></tr>
+    </table></div>
+  </section>
+
+  <section id="copy">
+    <h2><span class="num">B</span>Defeitos de copy <span class="pill">(copy é contrato — corrigir literal)</span></h2>
+    <ul class="itens">
+      <li><code>index.html:95</code> — "Voce conhece essa rotina:" → <strong>"Você conhece"</strong> (acento).</li>
+      <li><code>index.html:147</code> — "Voce ve o que muda…" → <strong>"Você vê"</strong>.</li>
+      <li><code>index.html:28</code> — CTA do header "Baixar gratis" → <strong>"Baixar grátis"</strong>.</li>
+      <li><strong>SmartScreen (E.7):</strong> texto foi reescrito — restaurar literal: "Clique em <strong>Mais informações → Executar assim mesmo</strong> e o FlowNC abre normalmente."; legenda do print ausente: "É esta tela azul. Ela aparece só na primeira vez que você abre cada versão."; o ⚠ entra como <strong>SVG</strong> (anti-padrão do DS proíbe emoji estrutural).</li>
+      <li><strong>Figcaption do hero inventada</strong> ("Monte uma troca, confira a fila…") — remover; no mobile o DS §8 manda o subtítulo virar a legenda do vídeo (reordenar, não duplicar).</li>
+      <li>Aria-labels sem acento ("Navegacao", "Previa", "Animacao") — corrigir.</li>
+    </ul>
+  </section>
+
+  <section id="ds">
+    <h2><span class="num">C</span>Divergências do Design System <span class="pill">(02-DS-PAGINA.md §1–§4, §8)</span></h2>
+    <ul class="itens">
+      <li><strong>Tokens errados/ausentes:</strong> <code>--tx-2-dark</code> deve ser <code>#94A3B8</code> (está <code>#CBD5E1</code>); <code>--tx-3-dark</code> deve ser <code>#64748B</code>; <code>--max-w</code> 1200px (está 1180); faltam <code>--f-*</code>, <code>--sp-*</code>, <code>--cta-orange-active</code>, <code>--ok-bg/--err-bg/--info</code>, <code>--shadow-lg</code>, <code>--img-overlay*</code>, <code>--img-filter</code>, <code>--vc-*</code>. Solução: colar o bloco <code>:root</code> canônico completo.</li>
+      <li><code>.btn-primary</code> do DS: altura 56px, padding 0 32px, fonte 18px bold (está 52/24/16).</li>
+      <li>Accordion do DS: <strong>chevron SVG girando 180°</strong> (está "+/−" em texto).</li>
+      <li>Hover de card ausente: <code>translateY(-3px)</code> + borda <code>--brand-blue</code>.</li>
+      <li>Rodapé: DS §8 manda <strong>logo em cinza</strong> (está colorida) — <code>grayscale(1)</code> + opacidade.</li>
+      <li>Pesos 800/900 usados no CSS <strong>não existem na IBM Plex</strong> (máx. 700) — normalizar para 600/700 ao ativar a fonte.</li>
+      <li>Escala tipográfica própria em vez de <code>--f-h1/h2/h3</code> do DS.</li>
+    </ul>
+  </section>
+
+  <section id="bugs">
+    <h2><span class="num">D</span>Bugs funcionais</h2>
+    <ul class="itens">
+      <li><strong>Mobile ≤390px:</strong> <code>.btn { white-space: nowrap }</code> + label "Me manda o link pra baixar no PC" + <code>width:100%</code> → texto estoura o botão (visível na captura 390px). Permitir quebra ou reduzir fonte no mobile.</li>
+      <li><code>image-set()</code> sem fallback <code>url()</code> e sem <code>-webkit-image-set</code> → navegador antigo fica sem foto de fundo no hero/fechamento.</li>
+      <li><code>setInterval</code> da animação G54→G55 roda para sempre mesmo fora da tela — pausar via IntersectionObserver.</li>
+      <li>Header mobile fica <strong>só com a logo</strong> (nav e CTA somem) e o botão fixo só aparece depois do hero → dobra mobile sem CTA. Proposta: CTA compacto no header mobile (decisão visual — mostrar no gate).</li>
+      <li>Capturas full-page enganam: <code>.reveal</code> (opacity 0) faz seções parecerem em branco — o script de QA precisa forçar <code>.is-visible</code> (artefato de captura, não bug do site).</li>
+    </ul>
+  </section>
+
+  <section id="design">
+    <h2><span class="num">E</span>Diagnóstico de design — por que parece amador</h2>
+    <div class="card"><h3>1. Fonte de sistema</h3><p>Sem IBM Plex, a marca não existe na página (nem na produção atual, diga-se).</p></div>
+    <div class="card"><h3>2. Miolo sem DNA industrial</h3><p>Poderia ser qualquer SaaS: nada de mono técnico, numeração, precisão. Receita aprovada: "tipografia protagonista + ícones SVG + 1 micro-animação".</p></div>
+    <div class="card"><h3>3. Cartões genéricos com espaço morto</h3><p>Step-cards de 270px quase vazios (passos 1 e 3); listas de features viraram tirinhas finas.</p></div>
+    <div class="card"><h3>4. Ícones SVG toscos</h3><p>Desenhados fora de grid; DS §7.3 pede linha 2px, grid 24px, cantos arredondados.</p></div>
+    <div class="card"><h3>5. Fechos de seção tratados como parágrafo comum</h3><p>"Não é falta de atenção. É ferramenta errada pro trabalho." é o soco da página — e está pequeno.</p></div>
+    <div class="card"><h3>6. Sem microdetalhe premium</h3><p>Sem hovers de card, transições pobres, placeholder do SmartScreen é um retângulo azul chapado, footer desequilibrado.</p></div>
+    <div class="card"><h3>7. Hierarquia frouxa</h3><p>Sem medida de leitura (linhas longas); espaçamentos uniformes sem ritmo — o DS §3 pede 80–120px desktop / 48–64 mobile com intenção.</p></div>
+  </section>
+
+  <section id="capturas">
+    <h2><span class="num">F</span>Capturas — antes e depois do refino</h2>
+    <h3>Antes (execução do Gemini)</h3>
+    <div class="shots">
+      <figure><img src="lp-v4-refino-1366.png" alt="Antes — desktop 1366px, topo"><figcaption>Antes · desktop 1366px — topo</figcaption></figure>
+      <figure><img src="lp-v4-refino-390-scrolled.png" alt="Antes — mobile 390px"><figcaption>Antes · mobile 390px — note o CTA estourando o botão</figcaption></figure>
+    </div>
+    <h3>Depois (Etapas 2–4 aplicadas — IBM Plex ativa, DS canônico, componentes refinados)</h3>
+    <div class="shots">
+      <figure><img src="lp-v4-DEPOIS-1366.png" alt="Depois — desktop 1366px, página completa"><figcaption>Depois · desktop 1366px — página completa</figcaption></figure>
+      <figure><img src="lp-v4-DEPOIS-390.png" alt="Depois — mobile 390px, página completa"><figcaption>Depois · mobile 390px — página completa</figcaption></figure>
+    </div>
+    <h3>QA da Etapa 5 (tudo verde)</h3>
+    <ul class="itens">
+      <li>IBM Plex Sans/Mono carregadas e ativas nos 2 viewports (verificado via <code>document.fonts</code>).</li>
+      <li>Overflow horizontal: 0px em 1366 e 390 · âncoras: nenhuma quebrada · accordion abre via teclado (Enter).</li>
+      <li>Form: e-mail inválido → mensagem do contrato + shake; e-mail válido com endpoint local 404 → mensagem de erro do contrato (caminho de erro provado).</li>
+      <li>Peso da carga inicial: <strong>303 KB</strong> (HTML+CSS+JS+4 fontes+imagens) — orçamento 1,5 MB folgado.</li>
+    </ul>
+  </section>
+
+  <section id="receita">
+    <h2><span class="num">G</span>Receita do refino (Etapas 2–5 do plano)</h2>
+    <div class="card receita">
+      <h3>Etapa 2 — Fundação técnica</h3>
+      <ul class="itens">
+        <li>IBM Plex Sans (400/600/700) + Mono (500) WOFF2 locais em <code>docs/site/assets/fonts/</code> (produção herda); <code>font-display: swap</code>, preload só no peso do H1.</li>
+        <li><code>:root</code> canônico completo do DS §1; normalizar pesos 800/900 → 600/700.</li>
+        <li>Corrigir os 6 defeitos de copy (B) e os bugs 1–3 (D); logo cinza no rodapé.</li>
+      </ul>
+      <h3>Etapa 3 — Tipografia e ritmo</h3>
+      <ul class="itens">
+        <li>Escala <code>--f-h1/h2/h3</code> + tracking negativo em títulos; medida de leitura (~60–70ch corpo, ~34ch fechos).</li>
+        <li>DNA técnico: eyebrows mono (<code>01 / PROBLEMA</code>), numeração mono nos passos, support-line técnica com "·".</li>
+        <li>Fechos de seção como momentos tipográficos grandes; ritmo de espaçamento variando por seção; moldura canônica do vídeo no hero.</li>
+      </ul>
+      <h3>Etapa 4 — Componentes</h3>
+      <ul class="itens">
+        <li>8 ícones SVG redesenhados no padrão §7.3; seção 3 em blocos tipográficos; passos 1 e 3 ganham mini-lista mono e mini-diff tipográfico; G54→G55 com o comportamento aprovado da ficha nº 5.</li>
+        <li>SmartScreen vira mock HTML/CSS fiel à tela azul real do Windows (placeholder até o SMART-02); FAQ com chevron SVG; form com microinterações da ficha nº 11; footer equilibrado.</li>
+      </ul>
+      <h3>Etapa 5 — QA + evidência</h3>
+      <ul class="itens">
+        <li>QA completo (âncoras, teclado, form, 360–1920), varredura de termos proibidos, capturas antes/depois, peso inicial ≤ 1,5 MB.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pendencias">
+    <h2><span class="num">H</span>Pendências fora deste refino</h2>
+    <ul class="itens">
+      <li><strong>VIDEO-01</strong> — o Mestre está produzindo o vídeo; o placeholder permanece e o ativo entra depois, sem retrabalho.</li>
+      <li><strong>SMART-02</strong> — print real do SmartScreen; até lá, mock HTML/CSS fiel identificado como placeholder.</li>
+      <li><strong>Animações por número (gate)</strong> — decidir: 1 (cascata), 2 (sublinhado), 4 (dores em sequência), 7 (números), 8 (pulso), 10 (header encolhe — já implementada, ratificar ou remover), 12 (respiração do fundo). Recomendação: aprovar 1, 2, 4 e ratificar 10; deixar 7, 8, 12 de fora (sobriedade).</li>
+      <li><strong>Promoção e deploy</strong> — Etapas 9–12 do plano original (promover a <code>docs/site/index.html</code> + <code>lead.js</code> + deploy) só com ordem do Mestre.</li>
+    </ul>
+  </section>
+
+  <p class="footer-note">Relatório da Etapa 1 do plano <code>_sessao/PLANO-REFINO-LP-V4.md</code>. Escopo protegido: copy Parte E congelada · 10 seções na ordem aprovada · categoria "Editor CNC" · sem prints do painel no miolo · máx. 2 fotos de fundo · sem libs externas · orçamento 1,5 MB / Lighthouse ≥90.</p>
+</div>
+</body>
+</html>
