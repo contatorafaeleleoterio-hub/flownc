@@ -1,3 +1,20 @@
+# Handoff — FlowNC — 2026-07-17 (Validador de página de vendas — protocolo criado)
+
+Status: doc-only (operacional), não mexe no app. Branch `preview-melhorias`.
+Feito nesta sessão:
+- Criada a pasta dedicada `docs/operacional/protocolo_validador_pagina_vendas/` com 3 docs + `historico/`:
+  - `PROTOCOLO.md` — o validador: checklist pontuável de 27 itens em 8 categorias A–H (100 pts), pesos MECLABS, régua (≥85 publica / <50 reprova), template de relatório. Base teórica: MECLABS, LIFT/WiderFunnel, GoodUI, CXL, Cialdini, Lighthouse. Está em **v1 (heurístico)**.
+  - `LEIA-ME.md` — índice da pasta + passo a passo (rodar validação / alimentar lista / calibrar) + log de calibrações + checklist da 1ª rodada.
+  - `REFERENCIAS-PAGINAS-VALIDADAS.md` — lista viva de páginas de alta conversão (o balizador), zerada, com o prompt de coleta Deep Research embutido.
+- Seção 7 do protocolo = calibração + **gatilho de revisão**: recalibra quando a lista ganhar +10 links ou a cada 90 dias, sobe a versão do checklist (v2, v3…) e registra no log.
+Onde parou: estrutura montada e organizada; validador em v1; lista de referências vazia (aguarda saída da pesquisa Deep Research).
+Próximo passo: **Mestre vai validar o protocolo** (revisar o checklist/pesos). Depois: colar a lista da pesquisa em `REFERENCIAS`, calibrar (→ v2) e rodar a 1ª validação da LP v4.
+Pendência menor (opcional): registrar o gatilho "validar a página de vendas" na tabela de workflows do `CLAUDE.md`.
+Arquivos tocados: `docs/operacional/protocolo_validador_pagina_vendas/{PROTOCOLO.md, LEIA-ME.md, REFERENCIAS-PAGINAS-VALIDADAS.md}` (novos) · `historico/` (pasta) · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-17 (Mockup Explorer Rodada 3 — etapas 2-7 concluídas, validada pelo Mestre)
 
 Status: Rodada 3 do mockup Explorer 100% concluída (8/8 etapas, 0-1 já vinham feitas). Branch `preview-melhorias`, não commitado ainda.
