@@ -187,3 +187,37 @@ A ordem, com dependências primeiro (regra global de acompanhamento):
 7. **A5/A7** — frase+desfazer no Editor rápido; utilitários nas 2 telas + calculadora no campo RPM — **intermediário**
 8. **B2/B6/B8** — rótulos no trilho; "Setup | Por código"; ⭐ favoritar + 2 blocos de recentes — **pequeno**
 9. **A6 + B7** — relatório com saídas; compactação ≤1366px + smoke test 1366×768 — **intermediário**
+
+---
+
+## 11. Rodada 3 (refino de clareza) — 17/07/2026
+
+**Contexto:** o Mestre reportou interação confusa/excesso de informação após a Rodada 2; auditoria ao vivo achou 3 famílias de problema (bugs que mentiam sobre o estado, contradições com as decisões de 11/07, lacunas de regra de usinagem). Plano em `PLANO-EXECUCAO-MOCKUP-RODADA-3.md`.
+
+### 11.1 Conferir ≠ Executar (aprofunda A1/A6)
+**Problema:** `openCheckReport()` reusava o mesmo modal do relatório de execução — título fixo "Relatório de execução" e botão "Limpar concluídos da área" apareciam mesmo quando nada tinha sido gravado ainda; `reportClearCompleted()` podia apagar a área inteira sem nada ter sido executado.
+**Decisão:** `#modal-report` ganha dois modos (`reportMode = 'check' | 'exec'`) com título, subtítulo e rodapé próprios. Modo conferência: "Relatório de conferência" / "Nada foi gravado ainda" / `[Voltar e ajustar]` + `[Executar agora]` — nunca oferece "Limpar concluídos". Modo execução: mantém as 2 saídas da decisão A6. Texto do item muda de tempo verbal (futuro na conferência "→ será G55", passado na execução "→ virou G55 ✓").
+**Por quê:** o relatório é a última barreira antes de gravar no arquivo real — confundir "vou fazer" com "já fiz" é o tipo de mentira visual que a decisão A1 já havia banido para o ponto zero; aqui a mesma disciplina se aplica ao relatório inteiro.
+
+### 11.2 A1 aplicada de ponta a ponta — sem chip explícito de ponto zero em lugar nenhum
+**Problema:** apesar da decisão A1 (§1), o `DEMO_STATE` e o modelo salvo "Offset G54→G55" ainda continham chips explícitos `sub G54→G55` — o próprio dado de demonstração contradizia a regra.
+**Decisão:** chips de ponto zero removidos do `DEMO_STATE`; a conversão "vai virar G55" nasce só do mismatch grupo (`wo`) × G-code real, detectado pela varredura (`fxCheckWCS`). Campo "De"/"Para" da aba Substituir (formato Por código) **bloqueia** entrada de G54–G59/G54.1 com dica inline explicando que o ponto zero é decidido pelo grupo. Linha da lista ganha badge informativo cinza (`G54 ⭢ G55`, tooltip "a Conferência fará a troca") — informação, nunca edição.
+**Por quê:** uma regra só vale se não tiver exceção nos próprios dados de exemplo; o bloqueio fecha a última porta pela qual um chip de WCS explícito ainda podia nascer.
+
+### 11.3 Uma verdade por número
+**Problema:** rodapé (contagem geral), cabeçalhos de grupo e a prévia viva do Setup calculavam edições planejadas cada um com sua própria fórmula — o cabeçalho de grupo esquecia de somar conversões de WCS pendentes, então o rodapé podia dizer um total maior do que a soma dos grupos. Bug de digitação à parte: `edição${n===1?'':'ões'}` concatena "edição"+"ões" = "ediçãoões" (existia em 2 lugares).
+**Decisão:** função única `countPlanned(list)` (chips + conversões WCS pendentes) alimenta rodapé, cabeçalho de grupo, modal de execução e prévia viva. Plural sempre por troca de palavra inteira (`n===1?'edição':'edições'`), nunca concatenação de sufixo.
+**Por quê:** um número que diverge de outro número que descreve a mesma coisa é a definição de mentira visual (princípio §10.1 do contexto do produto).
+
+### 11.4 Higiene de estado do Setup
+**Problema:** `cfgApplyClick()` não limpava os campos após aplicar — um segundo clique em "Aplicar" reaplicava os mesmos valores e duplicava chips.
+**Decisão:** depois de aplicar, o formulário do Setup zera (T/H/S/refrigeração/rotação/ponto zero) mas a **seleção de programas permanece** (só zera no Executar, padrão já estabelecido no §10 do doc de contexto).
+**Por quê:** a seleção representa "nestes programas estou trabalhando agora" — zerar seria forçar o operador a re-selecionar; o formulário vazio é que sinaliza corretamente "nada de novo pendente para aplicar".
+
+### 11.5 Regra de conflito multi-ferramenta (espelha a regra 3 do WCS, §1)
+**Decisão:** `fxCheckTools(f)` mede T/H distintos no G-code real, mesma lógica de `fxCheckWCS`. Setup: 1 ferramenta repetida → troca automática (chip mostra o alcance real, "T01 (2×) → T05"); 0 ou 2+ T distintos → chip nasce como aviso, **nunca troca cega** (mesmo padrão do aviso de RPM múltiplo, §5.1). Regra idêntica para H (compensação). Badge "Códigos" do Explorador: multi-T ganha ⚠ (igual ao multi-WCS do §6.1); "sem T declarado" ganha badge de aviso próprio.
+**Por quê:** um programa com fixação múltipla pode legitimamente ter mais de uma ferramenta por T repetido em contextos diferentes — a mesma cautela que a decisão A1 aplicou ao ponto zero (nunca resolver ambiguidade sozinho) vale para ferramenta.
+
+### 11.6 Camada de orientação (o "usuário perdido")
+**Decisão:** linha discreta no topo da Área de Trabalho — `1 Agrupar · 2 Configurar · 3 Conferir · 4 Executar`, etapa acesa deduzida do estado (texto+CSS, não é navegação). Grupos vazios colapsam em 1 linha ("G56 — vazio · arraste para cá"). "Replicar no grupo" removido do bloco Ponto Zero (semanticamente vazio — replicar o próprio destino do grupo não faz nada) e nos demais blocos só aparece quando o campo correspondente está preenchido. Cabeçalho da gaveta de Configuração diz o motivo da seleção quando ela chegou agora via A2 ("— recém-enviados do Explorador").
+**Por quê:** o operador não-técnico precisa de "onde estou / o que falta" sem que isso vire mais um controle para aprender — daí texto+CSS, nunca um novo mecanismo de navegação.

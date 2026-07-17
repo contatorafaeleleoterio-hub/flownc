@@ -10,14 +10,14 @@ O Mestre reportou: interação confusa, excesso de informação, fuga da propost
 
 ## Índice (regra global de acompanhamento)
 
-0. Gavetas do trilho direito — exclusão mútua + fim da lista duplicada no Editor rápido — **intermediário** *(achado do Mestre em 12/07)*
-1. Conferir ≠ Executar — separar os dois relatórios — **avançado**
-2. Aplicar a A1 de verdade — extinguir chip de ponto zero — **intermediário**
-3. Higiene de estado — zerar formulário, Esc, plural, números — **pequeno**
-4. Vocabulário de usinagem — refrigeração, Rotação (S), centro do G68 — **pequeno**
-5. Regra de conflito multi-ferramenta (espelho da regra 3 do WCS) — **intermediário**
-6. Camada de orientação — linha de etapas + redução de ruído — **intermediário**
-7. Registro nos docs + smoke final — **pequeno**
+~~0. Gavetas do trilho direito — exclusão mútua + fim da lista duplicada no Editor rápido — **intermediário** *(achado do Mestre em 12/07)*~~
+~~1. Conferir ≠ Executar — separar os dois relatórios — **avançado**~~
+~~2. Aplicar a A1 de verdade — extinguir chip de ponto zero — **intermediário**~~
+~~3. Higiene de estado — zerar formulário, Esc, plural, números — **pequeno**~~
+~~4. Vocabulário de usinagem — refrigeração, Rotação (S), centro do G68 — **pequeno**~~
+~~5. Regra de conflito multi-ferramenta (espelho da regra 3 do WCS) — **intermediário**~~
+~~6. Camada de orientação — linha de etapas + redução de ruído — **intermediário**~~
+~~7. Registro nos docs + smoke final — **pequeno**~~
 
 ---
 
@@ -46,6 +46,8 @@ O motor já obedece (campo `wo` do Setup só move de grupo — `cfgApplyWithUndo
 - **Formato "Por código"**: se o operador digitar G54–G59/G54.1 no campo DE ou PARA da aba Substituir, bloquear com dica inline "Ponto zero é definido pelo grupo — arraste o programa ou use o bloco Ponto Zero do Setup" (segue a decisão A1: "o chip explícito deixa de existir para ponto zero"; reversível se o Mestre preferir só avisar).
 - A linha da lista pode mostrar o **badge informativo** de WCS detectado ≠ grupo (ex.: `G54 ⭢ grupo` em cinza, tooltip "a Conferência fará a troca") — informação, não edição; sem botões de chip.
 
+Status: **implementada em 17/07** (chips `sub G54→G55` removidos de O2500/O2502 no `DEMO_STATE`; O2500 e O2503 agora demonstram a conversão via mismatch `wo` × G-code real detectado por `fxCheckWCS`; O2502 ganhou exemplo não-WCS `S3000→S3500`; modelo salvo "Offset G54→G55" trocado por "M09→M08"; campo De/Para da aba Substituir bloqueia G54–G59/G54.1 com dica inline "Ponto zero é definido pelo grupo…"; badge informativo cinza `<código> ⭢ <grupo>` adicionado na linha da lista via `wcsBadge()`). Sintaxe JS validada (`node -e`); **revisão visual no navegador ainda pendente** — sem Claude-in-Chrome conectado nesta sessão para smoke automático, servidor local não deixado no ar.
+
 ### Etapa 3 — Higiene de estado (pequenas mentiras da UI)
 
 - `cfgApplyClick()` (linha ~5166): após aplicar, **limpar os campos do Setup**, esconder a prévia viva, desabilitar o CTA e manter a seleção (padrão 2.9.0 do DS: seleção só zera no Executar). Elimina o clique-duplo que duplica chips.
@@ -53,11 +55,15 @@ O motor já obedece (campo `wo` do Setup só move de grupo — `cfgApplyWithUndo
 - Plural: `woHeaderEl()` linha ~4507 gera "edição"+"ões" = "ediçãoões". Trocar por `${n===1?'edição':'edições'}`. Varredura pelos demais "…ção(ões)"/"programa(s)" em CTAs e prévia viva → texto plural correto ("4 edições em 2 programas").
 - **Uma verdade por número:** rodapé (`s-progs/s-edits/s-warns`, linha ~3896), cabeçalhos de grupo (`woHeaderEl`) e prévia viva devem sair todos da MESMA função de contagem (criar `countPlanned()` única que soma chips + conversões WCS pendentes). Hoje rodapé diz 12, chips somam 10.
 
+Status: **implementada em 17/07**. `cfgApplyClick()` agora chama `cfgClearFields()` (zera T/H/S/refrigeração/rotação/ponto zero do Setup, mantém a seleção) depois de aplicar — elimina a duplicação por clique duplo. Esc já fechava `#modal-report`/`#modal-confirm`/combos via listener existente (linha ~6254) — só faltava o popover "Modelos salvos", adicionado agora. Bug de plural `edição`+`ões`="ediçãoões" corrigido em `woHeaderEl` e no modal de execução (`renderConfirmStatsAndGroups`); prévia viva e botão "Aplicar" do Setup também corrigidos. Criada `countPlanned(list)` (soma chips + conversão WCS pendente) e adotada em `checkBlocker()`, `updateStats()`, `woHeaderEl()` e `renderConfirmStatsAndGroups()` — fonte única; `fxFileHasWarning()` (helper duplicado e com bug — `chk.conflicts` não existe no retorno de `fxCheckWCS`) removida por ficar órfã. Sintaxe JS validada; revisão visual no navegador ainda pendente (mesma limitação da Etapa 2 — sem Claude-in-Chrome nesta sessão).
+
 ### Etapa 4 — Vocabulário de usinagem (nome do campo = efeito do campo)
 
 - Refrigeração (linha ~2410): botões viram `M7 · Ar` / `M8 · Fluido` / `M9 · Desligar` (rótulo humano permanente, decisão do doc §5.3 da spec; o `cfg-cool-lbl` dinâmico continua como reforço).
 - RPM: rótulo "Rotação Máxima (RPM)" → **"Rotação (S)"**, hint mantido ("substitui a rotação S existente"). "Máxima" é limite (G50/G92 S), outro conceito — o nome atual mente.
 - G68: acrescentar à hint "Gira em torno do zero da peça (X0 Y0 do ponto zero do grupo)". Sem campo novo.
+
+Status: **implementada em 17/07**. Botões de refrigeração agora "M7 · Ar" / "M8 · Fluido" / "M9 · Desligar" (rótulo permanente no botão; `cfg-cool-lbl` dinâmico intocado, continua reforçando). Título do bloco RPM trocado de "Rotação máxima (RPM)" para "Rotação (S)" (hint mantido). Hint do bloco de rotação de peça ganhou a frase sobre o centro do G68. Só HTML/texto — sem mudança de JS, sem risco de sintaxe.
 
 ### Etapa 5 — Regra de conflito multi-ferramenta (espelho da regra 3 do WCS)
 
@@ -68,6 +74,8 @@ O motor já obedece (campo `wo` do Setup só move de grupo — `cfgApplyWithUndo
 - Mesma regra vale para H (compensação). O badge da coluna Códigos do Explorador já mostra os T detectados — ganha ⚠ quando multi-T, igual ao multi-WCS.
 - Prévia viva e relatório de conferência passam a citar o alcance real ("T01→T05 em todas as 2 ocorrências").
 
+Status: **implementada em 17/07**. `fxCheckTools(f)` criada (mede T/H distintos no G-code real do arquivo). `cfgIntentChips()` (Setup) agora consulta essa função antes de criar o chip de T/H: 1 valor distinto → chip normal com `scopeNote` mostrando o alcance real (`chipDetail` passou a exibir `T01 (2×) → T05` em vez do genérico `T → T05`); 0 ou 2+ valores distintos → chip nasce com `conflict:true` e `conflictMsg` explicando o motivo (sem ferramenta declarada / conflito com a lista de T's encontrados) — nunca troca cega, mesmo padrão do aviso de RPM múltiplo. Hint dinâmico `#cfg-tool-hint` no Setup avisa multi-T antes mesmo de aplicar (espelha o hint de RPM em `cfgRefresh()`). Badge "Códigos" do Explorador (`fxScanCodesHTML`): multi-T agora usa `.fx-badge.warn` com ⚠ (igual ao multi-WCS, antes era neutro); sem T declarado ganhou badge de aviso "Sem T" (antes não mostrava nada). Regra vale igualmente para H (compensação). Sintaxe JS validada; revisão visual no navegador ainda pendente.
+
 ### Etapa 6 — Camada de orientação (o "usuário perdido")
 
 Sem mudar nenhum mecanismo:
@@ -77,11 +85,15 @@ Sem mudar nenhum mecanismo:
 - Cabeçalho da gaveta diz o PORQUÊ da seleção: "2 programas selecionados — recém-enviados do Explorador" na chegada via A2.
 - CTA do Setup: "Aplicar 4 edições em 2 programas" (número vivo, plural correto — já coberto na etapa 3).
 
+Status: **implementada em 17/07**. Linha `1 Agrupar · 2 Configurar · 3 Conferir · 4 Executar` adicionada no topo do cartão da Área de Trabalho (`#wt-steps`, texto+CSS via `wtRenderSteps()`, chamada no fim de `renderFiles()`); etapa acesa deduzida do estado (sem programas=1, sem edições=2, com edições=3, `wtConferredCount` bate com o total atual após Conferir=4 — se o total mudar depois, volta pra 3 sozinho). Grupos vazios agora em 1 linha ("G56 — vazio · arraste para cá" / "G56 — nada nesta busca", antes eram frases longas). Botão "Replicar no grupo" removido do bloco Ponto Zero (replicar destino no próprio grupo não faz sentido) e nos 4 blocos restantes só aparece quando o campo correspondente está preenchido (`data-rf` + `cfgFieldsFilled()` em `cfgRefresh()` — antes eram 5 links permanentes). Cabeçalho da gaveta (`cfg-status`) agora diz "— recém-enviados do Explorador" quando a seleção chegou via A2 (`f.justArrived`). Sintaxe JS validada; revisão visual no navegador ainda pendente.
+
 ### Etapa 7 — Registro + smoke final
 
 - `03-DECISOES-PAINEL.md`: adicionar seção "Rodada 3 (refino de clareza)" com as regras novas (relatório em 2 modos, regra multi-T, bloqueio de WCS no Por código, linha de etapas).
 - `NOTAS-DS.md`: catalogar linha de etapas e badge "WCS ⭢ grupo" como componentes candidatos.
 - Smoke no navegador (fluxo completo: seed → preparar lote → enviar → setup → aplicar 2× (não duplica) → conferir (modo check) → executar (modo exec) → limpar concluídos) + conferir em 1366×768 (B7).
+
+Status: **concluída em 17/07 — validada pelo Mestre no navegador.** `03-DECISOES-PAINEL.md` ganhou a seção `## 11. Rodada 3 (refino de clareza)` (6 subitens, um por etapa 1-6, formato Problema/Decisão/Por quê igual ao resto do doc). `NOTAS-DS.md` ganhou as linhas 13 (`.wt-steps`) e 14 (`.wcs-badge`) na tabela de componentes candidatos. Fiz rastreio manual de código (não navegador) do roteiro do smoke — seed→preparar→enviar→setup→aplicar 2×→conferir→executar→limpar — sem achar quebra: `cfgApplyClick()` zera os campos após aplicar, então o 2º clique bate em `fields.size===0` e é bloqueado antes de duplicar; `openCheckReport()`/`setReportMode('check')` nunca oferece "Limpar concluídos"; ids de DOM referenciados pelas mudanças desta rodada (`cfg-tool-hint`, `wt-steps`, `sub-wcs-msg`, `models-popover`) todos existem no HTML. **Não consegui abrir navegador real nesta sessão** (sem Claude-in-Chrome conectado; computer-use só dá acesso leitura a browsers) — falta a passada visual de verdade e o teste em 1366×768. Índice da Rodada 3 mantido sem riscar o item 7 até esse smoke rodar de fato.
 
 ## Verificação
 

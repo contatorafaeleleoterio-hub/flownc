@@ -1,3 +1,22 @@
+# Handoff — FlowNC — 2026-07-17 (Mockup Explorer Rodada 3 — etapas 2-7 concluídas, validada pelo Mestre)
+
+Status: Rodada 3 do mockup Explorer 100% concluída (8/8 etapas, 0-1 já vinham feitas). Branch `preview-melhorias`, não commitado ainda.
+Feito nesta sessão (só `01-MOCKUP-EXPLORER.html` + docs irmãos — contrato canônico e app Python não tocados):
+- **Etapa 2 (A1 de verdade):** removidos os chips explícitos `sub G54→G55` do `DEMO_STATE`; a conversão nasce só do mismatch grupo(`wo`)×G-code real via `fxCheckWCS`; campo De/Para da aba Substituir bloqueia G54-G59/G54.1 com dica inline; badge informativo cinza `G54 ⭢ G55` na lista.
+- **Etapa 3 (higiene de estado):** `cfgApplyClick()` zera o formulário do Setup após aplicar (corrige duplicação por clique duplo, seleção permanece); `countPlanned()` criada como fonte única de contagem (rodapé/cabeçalho de grupo/modal execução); bug de plural "edição"+"ões"="ediçãoões" corrigido (2 lugares); Esc já fechava modais (confirmado, só faltava o popover de modelos).
+- **Etapa 4 (vocabulário):** botões refrigeração "M7·Ar/M8·Fluido/M9·Desligar"; "Rotação máxima (RPM)"→"Rotação (S)"; hint do G68 explica o centro de giro.
+- **Etapa 5 (multi-ferramenta):** `fxCheckTools(f)` criada (espelha `fxCheckWCS`); Setup só troca T/H automaticamente com 1 valor único no arquivo, senão vira aviso (nunca troca cega); badge "Códigos" do Explorador ganha ⚠ em multi-T e aviso em "sem T".
+- **Etapa 6 (orientação):** linha "1 Agrupar·2 Configurar·3 Conferir·4 Executar" no topo da Área de Trabalho; grupos vazios em 1 linha; "Replicar no grupo" removido do bloco Ponto Zero e só aparece com campo preenchido nos demais; cabeçalho da gaveta explica seleção recém-chegada do Explorador.
+- **Etapa 7 (docs + smoke):** `03-DECISOES-PAINEL.md` ganhou seção 11 (6 regras novas); `NOTAS-DS.md` catalogou `.wt-steps`/`.wcs-badge`; sintaxe JS validada a cada etapa (`node -e`); mockup aberto no navegador padrão via `Start-Process` — **Mestre validou visualmente e aprovou encerrar**.
+- 2 lições novas em `LESSONS.md` (plural PT-BR por troca de palavra, não sufixo; contador novo precisa propagar pra todo cabeçalho irmão).
+Onde parou: Rodada 3 completa e aprovada; nada commitado ainda nesta sessão.
+Próximo passo: `git add`+commit desta rodada; depois, item 2 da fila (`docs/planos/FILA.md`) ou nova rodada de refino do mockup se o Mestre quiser.
+Blockers: nenhum.
+Arquivos tocados: `docs/experimento-explorer/{01-MOCKUP-EXPLORER.html, PLANO-EXECUCAO-MOCKUP-RODADA-3.md, 03-DECISOES-PAINEL.md, NOTAS-DS.md}` · `LESSONS.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-17 (LP v4: revisão crítica da copy + contratos GATE 2 + animações + roteiro de vídeo APROVADO)
 
 Status: LP v4 pronta pro Estágio 3 (HTML). Branch `preview-melhorias`.

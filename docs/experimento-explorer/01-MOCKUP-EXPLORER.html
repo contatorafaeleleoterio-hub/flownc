@@ -336,6 +336,9 @@ button{font-family:inherit;}
   border:1px dashed var(--border);border-radius:var(--radius-sm);background:var(--surface-2);
   padding:0 11px;min-width:230px;max-width:320px;}
 .arrow-sep{font:600 18px/1 var(--mono);color:var(--brand-blue);align-self:flex-end;padding-bottom:9px;}
+.fld-block-msg{display:none;align-items:flex-start;gap:6px;font:600 12px/1.4 var(--sans);color:var(--warn);flex-basis:100%;margin-top:2px;}
+.fld-block-msg.show{display:flex;}
+.fld-block-msg svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px;}
 
 /* Combo editável (padrão CodeCombo: digitável + lista de salvos) */
 .cc{position:relative;display:inline-flex;flex-direction:column;}
@@ -396,6 +399,10 @@ button{font-family:inherit;}
 .work-toolbar__label .mono{font:600 13px/1 var(--mono);color:var(--tx-1);}
 .sel-count{font:600 12px/1 var(--sans);color:var(--accent-ac);background:var(--accent-bg);
   border:1px solid var(--accent-bd);border-radius:var(--radius-pill);padding:4px 10px;text-transform:none;letter-spacing:0;}
+.wt-steps{display:flex;align-items:center;gap:7px;padding:7px var(--sp-16);border-bottom:1px solid var(--border);background:var(--surface-2);flex:none;font:700 10.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--tx-3);}
+.wt-steps .step{color:var(--tx-3);}
+.wt-steps .step.on{color:var(--brand-blue);}
+.wt-steps .sep{color:var(--border-strong);}
 .sel-count.none{color:var(--tx-3);background:var(--surface-2);border-color:var(--border);}
 
 
@@ -1141,8 +1148,11 @@ button{font-family:inherit;}
 .edited-mark.done { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
 .edited-mark.partial { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-family: var(--mono); }
 .warn-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font: 700 11px/1 var(--sans); margin-left: 6px; flex: none; user-select: none; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); position: relative; cursor: pointer; }
+/* Badge informativo: WCS do arquivo != grupo (ponto zero decidido pelo grupo, não editável aqui) */
+.wcs-badge { display: inline-flex; align-items: center; justify-content: center; height: 16px; padding: 0 6px; border-radius: 8px; font: 700 11px/1 var(--mono); margin-left: 6px; flex: none; user-select: none; background: var(--zone); border: 1px solid var(--border); color: var(--tx-3); position: relative; cursor: default; white-space: nowrap; }
 .edited-mark[data-tip]::after,
-.warn-badge[data-tip]::after {
+.warn-badge[data-tip]::after,
+.wcs-badge[data-tip]::after {
   content: attr(data-tip);
   position: absolute;
   bottom: calc(100% + 6px);
@@ -1167,7 +1177,9 @@ button{font-family:inherit;}
 .edited-mark[data-tip]:hover::after,
 .edited-mark[data-tip]:focus-visible::after,
 .warn-badge[data-tip]:hover::after,
-.warn-badge[data-tip]:focus-visible::after {
+.warn-badge[data-tip]:focus-visible::after,
+.wcs-badge[data-tip]:hover::after,
+.wcs-badge[data-tip]:focus-visible::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -1916,13 +1928,14 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
               <div class="tab-panel on" id="p-sub">
                 <div class="fld">
                   <label class="flbl">De (código atual)</label>
-                  <div class="cc" data-codes="all"><div class="cc-field"><input class="cc-inp" id="sub-from" placeholder="ex: G54" autocomplete="off"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
+                  <div class="cc" data-codes="all"><div class="cc-field"><input class="cc-inp" id="sub-from" placeholder="ex: G54" autocomplete="off" oninput="fxClearWcsBlock()"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
                 </div>
                 <div class="arrow-sep">→</div>
                 <div class="fld">
                   <label class="flbl">Para (novo código)</label>
-                  <div class="cc" data-codes="all"><div class="cc-field"><input class="cc-inp" id="sub-to" placeholder="ex: G55" autocomplete="off"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
+                  <div class="cc" data-codes="all"><div class="cc-field"><input class="cc-inp" id="sub-to" placeholder="ex: G55" autocomplete="off" oninput="fxClearWcsBlock()"><button class="cc-caret" type="button" tabindex="-1" aria-label="Lista"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div><div class="cc-list" role="listbox"></div></div>
                 </div>
+                <div class="fld-block-msg" id="sub-wcs-msg"><svg viewBox="0 0 16 16"><path d="M8 1.5L15 14H1L8 1.5z"/><path d="M8 6v3.5M8 11.5h.01"/></svg><span>Ponto zero é definido pelo grupo — arraste o programa ou use o bloco Ponto Zero do Setup.</span></div>
               </div>
 
               <!-- Inserir -->
@@ -2018,6 +2031,8 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
                   </button>
                 </div>
               </div>
+              <!-- Linha de orientação (Rodada 3 etapa 6): texto+CSS, não navega, só mostra onde o operador está -->
+              <div class="wt-steps" id="wt-steps" aria-hidden="true"></div>
               <!-- Blocker banner -->
               <div class="blocker-banner" id="blocker-banner" style="display:none">
                 <div class="bic">!</div>
@@ -2370,36 +2385,36 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
       </div>
       <div class="cfg-blocks" id="cfg-blocks" style="display:none">
         <div class="cfg-block">
-          <div class="cfg-blk-hd"><span class="t">Ponto zero</span><button class="cfg-rep" onclick="cfgReplicate('wo')" title="Aplicar este campo a todos os programas do mesmo grupo">Replicar no grupo</button></div>
+          <div class="cfg-blk-hd"><span class="t">Ponto zero</span></div>
           <div class="cfg-row"><div class="seg" id="cfg-wo"></div></div>
           <div class="cfg-hint">Trocar aqui move os programas selecionados para o grupo escolhido.</div>
         </div>
         <div class="cfg-block">
-          <div class="cfg-blk-hd"><span class="t">Ferramenta &amp; compensação</span><button class="cfg-rep" onclick="cfgReplicate('tool')">Replicar no grupo</button></div>
+          <div class="cfg-blk-hd"><span class="t">Ferramenta &amp; compensação</span><button class="cfg-rep" data-rf="tool" onclick="cfgReplicate('tool')" style="display:none">Replicar no grupo</button></div>
           <div class="cfg-row">
             <span class="cfg-mini-lbl">T</span><input class="fin num" id="cfg-t" type="number" min="1" max="99" placeholder="—" oninput="cfgToolAuto();cfgUpdateLiveSummary()">
             <span class="cfg-mini-lbl">H</span><input class="fin num" id="cfg-h" type="number" min="0" max="99" placeholder="—" oninput="cfgUpdateLiveSummary()">
           </div>
-          <div class="cfg-hint">Escolher a ferramenta preenche a compensação com o mesmo número (T5 → H5) — dá para ajustar depois.</div>
+          <div class="cfg-hint" id="cfg-tool-hint">Escolher a ferramenta preenche a compensação com o mesmo número (T5 → H5) — dá para ajustar depois.</div>
         </div>
         <div class="cfg-block">
-          <div class="cfg-blk-hd"><span class="t">Rotação máxima (RPM)</span><button class="cfg-rep" onclick="cfgReplicate('rpm')">Replicar no grupo</button></div>
+          <div class="cfg-blk-hd"><span class="t">Rotação (S)</span><button class="cfg-rep" data-rf="rpm" onclick="cfgReplicate('rpm')" style="display:none">Replicar no grupo</button></div>
           <div class="cfg-row"><span class="cfg-mini-lbl">S</span><input class="fin num" id="cfg-rpm" type="number" min="0" step="100" placeholder="—" style="width:120px" oninput="cfgUpdateLiveSummary()"><button type="button" class="btn ghost sm" onclick="fxDrawerOpen('calc')" title="Abrir Calculadora para calcular e preencher o RPM" style="margin-left:8px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px;color:var(--brand-blue);border:1px solid var(--accent-bd);font:600 11px/1.2 var(--sans);"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> Calc.</button></div>
           <div class="cfg-hint" id="cfg-rpm-hint">O valor substitui a rotação (S) existente no programa.</div>
         </div>
         <div class="cfg-block">
-          <div class="cfg-blk-hd"><span class="t">Refrigeração</span><button class="cfg-rep" onclick="cfgReplicate('cool')">Replicar no grupo</button></div>
+          <div class="cfg-blk-hd"><span class="t">Refrigeração</span><button class="cfg-rep" data-rf="cool" onclick="cfgReplicate('cool')" style="display:none">Replicar no grupo</button></div>
           <div class="cfg-row">
             <div class="seg" id="cfg-cool">
-              <button class="segb" data-cool="M07" onclick="cfgCoolPick('M07')">M7</button>
-              <button class="segb" data-cool="M08" onclick="cfgCoolPick('M08')">M8</button>
-              <button class="segb" data-cool="M09" onclick="cfgCoolPick('M09')">M9</button>
+              <button class="segb" data-cool="M07" onclick="cfgCoolPick('M07')">M7 · Ar</button>
+              <button class="segb" data-cool="M08" onclick="cfgCoolPick('M08')">M8 · Fluido</button>
+              <button class="segb" data-cool="M09" onclick="cfgCoolPick('M09')">M9 · Desligar</button>
             </div>
             <span class="cfg-mini-lbl" id="cfg-cool-lbl"></span>
           </div>
         </div>
         <div class="cfg-block">
-          <div class="cfg-blk-hd"><span class="t">Rotação de peça</span><button class="cfg-rep" onclick="cfgReplicate('rot')">Replicar no grupo</button></div>
+          <div class="cfg-blk-hd"><span class="t">Rotação de peça</span><button class="cfg-rep" data-rf="rot" onclick="cfgReplicate('rot')" style="display:none">Replicar no grupo</button></div>
           <label class="cfg-rot-toggle">
             <span class="chk" id="cfg-rot" role="checkbox" aria-checked="false" tabindex="0"
               onclick="cfgRotToggle(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cfgRotToggle(event);}"></span>
@@ -2413,7 +2428,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
               <button class="segb" data-dir="ccw" onclick="cfgDirPick('ccw')" style="font-family:var(--sans)">Esquerda</button>
             </div>
           </div>
-          <div class="cfg-hint">Você nunca escreve G68 — o sistema monta o código pelo comando da máquina (Fanuc).</div>
+          <div class="cfg-hint">Você nunca escreve G68 — o sistema monta o código pelo comando da máquina (Fanuc). Gira em torno do zero da peça (X0 Y0 do ponto zero do grupo).</div>
         </div>
       </div>
     </div>
@@ -2684,7 +2699,7 @@ const renderFilesDebounced=debounce(()=>renderFiles(),200);
 const renderImporterDebounced=debounce(()=>renderImporter(),200);
 
 let savedModels = [
-  {name:'Offset G54→G55', tab:'sub', data:{from:'G54',to:'G55'}},
+  {name:'M09→M08 (refrigeração)', tab:'sub', data:{from:'M09',to:'M08'}},
   {name:'Refrigeração M08 no início', tab:'ins', data:{block:'M08',pos:'start'}}
 ];
 
@@ -2702,17 +2717,19 @@ const DEMO_STATE = {
   screen: 'explorer',   // experimento: o Explorador é a porta de entrada
   folder: FOLDER.path,
   programs: [
-    {id:'O2500',name:'O2500.cnc',path:FOLDER.path,mod:'20/06 14:32',size:'2,1 KB',wo:'G54',
-     chips:[{type:'sub',from:'G54',to:'G55',conflict:false}]},
+    {id:'O2500',name:'O2500.cnc',path:FOLDER.path,mod:'20/06 14:32',size:'2,1 KB',wo:'G55',
+     chips:[]},
     {id:'O2501',name:'O2501.cnc',path:FOLDER.path,mod:'20/06 11:15',size:'1,8 KB',wo:'G54',
      chips:[{type:'sub',from:'M09',to:'M08',conflict:false},{type:'ren',prefix:'FURO_',newName:'FURO_001',conflict:false}]},
     {id:'O2502',name:'O2502.cnc',path:FOLDER.path,mod:'19/06 09:00',size:'2,4 KB',wo:'G55',
-     chips:[{type:'ins',block:'M08',pos:'start',conflict:false},{type:'sub',from:'G54',to:'G55',conflict:true,status:'nao_encontrada',conflictMsg:'G54 não encontrado em O2502'}]},
+     chips:[{type:'ins',block:'M08',pos:'start',conflict:false},{type:'sub',from:'S3000',to:'S3500',conflict:false}]},
     {id:'O2503',name:'O2503.cnc',path:FOLDER.path,mod:'18/06 16:45',size:'1,6 KB',wo:'G55',chips:[{type:'ren',prefix:'PEÇA_',newName:'PEÇA_001',conflict:true,status:'conflito',conflictMsg:'Dois programas receberiam o nome PEÇA_001'}]}
   ],
   edits: [],
   selectedProgramIds: [],
-  summary: {programsWithEdits: 3, plannedEdits: 5, warnings: 1},
+  // Ponto zero (O2500, O2503) não nasce mais de chip explícito — vem do
+  // mismatch wo vs. G-code real, detectado por fxCheckWCS (regra A1).
+  summary: {programsWithEdits: 4, plannedEdits: 7, warnings: 1},
   modal: null
 };
 
@@ -3333,7 +3350,7 @@ function chipCls(c){if(isAviso(c))return avisoCls(c);if(alterStatus(c)==='aplica
 function chipIcon(c){return isAviso(c)?'⚠':CHIP_ICON[c.type];}
 function chipText(c){if(alterStatus(c)==='aplicada')return'✓ Aplicado';if(isAviso(c))return'⚠ '+CHIP_LABEL[c.type];return CHIP_LABEL[c.type];}
 function chipDetail(c){
-  if(c.type==='sub')return`${c.from} → ${c.to}`;
+  if(c.type==='sub')return`${c.scopeNote||c.from} → ${c.to}`;
   if(c.type==='ins')return`${c.block} · ${({start:'no início',end:'no final',after:'após código'})[c.pos]||c.pos}`;
   if(c.type==='ren')return`→ ${c.newName}`;
   if(c.type==='rem')return`${c.code}`;
@@ -3381,6 +3398,14 @@ function warnBadge(f, fi){
   }).join('\n');
   return `<span class="warn-badge" onclick="toggleExpandRow(event, ${fi})" data-tip="${listTip}" title="${avisos.length} aviso(s) neste programa" aria-label="${avisos.length} aviso(s)">⚠ ${avisos.length}</span>`;
 }
+// Informativo: ponto zero do arquivo != grupo. Não edita nada — só avisa que a
+// Conferência fará a troca (regra A1: ponto zero só muda pelo grupo).
+function wcsBadge(f){
+  const wcs=fxCheckWCS(f);
+  if(wcs.status!=='convert')return '';
+  const found=wcs.wcsList[0]||'?';
+  return `<span class="wcs-badge" data-tip="A Conferência fará a troca: ${found} → ${wcs.destWo}" title="${found} → ${wcs.destWo} (definido pelo grupo)" aria-label="Ponto zero ${found} será convertido para ${wcs.destWo}">${found} ⭢ ${wcs.destWo}</span>`;
+}
 function refreshEmpty(){
   const has=files.length>0;
   document.getElementById('empty-state').style.display=has?'none':'';
@@ -3407,8 +3432,7 @@ function renderFiles(){
     if(g.items.length===0){
       const emp=document.createElement('div');
       emp.className='wo-empty';
-      emp.textContent = query ? 'Nenhum programa deste ponto zero na busca.' :
-        'Nenhum programa neste ponto zero. Arraste programas para cá ou envie pelo Explorador.';
+      emp.textContent = query ? `${g.wo} — nada nesta busca.` : `${g.wo} — vazio · arraste para cá`;
       container.appendChild(emp);
       return;
     }
@@ -3446,7 +3470,7 @@ function renderFiles(){
     entry.innerHTML=`
       <div class="exprow${f.sel?' sel':''}${_open?' open':''}${f.id===woLastMoved?' moved':''}" onclick="rowEdit(${fi},event)">
         <div class="chk${f.sel?' on':''}" onclick="toggleSel(${fi})" tabindex="0" role="checkbox" aria-checked="${f.sel}" aria-label="Selecionar ${f.name}">${f.sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
+        <div class="nm-line">${_dirty?'<span class="edit-dot" title="edição não salva"></span>':''}<span class="mono">${f.name}</span>${execBadge(f, fi)}${warnBadge(f, fi)}${wcsBadge(f)}<div class="chips-cell" id="cc-${fi}" role="list" aria-label="Alterações de ${f.name}">${chipsHtml}</div></div>
         <div class="dt col-dt">${f.mod}</div>
         <div class="sz col-sz">${f.size}</div>
         <div class="act"><button class="btn-rowedit lbl" onclick="openEditor(${fi})" title="Editar no Editor 2D">Editor2D</button><button class="btn-rowdel" onclick="removeProgramFromWorkspace(${fi})" title="Remover da área de trabalho"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
@@ -3498,6 +3522,7 @@ function renderFiles(){
   if(ah)ah.textContent=selN>0?`Será aplicada aos ${selN} programa${selN>1?'s':''} marcado${selN>1?'s':''}.`:'Marque programas na lista para aplicar a edição montada acima.';
   ajustaOverflow();
   if(typeof cfgRefresh==='function')cfgRefresh();
+  wtRenderSteps();
 }
 
 // ===== ITEM-02: Overflow e Popover dos chips ocultados =====
@@ -3722,7 +3747,13 @@ function rowEdit(fi, event){
 
 // ===== ADD EDIT =====
 function _editPayload(){
-  if(activeTab==='sub'){const from=val('sub-from'),to=val('sub-to');if(!from||!to){toast('Preencha "De" e "Para"');return null;}return {type:'sub',from,to};}
+  if(activeTab==='sub'){
+    const from=val('sub-from'),to=val('sub-to');
+    if(!from||!to){toast('Preencha "De" e "Para"');return null;}
+    if(fxIsWcsCode(from)||fxIsWcsCode(to)){document.getElementById('sub-wcs-msg')?.classList.add('show');return null;}
+    fxClearWcsBlock();
+    return {type:'sub',from,to};
+  }
   if(activeTab==='ins'){
     const block=val('ins-block'),pos=document.getElementById('ins-pos').value;
     if(!block){toast('Preencha o bloco');return null;}
@@ -3759,6 +3790,8 @@ function addEdit(){
   if(activeTab==='sub'){
     const from=val('sub-from'),to=val('sub-to');
     if(!from||!to)return toast('Preencha "De" e "Para"');
+    if(fxIsWcsCode(from)||fxIsWcsCode(to)){document.getElementById('sub-wcs-msg')?.classList.add('show');return;}
+    fxClearWcsBlock();
     sel.forEach(f=>{const conflict=!GC[f.id]?.includes(from);f.chips.push({type:'sub',from,to,conflict,conflictMsg:`"${from}" não encontrado em ${f.id}`});});
   }else if(activeTab==='ins'){
     const block=val('ins-block'),pos=document.getElementById('ins-pos').value;
@@ -3809,6 +3842,15 @@ function editChip(e,fi,ci){
   removeChip(fi,ci);
   toast('Corrigindo alteração — ajuste os dados acima e confirme');
 }
+// Ponto zero (G54-G59/G54.1) não aceita chip explícito de substituição — quem
+// decide é o grupo (campo wo) + fxCheckWCS (regra A1, Rodada 3 etapa 2).
+function fxIsWcsCode(v){
+  return /^G(5[4-9]|54\.1(\s*P\d+)?)$/i.test(String(v||'').trim());
+}
+function fxClearWcsBlock(){
+  const m=document.getElementById('sub-wcs-msg');
+  if(m)m.classList.remove('show');
+}
 // ===== WCS CHECKS (Destino Declarado - 5 Regras Fanuc) =====
 function fxCheckWCS(f){
   fxEnsureGC(f.id);
@@ -3852,17 +3894,59 @@ function fxCheckWCS(f){
   return { status, msg, destWo, wcsList, convertedTxt };
 }
 
+// Espelha a regra 3 do WCS para Ferramenta (T) e Compensação (H): T/H repetido
+// pode trocar tudo; T/H múltiplos e distintos = aviso de conflito, sem troca
+// cega (o operador decide na linha, mesmo padrão do RPM múltiplo — regra A2).
+function fxCheckTools(f){
+  fxEnsureGC(f.id);
+  const txt = GC[f.id] || fxOriginal[f.id] || '';
+  const tMatches = txt.match(/\bT\d{1,2}\b/g) || [];
+  const hMatches = txt.match(/\bH\d{1,2}\b/g) || [];
+  const norm=(arr)=>Array.from(new Set(arr.map(v=>v[0]+String(parseInt(v.slice(1),10)).padStart(2,'0'))));
+  return { tList: norm(tMatches), hList: norm(hMatches), tCount: tMatches.length, hCount: hMatches.length };
+}
+
+// Uma verdade por número (Rodada 3 etapa 3): fonte única de contagem —
+// rodapé, cabeçalhos de grupo e prévia viva somam chips + conversões WCS
+// pendentes da mesma forma, para nunca mais divergir entre si.
+function countPlanned(list){
+  let progs=0, edits=0, warns=0;
+  list.forEach(f=>{
+    const wcs = fxCheckWCS(f);
+    const chipWarns = f.chips ? f.chips.filter(c=>c.conflict).length : 0;
+    const hasChips = f.chips && f.chips.length>0;
+    const hasWcsAction = wcs.status==='convert' || wcs.status==='warn';
+    if(hasChips || hasWcsAction) progs++;
+    edits += (f.chips?f.chips.length:0) + (wcs.status==='convert'?1:0);
+    warns += chipWarns + (wcs.status==='warn'?1:0);
+  });
+  return {progs, edits, warns};
+}
+
+// Linha de orientação (Rodada 3 etapa 6): "quanto falta" — deduzida do estado,
+// nunca navegação. wtConferredCount guarda o total de edições no momento do
+// último Conferir; se o total mudar depois, volta pra etapa 3 sozinho.
+let wtConferredCount = null;
+function wtRenderSteps(){
+  const el=document.getElementById('wt-steps');
+  if(!el)return;
+  const edits=countPlanned(files).edits;
+  let step=1;
+  if(files.length>0)step=2;
+  if(edits>0)step=(wtConferredCount===edits)?4:3;
+  const labels=['Agrupar','Configurar','Conferir','Executar'];
+  el.innerHTML=labels.map((lbl,i)=>{
+    const n=i+1;
+    return `<span class="step${n===step?' on':''}">${n} ${lbl}</span>`+(n<4?'<span class="sep">·</span>':'');
+  }).join('');
+}
 // ===== BLOCKER =====
 function checkBlocker(){
   const seen={};let blocker=false;
   files.forEach(f=>f.chips.forEach(c=>{if(c.type==='ren'){if(seen[c.newName])blocker=true;seen[c.newName]=true;}}));
   hasBlocker=blocker;
   document.getElementById('blocker-banner').style.display=blocker?'':'none';
-  let totalEdits=0;
-  files.forEach(f=>{
-    const wcs = fxCheckWCS(f);
-    totalEdits += f.chips.length + (wcs.status === 'convert' ? 1 : 0);
-  });
+  const totalEdits=countPlanned(files).edits;
   document.getElementById('btn-exec').disabled=(totalEdits===0 && !files.some(f=>fxCheckWCS(f).status!=='ok'))||blocker;
   const btnConf = document.getElementById('btn-conferir');
   if(btnConf) btnConf.disabled = files.length===0;
@@ -3870,17 +3954,7 @@ function checkBlocker(){
 }
 // ===== STATS =====
 function updateStats(){
-  let totalEdits=0;
-  let warns=0;
-  let progsCount=0;
-  files.forEach(f=>{
-    const wcs = fxCheckWCS(f);
-    const hasChips = f.chips && f.chips.length > 0;
-    const hasWcsAction = wcs.status === 'convert' || wcs.status === 'warn';
-    if(hasChips || hasWcsAction) progsCount++;
-    totalEdits += f.chips.length + (wcs.status === 'convert' ? 1 : 0);
-    warns += f.chips.filter(c=>c.conflict).length + (wcs.status === 'warn' ? 1 : 0);
-  });
+  const {progs:progsCount, edits:totalEdits, warns} = countPlanned(files);
   document.getElementById('s-progs').textContent=progsCount;
   document.getElementById('s-edits').textContent=totalEdits;
   document.getElementById('s-warns').textContent=warns;
@@ -3989,6 +4063,8 @@ function setReportMode(mode){
 function reportExecuteNow(){ closeReport(); openConfirm(); }
 function openCheckReport(){
   setReportMode('check');
+  wtConferredCount = countPlanned(files).edits;
+  wtRenderSteps();
   const b=_bridge();
   if(b&&b.runCheck){b.runCheck('',s=>{_applyState(s);buildReport();document.getElementById('modal-report').classList.add('on');});return;}
   buildReport();
@@ -3996,19 +4072,8 @@ function openCheckReport(){
 }
 let modalExecCheckedGroups = new Set();
 function renderConfirmStatsAndGroups(){
-  let progsCount=0;
-  let totalEdits=0;
-  let totalWarns=0;
-  files.forEach(f=>{
-    const wcs = fxCheckWCS(f);
-    const g = woOf(f);
-    if(!modalExecCheckedGroups.has(g)) return;
-    const hasChips = f.chips && f.chips.length > 0;
-    const hasWcsAction = wcs.status === 'convert' || wcs.status === 'warn';
-    if(hasChips || hasWcsAction) progsCount++;
-    totalEdits += (f.chips ? f.chips.length : 0) + (wcs.status === 'convert' ? 1 : 0);
-    totalWarns += (f.chips ? f.chips.filter(c=>c.conflict).length : 0) + (wcs.status === 'warn' ? 1 : 0);
-  });
+  const checkedFiles = files.filter(f => modalExecCheckedGroups.has(woOf(f)));
+  const {progs:progsCount, edits:totalEdits, warns:totalWarns} = countPlanned(checkedFiles);
   document.getElementById('modal-stats').innerHTML=`
     <div class="ms-item"><div class="ms-num">${progsCount}</div><div class="ms-lbl">Programas</div></div>
     <div class="modal-divider"></div>
@@ -4022,12 +4087,12 @@ function renderConfirmStatsAndGroups(){
       allGroups.map(g => {
         const gFiles = files.filter(f => woOf(f) === g);
         const gProgs = gFiles.length;
-        const gEdits = gFiles.reduce((acc, f) => acc + (f.chips ? f.chips.length : 0) + (fxCheckWCS(f).status === 'convert' ? 1 : 0), 0);
+        const gEdits = countPlanned(gFiles).edits;
         const isChecked = modalExecCheckedGroups.has(g);
         return `<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid ${isChecked ? 'var(--accent-bd)' : 'var(--border)'};border-radius:var(--radius-sm);cursor:pointer;user-select:none;font:500 12px/1.2 var(--sans);">
           <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleModalExecGroup('${g}', this.checked)" style="accent-color:var(--brand-blue);width:15px;height:15px;cursor:pointer;">
           <span style="font-weight:700;font-family:var(--mono);color:var(--brand-blue);">${g}</span>
-          <span style="color:var(--tx-2);font-size:11px;">(${gProgs} programa${gProgs===1?'':'s'} · ${gEdits} edição${gEdits===1?'':'ões'})</span>
+          <span style="color:var(--tx-2);font-size:11px;">(${gProgs} programa${gProgs===1?'':'s'} · ${gEdits} ${gEdits===1?'edição':'edições'})</span>
         </label>`;
       }).join('');
   }
@@ -4384,11 +4449,12 @@ function fxScanCodesHTML(id){
     badges += `<span class="fx-badge warn" title="Nenhum ponto zero G54-G59 declarado">Sem WCS</span>`;
   }
 
-  if(toolList.length > 0){
+  if(toolList.length > 1){
+    badges += `<span class="fx-badge warn" title="Conflito de ferramenta: ${toolList.length} T distintos encontrados (${toolList.join(', ')}) — sem troca automática, revise na linha">⚠ ${toolList[0]} +${toolList.length-1}</span>`;
+  } else if(toolList.length === 1){
     badges += `<span class="fx-badge tool" title="Ferramenta: ${toolList[0]}">${toolList[0]}</span>`;
-    if(toolList.length > 1){
-      badges += `<span class="fx-badge tool" title="Mais ${toolList.length-1} ferramenta(s): ${toolList.slice(1).join(', ')}">+${toolList.length-1}</span>`;
-    }
+  } else {
+    badges += `<span class="fx-badge warn" title="Programa sem ferramenta (T) declarada">Sem T</span>`;
   }
 
   if(rpmList.length > 0){
@@ -4480,19 +4546,6 @@ function woGroups(query){
     .filter(it=>woOf(it.f)===wo && (!query||it.f.name.toLowerCase().includes(query)))}));
 }
 function woToggle(wo){ woCollapsed.has(wo)?woCollapsed.delete(wo):woCollapsed.add(wo); renderFiles(); }
-function fxFileHasWarning(f){
-  if(!f) return false;
-  if(f.chips && f.chips.some(c => c.conflict)) return true;
-  if(typeof fxCheckWCS === 'function'){
-    const chk = fxCheckWCS(f, woOf(f));
-    if(chk.conflicts > 0) return true;
-  }
-  fxEnsureGC(f.id);
-  const txt = GC[f.id] || '';
-  const wcsMatches = txt.match(/\bG(5[4-9]|54\.1\s*P\d+)\b/g) || [];
-  const wcsSet = new Set(wcsMatches.map(m=>m.replace(/\s+/g,'')));
-  return wcsSet.size > 1 || wcsSet.size === 0;
-}
 function woToggleSelectAll(wo, ev){
   if(ev) ev.stopPropagation();
   const groupItems = files.filter(f => woOf(f) === wo);
@@ -4513,13 +4566,12 @@ function woHeaderEl(g){
   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();woToggle(g.wo);}};
   
   const totalProgs = g.items.length;
-  const totalEdits = g.items.reduce((acc, it) => acc + (it.f.chips ? it.f.chips.length : 0), 0);
-  const totalWarns = g.items.reduce((acc, it) => acc + (fxFileHasWarning(it.f) ? 1 : 0), 0);
+  const {edits:totalEdits, warns:totalWarns} = countPlanned(g.items.map(it=>it.f));
   const allSel = totalProgs > 0 && g.items.every(it => it.f.sel);
 
   el.innerHTML=`<span class="wchev" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9l6 6 6-6"/></svg></span>
     <span class="wname">${g.wo}</span>
-    <span class="wcount" style="margin-left:6px;">${totalProgs} programa${totalProgs===1?'':'s'} · <span style="color:var(--brand-blue);font-weight:600;">${totalEdits} edição${totalEdits===1?'':'ões'}</span>${totalWarns ? ` · <span style="color:var(--warn);font-weight:600;">⚠ ${totalWarns} aviso${totalWarns===1?'':'s'}</span>` : ''}</span>
+    <span class="wcount" style="margin-left:6px;">${totalProgs} programa${totalProgs===1?'':'s'} · <span style="color:var(--brand-blue);font-weight:600;">${totalEdits} ${totalEdits===1?'edição':'edições'}</span>${totalWarns ? ` · <span style="color:var(--warn);font-weight:600;">⚠ ${totalWarns} aviso${totalWarns===1?'':'s'}</span>` : ''}</span>
     <span style="flex:1"></span>
     <button type="button" class="btn ghost sm" onclick="woToggleSelectAll('${g.wo}', event)" title="${allSel ? 'Desmarcar todos de ' + g.wo : 'Marcar todos de ' + g.wo}" style="font:600 11px/1.2 var(--sans);color:var(--brand-blue);padding:4px 8px;border:1px solid var(--accent-bd);background:var(--surface);">
       ${allSel ? 'Desmarcar grupo' : 'Marcar grupo'}
@@ -5071,25 +5123,35 @@ function cfgUpdateLiveSummary(){
     return;
   }
   summaryBox.style.display = 'flex';
-  summaryBox.innerHTML = `<span style="font-weight:700;color:var(--brand-blue)">Prévia viva:</span> Vai criar <span class="mono" style="font-weight:700">${totalEdits}</span> edição(ões) em <span class="mono" style="font-weight:700">${totalProgs}</span> programa(s) (${parts.join(' · ')}).`;
+  const editsWord = totalEdits===1?'edição':'edições';
+  const progsWord = totalProgs===1?'programa':'programas';
+  summaryBox.innerHTML = `<span style="font-weight:700;color:var(--brand-blue)">Prévia viva:</span> Vai criar <span class="mono" style="font-weight:700">${totalEdits}</span> ${editsWord} em <span class="mono" style="font-weight:700">${totalProgs}</span> ${progsWord} (${parts.join(' · ')}).`;
   applyBtn.disabled = false;
-  applyBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Aplicar ${totalEdits} edição(ões) em ${totalProgs} programa(s)`;
+  applyBtn.innerHTML = `<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Aplicar ${totalEdits} ${editsWord} em ${totalProgs} ${progsWord}`;
 }
 function cfgRefresh(){
   if(!cfgOpen)return;
   const sel=cfgSelection();
   const st=document.getElementById('cfg-status');
+  // Diz o porquê da seleção quando ela chegou agora mesmo do Explorador (A2) —
+  // sem isso a gaveta abre com programas marcados e nenhuma explicação (Rodada 3 etapa 6).
+  const justArrivedReason = (sel.length>0 && sel.every(x=>x.f.justArrived)) ? ' — recém-enviados do Explorador' : '';
   if(sel.length===0)st.textContent='Nenhum programa selecionado';
-  else if(sel.length===1)st.textContent=sel[0].f.name+' · grupo '+woOf(sel[0].f);
-  else st.textContent=sel.length+' programas selecionados';
+  else if(sel.length===1)st.textContent=sel[0].f.name+' · grupo '+woOf(sel[0].f)+(sel[0].f.justArrived?' — recém-enviado do Explorador':'');
+  else st.textContent=sel.length+' programas selecionados'+justArrivedReason;
   document.getElementById('cfg-empty').style.display=sel.length?'none':'';
   document.getElementById('cfg-blocks').style.display=sel.length?'':'none';
   document.getElementById('cfg-apply').disabled=sel.length===0;
   if(sel.length){
     const g = woOf(sel[0].f);
     const gCount = files.filter(x => woOf(x) === g).length;
+    const filled = cfgFieldsFilled();
+    // "Replicar no grupo" só faz sentido pra campo já preenchido — sem isso
+    // eram 5 links permanentes sem função (ruído, Rodada 3 etapa 6).
     document.querySelectorAll('#cfg-pane-setup .cfg-rep').forEach(b => {
-      b.textContent = `Replicar no grupo (${gCount})`;
+      const show = filled.has(b.dataset.rf);
+      b.style.display = show ? '' : 'none';
+      if(show) b.textContent = `Replicar no grupo (${gCount})`;
     });
   }
   cfgWoRender();
@@ -5101,6 +5163,13 @@ function cfgRefresh(){
     else if(vals.length===1)hint.textContent='Detectado '+vals[0]+' no programa — o novo valor substitui.';
     else hint.textContent='O valor substitui a rotação (S) existente no programa.';
   } else hint.textContent='O valor substitui a rotação (S) existente no programa.';
+  const toolHint=document.getElementById('cfg-tool-hint');
+  const toolDefault='Escolher a ferramenta preenche a compensação com o mesmo número (T5 → H5) — dá para ajustar depois.';
+  if(sel.length===1){
+    const tk=fxCheckTools(sel[0].f);
+    if(tk.tList.length>1)toolHint.innerHTML='<span style="color:var(--warn);font-weight:600">⚠ Ferramentas diferentes neste programa ('+tk.tList.join(', ')+') — definir T aqui não troca automaticamente, revise a linha.</span>';
+    else toolHint.textContent=toolDefault;
+  } else toolHint.textContent=toolDefault;
   cfgUpdateLiveSummary();
 }
 function cfgWoRender(){
@@ -5149,8 +5218,25 @@ function cfgIntentChips(f,fields){
   // Ponto Zero (wo) não gera chip explícito — o grupo já é a representação única (Destino Declarado)
   if(fields.has('tool')){
     const t=document.getElementById('cfg-t').value,h=document.getElementById('cfg-h').value;
-    if(t)chips.push({type:'sub',from:'T',to:'T'+String(t).padStart(2,'0'),conflict:false});
-    if(h)chips.push({type:'sub',from:'H',to:'H'+String(h).padStart(2,'0'),conflict:false});
+    const tk=fxCheckTools(f);
+    if(t){
+      const to='T'+String(t).padStart(2,'0');
+      if(tk.tList.length===1){
+        chips.push({type:'sub',from:'T',to,scopeNote:`${tk.tList[0]} (${tk.tCount}×)`,conflict:false});
+      }else{
+        const msg=tk.tList.length===0?'Programa sem ferramenta (T) declarada — nada para trocar.':`Conflito: ${tk.tList.length} T distintos (${tk.tList.join(', ')}) — revise antes de trocar, sem troca automática.`;
+        chips.push({type:'sub',from:'T',to,conflict:true,conflictMsg:msg});
+      }
+    }
+    if(h){
+      const to='H'+String(h).padStart(2,'0');
+      if(tk.hList.length===1){
+        chips.push({type:'sub',from:'H',to,scopeNote:`${tk.hList[0]} (${tk.hCount}×)`,conflict:false});
+      }else{
+        const msg=tk.hList.length===0?'Programa sem compensação (H) declarada — nada para trocar.':`Conflito: ${tk.hList.length} H distintos (${tk.hList.join(', ')}) — revise antes de trocar, sem troca automática.`;
+        chips.push({type:'sub',from:'H',to,conflict:true,conflictMsg:msg});
+      }
+    }
   }
   if(fields.has('rpm')){const r=document.getElementById('cfg-rpm').value;if(r)chips.push({type:'sub',from:'S',to:'S'+r,conflict:false});}
   if(fields.has('cool')&&cfgCool)chips.push({type:'ins',block:cfgCool,pos:'start',conflict:false});
@@ -5188,6 +5274,29 @@ function cfgApplyClick(){
   const fields=cfgFieldsFilled();
   if(!fields.size){toast('Preencha ao menos um campo do setup.');return;}
   cfgApplyWithUndo(sel,fields,n=>'Setup adicionado a '+n+' programa'+(n>1?'s':'')+'.');
+  // Zera o formulário após aplicar (não a seleção — só some no Executar, padrão
+  // DS 2.9.0). Sem isso, um segundo clique em "Aplicar" duplicava os chips.
+  cfgClearFields();
+  cfgUpdateLiveSummary();
+}
+function cfgClearFields(){
+  const t=document.getElementById('cfg-t'); if(t)t.value='';
+  const h=document.getElementById('cfg-h'); if(h)h.value='';
+  const rpm=document.getElementById('cfg-rpm'); if(rpm)rpm.value='';
+  cfgCool=null;
+  document.querySelectorAll('#cfg-cool .segb').forEach(b=>b.classList.remove('on'));
+  const coolLbl=document.getElementById('cfg-cool-lbl'); if(coolLbl)coolLbl.textContent='';
+  if(cfgRot){
+    cfgRot=false;
+    const c=document.getElementById('cfg-rot');
+    if(c){c.classList.remove('on');c.setAttribute('aria-checked','false');c.innerHTML='';}
+    const rf=document.getElementById('cfg-rot-fields'); if(rf)rf.classList.remove('on');
+  }
+  const ang=document.getElementById('cfg-ang'); if(ang)ang.value='45';
+  cfgDir='cw';
+  document.querySelectorAll('#cfg-dir .segb').forEach(b=>b.classList.toggle('on',b.dataset.dir==='cw'));
+  cfgWoSel=null;
+  cfgWoRender();
 }
 // "Replicar" por campo (doc §5.4): aplica só aquele campo a TODOS os programas do(s) grupo(s) dos selecionados
 function cfgReplicate(field){
@@ -6217,6 +6326,8 @@ document.addEventListener('keydown',e=>{
   const isEditing2D = document.getElementById('sc-lote') && document.getElementById('sc-lote').classList.contains('editing');
   if(e.key==='Escape'){
     if(document.querySelector('.cc.open')){closeCombos();return;}
+    const modelsPop=document.getElementById('models-popover');
+    if(modelsPop){modelsPop.remove();return;}
     if((typeof pendingCode!=='undefined'&&pendingCode)||(typeof pendingAction!=='undefined'&&pendingAction)||(typeof activeTokenSel!=='undefined'&&activeTokenSel)){pendingCode=null;pendingAction=null;activeTokenSel=null;renderEditor2D();if(typeof renderPanel==='function')renderPanel();guide2D('Cancelado.');return;}
     if(typeof panelOpen !== 'undefined' && panelOpen){closePanel();return;}
     if(typeof activeTokenSel !== 'undefined' && activeTokenSel){activeTokenSel=null;renderEditor2D();guide2D('Cancelado.');return;}

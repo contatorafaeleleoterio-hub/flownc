@@ -19,6 +19,8 @@ Registro dos componentes/padrões **novos** criados neste mockup que ainda não 
 | 11 | Drag & drop entre grupos + pulso de chegada | `.file-entry[draggable]`, `.file-entry.drop-before`, `.exprow.moved` (keyframe `woPulse`) | HTML5 DnD nativo; soltar no cabeçalho = fim do grupo, soltar numa linha = insere antes dela (reordenação); pulso laranja ~0.9s na linha movida | 6 |
 
 | 12 | Gaveta de Configuração (Setup + 4 funções) | `.cfg-drawer`, `.cfg-mode`, `.cfg-body`, `.cfg-pane`, `.cfg-block`, `.cfg-blk-hd`, `.cfg-rep`, `.cfg-row`, `.cfg-empty`, `.cfg-foot` | mesma mecânica do `.side-panel`; cabeçalho `.sp-hd`; toggle de formato = `.seg`/`.segb`; campos `.fin` 40px; seletores segmentados; CTA terminal `.btn.cta` 56px largura total; anatomia doc §4 (cabeçalho fixo → corpo scroll → rodapé fixo) | 7 |
+| 13 | Linha de orientação (etapa atual da Área de Trabalho) | `.wt-steps`, `.wt-steps .step` (+ `.on`), `.wt-steps .sep` | texto+CSS puro, sem novo mecanismo de navegação; cor acesa = `--brand-blue` (mesma linguagem de "estrutura" do resto do painel), 11px uppercase igual aos rótulos de grupo `.cfg-blk-hd .t` | Rodada 3 · 6 |
+| 14 | Badge informativo de WCS ≠ grupo | `.wcs-badge` | mesma anatomia de `.edited-mark`/`.warn-badge` (pill 16px + tooltip `[data-tip]::after`), mas em cinza (`--zone`/`--tx-3`) porque é só leitura — nunca um chip editável | Rodada 3 · 2 |
 
 ## Polimento (Etapa 8)
 
