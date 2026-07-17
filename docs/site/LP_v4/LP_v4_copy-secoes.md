@@ -8,16 +8,18 @@ vocabulário de fábrica · sem storytelling · sem prova inventada.
 
 | Elemento | Texto |
 |---|---|
-| Linha acima do título | Pra quem edita programa CNC um por um no bloco de notas |
+| Linha acima do título | Editor CNC · Pra quem edita programa CNC no bloco de notas |
 | Título (H1) | Corrija 30 programas de uma vez — sem medo de errar. |
-| Subtítulo | Você faz alterações em múltiplos arquivos de uma vez e confere antes de salvar. |
+| Subtítulo | Monte a alteração uma vez, aplique em todos os programas — e confira antes de salvar. |
 | Botão (computador) | Baixar o FlowNC grátis |
+| Microlinha do botão | O link de download chega no seu e-mail. |
 | Botão (celular) | Me manda o link pra baixar no PC |
 | Linha abaixo do botão | Grátis no beta · Windows · Sem instalação · Funciona offline |
 
 Visual: fundo industrial escuro (`fundo-hero-industrial@*.webp`) + vídeo demo em loop acima da
 dobra (teaser ~10s) + logo na navegação. Ordem no celular: H1 → vídeo → botão → linha de apoio;
-subtítulo vira legenda do vídeo.
+subtítulo vira legenda do vídeo. Todos os botões de baixar da página rolam pra Seção 9
+(formulário de e-mail).
 
 ## SEÇÃO 2 — DEMONSTRAÇÃO ✅ APROVADA
 
@@ -30,7 +32,8 @@ subtítulo vira legenda do vídeo.
 | Legenda passo 3 | 3 · Confira e salve |
 | Botão após o vídeo | (mesmo par computador/celular da Seção 1) |
 
-Visual: vídeo único 30–45s com zoom guiado (nunca o painel inteiro), legendas grandes dentro do
+Visual: vídeo único 30–45s, com 30 programas; pelo menos 1 plano aberto do painel no início e no
+fim (sustenta o "sem corte e sem truque"), zoom guiado só no miolo. Legendas grandes dentro do
 vídeo, sem som, botão play/replay. Base: plano de animação de 33 passos. Fundo claro e limpo.
 
 ## SEÇÃO 3 — O PROBLEMA ✅ APROVADA
@@ -54,10 +57,10 @@ antigo "cliente mudou o inserto" NÃO representa a realidade — superado.
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Simples assim: |
-| Passo 1 | **Selecione a pasta** — o FlowNC lista todos os programas. |
-| Passo 2 | **Configure as alterações** — substituir códigos, alterar ferramenta, o que precisar. |
-| Passo 3 | **Confira e salve** — você vê o que muda em cada arquivo antes de salvar. |
-| Fecho | Aquela alteração chata e repetitiva? Termina em minutos. |
+| Passo 1 | **Aponte a pasta** — o FlowNC lista todos os programas. |
+| Passo 2 | **Monte as alterações** — substituir códigos, alterar ferramenta, o que precisar. |
+| Passo 3 | **Confira e salve** — você vê o que muda em cada programa antes de salvar. |
+| Fecho | Aquela alteração chata e repetitiva? Vira uma tarefa só. |
 
 Visual: 3 cartões numerados só tipografia + ícone; micro-animação `G54 → G55` no passo 2;
 empilhados no celular, lado a lado no desktop.
@@ -97,7 +100,7 @@ Visual: lista de 5 itens com ícone pequeno, sem print (regra da curiosidade).
 | Passo 3 | **Abra o FlowNC.exe** — pronto. Pode rodar até de um pendrive. |
 | Bloco destacado — título | ⚠ O Windows vai mostrar este aviso. É normal. |
 | Bloco destacado — texto | Todo app novo, sem assinatura digital, passa por isso. Clique em **Mais informações → Executar assim mesmo** e o FlowNC abre normalmente. |
-| Legenda do print | É esta tela azul. Ela só aparece na primeira vez. |
+| Legenda do print | É esta tela azul. Ela aparece só na primeira vez que você abre cada versão. |
 
 Visual: bloco do aviso em destaque com **print real do SmartScreen** (seta/círculo em "Mais
 informações" → "Executar assim mesmo"), legível no celular. Única seção da página com print.
@@ -106,11 +109,12 @@ informações" → "Executar assim mesmo"), legível no celular. Única seção 
 
 | Elemento | Texto |
 |---|---|
-| Título (H2) | Versão Beta teste gratuito — licença de uso até 01/09/2026 |
+| Título (H2) | Beta gratuito — licença de uso até 01/09/2026 |
 | Linha 1 | Em fase de lançamento. Grátis durante todo o beta. |
-| Linha 2 | Novas versões saem com frequência — o link chega no seu e-mail. |
-| Linha 3 | E vem mais por aí: novas funções já em desenvolvimento pras próximas versões. |
-| Linha 4 | Sugestões: **contato.flownc@gmail.com** |
+| Linha 2 | Depois de 01/09/2026 esta versão beta expira e para de abrir — antes disso, você recebe por e-mail o aviso e o caminho pra continuar. |
+| Linha 3 | Novas versões saem com frequência — o link chega no seu e-mail. |
+| Linha 4 | E vem mais por aí: novas funções já em desenvolvimento pras próximas versões. |
+| Linha 5 | Você é um dos primeiros usuários — sua sugestão molda as próximas versões: **contato.flownc@gmail.com** |
 
 Visual: bloco sóbrio, data em destaque (badge/negrito). Sem foto. Nota: atualização NÃO é
 automática — o usuário baixa a versão nova pelo link do e-mail (nunca prometer auto-update).
@@ -119,11 +123,11 @@ automática — o usuário baixa a versão nova pelo link do e-mail (nunca prome
 
 | # | Pergunta | Resposta |
 |---|---|---|
-| 1 | Funciona com a minha máquina? | Sim. O FlowNC edita o programa como o bloco de notas — texto puro, com os códigos padrão ISO da indústria. |
+| 1 | Funciona com a minha máquina? | Se o seu programa abre no bloco de notas, funciona. O FlowNC edita texto puro, com os códigos padrão ISO da indústria. |
 | 2 | Preciso de internet pra usar? | Não. Só o download precisa de internet — depois é 100% offline. |
 | 3 | Funciona no celular? | Não. É um app pra Windows (computador). Pelo celular, cadastre seu e-mail e baixe depois no PC. |
 | 4 | O TI precisa liberar alguma coisa? | Não. Sem instalação e sem senha de administrador: extraiu o ZIP, rodou. |
-| 5 | Vai ficar pago depois do beta? | Durante o beta é grátis — o preço será atualizado aqui na página e informado por e-mail. |
+| 5 | Vai ficar pago depois do beta? | Sim. Depois do beta o FlowNC será pago. Quem participa do beta é avisado por e-mail antes — preço e condições serão publicados aqui na página. |
 | 6 | O .exe não abre. E agora? | Extraia o ZIP antes de abrir (botão direito → Extrair tudo). O aviso azul do Windows é normal — o passo a passo está logo acima. |
 | 7 | Vocês veem meus programas? | Não. Tudo roda no seu computador. O único dado que pedimos é o e-mail do download. |
 
@@ -139,7 +143,9 @@ Regras aplicadas: sem data de fim do beta, sem prazo de anúncio de preço.
 | Campo | seu e-mail |
 | Botão | Receber o link |
 | Linha abaixo | Grátis · Sem spam — só o link e o aviso de versão nova · Política de Privacidade |
-| Mensagem pós-envio | Pronto! O link tá no seu e-mail. |
+| Mensagem pós-envio | Pronto! O link tá no seu e-mail. Se não chegar em 1 minuto, olhe o spam. |
+| Erro — e-mail inválido | Confere o e-mail — parece incompleto. |
+| Erro — falha no envio | Não foi dessa vez — tente de novo ou escreva pra contato.flownc@gmail.com |
 
 Visual: fundo escuro com foto do spindle/usinagem (`bg-transicao-spindle` ou
 `bg-fechamento-usinagem`); formulário centralizado, campo grande pra celular.
@@ -158,7 +164,42 @@ para `privacidade.html` e `termos.html` existentes.
 
 ---
 
+# PEÇAS DE APOIO ✅ APROVADAS (2026-07-17)
+
+| Peça | Texto |
+|---|---|
+| Título da aba (title/SEO) | FlowNC — Editor CNC: corrija 30 programas de uma vez |
+| Descrição pro Google (meta description) | Editor CNC pra Windows: aplique uma alteração em todos os programas de uma vez e confira antes de salvar. Grátis no beta, sem instalação, funciona offline. |
+| Barra de navegação | Demo · Como funciona · Instalação · FAQ · [Baixar grátis] |
+| Botão fixo de rolagem | Baixar grátis (âncora na Seção 9) |
+| E-mail de boas-vindas — assunto | Seu link pra baixar o FlowNC |
+
+E-mail de boas-vindas — corpo:
+
+> Aqui está o link pra baixar o FlowNC Beta: [LINK]
+> 3 passos: baixe o ZIP → extraia a pasta (botão direito → Extrair tudo) → abra o FlowNC.exe.
+> O Windows mostra um aviso azul na primeira vez — é normal: **Mais informações → Executar assim mesmo**.
+> Grátis durante o beta · Sem instalação · Funciona offline.
+> Sugestões? Responda este e-mail.
+> — FlowNC · Editor CNC
+
+# NOTAS PENDENTES (2026-07-17 — revisão crítica com o Mestre)
+
+- **Vídeo demo DEVE mostrar 30 programas** (decisão do Mestre): o "30" do H1 e da Seção 2
+  ("sem corte e sem truque") fica — a produção do vídeo é que se adapta ao número, não o contrário.
+- ~~Alinhar (pendente): "salvar" × botão real do app no vídeo~~ **RESOLVIDO 2026-07-17:** a ponte
+  é a legenda da Cena 6 do roteiro aprovado — "Nada é salvo sem a sua confirmação"
+  (`LP_v4_roteiro-video.md`).
+- Biblioteca ISO (menu, "Em breve") ≠ Biblioteca por máquina (snippets do Editor 2D, real) —
+  a Função 4 da Seção 5 refere-se à segunda, que existe.
+
 # STATUS: 10/10 SEÇÕES APROVADAS ✅ (2026-07-16)
 
 Página completa. Próximas etapas: contratos (01-COPY/02-DS/03-SPEC com marca 🔶) → HTML em
 área de refino → produção.
+
+Revisão crítica 2026-07-17 aplicada com o Mestre: eyebrow com categoria "Editor CNC", subtítulo
+novo, microlinha do botão + destino dos botões (S9), pós-beta e "usuários fundadores" na S7,
+FAQ 1 e 5 reescritas, verbos unificados (aponte/monte), SmartScreen por versão, fecho da S4 sem
+tempo não medido, plano aberto no vídeo, mensagens do formulário e peças de apoio (title/meta/
+navegação/e-mail de boas-vindas).

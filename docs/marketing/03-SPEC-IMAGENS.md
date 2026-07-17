@@ -165,7 +165,26 @@ Como as imagens são telas do aplicativo real rodando no Windows, o agente ou op
 
 ---
 
-## 5. Checklist de Verificação para Sessões de Design
+## 5. LP v4 — Inventário de recursos visuais (🔶 · GATE 2 APROVADO pelo Mestre em 2026-07-17)
+
+> Fonte: `docs/site/LP_v4/LP_v4_aprovado.md` + PARTE E do `01-COPY-PAGINA.md` + §8 do `02-DS-PAGINA.md`.
+> **A LP v4 NÃO usa os screenshots do miolo (HERO-01, SOL-01…04)** — regra da curiosidade calculada:
+> a prova visual inteira vive no vídeo demo. As fichas antigas permanecem válidas para outras peças
+> (anúncios, e-mail, redes).
+
+| ID | Seção LP v4 | Recurso | Status |
+|---|---|---|---|
+| **FUNDO-01** | 1 · Topo | Foto industrial de fundo `assets/img/fundo-hero-industrial@2x/@1x.webp`, overlay `--img-overlay`, filtro `--img-filter` | Existente — manter |
+| **FUNDO-02** | 9 · Chamada final | Foto spindle/usinagem de fundo: **recomendada `bg-transicao-spindle@*.webp`** (mais dramática, texto legível por cima; alternativa: `bg-fechamento-usinagem`), overlay obrigatório | Existente |
+| **VIDEO-01** | 1 e 2 | Vídeo demo de **41s** conforme roteiro OFICIAL ✅ `docs/site/LP_v4/LP_v4_roteiro-video.md` (7 cenas, 30 programas, troca única G54→G55, legendas grandes, sem som) + teaser ~10s cortado do mesmo vídeo para o Topo | **A PRODUZIR** (roteiro aprovado 2026-07-17). A animação HTML antiga de 8 programas (`docs/site/v3/demo-anim.html`) fica separada, **fora de uso por enquanto** (decisão do Mestre) |
+| **SMART-02** | 6 · Como instalar | **Print REAL do SmartScreen** (difere do SMART-01, que é mockup HTML/CSS): tela azul verdadeira com destaque (seta/círculo laranja) em "Mais informações" → "Executar assim mesmo"; legível no celular; WebP @2x/@1x | **A PRODUZIR** (captura no Windows real) |
+| **ICON-LP-01..03** | 3 · Problema | 3 ícones SVG linha 2px, `currentColor`, `aria-hidden`: prancheta (plano de processo), setas de troca (mudou de máquina), ferramenta (magazine/T) | A produzir (inline, padrão §4) |
+| **ICON-LP-04..08** | 4 e 5 | Ícones pequenos dos 3 passos e das 5 funções (mesmo padrão §4) | A produzir (inline) |
+| **ANIM-01** | 4 · Passo 2 | Micro-animação `G54 → G55` numa lista de arquivos — HTML/CSS puro (não é imagem); respeitar `prefers-reduced-motion` | A produzir (código) |
+
+---
+
+## 6. Checklist de Verificação para Sessões de Design
 
 Antes de concluir qualquer sessão do plano de melhorias que envolva ativos visuais (`Sessão M2`, `Sessão M5`, `Sessão M6`), valide:
 
@@ -173,4 +192,4 @@ Antes de concluir qualquer sessão do plano de melhorias que envolva ativos visu
 - [ ] Todos os novos ícones `<svg>` possuem `aria-hidden="true"` e `focusable="false"`.
 - [ ] As capturas de tela foram exportadas em `.webp` e estão nos tamanhos `@2x` e `@1x`.
 - [ ] A imagem do Pilar 1 (`SOL-01`) é um crop diferente da imagem do Hero (`HERO-01`).
-- [ ] Nenhuma imagem gerada por IA foi inserida no site (regra de honestidade B2B).
+- [ ] Imagem gerada por IA é permitida (decisão do Mestre, 2026-07-17) — **exceto** como screenshot/prova do app: prova é sempre captura real.

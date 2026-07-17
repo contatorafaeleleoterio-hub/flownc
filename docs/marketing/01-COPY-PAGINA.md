@@ -3,6 +3,7 @@
 > **Versão 2.0 · 2026-07-04 — ESTE DOCUMENTO É A FONTE ÚNICA DA VERDADE DOS TEXTOS DO SITE.**
 > Fluxo obrigatório: agente propõe alteração AQUI → Mestre revisa e aprova → só então o texto vai para `site/index.html` / `site/mobile.html`. **Proibido editar texto direto no HTML sem passar por este documento.**
 > Estado: **site v2 no ar desde 06/07/2026** (Troca Atômica S8). **Hero ressincronizado em 2026-07-06** (H1/subheadline/microtexto conferidos direto em `site/index.html`): o H1 no ar é **"Edite 30 programas CNC de uma vez — sem medo de errar"**. Os demais blocos podem ter dívida de sincronia — reconferir na etapa 2 da frente `REFATORACAO-PAGINA-VENDAS`.
+> **Atualização 2026-07-17:** desde 2026-07-15 a página NO AR em `docs/site/index.html` é a **Parte D** (storytelling, H1 "A mesma troca em 30 programas. De uma vez."); a Parte 1 (v2) foi arquivada em `docs/site/_paginas-arquivadas/`. A **PARTE E (LP v4)** abaixo é a proposta 🔶 que vai substituir a página no ar.
 > Estratégia-mãe: `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` (§3 ângulos, §6 copywriting, Anexo B glossário).
 
 ## Como usar (para agentes de refino)
@@ -288,7 +289,7 @@ FlowNC — contato.flownc@gmail.com
 
 # PARTE D — Página Storytelling "A máquina que esperava" (`site/v3/d.html`)
 
-> **Status: copy APROVADA pelo Mestre em 2026-07-11 · AINDA NÃO PUBLICADA** (variante em teste, `no-index`, sandbox `site/v3/`). Não substitui a Parte 1 (site v2 no ar). Fonte: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/14-COPY-DOIS-CENARIOS.md` (Cenário 1 — Aquisição, variações ⭐). Arco de 7 beats + FAQ, usinagem protagonista, sistema no máximo 2 telas no corpo (resto na demo).
+> **Status: copy APROVADA pelo Mestre em 2026-07-11 · NO AR desde 2026-07-15** (promovida de `site/v3/d.html` para `docs/site/index.html`; a Parte 1/v2 foi arquivada em `docs/site/_paginas-arquivadas/`). Fonte: `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/14-COPY-DOIS-CENARIOS.md` (Cenário 1 — Aquisição, variações ⭐). Arco de 7 beats + FAQ, usinagem protagonista, sistema no máximo 2 telas no corpo (resto na demo). **Será substituída pela PARTE E (LP v4) quando aprovada e construída.**
 >
 > ⚠️ **CONGELAMENTO:** headline, sub-headline, eyebrow e blocos principais são FIXOS — não podem ser alterados no arquivo `d.html`. Teste A/B permitido em arquivo separado. Ver protocolo completo em `02-CONGELAMENTO-COPY-D.md`.
 
@@ -318,8 +319,170 @@ FlowNC — contato.flownc@gmail.com
 
 ---
 
+# PARTE E — LP v4 (nova página de vendas) 🔶 — GATE 2 APROVADO (Mestre, 2026-07-17)
+
+> **Status: ✅ GATE 2 APROVADO pelo Mestre em 2026-07-17** (Estágio 2 do protocolo `docs/operacional/protocolo_pagina_vendas_flownc/PROTOCOLO.md`). A marca 🔶 sai quando o HTML for aplicado em produção (Estágio 3).
+> Copy aprovada seção a seção pelo Mestre em 2026-07-16 e revisada em 2026-07-17 (blueprint/histórico:
+> `docs/site/LP_v4/LP_v4_copy-secoes.md` + decisões em `LP_v4_aprovado.md`).
+> Quando for ao ar em `docs/site/index.html`, **substitui a Parte D** (Partes 1 e D ficam superadas).
+> Regras da LP v4: persona única fresador/operador · página 100% anônima · copy curta sem storytelling ·
+> "salvar" nunca "gravar" · backup fora da copy · sem prova inventada.
+
+## ⚠ E.0 — Conflitos com regras deste contrato (✅ os 3 decididos a favor da LP v4 no GATE 2, 2026-07-17)
+
+1. **CTA:** regra v3 = CTA único "Experimentar grátis". A LP v4 usa o par "Baixar o FlowNC grátis"
+   (desktop) / "Me manda o link pra baixar no PC" (celular) + "Receber o link" (formulário).
+   Aprovar a LP v4 = a regra v3 de CTA deixa de valer para esta página.
+2. **Data explícita:** regra atual proíbe "grátis até 01/09/2026" em título/destaque. A LP v4 traz
+   "Beta gratuito — licença de uso até 01/09/2026" como H2 da Seção 7 (aprovado pelo Mestre em
+   2026-07-16 — transparência do beta > escassez implícita). Aprovar = exceção registrada.
+3. **Microcopy sob CTA:** regra v3 = "Teste gratuito durante o beta · Sem cartão · Sem compromisso".
+   LP v4 usa "Grátis no beta · Windows · Sem instalação · Funciona offline" + microlinha
+   "O link de download chega no seu e-mail.".
+
+## E.1 — Metadados e peças de apoio
+
+| Elemento | Texto |
+|---|---|
+| `<title>` | FlowNC — Editor CNC: corrija 30 programas de uma vez |
+| Meta description | Editor CNC pra Windows: aplique uma alteração em todos os programas de uma vez e confira antes de salvar. Grátis no beta, sem instalação, funciona offline. |
+| Barra de navegação | Demo · Como funciona · Instalação · FAQ · [Baixar grátis] |
+| Botão fixo de rolagem | Baixar grátis (âncora na Seção 9) |
+
+Todos os botões de baixar da página rolam para a Seção 9 (formulário de e-mail).
+
+## E.2 — Seção 1 · Topo
+
+| Elemento | Texto |
+|---|---|
+| Linha acima do título | Editor CNC · Pra quem edita programa CNC no bloco de notas |
+| Título (H1) | Corrija 30 programas de uma vez — sem medo de errar. |
+| Subtítulo | Monte a alteração uma vez, aplique em todos os programas — e confira antes de salvar. |
+| Botão (computador) | Baixar o FlowNC grátis |
+| Microlinha do botão | O link de download chega no seu e-mail. |
+| Botão (celular) | Me manda o link pra baixar no PC |
+| Linha abaixo do botão | Grátis no beta · Windows · Sem instalação · Funciona offline |
+
+## E.3 — Seção 2 · Demonstração
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Veja funcionando. |
+| Apoio | Sem corte e sem truque: uma troca aplicada em 30 programas, do início ao fim. |
+| Legendas dos passos | 1 · Aponte a pasta dos programas — 2 · Monte a alteração — 3 · Confira e salve |
+| Botão após o vídeo | (mesmo par computador/celular da Seção 1) |
+
+Vídeo com **30 programas** (obrigatório — sustenta o "sem corte e sem truque").
+
+## E.4 — Seção 3 · O problema
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Você conhece essa rotina: |
+| Dor 1 | Chegou o plano de processo — e a edição é programa por programa, no bloco de notas. |
+| Dor 2 | O serviço mudou de máquina — e tem código pra corrigir em todos os programas. |
+| Dor 3 | Magazine montado — e as chamadas de ferramenta pra acertar, T por T. |
+| Fecho | Não é falta de atenção. É ferramenta errada pro trabalho. |
+
+## E.5 — Seção 4 · Como funciona
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Simples assim: |
+| Passo 1 | **Aponte a pasta** — o FlowNC lista todos os programas. |
+| Passo 2 | **Monte as alterações** — substituir códigos, alterar ferramenta, o que precisar. |
+| Passo 3 | **Confira e salve** — você vê o que muda em cada programa antes de salvar. |
+| Fecho | Aquela alteração chata e repetitiva? Vira uma tarefa só. |
+
+## E.6 — Seção 5 · O que ele faz
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Além da edição em lote: |
+| Função 1 | **Editor moderno** — edição e salvamento rápidos, sem depender do bloco de notas. |
+| Função 2 | **Avisos antes de salvar** — código não encontrado ou conflito, ele avisa na hora. |
+| Função 3 | **Inserir, remover e renomear** — em todos os programas, de uma vez. |
+| Função 4 | **Biblioteca por máquina** — seus códigos salvos, separados por comando. |
+| Função 5 | **Modelos de alteração** — montou uma vez, salvou, usa sempre. |
+| Fecho | E tem mais — mas isso você descobre usando. |
+
+## E.7 — Seção 6 · Como instalar
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Sem instalação. Baixou, rodou. |
+| Passo 1 | **Baixe o ZIP** — chega no seu e-mail. |
+| Passo 2 | **Extraia a pasta** — botão direito → "Extrair tudo". Não rode de dentro do ZIP. |
+| Passo 3 | **Abra o FlowNC.exe** — pronto. Pode rodar até de um pendrive. |
+| Bloco destacado — título | ⚠ O Windows vai mostrar este aviso. É normal. |
+| Bloco destacado — texto | Todo app novo, sem assinatura digital, passa por isso. Clique em **Mais informações → Executar assim mesmo** e o FlowNC abre normalmente. |
+| Legenda do print | É esta tela azul. Ela aparece só na primeira vez que você abre cada versão. |
+
+## E.8 — Seção 7 · Aviso do beta
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Beta gratuito — licença de uso até 01/09/2026 |
+| Linha 1 | Em fase de lançamento. Grátis durante todo o beta. |
+| Linha 2 | Depois de 01/09/2026 esta versão beta expira e para de abrir — antes disso, você recebe por e-mail o aviso e o caminho pra continuar. |
+| Linha 3 | Novas versões saem com frequência — o link chega no seu e-mail. |
+| Linha 4 | E vem mais por aí: novas funções já em desenvolvimento pras próximas versões. |
+| Linha 5 | Você é um dos primeiros usuários — sua sugestão molda as próximas versões: **contato.flownc@gmail.com** |
+
+Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo link do e-mail (nunca prometer auto-update).
+
+## E.9 — Seção 8 · Perguntas frequentes
+
+| # | Pergunta | Resposta |
+|---|---|---|
+| 1 | Funciona com a minha máquina? | Se o seu programa abre no bloco de notas, funciona. O FlowNC edita texto puro, com os códigos padrão ISO da indústria. |
+| 2 | Preciso de internet pra usar? | Não. Só o download precisa de internet — depois é 100% offline. |
+| 3 | Funciona no celular? | Não. É um app pra Windows (computador). Pelo celular, cadastre seu e-mail e baixe depois no PC. |
+| 4 | O TI precisa liberar alguma coisa? | Não. Sem instalação e sem senha de administrador: extraiu o ZIP, rodou. |
+| 5 | Vai ficar pago depois do beta? | Sim. Depois do beta o FlowNC será pago. Quem participa do beta é avisado por e-mail antes — preço e condições serão publicados aqui na página. |
+| 6 | O .exe não abre. E agora? | Extraia o ZIP antes de abrir (botão direito → Extrair tudo). O aviso azul do Windows é normal — o passo a passo está logo acima. |
+| 7 | Vocês veem meus programas? | Não. Tudo roda no seu computador. O único dado que pedimos é o e-mail do download. |
+
+## E.10 — Seção 9 · Chamada final + e-mail
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | Chega de editar um por um. |
+| Apoio | Digite seu e-mail e receba o link pra baixar o FlowNC Beta. |
+| Campo | seu e-mail |
+| Botão | Receber o link |
+| Linha abaixo | Grátis · Sem spam — só o link e o aviso de versão nova · Política de Privacidade |
+| Mensagem pós-envio | Pronto! O link tá no seu e-mail. Se não chegar em 1 minuto, olhe o spam. |
+| Erro — e-mail inválido | Confere o e-mail — parece incompleto. |
+| Erro — falha no envio | Não foi dessa vez — tente de novo ou escreva pra contato.flownc@gmail.com |
+
+## E.11 — Seção 10 · Rodapé
+
+| Elemento | Texto |
+|---|---|
+| Linha 1 | **FlowNC** · Editor CNC · Beta |
+| Linha 2 | contato.flownc@gmail.com · Joinville, SC |
+| Linha 3 | Termos de Uso · Política de Privacidade |
+| Linha 4 | © 2026 FlowNC — Todos os direitos reservados. |
+
+## E.12 — E-mail de boas-vindas (substitui o Bloco 10 quando a LP v4 for ao ar)
+
+**Assunto:** Seu link pra baixar o FlowNC
+
+**Corpo:**
+
+> Aqui está o link pra baixar o FlowNC Beta: {DOWNLOAD_URL}
+> 3 passos: baixe o ZIP → extraia a pasta (botão direito → Extrair tudo) → abra o FlowNC.exe.
+> O Windows mostra um aviso azul na primeira vez — é normal: **Mais informações → Executar assim mesmo**.
+> Grátis durante o beta · Sem instalação · Funciona offline.
+> Sugestões? Responda este e-mail.
+> — FlowNC · Editor CNC
+
+---
+
 # Changelog
 
+- **2026-07-17 (PARTE E — LP v4 🔶):** copy completa da nova página (10 seções + metadados/peças de apoio + e-mail de boas-vindas) transportada do blueprint aprovado (`docs/site/LP_v4/LP_v4_copy-secoes.md`) para este contrato como 🔶 PROPOSTA — Estágio 2 do protocolo especializado. 3 conflitos de regra sinalizados em E.0 para o GATE 2 (CTA v3 × par de botões novo; data 01/09/2026 no H2 da S7; microcopy v3 × linha de apoio nova). Estado do topo e status da Parte D ressincronizados (Parte D NO AR desde 2026-07-15 como `docs/site/index.html`).
 - **2026-07-16 (D6 Prova social — refino):** texto do bloco D6 encurtado e reescrito ("Nenhum depoimento fabricado. Rode com seus próprios arquivos e tire sua conclusão — offline, sem custo, sem instalação."). Removido o prazo "dez minutos" (não era medição real — só a redução de tempo de edição, medida em `LESSONS.md`, é validada) e o passo a passo "copie uma pasta / rode uma troca" (tom de tutorial, não de copy de vendas). Headline D6 ("Sem depoimento inventado. A prova é você fazer.") mantida sem alteração. Aprovado pelo Mestre nesta sessão.
 - **2026-07-15 (categoria oficial travada):** adicionada regra inviolável "Categoria = Editor CNC (fixo)" — "edição em lote" é diferencial, nunca categoria; proibido "editor em lote"/"editor de G-code em lote" como rótulo de categoria. Ratifica a decisão `08-DECISOES.md` `#16` (fonte: pesquisa de categoria de 12/07/2026). Slogan da marca "Edite múltiplos programas em poucos cliques." aprovado pelo Mestre e registrado em §0 (tagline da marca — não altera o H1 do site).
 - **2026-07-12 (congelamento da copy D):** documento `02-CONGELAMENTO-COPY-D.md` criado; headline, sub-headline, eyebrow e blocos principais travados. Teste A/B permitido em arquivo separado. Referência adicionada ao topo da Parte D.

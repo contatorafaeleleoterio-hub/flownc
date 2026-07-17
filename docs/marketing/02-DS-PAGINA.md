@@ -170,7 +170,7 @@ Copie este bloco diretamente para o topo do seu arquivo `style.css`:
 - ❌ **Sem fotos de banco de imagem com operários sorrindo de capacete limpo.**
 - ❌ **Sem gradientes complexos no texto ou fundos com parallax pesado.**
 - ❌ **Sem mais de duas famílias tipográficas.**
-- ❌ **Sem imagem gerada por IA em qualquer ponto do site.**
+- ~~❌ Sem imagem gerada por IA em qualquer ponto do site.~~ **REVOGADO (decisão do Mestre, 2026-07-17):** imagem gerada por IA é **permitida** — com o tratamento canônico do §7.2 (filtro + overlay quando houver texto por cima). Exceção que permanece proibida: IA simulando **tela do app ou prova** (screenshot é sempre captura real — regra de honestidade).
 - ❌ **Sem emoji em elemento estrutural (selos, botões, títulos) — só SVG vetorial.**
 - ❌ **Laranja fora de CTA / chip de alteração / número-líder de ROI.**
 
@@ -203,14 +203,44 @@ Versão clara completa do site para teste A/B, e-mail marketing e peças derivad
 Três famílias com papéis que nunca se misturam:
 
 1. **Screenshot do sistema = PROVA.** App sempre no **tema claro** (único tema existente — dark mode é roadmap; correção 2026-07-05), moldura canônica única (borda 1px `--border-dark`, raio `--radius-md`, sombra `--shadow-dark`), dados industriais reais (`O2583.nc`, `TAMPA-MOLDE-01.nc`), cursor visível sobre a ação, WebP q82 @2x/@1x. Hero 16:9 (1600×900); pilares 3:2 (1200×800) com crop no elemento que o texto cita. Proibido duplicar o mesmo crop em duas seções.
-2. **Fotografia industrial = ATMOSFERA.** Máquinas CNC, metal usinando, cavacos, painel de comando — foto real, nunca IA, nunca stock sorridente. Tratamento canônico: `filter: var(--img-filter)` + overlay obrigatório (`--img-overlay` vertical ou `--img-overlay-lateral`) quando houver texto por cima (contraste ≥ 4.5:1). Ponto focal em ferramenta/peça (rosto só na PROVA-04). Full-bleed 21:9; máximo **2 fotos atmosféricas por página**. Usar somente como fundo de seção escura ou banda de transição — nunca competindo com screenshot na mesma seção.
+2. **Fotografia industrial = ATMOSFERA.** Máquinas CNC, metal usinando, cavacos, painel de comando — foto real **ou gerada por IA (liberado pelo Mestre em 2026-07-17)**, nunca stock sorridente. Tratamento canônico: `filter: var(--img-filter)` + overlay obrigatório (`--img-overlay` vertical ou `--img-overlay-lateral`) quando houver texto por cima (contraste ≥ 4.5:1). Ponto focal em ferramenta/peça (rosto só na PROVA-04). Full-bleed 21:9; máximo **2 fotos atmosféricas por página**. Usar somente como fundo de seção escura ou banda de transição — nunca competindo com screenshot na mesma seção.
 3. **SVG = SINALIZAÇÃO.** Linha 2px, grid 24px, cantos arredondados, `currentColor`, `aria-hidden="true" focusable="false"`. Cores por papel: dor/estrutura azul, ROI/dinheiro laranja, confiança verde/azul.
 
 ---
 
-## 8. Changelog
+## 8. LP v4 — Receita visual e mapa de seções (🔶 · GATE 2 APROVADO pelo Mestre em 2026-07-17)
+
+> Fonte: `docs/site/LP_v4/LP_v4_aprovado.md` (receita visual aprovada) + `LP_v4_copy-secoes.md`
+> (visual por seção). Copy correspondente: PARTE E do `01-COPY-PAGINA.md`.
+> Princípios vinculantes: **mobile-first, texto protagonista**; **nenhum print do painel no miolo**
+> (a única "tela do app" da página é o vídeo demo; o único print é o SmartScreen na instalação);
+> **2 fotos industriais no máximo, só como fundo de seção** (tratamento §7.2); miolo em
+> tipografia + ícones SVG (§7.3) + micro-animação de um elemento só.
+
+| # | Seção | Fundo | Elementos visuais |
+|---|---|---|---|
+| 1 | Topo | `--bg-dark` + foto `fundo-hero-industrial` com `--img-overlay` | Vídeo teaser ~10s em loop acima da dobra; microlinha sob o CTA; ordem mobile: H1 → vídeo → botão → linha de apoio (subtítulo vira legenda do vídeo) |
+| 2 | Demonstração | claro (`--bg-light`) | Vídeo único 30–45s com 30 programas; ≥1 plano aberto do painel no início e no fim, zoom guiado só no miolo; legendas grandes dentro do vídeo; sem som; botão play/replay |
+| 3 | O problema | claro | 3 blocos tipográficos + ícones SVG linha 2px (prancheta, setas de troca, ferramenta); fecho em destaque; sem foto, sem print |
+| 4 | Como funciona | claro | 3 cartões numerados (`.card`) só tipografia + ícone; micro-animação `G54 → G55` no passo 2; empilhados no mobile, lado a lado no desktop |
+| 5 | O que ele faz | claro | Lista de 5 itens com ícone pequeno; sem print (curiosidade calculada) |
+| 6 | Como instalar | claro | Bloco de aviso destacado (`--warn-bg` + borda `--warn`) com **print real do SmartScreen** (ficha SMART-02 no `03-SPEC-IMAGENS.md`), legível no celular |
+| 7 | Aviso do beta | claro sóbrio (`--vc-surface-2`) | Data em destaque (badge/negrito); sem foto |
+| 8 | FAQ | claro | `.accordion` (§2) |
+| 9 | Chamada final | `--bg-dark` + foto spindle/usinagem com `--img-overlay` | Formulário centralizado, campo grande para celular |
+| 10 | Rodapé | `--bg-dark` (contínuo da seção 9) | Logo em cinza, texto `--f-sm` |
+
+Componentes novos a espelhar em `02-DS-PAGINA.html` quando aprovado: microlinha do CTA,
+micro-animação G54→G55, container de vídeo com legendas, badge de data do beta. Os demais
+(btn-primary, card, accordion, form) já estão cobertos nos §2–§4.
+
+---
+
+## 9. Changelog
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.2 | 2026-07-17 | Decisão do Mestre: **imagem gerada por IA liberada** no site (antipadrão do §5 revogado; §7.2 ajustado) — permanece proibido IA simulando tela do app/prova. |
+| v2.1 🔶 | 2026-07-17 | §8 novo: receita visual e mapa de seções da LP v4 (🔶 PROPOSTA, Estágio 2 do protocolo especializado) — fundos claro/escuro por seção, vídeo demo como única tela do app, 2 fotos industriais de fundo, print só no SmartScreen; changelog renumerado para §9. |
 | v2.0 | 2026-07-04 | Refatoração: criado o par navegável `02-DS-PAGINA.html` (menu lateral, capa de marca, demos vivas); tokens do Tema Claro VC (§6); tokens e diretrizes de fotografia industrial e estilo de imagem (§7); antipadrões ampliados (IA, emoji estrutural, laranja fora de papel); componentes do plano de melhorias documentados no HTML (roi-lead, chip-alt, smartscreen-details, badge SVG) com status 🔶 até aprovação. |
 | v1.0 | 2026-07-03 | Contrato inicial (tokens, componentes básicos, alternância de seções, antipadrões). |

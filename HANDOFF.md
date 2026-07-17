@@ -1,3 +1,20 @@
+# Handoff — FlowNC — 2026-07-17 (LP v4: revisão crítica da copy + contratos GATE 2 + animações + roteiro de vídeo APROVADO)
+
+Status: LP v4 pronta pro Estágio 3 (HTML). Branch `preview-melhorias`.
+Feito nesta sessão:
+- Revisão crítica da copy (17 achados) aplicada em `docs/site/LP_v4/LP_v4_copy-secoes.md`: eyebrow "Editor CNC · Pra quem edita programa CNC no bloco de notas", subtítulo novo, pós-beta + "usuários fundadores" na S7, FAQ 1/5 reescritas, verbos unificados (aponte/monte), SmartScreen por versão, mensagens do formulário e peças de apoio (title/meta/nav/e-mail de boas-vindas).
+- Estágio 2 do protocolo especializado: PARTE E no `01-COPY-PAGINA.md` + §8 no `02-DS-PAGINA.md` + §5 no `03-SPEC-IMAGENS.md` — **GATE 2 APROVADO** (3 exceções de regra decididas em E.0: CTA "Baixar o FlowNC grátis", data 01/09/2026 no H2 da S7, microcopy nova). Status defasado do contrato 01 ressincronizado (Parte D NO AR desde 15/07).
+- **Imagem de IA liberada pelo Mestre** (`02-DS` §5 revogado; segue proibido IA simulando tela do app/prova). Fundos conferidos: FUNDO-01/02 existem; recomendado `bg-transicao-spindle` pra Seção 9.
+- `LP_v4_animacoes.md` criado: 12 sugestões de animação numeradas 🔶 com índice (⭐ nº5 G54→G55 e nº6 legendas sincronizadas) — **aguardam aprovação por número**.
+- `LP_v4_roteiro-video.md` criado e ✅ **APROVADO como roteiro OFICIAL do VIDEO-01** (41s, 7 cenas, 30 programas `O2500–O2529`, troca única G54→G55, momento-wow 0:18, teaser ~10s cortado do mesmo vídeo). A animação HTML de 8 programas (`docs/site/v3/demo-anim.html`) fica separada, **fora de uso por enquanto**.
+Onde parou: contratos aprovados e docs organizados; nada de HTML construído ainda.
+Próximo passo: Estágio 3 — montar o HTML da LP v4 em área de refino seguindo PARTE E + `02-DS` §8 (+ as animações que o Mestre aprovar); em paralelo, produzir o VIDEO-01 (ampliar fixture da demo de 8→30 programas) e capturar SMART-02.
+Blockers: VIDEO-01 e SMART-02 não produzidos (HTML pode nascer com provisórios).
+Arquivos tocados: `docs/site/LP_v4/{LP_v4_copy-secoes.md, LP_v4_animacoes.md (novo), LP_v4_roteiro-video.md (novo)}` · `docs/marketing/{01-COPY,02-DS,03-SPEC}` · `docs/_canonico/02-CONTEXTO-FLOWNC.md` · `LESSONS.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-16 (LP v4 — copy da nova página de vendas aprovada 10/10 seções)
 
 Status: copy COMPLETA e aprovada seção a seção pelo Mestre. Branch `preview-melhorias`.
