@@ -389,10 +389,18 @@ Vídeo com **30 programas** (obrigatório — sustenta o "sem corte e sem truque
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Simples assim: |
+| Apoio | Se o programa abre no bloco de notas, o FlowNC edita — G-code padrão ISO, de Fanuc a Siemens. |
 | Passo 1 | **Aponte a pasta** — o FlowNC lista todos os programas. |
 | Passo 2 | **Monte as alterações** — substituir códigos, alterar ferramenta, o que precisar. |
 | Passo 3 | **Confira e salve** — você vê o que muda em cada programa antes de salvar. |
 | Fecho | Aquela alteração chata e repetitiva? Vira uma tarefa só. |
+
+> ✅ **Correção E2 (validador rodada #1) — APROVADA e aplicada em 2026-07-18** (Mestre "ok está bom").
+> A linha de Apoio acima trouxe a resposta de **compatibilidade** do FAQ (item 1) pro **corpo**
+> da página — antes ela só vivia no FAQ (sanfona, no fim), e é a dúvida que trava a decisão.
+> Aplicada em `docs/site/_refino/lp-v4/index.html` (seção Como funciona). Sobe E2 de 3/5 → 5/5
+> (score 88 → ~90). Vai à produção junto com a Parte E. Não é texto novo: realoca verdade já
+> aprovada. Regras conferidas: categoria "Editor CNC" · sem "gravar" · sem prova inventada · copy curta.
 
 ## E.6 — Seção 5 · O que ele faz
 

@@ -12,6 +12,9 @@ arquivo, depois vá para o `PROTOCOLO.md`.
 | `LEIA-ME.md` | Este guia — índice + passo a passo | Sempre, para se situar |
 | `PROTOCOLO.md` | O validador: estrutura de coleta (4 categorias fixas) + checklist pontuável (0–100), pesos, régua, documento da rodada | Ao rodar uma validação |
 | `REFERENCIAS-PAGINAS-VALIDADAS.md` | Lista viva de páginas de alta conversão (o balizador) | Ao calibrar os indicadores |
+| `RECOMENDACOES-CALIBRACAO.md` | Método para calibrar a lista (v1→v2) + prompt de coleta pronto | Antes de montar a amostra ou revisar a calibração |
+| `EVIDENCIA-TESTADA-GOODUI.md` | Camada causal: 26 A/B tests do GoodUI (com lift) mapeados ao checklist | Ao ajustar direção/pesos dos itens com base em teste real |
+| `PEERS-ESTRUTURAIS.md` | 12 LPs de ferramenta técnica raspadas: normas de presença da categoria (não número) | Ao checar o que é norma na nossa categoria |
 | `DASHBOARD.html` | Painel visual: score, indicadores com evidência, evolução e comparação entre rodadas | O Mestre abre no navegador; o agente atualiza a cada rodada (§5.1 do protocolo) |
 | `historico/` | Um documento por rodada (dados brutos + score + comparação) | Ao comparar rodadas |
 
@@ -27,6 +30,11 @@ página está no padrão das vencedoras, o que falta corrigir e se alguma altera
 ---
 
 ## Passo a passo — rodar uma validação
+
+> **Modelo por fase (§1.1 do protocolo):** os passos 1–3 são a **Fase A** (coleta objetiva,
+> pode usar modelo econômico). Faça uma **pausa e troque para um modelo avançado** antes
+> dos passos 4–7 (**Fase B** — julgamento + score + report), e **mantenha esse modelo fixo
+> entre rodadas** pra comparação não mentir.
 
 1. **Levantar o contexto** (§2.3 do protocolo): o que mudou desde a última rodada
    (`git diff`), por quê, e qual a hipótese (quais critérios deveriam melhorar).
@@ -69,6 +77,7 @@ Disparar quando a lista ganhar **+10 links** desde a última calibração **ou**
 |---|---|---|---|
 | 2026-07-17 | v1 | 0 (heurístico) | Criação do validador com limiares por boa prática. Aguarda a 1ª lista. |
 | 2026-07-17 | v1 (revisão estrutural) | 0 | Estrutura de coleta em 4 categorias fixas (seção 2): dados brutos obrigatórios, rubricas escritas (§3.1), contexto da alteração e regras de regressão/ganho. Pontos e pesos inalterados — notas continuam comparáveis. |
+| 2026-07-18 | v1 (mantido — decisão A) | 12 peers + 26 A/B tests GoodUI | Calibração com dado **gratuito**: pesos **validados** (E/G altos, `EVIDENCIA-TESTADA-GOODUI.md`); limiares numéricos **mantidos em v1** (raspagem estrutural ruidosa, `PEERS-ESTRUTURAIS.md`). v2 numérico só com dado pago. Rodadas seguem comparáveis. |
 
 ---
 
@@ -77,6 +86,6 @@ Disparar quando a lista ganhar **+10 links** desde a última calibração **ou**
 - [x] Pasta criada e protocolo movido para dentro
 - [x] `LEIA-ME.md`, `PROTOCOLO.md`, `REFERENCIAS-PAGINAS-VALIDADAS.md` no lugar
 - [x] `DASHBOARD.html` criado com dados de exemplo (demo some na 1ª rodada real)
-- [ ] Lista de referências preenchida com a saída da pesquisa Deep Research (≥ 30 páginas)
-- [ ] 1ª calibração → checklist v2
-- [ ] 1ª validação da LP v4 do FlowNC → relatório em `historico/`
+- [x] ~~Lista de referências preenchida via Deep Research (≥ 30 páginas)~~ — rota abandonada: Deep Research devolveu home de marca, não LP validada (ver `RECOMENDACOES-CALIBRACAO.md`)
+- [x] 1ª calibração (dado gratuito) → **pesos validados, limiares mantidos em v1** (decisão A do Mestre, 2026-07-18); v2 numérico adiado pra dado pago
+- [x] 1ª validação da LP v4 do FlowNC → relatório em `historico/2026-07-17-validacao.md` (score 88/100, v1 heurístico)

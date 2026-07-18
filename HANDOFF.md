@@ -1,3 +1,20 @@
+# Handoff — FlowNC — 2026-07-18 (Validador da página de vendas — 2 rodadas reais + calibração + correção E2)
+
+Status: doc/marketing (não bumpa versão). Branch `preview-melhorias`.
+Feito nesta sessão (tudo em `docs/operacional/protocolo_validador_pagina_vendas/` + LP v4):
+- **Validador rodado na LP v4** (`docs/site/_refino/lp-v4/`): **rodada #1 = 88/100** (baseline); rodadas `demo` apagadas do `DASHBOARD.html`.
+- **Regra nova §1.1 no `PROTOCOLO.md`:** rodada em 2 fases (A = coleta objetiva, modelo leve → **pausa** → B = julgamento+score, modelo avançado, **fixo entre rodadas**).
+- **Calibração fechada com dado GRÁTIS (decisão A do Mestre):** GoodUI (26 A/B tests → `EVIDENCIA-TESTADA-GOODUI.md`) + 12 peers de categoria (`PEERS-ESTRUTURAIS.md`) **validam os pesos atuais**; limiares numéricos ficam **v1** (raspagem ruidosa; Deep Research devolveu home de marca). Método + prompt em `RECOMENDACOES-CALIBRACAO.md`.
+- **Correção E2 aplicada** (aprovada "ok está bom"): linha de compatibilidade no **corpo** (seção Como funciona) do `index.html`; contrato `01-COPY-PAGINA.md` E.5 atualizado (🔶→✅).
+- **Rodada #2 = 90,2/100** (E2 3→5, hipótese confirmada, zero regressão). Relatórios em `historico/`.
+Onde parou: LP v4 em **90,2**; validador com 2 rodadas reais no dashboard; nada em produção.
+Próximo passo: (copy) **F2** = enxugar a seção Beta (ganho ×1); (fraqueza nº1, não-copy) **Prova/D** = VIDEO-01 + SMART-02 + depoimentos de beta. Promoção/deploy da LP v4 só com ordem.
+Blockers: nenhum.
+Arquivos: `protocolo_validador_pagina_vendas/*` (4 M + 3 novos + `historico/`×2) · `01-COPY-PAGINA.md` · `_refino/lp-v4/index.html` · `HANDOFF/LESSONS/MEMORY`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-17d (LP v4 — refino de layout/identidade: ritmo de faixas + acabamento)
 
 Status: doc/marketing (não bumpa versão; só a página de refino). Branch `preview-melhorias`.
@@ -500,3 +517,16 @@ Feito:
 Onde parou: protocolo criado mas **não executado** — pastas ainda não reorganizadas.
 Próximo passo (decisão do Mestre): rodar "organizar o site" p/ criar a estrutura e gerar os espelhos de seção; depois ligar `hero-lote-completo` + `solucao-relatorio-auditoria` nos pilares D5 (próxima rodada do pipeline 19).
 Atenção: deploy Cloudflare publica da raiz `site/` — não mover os arquivos da raiz.
+# Handoff — FlowNC — 2026-07-18 (Geração de Manuais CNC)
+
+Status: doc-only (manuais de referência).
+Feito nesta sessão:
+- Criada a pasta docs/PLANEJAMENTO/manuais/ para centralizar a documentação técnica dos comandos.
+- O manual existente do Fanuc foi movido para essa nova pasta.
+- Foram criados os manuais detalhados para os comandos **Siemens, Haas, Mazak (EIA/ISO) e Heidenhain (ISO)**, utilizando o mesmo padrão estrutural do Fanuc (Códigos G, M, Ciclos, Offsets, Subprogramas).
+Onde parou: manuais gerados e salvos com sucesso.
+Próximo passo: N/A (tarefa concluída).
+Arquivos tocados: docs/PLANEJAMENTO/manuais/*`nRetomar com: "continuar"
+
+---
+

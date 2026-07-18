@@ -15,40 +15,22 @@ prova de conversão **não entra** — cortar em vez de especular. Quando a list
 
 ## Lista
 
-| # | Link | Tráfego mensal estimado (fonte) | Conversão estimada/reportada (fonte) | Modelo | Add em |
-|---|---|---|---|---|---|
-| 1 | | | | | |
+Colunas alinhadas à saída do prompt de coleta (ver `RECOMENDACOES-CALIBRACAO.md` §8).
+**Nível** = A (conversão/lift publicado) · B (só tráfego alto e estável). Ver §3 das recomendações.
 
-> **Modelo** = tipo de página (SaaS/download, infoproduto, e-commerce produto único,
-> serviço/assinatura) — para checar diversidade e evitar viés de nicho.
-> **Conversão:** marcar `estimada` quando não for dado reportado.
+| # | Link | Categoria | Nível | Idioma | Tráfego mensal est. (fonte) | Conversão/lift (fonte) | Add em |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+
+> **Categoria** = software-download · SaaS-trial · infoproduto · serviço/assinatura · e-commerce.
+> **Meta de composição:** ≥ metade em ferramenta técnica (software-download/SaaS-trial) — o análogo do FlowNC.
+> **Conversão:** marcar `(estimada)` quando não for dado reportado; `—` quando for Nível B.
 
 ---
 
-## Prompt usado na coleta (Deep Research / GPT)
+## Prompt e método de coleta
 
-```
-Faça uma pesquisa profunda para mapear páginas de vendas (landing pages) de alta conversão, comprovadamente validadas — ou seja, com histórico de tráfego alto e constante (não picos de lançamento) e taxa de conversão acima da média do mercado.
-
-OBJETIVO
-Quero uma amostra grande o suficiente para identificar padrões estruturais de páginas vencedoras. Entregue no mínimo 30 páginas (ideal: 40–50).
-
-CRITÉRIOS DE SELEÇÃO
-1. Página de vendas/landing page de produto ou serviço (não home institucional, não blog).
-2. Tráfego mensal estimado relevante e estável há pelo menos 12 meses (use SimilarWeb, Semrush, Ahrefs ou fontes equivalentes citadas em estudos públicos).
-3. Evidência de conversão acima da média: case studies publicados, teardowns de especialistas em CRO (ex.: Unbounce, CXL, GoodUI, Baymard, MarketingExperiments), relatórios de A/B tests, entrevistas com fundadores, ou dados divulgados pela própria empresa.
-4. Priorize diversidade de modelos: software desktop/SaaS com download ou trial, infoproduto, e-commerce de produto único, serviço/assinatura — para os padrões não ficarem enviesados num nicho só.
-5. Dê peso extra a páginas de software B2B/ferramentas técnicas vendidas por download ou trial gratuito.
-
-FORMATO DE ENTREGA (obrigatório — apenas isso, sem análise extra)
-Lista numerada, uma linha por página, com exatamente 3 colunas:
-1. Link direto da página de vendas
-2. Tráfego mensal estimado (número + fonte da estimativa)
-3. Taxa de conversão estimada ou reportada (número/faixa + fonte)
-
-REGRAS
-- Não inclua páginas sem evidência de conversão — corte em vez de especular.
-- Se a conversão for estimativa e não dado reportado, marque como "estimada".
-- Links devem estar no ar hoje (verifique).
-- Sem resumo de padrões, sem recomendações: apenas a lista. A análise de padrões será feita depois, em cima dessa lista.
-```
+O **método de calibração** (o que calibra por mediana, o que fica em piso absoluto, os
+dois níveis de evidência, tamanho da amostra, reprodutibilidade) e o **prompt de coleta
+pronto pra colar** vivem em **`RECOMENDACOES-CALIBRACAO.md`** (§8) — fonte única, pra não
+ter duas cópias do prompt divergindo. Antes de montar a amostra, ler aquele documento.

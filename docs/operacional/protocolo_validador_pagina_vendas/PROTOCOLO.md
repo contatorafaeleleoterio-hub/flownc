@@ -48,6 +48,36 @@ GoodUI, checklists CXL, Cialdini, Lighthouse). Critério sem base não entra.
 
 ---
 
+## 1.1 Modelo por fase (como rodar) — regra vinculante
+
+A rodada se divide em duas fases com sensibilidade **diferente** ao modelo. Rodar nesta
+ordem, com **uma pausa no meio pra trocar de modelo**:
+
+**Fase A — Coleta objetiva (modelo pequeno/intermediário).**
+Cobre a §2.1 (métricas, contagens, presença/ausência), as capturas desktop+mobile e o
+contexto da §2.3. É determinística e scriptável — o resultado não depende da "inteligência"
+do modelo, só de **medir de verdade em vez de chutar**. Modelo econômico serve.
+Único risco: fabricar número em vez de medir → toda métrica desta fase tem que vir de
+instrumento (Lighthouse/Playwright) ou de leitura direta do HTML, nunca "de cabeça".
+
+**⏸ PAUSA — trocar de modelo aqui.** Fim da Fase A, entra o modelo avançado pra Fase B.
+
+**Fase B — Julgamento + fechamento (modelo avançado, FIXO entre rodadas).**
+Cobre a §2.2 (itens 🔎: A2, B3, E2, F2 — aplicar a rubrica da §3.1 com evidência), a
+pontuação do checklist (§3), o cálculo do score (§4), o documento da rodada (§5), a
+atualização do dashboard (§5.1) e o report ao Mestre. Aqui o modelo pesa: pega nuance,
+é mais consistente e segue o protocolo sem fabricar. Use o mais capaz disponível
+(padrão: **Opus**; **Sonnet** no mínimo).
+
+**Regra de comparabilidade (a mais importante):** o modelo da **Fase B fica fixo entre
+rodadas**. Trocar o modelo dos itens de julgamento entre uma rodada e outra faz a nota
+"mexer" por causa do modelo, não da página — e contamina a comparação do §2.4. Se um dia
+o modelo da Fase B mudar, **re-pontuar a última rodada anterior** com o modelo novo (a
+partir do dado bruto e das justificativas que o histórico guarda) antes de comparar.
+A Fase A pode trocar de modelo à vontade — é determinística.
+
+---
+
 ## 2. Estrutura de coleta (fixa — vale para qualquer versão do checklist)
 
 Toda rodada coleta **as mesmas 4 categorias**. Cada uma define: o que conta, como
@@ -406,6 +436,15 @@ a última rodada antiga se re-pontua na régua nova (§2.4, regra 5) — a compa
 continua possível mesmo trocando de versão.
 
 ### 7.3 Estado atual
-Checklist em **v1 (heurístico)**. A lista de referências está sendo montada; a
-primeira calibração (→ v2) acontece quando ela atingir massa suficiente (≥ 30 páginas,
-conforme meta da pesquisa Deep Research).
+Checklist em **v1 (heurístico) — mantido por decisão** (2026-07-18, Mestre, opção A).
+
+Uma passada de calibração com **dado gratuito** foi feita e bateu no teto:
+- **Camada causal (GoodUI, 26 A/B tests + normas de 12 peers):** feita. Resultado —
+  **valida os pesos atuais** (E e G altos), sem motivo pra rebaixar Ansiedade/Fricção.
+  Ver `EVIDENCIA-TESTADA-GOODUI.md` e `PEERS-ESTRUTURAIS.md`.
+- **Limiares numéricos estruturais:** **NÃO calibrados** — raspagem gratuita saiu
+  ruidosa demais pra virar mediana confiável. Ficam em **v1**.
+
+**v2 numérico** só quando houver **dado pago** (datastore GoodUI Solo ~US$60/mês, ou
+SimilarWeb pra provar tráfego dos peers) — decisão de investimento do Mestre, hoje
+adiada. Enquanto isso, os pesos/limiares valem como estão e as rodadas seguem comparáveis.
