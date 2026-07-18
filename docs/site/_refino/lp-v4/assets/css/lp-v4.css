@@ -479,10 +479,10 @@ a:focus-visible {
   text-align: center;
 }
 
-.section-problem,
-.section-how,
-.section-install,
-.section-faq { background: var(--bg-light); }
+/* Ritmo de faixas (DS §3): fundos alternados, nunca dois iguais colados */
+.section-install { background: var(--bg-light); }
+.section-problem { background: var(--surface-soft); }
+.section-faq { background: var(--surface-light); }
 .problem-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -621,6 +621,33 @@ a:focus-visible {
   100% { color: var(--ok); background: transparent; }
 }
 
+/* Vitrine escura da seção "Como funciona" — o código acende no escuro (DS §3) */
+.section-how .step-card {
+  background: var(--surface-dark);
+  border-color: var(--border-dark);
+}
+.section-how .step-card:hover { border-color: var(--brand-blue); }
+.section-how .step-card h3,
+.section-how .step-card strong { color: var(--tx-1-dark); }
+.section-how .step-card p { color: var(--tx-2-dark); }
+.section-how .step-number {
+  background: var(--surface-dark-2);
+  color: #8DB1FF;
+}
+.section-how .file-mini { color: var(--tx-2-dark); }
+.section-how .file-mini span { background: var(--surface-dark-2); }
+.section-how .file-mini__more { color: var(--tx-3-dark); background: transparent; }
+.section-how .gcode-mini div { background: var(--surface-dark-2); }
+.section-how .diff-old {
+  background: var(--surface-dark-2);
+  color: var(--tx-3-dark);
+}
+.section-how .diff-new {
+  background: rgba(16,185,129,.16);
+  color: var(--tx-1-dark);
+}
+.section-how .section-close { color: var(--tx-1-dark); }
+
 .section-features {
   background: var(--surface-light);
 }
@@ -736,10 +763,14 @@ a:focus-visible {
   color: rgba(255,255,255,.65);
 }
 
-.section-beta { background: var(--surface-soft); }
+.section-beta { background: var(--bg-light); }
 .beta-box {
   position: relative;
   padding: 32px;
+  background: linear-gradient(158deg, #FFFFFF 0%, #EAF1FF 100%);
+  border-color: rgba(46,107,230,.24);
+  border-top: 3px solid var(--brand-blue);
+  box-shadow: var(--shadow-md);
 }
 .date-badge {
   display: inline-flex;
@@ -973,6 +1004,61 @@ a:focus-visible {
 .js .problem-grid .problem-card:nth-child(3) { transition-delay: 240ms; }
 .js .problem-close { transition-delay: 420ms; }
 .js .problem-close.is-visible { transition-duration: 520ms; }
+
+/* ── Acabamento (refino visual) ── */
+
+/* 1. Textura de blueprint — grade azul fininha nas faixas brancas (motivo de engenharia) */
+.section-demo,
+.section-features {
+  background-color: var(--surface-light);
+  background-image:
+    linear-gradient(var(--vc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vc-grid-line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center top;
+}
+
+/* 2. Cartões da Dor com profundidade (eram só filete + texto chapado) */
+.problem-card {
+  padding: var(--sp-24);
+  background: var(--surface-light);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--brand-blue);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.problem-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 3. Halo no print do hero — descola da foto industrial */
+.hero-video .video-shell {
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.07);
+}
+.hero-video .video-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* 4. Costura entre seções — filetinho colorido no rótulo de cada faixa */
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
 
 @media (max-width: 980px) {
   .site-nav { display: none; }

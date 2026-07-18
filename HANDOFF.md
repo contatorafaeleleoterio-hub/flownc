@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-17d (LP v4 — refino de layout/identidade: ritmo de faixas + acabamento)
+
+Status: doc/marketing (não bumpa versão; só a página de refino). Branch `preview-melhorias`.
+Feito nesta sessão (só `docs/site/_refino/lp-v4/`, cores todas já existentes no DS):
+- **Diagnóstico:** depois do hero, 7 faixas quase idênticas em branco/quase-branco (miolo lavado, sem ritmo). A página no ar `index.html` já alterna bem — o problema era só a LP v4.
+- **Ritmo de faixas:** Dor → azulado (`--surface-soft`); "Como funciona" → **faixa ESCURA** (`section-dark` + cartões `--surface-dark`, o G-code acende verde no escuro); Beta → cartão com degradê azul + filete azul no topo; FAQ → branco. Sequência agora alterna de verdade (nunca duas iguais coladas).
+- **Acabamento (4):** grade de blueprint fininha (`--vc-grid-line`) em Demo+Recursos; cartões da Dor com profundidade (fundo+sombra+filete azul, eram chapados); halo no print do hero; tracinho colorido antes do rótulo de cada seção.
+Onde parou: refino visual aplicado e capturado (`_sessao/lp-v4-ritmo-1366.png`). Verde nos meus arquivos; não toquei app nem contrato.
+Próximo passo: (opcional) conferir mobile 390px + registrar as mudanças no contrato `docs/marketing/02-DS-PAGINA` pra oficializar. Depois, retomar pendências LP v4: VIDEO-01 + SMART-02 → promoção/deploy só com ordem.
+Blockers: nenhum.
+Arquivos: `docs/site/_refino/lp-v4/{index.html, assets/css/lp-v4.css}` · `_sessao/lp-v4-ritmo-1366.png` · `HANDOFF.md` · memória.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-17c (Refino LP v4 — 6/6 etapas concluídas)
 
 Status: doc/marketing (não bumpa versão). Branch `preview-melhorias`.
