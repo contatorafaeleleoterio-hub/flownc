@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowNC — Relatório Interativo: Melhorias da Página de Vendas v3</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM FLOWNC DARK — TOKENS CANÔNICOS (03-DESIGN-SYSTEM)
+       ========================================================================== */
+    :root {
+      --bg-dark: #0A0E1A;
+      --surface-dark: #111827;
+      --surface-dark-2: #1F2937;
+      --border-dark: #374151;
+      --tx-1-dark: #F9FAFB;
+      --tx-2-dark: #D1D5DB;
+      --tx-3-dark: #9CA3AF;
+      --brand-blue: #2E6BE6;
+      --brand-blue-hover: #1D4ED8;
+      --cta-orange: #F59E0B;
+      --cta-orange-hover: #D97706;
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --err: #EF4444;
+      --info: #3B82F6;
+      --mono: "Consolas", "Cascadia Code", "Courier New", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+      --t: 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--tx-1-dark);
+      font-family: var(--sans);
+      line-height: 1.6;
+      padding: 32px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header__brand { display: flex; align-items: center; gap: 12px; }
+    .header__logo {
+      background: var(--brand-blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      letter-spacing: 0.05em;
+    }
+    .header__title { font-size: 26px; font-weight: 800; color: var(--tx-1-dark); }
+    .header__subtitle { font-size: 14px; color: var(--tx-3-dark); }
+    .header__meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; font-size: 13px; font-weight: 600;
+      border-radius: 9999px; border: 1px solid var(--border-dark);
+      background: var(--surface-dark); color: var(--tx-2-dark);
+    }
+    .badge--ok { border-color: rgba(16, 185, 129, 0.4); color: var(--ok); background: rgba(16, 185, 129, 0.1); }
+    .badge--blue { border-color: rgba(46, 107, 230, 0.4); color: #60A5FA; background: rgba(46, 107, 230, 0.1); }
+    .badge--orange { border-color: rgba(245, 158, 11, 0.4); color: var(--cta-orange); background: rgba(245, 158, 11, 0.1); }
+
+    /* SEÇÕES E GRID */
+    .section { margin-bottom: 48px; }
+    .section__title {
+      font-size: 20px; font-weight: 700; color: var(--tx-1-dark);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+    }
+    .section__title::before {
+      content: ""; width: 4px; height: 20px;
+      background: var(--brand-blue); border-radius: 2px;
+    }
+
+    .card {
+      background: var(--surface-dark); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px;
+      box-shadow: var(--shadow-md); transition: border-color var(--t);
+    }
+    .card:hover { border-color: var(--brand-blue); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    /* TIMELINE DE RODADAS (LEDGER) */
+    .timeline { position: relative; padding-left: 28px; margin-top: 10px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px;
+      width: 2px; background: var(--border-dark);
+    }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -24px; top: 4px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--brand-blue); border: 2px solid var(--bg-dark);
+    }
+    .timeline-item--latest::before {
+      background: var(--ok); width: 14px; height: 14px; left: -26px; top: 2px;
+      box-shadow: 0 0 10px var(--ok);
+    }
+    .timeline-item__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+    .timeline-item__title { font-weight: 700; font-size: 16px; color: var(--tx-1-dark); }
+    .timeline-item__date { font-family: var(--mono); font-size: 12px; color: var(--tx-3-dark); background: var(--surface-dark-2); padding: 2px 8px; border-radius: 4px; }
+    .timeline-item__body { font-size: 14px; color: var(--tx-2-dark); background: var(--surface-dark-2); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-dark); }
+    .timeline-item__meta { display: flex; gap: 12px; margin-top: 10px; font-size: 12px; font-family: var(--mono); color: var(--tx-3-dark); border-top: 1px solid var(--border-dark); padding-top: 8px; flex-wrap: wrap; }
+
+    /* BEATS DO STORYTELLING (D1->D7) */
+    .beats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .beat-card {
+      background: var(--surface-dark-2); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md); padding: 14px; font-size: 13px;
+    }
+    .beat-card__num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--cta-orange); text-transform: uppercase; margin-bottom: 4px; }
+    .beat-card__title { font-weight: 700; color: var(--tx-1-dark); font-size: 15px; margin-bottom: 6px; }
+    .beat-card__status { font-size: 12px; display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+
+    /* DIFF E COMPARATIVO ANTES/DEPOIS */
+    .compare-box { display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 768px) { .compare-box { flex-direction: row; } }
+    .compare-side { flex: 1; background: #0D111D; border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 16px; font-family: var(--mono); font-size: 12px; overflow-x: auto; }
+    .compare-side--before { border-left: 4px solid var(--err); }
+    .compare-side--after { border-left: 4px solid var(--ok); }
+    .compare-label { font-weight: 700; font-family: var(--sans); font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+
+    /* BOTÕES */
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 16px; font-family: var(--sans); font-size: 13px; font-weight: 600;
+      border-radius: var(--radius-md); border: 1px solid var(--border-dark);
+      background: var(--surface-dark); color: var(--tx-1-dark); cursor: pointer;
+      text-decoration: none; transition: all var(--t);
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--tx-3-dark); }
+    .btn--primary { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+    .btn--primary:hover { background: var(--brand-blue-hover); border-color: var(--brand-blue-hover); }
+    .btn--orange { background: var(--cta-orange); border-color: var(--cta-orange); color: #000; }
+    .btn--orange:hover { background: var(--cta-orange-hover); border-color: var(--cta-orange-hover); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--brand-blue); color: #fff;
+      padding: 12px 20px; border-radius: var(--radius-md);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5); font-weight: 600; font-size: 14px;
+      transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000; display: flex; align-items: center; gap: 8px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__logo">FlowNC</span>
+        <div>
+          <h1 class="header__title">Melhorias da Página de Vendas (v3)</h1>
+          <p class="header__subtitle">Protocolo Canônico de Auto-Melhoria (`19-PIPELINE-AUTOMELHORIA`) · Storytelling D1→D7</p>
+        </div>
+      </div>
+      <div class="header__meta">
+        <span class="badge badge--ok">● Branch: preview-melhorias</span>
+        <span class="badge badge--blue">🛡️ Zero Regressão (276 testes OK)</span>
+        <span class="badge badge--orange">⭐ Copy Aprovada</span>
+      </div>
+    </header>
+
+    <!-- AÇÕES RÁPIDAS DE PREVIEW E CODIGO -->
+    <section class="section" style="margin-bottom: 32px;">
+      <div class="card" style="background: linear-gradient(135deg, var(--surface-dark), #1A233A); border-color: var(--brand-blue);">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+          <span>🚀 Acesso Imediato ao Preview & Arquivos</span>
+        </h3>
+        <p style="font-size: 14px; color: var(--tx-2-dark); margin-bottom: 16px;">
+          A rodada 4 foi aplicada na branch de teste sem tocar na produção. Você pode conferir a página online no Cloudflare ou inspecionar local com 1 clique:
+        </p>
+        <div class="actions" style="margin-top: 0;">
+          <a href="https://preview-melhorias.flownc.pages.dev/v3/" target="_blank" class="btn btn--orange">🌐 Abrir Preview Cloudflare Online</a>
+          <a href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/site/v3/index.html" target="_blank" class="btn btn--primary">🌐 Abrir index.html Local no Navegador</a>
+          <button onclick="abrirOuCopiarExplorer('c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\site\\v3\\index.html')" class="btn">📂 Explorer (`index.html`)</button>
+          <button onclick="abrirOuCopiarNotepad('c:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\site\\v3\\MELHORIAS-LEDGER.md')" class="btn">📝 Bloco de Notas (`MELHORIAS-LEDGER.md`)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUE DA RODADA ATUAL (RODADA 4) -->
+    <section class="section">
+      <h2 class="section__title">Destaque: Rodada 4 — As 2 Telas de Sistema da Revelação (Beat D5)</h2>
+      <div class="card">
+        <p style="color: var(--tx-2-dark); font-size: 14px; margin-bottom: 16px;">
+          Em estrita conformidade com a <strong>Regra de Storytelling Canônico</strong>, o FlowNC **não exibe nenhuma tela de sistema** no Herói ou no meio da página para manter a usinagem como protagonista. O sistema só se revela no **Beat D5 (`#revelacao`)**, mostrando exatamente e apenas <strong>2 telas explicativas</strong> (a fila pronta e o relatório de conferência).
+        </p>
+        
+        <div class="compare-box">
+          <!-- ANTES -->
+          <div class="compare-side compare-side--before">
+            <div class="compare-label" style="color: var(--err);">❌ ANTES (Placeholders Genéricos de Texto)</div>
+            <pre style="white-space: pre-wrap; color: #FCA5A5;">&lt;div class="pillar"&gt;
+  &lt;div class="pillar__media shot shot--3x2 ph"&gt;
+    [ SOL-01 · marca a pasta e monta a troca ]
+  &lt;/div&gt;
+  &lt;div class="pillar__body"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="pillar pillar--reverse"&gt;
+  &lt;div class="pillar__media shot shot--3x2 ph"&gt;
+    [ SOL-02 · relatório de conferência ]
+  &lt;/div&gt;
+  &lt;div class="pillar__body"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+
+          <!-- DEPOIS -->
+          <div class="compare-side compare-side--after">
+            <div class="compare-label" style="color: var(--ok);">✔ DEPOIS (Imagens Reais em figure + picture WebP)</div>
+            <pre style="white-space: pre-wrap; color: #6EE7B7;">&lt;figure class="pillar__media shot shot--3x2"&gt;
+  &lt;picture&gt;
+    &lt;source srcset="assets/img/hero-lote-completo@2x.webp 2x, assets/img/hero-lote-completo@1x.webp 1x" type="image/webp"&gt;
+    &lt;img src="assets/img/hero-lote-completo@1x.webp" width="1024" height="683" alt="Fila de programas..." loading="lazy"&gt;
+  &lt;/picture&gt;
+&lt;/figure&gt;
+...
+&lt;figure class="pillar__media shot shot--3x2"&gt;
+  &lt;picture&gt;
+    &lt;source srcset="assets/img/solucao-relatorio-auditoria@2x.webp 2x..." type="image/webp"&gt;
+    &lt;img src="assets/img/solucao-relatorio-auditoria@1x.webp" width="1024" height="683" alt="Relatório..." loading="lazy"&gt;
+  &lt;/picture&gt;
+&lt;/figure&gt;</pre>
+          </div>
+        </div>
+        
+        <div style="margin-top: 16px; font-size: 13px; color: var(--tx-3-dark); display: flex; gap: 20px; flex-wrap: wrap;">
+          <span>⚡ <strong>Impacto LCP/CLS:</strong> Dimensões <code>width="1024" height="683"</code> impedem pulo de tela (Zero CLS).</span>
+          <span>🛡️ <strong>Acessibilidade:</strong> Alt text descritivo informando a função de cada tela.</span>
+          <span>💎 <strong>Imagens:</strong> Copiadas de <code>site/v2/assets/img/</code> em qualidade retina <code>@2x.webp</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCO DO STORYTELLING D1->D7 -->
+    <section class="section">
+      <h2 class="section__title">Arco do Storytelling Canônico (D1 → D7)</h2>
+      <div class="beats-grid">
+        <div class="beat-card">
+          <div class="beat-card__num">D1 · Herói (`#heroi`)</div>
+          <div class="beat-card__title">A promessa na bancada</div>
+          <p style="color: var(--tx-3-dark);">Máquina aguardando, foco na tranquilidade de soltar o lote no turno sem medo.</p>
+          <div class="beat-card__status" style="color: var(--ok);">✔ Fundo Cena 1 ligado (`cena1-hero-maquina-espera`)</div>
+        </div>
+
+        <div class="beat-card">
+          <div class="beat-card__num">D2 · Dor (`#dor`)</div>
+          <div class="beat-card__title">A rotina que destrói</div>
+          <p style="color: var(--tx-3-dark);">O pesadelo de abrir e editar 40 programas na mão no bloco de notas da bancada.</p>
+          <div class="beat-card__status" style="color: var(--warn);">⏳ Imagem gerada (`cena2-dor...`), candidata R5</div>
+        </div>
+
+        <div class="beat-card">
+          <div class="beat-card__num">D3 · Custo (`#custo`)</div>
+          <div class="beat-card__title">O preço de um erro</div>
+          <p style="color: var(--tx-3-dark);">Fresa quebrando, peça refugada de R$ 4.000, máquina parada esperando o programador.</p>
+          <div class="beat-card__status" style="color: var(--warn);">⏳ Imagem gerada (`cena3-custo...`), candidata R5</div>
+        </div>
+
+        <div class="beat-card">
+          <div class="beat-card__num">D4 · Virada (`#virada`)</div>
+          <div class="beat-card__title">A regra do jogo muda</div>
+          <p style="color: var(--tx-3-dark);">Usinagem como código, verificação SHA-256 e edição atômica em lote no PC.</p>
+          <div class="beat-card__status" style="color: var(--ok);">✔ Copy travada no contrato</div>
+        </div>
+
+        <div class="beat-card" style="border-color: var(--ok); background: rgba(16, 185, 129, 0.05);">
+          <div class="beat-card__num" style="color: var(--ok);">D5 · Revelação (`#revelacao`)</div>
+          <div class="beat-card__title">O compositor & relatório</div>
+          <p style="color: var(--tx-2-dark);">As 2 únicas telas de sistema: montando a troca na fila e conferindo o relatório.</p>
+          <div class="beat-card__status" style="color: var(--ok); font-weight: 700;">✔ RESOLVIDO NA RODADA 4 (Imagens reais ligadas)</div>
+        </div>
+
+        <div class="beat-card">
+          <div class="beat-card__num">D6 · Prova (`#prova`)</div>
+          <div class="beat-card__title">Quem usa não volta atrás</div>
+          <p style="color: var(--tx-3-dark);">Depoimentos de oficinas reais e prova de transparência, sem falar em fundador.</p>
+          <div class="beat-card__status" style="color: var(--ok);">✔ Copy sem fundador (pedido do Mestre em R2)</div>
+        </div>
+
+        <div class="beat-card">
+          <div class="beat-card__num">D7 · Fechamento (`#fechamento`)</div>
+          <div class="beat-card__title">O chamado à ação (CTA)</div>
+          <p style="color: var(--tx-3-dark);">Instalação em 3 minutos, teste grátis no lote da sua oficina hoje.</p>
+          <div class="beat-card__status" style="color: var(--warn);">⏳ Imagem gerada (`cena7-retorno...`), candidata R5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO COMPLETO DE MELHORIAS (LEDGER) -->
+    <section class="section">
+      <h2 class="section__title">Histórico Canônico (`site/v3/MELHORIAS-LEDGER.md`)</h2>
+      <div class="timeline">
+        <!-- R4 -->
+        <div class="timeline-item timeline-item--latest">
+          <div class="timeline-item__header">
+            <span class="timeline-item__title">Rodada #4 — Revelação D5: Imagens Reais das 2 Telas de Sistema</span>
+            <span class="timeline-item__date">2026-07-13 · ATUAL</span>
+          </div>
+          <div class="timeline-item__body">
+            Substituídos os placeholders de texto (<code>[ SOL-01 ]</code> e <code>[ SOL-02 ]</code>) por imagens reais (<code>hero-lote-completo</code> e <code>solucao-relatorio-auditoria</code>). Estrutura com tags <code>&lt;figure&gt;</code> + <code>&lt;picture&gt;</code> com WebP <code>srcset</code> (@1x e @2x), <code>loading="lazy"</code> e dimensões explícitas <code>width="1024" height="683"</code>.
+            <div class="timeline-item__meta">
+              <span>🎯 Rubricas: 5 (Storytelling) + 4 (Performance)</span>
+              <span>🛡️ Verificação: 276 testes do app (pytest) verdes</span>
+              <span>📦 Branch: preview-melhorias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R3 -->
+        <div class="timeline-item">
+          <div class="timeline-item__header">
+            <span class="timeline-item__title">Rodada #3 — Identidade de Marca & Header Escuro Oficial</span>
+            <span class="timeline-item__date">2026-07-12</span>
+          </div>
+          <div class="timeline-item__body">
+            Logo oficial em PNG aplicada no header (<code>logo_flownc.png</code>) + badge <code>Beta v4.0</code> + header escuro (<code>.site-header--dark</code>) alinhado exatamente ao rgba do site no ar. Fechamento e rodapé mantidos com texto limpo.
+            <div class="timeline-item__meta">
+              <span>🎯 Rubricas: 1 (Fidelidade à marca)</span>
+              <span>📦 Branch: refino-melhorias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R2 -->
+        <div class="timeline-item">
+          <div class="timeline-item__header">
+            <span class="timeline-item__title">Rodada #2 — Herói Sem Sistema & Fundo Imersivo de Bancada</span>
+            <span class="timeline-item__date">2026-07-12</span>
+          </div>
+          <div class="timeline-item__body">
+            Removido o placeholder de tela de sistema do Herói (conformidade com a regra canônica de que o sistema só aparece em D5). Imagem real <code>cena1-hero-maquina-espera</code> ligada como fundo de tela cheia (novo <code>.hero--scene</code> com overlay lateral para contraste).
+            <div class="timeline-item__meta">
+              <span>🎯 Rubricas: 5 (Storytelling)</span>
+              <span>📦 Branch: refino-melhorias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R1 -->
+        <div class="timeline-item">
+          <div class="timeline-item__header">
+            <span class="timeline-item__title">Rodada #1 — Acessibilidade em SVGs Decorativos</span>
+            <span class="timeline-item__date">2026-07-10</span>
+          </div>
+          <div class="timeline-item__body">
+            Adicionado atributo <code>aria-hidden="true"</code> em 10 SVGs decorativos inline (ícones de check, chevrons de accordion, botão fechar da demo) para impedir que leitores de tela leiam códigos de path sem sentido para deficientes visuais.
+            <div class="timeline-item__meta">
+              <span>🎯 Rubricas: 3 (Acessibilidade)</span>
+              <span>📦 Branch: refino-melhorias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R0 -->
+        <div class="timeline-item">
+          <div class="timeline-item__header">
+            <span class="timeline-item__title">Rodada #0 — Baseline v3 (`index.html` + Copy ⭐ Aprovada)</span>
+            <span class="timeline-item__date">2026-07-10</span>
+          </div>
+          <div class="timeline-item__body">
+            Criação da baseline em página única <code>site/v3/index.html</code> estruturada nos 7 beats D1→D7, integrando a copy ⭐ aprovada e reutilizando a camada canônica de CSS/JS do projeto.
+            <div class="timeline-item__meta">
+              <span>🎯 Rubricas: Baseline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÓXIMAS CANDIDATAS (RODADA 5) -->
+    <section class="section">
+      <h2 class="section__title">Próximo Passo / Rodada 5 — Pendências Conhecidas</h2>
+      <div class="card" style="border-color: var(--cta-orange); background: rgba(245, 158, 11, 0.03);">
+        <h3 style="color: var(--cta-orange); font-size: 16px; font-weight: 700; margin-bottom: 8px;">
+          📌 Candidata #1 para a Próxima Rodada: Ligação das Cenas 2, 3 e 7
+        </h3>
+        <p style="font-size: 14px; color: var(--tx-2-dark); margin-bottom: 12px;">
+          As ilustrações da rotina na bancada (<strong>Dor - D2</strong>), fresa cortando (<strong>Custo - D3</strong>) e retorno com a máquina rodando (<strong>Fechamento - D7</strong>) já foram geradas em alta definição em <code>site/v3/assets/img/</code>:
+        </p>
+        <ul style="list-style: none; font-family: var(--mono); font-size: 13px; color: var(--tx-1-dark); margin-left: 10px; margin-bottom: 16px;">
+          <li style="margin-bottom: 6px;">→ <code>assets/img/cena2-dor-bancada-antiga@*.webp</code> (Para a seção `#dor`)</li>
+          <li style="margin-bottom: 6px;">→ <code>assets/img/cena3-custo-fresa-cortando@*.webp</code> (Para a seção `#custo`)</li>
+          <li style="margin-bottom: 6px;">→ <code>assets/img/cena7-retorno-maquina-rodando@*.webp</code> (Para o `#fechamento`)</li>
+        </ul>
+        <div class="actions">
+          <button onclick="copiarTexto('Aplique a rodada 5 do pipeline para ligar as imagens das Cenas 2, 3 e 7 na página v3.', 'Prompt da próxima rodada copiado!')" class="btn btn--orange">⚡ Copiar Comando / Prompt para Rodar a Rodada 5</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><span>✓</span> <span id="toast-msg">Copiado para o clipboard!</span></div>
+
+  <script>
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = mensagem;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3500);
+    }
+
+    function copiarTexto(texto, msg) {
+      navigator.clipboard.writeText(texto).then(() => {
+        mostrarToast(msg || "Copiado com sucesso!");
+      }).catch(err => {
+        mostrarToast("Erro ao copiar.");
+      });
+    }
+
+    function abrirOuCopiarExplorer(caminhoWin) {
+      const protocoloUrl = `flownc-cmd://explorer/select?${encodeURIComponent(caminhoWin)}`;
+      const cmdPrompt = `explorer /select,"${caminhoWin}"`;
+      copiarTexto(cmdPrompt, `Comando copiado ('explorer /select,...') — Win+R para abrir!`);
+      
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none"; iframe.src = protocoloUrl;
+      document.body.appendChild(iframe);
+      setTimeout(() => iframe.remove(), 500);
+    }
+
+    function abrirOuCopiarNotepad(caminhoWin) {
+      const protocoloUrl = `flownc-cmd://notepad?${encodeURIComponent(caminhoWin)}`;
+      const cmdPrompt = `notepad "${caminhoWin}"`;
+      copiarTexto(cmdPrompt, `Comando copiado ('notepad ...') — Win+R para abrir!`);
+      
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none"; iframe.src = protocoloUrl;
+      document.body.appendChild(iframe);
+      setTimeout(() => iframe.remove(), 500);
+    }
+  </script>
+</body>
+</html>

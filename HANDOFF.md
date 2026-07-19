@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-19 (VIDEO-01 v3 APROVADO — slogan + ritmo)
+
+Status: doc/marketing (não bumpa versão — `flownc/` e contrato 01 intocados). Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Slogan oficial da marca definido e registrado:** "Edição de múltiplos programas, sem medo de errar." → `08-DECISOES.md` **`#17`** (vinculante; supera a tagline de 15/07) + `01-COPY-PAGINA.md` §0 + `02-CONTEXTO` §1.
+- **VIDEO-01 v3 implementado e ✅ APROVADO pelo Mestre:** cartela de abertura = logo oficial + EDITOR CNC + slogan, 3,0s fixos com barra azul de carregamento (esquerda→direita, espessura de 1 barra da marca de velocidade); ritmo suavizado `SPEED 0.5→0.6` (46,8s — regra do Mestre: ritmo natural, sem teto de duração); regravado (gate 30·0 avisos) e reencodado (MP4 4,88MB · teaser 0,34MB · posters recalibrados `teaserStart 14.4/dur 10.8/poster 22.8`).
+- Planos: `VIDEO-01/PLANO-VIDEO01-V3.md` (aprovado/histórico da rodada); V2 marcado implementado; LEIA-ME atualizado (~47s, 8 cenas).
+Onde parou: **VIDEO-01 PRONTO** em `docs/site/LP_v4/VIDEO-01/producao/` (flownc-demo.mp4/.webm, hero-demo-loop.mp4, 2 posters). Entrega arquivada em `docs/entregas_realizadas/2026-07-19-video01-v3-slogan-ritmo.html`.
+Próximo passo: **embed na LP v4** (Seção 2 `preload="none"` + teaser do Topo, ficha 🎬 `03-SPEC` §5 / `02-DS` §8.1) — só com ordem do Mestre. Pendência de copy: apoio da S2 diz "uma troca" e o vídeo mostra várias (ajustar via contrato).
+Blockers: nenhum.
+Arquivos: `VIDEO-01/{auto-player.js,gerar_final.ps1,PLANO-V2,PLANO-V3,LEIA-ME,demo-video01.html,producao/*}` · `08-DECISOES.md` · `01-COPY-PAGINA.md` · `02-CONTEXTO` · `_sessao/entrega.html` (resetada) · `HANDOFF/memória`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-19 (Entrega Interativa v2 + Explorer Rodada 4)
 
 Status: doc/mockup (não bumpa versão — contrato 01 e `flownc/` intocados). Branch `preview-melhorias`.

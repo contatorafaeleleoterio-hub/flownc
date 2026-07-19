@@ -18,6 +18,8 @@ O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verifica
 
 **Essa é a primeira solução a ser entregue e o foco atual do desenvolvimento** — a base do sistema e o ponto de partida para validar o produto.
 
+**Slogan oficial da marca** (decisão vinculante `08-DECISOES.md` `#17`, 19/07/2026): **"Edição de múltiplos programas, sem medo de errar."** — frase-assinatura em qualquer peça, sempre acompanhando (nunca substituindo) a categoria "Editor CNC". Supera a tagline "Edite múltiplos programas em poucos cliques." (15/07).
+
 **Usuário no dia a dia:** operador/preparador/programador de CNC em oficinas e usinagens (chão de fábrica), geralmente **não-técnico em informática**. Idioma: **português do Brasil**.
 
 ---

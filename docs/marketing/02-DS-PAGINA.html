@@ -347,6 +347,7 @@ details.smartscreen-details .ss-body{ padding:0 18px 16px; font-size:13px; color
     <a href="#s04"><span class="n">04</span> Componentes</a>
     <a href="#s05"><span class="n">05</span> Modelo de Página (Escuro + Claro)</a>
     <a href="#s06"><span class="n">06</span> Imagens &amp; Fotografia</a>
+    <a href="#s06b"><span class="n">06b</span> Vídeo — componentes</a>
     <div class="nav-group">Qualidade</div>
     <a href="#s07"><span class="n">07</span> Acessibilidade &amp; Performance</a>
     <a href="#s08"><span class="n">08</span> Antipadrões</a>
@@ -793,6 +794,69 @@ details.smartscreen-details .ss-body{ padding:0 18px 16px; font-size:13px; color
     <tr><td>#depoimentos</td><td>SVG + foto real</td><td>PROVA-03 (novo) · PROVA-04 (opcional)</td></tr>
     <tr><td>#baixar</td><td>Mockup HTML/CSS</td><td>SMART-01 (dentro do details)</td></tr>
     <tr><td>Fechamento</td><td>Fotografia industrial (candidata)</td><td>— overlay vertical §06.2</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 06b · VÍDEO ═══════════ -->
+<section class="doc-sec" id="s06b">
+  <div class="sec-tag">06b · Construção</div>
+  <h2>Vídeo — componentes do VIDEO-01</h2>
+  <p class="lede">Elementos desenhados <b>sobre</b> a gravação da demo (<code>docs/site/LP_v4/VIDEO-01/</code>): cartelas, legenda inferior e cursor guiado. A UI do app que aparece atrás é o contrato canônico <code>01-PAINEL-CONTRATO-VISUAL.html</code> e é <b>intocável</b>. Medidas em px @1080p (a animação é gravada em 1920×1080, logo 1 px CSS = 1 px de vídeo). Espelho do <code>02-DS-PAGINA.md</code> §8.2.</p>
+
+  <h3><span class="h3n">06b.1</span>Cartelas (abertura e fecho)</h3>
+  <div class="demo">
+    <div class="demo-head"><span>Cartela de abertura — logo oficial + kicker + copy aprovada</span><span>fundo --bg-dark</span></div>
+    <div class="demo-body on-dark" style="background:#0A0E1A;text-align:center;padding:44px 20px">
+      <img src="../logo/logo_flownc.png" alt="FlowNC" width="220" height="34" style="display:block;margin:0 auto 18px">
+      <div style="font:700 13px/1 'IBM Plex Sans',sans-serif;letter-spacing:.08em;color:#2E6BE6;text-transform:uppercase;margin-bottom:14px">Editor CNC</div>
+      <div style="font:700 26px/1.25 'IBM Plex Sans',sans-serif;color:#F8FAFC">Monte as alterações necessárias. Aplique em todos.</div>
+      <div style="font:500 17px/1.4 'IBM Plex Sans',sans-serif;color:#A9B4C8;margin-top:8px">Avisa os erros antes de salvar — tudo em segundos.</div>
+    </div>
+  </div>
+  <table class="spec">
+    <tr><th>Item</th><th>Regra</th></tr>
+    <tr><td>Logo</td><td><b>Sempre a arte oficial</b> de <code>docs/logo/</code> (<code>logo_flownc.png</code>, 1200×186, proporção 6,45:1), embutida como data-URI (<code>logo_flownc.b64.txt</code>) para o vídeo não depender de arquivo externo. <b>Proibido recriar a wordmark em HTML/CSS/tipografia</b> — regra do manual da marca.</td></tr>
+    <tr><td>Medidas</td><td>Largura da logo ≥ <b>110px</b>; respiro livre em volta ≥ a altura da letra.</td></tr>
+    <tr><td>Kicker</td><td><code>EDITOR CNC</code> uppercase, azul <code>#2E6BE6</code>, Bold ~18px, <code>letter-spacing .08em</code>. Nunca substitui a logo.</td></tr>
+    <tr><td>Texto</td><td>Linha principal Bold ~40px <code>#F8FAFC</code>; apoio Medium ~26px <code>--tx-2-dark</code>. Máx. 2 linhas de apoio, ≥2s em tela.</td></tr>
+    <tr><td>Transição</td><td>Fade 550ms na entrada e na saída. Fundo <code>--bg-dark</code> chapado.</td></tr>
+  </table>
+
+  <h3><span class="h3n">06b.2</span>Legenda inferior (lower-third)</h3>
+  <div class="demo">
+    <div class="demo-head"><span>Faixa de legenda — pill de passo + código em Mono</span><span>≥36px @1080p</span></div>
+    <div class="demo-body on-dark" style="background:#0A0E1A;padding:34px 20px;display:flex;justify-content:center">
+      <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(10,14,26,.86);border:1px solid rgba(255,255,255,.12);border-radius:9999px;padding:11px 22px;box-shadow:0 12px 30px -6px rgba(0,0,0,.45)">
+        <span style="font:700 11px/1 'IBM Plex Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#2E6BE6;background:rgba(46,107,230,.15);padding:4px 10px;border-radius:12px">Passo 2 de 3</span>
+        <span style="font:600 17px/1.3 'IBM Plex Sans',sans-serif;color:#F8FAFC">Monte a alteração: <code style="font:600 17px/1.3 'IBM Plex Mono',monospace;color:#FFB784">G54 → G55</code>.</span>
+      </div>
+    </div>
+  </div>
+  <table class="spec">
+    <tr><th>Item</th><th>Regra</th></tr>
+    <tr><td>Faixa</td><td>Raio <code>9999px</code>, centralizada, base a 36px do rodapé; fundo <code>rgba(10,14,26,.86)</code> + <code>backdrop-filter: blur(10px)</code> + borda <code>rgba(255,255,255,.12)</code>.</td></tr>
+    <tr><td>Texto</td><td>IBM Plex Sans <b>SemiBold ≥36px</b> <code>#F8FAFC</code> — 1 linha, máx. ~46 caracteres, mínimo 2s em tela, contraste ≥4.5:1.</td></tr>
+    <tr><td>Códigos</td><td>G/M/T/S (<code>G54</code>, <code>T1 M06</code>, <code>S2200</code>, <code>M09</code>) em <b>IBM Plex Mono SemiBold</b>, cor <code>#FFB784</code> — destaca o que muda sem competir com a frase.</td></tr>
+    <tr><td>Pill de passo</td><td><code>PASSO N DE 3</code> uppercase ~16px Bold, azul <code>#2E6BE6</code> sobre <code>rgba(46,107,230,.15)</code>, raio 12px. Só nas cenas que são um dos 3 passos.</td></tr>
+    <tr><td>Cor não é único sinal</td><td>A legenda descreve o que aconteceu — não depende só de cor (regra P3 do §07).</td></tr>
+  </table>
+
+  <h3><span class="h3n">06b.3</span>Cursor guiado</h3>
+  <table class="spec">
+    <tr><th>Item</th><th>Regra</th></tr>
+    <tr><td>Forma</td><td>Seta branca com contorno escuro (legível em fundo claro e escuro) + sombra suave.</td></tr>
+    <tr><td>Halo permanente</td><td>Círculo ~46px azul translúcido acompanhando o cursor, pulsando em período ~1,6s — mantém o foco visível em tela pequena.</td></tr>
+    <tr><td>Clique</td><td>Burst laranja (<code>--accent</code>) em anel expandindo 40→80px + squash do cursor (~0.75 em 300ms) + flash curto de preenchimento no alvo.</td></tr>
+    <tr><td>Movimento</td><td>Sempre com aceleração e desaceleração (ease-in-out). <b>Nunca teleporta.</b></td></tr>
+    <tr><td>Alvo</td><td>Recebe halo de foco (<code>outline</code> 2.5px azul, offset 3px) ~260ms antes do clique.</td></tr>
+  </table>
+
+  <h3><span class="h3n">06b.4</span>Regras gerais</h3>
+  <table class="spec">
+    <tr><th>Item</th><th>Regra</th></tr>
+    <tr><td>Câmera</td><td><b>Fixa</b>: proibido zoom, pan, parallax, tremor. Todo movimento acontece dentro da UI.</td></tr>
+    <tr><td>Duração / áudio</td><td>≤45s, <b>sem faixa de áudio</b> (autoplay silencioso é regra de navegador).</td></tr>
+    <tr><td>Fidelidade</td><td>Nenhum texto/elemento inventado sobre a UI: rodapé, contadores e modais são os reais renderizados pelo contrato.</td></tr>
   </table>
 </section>
 

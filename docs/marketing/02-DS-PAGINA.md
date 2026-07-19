@@ -270,12 +270,57 @@ micro-animação G54→G55, container de vídeo com legendas, badge de data do b
 **Hospedagem (Cloudflare Pages):** limite de 25 MB por arquivo — vídeos ≤8 MB passam folgados;
 deploy conforme `docs/operacional/PROTOCOLO-DE-DEPLOY-SITE.md`.
 
+### 8.2 Componentes DENTRO do vídeo (VIDEO-01) — especificação vinculante
+
+> Escopo: elementos desenhados **sobre** a gravação (cartelas, legendas, cursor guiado) na
+> animação `docs/site/LP_v4/VIDEO-01/`. A UI do app que aparece atrás é o contrato canônico
+> `01-PAINEL-CONTRATO-VISUAL.html` e é **intocável** — nada aqui a redesenha.
+> Medidas em px @1080p (a animação é gravada em 1920×1080, logo 1 px CSS = 1 px de vídeo).
+
+**A) Cartelas (abertura e fecho)**
+- Fundo `--bg-dark` (`#0A0E1A`) chapado, conteúdo centralizado, entrada/saída em fade 550ms.
+- **Logo: sempre a arte oficial** de `docs/logo/` (`logo_flownc.png`, 1200×186, proporção
+  6,45:1), embutida como data-URI (`logo_flownc.b64.txt`) para o vídeo não depender de arquivo
+  externo. **Proibido recriar a wordmark em HTML/CSS/tipografia** — regra do manual da marca.
+- Largura da logo **≥110px** (mínimo da marca); respiro livre em volta **≥ a altura da letra**.
+- **Kicker** opcional acima do texto: `EDITOR CNC`, uppercase, azul `#2E6BE6`, IBM Plex Sans
+  Bold, `letter-spacing .08em`, ~18px — nunca substitui a logo.
+- Texto da cartela: IBM Plex Sans, linha principal Bold ~40px `#F8FAFC`; linha de apoio
+  Medium ~26px `--tx-2-dark`. Máximo 2 linhas de apoio. Tempo em tela ≥2s (leitura).
+
+**B) Legenda inferior (lower-third)**
+- Faixa arredondada (`border-radius: 9999px`) centralizada, base a 36px do rodapé;
+  fundo `rgba(10,14,26,.86)` + `backdrop-filter: blur(10px)` + borda `rgba(255,255,255,.12)`.
+- Texto IBM Plex Sans **SemiBold ≥36px** `#F8FAFC` (mantém a regra "≥36px @1080p" do §8) —
+  1 linha, máx ~46 caracteres, mínimo 2s em tela, contraste ≥4.5:1.
+- **Códigos G/M/T/S** (`G54`, `T1 M06`, `S2200`, `M09`…) em **IBM Plex Mono SemiBold**, cor
+  `#FFB784` (laranja claro legível no escuro) — destaca o que muda sem competir com a frase.
+- **Pill de passo** à esquerda: `PASSO N DE 3`, uppercase, ~16px Bold, azul `#2E6BE6` sobre
+  `rgba(46,107,230,.15)`, raio 12px. Só nas cenas que são um dos 3 passos.
+- Cor nunca é o único sinal (regra P3): a legenda diz o que aconteceu, não só pinta.
+
+**C) Cursor guiado**
+- Seta branca com contorno escuro (visível em fundo claro e escuro), sombra suave.
+- **Halo permanente**: círculo ~46px azul translúcido acompanhando o cursor, pulsando em
+  período ~1,6s — deixa claro onde está o foco mesmo em tela pequena.
+- **Clique**: burst laranja (`--accent`) em anel expandindo 40→80px + squash do cursor
+  (~0.75 em 300ms) + flash curto de preenchimento no alvo. Movimento sempre com aceleração e
+  desaceleração (ease-in-out), **nunca teleporte**.
+- Alvo recebe halo de foco (`outline` 2.5px azul, offset 3px) ~260ms antes do clique.
+
+**D) Regras gerais**
+- Câmera **fixa**: proibido zoom, pan, parallax, tremor — todo movimento acontece dentro da UI.
+- Sem faixa de áudio. Duração ≤45s.
+- Nenhum texto/elemento inventado sobre a UI: números do rodapé, contadores e modais são os
+  reais renderizados pelo contrato.
+
 ---
 
 ## 9. Changelog
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v2.4 | 2026-07-18 | §8.2 novo: componentes DENTRO do VIDEO-01 (cartelas com **logo oficial** — proibido recriar wordmark em CSS; lower-third ≥36px com códigos em IBM Plex Mono e pill de passo; cursor guiado com halo pulsante e burst no clique; câmera fixa). Espelhado no `02-DS-PAGINA.html`. |
 | v2.3 | 2026-07-17 | §8.1 novo: especificações vinculantes de PERFORMANCE da LP v4 (orçamento de página, embed de vídeo com `preload="none"`/teaser 720p, imagens LCP/lazy, fontes WOFF2, JS ≤10KB sem lib, Cloudflare). Encode do vídeo detalhado na ficha VIDEO-01 do `03-SPEC` §5. |
 | v2.2 | 2026-07-17 | Decisão do Mestre: **imagem gerada por IA liberada** no site (antipadrão do §5 revogado; §7.2 ajustado) — permanece proibido IA simulando tela do app/prova. |
 | v2.1 🔶 | 2026-07-17 | §8 novo: receita visual e mapa de seções da LP v4 (🔶 PROPOSTA, Estágio 2 do protocolo especializado) — fundos claro/escuro por seção, vídeo demo como única tela do app, 2 fotos industriais de fundo, print só no SmartScreen; changelog renumerado para §9. |

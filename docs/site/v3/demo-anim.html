@@ -5000,8 +5000,7 @@ const logoEl = document.querySelector('.topbar__logo');
 const introLogoSrc = (logoEl && logoEl.getAttribute('src')) || '../logo/logo_flownc.png';
 introDiv.innerHTML = `
   <img class="intro-logo" src="${introLogoSrc}" alt="FlowNC" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'FlowNC',style:'font:800 48px/1 var(--sans);font-style:italic;color:var(--brand-blue)'}))">
-  <div class="intro-title">FlowNC</div>
-  <div class="intro-sub">Simulação de uso — edição de programas CNC em lote</div>
+  <div class="intro-sub">Editor CNC</div>
 `;
 document.body.appendChild(introDiv);
 

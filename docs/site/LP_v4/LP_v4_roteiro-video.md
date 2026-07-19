@@ -1,7 +1,33 @@
 # LP_v4_roteiro-video — Roteiro do vídeo demo da página de vendas (VIDEO-01)
 
-Data: 2026-07-17 · Status: ✅ **APROVADO pelo Mestre (2026-07-17) — roteiro OFICIAL do VIDEO-01,
-a produzir.** · Auditado contra o contrato visual (Fase 3 do protocolo ✔).
+Data: 2026-07-17 · Status: ✅ **APROVADO pelo Mestre (2026-07-17)** · Auditado contra o contrato
+visual (Fase 3 do protocolo ✔). · **PRODUZIDO em 2026-07-18 — ver revisão v2 abaixo.**
+
+> ## ⚠ Revisão v2 (2026-07-18) — o que foi produzido difere deste roteiro
+>
+> O vídeo foi produzido conforme o plano aprovado `docs/site/LP_v4/VIDEO-01/PLANO-VIDEO01-V2.md`,
+> que **substitui** partes deste roteiro. As seções abaixo ficam como registro histórico da
+> aprovação original; onde houver divergência, **vale o plano v2 + `VIDEO-01/LEIA-ME.md`**.
+>
+> Mudanças em relação ao roteiro original:
+> - **Não é mais "UMA troca".** Entrou a cena **4b**: além de `G54→G55` nos 30, o vídeo monta
+>   `T1 M06→T3 M06` (14 arquivos), `S1500→S2200` (10) e `M09→M07` (12) — rodapé fecha em
+>   **30 programas · 66 alterações · 0 avisos**. O ponto do vídeo passou a ser "empilhe várias
+>   alterações e aplique em todos", não uma troca única.
+> - **Cartelas com a logo OFICIAL** de `docs/logo/` (proibido recriar a wordmark em
+>   HTML/CSS/tipografia). Copy nova: abertura "Monte as alterações necessárias. Aplique em
+>   todos." / "Avisa os erros antes de salvar — tudo em segundos."; fecho "Monte uma vez.
+>   Aplique em todos. Salve sem medo."
+> - **Legendas no padrão DS** (36px SemiBold, códigos G/M/T/S em IBM Plex Mono) e **cursor**
+>   com halo pulsante contínuo + burst no clique.
+> - **Sem zoom.** O roteiro original previa zooms de 140–160%; a produção mantém câmera 100%
+>   parada (regra das diretrizes de produção) — a leitura vem das legendas grandes.
+> - **Técnica de produção:** animação HTML autônoma dirigindo o contrato real (piloto
+>   automático + Playwright), não captura manual. Duração final **41s** (limite 45s).
+>
+> **Pendência de copy:** o apoio da Seção 2 no ar ainda fala em "uma troca aplicada em 30
+> programas". Precisa de ajuste via contrato `docs/marketing/01-COPY-PAGINA.md` **com aprovação
+> do Mestre** — não alterado por conta própria.
 
 Fonte: `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (vence em qualquer divergência) +
 `01-ROTEIRO-DEMO.md` (fluxo de cliques já validado contra o contrato) + PARTE E do
@@ -10,7 +36,7 @@ Protocolo seguido: `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md`.
 
 > **Diferença pro `01-ROTEIRO-DEMO.md`:** aquele é o TUTORIAL (<3 min, 8 programas, 3 alterações,
 > aviso âmbar) para o modal "Ver a demo". ESTE é o vídeo de VENDAS da LP v4: 41s, 30 programas,
-> UMA troca, caminho feliz — prova rápida, não aula. Os dois coexistem.
+> ~~UMA troca~~ **várias alterações (v2)**, caminho feliz — prova rápida, não aula. Os dois coexistem.
 >
 > **Decisão do Mestre (2026-07-17):** a animação HTML existente de 8 programas
 > (`docs/site/v3/demo-anim.html` e variantes) fica **separada e fora de uso por enquanto** —

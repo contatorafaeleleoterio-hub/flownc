@@ -41,7 +41,8 @@
 | Badge da marca (navbar) | Beta v4.0 |
 | Links do menu | O Problema · Solução · Economia · FAQ |
 | Botão do menu (sticky) | Baixar grátis |
-| Tagline da marca (uso geral: redes sociais, bio, footer) | Edite múltiplos programas em poucos cliques. | ✅ APROVADA pelo Mestre (2026-07-15) |
+| **Slogan oficial da marca** (frase-assinatura: vídeo, site, redes, qualquer peça) | **Edição de múltiplos programas, sem medo de errar.** | ✅ APROVADO pelo Mestre (2026-07-19) — decisão vinculante `08-DECISOES.md` `#17`; primeira aplicação: cartela de abertura do VIDEO-01 |
+| ~~Tagline da marca (uso geral: redes sociais, bio, footer)~~ | ~~Edite múltiplos programas em poucos cliques.~~ | ⛔ SUPERADA em 2026-07-19 pelo slogan oficial acima (`#17`) |
 
 ## §1. Hero (Bloco 1 — Atenção)
 
