@@ -176,7 +176,7 @@ Como as imagens são telas do aplicativo real rodando no Windows, o agente ou op
 |---|---|---|---|
 | **FUNDO-01** | 1 · Topo | Foto industrial de fundo `assets/img/fundo-hero-industrial@2x/@1x.webp`, overlay `--img-overlay`, filtro `--img-filter` | Existente — manter |
 | **FUNDO-02** | 9 · Chamada final | Foto spindle/usinagem de fundo: **recomendada `bg-transicao-spindle@*.webp`** (mais dramática, texto legível por cima; alternativa: `bg-fechamento-usinagem`), overlay obrigatório | Existente |
-| **VIDEO-01** | 1 e 2 | Vídeo demo de **41s** conforme roteiro OFICIAL ✅ `docs/site/LP_v4/LP_v4_roteiro-video.md` (7 cenas, 30 programas, troca única G54→G55, legendas grandes, sem som) + teaser ~10s cortado do mesmo vídeo para o Topo | **A PRODUZIR** (roteiro aprovado 2026-07-17). A animação HTML antiga de 8 programas (`docs/site/v3/demo-anim.html`) fica separada, **fora de uso por enquanto** (decisão do Mestre) |
+| **VIDEO-01** | 1 e 2 | Vídeo demo de **~47s** (8 cenas, 30 programas, **66 alterações** de tipos variados G54/T/S/M, slogan oficial `#17` na abertura com barra de 3s, legendas grandes, sem som) + teaser 10,8s cortado do mesmo vídeo para o Topo | **✅ PRODUZIDO E APROVADO (2026-07-19, v3)** — arquivos prontos na tabela "Arquivos finais" abaixo. Fonte/produção: `docs/site/LP_v4/VIDEO-01/` (`PLANO-VIDEO01-V3.md`). Animação antiga de 8 programas segue fora de uso |
 | **SMART-02** | 6 · Como instalar | **Print REAL do SmartScreen** (difere do SMART-01, que é mockup HTML/CSS): tela azul verdadeira com destaque (seta/círculo laranja) em "Mais informações" → "Executar assim mesmo"; legível no celular; WebP @2x/@1x | **A PRODUZIR** (captura no Windows real) |
 | **ICON-LP-01..03** | 3 · Problema | 3 ícones SVG linha 2px, `currentColor`, `aria-hidden`: prancheta (plano de processo), setas de troca (mudou de máquina), ferramenta (magazine/T) | A produzir (inline, padrão §4) |
 | **ICON-LP-04..08** | 4 e 5 | Ícones pequenos dos 3 passos e das 5 funções (mesmo padrão §4) | A produzir (inline) |
@@ -198,6 +198,20 @@ Como as imagens são telas do aplicativo real rodando no Windows, o agente ou op
 - **Embed no HTML:** regras vinculantes no `02-DS-PAGINA.md` §8.1 — `preload="none"` + poster
   no principal (não baixa junto com a página); `autoplay muted loop playsinline
   preload="metadata"` só no teaser; `<source>` WebM antes do MP4; GIF proibido para vídeo.
+
+**Arquivos finais (v3 aprovada 2026-07-19) — fonte única para o embed, em
+`docs/site/LP_v4/VIDEO-01/producao/`:**
+
+| Arquivo | Onde usar no site | Como (performance) |
+|---|---|---|
+| `flownc-demo.webm` (3,92 MB) | Seção 2 — player principal, **1ª `<source>`** | `<video controls playsinline preload="none" poster="flownc-demo-poster">` — só baixa no play |
+| `flownc-demo.mp4` (4,88 MB) | Seção 2 — **2ª `<source>`** (fallback H.264 faststart) | idem, dentro do mesmo `<video>` |
+| `hero-demo-loop.mp4` (0,34 MB) | Topo — teaser em loop acima da dobra | `autoplay muted loop playsinline preload="metadata"`; com `prefers-reduced-motion`, mostrar só o poster |
+| `flownc-demo-poster.jpg` | `poster=` do player principal | converter p/ WebP q80 no deploy; `width/height` explícitos (zero CLS) |
+| `hero-demo-poster.jpg` | `poster=` do teaser | idem |
+
+(`video01-raw.webm` = master bruto, não vai pro site. Ao publicar, copiar os 5 arquivos para
+`docs/site/.../assets/` conforme a estrutura da LP v4 — o site não referencia `VIDEO-01/producao/` direto.)
 
 ---
 
