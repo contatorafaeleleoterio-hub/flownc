@@ -1,3 +1,18 @@
+# Handoff — FlowNC — 2026-07-19 (Entrega Interativa v2 + Explorer Rodada 4)
+
+Status: doc/mockup (não bumpa versão — contrato 01 e `flownc/` intocados). Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Entrega Interativa v2 APROVADA (D1 via painel):** `docs/_canonico/11-ENTREGA-INTERATIVA.html` reescrito no DS (temas claro/escuro, blocos tipados, decisões clicáveis com "Copiar respostas" — funcionou na 1ª rodada real; slider ganhou prévia de fonte por obs do Mestre). Regras: `AGENTS.md` §Entrega (tabela bloco-por-tipo), `CLAUDE.md` (gatilho permanente + passo 0 do fim de sessão), `_sessao/LEIA-ME-SESSAO.md`, LEIA-ME de entregas. 8 candidatos ao DS em `docs/operacional/NOTAS-DS-ENTREGA.md` (DS 03/04 intocado, aguarda gate).
+- **Regras de processo novas (CLAUDE.md global):** decisão "quase óbvia" não vira pergunta (declarar + "pode seguir" confirma) · toda regra nova sai com prompt de conferência.
+- **Explorer Rodada 4 (só `docs/experimento-explorer/`):** decisão A (clique já abre editando); Desfazer fantasma→aceso em 2 degraus (`fxPrevSaved`); atalho "Editar em lote →"; importador antigo REMOVIDO (entradas levam ao Explorador); trilho com rótulos "Editor G-code"×"Editor rápido" + divisor ação×apoio; linha de contexto `.fx-context`; hint do Setup com Conferência; Sobre alinhado à decisão #16. QA Playwright 11/11, zero erros JS. Docs: `03-DECISOES-PAINEL.md` §12 + `NOTAS-DS.md` 15–17.
+Onde parou: entrega arquivada em `docs/entregas_realizadas/2026-07-19-entrega-v2-e-explorer-r4.html`; **R1 (validação visual da Rodada 4 pelo Mestre) ainda sem resposta**.
+Próximo passo: Mestre valida R4 no navegador (mockup) → decidir fila: portar Explorer ao contrato/app ou frente LP v4 (VIDEO-01/SMART-02).
+Blockers: nenhum.
+Arquivos: `11-ENTREGA-INTERATIVA.html` · `_sessao/{entrega.html,LEIA-ME-SESSAO.md}` · `AGENTS.md` · `CLAUDE.md` · `NOTAS-DS-ENTREGA.md` (novo) · `experimento-explorer/{01-MOCKUP,03-DECISOES,NOTAS-DS}` · `entregas_realizadas/{LEIA-ME, 2026-07-19-*.html, qa-explorer-r4.png}` · `HANDOFF/LESSONS/memória`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-18 (Validador da página de vendas — 2 rodadas reais + calibração + correção E2)
 
 Status: doc/marketing (não bumpa versão). Branch `preview-melhorias`.

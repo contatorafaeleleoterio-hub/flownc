@@ -221,3 +221,32 @@ A ordem, com dependências primeiro (regra global de acompanhamento):
 ### 11.6 Camada de orientação (o "usuário perdido")
 **Decisão:** linha discreta no topo da Área de Trabalho — `1 Agrupar · 2 Configurar · 3 Conferir · 4 Executar`, etapa acesa deduzida do estado (texto+CSS, não é navegação). Grupos vazios colapsam em 1 linha ("G56 — vazio · arraste para cá"). "Replicar no grupo" removido do bloco Ponto Zero (semanticamente vazio — replicar o próprio destino do grupo não faz nada) e nos demais blocos só aparece quando o campo correspondente está preenchido. Cabeçalho da gaveta de Configuração diz o motivo da seleção quando ela chegou agora via A2 ("— recém-enviados do Explorador").
 **Por quê:** o operador não-técnico precisa de "onde estou / o que falta" sem que isso vire mais um controle para aprender — daí texto+CSS, nunca um novo mecanismo de navegação.
+
+---
+
+## 12. Rodada 4 (clareza de propósito + trilho direito) — 18–19/07/2026
+
+**Contexto:** o Mestre reportou que a finalidade do painel não estava clara e que o trilho direito tinha organização/itens inadequados. Briefing [REFACTOR] de 18/07; decisões tomadas por texto e pelo painel de entrega interativa (D2/D3 de 19/07).
+
+### 12.1 Clique no programa = abrir já editando (decisão A, do Mestre)
+**Alternativas:** A) clique abre o Editor rápido direto (como estava); B) clique abre visualizador só-leitura com botão Editar.
+**Decisão:** **A** — velocidade é o diferencial ("clica e já tem a possibilidade de editar"). A proteção contra edição acidental vem do Desfazer permanente (12.2), não de um degrau a mais.
+
+### 12.2 Desfazer fantasma → aceso (obrigatório no port)
+O botão **"Desfazer"** substitui o "Reverter": **sempre presente** na barra do Editor rápido, em estilo fantasma quando não há o que desfazer; **acende nas cores de ação do sistema (laranja)** no instante em que QUALQUER edição acontece. Funciona em **2 degraus**: com edição não salva, desfaz de volta ao conteúdo do arquivo; sem edição pendente mas com gravação recente, **desfaz a própria gravação** (snapshot `fxPrevSaved` por arquivo). O snackbar de 5s da decisão A5 continua, chamando o mesmo mecanismo.
+**Por quê:** o operador precisa VER que mexeu em algo e ter a saída à mão o tempo todo — o toast de 5s sozinho some rápido demais.
+
+### 12.3 Importador antigo REMOVIDO (decisão quase óbvia, confirmada)
+A aba **"Adicionar pasta"** do trilho e o painel de importar pasta ("Trocar pasta…") saíram: o Explorador cobre exatamente esse fluxo (Preparar lote → Enviar) com mais clareza. Os pontos de entrada (estado vazio e toolbar da Área de Trabalho) agora **levam ao Explorador** (`goScreen('explorer')`), com texto explicando o caminho. Código do importador está morto no mockup — **não portar**.
+
+### 12.4 Trilho direito: rótulos desambiguados + divisor ação×apoio
+Dois "Editor" com efeitos opostos violavam "nome do botão = efeito do botão". Agora: **"Editor G-code"** (lote — tooltip diz que passa por Conferir→Executar) × **"Editor rápido"** (Explorador — tooltip diz que Salvar grava direto). Um **divisor** (`.drawer-sep`) separa abas de AÇÃO (Configurar/Editor) das de APOIO (Calc./Tabelas).
+
+### 12.5 Comunicação de propósito
+- **Linha de contexto** no topo do Explorador (`.fx-context`): *"Um programa: clique para abrir e editar na hora · Vários de uma vez: Preparar lote → enviar para a Área de Trabalho"* — separa consulta/edição individual × lote sem tentativa e erro.
+- **Atalho "Editar em lote →"** dentro do Editor rápido: fecha a gaveta, liga o Preparar lote e já põe o programa aberto no carrinho.
+- **Hint do Setup** completado: *"...converte em G-code e mostra tudo na Conferência antes de gravar"* (proposta de valor: intenção → código → conferência).
+- Texto do modal Sobre alinhado à decisão #16 ("Editor CNC com verificação e edição em lote").
+
+### 12.6 Correção de registro
+O suposto bug `<\span>` no rodapé de status (apontado no diagnóstico) **não existia** — era artefato de exibição da ferramenta de busca; o código estava correto.

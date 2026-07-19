@@ -40,13 +40,27 @@
 6. `git add` + `commit` (sem push, salvo pedido).
 7. Confirmar em 2–3 linhas o que foi salvo.
 
-## Regras de Entrega de Arquivos / Interação Canônica (`entrega.html`)
-- **Entrega Interativa Obrigatória:** Todas as vezes que qualquer agente (Gemini, Claude, Codex) concluir uma atividade, etapa ou objetivo, ele DEVE atualizar o arquivo **`_sessao/entrega.html`** (com base no modelo canônico `docs/_canonico/11-ENTREGA-INTERATIVA.html`).
-- **Economia Máxima de Tokens (Injeção via JSON):** O agente NUNCA deve recriar o HTML/CSS da página de entrega. Deve editar EXCLUSIVAMENTE o bloco `<script id="entrega-data" type="application/json">` no topo de `_sessao/entrega.html`, trocando apenas as ~20 linhas do JSON (`meta`, `resumo_execucao`, `arquivos`, `comandos_qa`, `proximos_passos`). O JavaScript da página renderiza a interface automaticamente.
+## Regras de Entrega de Arquivos / Interação Canônica (`entrega.html`) — modelo v2
+- **Entrega Interativa Obrigatória:** Todas as vezes que qualquer agente (Gemini, Claude, Codex) concluir uma atividade, etapa ou objetivo, ele DEVE atualizar o arquivo **`_sessao/entrega.html`** (com base no modelo canônico `docs/_canonico/11-ENTREGA-INTERATIVA.html`, **v2** — tokens do DS, temas claro/escuro, blocos tipados).
+- **Economia Máxima de Tokens (Injeção via JSON):** O agente NUNCA deve recriar o HTML/CSS da página de entrega. Deve editar EXCLUSIVAMENTE o bloco `<script id="entrega-data" type="application/json">`. No v2 o JSON é uma lista de **blocos tipados** (`"blocos": [{tipo, ...}]`); o schema completo está documentado em comentário no topo do próprio canônico `11`. Payload no formato v1 antigo (`resumo_execucao`/`arquivos`/...) continua renderizando (conversão automática).
+- **Bloco certo para cada tipo de output (obrigatório):**
+  | Output da sessão | Bloco |
+  |---|---|
+  | O que foi feito (texto) | `resumo` |
+  | Pergunta/decisão ao Mestre | `decisoes` (controles clicáveis: `sim_nao`=toggle · `escolha`=botões segmentados · `grau`=slider · `multi`=checkboxes) |
+  | Números/indicadores/scores | `metricas` (stat tiles; campo `gauge` p/ 0–100) |
+  | Plano de execução/progresso | `plano` (índice numerado da regra global, com estados feita/atual/pendente) |
+  | Imagem/design/visual | `comparacao` (antes/depois ou imagem única + legenda) |
+  | Trecho de código/config/diff | `codigo` |
+  | Arquivos criados/alterados | `arquivos` (caminho absoluto + botões) |
+  | Comandos de teste | `comandos_qa` |
+  | Handoff | `proximos_passos` |
+- **Decisões SEMPRE pelo painel:** quando houver 2+ decisões pendentes do Mestre, o agente monta um bloco `decisoes` (com `recomendado` marcado quando existir) em vez de pedir "digite sim ou não" no chat. O Mestre responde clicando e usa o botão **"Copiar respostas"** do painel — o texto copiado (`D1: sim · D2: A · ...`) é colado no chat e o agente aplica. Decisão única e trivial pode continuar no chat.
 - **Formato de Envio no Chat:** Sempre termine a resposta do chat avisando o Mestre para atualizar (F5) a aba de entrega e forneça o link no formato de bloco de código para cópia/clique imediato:
   ```text
   file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/_sessao/entrega.html
   ```
 - **Localização de Arquivos Avulsos:** Se o usuário pedir um arquivo específico ou comando, forneça sempre o caminho Windows absoluto exato (`c:\Users\USUARIO\...`) dentro de um bloco de código (```) com botão de copiar. Explique que o protocolo `flownc-cmd://` (instalável via `scripts/instalar_protocolo_entrega.ps1`) permite abrir pastas e o Bloco de Notas com 1 clique direto no navegador.
+- **Componentes visuais novos:** o painel usa componentes ainda fora do DS (slider, stat tile, gauge, comparador, cartão de decisão) — catalogados como candidatos 🔶 em `docs/operacional/NOTAS-DS-ENTREGA.md`. Não inventar variações novas sem registrar lá.
 
 

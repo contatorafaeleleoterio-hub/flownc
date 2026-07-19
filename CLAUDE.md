@@ -28,6 +28,8 @@
 ## Workflow — protocolos de sessão
 Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de contexto). Fluxo padrão: propor → Mestre aprova → aplicar → registrar.
 
+**Entrega interativa (regra permanente):** ao concluir cada etapa/objetivo, atualizar `_sessao/entrega.html` (só o JSON `entrega-data`; modelo canônico `docs/_canonico/11-ENTREGA-INTERATIVA.html` v2 — blocos tipados) e avisar o Mestre para dar F5, entregando o `file:///...` em bloco de código. Decisões com 2+ perguntas vão no bloco `decisoes` (controles clicáveis + "Copiar respostas"), nunca "digite sim/não" no chat. Regra completa: `AGENTS.md` §Regras de Entrega.
+
 | Gatilho | Abrir | Resumo |
 |---|---|---|
 | `continuar` | `02-CONTEXTO-FLOWNC.md` + `HANDOFF.md` | resumir ≤3 linhas (onde parou + próximo) e executar; não varrer o projeto |
@@ -44,6 +46,7 @@ Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de c
 | abrir arquivo/entrega no navegador ou abrir pasta no Explorer | `docs/operacional/PROTOCOLO-DE-ABERTURA-DE-ENTREGA.md` | seguir os comandos exatos do protocolo (não "simular" abertura) |
 
 ### Fim de sessão (gatilho: "fim de sessão" / "encerrar sessão")
+0. Atualizar `_sessao/entrega.html` com a entrega final da sessão; depois movê-la para `docs/entregas_realizadas/AAAA-MM-DD-nome-da-tarefa.html` e resetar `_sessao/` (LEIA-ME + entrega zerada do canônico `11`).
 1. Atualizar `HANDOFF.md` (≤20 linhas: feito / onde parou / próximo).
 2. Consolidar o duradouro em `docs/_canonico/02-CONTEXTO-FLOWNC.md` (enxuto, sem duplicar).
 3. Registrar lição em `LESSONS.md` se houver; atualizar `MEMORY.md` se mudou o estado macro.

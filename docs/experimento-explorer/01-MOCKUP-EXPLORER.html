@@ -625,6 +625,8 @@ button{font-family:inherit;}
 .drawer-tab:hover{background:var(--sec-tint);color:var(--tx-1);}
 .drawer-tab:focus-visible{outline:none;box-shadow:var(--ring);}
 .drawer-tab.active{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
+/* Rodada 4 — divisor entre abas de AÇÃO (configurar/editar) e de APOIO (calc/tabelas) */
+.drawer-sep{width:38px;height:1px;background:var(--border-strong);margin:4px auto;flex:none;}
 
 /* Painel desliza da direita, encostado à esquerda do trilho; sobrepõe sem bloquear (sem scrim) */
 .side-panel{position:fixed;top:0;right:72px;bottom:0;width:clamp(560px,50vw,980px);max-width:90vw;
@@ -1296,6 +1298,9 @@ button{font-family:inherit;}
 .fx-badge.tool{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok);}
 .fx-badge.rpm{background:var(--info-bg);border-color:var(--info-bd);color:var(--info);}
 .fx-badge.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn);}
+/* Rodada 4 — linha de contexto do Explorador (mesma linguagem do .wt-steps) */
+.fx-context{font:400 12px/1.5 var(--sans);color:var(--tx-3);padding:0 2px 8px;}
+.fx-context b{font-weight:600;color:var(--brand-blue);}
 /* Estado vazio da pasta */
 .fx-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-8);
   padding:var(--sp-48) var(--sp-16);color:var(--tx-2);text-align:center;}
@@ -1336,6 +1341,16 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   display:flex;flex-direction:column;transform:translateX(calc(100% + 72px));
   transition:transform var(--t) cubic-bezier(.4,0,.2,1);}
 .fx-drawer.open{transform:translateX(0);}
+/* Rodada 4 — Desfazer do Editor rápido: fantasma até existir algo a desfazer;
+   acende nas cores de ação do sistema em QUALQUER edição (pedido do Mestre) */
+.fx-undo{height:34px;padding:0 12px;font:600 13px var(--sans);border-radius:var(--radius-md);
+  border:1px solid transparent;background:transparent;color:var(--tx-3);cursor:pointer;transition:all var(--t);}
+.fx-undo[disabled]{cursor:default;}
+.fx-undo.armed{border-color:var(--accent-bd);background:var(--accent-bg);color:var(--accent);
+  animation:undoArm .35s ease;}
+.fx-undo.armed:hover{background:var(--accent);color:var(--on-accent);}
+.fx-undo:focus-visible{outline:none;box-shadow:var(--ring);}
+@keyframes undoArm{50%{transform:scale(1.08);}}
 .fx-pane{display:none;flex:1;min-height:0;flex-direction:column;}
 .fx-pane.on{display:flex;}
 
@@ -1838,6 +1853,10 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
 
           <!-- Área principal -->
           <div class="fx-main">
+            <!-- Rodada 4: linha de contexto — separa consulta/edição individual × edição em lote -->
+            <div class="fx-context" role="note">
+              <b>Um programa:</b> clique para abrir e editar na hora&nbsp;&nbsp;·&nbsp;&nbsp;<b>Vários de uma vez:</b> Preparar lote → enviar para a Área de Trabalho
+            </div>
             <div class="fx-card">
               <div class="fx-bar">
                 <button class="fx-histbtn" id="fx-back" onclick="fxBack()" title="Voltar" aria-label="Voltar" disabled>
@@ -2007,10 +2026,10 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
           <div class="empty-state" id="empty-state" style="display:none">
             <div class="ei"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></div>
             <h3>Nenhum programa na área de trabalho</h3>
-            <p>Adicione uma pasta-fonte para escolher os programas CNC e montar edições em lote.</p>
-            <button class="btn cta md" onclick="openImporter()">
-              <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H16a1 1 0 011 1V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10l2 2 2-2"/></svg>
-              Adicionar Programas ao Editor
+            <p>Os programas chegam pelo Explorador: navegue até a pasta, use <b>Preparar lote</b> e envie para cá.</p>
+            <button class="btn cta md" onclick="goScreen('explorer')">
+              <svg viewBox="0 0 18 18"><path d="M3 9h10M9 4l5 5-5 5"/></svg>
+              Buscar programas no Explorador
             </button>
           </div>
 
@@ -2021,7 +2040,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
               <div class="work-toolbar">
                 <span class="work-toolbar__label">Área de trabalho</span>
                 <div class="work-toolbar__actions">
-                  <button class="btn ghost" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
+                  <button class="btn ghost" onclick="goScreen('explorer')" title="Buscar programas no Explorador (Preparar lote → Enviar)">
                     <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V13a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10h4"/></svg>
                     Adicionar programas
                   </button>
@@ -2196,15 +2215,13 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
   <button class="drawer-tab lote-only" id="tab-config" onclick="cfgToggle()" title="Configurar programas selecionados" aria-label="Configurar programas selecionados">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     <span class="dt-lbl">Configurar</span></button>
-  <button class="drawer-tab lote-only" id="tab-edit" onclick="openEditorTab()" title="Editor de G-code" aria-label="Editor de G-code">
+  <button class="drawer-tab lote-only" id="tab-edit" onclick="openEditorTab()" title="Editor G-code do lote — as edições passam por Conferir → Executar" aria-label="Editor G-code do lote">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg>
-    <span class="dt-lbl">Editor</span></button>
-  <button class="drawer-tab lote-only" id="tab-imp" onclick="openImporter()" title="Adicionar programas" aria-label="Adicionar programas">
-    <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-    <span class="dt-lbl">Adicionar pasta</span></button>
-  <button class="drawer-tab fx-only" id="fxtab-editor" onclick="fxDrawerToggle('editor')" title="Editor rápido" aria-label="Editor rápido">
+    <span class="dt-lbl">Editor G-code</span></button>
+  <button class="drawer-tab fx-only" id="fxtab-editor" onclick="fxDrawerToggle('editor')" title="Editor rápido — Salvar grava direto no arquivo" aria-label="Editor rápido">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg>
-    <span class="dt-lbl">Editor</span></button>
+    <span class="dt-lbl">Editor rápido</span></button>
+  <div class="drawer-sep" aria-hidden="true"></div><!-- Rodada 4: separa ações de apoio -->
   <button class="drawer-tab" id="fxtab-calc" onclick="fxDrawerToggle('calc')" title="Calculadora" aria-label="Calculadora">
     <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
     <span class="dt-lbl">Calc.</span></button>
@@ -2286,9 +2303,10 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
       <div class="fx-ed-main">
         <div class="fx-ed-bar">
           <div class="fx-ed-file" id="fx-ed-file"><span class="lbl mono" id="fx-ed-file-name">—</span><span class="dot" aria-hidden="true"></span></div>
+          <button class="btn ghost" onclick="fxEditarEmLote()" title="Editar vários de uma vez: leva este programa para o Preparar lote" style="height:34px;padding:0 12px;font-weight:600;color:var(--brand-blue)">Editar em lote →</button>
           <div style="flex:1"></div>
           <button class="ed-save" id="fx-ed-save" onclick="fxEditorSave()" title="Salvar (simulação)">Salvar</button>
-          <button class="btn ghost" id="fx-ed-revert" onclick="fxEditorRevert()" title="Voltar ao conteúdo salvo" style="height:34px;padding:0 12px;font-weight:600" disabled>Reverter</button>
+          <button class="fx-undo" id="fx-ed-undo" onclick="fxEditorUndo()" title="Nada para desfazer ainda" disabled>Desfazer</button>
         </div>
         <div class="fx-ed-body"><div class="editor-shell" id="fx-editor-shell"></div></div>
       </div>
@@ -2374,7 +2392,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
       <button class="segb on" id="cfgm-setup" onclick="cfgSetMode('setup')" style="font-family:var(--sans)">Setup</button>
       <button class="segb" id="cfgm-simple" onclick="cfgSetMode('simple')" style="font-family:var(--sans)">Por código</button>
     </div>
-    <span class="cfg-mode-hint" id="cfg-mode-hint">Você escolhe a intenção — o FlowNC converte em G-code.</span>
+    <span class="cfg-mode-hint" id="cfg-mode-hint">Você escolhe a intenção — o FlowNC converte em G-code e mostra tudo na Conferência antes de gravar.</span>
   </div>
   <div class="cfg-body">
     <!-- Formato Setup (humanizado) -->
@@ -2561,7 +2579,7 @@ html[data-screen="explorer"] .drawer-rail{bottom:0;} /* sem rodapé Executar nes
       <span class="topbar__ver-num" id="about-version">Vers&atilde;o 4.0</span>
       <span class="topbar__ver-trial">Trial</span>
     </div>
-    <div class="modal-sub">Vers&atilde;o de avalia&ccedil;&atilde;o &mdash; verificador e editor de programas CNC em lote.</div>
+    <div class="modal-sub">Vers&atilde;o de avalia&ccedil;&atilde;o &mdash; Editor CNC com verifica&ccedil;&atilde;o e edi&ccedil;&atilde;o em lote.</div>
     <div class="about-expiry" id="about-expiry"></div>
     <div class="about-contact" id="about-contact"></div>
     <div class="about-legal">&copy; 2026 Rafael Eleot&eacute;rio.<br>Todos os direitos reservados.</div>
@@ -3242,19 +3260,12 @@ function confirmSaveModel(){
 }
 function val(id){return document.getElementById(id).value.trim();}
 
-// ===== IMPORTADOR (painel direito, modo pasta) =====
-// Com a bridge embarcada (app real), a importacao usa o seletor de pasta nativo
-// do Windows via Python; sem bridge (preview no navegador), cai no modo simulado.
-function openImporter(){
-  // Pasta ja lembrada: abre a gaveta direto com os programas dela (sem reabrir
-  // o seletor do Windows). Trocar de pasta fica no botao "Trocar pasta..." da gaveta.
-  if(rememberedFolder&&rememberedFolder.programs&&rememberedFolder.programs.length){
-    _openImportDrawer(rememberedFolder.path);
-    return;
-  }
-  // Primeira vez (nenhuma pasta lembrada): escolhe a pasta e abre a gaveta.
-  pickFolderIntoDrawer();
-}
+// ===== IMPORTADOR (painel direito, modo pasta) — REMOVIDO NA RODADA 4 =====
+// Decisão do Mestre (18/07): o Explorador cobre exatamente esse fluxo (Preparar
+// lote → Enviar), então o importador antigo perdeu sentido. openImporter() foi
+// removida; os pontos de entrada agora chamam goScreen('explorer'). O código
+// restante do painel de importar (_openImportDrawer etc.) está morto — NÃO
+// portar ao app; remover de vez quando o experimento virar contrato.
 function _openImportDrawer(path){
   panelMode='import';importSel={};setPanelMode();
   document.getElementById('sp-title').textContent='Importar de pasta';
@@ -4857,11 +4868,20 @@ function fxEditorRender(){
   fxEditorDirtyUI();
 }
 function fxEditorSwitch(id){ fxEnsureGC(id); fxEdFile=id; fxActiveProg=id; fxEditorRender(); fxRenderList(); }
+let fxPrevSaved = {}; // Rodada 4: última gravação desfazível, por arquivo
 function fxEditorDirtyUI(){
   const dirty = fxEdFile && fxOriginal[fxEdFile]!==undefined && GC[fxEdFile]!==fxOriginal[fxEdFile];
   document.getElementById('fx-ed-file').classList.toggle('dirty', !!dirty);
   const save=document.getElementById('fx-ed-save'); save.classList.toggle('dirty', !!dirty);
-  document.getElementById('fx-ed-revert').disabled = !dirty;
+  // Desfazer: fantasma sem alvo; aceso (laranja de ação) com edição não salva OU gravação desfazível
+  const undo=document.getElementById('fx-ed-undo');
+  const podeDesfazerGravacao = fxEdFile && fxPrevSaved[fxEdFile]!==undefined;
+  const armado = !!dirty || podeDesfazerGravacao;
+  undo.disabled = !armado;
+  undo.classList.toggle('armed', armado);
+  undo.title = dirty ? 'Desfazer as alterações não salvas (volta ao conteúdo do arquivo)'
+    : podeDesfazerGravacao ? 'Desfazer a última gravação (restaura o conteúdo anterior do arquivo)'
+    : 'Nada para desfazer ainda';
   const it=document.querySelector('.fx-ed-item[data-fxed="'+fxEdFile+'"]');
   if(it) it.classList.toggle('dirty', !!dirty);
 }
@@ -4869,20 +4889,36 @@ function fxEditorSave(){
   if(!fxEdFile) return;
   const oldVal = fxOriginal[fxEdFile] || '';
   const newVal = GC[fxEdFile] || '';
+  if(newVal!==oldVal) fxPrevSaved[fxEdFile] = oldVal;
   fxOriginal[fxEdFile] = newVal;
   fxEditorDirtyUI();
-  snackbar('Programa gravado direto em '+fxEdFile+'.cnc', 'Desfazer', () => {
-    GC[fxEdFile] = oldVal;
-    fxOriginal[fxEdFile] = oldVal;
+  snackbar('Programa gravado direto em '+fxEdFile+'.cnc', 'Desfazer', fxEditorUndo);
+}
+// Desfazer em 2 degraus: 1º desfaz edição não salva; 2º desfaz a própria gravação
+function fxEditorUndo(){
+  if(!fxEdFile) return;
+  const dirty = fxOriginal[fxEdFile]!==undefined && GC[fxEdFile]!==fxOriginal[fxEdFile];
+  if(dirty){
+    GC[fxEdFile] = fxOriginal[fxEdFile]||'';
+    fxEditorRender();
+    toast('Alterações desfeitas — voltou ao conteúdo salvo.');
+  } else if(fxPrevSaved[fxEdFile]!==undefined){
+    GC[fxEdFile] = fxPrevSaved[fxEdFile];
+    fxOriginal[fxEdFile] = fxPrevSaved[fxEdFile];
+    delete fxPrevSaved[fxEdFile];
     fxEditorRender();
     toast('Gravação desfeita — arquivo restaurado.');
-  });
+  }
 }
-function fxEditorRevert(){
+// Atalho: leva o programa aberto direto para o fluxo de edição em lote
+function fxEditarEmLote(){
   if(!fxEdFile) return;
-  GC[fxEdFile] = fxOriginal[fxEdFile]||'';
-  fxEditorRender();
-  toast('Alterações revertidas.');
+  const alvo = fxEdFile;
+  fxDrawerClose();
+  if(!fxPrep) fxPrepToggle();
+  fxSel.add(alvo);
+  fxPrepUI(); fxRenderList();
+  toast('Preparar lote ligado — '+alvo+' já está no carrinho. Marque os outros e envie.');
 }
 
 // --- Calculadora do operador ---
