@@ -329,7 +329,7 @@ FlowNC — contato.flownc@gmail.com
 > Regras da LP v4: persona única fresador/operador · página 100% anônima · copy curta sem storytelling ·
 > "salvar" nunca "gravar" · backup fora da copy · sem prova inventada.
 
-## ⚠ E.0 — Conflitos com regras deste contrato (✅ os 3 decididos a favor da LP v4 no GATE 2, 2026-07-17)
+## ⚠ E.0 — Conflitos com regras deste contrato (✅ 1–3 decididos a favor da LP v4 no GATE 2, 2026-07-17 · 🔶 4 decidido em 2026-07-20)
 
 1. **CTA:** regra v3 = CTA único "Experimentar grátis". A LP v4 usa o par "Baixar o FlowNC grátis"
    (desktop) / "Me manda o link pra baixar no PC" (celular) + "Receber o link" (formulário).
@@ -340,6 +340,14 @@ FlowNC — contato.flownc@gmail.com
 3. **Microcopy sob CTA:** regra v3 = "Teste gratuito durante o beta · Sem cartão · Sem compromisso".
    LP v4 usa "Grátis no beta · Windows · Sem instalação · Funciona offline" + microlinha
    "O link de download chega no seu e-mail.".
+4. **Persona única × dois públicos nomeados** (🔶 novo, 2026-07-20 — decidido pelo Mestre a favor
+   da seção). O GATE 2 travou persona única para a LP v4: "o fresador/operador CNC… o dono da
+   oficina fica pra fase paga (pós-beta). Nada de papo corporativo ou ROI"
+   (`docs/site/LP_v4/LP_v4_aprovado.md`). A Seção 5B (E.6-A) nomeia **dois** públicos —
+   "pra quem edita" e "pra quem responde pela máquina". Decisão: **exceção aberta só para esta
+   seção.** O resto da página segue fechado — **não** reabre ROI, conta de economia, preço,
+   comparativo nem linguagem corporativa. O segundo público entra pelo ganho operacional
+   (máquina rodando), nunca por planilha.
 
 ## E.1 — Metadados e peças de apoio
 
@@ -369,7 +377,7 @@ Todos os botões de baixar da página rolam para a Seção 9 (formulário de e-m
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Veja funcionando. |
-| Apoio | Sem corte e sem truque: uma troca aplicada em 30 programas, do início ao fim. |
+| Apoio | Edição de múltiplos programas, sem medo de errar. |
 | Legendas dos passos | 1 · Aponte a pasta dos programas — 2 · Monte a alteração — 3 · Confira e salve |
 | Botão após o vídeo | (mesmo par computador/celular da Seção 1) |
 
@@ -414,6 +422,42 @@ Vídeo com **30 programas** (obrigatório — sustenta o "sem corte e sem truque
 | Função 4 | **Biblioteca por máquina** — seus códigos salvos, separados por comando. |
 | Função 5 | **Modelos de alteração** — montou uma vez, salvou, usa sempre. |
 | Fecho | E tem mais — mas isso você descobre usando. |
+
+## E.6-A — Seção 5B · Operador × Gestor 🔶 PROPOSTA (2026-07-20)
+
+> 🔶 Aguardando aprovação do Mestre. Entra entre a Seção 5 (O que ele faz) e a Seção 6 (Como
+> instalar) — depois do leitor saber o que o app faz, antes da parte logística.
+> Numerada `E.6-A` de propósito: não renumera E.7–E.12 nem quebra referência cruzada existente.
+> Depende do conflito **E.0 nº 4** (exceção à persona única).
+
+| Elemento | Texto |
+|---|---|
+| Título (H2) | O mesmo trabalho, visto de dois lugares. |
+| Apoio | Preparar a sequência inteira de uma vez muda o dia de quem edita — e muda a produção de quem responde pela máquina. |
+| **Bloco 1 — rótulo** | Pra quem edita |
+| Bloco 1 — título | Você prepara a sequência inteira de uma vez. |
+| Bloco 1 — corpo | Magazine montado, plano de processo na mão — e os T/H, as origens e os cabeçalhos pra acertar em dezenas de programas. No FlowNC você monta a alteração uma vez, aplica em todos e confere antes de salvar. |
+| Bloco 1 — fecho | O trabalho continua seu. O que sai é a conferência arquivo por arquivo. |
+| **Bloco 2 — rótulo** | Pra quem responde pela máquina |
+| Bloco 2 — título | A máquina não fica esperando programa. |
+| Bloco 2 — corpo | O gargalo raramente é a máquina — é o preparo. Quando montar e conferir uma sequência longa dá trabalho demais, a sequência encolhe: poucos programas por vez, com parada entre eles. Com os programas prontos e conferidos, a fila entra inteira e a máquina emenda um no outro. |
+| Bloco 2 — fecho | Mesma equipe, mesma máquina — menos tempo parada esperando o preparo. |
+| Fecho da seção | É um Editor CNC só. O ganho é que aparece em dois lugares. |
+
+**Racional.** A seção nasce do **nível 1 da hierarquia de propósito** (`docs/_canonico/02-CONTEXTO-FLOWNC.md`
+§1.1 — "preparar a máquina para rodar"), não de vantagens genéricas: os dois blocos são a **mesma
+origem** lida de dois lugares. Bloco 1 = alívio de não conferir arquivo por arquivo — dor nº 7 do
+`05-BANCO-DE-COPY v2.md` ("conferir ferramenta por ferramenta antes de rodar", disponível e nunca
+usada em copy). Bloco 2 = ângulo **★ nº 0** do `04-PESQUISA-PAGINA-VENDAS.md` ("máquina rodando sem
+parar"), somado ao ângulo (e) nº 5 ("preparar a sequência / ordem das ferramentas").
+
+**Guarda de honestidade (§1.1).** "Magazine montado" é **premissa**, não entrega: quem monta o
+magazine é o operador; o FlowNC prepara os programas dessa montagem. Nenhuma linha da seção diz ou
+sugere que ele ordena magazine ou monta sequência sozinho.
+
+**Conferência das regras travadas:** categoria "Editor CNC" no fecho, sem nenhuma variação de
+"editor em lote" como categoria · slogan não usado (não substitui categoria) · backup ausente ·
+"antes de salvar", nunca "gravar" · zero número (sem %, R$ ou "X horas").
 
 ## E.7 — Seção 6 · Como instalar
 
@@ -491,6 +535,7 @@ Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo
 
 # Changelog
 
+- **2026-07-20 (E.6-A — Seção 5B "Operador × Gestor" 🔶 PROPOSTA):** copy nova proposta (2 blocos: "pra quem edita" / "pra quem responde pela máquina"), escrita a partir do **nível 1 da hierarquia de propósito** gravada em `docs/_canonico/02-CONTEXTO-FLOWNC.md` §1.1 (commit `afd12f9`) — preparar a máquina pra rodar. Fontes de tom: dor nº 7 do `05-BANCO-DE-COPY v2.md` (operador) e ângulo ★ nº 0 do `04-PESQUISA-PAGINA-VENDAS.md` (gestor). Conflito **E.0 nº 4** aberto e decidido pelo Mestre: exceção à persona única do GATE 2, válida **só** para esta seção — sem reabrir ROI, preço ou comparativo. Alvo confirmado = LP v4 em refino (`docs/site/_refino/lp-v4/index.html`); produção (Parte D) intocada. HTML só depois da aprovação.
 - **2026-07-17 (PARTE E — LP v4 🔶):** copy completa da nova página (10 seções + metadados/peças de apoio + e-mail de boas-vindas) transportada do blueprint aprovado (`docs/site/LP_v4/LP_v4_copy-secoes.md`) para este contrato como 🔶 PROPOSTA — Estágio 2 do protocolo especializado. 3 conflitos de regra sinalizados em E.0 para o GATE 2 (CTA v3 × par de botões novo; data 01/09/2026 no H2 da S7; microcopy v3 × linha de apoio nova). Estado do topo e status da Parte D ressincronizados (Parte D NO AR desde 2026-07-15 como `docs/site/index.html`).
 - **2026-07-16 (D6 Prova social — refino):** texto do bloco D6 encurtado e reescrito ("Nenhum depoimento fabricado. Rode com seus próprios arquivos e tire sua conclusão — offline, sem custo, sem instalação."). Removido o prazo "dez minutos" (não era medição real — só a redução de tempo de edição, medida em `LESSONS.md`, é validada) e o passo a passo "copie uma pasta / rode uma troca" (tom de tutorial, não de copy de vendas). Headline D6 ("Sem depoimento inventado. A prova é você fazer.") mantida sem alteração. Aprovado pelo Mestre nesta sessão.
 - **2026-07-15 (categoria oficial travada):** adicionada regra inviolável "Categoria = Editor CNC (fixo)" — "edição em lote" é diferencial, nunca categoria; proibido "editor em lote"/"editor de G-code em lote" como rótulo de categoria. Ratifica a decisão `08-DECISOES.md` `#16` (fonte: pesquisa de categoria de 12/07/2026). Slogan da marca "Edite múltiplos programas em poucos cliques." aprovado pelo Mestre e registrado em §0 (tagline da marca — não altera o H1 do site).

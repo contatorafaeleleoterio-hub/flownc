@@ -26,7 +26,7 @@ subtítulo vira legenda do vídeo. Todos os botões de baixar da página rolam p
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Veja funcionando. |
-| Apoio | Sem corte e sem truque: uma troca aplicada em 30 programas, do início ao fim. |
+| Apoio | Edição de múltiplos programas, sem medo de errar. _(atualizado 2026-07-19 pelo Mestre — slogan `#17` puro; supera "Sem corte e sem truque: uma troca aplicada em 30 programas, do início ao fim" — decisão: "sem corte e sem truque" soa ingênuo, descartado da copy)_ |
 | Legenda passo 1 | 1 · Aponte a pasta dos programas |
 | Legenda passo 2 | 2 · Monte a alteração |
 | Legenda passo 3 | 3 · Confira e salve |

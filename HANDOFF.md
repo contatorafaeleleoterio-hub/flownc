@@ -30,7 +30,11 @@ Feito nesta sessão (só `docs/site/_refino/lp-v4/` — **produção não foi to
 Onde parou: embed completo e verificado na **área de refino**; entrega arquivada em `docs/entregas_realizadas/2026-07-20-embed-video01-lp-v4.html`. Falta a validação visual do Mestre (página foi aberta no navegador).
 Próximo passo: Mestre valida na tela → decidir promoção da LP v4 a `docs/site/index.html` + deploy (**só com ordem explícita**). Pendência de conteúdo que segue aberta: SMART-02 e depoimentos de beta (fraqueza nº1 do validador = Prova/D).
 Blockers: nenhum.
-Arquivos: `_refino/lp-v4/{index.html, assets/js/lp-v4.js, assets/media/* (5 novos)}` · `VIDEO-01/LEIA-ME.md` · `_sessao/{qa_video01_embed.py (novo), entrega.html (resetada)}` · `docs/entregas_realizadas/2026-07-20-*.html` · `HANDOFF/LESSONS/02-CONTEXTO/memória`.
+Também nesta sessão (higiene, a pedido do Mestre — "não deixe nenhuma pendência"):
+- Commitado o trabalho de copy que estava solto na árvore: apoio da Seção 2 = slogan `#17` puro + **proposta E.6-A / Seção 5B "Operador × Gestor"**. ⚠️ A seção segue **🔶 NÃO APROVADA** — commit versiona, não aprova; HTML só depois do "ok" do Mestre. O conflito E.0 nº 4 (exceção à persona única, válida só para essa seção) já está decidido.
+- `PLANO-CAPTURA-EMAIL.md` arquivado (prazo vencido em 18/07, apontado pelo porteiro) → `docs/_arquivo/2026-07-20/` via `git mv`, com `LEIA-ME.md` explicando o motivo.
+- **Pendências resgatadas desse plano antes de arquivar (seguem abertas, do Mestre):** (a) criar conta Resend + `wrangler pages secret put RESEND_API_KEY --project-name flownc-site` para o aviso de lead novo cair no Gmail; (b) testar o formulário de verdade pelo celular. A terceira (apagar lead de teste do D1) já tinha sido feita em 16/07.
+Arquivos: `_refino/lp-v4/{index.html, assets/js/lp-v4.js, assets/media/* (5 novos)}` · `VIDEO-01/LEIA-ME.md` · `_sessao/{qa_video01_embed.py (novo), entrega.html (resetada)}` · `docs/entregas_realizadas/2026-07-20-*.html` · `docs/marketing/01-COPY-PAGINA.md` · `LP_v4_copy-secoes.md` · `docs/_arquivo/2026-07-20/*` · `HANDOFF/LESSONS/02-CONTEXTO/memória`.
 Retomar com: "continuar"
 
 ---
