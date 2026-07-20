@@ -63,14 +63,13 @@
   const mainVideo = document.querySelector("[data-main-video]");
   const stepItems = Array.from(document.querySelectorAll("[data-video-steps] li"));
   if (mainVideo && stepItems.length) {
+    // Marcos do VIDEO-01 (46,8s), medidos frame a frame na troca de legenda.
+    // Refazer a medição se o vídeo for regravado.
+    const PASSO_2_EM = 9;   // legenda "Monte a alteração: G54 → G55"
+    const PASSO_3_EM = 25;  // legenda "Confira arquivo por arquivo"
     mainVideo.addEventListener("timeupdate", () => {
-      const duration = mainVideo.duration || 0;
       const current = mainVideo.currentTime || 0;
-      let index = 0;
-      if (duration > 0) {
-        const ratio = current / duration;
-        index = ratio > 0.66 ? 2 : ratio > 0.33 ? 1 : 0;
-      }
+      const index = current >= PASSO_3_EM ? 2 : current >= PASSO_2_EM ? 1 : 0;
       stepItems.forEach((item, itemIndex) => item.classList.toggle("is-active", itemIndex === index));
     });
   }

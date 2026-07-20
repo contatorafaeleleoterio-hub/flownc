@@ -48,9 +48,8 @@
 
         <figure class="hero-video reveal" aria-label="Prévia da demonstração do FlowNC">
           <div class="video-shell video-shell--teaser">
-            <video autoplay muted loop playsinline preload="metadata" poster="../../assets/img/hero-lote-completo@1x.webp" data-teaser-video>
-              <source src="../../assets/img/hero-demo-loop.webm" type="video/webm">
-              <source src="../../assets/img/hero-demo-loop.mp4" type="video/mp4">
+            <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="assets/media/hero-demo-poster.webp" data-teaser-video>
+              <source src="assets/media/hero-demo-loop.mp4" type="video/mp4">
             </video>
             <button class="video-fallback" type="button" data-play-teaser aria-label="Reproduzir prévia">Reproduzir</button>
           </div>
@@ -63,18 +62,15 @@
         <div class="section-head reveal">
           <p class="sec-label">01 / Demo</p>
           <h2 id="demo-title">Veja funcionando.</h2>
-          <p>Sem corte e sem truque: uma troca aplicada em 30 programas, do início ao fim.</p>
+          <p>Edição de múltiplos programas, sem medo de errar.</p>
         </div>
 
         <div class="demo-grid reveal">
           <div class="video-shell video-shell--main">
-            <video controls playsinline preload="none" poster="../../assets/img/hero-lote-completo@2x.webp" data-main-video>
-              <source src="../../assets/img/hero-demo-loop.webm" type="video/webm">
-              <source src="../../assets/img/hero-demo-loop.mp4" type="video/mp4">
+            <video controls playsinline preload="none" width="1920" height="1080" poster="assets/media/flownc-demo-poster.webp" data-main-video>
+              <source src="assets/media/flownc-demo.webm" type="video/webm">
+              <source src="assets/media/flownc-demo.mp4" type="video/mp4">
             </video>
-            <div class="asset-pending" aria-label="Vídeo final pendente">
-              VIDEO-01 final pendente · provisoriamente usando loop antigo
-            </div>
           </div>
           <ol class="demo-steps" data-video-steps>
             <li class="is-active"><span>1</span>Aponte a pasta dos programas</li>
@@ -198,10 +194,41 @@
       </div>
     </section>
 
+    <section class="section section-audience" id="quem-ganha" aria-labelledby="audience-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="sec-label">05 / Operador × Gestor</p>
+          <h2 id="audience-title">O mesmo trabalho, visto de dois lugares.</h2>
+          <p>Preparar a sequência inteira de uma vez muda o dia de quem edita — e muda a produção de quem responde pela máquina.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <span class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/><path d="m8 3 2 2-2 2"/><path d="m8 10 2 2-2 2"/><path d="m8 17 2 2-2 2"/></svg>
+            </span>
+            <p class="audience-role">Pra quem edita</p>
+            <h3>Você prepara a sequência inteira de uma vez.</h3>
+            <p>Magazine montado, plano de processo na mão — e os T/H, as origens e os cabeçalhos pra acertar em dezenas de programas. No FlowNC você monta a alteração uma vez, aplica em todos e confere antes de salvar.</p>
+            <p class="audience-close">O trabalho continua seu. O que sai é a conferência arquivo por arquivo.</p>
+          </article>
+          <article class="audience-card reveal">
+            <span class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M17 3h4v4"/></svg>
+            </span>
+            <p class="audience-role">Pra quem responde pela máquina</p>
+            <h3>A máquina não fica esperando programa.</h3>
+            <p>O gargalo raramente é a máquina — é o preparo. Quando montar e conferir uma sequência longa dá trabalho demais, a sequência encolhe: poucos programas por vez, com parada entre eles. Com os programas prontos e conferidos, a fila entra inteira e a máquina emenda um no outro.</p>
+            <p class="audience-close">Mesma equipe, mesma máquina — menos tempo parada esperando o preparo.</p>
+          </article>
+        </div>
+        <p class="section-close reveal">É um Editor CNC só. O ganho é que aparece em dois lugares.</p>
+      </div>
+    </section>
+
     <section class="section section-install" id="instalacao" aria-labelledby="install-title">
       <div class="shell install-layout">
         <div class="section-head reveal">
-          <p class="sec-label">05 / Instalação</p>
+          <p class="sec-label">06 / Instalação</p>
           <h2 id="install-title">Sem instalação. Baixou, rodou.</h2>
         </div>
         <ol class="install-steps reveal">
@@ -248,7 +275,7 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="shell faq-layout">
         <div class="section-head reveal">
-          <p class="sec-label">06 / FAQ</p>
+          <p class="sec-label">07 / FAQ</p>
           <h2 id="faq-title">Perguntas frequentes</h2>
         </div>
         <div class="accordion reveal" data-accordion>

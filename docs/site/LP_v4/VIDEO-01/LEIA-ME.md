@@ -33,7 +33,7 @@ já com cartelas, legendas e cursor embutidos. Valida sozinho "30 programas · 0
 |---|---|
 | `flownc-demo.mp4` | vídeo do site (1080p, sem áudio, faststart, ≤8MB) |
 | `flownc-demo.webm` | segunda fonte para o `<video>` |
-| `hero-demo-loop.mp4` | teaser ~9s (720p, ≤1,5MB) para o loop do Topo |
+| `hero-demo-loop.mp4` | teaser 10,8s (720p, ≤1,5MB) para o loop do Topo |
 | `flownc-demo-poster.jpg` · `hero-demo-poster.jpg` | posters (`poster=` do vídeo) |
 | `video01-raw.webm` | master bruto da gravação |
 

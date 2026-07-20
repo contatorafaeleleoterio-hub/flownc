@@ -18,6 +18,23 @@ Retomar com: "continuar"
 
 ---
 
+# Handoff — FlowNC — 2026-07-20 (VIDEO-01 embedado na LP v4 — área de refino, QA verde)
+
+Status: doc/marketing (não bumpa versão — `flownc/` e contrato 01 intocados). Branch `preview-melhorias`.
+Feito nesta sessão (só `docs/site/_refino/lp-v4/` — **produção não foi tocada**):
+- **VIDEO-01 v3 ligado à LP v4:** Seção 2 = player principal (`flownc-demo.webm` 1ª fonte + `.mp4` 2ª, 46,8s, `controls playsinline preload="none"`, poster real, `width/height` 1920×1080); Topo = teaser `hero-demo-loop.mp4` (10,8s, `autoplay muted loop preload="metadata"`, poster próprio, 1280×720). O loop antigo de ~9s saiu das duas pontas; marcador de andaime "VIDEO-01 final pendente" removido.
+- **Assets:** 5 arquivos copiados de `VIDEO-01/producao/` para `_refino/lp-v4/assets/media/` (pasta que existia vazia). Posters JPG→**WebP q80** via ffmpeg (235→112 KB · 106→47 KB, dimensões preservadas). Originais em `producao/` intactos (git confirma).
+- **Sync dos 3 passos corrigido:** os terços proporcionais (calibrados p/ o loop de 9s, erravam ~6,5s) viraram marcos absolutos medidos frame a frame em `lp-v4.js` — `PASSO_2_EM = 9` (legenda "Monte a alteração: G54→G55") e `PASSO_3_EM = 25` ("Confira arquivo por arquivo").
+- **QA 11/11 verde** (`_sessao/qa_video01_embed.py`, reexecutável): principal não baixa no load (0 req) · carga inicial **825 KB** de 1,5 MB · CLS **0,0000** · teaser mudo+loop 10,8s · ordem WebM→MP4 · reduced-motion sem autoplay com botão funcionando. **Lighthouse não rodou** (CLI não instalado — não bloqueia).
+- Corrigido `VIDEO-01/LEIA-ME.md`: teaser dizia "~9s", o real é **10,8s** (a ficha `03-SPEC` §5 já estava certa).
+Onde parou: embed completo e verificado na **área de refino**; entrega arquivada em `docs/entregas_realizadas/2026-07-20-embed-video01-lp-v4.html`. Falta a validação visual do Mestre (página foi aberta no navegador).
+Próximo passo: Mestre valida na tela → decidir promoção da LP v4 a `docs/site/index.html` + deploy (**só com ordem explícita**). Pendência de conteúdo que segue aberta: SMART-02 e depoimentos de beta (fraqueza nº1 do validador = Prova/D).
+Blockers: nenhum.
+Arquivos: `_refino/lp-v4/{index.html, assets/js/lp-v4.js, assets/media/* (5 novos)}` · `VIDEO-01/LEIA-ME.md` · `_sessao/{qa_video01_embed.py (novo), entrega.html (resetada)}` · `docs/entregas_realizadas/2026-07-20-*.html` · `HANDOFF/LESSONS/02-CONTEXTO/memória`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-19 (VIDEO-01 v3 APROVADO — slogan + ritmo)
 
 Status: doc/marketing (não bumpa versão — `flownc/` e contrato 01 intocados). Branch `preview-melhorias`.
