@@ -298,56 +298,59 @@ body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:
 {
   "modelo": "v2",
   "meta": {
-    "id_sessao": "2026-07-20-plano-hierarquia-proposito",
-    "data": "2026-07-20",
-    "titulo": "Hierarquia de propósito do FlowNC — revisada e executada (6/6 etapas)",
+    "id_sessao": "MODELO-CANONICO-V2",
+    "data": "2026-07-19",
+    "titulo": "Modelo Canônico v2 — demonstração de todos os blocos",
     "status": "CONCLUÍDO",
-    "agente": "Claude Code",
+    "agente": "Claude (Fable 5)",
     "branch": "preview-melhorias"
   },
   "blocos": [
-    { "tipo": "resumo", "titulo": "O que foi feito", "itens": [
-      "Plano revisado criticamente antes de executar: a premissa original ('a finalidade nunca foi registrada') estava errada — a ideia já aparecia em 02-CONTEXTO §8, no ângulo ★ da pesquisa, na dor nº 1 do banco e na copy no ar. O que faltava era a HIERARQUIA entre os níveis, não o assunto.",
-      "Revisão corrigiu a premissa, suavizou linguagem que soava a regra ('conhecer é obrigatório' removido), deu sujeito claro ao nível 1 (quem monta o magazine é o operador) e marcou o nível 3 como visão de longo prazo (evita contradizer §4).",
-      "Revisão acrescentou uma 6ª etapa (ponteiro na ficha do protocolo de vendas, ref/flownc.md) e decidiu explicitamente NÃO tocar AGENTS.md nem protocolos de copy — teria empurrado a abordagem para norma.",
-      "As 6 etapas foram executadas: bloco 1.1 no canônico, ângulo novo na pesquisa, dor nova no banco de copy, ponteiro quebrado corrigido, ponteiro na ficha do protocolo, e memória gravada.",
-      "git diff --stat bate exatamente com a lista autorizada: 02-CONTEXTO-FLOWNC.md, 04-PESQUISA-PAGINA-VENDAS.md, 05-BANCO-DE-COPY v2.md, 00-LEIA-ME.md, ref/flownc.md. Nenhum arquivo de docs/site/, 08-DECISOES.md ou 01-COPY-PAGINA.md foi tocado."
+    { "tipo": "resumo", "titulo": "O que foi realizado", "itens": [
+      "Painel de entrega reescrito com os tokens oficiais do Design System (IBM Plex, paleta canônica, temas claro/escuro).",
+      "Motor de blocos tipados: cada tipo de entrega tem seu formato próprio.",
+      "Decisões agora são clicáveis — toggle, botões, slider — com o botão 'Copiar respostas' para colar no chat."
     ]},
-    { "tipo": "plano", "titulo": "Etapas do plano", "etapas": [
-      { "n": 1, "titulo": "Bloco 1.1 'Propósito e hierarquia de uso' no 02-CONTEXTO-FLOWNC.md", "modelo": "pequeno", "estado": "feita" },
-      { "n": 2, "titulo": "Ângulo novo acrescentado no 04-PESQUISA (sem reordenar os existentes)", "modelo": "pequeno", "estado": "feita" },
-      { "n": 3, "titulo": "Dor nova no 05-BANCO-DE-COPY v2, marcada como disponível", "modelo": "pequeno", "estado": "feita" },
-      { "n": 4, "titulo": "Memória flownc-hierarquia-de-proposito + linha no MEMORY.md", "modelo": "pequeno", "estado": "feita" },
-      { "n": 5, "titulo": "Corrigir ponteiro quebrado do 00-LEIA-ME (05-BANCO-DE-COPY.md → v2)", "modelo": "pequeno", "estado": "feita" },
-      { "n": 6, "titulo": "Ponteiro de uma linha em ref/flownc.md (campo 2) para §1.1 — acrescentado na revisão", "modelo": "pequeno", "estado": "feita" }
+    { "tipo": "decisoes", "titulo": "Decisões para o Mestre", "itens": [
+      { "id": "D1", "pergunta": "Aprovar o novo modelo de entrega como canônico?",
+        "controle": "sim_nao", "recomendado": "sim",
+        "contexto": "Substitui o modelo v1 do Gemini; entregas antigas continuam abrindo." },
+      { "id": "D2", "pergunta": "Qual variante do cartão de arquivo?",
+        "controle": "escolha", "opcoes": ["A — compacto", "B — com descrição", "C — com prévia"],
+        "recomendado": "B — com descrição" },
+      { "id": "D3", "pergunta": "Altura dos botões de ação",
+        "controle": "grau", "min": 32, "max": 48, "passo": 4, "unidade": "px", "valor_inicial": 36 },
+      { "id": "D4", "pergunta": "Quais blocos ativar por padrão no fim de sessão?",
+        "controle": "multi", "opcoes": ["Resumo", "Arquivos", "Métricas", "Próximos passos"] }
     ]},
-    { "tipo": "avisos", "titulo": "Pontos que precisam do seu olho", "itens": [
-      "GUARDA DE HONESTIDADE (confirmada no código nesta sessão): o FlowNC hoje NÃO ordena magazine nem monta sequência automaticamente — nenhuma função em flownc/core/ ou flownc/ui/ toca ferramenta/sequência de execução, e o contrato visual não menciona magazine. Copy futura pode dizer 'prepare a sequência inteira de uma vez'; não pode dizer 'o FlowNC organiza seu magazine'.",
-      "A seção Operador × Gestor da LP ficou PARADA (fora de escopo deste plano), com a copy rascunhada preservada no histórico da conversa. Retomada quando for hora de mexer na LP — reescrever a partir do nível 1.",
-      "Trabalho anterior não commitado, ainda presente na árvore: embed do VIDEO-01 na LP v4 (index.html, lp-v4.js, 5 arquivos de mídia) + qa_video01_embed.py. Não commitado nesta sessão — é de outra frente.",
-      "Achado de passagem, não corrigido: 08-DECISOES.md tem colisão de ID — #15 aparece duas vezes (design e marketing)."
+    { "tipo": "metricas", "titulo": "Indicadores", "itens": [
+      { "rotulo": "Score da página", "valor": "90,2", "gauge": 90 },
+      { "rotulo": "Testes verdes", "valor": "276", "delta": "+12", "sentido": "ok" },
+      { "rotulo": "Peso do arquivo", "valor": "38 KB", "delta": "-12 KB", "sentido": "ok" },
+      { "rotulo": "Regressões", "valor": "0", "sentido": "neutro" }
     ]},
+    { "tipo": "plano", "titulo": "Plano de execução", "etapas": [
+      { "n": 1, "titulo": "Refatorar o canônico (tokens DS + blocos)", "modelo": "avançado", "estado": "feita" },
+      { "n": 2, "titulo": "Decisões clicáveis + Copiar respostas", "modelo": "avançado", "estado": "feita" },
+      { "n": 3, "titulo": "Formatos por tipo de output", "modelo": "intermediário", "estado": "atual" },
+      { "n": 4, "titulo": "Propor componentes novos ao DS", "modelo": "pequeno", "estado": "pendente" }
+    ]},
+    { "tipo": "comparacao", "titulo": "Antes / Depois (entregas visuais)", "itens": [
+      { "antes": "capturas/antes.png", "depois": "capturas/depois.png",
+        "legenda": "Exemplo: os caminhos são relativos à pasta _sessao/ (ou file:/// absolutos). Sem imagem, o cartão mostra o caminho." }
+    ]},
+    { "tipo": "codigo", "titulo": "Trecho aplicado", "linguagem": "diff", "conteudo": "- --cta-orange: #F59E0B;   (Tailwind, fora do DS)\n+ --accent: #E85D04;        (laranja oficial da marca)" },
     { "tipo": "arquivos", "itens": [
-      { "nome": "Plano (revisado e executado)",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\planos\\PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md",
-        "tipo": "Plano (Markdown)", "descricao": "Versão final com premissa corrigida, 6 etapas e verificação.", "acao_padrao": "editor" },
-      { "nome": "02-CONTEXTO-FLOWNC.md — §1.1 nova",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\02-CONTEXTO-FLOWNC.md",
-        "tipo": "Canônico", "descricao": "Subseção 1.1 'Propósito e hierarquia de uso' — 3 níveis + status.", "acao_padrao": "editor" },
-      { "nome": "04-PESQUISA-PAGINA-VENDAS.md — ângulo (e)",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\marketing\\04-PESQUISA-PAGINA-VENDAS.md",
-        "tipo": "Marketing", "descricao": "Item 5 novo na lista de ângulos, sem reordenar os existentes.", "acao_padrao": "editor" },
-      { "nome": "05-BANCO-DE-COPY v2.md — dor nº 7",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\marketing\\05-BANCO-DE-COPY v2.md",
-        "tipo": "Marketing", "descricao": "Dor nova 'Conferir ferramenta por ferramenta antes de rodar', 🟢 disponível.", "acao_padrao": "editor" }
+      { "nome": "11-ENTREGA-INTERATIVA.html",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
+        "tipo": "HTML Canônico", "descricao": "Modelo canônico v2 do painel de entrega.", "acao_padrao": "browser" }
     ]},
     { "tipo": "comandos_qa", "itens": [
-      { "comando": "git diff --stat docs/_canonico/02-CONTEXTO-FLOWNC.md docs/marketing/04-PESQUISA-PAGINA-VENDAS.md \"docs/marketing/05-BANCO-DE-COPY v2.md\" docs/marketing/00-LEIA-ME.md docs/operacional/protocolo_pagina_vendas_flownc/ref/flownc.md", "descricao": "Confirma que só os 5 arquivos de doc + o plano foram tocados." }
+      { "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/", "descricao": "Suíte completa de testes" }
     ]},
     { "tipo": "proximos_passos", "itens": [
-      "Nada pendente deste plano — as 6 etapas estão feitas e verificadas.",
-      "Quando decidir mexer na LP v4, retomar a seção Operador × Gestor a partir do nível 1 da hierarquia.",
-      "Decidir o que fazer com o embed do VIDEO-01 pendente de commit (fora de escopo deste plano)."
+      "Deixar a aba de _sessao/entrega.html aberta e dar F5 quando o agente concluir uma etapa.",
+      "Responder decisões pelos controles e clicar em 'Copiar respostas' para colar no chat."
     ]}
   ]
 }

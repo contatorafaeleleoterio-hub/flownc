@@ -1,18 +1,19 @@
-# Handoff — FlowNC — 2026-07-20 (Hierarquia de propósito — plano escrito, nada executado)
+# Handoff — FlowNC — 2026-07-20 (Hierarquia de propósito — revisada e CONCLUÍDA)
 
-Status: plano pronto, aguardando revisão. Branch `preview-melhorias`. Não bumpa versão (nenhum doc canônico tocado ainda).
+Status: concluído e commitado (`afd12f9`, branch `preview-melhorias`, sem push). Não bumpa versão (doc puro, nenhum `flownc/` ou contrato visual tocado).
 Feito nesta sessão:
-- Mestre propôs seção nova na LP v4 (vantagens operador × gestor). Na avaliação, **corrigiu um erro meu**: preparar a máquina (programas em sequência, ferramentas na ordem certa, sem conferir um a um) é a **finalidade que originou o FlowNC**, não detalhe.
-- Levantamento confirmou a lacuna: `magazine` só existe como termo de copy (`04-PESQUISA:368`), "sequência" no canônico é sempre ordem de arquivos (`02-CONTEXTO:87`), **"ordem das ferramentas" não existe em `docs/`**.
-- Escopo cortado duas vezes pelo Mestre: (1) não alterar copy nenhuma, só documentar; (2) **não é regra** — é abordagem relevante/disponível. Por isso saíram do plano a decisão `#18` em `08-DECISOES.md` e a bullet nas *Regras de copy (invioláveis)*.
-- Plano final salvo em `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md` (5 etapas: bloco `1.1` no `02-CONTEXTO`, ângulo novo no `04-PESQUISA`, dor nova no `05-BANCO v2`, memória, ponteiro quebrado do `00-LEIA-ME`). Entrou como **item 1 🟢** na `FILA.md` (animação-demo concluída virou `1.1`).
-- Seção Operador × Gestor da LP: **parada** no plano (copy rascunhada fica no histórico da conversa).
-Onde parou: **nada executado** — nenhum doc canônico alterado. Plano aguarda revisão por agente independente (prompt entregue ao Mestre no chat).
-Próximo passo: rodar a revisão do plano → aplicar correções → executar as 5 etapas.
+- Mestre corrigiu um erro meu: preparar a máquina (programas em sequência, ferramentas na ordem certa, sem conferir um a um) é a **finalidade que originou o FlowNC**. Plano escrito e depois **revisado criticamente**: a premissa original ("nunca foi registrada") estava errada — a ideia já existia em `02-CONTEXTO §8`, no ângulo ★ da pesquisa, na dor nº1 do banco e na copy no ar. Corrigido para o real: faltava a **hierarquia** entre os níveis, não o assunto.
+- Revisão também suavizou linguagem que soava a regra, deu sujeito claro ao nível 1 (quem monta o magazine é o operador, o FlowNC prepara os programas), marcou o nível 3 como visão de longo prazo, e acrescentou uma 6ª etapa.
+- **6 etapas executadas:** `02-CONTEXTO-FLOWNC.md §1.1` (3 níveis), ângulo novo em `04-PESQUISA`, dor nova em `05-BANCO-DE-COPY v2`, ponteiro quebrado corrigido em `00-LEIA-ME.md`, ponteiro em `ref/flownc.md`, memória `flownc-hierarquia-de-proposito.md`. Guarda de honestidade confirmada no código (nenhuma função ordena magazine/sequência).
+- Commit `afd12f9` — só os 7 arquivos do plano; `git diff --stat` bateu exatamente com a lista autorizada.
+- `_sessao/entrega.html` arquivado em `docs/entregas_realizadas/2026-07-20-hierarquia-proposito-flownc.html` e resetado ao template canônico `11`.
+- Prompt de handoff entregue ao Mestre pra implementar a seção "Operador × Gestor" da LP v4 a partir do nível 1 (fora de escopo desta sessão).
+Onde parou: hierarquia gravada e commitada; nada da LP v4 tocado ainda.
+Próximo passo: quando o Mestre decidir, implementar "Operador × Gestor" na LP v4 (prompt já entregue no chat) — passa pelo fluxo `docs/marketing/00-LEIA-ME.md` (propor em `01-COPY-PAGINA.md` → aprovar → aplicar).
 Blockers: nenhum.
 Pendência de outra frente: **embed do VIDEO-01 na LP v4 não commitado** (`_refino/lp-v4/{index.html,assets/js/lp-v4.js,assets/media/*}` + `_sessao/qa_video01_embed.py`) — não commitei, aguarda decisão do Mestre. Entrega daquela sessão arquivada em `docs/entregas_realizadas/2026-07-19-video01-embed-lp-v4.html`.
 Achado não corrigido: `08-DECISOES.md` tem colisão de ID (`#15` duas vezes — L28 design, L50 marketing).
-Arquivos: `docs/planos/{PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md (novo), FILA.md}` · `_sessao/entrega.html` · `docs/entregas_realizadas/2026-07-19-video01-embed-lp-v4.html` · `HANDOFF.md`.
+Arquivos: `02-CONTEXTO-FLOWNC.md` · `04-PESQUISA-PAGINA-VENDAS.md` · `05-BANCO-DE-COPY v2.md` · `00-LEIA-ME.md` · `ref/flownc.md` · `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md` · `_sessao/entrega.html` · `HANDOFF.md`.
 Retomar com: "continuar"
 
 ---
