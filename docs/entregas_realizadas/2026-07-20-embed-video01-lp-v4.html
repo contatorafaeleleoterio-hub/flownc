@@ -298,59 +298,59 @@ body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:
 {
   "modelo": "v2",
   "meta": {
-    "id_sessao": "MODELO-CANONICO-V2",
-    "data": "2026-07-19",
-    "titulo": "Modelo Canônico v2 — demonstração de todos os blocos",
-    "status": "CONCLUÍDO",
-    "agente": "Claude (Fable 5)",
+    "id_sessao": "2026-07-20-embed-video01-lp-v4",
+    "data": "2026-07-20",
+    "titulo": "VIDEO-01 embedado na LP v4 (área de refino) — QA 11/11 · ✅ APROVADO",
+    "status": "APROVADO PELO MESTRE",
+    "agente": "Claude Code (Opus 4.8)",
     "branch": "preview-melhorias"
   },
   "blocos": [
-    { "tipo": "resumo", "titulo": "O que foi realizado", "itens": [
-      "Painel de entrega reescrito com os tokens oficiais do Design System (IBM Plex, paleta canônica, temas claro/escuro).",
-      "Motor de blocos tipados: cada tipo de entrega tem seu formato próprio.",
-      "Decisões agora são clicáveis — toggle, botões, slider — com o botão 'Copiar respostas' para colar no chat."
+    { "tipo": "resumo", "titulo": "O que foi feito", "itens": [
+      "VIDEO-01 v3 ligado à LP v4: player principal da Seção 2 (WebM + MP4, 46,8s) e teaser do Topo (10,8s) agora usam os arquivos definitivos — o loop provisório de ~9s saiu das duas pontas.",
+      "5 arquivos de mídia copiados para assets/media/ da própria lp-v4; os 2 posters convertidos de JPG para WebP q80 (235→112 KB e 106→47 KB, dimensões preservadas).",
+      "Marcador de andaime 'VIDEO-01 final pendente · provisoriamente usando loop antigo' removido da Seção 2.",
+      "Sync dos 3 passos refeito: os terços proporcionais (calibrados para o loop de 9s, erravam ~6,5s por fronteira) viraram marcos medidos frame a frame — 9,0s e 25,0s.",
+      "QA automatizado 11/11 verde. Nenhum texto da página alterado; produção e os vídeos-fonte intocados.",
+      "✅ Validação visual APROVADA pelo Mestre em 2026-07-20."
     ]},
-    { "tipo": "decisoes", "titulo": "Decisões para o Mestre", "itens": [
-      { "id": "D1", "pergunta": "Aprovar o novo modelo de entrega como canônico?",
-        "controle": "sim_nao", "recomendado": "sim",
-        "contexto": "Substitui o modelo v1 do Gemini; entregas antigas continuam abrindo." },
-      { "id": "D2", "pergunta": "Qual variante do cartão de arquivo?",
-        "controle": "escolha", "opcoes": ["A — compacto", "B — com descrição", "C — com prévia"],
-        "recomendado": "B — com descrição" },
-      { "id": "D3", "pergunta": "Altura dos botões de ação",
-        "controle": "grau", "min": 32, "max": 48, "passo": 4, "unidade": "px", "valor_inicial": 36 },
-      { "id": "D4", "pergunta": "Quais blocos ativar por padrão no fim de sessão?",
-        "controle": "multi", "opcoes": ["Resumo", "Arquivos", "Métricas", "Próximos passos"] }
+    { "tipo": "metricas", "titulo": "QA medido (orçamento do 02-DS §8.1)", "itens": [
+      { "rotulo": "Carga inicial", "valor": "825 KB", "delta": "limite 1,5 MB", "sentido": "ok" },
+      { "rotulo": "CLS", "valor": "0,0000", "delta": "limite 0,1", "sentido": "ok" },
+      { "rotulo": "Vídeo principal no load", "valor": "0 bytes", "delta": "preload none", "sentido": "ok" },
+      { "rotulo": "Verificações", "valor": "11/11", "sentido": "ok" }
     ]},
-    { "tipo": "metricas", "titulo": "Indicadores", "itens": [
-      { "rotulo": "Score da página", "valor": "90,2", "gauge": 90 },
-      { "rotulo": "Testes verdes", "valor": "276", "delta": "+12", "sentido": "ok" },
-      { "rotulo": "Peso do arquivo", "valor": "38 KB", "delta": "-12 KB", "sentido": "ok" },
-      { "rotulo": "Regressões", "valor": "0", "sentido": "neutro" }
+    { "tipo": "plano", "titulo": "Etapas executadas", "etapas": [
+      { "n": 1, "titulo": "Copiar assets + converter posters para WebP q80", "modelo": "pequeno", "estado": "feita" },
+      { "n": 2, "titulo": "Medir os tempos das cenas (t₂ = 9,0s · t₃ = 25,0s)", "modelo": "intermediário", "estado": "feita" },
+      { "n": 3, "titulo": "Embed do player principal (Seção 2)", "modelo": "pequeno", "estado": "feita" },
+      { "n": 4, "titulo": "Embed do teaser (Topo)", "modelo": "pequeno", "estado": "feita" },
+      { "n": 5, "titulo": "Sync dos passos com tempos reais", "modelo": "pequeno", "estado": "feita" },
+      { "n": 6, "titulo": "QA final + validação visual do Mestre", "modelo": "intermediário", "estado": "feita" }
     ]},
-    { "tipo": "plano", "titulo": "Plano de execução", "etapas": [
-      { "n": 1, "titulo": "Refatorar o canônico (tokens DS + blocos)", "modelo": "avançado", "estado": "feita" },
-      { "n": 2, "titulo": "Decisões clicáveis + Copiar respostas", "modelo": "avançado", "estado": "feita" },
-      { "n": 3, "titulo": "Formatos por tipo de output", "modelo": "intermediário", "estado": "atual" },
-      { "n": 4, "titulo": "Propor componentes novos ao DS", "modelo": "pequeno", "estado": "pendente" }
-    ]},
-    { "tipo": "comparacao", "titulo": "Antes / Depois (entregas visuais)", "itens": [
-      { "antes": "capturas/antes.png", "depois": "capturas/depois.png",
-        "legenda": "Exemplo: os caminhos são relativos à pasta _sessao/ (ou file:/// absolutos). Sem imagem, o cartão mostra o caminho." }
-    ]},
-    { "tipo": "codigo", "titulo": "Trecho aplicado", "linguagem": "diff", "conteudo": "- --cta-orange: #F59E0B;   (Tailwind, fora do DS)\n+ --accent: #E85D04;        (laranja oficial da marca)" },
+    { "tipo": "codigo", "titulo": "Sync dos passos — antes / depois", "linguagem": "diff", "conteudo": "- const ratio = current / duration;\n- index = ratio > 0.66 ? 2 : ratio > 0.33 ? 1 : 0;   // terços iguais (calibrado p/ o loop de 9s)\n+ const PASSO_2_EM = 9;   // legenda \"Monte a alteração: G54 → G55\"\n+ const PASSO_3_EM = 25;  // legenda \"Confira arquivo por arquivo\"\n+ const index = current >= PASSO_3_EM ? 2 : current >= PASSO_2_EM ? 1 : 0;" },
     { "tipo": "arquivos", "itens": [
-      { "nome": "11-ENTREGA-INTERATIVA.html",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
-        "tipo": "HTML Canônico", "descricao": "Modelo canônico v2 do painel de entrega.", "acao_padrao": "browser" }
+      { "nome": "LP v4 — página com o vídeo",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\site\\_refino\\lp-v4\\index.html",
+        "tipo": "Página (refino)", "descricao": "Área de refino — NÃO é produção. Teaser no Topo, vídeo completo na Seção 2.", "acao_padrao": "browser" },
+      { "nome": "lp-v4.js",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\site\\_refino\\lp-v4\\assets\\js\\lp-v4.js",
+        "tipo": "JavaScript", "descricao": "Sync dos 3 passos com os marcos medidos (9,0s / 25,0s).", "acao_padrao": "editor" },
+      { "nome": "assets/media/ (5 arquivos)",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\site\\_refino\\lp-v4\\assets\\media",
+        "tipo": "Pasta de mídia", "descricao": "3 vídeos + 2 posters WebP. Cópias — os originais em VIDEO-01/producao/ seguem intactos.", "acao_padrao": "explorer" },
+      { "nome": "qa_video01_embed.py",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\_sessao\\qa_video01_embed.py",
+        "tipo": "Script de QA", "descricao": "Reexecutável: confere preload, peso, loop, CLS e reduced-motion.", "acao_padrao": "editor" }
     ]},
     { "tipo": "comandos_qa", "itens": [
-      { "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/", "descricao": "Suíte completa de testes" }
+      { "comando": "flownc\\.venv\\Scripts\\python.exe _sessao\\qa_video01_embed.py", "descricao": "QA do embed (11 verificações)" }
     ]},
     { "tipo": "proximos_passos", "itens": [
-      "Deixar a aba de _sessao/entrega.html aberta e dar F5 quando o agente concluir uma etapa.",
-      "Responder decisões pelos controles e clicar em 'Copiar respostas' para colar no chat."
+      "Promoção da LP v4 a docs/site/index.html + lead.js + deploy Cloudflare — só com ordem explícita (a aprovação de hoje foi do embed, não ordem de publicar).",
+      "SMART-02 + depoimentos de beta destravam a fraqueza nº1 do validador (Prova/D).",
+      "Lighthouse mobile não rodou — CLI não instalado nesta máquina (não bloqueia; as outras 5 checagens do §8.1 estão verdes).",
+      "Seção 5B 'Operador × Gestor' segue 🔶 NÃO APROVADA — versionada no contrato, sem HTML."
     ]}
   ]
 }
