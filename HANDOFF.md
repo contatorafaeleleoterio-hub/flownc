@@ -1,3 +1,22 @@
+# Handoff — FlowNC — 2026-07-20 (Hierarquia de propósito — plano escrito, nada executado)
+
+Status: plano pronto, aguardando revisão. Branch `preview-melhorias`. Não bumpa versão (nenhum doc canônico tocado ainda).
+Feito nesta sessão:
+- Mestre propôs seção nova na LP v4 (vantagens operador × gestor). Na avaliação, **corrigiu um erro meu**: preparar a máquina (programas em sequência, ferramentas na ordem certa, sem conferir um a um) é a **finalidade que originou o FlowNC**, não detalhe.
+- Levantamento confirmou a lacuna: `magazine` só existe como termo de copy (`04-PESQUISA:368`), "sequência" no canônico é sempre ordem de arquivos (`02-CONTEXTO:87`), **"ordem das ferramentas" não existe em `docs/`**.
+- Escopo cortado duas vezes pelo Mestre: (1) não alterar copy nenhuma, só documentar; (2) **não é regra** — é abordagem relevante/disponível. Por isso saíram do plano a decisão `#18` em `08-DECISOES.md` e a bullet nas *Regras de copy (invioláveis)*.
+- Plano final salvo em `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md` (5 etapas: bloco `1.1` no `02-CONTEXTO`, ângulo novo no `04-PESQUISA`, dor nova no `05-BANCO v2`, memória, ponteiro quebrado do `00-LEIA-ME`). Entrou como **item 1 🟢** na `FILA.md` (animação-demo concluída virou `1.1`).
+- Seção Operador × Gestor da LP: **parada** no plano (copy rascunhada fica no histórico da conversa).
+Onde parou: **nada executado** — nenhum doc canônico alterado. Plano aguarda revisão por agente independente (prompt entregue ao Mestre no chat).
+Próximo passo: rodar a revisão do plano → aplicar correções → executar as 5 etapas.
+Blockers: nenhum.
+Pendência de outra frente: **embed do VIDEO-01 na LP v4 não commitado** (`_refino/lp-v4/{index.html,assets/js/lp-v4.js,assets/media/*}` + `_sessao/qa_video01_embed.py`) — não commitei, aguarda decisão do Mestre. Entrega daquela sessão arquivada em `docs/entregas_realizadas/2026-07-19-video01-embed-lp-v4.html`.
+Achado não corrigido: `08-DECISOES.md` tem colisão de ID (`#15` duas vezes — L28 design, L50 marketing).
+Arquivos: `docs/planos/{PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md (novo), FILA.md}` · `_sessao/entrega.html` · `docs/entregas_realizadas/2026-07-19-video01-embed-lp-v4.html` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-19 (VIDEO-01 v3 APROVADO — slogan + ritmo)
 
 Status: doc/marketing (não bumpa versão — `flownc/` e contrato 01 intocados). Branch `preview-melhorias`.

@@ -298,59 +298,46 @@ body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:
 {
   "modelo": "v2",
   "meta": {
-    "id_sessao": "MODELO-CANONICO-V2",
-    "data": "2026-07-19",
-    "titulo": "Modelo Canônico v2 — demonstração de todos os blocos",
-    "status": "CONCLUÍDO",
-    "agente": "Claude (Fable 5)",
+    "id_sessao": "2026-07-20-plano-hierarquia-proposito",
+    "data": "2026-07-20",
+    "titulo": "Hierarquia de propósito do FlowNC — plano escrito e priorizado (nada executado)",
+    "status": "PLANO PRONTO — AGUARDA REVISÃO",
+    "agente": "Claude Code (Opus 4.8)",
     "branch": "preview-melhorias"
   },
   "blocos": [
-    { "tipo": "resumo", "titulo": "O que foi realizado", "itens": [
-      "Painel de entrega reescrito com os tokens oficiais do Design System (IBM Plex, paleta canônica, temas claro/escuro).",
-      "Motor de blocos tipados: cada tipo de entrega tem seu formato próprio.",
-      "Decisões agora são clicáveis — toggle, botões, slider — com o botão 'Copiar respostas' para colar no chat."
+    { "tipo": "resumo", "titulo": "O que foi feito", "itens": [
+      "Você propôs uma seção nova na LP v4 (vantagens pro operador × pro gestor). Ao avaliar, você corrigiu um erro meu: preparar a máquina — programas em sequência, ferramentas na ordem certa, sem conferir um a um — é a finalidade que ORIGINOU o FlowNC, não um detalhe.",
+      "Levantei os docs e confirmei: essa finalidade nunca foi registrada. 'magazine' só existe como termo de copy, 'sequência' no canônico é sempre ordem de arquivos, e 'ordem das ferramentas' NÃO aparece em nenhum lugar de docs/.",
+      "O plano mudou de escopo duas vezes por decisão sua: primeiro saiu a alteração de copy (só documentar), depois saiu o caráter de regra (é abordagem relevante, não norma).",
+      "Resultado: plano escrito, salvo em docs/planos/ e colocado como item 1 da FILA. NENHUM doc canônico foi alterado ainda — nada foi executado."
     ]},
-    { "tipo": "decisoes", "titulo": "Decisões para o Mestre", "itens": [
-      { "id": "D1", "pergunta": "Aprovar o novo modelo de entrega como canônico?",
-        "controle": "sim_nao", "recomendado": "sim",
-        "contexto": "Substitui o modelo v1 do Gemini; entregas antigas continuam abrindo." },
-      { "id": "D2", "pergunta": "Qual variante do cartão de arquivo?",
-        "controle": "escolha", "opcoes": ["A — compacto", "B — com descrição", "C — com prévia"],
-        "recomendado": "B — com descrição" },
-      { "id": "D3", "pergunta": "Altura dos botões de ação",
-        "controle": "grau", "min": 32, "max": 48, "passo": 4, "unidade": "px", "valor_inicial": 36 },
-      { "id": "D4", "pergunta": "Quais blocos ativar por padrão no fim de sessão?",
-        "controle": "multi", "opcoes": ["Resumo", "Arquivos", "Métricas", "Próximos passos"] }
+    { "tipo": "plano", "titulo": "Etapas do plano (todas pendentes)", "etapas": [
+      { "n": 1, "titulo": "Bloco 1.1 'Propósito e hierarquia de uso' no 02-CONTEXTO-FLOWNC.md", "modelo": "pequeno", "estado": "pendente" },
+      { "n": 2, "titulo": "Ângulo novo acrescentado no 04-PESQUISA (sem reordenar os existentes)", "modelo": "pequeno", "estado": "pendente" },
+      { "n": 3, "titulo": "Dor nova no 05-BANCO-DE-COPY v2, marcada como disponível", "modelo": "pequeno", "estado": "pendente" },
+      { "n": 4, "titulo": "Memória flownc-hierarquia-de-proposito + linha no MEMORY.md", "modelo": "pequeno", "estado": "pendente" },
+      { "n": 5, "titulo": "Corrigir ponteiro quebrado do 00-LEIA-ME (05-BANCO-DE-COPY.md → v2)", "modelo": "pequeno", "estado": "pendente" }
     ]},
-    { "tipo": "metricas", "titulo": "Indicadores", "itens": [
-      { "rotulo": "Score da página", "valor": "90,2", "gauge": 90 },
-      { "rotulo": "Testes verdes", "valor": "276", "delta": "+12", "sentido": "ok" },
-      { "rotulo": "Peso do arquivo", "valor": "38 KB", "delta": "-12 KB", "sentido": "ok" },
-      { "rotulo": "Regressões", "valor": "0", "sentido": "neutro" }
+    { "tipo": "avisos", "titulo": "Pontos que precisam do seu olho", "itens": [
+      "GUARDA DE HONESTIDADE: o FlowNC hoje NÃO ordena magazine nem monta sequência automaticamente — ele deixa rápido preparar os programas dessa sequência. Copy futura pode dizer 'prepare a sequência inteira de uma vez'; não pode dizer 'o FlowNC organiza seu magazine'. Se você quer a função de verdade, isso é item de PRODUTO, não de copy.",
+      "A seção Operador × Gestor da LP ficou PARADA no plano, com a copy rascunhada preservada no histórico da conversa. Ela é retomada quando for hora de mexer na LP.",
+      "Trabalho anterior não commitado achado na árvore: embed do VIDEO-01 na LP v4 (index.html, lp-v4.js, 5 arquivos de mídia) + qa_video01_embed.py. NÃO commitei — é de outra frente e precisa da sua decisão. A entrega daquela sessão foi arquivada em docs/entregas_realizadas/2026-07-19-video01-embed-lp-v4.html.",
+      "Achado de passagem, não corrigido: 08-DECISOES.md tem colisão de ID — #15 aparece duas vezes (design e marketing)."
     ]},
-    { "tipo": "plano", "titulo": "Plano de execução", "etapas": [
-      { "n": 1, "titulo": "Refatorar o canônico (tokens DS + blocos)", "modelo": "avançado", "estado": "feita" },
-      { "n": 2, "titulo": "Decisões clicáveis + Copiar respostas", "modelo": "avançado", "estado": "feita" },
-      { "n": 3, "titulo": "Formatos por tipo de output", "modelo": "intermediário", "estado": "atual" },
-      { "n": 4, "titulo": "Propor componentes novos ao DS", "modelo": "pequeno", "estado": "pendente" }
-    ]},
-    { "tipo": "comparacao", "titulo": "Antes / Depois (entregas visuais)", "itens": [
-      { "antes": "capturas/antes.png", "depois": "capturas/depois.png",
-        "legenda": "Exemplo: os caminhos são relativos à pasta _sessao/ (ou file:/// absolutos). Sem imagem, o cartão mostra o caminho." }
-    ]},
-    { "tipo": "codigo", "titulo": "Trecho aplicado", "linguagem": "diff", "conteudo": "- --cta-orange: #F59E0B;   (Tailwind, fora do DS)\n+ --accent: #E85D04;        (laranja oficial da marca)" },
     { "tipo": "arquivos", "itens": [
-      { "nome": "11-ENTREGA-INTERATIVA.html",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
-        "tipo": "HTML Canônico", "descricao": "Modelo canônico v2 do painel de entrega.", "acao_padrao": "browser" }
-    ]},
-    { "tipo": "comandos_qa", "itens": [
-      { "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/", "descricao": "Suíte completa de testes" }
+      { "nome": "O plano (revisar aqui)",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\planos\\PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md",
+        "tipo": "Plano (Markdown)", "descricao": "Escopo, texto canônico dos 3 níveis, 5 etapas, fora-de-escopo e verificação.", "acao_padrao": "editor" },
+      { "nome": "FILA.md — plano entrou como item 1",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\planos\\FILA.md",
+        "tipo": "Índice de prioridade", "descricao": "Animação-demo (concluída) virou 1.1 para não renumerar os itens 2–8.", "acao_padrao": "editor" }
     ]},
     { "tipo": "proximos_passos", "itens": [
-      "Deixar a aba de _sessao/entrega.html aberta e dar F5 quando o agente concluir uma etapa.",
-      "Responder decisões pelos controles e clicar em 'Copiar respostas' para colar no chat."
+      "Revisar o plano com o prompt de revisão que entreguei no chat (rodar em sessão nova, agente independente).",
+      "Aplicar as correções que a revisão apontar.",
+      "Só então executar as 5 etapas — nenhuma delas foi feita.",
+      "Decidir o que fazer com o embed do VIDEO-01 que está pendente de commit."
     ]}
   ]
 }
