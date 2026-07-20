@@ -20,6 +20,18 @@ O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verifica
 
 **Slogan oficial da marca** (decisão vinculante `08-DECISOES.md` `#17`, 19/07/2026): **"Edição de múltiplos programas, sem medo de errar."** — frase-assinatura em qualquer peça, sempre acompanhando (nunca substituindo) a categoria "Editor CNC". Supera a tagline "Edite múltiplos programas em poucos cliques." (15/07).
 
+### 1.1 Propósito e hierarquia de uso
+
+> Não é regra nem decisão travada. É contexto de origem do produto e uma **abordagem disponível** para quem for escrever a próxima página, roteiro ou campanha. Não obriga nada e não reescreve nada do que está no ar.
+
+**Propósito do FlowNC, em ordem de importância:**
+
+**1º — Preparar a máquina para rodar.** Deixar um conjunto de programas pronto pra entrar em sequência — com os T/H, origens e cabeçalhos batendo com a ordem de ferramentas já montada na máquina — em poucos cliques, sem precisar conferir arquivo por arquivo. É a finalidade que originou o produto; todo o resto serve a ela. *(Quem monta o magazine é o operador; o FlowNC prepara os programas dessa montagem.)* Ancora a prioridade nº 1 de §7 e o foco descrito em §8.
+
+**2º — Substituir o bloco de notas no dia a dia.** Editor construído para chão de fábrica — fresador, operador, programador — com as funções essenciais de edição, gestão e padronização de programa. Não é editor de texto genérico adaptado.
+
+**3º — Centralizar o que hoje está espalhado** *(visão de longo prazo — §2 e §4, não escopo atual)*. Códigos, dados e referências que o operador procura em pasta, papel ou memória, a serem reunidos numa interface simples: agilidade, segurança, clareza na decisão e automação do repetitivo.
+
 **Usuário no dia a dia:** operador/preparador/programador de CNC em oficinas e usinagens (chão de fábrica), geralmente **não-técnico em informática**. Idioma: **português do Brasil**.
 
 ---

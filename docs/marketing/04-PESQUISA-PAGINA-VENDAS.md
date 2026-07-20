@@ -103,6 +103,7 @@ Transcrições literais no Anexo A. Síntese por concorrente:
 2. **(b) Lote = ROI mensurável** — a conta na página: `30 programas × 10 min = 5h → minutos no FlowNC`. Valores de referência BR: salário programador CNC ~R$3.000–4.500/mês (~R$17–26/h) [DADO Portal Salário/Indeed]; hora-máquina R$150–250 [DADO a confirmar]; fresa/inserto R$150–600 [DADO a confirmar].
 3. **(c) Órfãos do G-Wizard** — campanha de captura dedicada (Ads/SEO), não bloco central da página.
 4. **(d) UX moderna vs arcaico** — comparação visual lado a lado (print NCPlot/editor antigo × FlowNC moderno (tema claro)).
+5. **(e) 🟢 Preparar a sequência / ordem das ferramentas** — não é o resultado na máquina (isso já é o ★ nº 0), é o passo antes dele: fazer os programas baterem com a ordem de ferramentas já montada no magazine, sem conferir T/H arquivo por arquivo. É a finalidade que originou o produto (ver `02-CONTEXTO-FLOWNC.md` §1.1). Ainda não explorado em nenhuma versão testada.
 
 **Oferta percebida superior:** âncora ("custa menos que uma fresa de topo"), bônus BR (biblioteca de snippets Fanuc em português pré-carregada; onboarding por vídeo em português), garantia 30 dias, Pix + cartão, trial sem cartão.
 

@@ -179,6 +179,7 @@ Cinco estágios: inconsciente → consciente do problema → consciente da solu�
 4. ✅ **Medo de errar** (um caractere = ferramenta quebrada, peça no lixo).
 5. 🟢 **TI/instalação** ("TI não deixa instalar, internet ruim na fábrica") — usada só no FAQ hoje; rende headline e anúncio próprio (ver seção 3, itens 26–27).
 6. 🟢 **Editar direto no painel da máquina** ("nunca edito no controlador") — não usada ainda como dor nomeada; ver seção 3, item 28.
+7. 🟢 **Conferir ferramenta por ferramenta antes de rodar** — o passo manual que antecede a dor nº 1: bater cada T/H do programa com a ordem do magazine já montado, arquivo por arquivo, sem margem de erro. Disponível, ainda não usada em copy.
 
 ---
 

@@ -300,44 +300,54 @@ body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:
   "meta": {
     "id_sessao": "2026-07-20-plano-hierarquia-proposito",
     "data": "2026-07-20",
-    "titulo": "Hierarquia de propósito do FlowNC — plano escrito e priorizado (nada executado)",
-    "status": "PLANO PRONTO — AGUARDA REVISÃO",
-    "agente": "Claude Code (Opus 4.8)",
+    "titulo": "Hierarquia de propósito do FlowNC — revisada e executada (6/6 etapas)",
+    "status": "CONCLUÍDO",
+    "agente": "Claude Code",
     "branch": "preview-melhorias"
   },
   "blocos": [
     { "tipo": "resumo", "titulo": "O que foi feito", "itens": [
-      "Você propôs uma seção nova na LP v4 (vantagens pro operador × pro gestor). Ao avaliar, você corrigiu um erro meu: preparar a máquina — programas em sequência, ferramentas na ordem certa, sem conferir um a um — é a finalidade que ORIGINOU o FlowNC, não um detalhe.",
-      "Levantei os docs e confirmei: essa finalidade nunca foi registrada. 'magazine' só existe como termo de copy, 'sequência' no canônico é sempre ordem de arquivos, e 'ordem das ferramentas' NÃO aparece em nenhum lugar de docs/.",
-      "O plano mudou de escopo duas vezes por decisão sua: primeiro saiu a alteração de copy (só documentar), depois saiu o caráter de regra (é abordagem relevante, não norma).",
-      "Resultado: plano escrito, salvo em docs/planos/ e colocado como item 1 da FILA. NENHUM doc canônico foi alterado ainda — nada foi executado."
+      "Plano revisado criticamente antes de executar: a premissa original ('a finalidade nunca foi registrada') estava errada — a ideia já aparecia em 02-CONTEXTO §8, no ângulo ★ da pesquisa, na dor nº 1 do banco e na copy no ar. O que faltava era a HIERARQUIA entre os níveis, não o assunto.",
+      "Revisão corrigiu a premissa, suavizou linguagem que soava a regra ('conhecer é obrigatório' removido), deu sujeito claro ao nível 1 (quem monta o magazine é o operador) e marcou o nível 3 como visão de longo prazo (evita contradizer §4).",
+      "Revisão acrescentou uma 6ª etapa (ponteiro na ficha do protocolo de vendas, ref/flownc.md) e decidiu explicitamente NÃO tocar AGENTS.md nem protocolos de copy — teria empurrado a abordagem para norma.",
+      "As 6 etapas foram executadas: bloco 1.1 no canônico, ângulo novo na pesquisa, dor nova no banco de copy, ponteiro quebrado corrigido, ponteiro na ficha do protocolo, e memória gravada.",
+      "git diff --stat bate exatamente com a lista autorizada: 02-CONTEXTO-FLOWNC.md, 04-PESQUISA-PAGINA-VENDAS.md, 05-BANCO-DE-COPY v2.md, 00-LEIA-ME.md, ref/flownc.md. Nenhum arquivo de docs/site/, 08-DECISOES.md ou 01-COPY-PAGINA.md foi tocado."
     ]},
-    { "tipo": "plano", "titulo": "Etapas do plano (todas pendentes)", "etapas": [
-      { "n": 1, "titulo": "Bloco 1.1 'Propósito e hierarquia de uso' no 02-CONTEXTO-FLOWNC.md", "modelo": "pequeno", "estado": "pendente" },
-      { "n": 2, "titulo": "Ângulo novo acrescentado no 04-PESQUISA (sem reordenar os existentes)", "modelo": "pequeno", "estado": "pendente" },
-      { "n": 3, "titulo": "Dor nova no 05-BANCO-DE-COPY v2, marcada como disponível", "modelo": "pequeno", "estado": "pendente" },
-      { "n": 4, "titulo": "Memória flownc-hierarquia-de-proposito + linha no MEMORY.md", "modelo": "pequeno", "estado": "pendente" },
-      { "n": 5, "titulo": "Corrigir ponteiro quebrado do 00-LEIA-ME (05-BANCO-DE-COPY.md → v2)", "modelo": "pequeno", "estado": "pendente" }
+    { "tipo": "plano", "titulo": "Etapas do plano", "etapas": [
+      { "n": 1, "titulo": "Bloco 1.1 'Propósito e hierarquia de uso' no 02-CONTEXTO-FLOWNC.md", "modelo": "pequeno", "estado": "feita" },
+      { "n": 2, "titulo": "Ângulo novo acrescentado no 04-PESQUISA (sem reordenar os existentes)", "modelo": "pequeno", "estado": "feita" },
+      { "n": 3, "titulo": "Dor nova no 05-BANCO-DE-COPY v2, marcada como disponível", "modelo": "pequeno", "estado": "feita" },
+      { "n": 4, "titulo": "Memória flownc-hierarquia-de-proposito + linha no MEMORY.md", "modelo": "pequeno", "estado": "feita" },
+      { "n": 5, "titulo": "Corrigir ponteiro quebrado do 00-LEIA-ME (05-BANCO-DE-COPY.md → v2)", "modelo": "pequeno", "estado": "feita" },
+      { "n": 6, "titulo": "Ponteiro de uma linha em ref/flownc.md (campo 2) para §1.1 — acrescentado na revisão", "modelo": "pequeno", "estado": "feita" }
     ]},
     { "tipo": "avisos", "titulo": "Pontos que precisam do seu olho", "itens": [
-      "GUARDA DE HONESTIDADE: o FlowNC hoje NÃO ordena magazine nem monta sequência automaticamente — ele deixa rápido preparar os programas dessa sequência. Copy futura pode dizer 'prepare a sequência inteira de uma vez'; não pode dizer 'o FlowNC organiza seu magazine'. Se você quer a função de verdade, isso é item de PRODUTO, não de copy.",
-      "A seção Operador × Gestor da LP ficou PARADA no plano, com a copy rascunhada preservada no histórico da conversa. Ela é retomada quando for hora de mexer na LP.",
-      "Trabalho anterior não commitado achado na árvore: embed do VIDEO-01 na LP v4 (index.html, lp-v4.js, 5 arquivos de mídia) + qa_video01_embed.py. NÃO commitei — é de outra frente e precisa da sua decisão. A entrega daquela sessão foi arquivada em docs/entregas_realizadas/2026-07-19-video01-embed-lp-v4.html.",
+      "GUARDA DE HONESTIDADE (confirmada no código nesta sessão): o FlowNC hoje NÃO ordena magazine nem monta sequência automaticamente — nenhuma função em flownc/core/ ou flownc/ui/ toca ferramenta/sequência de execução, e o contrato visual não menciona magazine. Copy futura pode dizer 'prepare a sequência inteira de uma vez'; não pode dizer 'o FlowNC organiza seu magazine'.",
+      "A seção Operador × Gestor da LP ficou PARADA (fora de escopo deste plano), com a copy rascunhada preservada no histórico da conversa. Retomada quando for hora de mexer na LP — reescrever a partir do nível 1.",
+      "Trabalho anterior não commitado, ainda presente na árvore: embed do VIDEO-01 na LP v4 (index.html, lp-v4.js, 5 arquivos de mídia) + qa_video01_embed.py. Não commitado nesta sessão — é de outra frente.",
       "Achado de passagem, não corrigido: 08-DECISOES.md tem colisão de ID — #15 aparece duas vezes (design e marketing)."
     ]},
     { "tipo": "arquivos", "itens": [
-      { "nome": "O plano (revisar aqui)",
+      { "nome": "Plano (revisado e executado)",
         "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\planos\\PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md",
-        "tipo": "Plano (Markdown)", "descricao": "Escopo, texto canônico dos 3 níveis, 5 etapas, fora-de-escopo e verificação.", "acao_padrao": "editor" },
-      { "nome": "FILA.md — plano entrou como item 1",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\planos\\FILA.md",
-        "tipo": "Índice de prioridade", "descricao": "Animação-demo (concluída) virou 1.1 para não renumerar os itens 2–8.", "acao_padrao": "editor" }
+        "tipo": "Plano (Markdown)", "descricao": "Versão final com premissa corrigida, 6 etapas e verificação.", "acao_padrao": "editor" },
+      { "nome": "02-CONTEXTO-FLOWNC.md — §1.1 nova",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\02-CONTEXTO-FLOWNC.md",
+        "tipo": "Canônico", "descricao": "Subseção 1.1 'Propósito e hierarquia de uso' — 3 níveis + status.", "acao_padrao": "editor" },
+      { "nome": "04-PESQUISA-PAGINA-VENDAS.md — ângulo (e)",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\marketing\\04-PESQUISA-PAGINA-VENDAS.md",
+        "tipo": "Marketing", "descricao": "Item 5 novo na lista de ângulos, sem reordenar os existentes.", "acao_padrao": "editor" },
+      { "nome": "05-BANCO-DE-COPY v2.md — dor nº 7",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\marketing\\05-BANCO-DE-COPY v2.md",
+        "tipo": "Marketing", "descricao": "Dor nova 'Conferir ferramenta por ferramenta antes de rodar', 🟢 disponível.", "acao_padrao": "editor" }
+    ]},
+    { "tipo": "comandos_qa", "itens": [
+      { "comando": "git diff --stat docs/_canonico/02-CONTEXTO-FLOWNC.md docs/marketing/04-PESQUISA-PAGINA-VENDAS.md \"docs/marketing/05-BANCO-DE-COPY v2.md\" docs/marketing/00-LEIA-ME.md docs/operacional/protocolo_pagina_vendas_flownc/ref/flownc.md", "descricao": "Confirma que só os 5 arquivos de doc + o plano foram tocados." }
     ]},
     { "tipo": "proximos_passos", "itens": [
-      "Revisar o plano com o prompt de revisão que entreguei no chat (rodar em sessão nova, agente independente).",
-      "Aplicar as correções que a revisão apontar.",
-      "Só então executar as 5 etapas — nenhuma delas foi feita.",
-      "Decidir o que fazer com o embed do VIDEO-01 que está pendente de commit."
+      "Nada pendente deste plano — as 6 etapas estão feitas e verificadas.",
+      "Quando decidir mexer na LP v4, retomar a seção Operador × Gestor a partir do nível 1 da hierarquia.",
+      "Decidir o que fazer com o embed do VIDEO-01 pendente de commit (fora de escopo deste plano)."
     ]}
   ]
 }
