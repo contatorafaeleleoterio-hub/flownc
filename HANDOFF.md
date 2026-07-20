@@ -1,3 +1,25 @@
+# Handoff — FlowNC — 2026-07-20 (Seção "Operador × Gestor" na LP v4 + slogan `#17` vira o H1)
+
+Status: CONCLUÍDO e aprovado pelo Mestre. Branch `preview-melhorias`. Doc/marketing — **não bumpa versão** (`flownc/` e contrato visual `01` intocados).
+Feito nesta sessão:
+- **Seção "Operador × Gestor" escrita a partir do nível 1 de `02-CONTEXTO §1.1`** (preparar a máquina pra rodar) — os dois blocos são a mesma origem lida de dois lugares, não vantagens genéricas. Operador = alívio de não conferir arquivo por arquivo (dor nº 7 do banco); gestor = "máquina não fica esperando programa" (ângulo ★ nº 0 da pesquisa). Rótulos "Pra quem edita" / "Pra quem responde pela máquina" — evita "gestor/dono" e o tom corporativo.
+- **Conflito real levantado ANTES de escrever** (não presumi): o GATE 2 travava persona única na LP v4 ("o dono fica pra fase paga"). Mestre decidiu abrir **exceção só pra esta seção** → registrada em `01-COPY` **E.0 nº 4**; não reabre ROI/preço/comparativo. Alvo confirmado com o Mestre = **LP v4 em refino**; produção nunca entrou no diff.
+- Fluxo do `docs/marketing/00-LEIA-ME.md` respeitado: propor 🔶 em `01-COPY-PAGINA.md` (E.6-A) → aprovação → aplicar HTML/CSS → E.6-A marcada ✅.
+- **Auditoria do slogan `#17` a pedido do Mestre:** propagação estava **correta** (08-DECISOES, 02-CONTEXTO, 01-COPY §0, tagline velha riscada ⛔). Nenhuma copy vencida em uso — o que faltava era ele estar no topo, não no doc.
+- **Decisão do Mestre: o slogan vira o H1.** "Edição de múltiplos programas, sem medo de errar." é o novo H1; "Corrija 30 programas de uma vez — sem medo de errar." foi **retirada**. Categoria "Editor CNC" mantida na linha acima (exigência da `#17`). Apoio da Seção 2 → "Uma alteração aplicada em 30 programas, do início ao fim." (recupera o número perdido no topo).
+- CSS: bloco `.section-audience` só com tokens existentes; `sec-label` renumerados (Instalação 06, FAQ 07); menu segue com 4 itens por decisão do Mestre.
+Onde parou: tudo aplicado em `docs/site/_refino/lp-v4/` e aprovado na tela. LP v4 continua **em refino** — nada em produção.
+Próximo passo: promoção da LP v4 a `docs/site/index.html` + deploy **só com ordem explícita**. Pendência de conteúdo aberta: SMART-02 + depoimentos de beta (fraqueza nº1 do validador).
+Blockers: nenhum.
+⚠ Pendências levantadas e NÃO resolvidas (decisão do Mestre):
+- Cabeçalho do `01-COPY-PAGINA.md` (linha 5) descreve o site v2 como no ar — **está errado**, a produção é a Parte D desde 15/07. Dívida real, não corrigida.
+- Topo trocou promessa concreta com número por frase de marca; o "30 programas" só reaparece na Seção 2. **Pode custar conversão** — vale medir na próxima rodada do validador (baseline atual 90,2).
+- Segue de outra frente: embed do VIDEO-01 e `08-DECISOES.md` com colisão de ID `#15` (L28 × L50).
+Arquivos: `docs/marketing/01-COPY-PAGINA.md` · `docs/site/_refino/lp-v4/{index.html, assets/css/lp-v4.css}` · `_sessao/entrega.html` (arquivada+resetada) · `docs/entregas_realizadas/2026-07-20-secao-operador-gestor-lp-v4.html` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-20 (Hierarquia de propósito — revisada e CONCLUÍDA)
 
 Status: concluído e commitado (`afd12f9`, branch `preview-melhorias`, sem push). Não bumpa versão (doc puro, nenhum `flownc/` ou contrato visual tocado).

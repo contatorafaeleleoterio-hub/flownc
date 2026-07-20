@@ -365,7 +365,7 @@ Todos os botões de baixar da página rolam para a Seção 9 (formulário de e-m
 | Elemento | Texto |
 |---|---|
 | Linha acima do título | Editor CNC · Pra quem edita programa CNC no bloco de notas |
-| Título (H1) | Corrija 30 programas de uma vez — sem medo de errar. |
+| Título (H1) | **Edição de múltiplos programas, sem medo de errar.** 🔶 *(atualizado 2026-07-20 — decisão do Mestre: o slogan oficial `#17` vira o H1. Supera "Corrija 30 programas de uma vez — sem medo de errar.", **retirada**. A categoria "Editor CNC" segue na linha acima, como manda `#17` — o slogan acompanha, nunca substitui.)* |
 | Subtítulo | Monte a alteração uma vez, aplique em todos os programas — e confira antes de salvar. |
 | Botão (computador) | Baixar o FlowNC grátis |
 | Microlinha do botão | O link de download chega no seu e-mail. |
@@ -377,7 +377,7 @@ Todos os botões de baixar da página rolam para a Seção 9 (formulário de e-m
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Veja funcionando. |
-| Apoio | Edição de múltiplos programas, sem medo de errar. |
+| Apoio | Uma alteração aplicada em 30 programas, do início ao fim. 🔶 *(atualizado 2026-07-20 — o slogan saiu daqui e virou o H1; esta linha recupera o "30 programas" que a página perdeu no topo, sem o "sem corte e sem truque" que o Mestre já havia descartado)* |
 | Legendas dos passos | 1 · Aponte a pasta dos programas — 2 · Monte a alteração — 3 · Confira e salve |
 | Botão após o vídeo | (mesmo par computador/celular da Seção 1) |
 
@@ -423,9 +423,11 @@ Vídeo com **30 programas** (obrigatório — sustenta o "sem corte e sem truque
 | Função 5 | **Modelos de alteração** — montou uma vez, salvou, usa sempre. |
 | Fecho | E tem mais — mas isso você descobre usando. |
 
-## E.6-A — Seção 5B · Operador × Gestor 🔶 PROPOSTA (2026-07-20)
+## E.6-A — Seção 5B · Operador × Gestor ✅ APROVADA (Mestre, 2026-07-20)
 
-> 🔶 Aguardando aprovação do Mestre. Entra entre a Seção 5 (O que ele faz) e a Seção 6 (Como
+> ✅ Aprovada pelo Mestre e **aplicada** em `docs/site/_refino/lp-v4/index.html` (seção `#quem-ganha`,
+> rótulo "05 / Operador × Gestor"). Segue com a marca 🔶 da Parte E enquanto a LP v4 inteira não for
+> promovida à produção. Entra entre a Seção 5 (O que ele faz) e a Seção 6 (Como
 > instalar) — depois do leitor saber o que o app faz, antes da parte logística.
 > Numerada `E.6-A` de propósito: não renumera E.7–E.12 nem quebra referência cruzada existente.
 > Depende do conflito **E.0 nº 4** (exceção à persona única).
@@ -535,6 +537,7 @@ Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo
 
 # Changelog
 
+- **2026-07-20 (slogan `#17` vira o H1 da LP v4):** decisão do Mestre — a frase-assinatura "Edição de múltiplos programas, sem medo de errar." passa a ser o **H1** da página (E.2). O H1 anterior, "Corrija 30 programas de uma vez — sem medo de errar.", foi **retirado** (volta ao `05-BANCO-DE-COPY v2.md` como candidata fora do ar). A linha acima do título mantém a categoria "Editor CNC" + público, cumprindo `#17` (o slogan acompanha a categoria, nunca a substitui). O apoio da Seção 2 (E.3), que era o slogan, passa a "Uma alteração aplicada em 30 programas, do início ao fim." — recupera a concretude do "30 programas", que era o ativo do H1 antigo. Aplicado em `docs/site/_refino/lp-v4/index.html`. ⚠ Para revisão do Mestre: o topo agora abre com promessa de marca (genérica) em vez de promessa concreta com número — pode custar conversão; o número reaparece só na Seção 2.
 - **2026-07-20 (E.6-A — Seção 5B "Operador × Gestor" 🔶 PROPOSTA):** copy nova proposta (2 blocos: "pra quem edita" / "pra quem responde pela máquina"), escrita a partir do **nível 1 da hierarquia de propósito** gravada em `docs/_canonico/02-CONTEXTO-FLOWNC.md` §1.1 (commit `afd12f9`) — preparar a máquina pra rodar. Fontes de tom: dor nº 7 do `05-BANCO-DE-COPY v2.md` (operador) e ângulo ★ nº 0 do `04-PESQUISA-PAGINA-VENDAS.md` (gestor). Conflito **E.0 nº 4** aberto e decidido pelo Mestre: exceção à persona única do GATE 2, válida **só** para esta seção — sem reabrir ROI, preço ou comparativo. Alvo confirmado = LP v4 em refino (`docs/site/_refino/lp-v4/index.html`); produção (Parte D) intocada. HTML só depois da aprovação.
 - **2026-07-17 (PARTE E — LP v4 🔶):** copy completa da nova página (10 seções + metadados/peças de apoio + e-mail de boas-vindas) transportada do blueprint aprovado (`docs/site/LP_v4/LP_v4_copy-secoes.md`) para este contrato como 🔶 PROPOSTA — Estágio 2 do protocolo especializado. 3 conflitos de regra sinalizados em E.0 para o GATE 2 (CTA v3 × par de botões novo; data 01/09/2026 no H2 da S7; microcopy v3 × linha de apoio nova). Estado do topo e status da Parte D ressincronizados (Parte D NO AR desde 2026-07-15 como `docs/site/index.html`).
 - **2026-07-16 (D6 Prova social — refino):** texto do bloco D6 encurtado e reescrito ("Nenhum depoimento fabricado. Rode com seus próprios arquivos e tire sua conclusão — offline, sem custo, sem instalação."). Removido o prazo "dez minutos" (não era medição real — só a redução de tempo de edição, medida em `LESSONS.md`, é validada) e o passo a passo "copie uma pasta / rode uma troca" (tom de tutorial, não de copy de vendas). Headline D6 ("Sem depoimento inventado. A prova é você fazer.") mantida sem alteração. Aprovado pelo Mestre nesta sessão.
