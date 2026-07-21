@@ -1,3 +1,21 @@
+# Handoff — FlowNC — 2026-07-21 (Graphify instalado + Painel de Diagnóstico canônico)
+
+Status: CONCLUÍDO e commitado (branch `preview-melhorias`, sem push). Não bumpa versão (ferramenta/doc — nenhum runtime de `flownc/` nem contrato visual `01` tocado; só um script de marketing movido tests→tools).
+Feito nesta sessão:
+- **Graphify instalado** (`graphifyy` 0.9.20 via `uv`, MIT, 100% local, sem custo). Skill no Claude Code + hook always-on (intercepta grep/read → consulta o grafo antes); `.graphifyignore`/`.claudeignore`; saídas fora do git.
+- **Grafo escopado só no app `flownc/`** — tirado vendor `codemirror.bundle.js` (era 35% do mapa), site, `_sessao`, tools. Caiu de 2.687 → 1.546 nós.
+- **Painel de Diagnóstico legível** (gerador `tools/graphify_painel.py`): saúde (0 ciclos), limpeza, hotspots (web_bridge/models/compositor), áreas. Vira canônico `docs/_canonico/graphify/PAINEL-PADRAO.html` + acervo `fotos-do-mapa/` (foto de hoje) + `LEIA-ME.md`.
+- **Limpeza aprovada aplicada:** `convert_marketing_shots.py` movido `flownc/tests/`→`tools/` (git mv, path ajustado). Harness `qa_agent_test.py` + 2 satélites de captura MANTIDOS (mover quebraria ~10 docs). Painel: 0 pendências.
+- Commits: `05f5afb` (install), `3811d28`+`e98ed88` (painel+limpeza). 275 pytest verdes (1 falha pré-existente: manual Fanuc ausente, sem relação). Porteiro só com aviso do `.exe`.
+Onde parou: graphify operacional, painel canônico entregue e validado, tudo commitado.
+Próximo passo: Mestre vai passar "outro trabalho importante" (a definir). Manutenção do grafo: `graphify . --code-only` + `graphify cluster-only .` + `python tools/graphify_painel.py [--foto]`.
+Blockers: nenhum.
+Pendências de outras frentes (seguem abertas): `docs/site/` tem mudanças não commitadas do Mestre (não toquei); LP v4 em refino aguardando promoção/deploy só com ordem.
+Arquivos: `.graphifyignore` · `.claudeignore` · `.gitignore` · `.claude/settings.json` · `CLAUDE.md` (seção graphify) · `tools/{graphify_painel.py, convert_marketing_shots.py}` · `docs/_canonico/graphify/*` · `HANDOFF/LESSONS/02-CONTEXTO/memórias`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-20 (Seção "Operador × Gestor" na LP v4 + slogan `#17` vira o H1)
 
 Status: CONCLUÍDO e aprovado pelo Mestre. Branch `preview-melhorias`. Doc/marketing — **não bumpa versão** (`flownc/` e contrato visual `01` intocados).

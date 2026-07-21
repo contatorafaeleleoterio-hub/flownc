@@ -388,6 +388,7 @@ Abra **só** o que a tarefa exigir:
 - **Plano de execução vivo:** `PLAN.md` (raiz).
 - **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
 - **Estado entre sessões:** `HANDOFF.md`.
+- **Grafo de conhecimento do código / diagnóstico (só o app):** `docs/_canonico/graphify/LEIA-ME.md` — graphify (local, sem custo) mapeia `flownc/`; painel legível `PAINEL-PADRAO.html` (saúde/hotspots/limpeza) + acervo `fotos-do-mapa/`. Atualizar: `graphify . --code-only` + `graphify cluster-only .` + `python tools/graphify_painel.py`. **Nunca `graphify update`** (polui o grafo). Falsos-positivos ("código morto"/"fora do lugar") exigem conferência.
 
 ---
 
