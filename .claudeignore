@@ -1,0 +1,3 @@
+# Saidas do graphify — evitam invalidar o prompt cache a cada rebuild do grafo.
+graph.json
+graphify-out/

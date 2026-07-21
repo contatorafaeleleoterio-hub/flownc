@@ -1,0 +1,27 @@
+# Espelha o .gitignore — o que nao entra no repo tambem nao entra no grafo.
+.venv/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+dist-onefile/
+build-onefile/
+flownc/dist/
+flownc/build/
+flownc/dist-onefile/
+flownc/build-onefile/
+flownc/_arquivado_build_antigo_*/
+screenshots/
+dist-web/
+.wrangler/
+
+# Material superado — nao se consulta (ver CLAUDE.md)
+_descarte/
+_arquivo/
+docs/**/_arquivo/
+
+# Saidas do proprio graphify
+graphify-out/
+graph.json

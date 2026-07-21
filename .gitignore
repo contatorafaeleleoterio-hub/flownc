@@ -22,6 +22,10 @@ flownc/tests/_qa_findings.json
 dist-web/
 .wrangler/
 
+# Grafo de conhecimento (graphify) — regeravel com `graphify .`
+graph.json
+graphify-out/
+
 # Claude Code — arquivos pessoais (fora do git)
 CLAUDE.local.md
 .claude/settings.local.json

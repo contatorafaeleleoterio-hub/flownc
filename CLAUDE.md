@@ -55,3 +55,14 @@ Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de c
 
 ## Referências
 - Preferências pessoais do Mestre (comunicação, entrega de arquivos): `CLAUDE.local.md`.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, rebuild with `graphify . --code-only` (AST local, sem chave de API, custo zero). **Nunca usar `graphify update .`** — ele ignora o `.graphifyignore` e polui o grafo com `_arquivo/` e `docs/site/` (2.687 nós viram 8.211 e o `graph.html` para de gerar). Se acontecer: apagar `graphify-out/` e refazer o build completo.
+- O grafo cobre **só o código** (157 arquivos). Os contratos em `docs/_canonico/` e `docs/marketing/` **não** estão no grafo — continuam sendo lidos direto, como sempre (incluí-los exigiria chave de API paga).
