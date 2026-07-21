@@ -298,59 +298,51 @@ body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:
 {
   "modelo": "v2",
   "meta": {
-    "id_sessao": "MODELO-CANONICO-V2",
+    "id_sessao": "2026-07-19-AUDITORIA-PADROES",
     "data": "2026-07-19",
-    "titulo": "Modelo Canônico v2 — demonstração de todos os blocos",
-    "status": "CONCLUÍDO",
+    "titulo": "Auditoria de Padrões — 5 regras candidatas (aprovar item a item)",
+    "status": "AGUARDANDO DECISÃO",
     "agente": "Claude (Fable 5)",
     "branch": "preview-melhorias"
   },
   "blocos": [
-    { "tipo": "resumo", "titulo": "O que foi realizado", "itens": [
-      "Painel de entrega reescrito com os tokens oficiais do Design System (IBM Plex, paleta canônica, temas claro/escuro).",
-      "Motor de blocos tipados: cada tipo de entrega tem seu formato próprio.",
-      "Decisões agora são clicáveis — toggle, botões, slider — com o botão 'Copiar respostas' para colar no chat."
+    { "tipo": "resumo", "titulo": "O que a auditoria achou (janela 04–21/07)", "itens": [
+      "3 padrões já foram RESOLVIDOS nesta sessão (decisão quase-óbvia não pergunta · regra nova sai com prompt de conferência · entrega interativa v2).",
+      "5 candidatas novas abaixo — cada uma precisa do seu aval separado. Nada foi aplicado às regras ainda.",
+      "Nenhum conflito direto com regra existente; só uma fronteira a registrar (D3).",
+      "Artefato completo salvo em docs/PLANEJAMENTO/ANALISE-PADROES-DE-TRABALHO-2026-07-19.md."
     ]},
-    { "tipo": "decisoes", "titulo": "Decisões para o Mestre", "itens": [
-      { "id": "D1", "pergunta": "Aprovar o novo modelo de entrega como canônico?",
+    { "tipo": "decisoes", "titulo": "Aprovar cada regra candidata", "itens": [
+      { "id": "D1", "pergunta": "Regra: 'Revisar não é inventar defeito' — em revisão/auditoria, reportar honestamente ('ok' quando não há defeito real; em dúvida sinalizar, nunca encher lista).",
         "controle": "sim_nao", "recomendado": "sim",
-        "contexto": "Substitui o modelo v1 do Gemini; entregas antigas continuam abrindo." },
-      { "id": "D2", "pergunta": "Qual variante do cartão de arquivo?",
-        "controle": "escolha", "opcoes": ["A — compacto", "B — com descrição", "C — com prévia"],
-        "recomendado": "B — com descrição" },
-      { "id": "D3", "pergunta": "Altura dos botões de ação",
-        "controle": "grau", "min": 32, "max": 48, "passo": 4, "unidade": "px", "valor_inicial": 36 },
-      { "id": "D4", "pergunta": "Quais blocos ativar por padrão no fim de sessão?",
-        "controle": "multi", "opcoes": ["Resumo", "Arquivos", "Métricas", "Próximos passos"] }
+        "contexto": "Apareceu 2× (16/07 e 20/07). Destino: CLAUDE.md global · Execução." },
+      { "id": "D2", "pergunta": "Regra: 'Sem fan-out por padrão' — não abrir subagentes em paralelo salvo necessidade real; fazer passo a passo.",
+        "controle": "sim_nao", "recomendado": "sim",
+        "contexto": "05/07; hoje só vive em memória. Destino: CLAUDE.md global · Execução." },
+      { "id": "D3", "pergunta": "Registrar a FRONTEIRA da 'decisão quase óbvia': dispensa de perguntar só para caminho reversível/baixo risco; dado factual, escopo e irreversível ainda pedem confirmação.",
+        "controle": "sim_nao", "recomendado": "sim",
+        "contexto": "05/07 e 17/07 ('me pergunte pra ter certeza', 'confirme o que entendeu'). Destino: CLAUDE.md global · Decisão." },
+      { "id": "D4", "pergunta": "Regra: 'Achou erro factual → varra os irmãos' — ao corrigir um dado/rótulo errado, procurar as mesmas ocorrências no repo inteiro antes de fechar.",
+        "controle": "sim_nao", "recomendado": "sim",
+        "contexto": "05/07 (Piracicaba→Joinville) + lição 17/07. Destino: CLAUDE.md do projeto · Conventions." },
+      { "id": "D5", "pergunta": "Regra: 'Abordagem disponível ≠ regra' — ao documentar algo que você não quer normatizar, usar linguagem de contexto ('pode'), nunca de obrigação ('deve').",
+        "controle": "sim_nao", "recomendado": "sim",
+        "contexto": "20/07 (plano hierarquia-propósito). Destino: CLAUDE.md do projeto · Conventions." }
     ]},
-    { "tipo": "metricas", "titulo": "Indicadores", "itens": [
-      { "rotulo": "Score da página", "valor": "90,2", "gauge": 90 },
-      { "rotulo": "Testes verdes", "valor": "276", "delta": "+12", "sentido": "ok" },
-      { "rotulo": "Peso do arquivo", "valor": "38 KB", "delta": "-12 KB", "sentido": "ok" },
-      { "rotulo": "Regressões", "valor": "0", "sentido": "neutro" }
+    { "tipo": "plano", "titulo": "Como as decisões viram regra (depois do seu aval)", "etapas": [
+      { "n": 1, "titulo": "Você responde D1–D5 e clica 'Copiar respostas'", "modelo": "—", "estado": "atual" },
+      { "n": 2, "titulo": "Cola no chat; aplico só as aprovadas nos arquivos indicados", "modelo": "pequeno", "estado": "pendente" },
+      { "n": 3, "titulo": "Entrego o prompt de conferência de cada regra gravada", "modelo": "pequeno", "estado": "pendente" }
     ]},
-    { "tipo": "plano", "titulo": "Plano de execução", "etapas": [
-      { "n": 1, "titulo": "Refatorar o canônico (tokens DS + blocos)", "modelo": "avançado", "estado": "feita" },
-      { "n": 2, "titulo": "Decisões clicáveis + Copiar respostas", "modelo": "avançado", "estado": "feita" },
-      { "n": 3, "titulo": "Formatos por tipo de output", "modelo": "intermediário", "estado": "atual" },
-      { "n": 4, "titulo": "Propor componentes novos ao DS", "modelo": "pequeno", "estado": "pendente" }
-    ]},
-    { "tipo": "comparacao", "titulo": "Antes / Depois (entregas visuais)", "itens": [
-      { "antes": "capturas/antes.png", "depois": "capturas/depois.png",
-        "legenda": "Exemplo: os caminhos são relativos à pasta _sessao/ (ou file:/// absolutos). Sem imagem, o cartão mostra o caminho." }
-    ]},
-    { "tipo": "codigo", "titulo": "Trecho aplicado", "linguagem": "diff", "conteudo": "- --cta-orange: #F59E0B;   (Tailwind, fora do DS)\n+ --accent: #E85D04;        (laranja oficial da marca)" },
     { "tipo": "arquivos", "itens": [
-      { "nome": "11-ENTREGA-INTERATIVA.html",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
-        "tipo": "HTML Canônico", "descricao": "Modelo canônico v2 do painel de entrega.", "acao_padrao": "browser" }
-    ]},
-    { "tipo": "comandos_qa", "itens": [
-      { "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/", "descricao": "Suíte completa de testes" }
+      { "nome": "ANALISE-PADROES-DE-TRABALHO-2026-07-19.md",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\PLANEJAMENTO\\ANALISE-PADROES-DE-TRABALHO-2026-07-19.md",
+        "tipo": "Artefato da auditoria", "descricao": "6 seções + comparação com 03/07 + delta pronto pra colar.", "acao_padrao": "notepad" }
     ]},
     { "tipo": "proximos_passos", "itens": [
-      "Deixar a aba de _sessao/entrega.html aberta e dar F5 quando o agente concluir uma etapa.",
-      "Responder decisões pelos controles e clicar em 'Copiar respostas' para colar no chat."
+      "Responder D1–D5 pelos botões e clicar '📋 Copiar respostas' → colar aqui no chat.",
+      "Só aplico as que você aprovar; as reprovadas ficam registradas no artefato como candidatas descartadas.",
+      "Esta auditoria fecha o ciclo pós-fim-de-sessão; a próxima roda em ~15–20 sessões ou quando você sentir atrito."
     ]}
   ]
 }

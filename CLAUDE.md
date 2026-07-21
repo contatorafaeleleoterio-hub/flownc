@@ -24,6 +24,8 @@
 - v4 é o único alvo; material anterior está superado.
 - **Versão sobe a cada commit que afeta o app (regra vinculante):** toda alteração commitada que toque `flownc/` ou o contrato visual `01-PAINEL-CONTRATO-VISUAL.html` deve subir a versão **+1 no patch** (ex.: `4.0.1-beta` → `4.0.2-beta`). Fonte única do valor = `flownc/core/beta_guard.py` (`VERSION`); o resto do app e os testes leem daí. Commit de doc/marketing puro não bumpa. O porteiro `tools/verificar_projeto.py` **bloqueia o build** se a versão não subiu. Nunca ignorar.
 - **Categoria oficial = "Editor CNC" (decisão vinculante 12/07/2026, `08-DECISOES.md` `#16`).** "Edição em lote" é diferencial/feature, **nunca** a categoria. Proibido descrever o produto como "editor em lote" / "editor de G-code em lote" / "Editor CNC em lote" em qualquer texto voltado ao cliente (copy, meta, tagline, pitch). Menção a "edição em lote" como feature/benefício é permitida.
+- **Achou erro factual → varra os irmãos:** ao corrigir um dado/rótulo errado (cidade, número, caminho, nome), procurar as mesmas ocorrências no repo inteiro (`grep`) antes de dar por resolvido — nunca só o arquivo óbvio.
+- **Abordagem disponível ≠ regra:** ao documentar algo que o Mestre não quer normatizar, usar linguagem de contexto ("pode", "está disponível"), nunca de obrigação ("deve", "toda X parte de").
 
 ## Workflow — protocolos de sessão
 Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de contexto). Fluxo padrão: propor → Mestre aprova → aplicar → registrar.
