@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-21 (LP v4 PROMOVIDA e PUBLICADA em produção)
+
+Status: CONCLUÍDO, commitado (`ed13756`, branch `preview-melhorias`, sem push) e no ar. Doc/marketing — não bumpa versão (`flownc/` e contrato visual `01` intocados).
+Feito nesta sessão:
+- **LP v4 promovida a produção** (ordem explícita do Mestre): `index.html` v3 arquivado em `docs/site/_paginas-arquivadas/index-v3-2026-07-20.html`; a LP v4 (`_refino/lp-v4/`) virou o `docs/site/index.html`.
+- **Assets copiados** `_refino/lp-v4/assets/*` → `docs/site/assets/lp-v4/` (css/js/media, inclui VIDEO-01). Caminhos de HTML/CSS reescritos e verificados 1 a 1 (11/11 refs + 8/8 no CSS resolvem); BOM e paths de fonte/img corrigidos.
+- **SEO/social:** removido `robots noindex` (era marca de página de refino); add canonical + og/twitter usando `assets/og-image.png` (a v3 não tinha).
+- **Deploy Cloudflare Pages OK** (`npx wrangler pages deploy .` de dentro de `docs/site/`, com Functions/D1). Verificado em produção: `https://flownc-site.pages.dev/` → 200, título v4, CSS/webm/og-image 200, sem noindex, `/api/lead` (form de e-mail) preservado.
+Onde parou: LP v4 no ar e commitada. `_refino/lp-v4/` mantido como fonte (não removido).
+Próximo passo: pendências de conteúdo que seguem abertas (SMART-02 + depoimentos de beta = fraqueza nº1 do validador). Aviso Resend do lead (secret) segue pendente de outra frente.
+Blockers: nenhum. Nota: `wrangler login` foi renovado nesta sessão (token OAuth expirado antes).
+Arquivos: `docs/site/index.html` · `docs/site/_paginas-arquivadas/index-v3-2026-07-20.html` (novo) · `docs/site/assets/lp-v4/*` (novo) · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-21 (Graphify instalado + Painel de Diagnóstico canônico)
 
 Status: CONCLUÍDO e commitado (branch `preview-melhorias`, sem push). Não bumpa versão (ferramenta/doc — nenhum runtime de `flownc/` nem contrato visual `01` tocado; só um script de marketing movido tests→tools).
