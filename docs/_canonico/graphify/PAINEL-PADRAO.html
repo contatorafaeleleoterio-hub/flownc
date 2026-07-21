@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Diagnostico - FlowNC</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1a2230; --muted:#5b6675; --line:#e6e9ee;
+  --ok:#1f9d55; --okbg:#e6f6ec; --aviso:#b7791f; --avisobg:#fdf3e0;
+  --alerta:#c53030; --alertabg:#fdecec; --accent:#2E6BE6; --accbg:#eaf1fe;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f141b; --card:#161d27; --ink:#e8edf4; --muted:#9aa7b6; --line:#232c39;
+    --okbg:#12281c; --avisobg:#2a2110; --alertabg:#2a1414; --accbg:#132238;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:24px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:24px;margin:0 0 2px} h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .kv{font-size:26px;font-weight:700} .kpi .kt{font-weight:600;font-size:13px;margin-top:2px}
+.kpi .kd{color:var(--muted);font-size:12px;margin-top:4px}
+.kpi.ok{border-left:4px solid var(--ok)} .kpi.aviso{border-left:4px solid var(--aviso)}
+.kpi.alerta{border-left:4px solid var(--alerta)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:6px}
+.stat{text-align:center} .stat b{display:block;font-size:22px} .stat span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.big{font-weight:700;font-size:16px;color:var(--accent)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.small{color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+.vazio{color:var(--muted);font-style:italic;margin:6px 0}
+.acao{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:10px;cursor:pointer}
+.acao input{margin-top:3px;width:18px;height:18px;flex:none}
+.acao .arq{font-weight:600} .acao .motivo{color:var(--muted);font-size:13px;margin:2px 0}
+.acao .reco{font-size:13px}
+.barrow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.blab{width:180px;flex:none;color:var(--muted)}
+.btrack{flex:1;background:var(--line);border-radius:6px;height:14px;overflow:hidden}
+.bfill{display:block;height:100%;background:var(--accent);border-radius:6px}
+.bval{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.copybar{display:flex;gap:10px;align-items:center;margin-top:8px}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;
+  font-weight:600;cursor:pointer;font-size:13px}
+button:disabled{opacity:.45;cursor:default}
+.copiado{color:var(--ok);font-size:13px;font-weight:600;display:none}
+code{background:var(--accbg);padding:1px 5px;border-radius:5px;font-size:12px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+</style></head>
+<body><div class="wrap">
+<h1>Painel de Diagnostico - FlowNC</h1>
+<p class="sub">Leitura do grafo de conhecimento (so o codigo do app). Gerado em 2026-07-20 22:28 - commit 05f5afb0.</p>
+
+<div class="card">
+  <div class="strip">
+    <div class="stat"><b>84</b><span>arquivos no mapa</span></div>
+    <div class="stat"><b>1023</b><span>pecas do app</span></div>
+    <div class="stat"><b>408</b><span>pecas de teste</span></div>
+    <div class="stat"><b>75</b><span>areas detectadas</span></div>
+  </div>
+</div>
+
+<h2>1. Saude geral</h2>
+<div class="kpis"><div class="kpi ok"><div class="kv">0</div><div class="kt">Dependencias circulares</div><div class="kd">Arquivos que dependem um do outro em circulo (dificil de manter).</div></div><div class="kpi ok"><div class="kv">0</div><div class="kt">Arquivos soltos</div><div class="kd">No grafo mas sem ligacao com o resto (fora os __init__ vazios).</div></div><div class="kpi ok"><div class="kv">0</div><div class="kt">Fora do lugar</div><div class="kd">Arquivos numa pasta que nao combina com o que sao.</div></div><div class="kpi ok"><div class="kv">27 testes</div><div class="kt">Cobertura de testes</div><div class="kd">para 54 arquivos de app.</div></div></div>
+
+<div class="card">
+  <h2>2. Limpeza / fora do lugar &nbsp;<span class="tag ok">acionavel</span></h2>
+  <p class="hint">Marque o que voce aprova. Clique em "Copiar aprovacao", cole no chat
+  e eu aplico + reconstruo o grafo. 0 item(ns) sugerido(s).
+  <br>Obs.: o grafo <b>nao</b> detecta "codigo morto" com seguranca (perde imports
+  do tipo <code>modulo.funcao()</code>), entao aqui so entra o que e fato do sistema
+  de arquivos.</p>
+  <p class="vazio">Nada fora do lugar. O grafo esta limpo.</p>
+  <div class="copybar">
+    <button id="btn" disabled>Copiar aprovacao</button>
+    <span class="copiado" id="ok">copiado!</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Pontos de atencao (onde pisar com cuidado)</h2>
+  <p class="hint">Nao sao defeitos. Sao os arquivos centrais: quanto mais gente depende
+  deles, mais uma mudanca ali se espalha. Bom saber antes de mexer.</p>
+  <table><thead><tr><th>Arquivo</th><th class="num">Quem depende</th>
+  <th>Leitura</th><th>Exemplos</th></tr></thead><tbody><tr><td class="mono">flownc/core/models.py</td><td class="num big">24</td><td>Mexer aqui pode afetar muita coisa</td><td class="mono small">cli.py, batch.py, file_handler.py +21</td></tr><tr><td class="mono">flownc/ui/web_bridge.py</td><td class="num big">9</td><td>Mexer aqui pode afetar muita coisa</td><td class="mono small">capture_hero_loop.py, capture_marketing_shots.py, qa_agent_test.py +6</td></tr><tr><td class="mono">flownc/ui/main_window.py</td><td class="num big">2</td><td>Ponto central, mas contido</td><td class="mono small">main.py, test_ui_smoke.py</td></tr><tr><td class="mono">flownc/ui/components/compositor_v4.py</td><td class="num big">11</td><td>Mexer aqui pode afetar muita coisa</td><td class="mono small">config_store.py, test_lote_scan.py, test_ui_smoke.py +8</td></tr><tr><td class="mono">flownc/app_paths.py</td><td class="num big">10</td><td>Mexer aqui pode afetar muita coisa</td><td class="mono small">beta_guard.py, config_store.py, seed.py +7</td></tr><tr><td class="mono">flownc/core/file_handler.py</td><td class="num big">10</td><td>Mexer aqui pode afetar muita coisa</td><td class="mono small">cli.py, inplace_save.py, test_file_roundtrip.py +7</td></tr><tr><td class="mono">flownc/core/matcher.py</td><td class="num big">9</td><td>Mexer aqui pode afetar muita coisa</td><td class="mono small">cli.py, replacement_plan.py, scan.py +6</td></tr><tr><td class="mono">flownc/ui/editor_panel.py</td><td class="num big">4</td><td>Ponto central, mas contido</td><td class="mono small">test_editor_localizador.py, test_ui_smoke.py, editor_screen.py +1</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <h2>4. Arquivos soltos</h2>
+  <p class="hint">Ficam no mapa mas nao se ligam a nada. Podem ser codigo morto
+  ou pontas soltas para revisar.</p>
+  <p class="vazio">Nenhum arquivo solto de verdade. Os unicos "isolados" sao <code>__init__.py</code> vazios, que e normal.</p>
+</div>
+
+<div class="card">
+  <h2>5. Areas do sistema (tamanho de cada parte)</h2>
+  <div class="barrow"><span class="blab">Testes</span><span class="btrack"><span class="bfill" style="width:100%"></span></span><span class="bval">408</span></div><div class="barrow"><span class="blab">Nucleo (core)</span><span class="btrack"><span class="bfill" style="width:76%"></span></span><span class="bval">311</span></div><div class="barrow"><span class="blab">UI - Base</span><span class="btrack"><span class="bfill" style="width:70%"></span></span><span class="bval">287</span></div><div class="barrow"><span class="blab">UI - Componentes</span><span class="btrack"><span class="bfill" style="width:47%"></span></span><span class="bval">192</span></div><div class="barrow"><span class="blab">UI - Telas</span><span class="btrack"><span class="bfill" style="width:37%"></span></span><span class="bval">155</span></div><div class="barrow"><span class="blab">Externos (PySide6 / stdlib)</span><span class="btrack"><span class="bfill" style="width:28%"></span></span><span class="bval">115</span></div><div class="barrow"><span class="blab">App - Raiz</span><span class="btrack"><span class="bfill" style="width:9%"></span></span><span class="bval">39</span></div><div class="barrow"><span class="blab">UI - Modais</span><span class="btrack"><span class="bfill" style="width:9%"></span></span><span class="bval">39</span></div>
+</div>
+
+<p class="foot">Atualizar: <code>graphify . --code-only</code> +
+<code>graphify cluster-only .</code> + <code>python tools/graphify_painel.py</code>.
+&nbsp;|&nbsp; Tirar foto p/ o acervo: acrescente <code>--foto</code>.<br>
+Painel canonico: <code>docs/_canonico/graphify/PAINEL-PADRAO.html</code></p>
+</div>
+<script>
+const boxes=[...document.querySelectorAll('.acao input')];
+const btn=document.getElementById('btn'), ok=document.getElementById('ok');
+function upd(){btn.disabled=!boxes.some(b=>b.checked);ok.style.display='none';}
+boxes.forEach(b=>b.addEventListener('change',upd));
+btn.addEventListener('click',()=>{
+  const sel=boxes.filter(b=>b.checked)
+    .map(b=>`- ${b.dataset.arq} -> ${b.dataset.acao}`).join('\n');
+  const txt='Aprovo estas acoes de limpeza do grafo (aplique e reconstrua):\n'+sel;
+  navigator.clipboard.writeText(txt).then(()=>{ok.style.display='inline';});
+});
+</script>
+</body></html>

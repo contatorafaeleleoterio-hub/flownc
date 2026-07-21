@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "screenshots" / "_marketing"
 DST = REPO / "site" / "v2" / "assets" / "img" / "_capturas"
 DST.mkdir(parents=True, exist_ok=True)

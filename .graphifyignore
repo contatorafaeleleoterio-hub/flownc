@@ -22,6 +22,19 @@ _descarte/
 _arquivo/
 docs/**/_arquivo/
 
+# Escopo do grafo: SO o app FlowNC (decisao do Mestre 2026-07-20).
+# Fora do grafo tudo que nao e codigo/testes do produto:
+docs/                      # marketing, site, contratos (lidos direto, nao no grafo)
+tools/                     # scripts de build/QA fora do app
+scripts/
+_sessao/                   # scripts temporarios de captura/video
+.agents/                   # scratch de agentes
+.claude/                   # hooks do Claude Code
+flownc/assets/             # VENDOR: codemirror.bundle.js (biblioteca de terceiros) + fontes
+flownc/tools/              # geradores de marca/splash/logo (nao e o app em si)
+flownc/build_exe.ps1
+flownc/preview_combo.py
+
 # Saidas do proprio graphify
 graphify-out/
 graph.json
