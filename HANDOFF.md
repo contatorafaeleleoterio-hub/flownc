@@ -7,7 +7,7 @@ Feito nesta sessão:
 - **SEO/social:** removido `robots noindex` (era marca de página de refino); add canonical + og/twitter usando `assets/og-image.png` (a v3 não tinha).
 - **Deploy Cloudflare Pages OK** (`npx wrangler pages deploy .` de dentro de `docs/site/`, com Functions/D1). Verificado em produção: `https://flownc-site.pages.dev/` → 200, título v4, CSS/webm/og-image 200, sem noindex, `/api/lead` (form de e-mail) preservado.
 Onde parou: LP v4 no ar e commitada. `_refino/lp-v4/` mantido como fonte (não removido).
-Próximo passo: pendências de conteúdo que seguem abertas (SMART-02 + depoimentos de beta = fraqueza nº1 do validador). Aviso Resend do lead (secret) segue pendente de outra frente.
+Próximo passo: sem pendências abertas na LP v4. (Depoimentos de beta ficam de fora e PAUSADOS até colher os primeiros reais; SMART-02 resolvido — fica o mock atual.)
 Blockers: nenhum. Nota: `wrangler login` foi renovado nesta sessão (token OAuth expirado antes).
 Arquivos: `docs/site/index.html` · `docs/site/_paginas-arquivadas/index-v3-2026-07-20.html` (novo) · `docs/site/assets/lp-v4/*` (novo) · `HANDOFF.md`.
 Retomar com: "continuar"
