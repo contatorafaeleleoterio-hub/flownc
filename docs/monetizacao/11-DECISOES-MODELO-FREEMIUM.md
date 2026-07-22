@@ -72,6 +72,13 @@ Muro sem fuga grátis (editar 30 programas de uma vez) é forte; muro com fuga g
 - Editor 2D = **rebaixado de isca a bônus**: visualizar grátis, editar no pago; sem investimento adicional.
 - Painel novo + funções novas = **tier pago**.
 
+### 5.1 Decisão de lançamento (2026-07-22)
+**Na fase de lançamento: todas as funções liberadas no grátis; a única limitação é 5 programas por lote.**
+Descartado o modelo de cota mensal com reset/bloqueio — bloqueio no meio da produção destrói a
+confiabilidade que faz virar padrão, e o custo marginal zero do software local não justifica cota
+(ao contrário de ferramentas de IA, onde cada uso custa compute). Empacotamento por função e o
+tier pago do painel novo entram depois, com base no comportamento real dos primeiros usuários.
+
 ---
 
 ## 6. Incertezas abertas e dado que as resolve
