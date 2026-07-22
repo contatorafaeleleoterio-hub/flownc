@@ -106,6 +106,13 @@
   - Criado o script `tools/capturar_contrato.py` com Playwright que navega pela demo e salva os 7 stills automatizados em PNG correspondentes a cada passo na pasta `capturas-contrato/`.
   - Validada a integração do iframe no modal "Ver a demo" da página de vendas `site/v3/d.html`.
 
+- **Painel de Gestão V4 e Integração de API (22/07/2026):**
+  - Desenvolvida a versão V4 do painel (`FlowNC-Painel-v4.html`) com suporte a Dívidas de Sincronia, Login integrado com cookies HttpOnly no KV, substituição de prompts por modais de design system, integração com a API e Logout.
+  - Desenvolvido `worker.js` base para Cloudflare Workers para lidar com as chamadas de API, controle de sessões KV, e cálculo de analytics.
+  - Criado `GUIA-PAGINAS-PAINEL.md` (manual e deploy no Cloudflare) e `PROTOCOLO-PAINEL-GESTAO.md` (instruções de integração para futuros agentes de IA).
+  - Referenciado o novo protocolo de gestão no índice do `02-CONTEXTO-FLOWNC.md`.
+
 ## Nota
 
 O produto se chama FlowNC. A pasta de código é `flownc/`, rodando no venv recriado a partir de `requirements.lock`.
+

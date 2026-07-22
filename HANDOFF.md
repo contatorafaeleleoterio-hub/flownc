@@ -1,3 +1,17 @@
+# Handoff — FlowNC — 2026-07-22 (Painel de Gestão V4 completo implementado)
+
+Status: CONCLUÍDO e pronto para o Mestre. Painel pessoal do Mestre — não bumpa versão do runtime `flownc/` (versão portável do app intocada).
+Feito nesta sessão:
+- **Painel V4 em HTML**: Criado `FlowNC-Painel-v4.html` contendo a aba de Dívidas de Sincronia, tela de Login integrada, modais customizados do design system (evitando prompts nativos) e integração fetch() real com controle de indicador de salvamento.
+- **Cloudflare Worker base**: Criado `worker.js` com rotas `/api/login`, `/api/logout`, `/api/estado` e cálculo de analytics on-the-fly (progresso, gate ativo, pendências e status).
+- **Guias e Protocolos**: Criado `GUIA-PAGINAS-PAINEL.md` (passo a passo operacional e deploy) e `PROTOCOLO-PAINEL-GESTAO.md` (manual de integração de futuros agentes de IA com a API).
+- **Indice de docs**: Referenciado o novo protocolo de gestão no §18 do `02-CONTEXTO-FLOWNC.md`.
+Onde parou: V4 concluída e validada em ambiente local.
+Próximo passo: O Mestre realizar o deploy do Worker e do Pages no Cloudflare de acordo com o guia.
+Arquivos: `docs/painel_adm/FlowNC-Painel-v4.html` · `docs/painel_adm/worker.js` · `docs/painel_adm/GUIA-PAGINAS-PAINEL.md` · `docs/operacional/PROTOCOLO-PAINEL-GESTAO.md` · `docs/_canonico/02-CONTEXTO-FLOWNC.md` · `HANDOFF.md`.
+
+---
+
 # Handoff — FlowNC — 2026-07-21 (LP v4 PROMOVIDA e PUBLICADA em produção)
 
 Status: CONCLUÍDO, commitado (`ed13756`, branch `preview-melhorias`, sem push) e no ar. Doc/marketing — não bumpa versão (`flownc/` e contrato visual `01` intocados).
