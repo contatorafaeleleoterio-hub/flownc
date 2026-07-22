@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise — Teto de lote grátis (5) & Editor 2D como isca</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --ink:#1a1d21; --muted:#5b636d;
+    --line:#e3e6ea; --accent:#2E6BE6; --action:#E85D04;
+    --chip:#eef2fb; --chip-ink:#2E6BE6; --shadow:0 1px 2px rgba(20,25,35,.06),0 8px 24px rgba(20,25,35,.06);
+    --ok:#1a7f4b; --warn:#b9741a; --risk:#c0392b;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1216; --panel:#171b21; --ink:#e8eaed; --muted:#98a2ae;
+      --line:#262b33; --accent:#5b8def; --action:#ff7a2e;
+      --chip:#1b2433; --chip-ink:#9dc0ff; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+      --ok:#4ecb86; --warn:#e0a94a; --risk:#ef6f61;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:32px 20px 72px}
+  .wrap{max-width:900px;margin:0 auto}
+  header.top{margin-bottom:24px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(23px,3.6vw,32px);line-height:1.18;margin:.35em 0 .3em;letter-spacing:-.01em}
+  .lede{color:var(--muted);max-width:66ch;margin:0}
+  .note{background:color-mix(in srgb,var(--accent) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
+    border-radius:14px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--accent)}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:16px 0;box-shadow:var(--shadow)}
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    margin:0 0 6px;font-weight:700;display:flex;align-items:center;gap:10px}
+  h2 .ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff;flex:0 0 auto}
+  .i-diag{background:var(--accent)} .i-op{background:var(--ok)} .i-risk{background:var(--risk)}
+  .i-rec{background:var(--action)} .i-mod{background:#7a5cff} .i-bench{background:#0f9b9b}
+  .i-tab{background:#c2560a} .i-next{background:#3b7dd8} .i-prio{background:var(--action)}
+  section > p{margin:.5em 0 0}
+  b{font-weight:700}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:620px){.split{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--ink) 2%,var(--panel))}
+  .card h3{margin:0 0 4px;font-size:15px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+  .tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+  .tag.risk{background:color-mix(in srgb,var(--risk) 16%,transparent);color:var(--risk)}
+  ol,ul{margin:.4em 0 0;padding-left:1.3em}
+  li{margin:.35em 0}
+  ol.recs li{margin:.5em 0;padding-left:4px}
+  .mech{border-left:3px solid var(--risk);padding:2px 0 2px 14px;margin:.5em 0;color:var(--ink)}
+  .mech b{color:var(--risk)}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td.n{font-weight:800;text-align:center;width:52px}
+  .n1,.n2,.n3{color:var(--risk)} .n4,.n5,.n6{color:var(--warn)} .n7,.n8,.n9,.n10{color:var(--ok)}
+  .cmp{margin-top:12px;font-size:13.5px;color:var(--muted);background:color-mix(in srgb,var(--ok) 8%,var(--panel));
+    border:1px solid color-mix(in srgb,var(--ok) 24%,var(--line));border-radius:10px;padding:10px 12px}
+  ol.next{counter-reset:nx;list-style:none;padding:0}
+  ol.next li{counter-increment:nx;position:relative;padding-left:38px;margin:.6em 0}
+  ol.next li::before{content:counter(nx);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:8px;
+    background:var(--chip);color:var(--chip-ink);font-weight:800;display:grid;place-items:center;font-size:13px}
+  .prio{border-color:color-mix(in srgb,var(--action) 45%,var(--line));
+    background:color-mix(in srgb,var(--action) 7%,var(--panel))}
+  .prio .pill{display:inline-block;background:var(--action);color:#fff;font-weight:700;font-size:12px;
+    padding:3px 12px;border-radius:999px;margin-bottom:8px}
+  .open{margin-top:12px;font-size:13.5px;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);
+    border-radius:10px;padding:10px 12px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Skill monetizacao-cnc · Análise</div>
+    <h1>Teto de lote grátis em 5 &amp; o Editor 2D como isca de conversão</h1>
+    <p class="lede">Avaliação de duas decisões: fixar o grátis em 5 programas por lote e travar a edição no editor 2D deixando só a visualização.</p>
+  </header>
+
+  <div class="note">
+    <b>Nota de calibração.</b> Parei de citar o H1 antigo do site — era memória desatualizada e não muda a lógica. E registro o peso do dado: <b>você é fresador, usou e validou a ferramenta.</b> Vale mais que benchmark abstrato. É n=1 (uma fábrica, um tipo de trabalho), então trato como o melhor dado disponível — não como lei universal.
+  </div>
+
+  <section>
+    <h2><span class="ic i-diag">◎</span> Diagnóstico</h2>
+    <p>Duas decisões juntas, e uma esconde contradição.</p>
+    <div class="split">
+      <div class="card"><span class="tag ok">Aceito · Decisão A</span><h3>Teto em 5 programas</h3><p>Bom teto de valor: resolve de graça metade das vezes (grátis é útil de verdade) e na outra metade obriga a resetar/reabrir (dói no uso real). Teto no lugar certo.</p></div>
+      <div class="card"><span class="tag risk">Furo · Decisão B</span><h3>Editor 2D só-ver</h3><p>Justificativas que se anulam: <i>"Notepad já resolve, dá pra tirar"</i> <b>e</b> <i>"deixar só ver cria necessidade de pagar"</i>. Não podem ser verdade ao mesmo tempo.</p></div>
+    </div>
+    <p style="margin-top:14px">A pergunta real não é "grátis ou pago", é: <b>como criar necessidade num ponto onde a fuga grátis (Bloco de Notas) custa 5 segundos.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="ic i-op">↑</span> Oportunidades</h2>
+    <ul>
+      <li><b>Visualizar inline no grátis</b> como recurso de <b>confiança</b> ("sem medo de errar"), não como armadilha. Ajuda a adoção e custa quase nada manter.</li>
+      <li><b>Realocar engenharia.</b> Se o Notepad cobre editar 1 arquivo, cada hora no editor 2D é hora que não foi pro motor de lote e pro painel novo — onde está a disposição real de pagar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="ic i-risk">!</span> Riscos</h2>
+    <div class="mech"><b>Muro com fuga grátis fácil converte pouco.</b> Um muro só converte quando a alternativa grátis dói. O muro de lote não tem alternativa (não dá pra editar 30 no Notepad). O muro "editar inline" tem a fuga perfeita: abrir a pasta e o Bloco de Notas — que pra um fresador é terça-feira, não dor.</div>
+    <div class="mech"><b>Reset de 5 mal feito vira "grátis quebrado".</b> A metade que reseta e reabre precisa sentir <i>limite de propósito</i>, não <i>bug</i>. Um clique + empurrão: "grátis vai até 5 — assine pra rodar 30 de uma vez."</div>
+  </section>
+
+  <section>
+    <h2><span class="ic i-rec">✦</span> Recomendações</h2>
+    <ol class="recs">
+      <li><b>Fixe o teto grátis em 5</b> — validado por você. Confirme nos primeiros 20–30 usuários se o 50/50 se repete fora da sua fábrica.</li>
+      <li><b>Concentre 100% do muro de conversão no tamanho do lote.</b> Único muro sem fuga grátis.</li>
+      <li><b>Visualizar inline grátis</b>; se quiser, <b>editar inline no pago</b> — como bônus que pega carona, nunca a isca principal.</li>
+      <li><b>Não invista mais no editor 2D.</b> Jogue a engenharia no motor de lote + painel novo.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="ic i-mod">◧</span> Modelo de monetização aplicável</h2>
+    <p><b>Freemium com métrica de valor.</b> A métrica que converte precisa ser uma que o cliente não substitua de graça. <b>Tamanho de lote = métrica forte</b> (sem substituto). <b>Edição inline = fraca</b> (Notepad é o substituto). Regra: cobre pelo que só você faz, não pelo que o Bloco de Notas também faz.</p>
+  </section>
+
+  <section>
+    <h2><span class="ic i-bench">◈</span> Benchmark</h2>
+    <ul>
+      <li><b>NC Viewer / Notepad++:</b> grátis pra sempre, "resolvem" ver e editar, e nunca converteram ninguém a pagar por isso. Prova de que edição avulsa não é onde mora o dinheiro.</li>
+      <li><b>Mastercam / Autodesk Fusion:</b> não cobram a edição de texto — cobram automação/pós/simulação (alto valor, sem substituto grátis). Seu equivalente é o <b>lote de 30 de uma vez</b>. É lá que a cerca fica de pé. Lacuna deles: são caros e pesados pra quem só quer padronizar em lote.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="ic i-tab">▦</span> Classificação — "Editor 2D só-ver como isca"</h2>
+    <table>
+      <thead><tr><th>Critério</th><th style="text-align:center">Nota</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Valor percebido</td><td class="n n6">6</td><td>Comodidade real de não trocar de janela</td></tr>
+        <tr><td>Potencial de cobrança</td><td class="n n3">3</td><td>Notepad é fuga grátis de 5 segundos</td></tr>
+        <tr><td>Dificuldade técnica</td><td class="n n5">5</td><td>Manter editor 2D custa; travar edição é fácil</td></tr>
+        <tr><td>Potencial de retenção</td><td class="n n4">4</td><td>Quem quer editar, edita fora</td></tr>
+        <tr><td>Diferencial competitivo</td><td class="n n3">3</td><td>Editor de texto não é fosso</td></tr>
+        <tr><td>Impacto na aquisição</td><td class="n n5">5</td><td>Ver inline ajuda; travar não atrai</td></tr>
+      </tbody>
+    </table>
+    <div class="cmp"><b>Compare com o muro de lote:</b> Cobrança <b>8</b> · Diferencial <b>6</b> · Retenção <b>7</b> — mesmo público, cerca no lugar certo.</div>
+  </section>
+
+  <section>
+    <h2><span class="ic i-next">＋</span> Próximas oportunidades (5 novas)</h2>
+    <ol class="next">
+      <li><b>Receitas de edição reutilizáveis</b> — salvar uma "troca padrão" e reaplicar em qualquer pasta. Pago; cria dependência.</li>
+      <li><b>Verificação automática pós-edição</b> — checagem de sintaxe/anomalia. Add-on premium, casa com "sem medo de errar".</li>
+      <li><b>Modo recursivo "pasta e subpastas de uma vez"</b> — degrau acima do teto de 5.</li>
+      <li><b>Histórico e desfazer o lote inteiro</b> — reverter edição em massa com um clique. Reforça segurança.</li>
+      <li><b>Licença por planta com painel de uso pro dono</b> — visibilidade da economia. Expansão B2B, ticket maior.</li>
+    </ol>
+  </section>
+
+  <section class="prio">
+    <h2><span class="ic i-prio">★</span> Minha recomendação prioritária</h2>
+    <span class="pill">1 ação</span>
+    <p><b>Ponha a cerca só no tamanho do lote (5 grátis → ilimitado pago) e rebaixe o editor 2D de "isca" para "bônus": grátis pra ver, no máximo pago pra editar — nunca a aposta de conversão.</b></p>
+    <p><b>Critério:</b> melhor relação esforço × risco × retorno. Esforço quase zero (posicionamento, não código novo). Risco baixo (para de apostar num muro com fuga grátis e concentra tudo no único muro sem fuga). Retorno alto (protege a função que fecha caixa e libera engenharia pro painel novo).</p>
+    <div class="open"><b>Risco ainda não coberto:</b> se o teto de 5 é generalizável. Meça nos primeiros usuários — metade rodando lotes de 8–10 significa que 5 aperta cedo demais; rodando 3–4 significa que 5 já entrega valor demais de graça.</div>
+  </section>
+
+  <footer>Análise gerada pela skill <b>monetizacao-cnc</b> · FlowNC — Editor CNC</footer>
+
+</div>
+</body>
+</html>

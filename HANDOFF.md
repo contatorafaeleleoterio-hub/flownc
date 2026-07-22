@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-22 (Skill de monetização + documento técnico do modelo freemium)
+
+Status: CONCLUÍDO. Doc/marketing + skill pessoal — não bumpa versão (`flownc/` e contrato visual `01` intocados). Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Skill `monetizacao-cnc` criada** (`~/.claude/skills/monetizacao-cnc/`): consultor cético de pricing/GTM do FlowNC (papel + 6 lentes + formato de saída fixo + calibração). Refinada a partir do prompt do Mestre; ancorada na categoria "Editor CNC". `protocolo-de-resposta.html` = referência visual da skill.
+- **Análise conduzida pela skill** sobre o modelo freemium: eixo do grátis = tamanho de lote (não tempo, não pessoa/empresa); teto grátis inicial = **5 programas/lote** (validado pelo Mestre como usuário fresador, n=1); muro de conversão concentrado no volume; editor 2D rebaixado de isca a bônus (ver grátis / editar pago); painel novo = pago.
+- **Documento técnico neutro** `docs/monetizacao/11-DECISOES-MODELO-FREEMIUM.md`: opções viáveis, opções a evitar (com mecanismo), decisões da sessão, incertezas + dado que resolve, e 7 aprendizados. Sem viés editorial.
+- **HTML de leitura** `docs/monetizacao/analise-teto-lote-e-editor-2d.html` (a análise visual da resposta).
+Onde parou: decisões registradas; nada implementado no app.
+Próximo passo (do Mestre): confirmar o teto de 5 medindo a distribuição real de tamanho de lote nos primeiros 20–30 usuários; empacotar painel novo + funções no tier pago.
+Blockers: nenhum.
+Arquivos: `docs/monetizacao/{11-DECISOES-MODELO-FREEMIUM.md, analise-teto-lote-e-editor-2d.html}` · `~/.claude/skills/monetizacao-cnc/*` (fora do git) · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-22 (Painel de Gestão V4 completo implementado)
 
 Status: CONCLUÍDO e pronto para o Mestre. Painel pessoal do Mestre — não bumpa versão do runtime `flownc/` (versão portável do app intocada).
