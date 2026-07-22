@@ -1,3 +1,21 @@
+# Handoff — FlowNC — 2026-07-22 (Protocolo de Debate Multiagente PDAA — refinado e validado)
+
+Status: CONCLUÍDO, sem push. Doc puro (`docs/monetizacao/Planejamento/`) — não bumpa versão (`flownc/` e contrato visual `01` intocados). Branch `preview-melhorias`.
+Feito nesta sessão (7/7 do plano):
+- **Consistência:** nome único PDAA = "Protocolo de Decisão Adversarial Arbitrada"; guia "7→8 turnos"; orçamento da Arena 6.000→7.000 palavras.
+- **Workflow executável:** guia deixa explícito que os 3 agentes precisam de acesso a arquivo (Claude Code/Cursor), não chat web; Dica #5 corrigida; seção "Fallback manual" nova. O `01` já estava correto nesse ponto (não forcei edição).
+- **Lógica dos prompts:** ABSORVER adicionada na Fase 3a do Juiz; as 2 perguntas do Auditor agora respondidas obrigatoriamente pelo Arquiteto; IMPASSE acionável no painel (Anti-Loop do Juiz); ids de fase padronizados (bug "2→3" do Auditor → "2→3a").
+- **Validação:** novo `07-VALIDACAO-E-FONTES.md` — fontes reais (Hearsay-II/Nii, Du 2023, Perez 2022, Liang 2023, Zheng 2023) + 6 modos de falha e mitigações; recomendação "Juiz = modelo diferente"; claim solta do `01` corrigida.
+- **Arena semeada** com evidência CNC com fonte (concorrência USD, CAGED, doc `11` freemium); churn deixado como incerteza conhecida (não inventei número).
+- **Painel refinado:** clipping (max-height:600px→grid-rows), IMPASSE renderiza, link do `07`. JSON validado; porteiro exit 0 (só aviso do `.exe`, pré-existente de commits anteriores).
+Onde parou: protocolo pronto e confiável; debate NÃO rodado (só deixado executável). Entrega arquivada em `docs/entregas_realizadas/2026-07-22-refino-protocolo-debate-pdaa.html`; `_sessao/` resetado.
+Próximo passo: (se quiser) rodar o debate — 3 agentes com acesso a arquivo, Juiz de modelo diferente, começando pelo Arquiteto ("Iniciar").
+Blockers: nenhum.
+Arquivos: `docs/monetizacao/Planejamento/{00,01,02,03,04,05,06,07}` · `_sessao/entrega.html` (arquivada+resetada) · `HANDOFF.md` · memória.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-22 (Skill de monetização + documento técnico do modelo freemium)
 
 Status: CONCLUÍDO. Doc/marketing + skill pessoal — não bumpa versão (`flownc/` e contrato visual `01` intocados). Branch `preview-melhorias`.

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDAA — Painel de Acompanhamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════ */
+:root {
+  --bg-page: #08080d;
+  --bg-card: rgba(255,255,255,0.03);
+  --bg-card-hover: rgba(255,255,255,0.06);
+  --bg-glass: rgba(15,15,25,0.85);
+  --border: rgba(255,255,255,0.06);
+  --border-active: rgba(255,255,255,0.15);
+  --text-primary: #e8e8ec;
+  --text-secondary: #7a7a8a;
+  --text-muted: #4a4a5a;
+  --accent-arquiteto: #3b82f6;
+  --accent-arquiteto-dim: rgba(59,130,246,0.12);
+  --accent-auditor: #ef4444;
+  --accent-auditor-dim: rgba(239,68,68,0.12);
+  --accent-juiz: #f59e0b;
+  --accent-juiz-dim: rgba(245,158,11,0.12);
+  --status-pendente: #3a3a4a;
+  --status-atual: #22d3ee;
+  --status-concluida: #22c55e;
+  --status-impasse: #f97316;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+a { color: var(--accent-arquiteto); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════ */
+.shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── HEADER ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.header-left h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #e8e8ec 0%, #7a7a8a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.header-left p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--status-pendente);
+}
+.badge[data-status="AGUARDANDO_INICIO"] .dot { background: var(--text-muted); }
+.badge[data-status="EM_ANDAMENTO"] .dot { background: var(--status-atual); animation: pulse 2s infinite; }
+.badge[data-status="IMPASSE"] .dot { background: var(--status-impasse); animation: pulse 1.5s infinite; }
+.badge[data-status="FINALIZADA"] .dot { background: var(--status-concluida); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ── QUICK LINKS ── */
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+.qlink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.qlink:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-active);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.qlink .icon { font-size: 1rem; }
+
+/* ── PROGRESS BAR ── */
+.progress-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  padding: 0 0.5rem;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.progress-step::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.progress-step:last-child::after { display: none; }
+.progress-node {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  border: 2px solid var(--status-pendente);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  z-index: 1;
+  transition: all 0.3s;
+}
+.progress-step[data-status="concluida"] .progress-node {
+  border-color: var(--status-concluida);
+  background: rgba(34,197,94,0.15);
+  color: var(--status-concluida);
+}
+.progress-step[data-status="concluida"]::after {
+  background: var(--status-concluida);
+}
+.progress-step[data-status="atual"] .progress-node {
+  border-color: var(--status-atual);
+  background: rgba(34,211,238,0.15);
+  color: var(--status-atual);
+  box-shadow: 0 0 12px rgba(34,211,238,0.3);
+  animation: pulse 2s infinite;
+}
+.progress-step[data-status="impasse"] .progress-node {
+  border-color: var(--status-impasse);
+  background: rgba(249,115,22,0.15);
+  color: var(--status-impasse);
+}
+.progress-label {
+  margin-top: 0.5rem;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+
+/* ── PHASE CARDS ── */
+.phases { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.phase-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.phase-card:hover { border-color: var(--border-active); }
+.phase-card[data-agente="Arquiteto"] { border-left: 3px solid var(--accent-arquiteto-dim); }
+.phase-card[data-agente="Auditor"]   { border-left: 3px solid var(--accent-auditor-dim); }
+.phase-card[data-agente="Juiz"]      { border-left: 3px solid var(--accent-juiz-dim); }
+.phase-card[data-status="atual"][data-agente="Arquiteto"] { border-left-color: var(--accent-arquiteto); }
+.phase-card[data-status="atual"][data-agente="Auditor"]   { border-left-color: var(--accent-auditor); }
+.phase-card[data-status="atual"][data-agente="Juiz"]      { border-left-color: var(--accent-juiz); }
+.phase-card[data-status="concluida"][data-agente="Arquiteto"] { border-left-color: var(--accent-arquiteto); }
+.phase-card[data-status="concluida"][data-agente="Auditor"]   { border-left-color: var(--accent-auditor); }
+.phase-card[data-status="concluida"][data-agente="Juiz"]      { border-left-color: var(--accent-juiz); }
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  user-select: none;
+}
+.phase-header:hover { background: var(--bg-card-hover); }
+
+.agent-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+[data-agente="Arquiteto"] .agent-icon { background: var(--accent-arquiteto-dim); }
+[data-agente="Auditor"] .agent-icon   { background: var(--accent-auditor-dim); }
+[data-agente="Juiz"] .agent-icon      { background: var(--accent-juiz-dim); }
+
+.phase-info { flex: 1; min-width: 0; }
+.phase-info .phase-id {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.phase-info .phase-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.phase-status-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.phase-status-badge[data-s="pendente"]  { background: rgba(58,58,74,0.4); color: var(--text-muted); }
+.phase-status-badge[data-s="atual"]     { background: rgba(34,211,238,0.12); color: var(--status-atual); }
+.phase-status-badge[data-s="concluida"] { background: rgba(34,197,94,0.12); color: var(--status-concluida); }
+.phase-status-badge[data-s="impasse"]   { background: rgba(249,115,22,0.12); color: var(--status-impasse); }
+
+.phase-chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+}
+.phase-card.open .phase-chevron { transform: rotate(90deg); }
+
+.phase-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.phase-card.open .phase-body {
+  grid-template-rows: 1fr;
+}
+.phase-body > .phase-content {
+  overflow: hidden;
+  min-height: 0;
+}
+.phase-content {
+  padding: 0 1.1rem 1.1rem 3.6rem;
+}
+.phase-content .resumo {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
+}
+.phase-content .resumo.vazio {
+  font-style: italic;
+  color: var(--text-muted);
+}
+.pontos-chave {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pontos-chave li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.pontos-chave li::before {
+  content: '→';
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+.tag-usada {
+  display: inline-flex;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  margin-bottom: 0.5rem;
+}
+.tag-usada.REFUTAR  { background: rgba(59,130,246,0.15); color: var(--accent-arquiteto); }
+.tag-usada.CORRIGIR { background: rgba(245,158,11,0.15); color: var(--accent-juiz); }
+.tag-usada.ABSORVER { background: rgba(34,197,94,0.15); color: var(--status-concluida); }
+.tag-usada.PIVOTAR  { background: rgba(239,68,68,0.15); color: var(--accent-auditor); }
+
+/* ── CENÁRIOS DE CAOS ── */
+.cenarios { display: flex; flex-direction: column; gap: 0.5rem; }
+.cenario-item {
+  padding: 0.6rem 0.8rem;
+  background: rgba(245,158,11,0.05);
+  border: 1px solid rgba(245,158,11,0.1);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+.cenario-item .cat {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--accent-juiz);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── DOSSIÊ FINAL ── */
+.dossie {
+  margin-top: 2rem;
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius-lg);
+  background: rgba(245,158,11,0.03);
+  padding: 1.5rem;
+  display: none;
+}
+.dossie.visible { display: block; }
+.dossie h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dossie-section {
+  margin-bottom: 1rem;
+}
+.dossie-section h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+}
+.dossie-section p, .dossie-section li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.dossie-section ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: 0;
+}
+.dossie-section ul li::before {
+  content: '•';
+  color: var(--accent-juiz);
+  margin-right: 0.5rem;
+}
+.recomendacao-box {
+  padding: 1rem;
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.15);
+  border-radius: var(--radius-md);
+  margin-top: 0.5rem;
+}
+.recomendacao-box p {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ── INSTRUÇÕES PARA AGENTES ── */
+.instrucoes-agente {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.instrucoes-agente summary {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 500;
+}
+.instrucoes-agente pre {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.4);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  overflow-x: auto;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .shell { padding: 1rem; }
+  .quick-links { grid-template-columns: 1fr 1fr; }
+  .progress-label { font-size: 0.5rem; max-width: 50px; }
+  .phase-content { padding-left: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!--
+  ╔═══════════════════════════════════════════════════════════════════════════╗
+  ║  PDAA — PAINEL DE ACOMPANHAMENTO DO DEBATE                             ║
+  ╠═══════════════════════════════════════════════════════════════════════════╣
+  ║                                                                         ║
+  ║  COMO FUNCIONA:                                                         ║
+  ║  Cada agente (Arquiteto, Auditor, Juiz) deve, após escrever na Arena,   ║
+  ║  editar o bloco <script id="painel-data"> abaixo:                       ║
+  ║   1. Mudar o "status" da sua fase para "concluida"                      ║
+  ║   2. Preencher "resumo" com 2-3 linhas                                  ║
+  ║   3. Preencher "pontos_chave" com array de strings                      ║
+  ║   4. Atualizar "fase_atual" para a próxima fase                         ║
+  ║   5. Atualizar "status_global" se necessário                            ║
+  ║                                                                         ║
+  ║  O Humano abre este arquivo no navegador e dá F5 para ver o progresso.  ║
+  ║                                                                         ║
+  ╚═══════════════════════════════════════════════════════════════════════════╝
+-->
+
+<!-- ═══════════════════════════════════════════
+     BLOCO DE DADOS — OS AGENTES EDITAM AQUI
+     ═══════════════════════════════════════════ -->
+<script id="painel-data" type="application/json">
+{
+  "titulo": "Monetização FlowNC V4",
+  "status_global": "AGUARDANDO_INICIO",
+  "fase_atual": "1",
+  "fases": [
+    {
+      "id": "1",
+      "nome": "Tese Central",
+      "agente": "Arquiteto",
+      "icone": "🏗️",
+      "status": "pendente",
+      "resumo": "",
+      "pontos_chave": []
+    },
+    {
+      "id": "2",
+      "nome": "Red Teaming (Ataque)",
+      "agente": "Auditor",
+      "icone": "🔴",
+      "status": "pendente",
+      "resumo": "",
+      "pontos_chave": []
+    },
+    {
+      "id": "3a",
+      "nome": "Deliberação do Juiz",
+      "agente": "Juiz",
+      "icone": "⚖️",
+      "status": "pendente",
+      "resumo": "",
+      "pontos_chave": []
+    },
+    {
+      "id": "3b",
+      "nome": "Defesa do Arquiteto",
+      "agente": "Arquiteto",
+      "icone": "🏗️",
+      "status": "pendente",
+      "resumo": "",
+      "pontos_chave": [],
+      "tag_usada": ""
+    },
+    {
+      "id": "4a",
+      "nome": "Injeção de Caos",
+      "agente": "Juiz",
+      "icone": "⚖️",
+      "status": "pendente",
+      "resumo": "",
+      "cenarios": []
+    },
+    {
+      "id": "4b",
+      "nome": "Resposta ao Caos (Arquiteto)",
+      "agente": "Arquiteto",
+      "icone": "🏗️",
+      "status": "pendente",
+      "resumo": "",
+      "pontos_chave": []
+    },
+    {
+      "id": "4c",
+      "nome": "Resposta ao Caos (Auditor)",
+      "agente": "Auditor",
+      "icone": "🔴",
+      "status": "pendente",
+      "resumo": "",
+      "pontos_chave": []
+    },
+    {
+      "id": "5",
+      "nome": "Dossiê Final",
+      "agente": "Juiz",
+      "icone": "⚖️",
+      "status": "pendente",
+      "resumo": "",
+      "tese_sobrevivente": "",
+      "tradeoffs": [],
+      "pontos_ruptura": [],
+      "divergencias": [],
+      "recomendacao": ""
+    }
+  ]
+}
+</script>
+
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-left">
+      <h1>⚔️ PDAA — Painel de Acompanhamento</h1>
+      <p id="titulo-debate">Protocolo de Decisão Adversarial Arbitrada</p>
+    </div>
+    <div class="badge" id="status-badge" data-status="AGUARDANDO_INICIO">
+      <span class="dot"></span>
+      <span id="status-text">AGUARDANDO INÍCIO</span>
+    </div>
+  </header>
+
+  <!-- QUICK LINKS -->
+  <nav class="quick-links" id="quick-links">
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/00-GUIA-RAPIDO.md">
+      <span class="icon">📖</span> Guia Rápido
+    </a>
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/01-PROTOCOLO-MULTIAGENTE-V2.md">
+      <span class="icon">📋</span> Protocolo V2
+    </a>
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/02-PROMPT-AGENTE-ARQUITETO.md">
+      <span class="icon">🏗️</span> Prompt Arquiteto
+    </a>
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/03-PROMPT-AGENTE-AUDITOR.md">
+      <span class="icon">🔴</span> Prompt Auditor
+    </a>
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/04-PROMPT-AGENTE-JUIZ.md">
+      <span class="icon">⚖️</span> Prompt Juiz
+    </a>
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/05-ARENA-DE-DEBATE.md">
+      <span class="icon">🏟️</span> Arena de Debate
+    </a>
+    <a class="qlink" href="file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/monetizacao/Planejamento/07-VALIDACAO-E-FONTES.md">
+      <span class="icon">📚</span> Validação &amp; Fontes
+    </a>
+  </nav>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-track" id="progress-track"></div>
+
+  <!-- PHASE CARDS -->
+  <div class="phases" id="phases"></div>
+
+  <!-- DOSSIÊ FINAL -->
+  <div class="dossie" id="dossie">
+    <h2>📜 Dossiê de Decisão Final</h2>
+    <div class="dossie-section">
+      <h3>Tese Sobrevivente</h3>
+      <p id="dossie-tese"></p>
+    </div>
+    <div class="dossie-section">
+      <h3>Trade-offs Inegociáveis</h3>
+      <ul id="dossie-tradeoffs"></ul>
+    </div>
+    <div class="dossie-section">
+      <h3>Pontos de Ruptura</h3>
+      <ul id="dossie-ruptura"></ul>
+    </div>
+    <div class="dossie-section">
+      <h3>Divergências Residuais</h3>
+      <ul id="dossie-divergencias"></ul>
+    </div>
+    <div class="dossie-section">
+      <h3>⭐ Recomendação Prioritária do Juiz</h3>
+      <div class="recomendacao-box">
+        <p id="dossie-recomendacao"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUÇÕES PARA AGENTES -->
+  <details class="instrucoes-agente">
+    <summary>🔧 Como os agentes atualizam este painel (referência técnica)</summary>
+    <pre>
+Após escrever na Arena, o agente deve editar o bloco
+&lt;script id="painel-data" type="application/json"&gt; NESTE arquivo.
+
+Campos a atualizar por turno:
+─────────────────────────────────────
+1. "fase_atual" → número da PRÓXIMA fase
+2. "status_global" → "EM_ANDAMENTO" (ou "FINALIZADA" na Fase 5)
+3. Na fase que acabou de completar:
+   - "status" → "concluida"
+   - "resumo" → 2-3 linhas descrevendo o que foi decidido/argumentado
+   - "pontos_chave" → ["ponto 1", "ponto 2", "ponto 3"]
+4. Se Fase 3b: preencher "tag_usada" → "REFUTAR" | "CORRIGIR" | "ABSORVER" | "PIVOTAR"
+5. Se Fase 4a: preencher "cenarios" → [
+     {"categoria": "Competitiva", "descricao": "..."},
+     {"categoria": "Mercado", "descricao": "..."},
+     {"categoria": "Operacional", "descricao": "..."}
+   ]
+6. Se Fase 5: preencher todos os campos do dossiê:
+   - "tese_sobrevivente", "tradeoffs", "pontos_ruptura",
+   - "divergencias", "recomendacao"
+
+O Humano dá F5 no navegador para ver as atualizações.
+    </pre>
+  </details>
+
+</div>
+
+<script>
+(function() {
+  // ── Parse data ──
+  const raw = document.getElementById('painel-data').textContent;
+  let data;
+  try { data = JSON.parse(raw); } catch(e) {
+    document.querySelector('.shell').innerHTML = '<p style="color:#ef4444;padding:2rem;">Erro ao ler painel-data JSON: ' + e.message + '</p>';
+    return;
+  }
+
+  const { titulo, status_global, fase_atual, fases } = data;
+
+  // ── Header ──
+  document.getElementById('titulo-debate').textContent = titulo || 'Protocolo de Decisão Adversarial Arbitrada';
+  const badge = document.getElementById('status-badge');
+  badge.dataset.status = status_global;
+  const statusLabels = {
+    'AGUARDANDO_INICIO': 'AGUARDANDO INÍCIO',
+    'EM_ANDAMENTO': 'EM ANDAMENTO',
+    'IMPASSE': 'IMPASSE',
+    'FINALIZADA': 'FINALIZADA'
+  };
+  document.getElementById('status-text').textContent = statusLabels[status_global] || status_global;
+
+  // ── Mark current phase ──
+  fases.forEach(f => {
+    if (f.status === 'pendente' && f.id === fase_atual) {
+      f.status = 'atual';
+    }
+  });
+
+  // ── Progress Track ──
+  const track = document.getElementById('progress-track');
+  fases.forEach(f => {
+    const step = document.createElement('div');
+    step.className = 'progress-step';
+    step.dataset.status = f.status;
+    step.innerHTML = `
+      <div class="progress-node">${f.id}</div>
+      <div class="progress-label">${f.agente}</div>
+    `;
+    track.appendChild(step);
+  });
+
+  // ── Phase Cards ──
+  const container = document.getElementById('phases');
+  fases.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'phase-card';
+    card.dataset.agente = f.agente;
+    card.dataset.status = f.status;
+    if (f.status === 'concluida' || f.status === 'atual' || f.status === 'impasse') card.classList.add('open');
+
+    const hasContent = f.resumo || (f.pontos_chave && f.pontos_chave.length) || (f.cenarios && f.cenarios.length);
+
+    let bodyHTML = '';
+
+    // Tag usada (Fase 3b)
+    if (f.tag_usada) {
+      bodyHTML += `<span class="tag-usada ${f.tag_usada}">[${f.tag_usada}]</span>`;
+    }
+
+    // Resumo
+    if (f.resumo) {
+      bodyHTML += `<div class="resumo">${f.resumo}</div>`;
+    } else if (f.status === 'atual') {
+      bodyHTML += `<div class="resumo vazio">Aguardando ação do ${f.agente}...</div>`;
+    } else if (f.status === 'pendente') {
+      bodyHTML += `<div class="resumo vazio">Fase ainda não iniciada.</div>`;
+    }
+
+    // Cenários de caos (Fase 4a)
+    if (f.cenarios && f.cenarios.length) {
+      bodyHTML += '<div class="cenarios">';
+      f.cenarios.forEach(c => {
+        bodyHTML += `<div class="cenario-item"><span class="cat">${c.categoria}</span><br>${c.descricao}</div>`;
+      });
+      bodyHTML += '</div>';
+    }
+
+    // Pontos-chave
+    if (f.pontos_chave && f.pontos_chave.length) {
+      bodyHTML += '<ul class="pontos-chave">';
+      f.pontos_chave.forEach(p => { bodyHTML += `<li>${p}</li>`; });
+      bodyHTML += '</ul>';
+    }
+
+    card.innerHTML = `
+      <div class="phase-header">
+        <div class="agent-icon">${f.icone}</div>
+        <div class="phase-info">
+          <div class="phase-id">Fase ${f.id}</div>
+          <div class="phase-name">${f.nome}</div>
+        </div>
+        <span class="phase-status-badge" data-s="${f.status}">${f.status}</span>
+        <span class="phase-chevron">▶</span>
+      </div>
+      <div class="phase-body">
+        <div class="phase-content">${bodyHTML}</div>
+      </div>
+    `;
+
+    // Toggle
+    card.querySelector('.phase-header').addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+
+    container.appendChild(card);
+  });
+
+  // ── Dossiê Final ──
+  const fase5 = fases.find(f => f.id === '5');
+  if (fase5 && fase5.status === 'concluida' && fase5.tese_sobrevivente) {
+    const dossie = document.getElementById('dossie');
+    dossie.classList.add('visible');
+
+    document.getElementById('dossie-tese').textContent = fase5.tese_sobrevivente;
+    document.getElementById('dossie-recomendacao').textContent = fase5.recomendacao || '—';
+
+    const fillList = (id, arr) => {
+      const ul = document.getElementById(id);
+      (arr || []).forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    };
+    fillList('dossie-tradeoffs', fase5.tradeoffs);
+    fillList('dossie-ruptura', fase5.pontos_ruptura);
+    fillList('dossie-divergencias', fase5.divergencias);
+  }
+})();
+</script>
+</body>
+</html>
