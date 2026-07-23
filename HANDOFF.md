@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-23 (Plano de deploy do Painel de Gestão + regra "opção evidente")
+
+Status: planejamento + regra gravada. NÃO bumpa versão (nada em `flownc/` nem contrato `01`; VERSION segue `4.0.4-beta`). Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Explicado o painel** ao Mestre: hoje está PRONTO como arquivos mas DESCONECTADO (sem back-end no ar). "API" = o Worker (porteiro+cofre entre página e banco KV), 4 rotas (login/logout/GET+POST estado). Custo = **R$ 0** (plano grátis Cloudflare). É ferramenta de gestão do projeto, NÃO ligada ao app FlowNC.exe.
+- **Descoberta técnica-chave:** `worker.js` está como Worker isolado (`export default {fetch}`), mas o projeto usa **Pages + Functions** (`functions/api/*.js`, ver `docs/site/functions/api/lead.js`). A página chama `/api/` relativo → precisa CONVERTER o worker pro formato Functions (mesmo domínio, cookie cola, sem CORS).
+- **Plano de deploy escrito** em `docs/painel_adm/PLANO-DEPLOY-PAINEL.md` (9 passos: pasta deploy → converter 4 funções → wrangler.toml → criar KV + semear estado → 2 secrets → deploy → verificação). Decisões: hospedagem = **projeto Pages próprio isolado** (`flownc-painel`); segredos = eu gero senha+token e entrego.
+- **Regra nova "opção evidente"** gravada (feedback do Mestre: perguntei Pages-próprio×junto quando a melhor era evidente): opção evidente pela lógica/segurança → decidir sem perguntar; só perguntar em trade-off real e **já direcionando** a melhor/diferença, simples e curto. Em `~/.claude/CLAUDE.md` (Decisão), memória `decisao-obvia-nao-perguntar`, `MEMORY.md`.
+Onde parou: plano do painel salvo, **aguardando "pode seguir"** pra implementar (não iniciado). Regra já ativa.
+Próximo passo: executar `docs/painel_adm/PLANO-DEPLOY-PAINEL.md` (prompt de execução entregue no chat).
+Blockers: nenhum. Nota: `wrangler login` pode ter expirado (renovar se pedir).
+Arquivos: `docs/painel_adm/PLANO-DEPLOY-PAINEL.md` (novo) · `~/.claude/CLAUDE.md` · memória `decisao-obvia-nao-perguntar` + `MEMORY.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-22 (Protocolo de Debate Multiagente PDAA — refinado e validado)
 
 Status: CONCLUÍDO, sem push. Doc puro (`docs/monetizacao/Planejamento/`) — não bumpa versão (`flownc/` e contrato visual `01` intocados). Branch `preview-melhorias`.
