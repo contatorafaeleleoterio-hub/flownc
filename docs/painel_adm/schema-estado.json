@@ -1,0 +1,92 @@
+{
+  "_comentario": "Schema do estado do Painel de Gestão FlowNC. Chave única no KV: 'flownc:painel'. Campos calculados (ex: progresso%) NÃO ficam salvos aqui — são derivados no Worker a partir dos dados brutos, em toda leitura.",
+
+  "atualizado_em": "2026-07-21T14:30:00-03:00",
+  "atualizado_por": "humano",
+
+  "gates": [
+    { "id": 1, "nome": "Descoberta", "status": "done" },
+    { "id": 2, "nome": "Viabilidade", "status": "done" },
+    { "id": 3, "nome": "Planejamento", "status": "done" },
+    { "id": 4, "nome": "Construção", "status": "done" },
+    { "id": 5, "nome": "Testes & QA", "status": "done" },
+    { "id": 6, "nome": "Implantação", "status": "active" },
+    { "id": 7, "nome": "Operação", "status": "pending" }
+  ],
+
+  "itens": [
+    {
+      "id": "ITEM-01",
+      "titulo": "",
+      "status": "concluido",
+      "nota": ""
+    },
+    {
+      "id": "ITEM-02",
+      "titulo": "",
+      "status": "pendente",
+      "nota": ""
+    },
+    {
+      "id": "ITEM-03",
+      "titulo": "",
+      "status": "bloqueado",
+      "nota": "Suspeita de dependência do ITEM-08 — ver dependency map"
+    },
+    {
+      "id": "ITEM-04",
+      "titulo": "",
+      "status": "bloqueado",
+      "nota": "Suspeita de dependência do ITEM-08 — ver dependency map"
+    },
+    {
+      "id": "ITEM-05",
+      "titulo": "",
+      "status": "pendente",
+      "nota": ""
+    },
+    {
+      "id": "ITEM-06",
+      "titulo": "",
+      "status": "pendente",
+      "nota": "Distinguir camada HTML/JS de produção vs. Qt legado"
+    },
+    {
+      "id": "ITEM-07",
+      "titulo": "",
+      "status": "pendente",
+      "nota": "Duas dinâmicas de Desfazer distintas — não confundir"
+    },
+    {
+      "id": "ITEM-08",
+      "titulo": "",
+      "status": "em_andamento",
+      "nota": "Pode ser fundação arquitetural dos itens 3 e 4 — priorizar"
+    },
+    {
+      "id": "ITEM-09",
+      "titulo": "",
+      "status": "pendente",
+      "nota": ""
+    }
+  ],
+
+  "roadmap": {
+    "now": [],
+    "next": [],
+    "later": []
+  },
+
+  "pendencias": [],
+
+  "dividas_sincronia": [],
+
+  "historico_sessoes": [
+    {
+      "sessao": 18,
+      "data": "2026-07-07",
+      "resumo": "",
+      "origem": "claude_code"
+    }
+  ]
+}

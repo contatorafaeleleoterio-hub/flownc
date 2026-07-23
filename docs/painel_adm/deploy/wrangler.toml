@@ -1,0 +1,6 @@
+name = "flownc-painel"
+pages_build_output_dir = "."
+compatibility_date = "2026-07-03"
+[[kv_namespaces]]
+binding = "FLOWNC_PAINEL"
+id = "41d56030e078463fbe919d04491648dd"

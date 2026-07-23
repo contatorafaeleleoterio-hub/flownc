@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC — Painel de Gestão</title>
+<style>
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("../../flownc/assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
+
+  :root{
+    --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-20:20px;
+    --sp-24:24px; --sp-32:32px; --sp-40:40px;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    --radius-xs:2px; --radius-sm:4px; --radius-md:8px; --radius-lg:14px; --radius-pill:999px;
+    --h-top:54px; --h-bottom:40px;
+    --t-fast:.12s; --t:.18s; --t-slow:.3s; --ease:cubic-bezier(.4,0,.2,1);
+    --brand-blue:#2E6BE6; --brand-orange:#E85D04;
+    --on-accent:#21130A; --on-sec:#FFFFFF;
+
+    --bg:#0E1421; --surface:#161E2C; --surface-2:#1E2838; --rail:#0C1320;
+    --border:#2A3543; --border-strong:#3C4A5C;
+    --tx-1:#E9EEF6; --tx-2:#A6B3C6; --tx-3:#7E8DA3;
+    --accent:#F26511; --accent-hv:#FF7A2E; --accent-bg:#2A1E14; --accent-bd:#5A3A1E;
+    --sec:#2A3543; --sec-hv:#384556; --sec-tint:#1D2733;
+    --ok:#62D27D; --ok-bg:#15251C; --ok-bd:#2E5A38;
+    --warn:#ECC25A; --warn-bg:#2A2414; --warn-bd:#5A4A1E;
+    --err:#FB7065; --err-bg:#2A1816; --err-bd:#5A2A26;
+    --info:#5AA0FF; --info-bg:#11223A; --info-bd:#244A70;
+    --purple:#9E8CFB; --purple-bg:#211C3A; --purple-bd:#3E3570;
+    --scrim:rgba(4,7,13,.64);
+    --ring:0 0 0 3px rgba(90,160,255,.50);
+    --shadow:0 6px 20px rgba(0,0,0,.45);
+    --shadow-2:0 18px 44px rgba(0,0,0,.58);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;overflow:hidden;font-family:var(--sans);background:var(--bg);color:var(--tx-1);font-size:14px;-webkit-font-smoothing:antialiased;}
+  button,input,textarea,select{font-family:inherit;}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+  :focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--radius-sm);}
+
+  .app{display:flex;flex-direction:column;height:100vh;overflow:hidden;background:var(--bg);}
+  .app-body{flex:1;display:flex;min-height:0;}
+  .content{flex:1;display:flex;flex-direction:column;min-width:0;overflow-y:auto;}
+  .screen{display:none;flex-direction:column;flex:1;}
+  .screen.active{display:flex;}
+  .pad{padding:var(--sp-24);display:flex;flex-direction:column;gap:var(--sp-24);max-width:1100px;width:100%;margin:0 auto;}
+
+  /* Topbar */
+  .topbar{flex:none;height:var(--h-top);display:flex;align-items:center;gap:var(--sp-16);padding:0 var(--sp-20);background:var(--surface);border-bottom:1px solid var(--border);border-top:3px solid var(--brand-blue);z-index:30;}
+  .topbar__brand{display:flex;align-items:center;gap:8px;flex:none;font:700 15px/1 var(--sans);color:var(--tx-1);}
+  .topbar__brand .r{font-size:9px;color:var(--tx-3);}
+  .topbar__ver{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px;cursor:pointer;}
+  .topbar__ver-num{font:600 11px/1 var(--mono);color:var(--tx-3);}
+  .topbar__ver-trial{font:700 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--info);background:var(--info-bg);border:1px solid var(--info-bd);border-radius:var(--radius-pill);padding:3px 7px;}
+  .topbar__divider{width:1px;height:26px;background:var(--border);}
+  .topbar__title{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .topbar__crumb{font:600 11px/1 var(--sans);color:var(--tx-3);letter-spacing:.02em;}
+  .topbar__screen{font:700 16px/1.1 var(--sans);color:var(--tx-1);}
+  .topbar__spacer{flex:1;}
+  .save-indicator{display:flex;align-items:center;gap:6px;font:500 12px/1 var(--sans);color:var(--tx-3);transition:color var(--t),opacity var(--t);opacity:0;}
+  .save-indicator.show{opacity:1;}
+  .save-indicator.ok{color:var(--ok);}
+  .save-indicator .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .tb-ic{width:36px;height:36px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--tx-2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t),color var(--t);}
+  .tb-ic:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .tb-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* Sidebar */
+  .sbnav{width:210px;flex:none;background:var(--rail);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:var(--sp-8);overflow-y:auto;}
+  .sbnav__list{list-style:none;flex:1;display:flex;flex-direction:column;gap:1px;padding-top:var(--sp-8);}
+  .sbnav__item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-md);min-height:36px;cursor:pointer;color:var(--tx-2);border:none;background:transparent;text-align:left;font:600 12px/1.05 var(--sans);width:100%;transition:background var(--t),color var(--t);}
+  .sbnav__item:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .sbnav__item.active{background:var(--accent);color:var(--on-accent);}
+  .sbnav__ic{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--tx-3);}
+  .sbnav__ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .sbnav__item:hover .sbnav__ic{color:var(--tx-1);}
+  .sbnav__item.active .sbnav__ic{color:var(--on-accent);}
+  .sbnav__count{margin-left:auto;font:600 10px/1 var(--mono);color:var(--tx-3);background:var(--surface-2);border-radius:var(--radius-pill);padding:2px 6px;}
+  .sbnav__item.active .sbnav__count{background:rgba(33,19,10,.25);color:var(--on-accent);}
+  .sbnav__sep{height:1px;background:var(--border);margin:8px 4px;}
+  .sbnav__foot{margin-top:auto;padding:10px 4px 4px;font:400 11px/1.4 var(--sans);color:var(--tx-3);border-top:1px solid var(--border);}
+
+  /* Section headers */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .sec-head h2{font:700 18px/1.2 var(--sans);color:var(--tx-1);}
+  .sec-head .hint{font:400 12px/1.4 var(--sans);color:var(--tx-3);}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);border-radius:var(--radius-sm);padding:8px 12px;cursor:pointer;border:1px solid var(--border);background:var(--surface-2);color:var(--tx-2);transition:background var(--t),color var(--t),border-color var(--t);}
+  .btn:hover{background:var(--sec-hv);color:var(--tx-1);}
+  .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+  .btn.cta{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .btn.cta:hover{background:var(--accent-hv);border-color:var(--accent-hv);}
+  .btn.ghost{background:transparent;border-color:transparent;}
+  .btn.ghost:hover{background:var(--sec-tint);border-color:transparent;}
+  .btn.xs{padding:5px 9px;font-size:11px;}
+  .btn.danger{color:var(--err);}
+  .btn.danger:hover{background:var(--err-bg);border-color:var(--err-bd);}
+  .icon-btn{width:26px;height:26px;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--tx-3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t),color var(--t);flex:none;}
+  .icon-btn:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .icon-btn.danger:hover{background:var(--err-bg);color:var(--err);}
+  .icon-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
+
+  /* Stat cards */
+  .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-12);}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-16);display:flex;flex-direction:column;gap:6px;}
+  .stat-card__label{font:600 11px/1 var(--sans);color:var(--tx-3);text-transform:uppercase;letter-spacing:.05em;}
+  .stat-card__value{font:700 26px/1 var(--sans);color:var(--tx-1);}
+  .stat-card__sub{font:400 11px/1.4 var(--sans);color:var(--tx-2);}
+  .stat-card.warn .stat-card__value{color:var(--warn);}
+  .stat-card.err .stat-card__value{color:var(--err);}
+  .stat-card.ok .stat-card__value{color:var(--ok);}
+
+  /* Alert */
+  .alert-banner{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-12) var(--sp-16);background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--radius-md);color:var(--warn);font:600 13px/1.4 var(--sans);}
+  .alert-banner svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;flex:none;}
+  .alert-banner .txt{flex:1;}
+  .alert-banner a{color:inherit;text-decoration:underline;}
+
+  /* Gates */
+  .gates-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-20) var(--sp-24);}
+  .gates{display:flex;justify-content:space-between;align-items:flex-start;}
+  .gate-item{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;}
+  .gate-circle{width:36px;height:36px;border-radius:50%;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--sans);color:var(--tx-3);flex:none;background:var(--surface);}
+  .gate-circle.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-bg);}
+  .gate-circle.done{background:var(--ok);border-color:var(--ok);color:#0B1F12;}
+  .gate-circle.done svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;}
+  .gate-label{font:600 11px/1.2 var(--sans);color:var(--tx-2);text-align:center;}
+  .gate-item.active .gate-label{color:var(--tx-1);}
+  .gate-row{display:flex;align-items:center;width:100%;}
+  .gate-line{flex:1;height:2px;background:var(--border);margin-top:17px;}
+  .gate-line.done{background:var(--ok);}
+
+  /* Cards generic (roadmap / pendencias) */
+  .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-16);}
+  .col-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-12);}
+  .col-title h3{font:700 13px/1 var(--sans);color:var(--tx-2);text-transform:uppercase;letter-spacing:.04em;}
+  .col-title .cnt{font:600 10px/1 var(--mono);color:var(--tx-3);}
+  .card-list{display:flex;flex-direction:column;gap:8px;min-height:40px;}
+  .item-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-12) var(--sp-14);display:flex;flex-direction:column;gap:6px;position:relative;}
+  .item-card:hover{border-color:var(--border-strong);}
+  .item-card:hover .item-card__actions{opacity:1;}
+  .item-card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .item-card__title{font:600 13px/1.3 var(--sans);color:var(--tx-1);}
+  .item-card__desc{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
+  .item-card__actions{display:flex;gap:2px;opacity:0;transition:opacity var(--t);flex:none;}
+  .badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--radius-pill);font:600 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;width:fit-content;}
+  .badge.produto{background:var(--info-bg);color:var(--info);}
+  .badge.tecnico{background:var(--sec-tint);color:var(--tx-2);}
+  .badge.negocio{background:var(--ok-bg);color:var(--ok);}
+  .add-card-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px dashed var(--border-strong);border-radius:var(--radius-md);color:var(--tx-3);font:600 12px/1 var(--sans);cursor:pointer;background:transparent;transition:background var(--t),color var(--t),border-color var(--t);}
+  .add-card-btn:hover{background:var(--sec-tint);color:var(--tx-1);border-color:var(--tx-3);}
+  .add-card-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+
+  /* Items (9 ITEMs) */
+  .item-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-14) var(--sp-16);display:flex;align-items:flex-start;gap:var(--sp-12);}
+  .item-row:hover{border-color:var(--border-strong);}
+  .item-row:hover .item-card__actions{opacity:1;}
+  .item-id{font:700 12px/1 var(--mono);color:var(--tx-3);width:66px;flex:none;padding-top:2px;}
+  .item-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+  .item-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .item-title-line .titulo{font:600 13px/1.3 var(--sans);color:var(--tx-1);}
+  .item-title-line .titulo.empty{color:var(--tx-3);font-weight:400;font-style:italic;}
+  .item-nota{font:400 12px/1.4 var(--sans);color:var(--tx-2);}
+  .status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--radius-pill);font:600 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;flex:none;border:1px solid transparent;cursor:pointer;}
+  .status-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .status-pill.concluido{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);}
+  .status-pill.em_andamento{background:var(--info-bg);color:var(--info);border-color:var(--info-bd);}
+  .status-pill.pendente{background:var(--surface-2);color:var(--tx-3);border-color:var(--border);}
+  .status-pill.bloqueado{background:var(--err-bg);color:var(--err);border-color:var(--err-bd);}
+  .status-menu{position:absolute;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow);padding:4px;z-index:50;display:none;flex-direction:column;gap:2px;min-width:140px;}
+  .status-menu.open{display:flex;}
+  .status-menu button{text-align:left;padding:6px 8px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--tx-2);font:600 11px/1 var(--sans);cursor:pointer;display:flex;align-items:center;gap:6px;}
+  .status-menu button:hover{background:var(--sec-tint);color:var(--tx-1);}
+  .status-menu button .dot{width:6px;height:6px;border-radius:50%;}
+
+  /* Edit mode fields */
+  .edit-field{width:100%;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px 8px;color:var(--tx-1);font:inherit;font-size:13px;}
+  .edit-field:focus{border-color:var(--accent);}
+  textarea.edit-field{resize:vertical;min-height:44px;font-size:12px;}
+  .edit-actions{display:flex;gap:6px;margin-top:4px;}
+
+  /* Historico */
+  .hist-row{display:flex;gap:var(--sp-16);padding:var(--sp-12) 0;border-bottom:1px solid var(--border);}
+  .hist-row:last-child{border-bottom:none;}
+  .hist-num{font:700 13px/1 var(--mono);color:var(--tx-3);width:70px;flex:none;}
+  .hist-body{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .hist-date{font:600 11px/1 var(--sans);color:var(--tx-3);}
+  .hist-resumo{font:400 13px/1.4 var(--sans);color:var(--tx-1);}
+  .hist-origem{font:600 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--tx-3);}
+  .hist-origem.claude_code{color:var(--purple);}
+
+  .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:var(--sp-32) var(--sp-16);color:var(--tx-3);text-align:center;}
+  .empty-state svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.6;opacity:.6;}
+  .empty-state .t{font:600 13px/1.3 var(--sans);color:var(--tx-2);}
+  .empty-state .d{font:400 12px/1.4 var(--sans);max-width:280px;}
+
+  .footer-bar{flex:none;height:var(--h-bottom);display:flex;align-items:center;justify-content:space-between;padding:0 var(--sp-20);background:var(--surface);border-top:1px solid var(--border);color:var(--tx-3);font:500 11px/1.4 var(--sans);}
+</style>
+</head>
+<body class="app">
+
+  <header class="topbar">
+    <div class="topbar__brand">FlowNC<span class="r">®</span></div>
+    <button class="topbar__ver" type="button">
+      <span class="topbar__ver-num">v4.0</span>
+      <span class="topbar__ver-trial">Trial</span>
+    </button>
+    <div class="topbar__divider"></div>
+    <div class="topbar__title">
+      <span class="topbar__crumb">Painel de gestão</span>
+      <span class="topbar__screen" id="top-screen">Visão geral</span>
+    </div>
+    <div class="topbar__spacer"></div>
+    <span class="save-indicator" id="save-indicator"><span class="dot"></span><span id="save-txt">Salvo</span></span>
+    <button class="tb-ic" title="Ajuda" aria-label="Ajuda">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .2c0 1.8-2.5 2-2.5 3.8"/><path d="M12 17h.01"/></svg>
+    </button>
+  </header>
+
+  <div class="app-body">
+    <nav class="sbnav" aria-label="Navegação principal">
+      <ul class="sbnav__list" role="list">
+        <li role="none"><button class="sbnav__item active" data-sc="dash" onclick="goScreen('dash')">
+          <span class="sbnav__ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          Visão geral
+        </button></li>
+        <li role="none"><button class="sbnav__item" data-sc="itens" onclick="goScreen('itens')">
+          <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          Itens (9)
+          <span class="sbnav__count" id="nav-itens-count">0/9</span>
+        </button></li>
+        <li role="none"><button class="sbnav__item" data-sc="roadmap" onclick="goScreen('roadmap')">
+          <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          Roadmap
+        </button></li>
+        <li role="none"><button class="sbnav__item" data-sc="pendencias" onclick="goScreen('pendencias')">
+          <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+          Pendências
+          <span class="sbnav__count" id="nav-pend-count">0</span>
+        </button></li>
+        <li role="none"><button class="sbnav__item" data-sc="history" onclick="goScreen('history')">
+          <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg></span>
+          Histórico
+        </button></li>
+      </ul>
+      <div class="sbnav__foot">Uso pessoal · Mestre do projeto</div>
+    </nav>
+
+    <div class="content">
+
+      <!-- ===== VISÃO GERAL ===== -->
+      <div class="screen active" id="sc-dash"><div class="pad">
+
+        <div class="alert-banner" id="dash-alert" style="display:none">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span class="txt" id="dash-alert-txt"></span>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-card__label">Gate atual</span>
+            <span class="stat-card__value" id="stat-gate">—</span>
+            <span class="stat-card__sub" id="stat-gate-sub">—</span>
+          </div>
+          <div class="stat-card ok">
+            <span class="stat-card__label">Itens concluídos</span>
+            <span class="stat-card__value" id="stat-itens">0/9</span>
+            <span class="stat-card__sub">Refatoração do painel</span>
+          </div>
+          <div class="stat-card warn">
+            <span class="stat-card__label">Dívidas de sincronia</span>
+            <span class="stat-card__value" id="stat-dividas">0</span>
+            <span class="stat-card__sub">mockup/DS ↔ app</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__label">Pendências</span>
+            <span class="stat-card__value" id="stat-pend">0</span>
+            <span class="stat-card__sub">não triadas</span>
+          </div>
+        </div>
+
+        <div class="gates-card">
+          <div class="sec-head" style="margin-bottom:16px">
+            <h2 style="font-size:14px">Progresso do projeto</h2>
+            <span class="hint">clique num gate para marcar como atual</span>
+          </div>
+          <div class="gates" id="gates-row"></div>
+        </div>
+
+        <div>
+          <div class="sec-head" style="margin-bottom:12px">
+            <h2 style="font-size:14px">Itens em andamento</h2>
+            <button class="btn ghost xs" onclick="goScreen('itens')">Ver todos os 9 →</button>
+          </div>
+          <div class="card-list" id="dash-itens-ativos"></div>
+        </div>
+
+      </div></div>
+
+      <!-- ===== ITENS (9 ITEMs) ===== -->
+      <div class="screen" id="sc-itens"><div class="pad">
+        <div class="sec-head">
+          <h2>Itens da refatoração</h2>
+          <span class="hint">ITEM-01 a ITEM-09 · docs/PLANEJAMENTO/REFATORACAO-2026-06-29/</span>
+        </div>
+        <div class="card-list" id="itens-list" style="gap:10px"></div>
+      </div></div>
+
+      <!-- ===== ROADMAP ===== -->
+      <div class="screen" id="sc-roadmap"><div class="pad">
+        <div class="sec-head">
+          <h2>Roadmap</h2>
+          <span class="hint">produto · técnico · negócio</span>
+        </div>
+        <div class="cols-3">
+          <div>
+            <div class="col-title"><h3>Now</h3><span class="cnt" id="cnt-now">0</span></div>
+            <div class="card-list" id="col-now"></div>
+            <div style="margin-top:8px"><button class="add-card-btn" onclick="addRoadmapItem('now')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button></div>
+          </div>
+          <div>
+            <div class="col-title"><h3>Next</h3><span class="cnt" id="cnt-next">0</span></div>
+            <div class="card-list" id="col-next"></div>
+            <div style="margin-top:8px"><button class="add-card-btn" onclick="addRoadmapItem('next')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button></div>
+          </div>
+          <div>
+            <div class="col-title"><h3>Later</h3><span class="cnt" id="cnt-later">0</span></div>
+            <div class="card-list" id="col-later"></div>
+            <div style="margin-top:8px"><button class="add-card-btn" onclick="addRoadmapItem('later')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button></div>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- ===== PENDÊNCIAS ===== -->
+      <div class="screen" id="sc-pendencias"><div class="pad">
+        <div class="sec-head">
+          <h2>Pendências</h2>
+          <span class="hint">itens soltos, sem gate ou item definido ainda</span>
+        </div>
+        <div class="card-list" id="pend-list" style="gap:8px"></div>
+        <button class="add-card-btn" onclick="addPendencia()" style="max-width:220px"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar pendência</button>
+      </div></div>
+
+      <!-- ===== HISTÓRICO ===== -->
+      <div class="screen" id="sc-history"><div class="pad">
+        <div class="sec-head">
+          <h2>Histórico de sessões</h2>
+          <span class="hint">preenchido pelo Claude Code ao fim de cada sessão</span>
+        </div>
+        <div id="hist-list"></div>
+      </div></div>
+
+    </div>
+  </div>
+
+  <footer class="footer-bar">
+    <span id="footer-sync">—</span>
+    <span>Painel pessoal · não faz parte do produto FlowNC</span>
+  </footer>
+
+<script>
+/* ============================================================
+   ESTADO — hoje em memória; trocar por fetch('/api/estado') e
+   POST no salvar quando a API Cloudflare estiver publicada.
+   ============================================================ */
+let estado = {
+  gates: [
+    { id:1, nome:"Descoberta", status:"done" },
+    { id:2, nome:"Viabilidade", status:"done" },
+    { id:3, nome:"Planejamento", status:"done" },
+    { id:4, nome:"Construção", status:"done" },
+    { id:5, nome:"Testes & QA", status:"done" },
+    { id:6, nome:"Implantação", status:"active" },
+    { id:7, nome:"Operação", status:"pending" }
+  ],
+  itens: [
+    { id:"ITEM-01", titulo:"", status:"concluido", nota:"" },
+    { id:"ITEM-02", titulo:"", status:"pendente", nota:"" },
+    { id:"ITEM-03", titulo:"", status:"bloqueado", nota:"Suspeita de dependência do ITEM-08" },
+    { id:"ITEM-04", titulo:"", status:"bloqueado", nota:"Suspeita de dependência do ITEM-08" },
+    { id:"ITEM-05", titulo:"", status:"pendente", nota:"" },
+    { id:"ITEM-06", titulo:"", status:"pendente", nota:"Distinguir camada HTML/JS vs. Qt legado" },
+    { id:"ITEM-07", titulo:"", status:"pendente", nota:"Duas dinâmicas de Desfazer distintas" },
+    { id:"ITEM-08", titulo:"", status:"em_andamento", nota:"Possível fundação dos itens 3 e 4 — priorizar" },
+    { id:"ITEM-09", titulo:"", status:"pendente", nota:"" }
+  ],
+  roadmap: { now:[], next:[], later:[] },
+  pendencias: [],
+  dividas_sincronia: [],
+  historico_sessoes: [
+    { sessao:18, data:"2026-07-07", resumo:"", origem:"claude_code" }
+  ]
+};
+
+const STATUS_META = {
+  concluido:   { label:"Concluído",    color:"var(--ok)" },
+  em_andamento:{ label:"Em andamento", color:"var(--info)" },
+  pendente:    { label:"Pendente",     color:"var(--tx-3)" },
+  bloqueado:   { label:"Bloqueado",    color:"var(--err)" }
+};
+
+function markDirty(){
+  const ind = document.getElementById('save-indicator');
+  const txt = document.getElementById('save-txt');
+  ind.classList.remove('ok'); ind.classList.add('show');
+  txt.textContent = 'Alterações não salvas';
+}
+function markSaved(){
+  const ind = document.getElementById('save-indicator');
+  const txt = document.getElementById('save-txt');
+  ind.classList.add('show','ok');
+  txt.textContent = 'Salvo';
+  document.getElementById('footer-sync').textContent = 'Última alteração: agora';
+  setTimeout(()=>ind.classList.remove('show'), 2000);
+}
+// Placeholder do POST real. Quando a API estiver publicada, chamar aqui.
+function persist(){ markDirty(); setTimeout(markSaved, 350); }
+
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sc-'+id).classList.add('active');
+  document.querySelectorAll('.sbnav__item').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.sbnav__item[data-sc="${id}"]`).classList.add('active');
+  const titles = {dash:'Visão geral', itens:'Itens da refatoração', roadmap:'Roadmap', pendencias:'Pendências', history:'Histórico de sessões'};
+  document.getElementById('top-screen').textContent = titles[id];
+}
+
+/* ---------- GATES ---------- */
+function renderGates(){
+  const row = document.getElementById('gates-row');
+  row.innerHTML = '';
+  estado.gates.forEach((g,i)=>{
+    if(i>0){
+      const line = document.createElement('div');
+      line.className = 'gate-line' + (estado.gates[i-1].status==='done' ? ' done':'');
+      const wrap = document.createElement('div');
+      wrap.style.cssText='display:flex;align-items:flex-start;flex:1;margin-top:0';
+    }
+  });
+  // build with connecting lines inline
+  let html = '<div style="display:flex;align-items:flex-start;width:100%">';
+  estado.gates.forEach((g,i)=>{
+    const doneIcon = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+    html += `<div class="gate-item ${g.status==='active'?'active':''}" style="flex:${i===0||i===estado.gates.length-1?'0 0 auto':'1'};min-width:60px" onclick="setActiveGate(${g.id})">
+      <div class="gate-circle ${g.status}">${g.status==='done'?doneIcon:g.id}</div>
+      <span class="gate-label">${g.nome}</span>
+    </div>`;
+    if(i < estado.gates.length-1){
+      html += `<div class="gate-line ${g.status==='done'?'done':''}"></div>`;
+    }
+  });
+  html += '</div>';
+  row.innerHTML = html;
+
+  const active = estado.gates.find(g=>g.status==='active');
+  const doneCount = estado.gates.filter(g=>g.status==='done').length;
+  document.getElementById('stat-gate').textContent = active ? active.id : (doneCount+1<=estado.gates.length ? doneCount+1 : '—');
+  document.getElementById('stat-gate-sub').textContent = active ? active.nome : '—';
+}
+function setActiveGate(id){
+  estado.gates.forEach(g=>{
+    if(g.id < id) g.status='done';
+    else if(g.id === id) g.status='active';
+    else g.status='pending';
+  });
+  renderGates();
+  persist();
+}
+
+/* ---------- ITENS ---------- */
+function statusPillHtml(status, onClick){
+  const m = STATUS_META[status];
+  return `<span class="status-pill ${status}" onclick="${onClick}"><span class="dot"></span>${m.label}</span>`;
+}
+function renderItens(){
+  const list = document.getElementById('itens-list');
+  list.innerHTML = '';
+  estado.itens.forEach((it, idx)=>{
+    const el = document.createElement('div');
+    el.className = 'item-row';
+    el.id = 'item-row-'+idx;
+    el.innerHTML = itemRowView(it, idx);
+    list.appendChild(el);
+  });
+
+  const total = estado.itens.length;
+  const concl = estado.itens.filter(i=>i.status==='concluido').length;
+  const ativos = estado.itens.filter(i=>i.status==='em_andamento');
+  document.getElementById('nav-itens-count').textContent = `${concl}/${total}`;
+  document.getElementById('stat-itens').textContent = `${concl}/${total}`;
+
+  const dashList = document.getElementById('dash-itens-ativos');
+  if(ativos.length === 0){
+    dashList.innerHTML = `<div class="empty-state" style="padding:24px 16px">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="t">Nenhum item em andamento agora</span>
+    </div>`;
+  } else {
+    dashList.innerHTML = ativos.map(it=>`
+      <div class="item-card">
+        <div class="item-card__top">
+          <span class="item-card__title">${it.id}${it.titulo?' — '+escapeHtml(it.titulo):''}</span>
+          ${statusPillHtml(it.status,'')}
+        </div>
+        ${it.nota?`<span class="item-card__desc">${escapeHtml(it.nota)}</span>`:''}
+      </div>`).join('');
+  }
+}
+function itemRowView(it, idx){
+  const tituloClass = it.titulo ? 'titulo' : 'titulo empty';
+  const tituloTxt = it.titulo || 'sem título — clique em editar';
+  return `
+    <span class="item-id">${it.id}</span>
+    <div class="item-body">
+      <div class="item-title-line">
+        <span class="${tituloClass}">${escapeHtml(tituloTxt)}</span>
+      </div>
+      ${it.nota ? `<span class="item-nota">${escapeHtml(it.nota)}</span>` : ''}
+    </div>
+    <div style="position:relative;flex:none">
+      ${statusPillHtml(it.status, `toggleStatusMenu(event, 'item', ${idx})`)}
+      <div class="status-menu" id="status-menu-item-${idx}"></div>
+    </div>
+    <div class="item-card__actions">
+      <button class="icon-btn" title="Editar" aria-label="Editar item" onclick="editItem(${idx})">
+        <svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>
+      </button>
+    </div>`;
+}
+function editItem(idx){
+  const it = estado.itens[idx];
+  const row = document.getElementById('item-row-'+idx);
+  row.innerHTML = `
+    <span class="item-id">${it.id}</span>
+    <div class="item-body">
+      <input class="edit-field" id="edit-titulo-${idx}" placeholder="Título curto do item" value="${escapeAttr(it.titulo)}">
+      <textarea class="edit-field" id="edit-nota-${idx}" placeholder="Nota, dependência, observação...">${escapeHtml(it.nota)}</textarea>
+      <div class="edit-actions">
+        <button class="btn cta xs" onclick="saveItem(${idx})">Salvar</button>
+        <button class="btn ghost xs" onclick="renderItens()">Cancelar</button>
+      </div>
+    </div>`;
+  document.getElementById('edit-titulo-'+idx).focus();
+}
+function saveItem(idx){
+  estado.itens[idx].titulo = document.getElementById('edit-titulo-'+idx).value.trim();
+  estado.itens[idx].nota = document.getElementById('edit-nota-'+idx).value.trim();
+  renderItens();
+  persist();
+}
+function toggleStatusMenu(ev, kind, idx){
+  ev.stopPropagation();
+  document.querySelectorAll('.status-menu.open').forEach(m=>m.classList.remove('open'));
+  const menu = document.getElementById(`status-menu-${kind}-${idx}`);
+  menu.innerHTML = Object.entries(STATUS_META).map(([key,m])=>
+    `<button onclick="setItemStatus(${idx},'${key}')"><span class="dot" style="background:${m.color}"></span>${m.label}</button>`
+  ).join('');
+  menu.classList.add('open');
+}
+function setItemStatus(idx, status){
+  estado.itens[idx].status = status;
+  document.querySelectorAll('.status-menu.open').forEach(m=>m.classList.remove('open'));
+  renderItens();
+  persist();
+}
+document.addEventListener('click', ()=>document.querySelectorAll('.status-menu.open').forEach(m=>m.classList.remove('open')));
+
+/* ---------- ROADMAP ---------- */
+function renderRoadmap(){
+  ['now','next','later'].forEach(col=>{
+    const wrap = document.getElementById('col-'+col);
+    const items = estado.roadmap[col];
+    document.getElementById('cnt-'+col).textContent = items.length;
+    if(items.length === 0){
+      wrap.innerHTML = `<div class="empty-state" style="padding:20px 12px"><span class="d">Nenhum item aqui ainda.</span></div>`;
+      return;
+    }
+    wrap.innerHTML = items.map((it, i)=>`
+      <div class="item-card">
+        <div class="item-card__top">
+          <span class="item-card__title">${escapeHtml(it.titulo)}</span>
+          <div class="item-card__actions">
+            <button class="icon-btn danger" title="Remover" aria-label="Remover" onclick="removeRoadmapItem('${col}',${i})">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/></svg>
+            </button>
+          </div>
+        </div>
+        ${it.desc?`<span class="item-card__desc">${escapeHtml(it.desc)}</span>`:''}
+        <span class="badge ${it.categoria}">${it.categoria}</span>
+      </div>`).join('');
+  });
+}
+function addRoadmapItem(col){
+  const titulo = prompt('Título do item:');
+  if(!titulo) return;
+  const categoria = (prompt('Categoria — produto, tecnico ou negocio:','tecnico')||'tecnico').toLowerCase();
+  const cat = ['produto','tecnico','negocio'].includes(categoria) ? categoria : 'tecnico';
+  estado.roadmap[col].push({ titulo, desc:'', categoria: cat });
+  renderRoadmap();
+  persist();
+}
+function removeRoadmapItem(col, i){
+  estado.roadmap[col].splice(i,1);
+  renderRoadmap();
+  persist();
+}
+
+/* ---------- PENDÊNCIAS ---------- */
+function renderPendencias(){
+  const list = document.getElementById('pend-list');
+  document.getElementById('nav-pend-count').textContent = estado.pendencias.length;
+  document.getElementById('stat-pend').textContent = estado.pendencias.length;
+  const alertEl = document.getElementById('dash-alert');
+  const urgentes = estado.pendencias.filter(p=>p.urgente);
+  if(urgentes.length){
+    alertEl.style.display='flex';
+    document.getElementById('dash-alert-txt').textContent = `${urgentes.length} pendência${urgentes.length>1?'s':''} urgente${urgentes.length>1?'s':''}: ${urgentes.map(p=>p.texto).join(', ')}`;
+  } else {
+    alertEl.style.display='none';
+  }
+  if(estado.pendencias.length===0){
+    list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="t">Nenhuma pendência</span><span class="d">Tudo triado por enquanto.</span></div>`;
+    return;
+  }
+  list.innerHTML = estado.pendencias.map((p,i)=>`
+    <div class="item-card" style="flex-direction:row;align-items:center;justify-content:space-between">
+      <span class="item-card__title" style="${p.urgente?'color:var(--warn)':''}">${p.urgente?'⚠ ':''}${escapeHtml(p.texto)}</span>
+      <div class="item-card__actions" style="opacity:1">
+        <button class="icon-btn danger" title="Remover" onclick="removePendencia(${i})">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/></svg>
+        </button>
+      </div>
+    </div>`).join('');
+}
+function addPendencia(){
+  const texto = prompt('Descrever a pendência:');
+  if(!texto) return;
+  const urgente = confirm('Marcar como urgente?');
+  estado.pendencias.push({ texto, urgente });
+  renderPendencias();
+  persist();
+}
+function removePendencia(i){
+  estado.pendencias.splice(i,1);
+  renderPendencias();
+  persist();
+}
+
+/* ---------- HISTÓRICO (somente leitura — escrito pelo Claude Code) ---------- */
+function renderHistorico(){
+  const list = document.getElementById('hist-list');
+  if(estado.historico_sessoes.length===0){
+    list.innerHTML = `<div class="empty-state"><span class="t">Nenhuma sessão registrada ainda</span></div>`;
+    return;
+  }
+  list.innerHTML = [...estado.historico_sessoes].reverse().map(h=>`
+    <div class="hist-row">
+      <span class="hist-num">#${h.sessao}</span>
+      <div class="hist-body">
+        <span class="hist-date">${h.data}</span>
+        <span class="hist-resumo">${h.resumo ? escapeHtml(h.resumo) : '<span style="color:var(--tx-3);font-style:italic">sem resumo registrado</span>'}</span>
+        <span class="hist-origem ${h.origem}">${h.origem === 'claude_code' ? 'Claude Code' : 'Manual'}</span>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------- Dívidas de sincronia (usadas só no stat card por ora) ---------- */
+function renderDividas(){
+  document.getElementById('stat-dividas').textContent = estado.dividas_sincronia.length;
+}
+
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s); }
+
+function renderAll(){
+  renderGates();
+  renderItens();
+  renderRoadmap();
+  renderPendencias();
+  renderHistorico();
+  renderDividas();
+}
+
+document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+</body>
+</html>

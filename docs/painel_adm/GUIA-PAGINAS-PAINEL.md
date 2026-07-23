@@ -8,8 +8,9 @@ Este guia detalha o funcionamento, arquitetura e manual de cada tela do **Painel
 
 O Painel de Gestão V4 foi construído para funcionar de forma online e desacoplada, utilizando a infraestrutura serveless da **Cloudflare**:
 
-*   **Front-end (Cloudflare Pages)**: Servido de forma estática via `FlowNC-Painel-v4.html` (não requer compilação ou dependências externas, utiliza o Design System próprio do FlowNC).
-*   **Back-end (Cloudflare Worker)**: Gerencia as requisições de API sob o arquivo `worker.js`.
+*   **Hospedagem & URL de Produção**: Projeto Cloudflare Pages dedicado **`flownc-painel`** rodando em **`https://flownc-painel.pages.dev`**.
+*   **Front-end (Cloudflare Pages)**: Servido de forma estática via `index.html` (portado do `FlowNC-Painel-v4.html`, utiliza o Design System próprio do FlowNC).
+*   **Back-end (Pages Functions)**: Gerencia as rotas de API em `deploy/functions/api/` (`_auth.js`, `login.js`, `logout.js`, `estado.js`).
 *   **Banco de Dados (Cloudflare KV)**:
     *   `flownc:painel`: Armazena o JSON de estado do projeto (Gates, Itens, Roadmap, Pendências, Dívidas e Histórico).
     *   `session:<token>`: Mantém os tokens de sessão ativos de humanos para autenticação via cookies `HttpOnly`.

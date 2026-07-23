@@ -1,16 +1,18 @@
-# Handoff — FlowNC — 2026-07-23 (Plano de deploy do Painel de Gestão + regra "opção evidente")
+# Handoff — FlowNC — 2026-07-23 (Deploy do Painel de Gestão FlowNC na Cloudflare Pages)
 
-Status: planejamento + regra gravada. NÃO bumpa versão (nada em `flownc/` nem contrato `01`; VERSION segue `4.0.4-beta`). Branch `preview-melhorias`.
+Status: CONCLUÍDO (21/21 passos do plano executados com sucesso). NÃO bumpa versão (ferramenta admin / infra; `flownc/` e contrato visual `01` intocados; VERSION segue `4.0.4-beta`). Branch `main`.
 Feito nesta sessão:
-- **Explicado o painel** ao Mestre: hoje está PRONTO como arquivos mas DESCONECTADO (sem back-end no ar). "API" = o Worker (porteiro+cofre entre página e banco KV), 4 rotas (login/logout/GET+POST estado). Custo = **R$ 0** (plano grátis Cloudflare). É ferramenta de gestão do projeto, NÃO ligada ao app FlowNC.exe.
-- **Descoberta técnica-chave:** `worker.js` está como Worker isolado (`export default {fetch}`), mas o projeto usa **Pages + Functions** (`functions/api/*.js`, ver `docs/site/functions/api/lead.js`). A página chama `/api/` relativo → precisa CONVERTER o worker pro formato Functions (mesmo domínio, cookie cola, sem CORS).
-- **Plano de deploy escrito** em `docs/painel_adm/PLANO-DEPLOY-PAINEL.md` (9 passos: pasta deploy → converter 4 funções → wrangler.toml → criar KV + semear estado → 2 secrets → deploy → verificação). Decisões: hospedagem = **projeto Pages próprio isolado** (`flownc-painel`); segredos = eu gero senha+token e entrego.
-- **Regra nova "opção evidente"** gravada (feedback do Mestre: perguntei Pages-próprio×junto quando a melhor era evidente): opção evidente pela lógica/segurança → decidir sem perguntar; só perguntar em trade-off real e **já direcionando** a melhor/diferença, simples e curto. Em `~/.claude/CLAUDE.md` (Decisão), memória `decisao-obvia-nao-perguntar`, `MEMORY.md`.
-Onde parou: plano do painel salvo, **aguardando "pode seguir"** pra implementar (não iniciado). Regra já ativa.
-Próximo passo: executar `docs/painel_adm/PLANO-DEPLOY-PAINEL.md` (prompt de execução entregue no chat).
-Blockers: nenhum. Nota: `wrangler login` pode ter expirado (renovar se pedir).
-Arquivos: `docs/painel_adm/PLANO-DEPLOY-PAINEL.md` (novo) · `~/.claude/CLAUDE.md` · memória `decisao-obvia-nao-perguntar` + `MEMORY.md` · `HANDOFF.md`.
+- **Deploy do Painel de Gestão V4 na Cloudflare Pages:** Projeto dedicado `flownc-painel` criado e publicado em **`https://flownc-painel.pages.dev`**.
+- **Backend portado para Pages Functions:** `worker.js` convertido em 4 rotas modulares em `docs/painel_adm/deploy/functions/api/` (`_auth.js`, `login.js`, `logout.js`, `estado.js`). Sintaxe JS 100% validada sem erros.
+- **Banco KV e Secrets configurados:** KV namespace `FLOWNC_PAINEL` criado (`id: 41d56030e078463fbe919d04491648dd`) e semeado remotamente com `schema-estado.json`. Credenciais seguras `PAINEL_SENHA` e `PAINEL_TOKEN_AGENTE` cadastradas nos secrets do projeto Cloudflare Pages (sem gravar em arquivos do repositório).
+- **Validação End-to-End (E2E):** Testes automatizados executados (`test_e2e.py`) com 100% de aprovação — tela de login 200 OK, autenticação por senha com cookie `HttpOnly`, analytics bate com schema (gate 6, progresso 71%), POST persiste no KV, logout destrói sessão e auth de agente por Bearer Token no header `Authorization` validada com sucesso.
+- **Documentação e Arquivamento:** Criado `PROTOCOLO-PAINEL-GESTAO.md`, atualizado `GUIA-PAGINAS-PAINEL.md` e arquivados os arquivos obsoletos (`FlowNC-Painel-v3.html` e `worker.js`) em `docs/painel_adm/_arquivo/` via `git mv`.
+Onde parou: Painel de Gestão online, seguro e 100% operacional no ar.
+Próximo passo: Aguardar novas diretrizes do Mestre para a próxima tarefa de desenvolvimento/implantação do FlowNC.
+Blockers: nenhum.
+Arquivos: `docs/painel_adm/deploy/*` · `docs/painel_adm/PROTOCOLO-PAINEL-GESTAO.md` · `docs/painel_adm/GUIA-PAGINAS-PAINEL.md` · `docs/painel_adm/_arquivo/*` · `HANDOFF.md`.
 Retomar com: "continuar"
+
 
 ---
 
