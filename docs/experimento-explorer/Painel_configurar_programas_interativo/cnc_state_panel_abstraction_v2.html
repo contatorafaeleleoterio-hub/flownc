@@ -1,0 +1,688 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,system-ui);font-size:13px;color:var(--text-primary);background:transparent}
+.root{padding:1rem}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:.5px solid var(--border)}
+.top-title{font-size:15px;font-weight:500}
+.top-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+.apply{background:var(--text-primary);color:var(--surface-2);border:none;border-radius:var(--radius);padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px}
+.apply i{font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.badge{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500;border:.5px solid var(--border-strong);color:var(--text-secondary);background:var(--surface-1);font-family:var(--font-mono)}
+.badge.radio{background:#E6F1FB;color:#185FA5;border-color:#B5D4F4}
+.badge.toggle{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
+.badge.seg{background:#EEEDFE;color:#534AB7;border-color:#CECBF6}
+.badge.slider{background:#FAEEDA;color:#854F0B;border-color:#FAC775}
+.badge.stepper{background:#FAECE7;color:#993C1D;border-color:#F5C4B3}
+.badge.number{background:#F1EFE8;color:#5F5E5A;border-color:#D3D1C7}
+.badge.cond{background:#FBEAF0;color:#993556;border-color:#F4C0D1}
+
+.section{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.sec-header{padding:.6rem 1rem;background:var(--surface-1);border-bottom:.5px solid var(--border);display:flex;align-items:center;gap:7px}
+.sec-header i{font-size:14px;color:var(--text-muted)}
+.sec-title{font-size:11px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em}
+.sec-tag{font-size:10px;color:var(--text-muted);margin-left:auto;font-family:var(--font-mono)}
+.row{display:flex;align-items:center;gap:10px;padding:.55rem 1rem;border-bottom:.5px solid var(--border)}
+.row:last-child{border-bottom:none}
+.row-label{font-size:12px;color:var(--text-secondary);min-width:140px;display:flex;align-items:center;gap:6px}
+.row-type{font-size:9px;padding:1px 5px;border-radius:3px;font-weight:500;font-family:var(--font-mono);flex-shrink:0}
+.row-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1}
+.row-code{font-size:10px;font-family:var(--font-mono);color:var(--text-muted);margin-left:auto;min-width:80px;text-align:right;flex-shrink:0}
+
+.seg-group{display:flex;gap:0;border:.5px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
+.seg-btn{background:var(--surface-1);border:none;padding:4px 10px;font-size:11px;cursor:pointer;color:var(--text-secondary);font-family:var(--font-mono);border-right:.5px solid var(--border)}
+.seg-btn:last-child{border-right:none}
+.seg-btn.on{background:var(--bg-accent);color:var(--text-accent);font-weight:500}
+
+.radio-group{display:flex;flex-wrap:wrap;gap:5px}
+.radio-btn{background:var(--surface-1);border:.5px solid var(--border);border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;color:var(--text-secondary);font-family:var(--font-mono);transition:all .12s}
+.radio-btn:hover{border-color:var(--border-strong);color:var(--text-primary)}
+.radio-btn.on{background:var(--bg-accent);border-color:var(--border-accent);color:var(--text-accent);font-weight:500}
+.radio-btn.safe.on{background:var(--bg-success);border-color:var(--border-success);color:var(--text-success)}
+
+.tgl{display:flex;align-items:center;gap:8px;cursor:pointer}
+.tgl-track{width:36px;height:20px;border-radius:10px;background:var(--border-strong);border:none;position:relative;cursor:pointer;transition:background .15s}
+.tgl-track.on{background:var(--text-accent)}
+.tgl-thumb{position:absolute;width:16px;height:16px;border-radius:50%;background:white;top:2px;left:2px;transition:left .15s}
+.tgl-track.on .tgl-thumb{left:18px}
+.tgl-label{font-size:11px;color:var(--text-secondary);font-family:var(--font-mono)}
+.tgl-label.on{color:var(--text-accent);font-weight:500}
+
+.numinput{width:64px;height:26px;font-size:11px;font-family:var(--font-mono);border:.5px solid var(--border);border-radius:var(--radius);background:var(--surface-1);color:var(--text-primary);padding:0 6px;text-align:right}
+.numinput:focus{outline:none;border-color:var(--border-accent)}
+.numinput-label{font-size:11px;color:var(--text-muted);font-family:var(--font-mono)}
+
+.stepper-ctrl{display:flex;align-items:center;gap:0;border:.5px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
+.step-btn{background:var(--surface-1);border:none;padding:3px 9px;font-size:14px;cursor:pointer;color:var(--text-secondary);line-height:1}
+.step-val{padding:3px 10px;font-size:12px;font-family:var(--font-mono);color:var(--text-primary);min-width:40px;text-align:center;border-left:.5px solid var(--border);border-right:.5px solid var(--border);background:var(--surface-2)}
+
+.slider-wrap{display:flex;align-items:center;gap:8px;flex:1}
+.slider-wrap input[type=range]{flex:1;min-width:80px}
+.slider-val{font-size:12px;font-weight:500;font-family:var(--font-mono);color:var(--text-accent);min-width:45px;text-align:right}
+
+.cond-reveal{background:var(--bg-accent);border:.5px solid var(--border-accent);border-radius:8px;padding:.5rem .75rem;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:.25rem 1rem .5rem}
+.cond-reveal.hidden{display:none}
+.cond-hint{font-size:10px;color:var(--text-accent);font-family:var(--font-mono)}
+.cond-note{font-size:10px;color:var(--text-muted);width:100%;margin-top:3px}
+
+.cycle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:4px;flex:1}
+.cycle-card{border:.5px solid var(--border);border-radius:6px;padding:4px 6px;cursor:pointer;font-family:var(--font-mono);font-size:10px;text-align:center;background:var(--surface-1);color:var(--text-secondary);transition:all .12s}
+.cycle-card:hover{border-color:var(--border-strong)}
+.cycle-card .g{font-size:12px;font-weight:500;display:block}
+.cycle-card .desc{font-size:9px;color:var(--text-muted);display:block;margin-top:1px}
+.cycle-card.on{background:var(--bg-accent);border-color:var(--border-accent);color:var(--text-accent)}
+.cycle-card.on .desc{color:var(--text-accent)}
+.cycle-card.safe.on{background:var(--bg-success);border-color:var(--border-success);color:var(--text-success)}
+.cycle-card.safe.on .desc{color:var(--text-success)}
+
+.nc-preview{background:var(--surface-1);border:.5px solid var(--border-strong);border-radius:10px;padding:.75rem 1rem;margin-top:.75rem}
+.nc-header{display:flex;align-items:center;gap:6px;margin-bottom:.5rem}
+.nc-header span{font-size:11px;font-weight:500;color:var(--text-secondary)}
+.nc-code{font-family:var(--font-mono);font-size:11px;color:var(--text-primary);white-space:pre;line-height:1.7;overflow-x:auto}
+.nc-code .comment{color:var(--text-muted)}
+.nc-code .keyword{color:var(--text-accent)}
+.nc-code .safe-code{color:var(--text-success)}
+.nc-code .end-code{color:#854F0B}
+
+.angle-display{width:44px;height:44px;flex-shrink:0}
+</style>
+
+<div class="root">
+  <h2 class="sr-only" style="position:absolute;left:-9999px">Painel de estados CNC Fanuc — abstração de interação e gerador de código NC</h2>
+
+  <div class="top">
+    <div>
+      <div class="top-title"><i class="ti ti-adjustments-horizontal" aria-hidden="true" style="font-size:16px"></i>&nbsp; Painel de estados CNC — abstração v2</div>
+      <div class="top-sub">Fanuc · todos os grupos modais · lógica de posicionamento automática no NC</div>
+    </div>
+    <button class="apply" onclick="applyNC()"><i class="ti ti-bolt" aria-hidden="true"></i> Aplicar no NC</button>
+  </div>
+
+  <div class="legend">
+    <span class="badge seg">SEGMENTED</span>
+    <span class="badge radio">RADIO</span>
+    <span class="badge toggle">TOGGLE</span>
+    <span class="badge slider">SLIDER</span>
+    <span class="badge stepper">STEPPER</span>
+    <span class="badge number">NUMBER</span>
+    <span class="badge cond">CONDITIONAL</span>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-shield-check" aria-hidden="true"></i><span class="sec-title">A — bloco de inicialização segura</span><span class="sec-tag">inserido no início do NC</span></div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge seg">SEG</span> Unidade</div>
+      <div class="row-ctrl">
+        <div class="seg-group">
+          <button class="seg-btn on" onclick="setSeg(this,'unit','G21')">G21 · mm</button>
+          <button class="seg-btn" onclick="setSeg(this,'unit','G20')">G20 · pol</button>
+        </div>
+      </div>
+      <div class="row-code" id="code-unit">G21</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge seg">SEG</span> Plano de trabalho</div>
+      <div class="row-ctrl">
+        <div class="seg-group">
+          <button class="seg-btn on" onclick="setSeg(this,'plane','G17')">G17 · XY</button>
+          <button class="seg-btn" onclick="setSeg(this,'plane','G18')">G18 · ZX</button>
+          <button class="seg-btn" onclick="setSeg(this,'plane','G19')">G19 · YZ</button>
+        </div>
+      </div>
+      <div class="row-code" id="code-plane">G17</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Coordenadas</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('coord')">
+          <div class="tgl-track" id="tgl-coord"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-coord-lbl">G90 · abs</span>
+        </label>
+        <span style="font-size:10px;color:var(--text-muted)">→ ligado = G91 incremental</span>
+      </div>
+      <div class="row-code" id="code-coord">G90</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Zero peça / WCS</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn on" onclick="setRadio(this,'wcs','G54')">G54</div>
+          <div class="radio-btn" onclick="setRadio(this,'wcs','G55')">G55</div>
+          <div class="radio-btn" onclick="setRadio(this,'wcs','G56')">G56</div>
+          <div class="radio-btn" onclick="setRadio(this,'wcs','G57')">G57</div>
+          <div class="radio-btn" onclick="setRadio(this,'wcs','G58')">G58</div>
+          <div class="radio-btn" onclick="setRadio(this,'wcs','G59')">G59</div>
+          <div class="radio-btn" onclick="setRadio(this,'wcs','G54.1 P_')">G54.1 Px</div>
+        </div>
+      </div>
+      <div class="row-code" id="code-wcs">G54</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-tool" aria-hidden="true"></i><span class="sec-title">B — ferramenta</span><span class="sec-tag">após recolher Z</span></div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge stepper" style="background:#FAECE7;color:#993C1D;border-color:#F5C4B3">STEP</span> Ferramenta</div>
+      <div class="row-ctrl">
+        <div class="stepper-ctrl">
+          <button class="step-btn" onclick="stepTool(-1)">−</button>
+          <span class="step-val" id="tool-val">T01</span>
+          <button class="step-btn" onclick="stepTool(1)">+</button>
+        </div>
+        <span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">M06</span>
+      </div>
+      <div class="row-code" id="code-tool">T01 M06</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge number" style="background:#F1EFE8;color:#5F5E5A;border-color:#D3D1C7">NUM</span> Offsets H / D</div>
+      <div class="row-ctrl">
+        <span class="numinput-label">H</span>
+        <input class="numinput" type="number" id="hoff" value="1" min="1" max="99" onchange="upd()">
+        <span class="numinput-label" style="margin-left:8px">D</span>
+        <input class="numinput" type="number" id="doff" value="1" min="1" max="99" onchange="upd()">
+      </div>
+      <div class="row-code" id="code-hd">H01 / D01</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Comp. comprimento</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn safe on" onclick="setRadio(this,'lencomp','G49')">G49 · cancel</div>
+          <div class="radio-btn" onclick="setRadio(this,'lencomp','G43')">G43 · H+ </div>
+          <div class="radio-btn" onclick="setRadio(this,'lencomp','G44')">G44 · H−</div>
+        </div>
+      </div>
+      <div class="row-code" id="code-lencomp">G49</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> AICC (G5.1)</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('aicc')">
+          <div class="tgl-track" id="tgl-aicc"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-aicc-lbl">OFF · G5.1 Q0</span>
+        </label>
+        <span style="font-size:10px;color:var(--text-muted)">G5.1 Q0 inserido antes do fim</span>
+      </div>
+      <div class="row-code" id="code-aicc">—</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-rotate-clockwise" aria-hidden="true"></i><span class="sec-title">C — spindle e refrigeração</span></div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Spindle</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn safe on" onclick="setRadio(this,'spindle','M05')">M05 · off</div>
+          <div class="radio-btn" onclick="setRadio(this,'spindle','M03')">M03 · CW</div>
+          <div class="radio-btn" onclick="setRadio(this,'spindle','M04')">M04 · CCW</div>
+          <div class="radio-btn" onclick="setRadio(this,'spindle','M19')">M19 · orient</div>
+        </div>
+        <span class="numinput-label" style="margin-left:4px">S</span>
+        <input class="numinput" style="width:72px" type="number" id="srpm" value="3000" min="1" max="30000" onchange="upd()">
+        <span class="numinput-label">RPM</span>
+      </div>
+      <div class="row-code" id="code-spindle">M05</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Refrigeração</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn safe on" onclick="setRadio(this,'cool','M09')">M09 · off</div>
+          <div class="radio-btn" onclick="setRadio(this,'cool','M08')">M08 · flood</div>
+          <div class="radio-btn" onclick="setRadio(this,'cool','M07')">M07 · mist</div>
+        </div>
+      </div>
+      <div class="row-code" id="code-cool">M09</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Override</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('override')">
+          <div class="tgl-track on" id="tgl-override"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label on" id="tgl-override-lbl">M48 · habilitado</span>
+        </label>
+        <span style="font-size:10px;color:var(--text-muted)">→ desligar = M49 (trava 100%)</span>
+      </div>
+      <div class="row-code" id="code-override">—</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-wave-saw-tool" aria-hidden="true"></i><span class="sec-title">D — avanço e modo de corte</span></div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge seg">SEG</span> Modo de avanço</div>
+      <div class="row-ctrl">
+        <div class="seg-group">
+          <button class="seg-btn on" onclick="setSeg(this,'feedmode','G94')">G94 · mm/min</button>
+          <button class="seg-btn" onclick="setSeg(this,'feedmode','G95')">G95 · mm/rev</button>
+          <button class="seg-btn" onclick="setSeg(this,'feedmode','G93')">G93 · inv</button>
+        </div>
+        <span class="numinput-label" style="margin-left:4px">F</span>
+        <input class="numinput" type="number" id="feedval" value="300" min="1" onchange="upd()">
+      </div>
+      <div class="row-code" id="code-feed">G94 / F300</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Modo de corte</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn on" onclick="setRadio(this,'cutmode','G64')">G64 · contínuo</div>
+          <div class="radio-btn" onclick="setRadio(this,'cutmode','G61')">G61 · exato</div>
+          <div class="radio-btn" onclick="setRadio(this,'cutmode','G62')">G62 · canto</div>
+          <div class="radio-btn" onclick="setRadio(this,'cutmode','G63')">G63 · rosca</div>
+        </div>
+      </div>
+      <div class="row-code" id="code-cutmode">G64</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-arrows-left-right" aria-hidden="true"></i><span class="sec-title">E — compensação de raio</span><span class="sec-tag">G40 no encerramento</span></div>
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Comp. de raio</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn safe on" onclick="setRadio(this,'radcomp','G40');showCond('radcomp-cond',false)">G40 · cancel</div>
+          <div class="radio-btn" onclick="setRadio(this,'radcomp','G41');showCond('radcomp-cond',true)">G41 · esq D</div>
+          <div class="radio-btn" onclick="setRadio(this,'radcomp','G42');showCond('radcomp-cond',true)">G42 · dir D</div>
+        </div>
+      </div>
+      <div class="row-code" id="code-radcomp">G40</div>
+    </div>
+    <div class="cond-reveal hidden" id="radcomp-cond">
+      <span class="cond-hint"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+      <span class="numinput-label">D</span>
+      <input class="numinput" type="number" id="dcomp" value="1" min="1" max="99" onchange="upd()">
+      <span style="font-size:10px;color:var(--text-accent)">→ ativa G41/G42 Dxx na entrada do contorno · G40 inserido na saída</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-drill" aria-hidden="true"></i><span class="sec-title">F — ciclos fixos</span><span class="sec-tag cond">CONDITIONAL: parâmetros revelados por ciclo</span></div>
+    <div class="row" style="align-items:flex-start;padding:.75rem 1rem">
+      <div class="row-label" style="padding-top:4px"><span class="badge cond">CARDS</span> Ciclo ativo</div>
+      <div class="row-ctrl">
+        <div class="cycle-grid">
+          <div class="cycle-card safe on" onclick="setCycle(this,'G80')"><span class="g">G80</span><span class="desc">cancel</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G73')"><span class="g">G73</span><span class="desc">peck rápido</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G74')"><span class="g">G74</span><span class="desc">rosca esq</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G76')"><span class="g">G76</span><span class="desc">mandril fino</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G81')"><span class="g">G81</span><span class="desc">furação</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G82')"><span class="g">G82</span><span class="desc">fur+dwell</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G83')"><span class="g">G83</span><span class="desc">peck prof</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G84')"><span class="g">G84</span><span class="desc">rosca dir</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G85')"><span class="g">G85</span><span class="desc">mandril av</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G86')"><span class="g">G86</span><span class="desc">mandril rp</span></div>
+          <div class="cycle-card" onclick="setCycle(this,'G89')"><span class="g">G89</span><span class="desc">mandril dw</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cond-reveal hidden" id="cycle-cond" style="flex-wrap:wrap;gap:10px">
+      <span class="cond-hint"><i class="ti ti-arrow-right" aria-hidden="true"></i> parâmetros</span>
+      <span class="numinput-label">Z</span><input class="numinput" type="number" id="cZ" value="-20" onchange="upd()">
+      <span class="numinput-label">R</span><input class="numinput" type="number" id="cR" value="2" onchange="upd()">
+      <span class="numinput-label" id="cQ-lbl">Q</span><input class="numinput" type="number" id="cQ" value="5" onchange="upd()">
+      <span class="numinput-label" id="cP-lbl">P</span><input class="numinput" type="number" id="cP" value="500" onchange="upd()">
+      <span class="numinput-label">F</span><input class="numinput" type="number" id="cF" value="200" onchange="upd()">
+      <div class="cond-note">Q: profundidade peck (G73/G76/G83) · P: dwell ms (G76/G82/G89) · F: avanço de corte</div>
+    </div>
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Retorno do ciclo</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('retmode')">
+          <div class="tgl-track on" id="tgl-retmode"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label on" id="tgl-retmode-lbl">G98 · plano inicial</span>
+        </label>
+        <span style="font-size:10px;color:var(--text-muted)">→ desligado = G99 plano R</span>
+      </div>
+      <div class="row-code" id="code-ret">G98</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-transform" aria-hidden="true"></i><span class="sec-title">G — transformações</span><span class="sec-tag cond">CONDITIONAL REVEAL · cancelamentos automáticos no fim</span></div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Rotação</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('rot')">
+          <div class="tgl-track" id="tgl-rot"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-rot-lbl">G69 · desativada</span>
+        </label>
+      </div>
+      <div class="row-code" id="code-rot">G69</div>
+    </div>
+    <div class="cond-reveal hidden" id="rot-cond" style="flex-wrap:wrap;gap:10px;align-items:center">
+      <span class="cond-hint"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+      <span class="numinput-label">centro X</span><input class="numinput" type="number" id="rotX" value="0" onchange="upd()">
+      <span class="numinput-label">Y</span><input class="numinput" type="number" id="rotY" value="0" onchange="upd()">
+      <div class="slider-wrap" style="min-width:180px">
+        <span class="numinput-label">ângulo</span>
+        <input type="range" min="-360" max="360" step="1" value="90" id="rotAngle" oninput="upd();document.getElementById('rot-deg').textContent=this.value+'°'">
+        <span class="slider-val" id="rot-deg">90°</span>
+      </div>
+      <div class="cond-note">→ gera <b style="color:var(--text-accent);font-weight:500">G68 X0. Y0. R90.</b> no ponto · <b style="color:#854F0B;font-weight:500">G69</b> inserido automaticamente antes do fim</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Espelhamento</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('mirror')">
+          <div class="tgl-track" id="tgl-mirror"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-mirror-lbl">G50.1 · desativado</span>
+        </label>
+      </div>
+      <div class="row-code" id="code-mirror">G50.1</div>
+    </div>
+    <div class="cond-reveal hidden" id="mirror-cond" style="gap:12px;align-items:center">
+      <span class="cond-hint"><i class="ti ti-arrow-right" aria-hidden="true"></i> espelhar em</span>
+      <label style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--text-accent);cursor:pointer"><input type="checkbox" id="mX" onchange="upd()"> eixo X</label>
+      <label style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--text-accent);cursor:pointer"><input type="checkbox" id="mY" onchange="upd()"> eixo Y</label>
+      <label style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--text-accent);cursor:pointer"><input type="checkbox" id="mZ" onchange="upd()"> eixo Z</label>
+      <div class="cond-note">→ G50.1 inserido automaticamente antes do fim</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Escalonamento</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('scale')">
+          <div class="tgl-track" id="tgl-scale"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-scale-lbl">G50 · desativado</span>
+        </label>
+      </div>
+      <div class="row-code" id="code-scale">G50</div>
+    </div>
+    <div class="cond-reveal hidden" id="scale-cond">
+      <span class="cond-hint"><i class="ti ti-arrow-right" aria-hidden="true"></i> fator</span>
+      <div class="slider-wrap" style="min-width:200px">
+        <input type="range" min="1" max="100" step="1" value="10" id="scaleSlider" oninput="upd();document.getElementById('scale-val').textContent=(this.value/10).toFixed(1)+'×'">
+        <span class="slider-val" id="scale-val">1.0×</span>
+      </div>
+      <div class="cond-note">→ G51 P{fator×1000} · G50 inserido automaticamente antes do fim</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Deslocamento G52</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('g52')">
+          <div class="tgl-track" id="tgl-g52"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-g52-lbl">cancelado</span>
+        </label>
+      </div>
+      <div class="row-code" id="code-g52">—</div>
+    </div>
+    <div class="cond-reveal hidden" id="g52-cond" style="gap:10px">
+      <span class="cond-hint"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+      <span class="numinput-label">X</span><input class="numinput" type="number" id="g52X" value="0" onchange="upd()">
+      <span class="numinput-label">Y</span><input class="numinput" type="number" id="g52Y" value="0" onchange="upd()">
+      <span class="numinput-label">Z</span><input class="numinput" type="number" id="g52Z" value="0" onchange="upd()">
+      <div class="cond-note">→ G52 X0. Y0. Z0. inserido automaticamente antes do fim</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header"><i class="ti ti-flag" aria-hidden="true"></i><span class="sec-title">H — encerramento</span></div>
+    <div class="row">
+      <div class="row-label"><span class="badge radio">RADIO</span> Fim de programa</div>
+      <div class="row-ctrl">
+        <div class="radio-group">
+          <div class="radio-btn on" onclick="setRadio(this,'endtype','M30')">M30 · rewind</div>
+          <div class="radio-btn" onclick="setRadio(this,'endtype','M02')">M02 · fim</div>
+          <div class="radio-btn" onclick="setRadio(this,'endtype','M99')">M99 · subprog</div>
+        </div>
+      </div>
+      <div class="row-code" id="code-end">M30</div>
+    </div>
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Parada M00</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('m00')">
+          <div class="tgl-track" id="tgl-m00"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-m00-lbl">inativa</span>
+        </label>
+        <span style="font-size:10px;color:var(--text-muted)">inserida no ponto de cursor · pausa obrigatória</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="row-label"><span class="badge toggle" style="background:#EAF3DE;color:#3B6D11;border-color:#C0DD97">TGL</span> Parada M01</div>
+      <div class="row-ctrl">
+        <label class="tgl" onclick="tgl('m01')">
+          <div class="tgl-track" id="tgl-m01"><div class="tgl-thumb"></div></div>
+          <span class="tgl-label" id="tgl-m01-lbl">inativa</span>
+        </label>
+        <span style="font-size:10px;color:var(--text-muted)">condicional — só para se botão OPT STOP ligado</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nc-preview">
+    <div class="nc-header">
+      <i class="ti ti-code" aria-hidden="true" style="font-size:14px;color:var(--text-muted)"></i>
+      <span>código NC gerado · substituição automática no programa aberto</span>
+    </div>
+    <div class="nc-code" id="nc-out"></div>
+  </div>
+</div>
+
+<script>
+const S = {
+  unit:'G21', plane:'G17', coord:false, wcs:'G54',
+  tool:1, hoff:1, doff:1, lencomp:'G49', aicc:false,
+  spindle:'M05', srpm:3000, cool:'M09', override:true,
+  feedmode:'G94', feedval:300, cutmode:'G64',
+  radcomp:'G40',
+  cycle:'G80', ret:true,
+  rot:false, rotX:0, rotY:0, rotAngle:90,
+  mirror:false, mX:false, mY:false, mZ:false,
+  scale:false, scaleFactor:1.0,
+  g52:false, g52X:0, g52Y:0, g52Z:0,
+  endtype:'M30', m00:false, m01:false
+};
+
+function getSeg(id){const g=document.querySelector('[data-seg="'+id+'"]');return g?g.dataset.val:null}
+
+function setSeg(el,key,val){
+  el.closest('.seg-group').querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  S[key]=val;upd();
+}
+
+function setRadio(el,key,val){
+  el.closest('.radio-group').querySelectorAll('.radio-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  S[key]=val;upd();
+}
+
+function showCond(id,show){
+  document.getElementById(id).classList.toggle('hidden',!show);
+}
+
+const toggleStates={
+  coord:{off:'G90 · abs',on:'G91 · incremental'},
+  aicc:{off:'OFF · G5.1 Q0',on:'ON · G5.1 Q1 ativa'},
+  override:{off:'M49 · travado 100%',on:'M48 · habilitado'},
+  retmode:{off:'G99 · plano R',on:'G98 · plano inicial'},
+  rot:{off:'G69 · desativada',on:'G68 · ativa'},
+  mirror:{off:'G50.1 · desativado',on:'G51.1 · ativo'},
+  scale:{off:'G50 · desativado',on:'G51 · ativo'},
+  g52:{off:'cancelado',on:'G52 · ativo'},
+  m00:{off:'inativa',on:'M00 · ativa — pausa obrigatória'},
+  m01:{off:'inativa',on:'M01 · ativa — parada opcional'}
+};
+
+const tglInitOn={override:true,retmode:true};
+
+const tglMap={
+  coord:'coord',aicc:'aicc',override:'override',retmode:'retmode',
+  rot:'rot',mirror:'mirror',scale:'scale',g52:'g52',m00:'m00',m01:'m01'
+};
+
+function tgl(key){
+  const cur=S[key];
+  S[key]=!cur;
+  const track=document.getElementById('tgl-'+key);
+  const lbl=document.getElementById('tgl-'+key+'-lbl');
+  if(!track)return;
+  const isOn=S[key];
+  track.classList.toggle('on',isOn);
+  if(lbl){
+    const states=toggleStates[key]||{};
+    lbl.textContent=isOn?(states.on||'on'):(states.off||'off');
+    lbl.classList.toggle('on',isOn);
+  }
+  const condId=key+'-cond';
+  const condEl=document.getElementById(condId);
+  if(condEl) condEl.classList.toggle('hidden',!isOn);
+  upd();
+}
+
+function stepTool(d){
+  S.tool=Math.max(1,Math.min(99,S.tool+d));
+  document.getElementById('tool-val').textContent='T'+S.tool.toString().padStart(2,'0');
+  upd();
+}
+
+function setCycle(el,code){
+  el.closest('.cycle-grid').querySelectorAll('.cycle-card').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  S.cycle=code;
+  const cond=document.getElementById('cycle-cond');
+  cond.classList.toggle('hidden',code==='G80');
+  const needsQ=['G73','G76','G83'].includes(code);
+  const needsP=['G76','G82','G89'].includes(code);
+  document.getElementById('cQ-lbl').style.opacity=needsQ?'1':'0.35';
+  document.getElementById('cP-lbl').style.opacity=needsP?'1':'0.35';
+  upd();
+}
+
+function pad(n){return n.toString().padStart(2,'0')}
+
+function upd(){
+  const h=pad(parseInt(document.getElementById('hoff').value)||1);
+  const d=pad(parseInt(document.getElementById('doff').value)||1);
+  const rpm=document.getElementById('srpm').value;
+  const fv=document.getElementById('feedval').value;
+  S.srpm=rpm; S.feedval=fv;
+  S.hoff=h; S.doff=d;
+  S.rotX=document.getElementById('rotX').value;
+  S.rotY=document.getElementById('rotY').value;
+  S.rotAngle=document.getElementById('rotAngle').value;
+  S.scaleFactor=(document.getElementById('scaleSlider').value/10);
+  S.g52X=document.getElementById('g52X').value;
+  S.g52Y=document.getElementById('g52Y').value;
+  S.g52Z=document.getElementById('g52Z').value;
+  S.mX=document.getElementById('mX').checked;
+  S.mY=document.getElementById('mY').checked;
+  S.mZ=document.getElementById('mZ').checked;
+  S.cZ=document.getElementById('cZ').value;
+  S.cR=document.getElementById('cR').value;
+  S.cQ=document.getElementById('cQ').value;
+  S.cP=document.getElementById('cP').value;
+  S.cF=document.getElementById('cF').value;
+
+  document.getElementById('code-unit').textContent=S.unit;
+  document.getElementById('code-plane').textContent=S.plane;
+  document.getElementById('code-coord').textContent=S.coord?'G91':'G90';
+  document.getElementById('code-wcs').textContent=S.wcs;
+  document.getElementById('code-tool').textContent='T'+pad(S.tool)+' M06';
+  document.getElementById('code-hd').textContent='H'+h+' / D'+d;
+  document.getElementById('code-lencomp').textContent=S.lencomp;
+  document.getElementById('code-aicc').textContent=S.aicc?'G5.1 Q1':'—';
+  document.getElementById('code-spindle').textContent=S.spindle==='M05'?'M05':(S.spindle+' S'+rpm);
+  document.getElementById('code-cool').textContent=S.cool;
+  document.getElementById('code-override').textContent=S.override?'—':'M49';
+  document.getElementById('code-feed').textContent=S.feedmode+' / F'+fv;
+  document.getElementById('code-cutmode').textContent=S.cutmode;
+  document.getElementById('code-radcomp').textContent=S.radcomp;
+  document.getElementById('code-ret').textContent=S.ret?'G98':'G99';
+  const rotCode=S.rot?('G68 X'+S.rotX+'. Y'+S.rotY+'. R'+S.rotAngle+'.'):'G69';
+  document.getElementById('code-rot').textContent=rotCode;
+  const mirAxes=[S.mX?'X0.':null,S.mY?'Y0.':null,S.mZ?'Z0.':null].filter(Boolean).join(' ');
+  document.getElementById('code-mirror').textContent=S.mirror?('G51.1 '+(mirAxes||'—')):'G50.1';
+  document.getElementById('code-scale').textContent=S.scale?('G51 P'+Math.round(S.scaleFactor*1000)):'G50';
+  document.getElementById('code-g52').textContent=S.g52?('G52 X'+S.g52X+'. Y'+S.g52Y+'. Z'+S.g52Z+'.'):'—';
+  document.getElementById('code-end').textContent=S.endtype;
+  buildNC();
+}
+
+function buildNC(){
+  const h=S.hoff,d=S.doff,tool=pad(S.tool);
+  const needsQ=['G73','G76','G83'].includes(S.cycle);
+  const needsP=['G76','G82','G89'].includes(S.cycle);
+  let lines=[];
+  const cm=(t,c)=>'<span class="comment">('+t+')</span>';
+  const kw=(c)=>'<span class="keyword">'+c+'</span>';
+  const sk=(c)=>'<span class="safe-code">'+c+'</span>';
+  const ek=(c)=>'<span class="end-code">'+c+'</span>';
+
+  lines.push(cm('--- INÍCIO ---'));
+  let init=[S.unit,S.plane,sk('G40'),sk('G49'),sk('G80')];
+  if(!S.coord)init.push('G90'); else init.push('G91');
+  if(S.feedmode!=='G94')init.push(S.feedmode);
+  lines.push(init.join(' '));
+  lines.push(kw(S.wcs));
+  if(S.cutmode!=='G64')lines.push(S.cutmode);
+  if(!S.override)lines.push('M49');
+  if(S.rot)lines.push(kw('G68 X'+S.rotX+'. Y'+S.rotY+'. R'+S.rotAngle+'.'));
+  if(S.scale){const pf=Math.round(S.scaleFactor*1000);lines.push(kw('G51 X0. Y0. Z0. P'+pf));}
+  if(S.mirror){const ax=[S.mX?'X0.':null,S.mY?'Y0.':null,S.mZ?'Z0.':null].filter(Boolean).join(' ');if(ax)lines.push(kw('G51.1 '+ax));}
+  if(S.g52)lines.push(kw('G52 X'+S.g52X+'. Y'+S.g52Y+'. Z'+S.g52Z+'.'));
+  lines.push(cm('--- FERRAMENTA ---'));
+  lines.push('T'+tool+' M06');
+  if(S.aicc)lines.push(kw('G5.1 Q1'));
+  if(S.lencomp!=='G49')lines.push(kw(S.lencomp)+' Z50. H'+h);
+  let sp='';
+  if(S.spindle!=='M05')sp='S'+S.srpm+' ';
+  sp+=S.spindle;
+  if(S.cool!=='M09')sp+=' '+S.cool;
+  lines.push(sp.trim());
+  if(S.radcomp!=='G40')lines.push(cm('entrada contorno')+' G01 X_ F'+S.feedval+' '+kw(S.radcomp)+' D'+d);
+  if(S.m00)lines.push(cm('ponto de inspeção')+' M00');
+  if(S.m01)lines.push(cm('ponto opcional')+' M01');
+  if(S.cycle!=='G80'){
+    let cl=S.ret?'G98':'G99';
+    cl+=' '+S.cycle+' X_ Y_ Z'+S.cZ+'. R'+S.cR+'.';
+    if(needsQ)cl+=' Q'+S.cQ+'.';
+    if(needsP)cl+=' P'+S.cP;
+    cl+=' F'+S.cF;
+    lines.push(cl);
+    lines.push(cm('repetir XY...')+' X_ Y_');
+    lines.push(sk('G80'));
+  }
+  lines.push(cm('--- ENCERRAMENTO ---'));
+  lines.push('G00 Z150. M05 M09');
+  if(S.radcomp!=='G40')lines.push(sk('G40')+' G00 X_ Y_ '+cm('saída contorno'));
+  if(S.lencomp!=='G49')lines.push(sk('G49'));
+  if(S.aicc)lines.push(ek('G5.1 Q0'));
+  if(!S.override)lines.push('M48');
+  if(S.g52)lines.push(ek('G52 X0. Y0. Z0.')+' '+cm('cancela deslocamento local'));
+  if(S.mirror)lines.push(ek('G50.1')+' '+cm('cancela espelhamento'));
+  if(S.scale)lines.push(ek('G50')+' '+cm('cancela escalonamento'));
+  if(S.rot)lines.push(ek('G69')+' '+cm('cancela rotação'));
+  lines.push(S.endtype);
+
+  document.getElementById('nc-out').innerHTML=lines.join('\n');
+}
+
+function applyNC(){
+  const code=document.getElementById('nc-out').textContent||document.getElementById('nc-out').innerText;
+  sendPrompt('Substitui os estados correspondentes no programa NC aberto com esse bloco gerado:\n'+code);
+}
+
+upd();
+</script>

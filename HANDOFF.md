@@ -1,3 +1,21 @@
+# Handoff — FlowNC — 2026-07-24 (Plano de execução do MVP "Painel Explorer Otimizado")
+
+Status: CONCLUÍDO. Doc puro (`docs/experimento-explorer/`) — **não bumpa versão** (`flownc/` e contrato visual `01` intocados). Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Investigação** do documento-base `04-PROPOSTA-MVP-PAINEL-OTIMIZADO.md` cruzada com o canônico (`12-FUNCOES`, `08-DECISOES #16`, `03-DECISOES-PAINEL` rodadas 1–4) e com a pasta `docs/monetizacao/` inteira (`01` concorrência, `02`, `03`, `04`, `11`).
+- **Monetização decidida para o MVP:** freemium com teto por **tamanho de lote** — no lançamento todas as funções liberadas, única limitação **5 programas por lote**, sem expiração. Muro concentrado no volume (único ponto sem fuga grátis fácil); Editor 2D = bônus, nunca isca paga; segurança (varredura/SHA-256) intacta no grátis. Confirma `11 §5.1`, não inventa modelo novo.
+- **Diferencial competitivo confirmado:** as 3 funções obrigatórias já contêm o que CIMCO/NCPlot/Predator não têm (coluna "Códigos" no explorador + Setup por intenção; todos eles são editores de arquivo único, code-first). → **nenhuma função nova proposta**, plano só sobre as 3.
+- **3 correções ao documento-base:** fonte real do Setup "completo" = `Painel_configurar_programas_interativo/cnc_state_panel_abstraction_v2.html` (não o `_completo.html` citado); tensão Editor 2D obrigatório × `11 §4.5` resolvida (básico/replicado, extras só se baratos); regras de usinagem herdadas (destino declarado, nunca troca cega, `countPlanned` único) listadas explicitamente.
+- **Entrega:** `05-PLANO-DE-EXECUCAO-MVP.md` — 10 etapas no formato padrão (numeradas, 1 linha, tamanho de modelo, ordem dependência→impacto) + fora de escopo + verificação.
+Onde parou: plano escrito e entregue. **Nada implementado** — nenhum arquivo de mockup criado ou alterado.
+Próximo passo: executar a etapa 1 do plano (copiar `01-MOCKUP-EXPLORER.html` para o arquivo do MVP na pasta nova, sem tocar no original) quando o Mestre mandar.
+Blockers: nenhum.
+Nota de árvore: os arquivos de `docs/experimento-explorer/` aparecem como `D` na raiz + pasta nova não rastreada — é a **movimentação feita pelo Mestre** para `Painel_interativo_explorer/`, não exclusão minha; o commit registra o move.
+Arquivos: `docs/experimento-explorer/Painel_interativo_explorer/05-PLANO-DE-EXECUCAO-MVP.md` (novo) · `_sessao/entrega.html` (arquivada+resetada) · `docs/entregas_realizadas/2026-07-24-plano-execucao-mvp-explorer.html` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-23 (Deploy do Painel de Gestão FlowNC na Cloudflare Pages)
 
 Status: CONCLUÍDO (21/21 passos do plano executados com sucesso). NÃO bumpa versão (ferramenta admin / infra; `flownc/` e contrato visual `01` intocados; VERSION segue `4.0.4-beta`). Branch `main`.

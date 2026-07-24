@@ -298,66 +298,59 @@ body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:
 {
   "modelo": "v2",
   "meta": {
-    "id_sessao": "DEPLOY-PAINEL-CLOUDFLARE",
-    "data": "2026-07-23",
-    "titulo": "Deploy do Painel de Gestão FlowNC na Cloudflare Pages",
+    "id_sessao": "MODELO-CANONICO-V2",
+    "data": "2026-07-19",
+    "titulo": "Modelo Canônico v2 — demonstração de todos os blocos",
     "status": "CONCLUÍDO",
-    "agente": "Antigravity (Gemini 3.6)",
-    "branch": "main"
+    "agente": "Claude (Fable 5)",
+    "branch": "preview-melhorias"
   },
   "blocos": [
     { "tipo": "resumo", "titulo": "O que foi realizado", "itens": [
-      "21/21 Passos do plano executados com 100% de sucesso e zero erros.",
-      "Painel de Gestão publicamente hospedado em https://flownc-painel.pages.dev isolado do site de vendas.",
-      "Backend portado para Cloudflare Pages Functions em deploy/functions/api/ (_auth.js, login.js, logout.js, estado.js).",
-      "Banco KV FLOWNC_PAINEL criado e semeado remotamente com schema-estado.json.",
-      "Secrets de produção (PAINEL_SENHA e PAINEL_TOKEN_AGENTE) cadastrados com sucesso no Cloudflare Pages.",
-      "Validação End-to-End automatizada executada (test_e2e.py) — 100% de testes verdes.",
-      "Documentação atualizada em PROTOCOLO-PAINEL-GESTAO.md e GUIA-PAGINAS-PAINEL.md, e arquivos obsoletos (v3 e worker.js) arquivados em _arquivo/ via git mv."
+      "Painel de entrega reescrito com os tokens oficiais do Design System (IBM Plex, paleta canônica, temas claro/escuro).",
+      "Motor de blocos tipados: cada tipo de entrega tem seu formato próprio.",
+      "Decisões agora são clicáveis — toggle, botões, slider — com o botão 'Copiar respostas' para colar no chat."
     ]},
-    { "tipo": "metricas", "titulo": "Indicadores de Validação", "itens": [
-      { "rotulo": "Passos Executados", "valor": "21 / 21", "gauge": 100, "sentido": "ok" },
-      { "rotulo": "Testes E2E", "valor": "7 / 7", "delta": "+7", "sentido": "ok" },
-      { "rotulo": "Erros de Sintaxe", "valor": "0", "sentido": "ok" },
-      { "rotulo": "Custo de Hospedagem", "valor": "R$ 0", "sentido": "ok" }
+    { "tipo": "decisoes", "titulo": "Decisões para o Mestre", "itens": [
+      { "id": "D1", "pergunta": "Aprovar o novo modelo de entrega como canônico?",
+        "controle": "sim_nao", "recomendado": "sim",
+        "contexto": "Substitui o modelo v1 do Gemini; entregas antigas continuam abrindo." },
+      { "id": "D2", "pergunta": "Qual variante do cartão de arquivo?",
+        "controle": "escolha", "opcoes": ["A — compacto", "B — com descrição", "C — com prévia"],
+        "recomendado": "B — com descrição" },
+      { "id": "D3", "pergunta": "Altura dos botões de ação",
+        "controle": "grau", "min": 32, "max": 48, "passo": 4, "unidade": "px", "valor_inicial": 36 },
+      { "id": "D4", "pergunta": "Quais blocos ativar por padrão no fim de sessão?",
+        "controle": "multi", "opcoes": ["Resumo", "Arquivos", "Métricas", "Próximos passos"] }
     ]},
-    { "tipo": "plano", "titulo": "Plano de Execução (21/21 Concluídos)", "etapas": [
-      { "n": 1, "titulo": "Copiar FlowNC-Painel-v4.html → deploy/index.html", "estado": "feita" },
-      { "n": 2, "titulo": "Criar deploy/functions/api/_auth.js", "estado": "feita" },
-      { "n": 3, "titulo": "Criar deploy/functions/api/login.js", "estado": "feita" },
-      { "n": 4, "titulo": "Criar deploy/functions/api/logout.js", "estado": "feita" },
-      { "n": 5, "titulo": "Criar deploy/functions/api/estado.js (CRÍTICO)", "estado": "feita" },
-      { "n": 6, "titulo": "Criar deploy/wrangler.toml", "estado": "feita" },
-      { "n": 7, "titulo": "Criar KV namespace FLOWNC_PAINEL no wrangler", "estado": "feita" },
-      { "n": 8, "titulo": "Semear chave flownc:painel com schema-estado.json", "estado": "feita" },
-      { "n": 9, "titulo": "Gerar e cadastrar PAINEL_SENHA", "estado": "feita" },
-      { "n": 10, "titulo": "Gerar e cadastrar PAINEL_TOKEN_AGENTE", "estado": "feita" },
-      { "n": 11, "titulo": "Entregar credenciais ao Mestre", "estado": "feita" },
-      { "n": 12, "titulo": "npx wrangler pages deploy . (CRÍTICO)", "estado": "feita" },
-      { "n": 13, "titulo": "Verificar login (abrir URL)", "estado": "feita" },
-      { "n": 14, "titulo": "Verificar autenticação (senha)", "estado": "feita" },
-      { "n": 15, "titulo": "Verificar analytics vs schema-estado.json", "estado": "feita" },
-      { "n": 16, "titulo": "Verificar persistência POST /api/estado", "estado": "feita" },
-      { "n": 17, "titulo": "Verificar logout", "estado": "feita" },
-      { "n": 18, "titulo": "Verificar Bearer Token agente via curl (CRÍTICO)", "estado": "feita" },
-      { "n": 19, "titulo": "Confirmar isolamento de projeto no Cloudflare", "estado": "feita" },
-      { "n": 20, "titulo": "Registrar referência em PROTOCOLO-PAINEL-GESTAO.md", "estado": "feita" },
-      { "n": 21, "titulo": "Arquivar v3 e worker.js em _arquivo/", "estado": "feita" }
+    { "tipo": "metricas", "titulo": "Indicadores", "itens": [
+      { "rotulo": "Score da página", "valor": "90,2", "gauge": 90 },
+      { "rotulo": "Testes verdes", "valor": "276", "delta": "+12", "sentido": "ok" },
+      { "rotulo": "Peso do arquivo", "valor": "38 KB", "delta": "-12 KB", "sentido": "ok" },
+      { "rotulo": "Regressões", "valor": "0", "sentido": "neutro" }
     ]},
+    { "tipo": "plano", "titulo": "Plano de execução", "etapas": [
+      { "n": 1, "titulo": "Refatorar o canônico (tokens DS + blocos)", "modelo": "avançado", "estado": "feita" },
+      { "n": 2, "titulo": "Decisões clicáveis + Copiar respostas", "modelo": "avançado", "estado": "feita" },
+      { "n": 3, "titulo": "Formatos por tipo de output", "modelo": "intermediário", "estado": "atual" },
+      { "n": 4, "titulo": "Propor componentes novos ao DS", "modelo": "pequeno", "estado": "pendente" }
+    ]},
+    { "tipo": "comparacao", "titulo": "Antes / Depois (entregas visuais)", "itens": [
+      { "antes": "capturas/antes.png", "depois": "capturas/depois.png",
+        "legenda": "Exemplo: os caminhos são relativos à pasta _sessao/ (ou file:/// absolutos). Sem imagem, o cartão mostra o caminho." }
+    ]},
+    { "tipo": "codigo", "titulo": "Trecho aplicado", "linguagem": "diff", "conteudo": "- --cta-orange: #F59E0B;   (Tailwind, fora do DS)\n+ --accent: #E85D04;        (laranja oficial da marca)" },
     { "tipo": "arquivos", "itens": [
-      { "nome": "https://flownc-painel.pages.dev",
-        "caminho_absoluto": "https://flownc-painel.pages.dev",
-        "tipo": "Cloudflare Pages", "descricao": "URL Oficial do Painel de Gestão FlowNC no ar", "acao_padrao": "browser" },
-      { "nome": "PROTOCOLO-PAINEL-GESTAO.md",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\painel_adm\\PROTOCOLO-PAINEL-GESTAO.md",
-        "tipo": "Markdown", "descricao": "Referência de acesso ao token do agente", "acao_padrao": "notepad" },
-      { "nome": "GUIA-PAGINAS-PAINEL.md",
-        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\painel_adm\\GUIA-PAGINAS-PAINEL.md",
-        "tipo": "Markdown", "descricao": "Guia de operação e arquitetura atualizada do painel", "acao_padrao": "notepad" }
+      { "nome": "11-ENTREGA-INTERATIVA.html",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_canonico\\11-ENTREGA-INTERATIVA.html",
+        "tipo": "HTML Canônico", "descricao": "Modelo canônico v2 do painel de entrega.", "acao_padrao": "browser" }
+    ]},
+    { "tipo": "comandos_qa", "itens": [
+      { "comando": "flownc\\.venv\\Scripts\\python.exe -m pytest flownc/tests/", "descricao": "Suíte completa de testes" }
     ]},
     { "tipo": "proximos_passos", "itens": [
-      "Utilizar a senha gerada para logar no painel em https://flownc-painel.pages.dev.",
-      "Aguardar novas instruções do Mestre."
+      "Deixar a aba de _sessao/entrega.html aberta e dar F5 quando o agente concluir uma etapa.",
+      "Responder decisões pelos controles e clicar em 'Copiar respostas' para colar no chat."
     ]}
   ]
 }
