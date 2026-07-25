@@ -40,18 +40,34 @@ As três funções obrigatórias **já contêm** diferenciais que nenhum concorr
 
 ---
 
+## Melhorias de valor (aprovadas 25/07/2026)
+
+Cinco melhorias aprovadas pelo Mestre para reforçar o valor central ("sem medo de errar") e a velocidade, sem criar tela nova nem gate de pagamento:
+1. **Diff visual na Conferência** — o relatório mostra o trecho do código antes/depois lado a lado, com a linha alterada destacada; conferir vira "ver com os próprios olhos", não "confiar no resumo".
+2. **Receitas de Setup** — a combinação de intenções montada no Setup pode ser salva como receita nomeada e reaplicada em 1 clique; o trabalho repetido do dia a dia cai de minutos para segundos.
+3. **Painel proativo** — a varredura que já alimenta os badges também aponta divergências ("3 programas desta pasta com WCS diferente ⚠") como checklist que o operador só confirma; o painel deixa de esperar e passa a assistir a preparação.
+4. **Desfazer publicação** — botão "reverter última publicação" devolve os arquivos ao estado anterior à gravação (no mockup, simulado em memória); elimina o último resquício de medo.
+5. **Zero fricção de entrada** — o painel abre já na última pasta usada, com varredura e badges prontos, sem nenhuma configuração inicial.
+
+---
+
 ## Plano de execução (índice)
 
 1. **Cópia isolada** — copiar `01-MOCKUP-EXPLORER.html` para o arquivo do MVP na pasta nova, sem tocar no original — **pequeno**
 2. **Poda de escopo** — remover do MVP tudo fora das 3 funções: Área de Trabalho multi-grupo, calculadora, tabelas, carrinho multi-pasta, favoritos/recentes, seletor de máquina, importador antigo e o formato "Por código", deixando Explorer + gavetas — **intermediário**
 3. **Função 1 — Lista/visualizador** — garantir coluna "Códigos" (badges G54·T·S, ⚠ multi-WCS via varredura leve read-only) + painel de pré-visualização de código — **avançado**
-4. **Função 2 — Editor 2D básico** — clique no programa abre já editando; padrão (digitar/salvar-grava-direto/Desfazer sempre presente); extras baratos (realce, buscar, ir-para-linha, vigia externa) — **intermediário**
+4. **Função 2 — Editor 2D básico** — clique no programa abre já editando; padrão (digitar/salvar-grava-direto/Desfazer sempre presente); extras baratos (realce, buscar, ir-para-linha; vigia externa apenas simulada no mockup) — **intermediário**
 5. **Função 3 — Setup por intenção** — integrar a camada do `cnc_state_panel_abstraction_v2.html` (controles tipados por grupo modal → código) na gaveta, com linha viva de resumo amigável e CTA numerado — **avançado**
 6. **Função central — aplicar de verdade** — fluxo selecionar na lista → Setup → Conferir (relatório modo "check": "→ será G55", nunca troca cega em conflito) → Publicar (gravação segura) — **intermediário**
 7. **Muro de monetização** — cap de 5 programas por lote no fluxo de aplicação, com modal limpo coerente com o freemium; nenhum outro gate — **pequeno**
 8. **Higiene de estado** — `countPlanned` único alimentando resumo/CTA/relatório; plural por palavra inteira; limpar campos do Setup pós-aplicar mantendo a seleção — **intermediário**
 9. **Responsividade** — compactação automática ≤1366px + smoke test em 1366×768 — **pequeno**
 10. **Fora de escopo documentado** — bloco no próprio arquivo do MVP listando o que foi retirado e por quê — **pequeno**
+11. **Diff visual na Conferência** — relatório com trecho antes/depois lado a lado e linha alterada destacada (depende da etapa 6) — **avançado**
+12. **Receitas de Setup** — salvar a combinação de intenções como receita nomeada e reaplicar em 1 clique (depende da etapa 5) — **intermediário**
+13. **Painel proativo** — varredura aponta divergências da pasta ("3 programas com WCS diferente ⚠") como checklist confirmável (depende da etapa 3) — **avançado**
+14. **Desfazer publicação** — reverter a última publicação em lote, simulado em memória no mockup (depende da etapa 6) — **pequeno**
+15. **Zero fricção de entrada** — abrir já na última pasta usada com varredura e badges prontos, sem configuração inicial — **pequeno**
 
 ---
 
@@ -60,7 +76,7 @@ As três funções obrigatórias **já contêm** diferenciais que nenhum concorr
 - Fonte do Setup: `docs/experimento-explorer/Painel_configurar_programas_interativo/cnc_state_panel_abstraction_v2.html`
 - Regras herdadas: `docs/experimento-explorer/Painel_interativo_explorer/03-DECISOES-PAINEL.md`
 - Regras de usinagem: `docs/experimento-explorer/Painel_configurar_programas_interativo/Manual_Programacao_Fanuc_CNC.md`
-- Novo arquivo do MVP: a criar na mesma pasta (ex.: `MVP-PAINEL-EXPLORER-OTIMIZADO.html`)
+- Novo arquivo do MVP: a criar em pasta nova dedicada, conforme a proposta `04 §1` (ex.: `docs/experimento-explorer/Painel_explorer_otimizado/MVP-PAINEL-EXPLORER-OTIMIZADO.html`)
 
 ## Fora de escopo desta 1ª versão
 Área de Trabalho multi-grupo por ponto zero · carrinho multi-pasta · calculadora e tabelas · favoritos/recentes · seletor de máquina/perfil · importador "Trocar pasta…" · formato "Por código" (substituir/inserir/renomear/remover) · placar de fatos · Sequenciador. Todos registrados como candidatos a versões seguintes.
@@ -70,3 +86,8 @@ As três funções obrigatórias **já contêm** diferenciais que nenhum concorr
 2. Roteiro manual: navegar a lista → ver badges de código → clicar e editar no Editor 2D → selecionar ≥2 programas → Setup por intenção → conferir prévia viva → Conferir → Publicar.
 3. Muro: marcar 6 programas → modal de 5/lote aparece; 5 ou menos → fluxo livre.
 4. Smoke 1366×768: colunas secundárias compactam com gaveta aberta.
+5. Diff visual: no Conferir, cada alteração mostra o trecho antes/depois com a linha destacada.
+6. Receitas: montar intenções → salvar como receita nomeada → limpar → reaplicar em 1 clique com o mesmo resultado na prévia.
+7. Proativo: pasta com WCS divergente exibe o alerta-checklist; pasta homogênea não exibe nada.
+8. Desfazer publicação: após Publicar, "reverter última publicação" restaura o estado anterior dos programas.
+9. Entrada: recarregar o painel reabre a última pasta usada com badges já visíveis, sem passo de configuração.

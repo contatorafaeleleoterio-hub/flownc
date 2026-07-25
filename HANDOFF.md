@@ -1,3 +1,17 @@
+# Handoff — FlowNC — 2026-07-25 (Revisão do plano MVP Explorer + 5 melhorias de valor)
+
+Status: CONCLUÍDO. Doc puro — **não bumpa versão**. Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Revisão do `05-PLANO-DE-EXECUCAO-MVP.md`** cruzada com `04`, `03-DECISOES-PAINEL` e arquivos citados: plano sólido; 1 erro real corrigido (destino do arquivo = **pasta nova dedicada**, não "mesma pasta") + vigia externa marcada como simulada no mockup.
+- **5 melhorias de valor aprovadas e adicionadas** como etapas **11–15** (+ seção explicativa + 5 itens de verificação): 11 diff visual na Conferência · 12 receitas de Setup · 13 painel proativo (checklist de divergências) · 14 desfazer publicação · 15 zero fricção de entrada (abrir na última pasta).
+Onde parou: plano atualizado (15 etapas). Nada implementado — nenhum mockup criado/alterado.
+Próximo passo: executar a etapa 1 do plano (cópia do `01-MOCKUP-EXPLORER.html` → pasta nova) quando o Mestre mandar.
+Blockers: nenhum.
+Arquivos: `docs/experimento-explorer/Painel_interativo_explorer/05-PLANO-DE-EXECUCAO-MVP.md` · `HANDOFF.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-24 (Plano de execução do MVP "Painel Explorer Otimizado")
 
 Status: CONCLUÍDO. Doc puro (`docs/experimento-explorer/`) — **não bumpa versão** (`flownc/` e contrato visual `01` intocados). Branch `preview-melhorias`.
