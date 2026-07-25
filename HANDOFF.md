@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-25c (Crítica de interação do MVP + plano único da frente Explorer)
+
+Status: CONCLUÍDO. Doc puro — **não bumpa versão**. Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Crítica de interação do `05-PLANO-DE-EXECUCAO-MVP.md`** (6 regras: destino do ponto zero sem grupos → bloco no Setup · mapa de cliques da linha · 2 regimes de gravação anunciados · muro dos 5 sem modal na marcação · mapa de 3 desfazeres + guarda de edição posterior · proativo dispensável) — aprovada pelo Mestre e **incorporada** como seção "Regras de interação" + ajustes nas etapas 3–7/11–15 + Verificação. *(Refinada em seguida pela sessão 25b abaixo / commit `8673e4c`.)*
+- **Deduplicação de planos (pedido do Mestre):** `PLANO-EXECUCAO-MOCKUP-RODADA-2/3.md` carimbados "⛔ EXECUTADO E SUPERADO"; `FILA.md` item 3 riscado (Rodada 3 concluída) + item **3.1** = `05` como o **ÚNICO plano vivo** da frente Explorer. Proposta `04` fica como doc de contexto, não é plano.
+- Prompt de crítica/refino em 2 fases entregue ao Mestre → executado por outro agente (virou a sessão 25b, já commitada).
+- Incidente corrigido: no arquivamento, sobrescrevi a entrega já arquivada pela 25b com o modelo em branco — **restaurada** via `git checkout --` (lição nova em LESSONS).
+Onde parou: plano `05` único e refinado (commitado em `8673e4c`); carimbos + FILA commitados nesta sessão. **Nada implementado** — nenhum mockup criado/alterado.
+Próximo passo: etapa 1 do plano (cópia isolada do `01-MOCKUP-EXPLORER.html` → pasta nova do MVP) quando o Mestre mandar.
+Blockers: nenhum.
+Arquivos: `PLANO-EXECUCAO-MOCKUP-RODADA-2/3.md` · `docs/planos/FILA.md` · `HANDOFF.md` · `LESSONS.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-25b (Refino crítico do plano MVP Explorer + protocolo de revisão completado)
 
 Status: CONCLUÍDO. Doc puro — **não bumpa versão**. Branch `preview-melhorias`.

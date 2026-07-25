@@ -1,5 +1,7 @@
 # PLANO DE EXECUÇÃO SIMPLES — Protótipo do Painel (Rodada 2)
 
+> ⛔ **EXECUTADO E SUPERADO (25/07/2026).** Todas as sessões concluídas. Registro histórico — não usar como plano. O único plano vivo da frente Explorer é `05-PLANO-DE-EXECUCAO-MVP.md` (nesta pasta).
+
 **Alvo:** [01-MOCKUP-EXPLORER.html](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/experimento-explorer/01-MOCKUP-EXPLORER.html) (Mockup da Frente Explorador + Área de Trabalho)  
 **Base de Regras:** [03-DECISOES-PAINEL.md](file:///c:/Users/USUARIO/Desktop/Projetos/Sistema_verificador_codigos_cnc/docs/experimento-explorer/03-DECISOES-PAINEL.md) §10 (Os 9 Itens Decididos com o Mestre)  
 **Metodologia:** Divisão em 4 Sessões de Execução (via `PROTOCOLO-DE-AUDITORIA-E-CHUNKING.md`) para garantir **margem de 30% de folga de tokens** e **zero regressão visual/funcional**.

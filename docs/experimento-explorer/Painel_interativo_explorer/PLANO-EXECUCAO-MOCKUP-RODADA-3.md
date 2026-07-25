@@ -1,5 +1,7 @@
 # Plano de Execução — Rodada 3: Refatoração de clareza do Mockup Explorador + Área de Trabalho
 
+> ⛔ **EXECUTADO E SUPERADO (25/07/2026).** As 8 etapas (0–7) concluídas; regras registradas no `03-DECISOES-PAINEL.md` §11. Registro histórico — não usar como plano. O único plano vivo da frente Explorer é `05-PLANO-DE-EXECUCAO-MVP.md` (nesta pasta).
+
 **Alvo único:** `docs/experimento-explorer/01-MOCKUP-EXPLORER.html` (mockup isolado — contrato canônico e DS **não são tocados**).
 **Regra-mãe:** a dinâmica aprovada NÃO muda (Explorador → Preparar lote → Enviar → Área agrupada por ponto zero → gaveta Setup/Por código → Conferir → Executar). Só clareza, correção e regras de usinagem.
 **Docs a atualizar no fim:** `03-DECISOES-PAINEL.md` (novas regras), `NOTAS-DS.md` (componentes novos).
