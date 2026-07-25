@@ -1,7 +1,17 @@
 # PROTOCOLO DE REVISÃO E REFINAMENTO DE PLANO
 
-> **Gatilho:** "revisar/refinar o plano do item N" · "rodar o protocolo de revisão no item N".
-> **Entrada:** o número do item (ex.: `ITEM-02`). **Saída:** o próprio arquivo `ITEM-0N-*.md` reescrito, completo e pronto para execução. **Sem relatório, sem auditoria separada, sem pedir feedback** — o Mestre abre o arquivo e confere.
+> **Gatilho:** "revisar/refinar o plano do item N" · "rodar o protocolo de revisão no item N" · "criticar/refinar o plano X".
+> **Entrada:** o plano alvo. **Saída:** o próprio arquivo do plano reescrito, completo e pronto para execução. **Sem relatório, sem auditoria separada** — o Mestre abre o arquivo e confere.
+
+## Modos (escolher antes de começar)
+| Modo | Quando | Âncora de toda afirmação | Saída |
+|---|---|---|---|
+| **A — plano de código** | o plano ataca código que já existe (`ITEM-0N-*.md`) | `arquivo:linha` | template §3 |
+| **B — plano de construção** | o plano constrói algo que ainda não existe (mockup, HTML, documento) e nasce de um doc de decisões | `doc §seção` (ex.: `03 §11.5`) | template §3-B |
+
+No Modo B não existe "causa raiz no código" — a ação 1 da §2 é substituída pela **checagem de fidelidade às decisões** (§2-B). Todo o resto do protocolo vale igual nos dois modos.
+
+**Gate de crítica (quando o Mestre pedir em 2 fases):** reportar os achados no chat por gravidade (alto/médio/baixo), **esperar aprovação**, e só então editar o plano. Sem pedido explícito, segue direto para a edição (§4). Regra de honestidade: revisar não é inventar defeito — "ok" é resposta válida; em dúvida, sinalizar, nunca fabricar.
 
 ---
 
@@ -19,6 +29,8 @@
 - O arquivo alvo `ITEM-0N-*.md` **inteiro** (1 Read).
 - A **linha do item na tabela B** + qualquer decisão fechada dele na seção C do `00-INDICE-E-ANALISE.md` (Grep direcionado, não Read inteiro).
 - Para cada afirmação técnica do plano: **só os trechos citados** em *Arquivos-chave* do item. Use **Grep com `output_mode:content` e contexto** (`-C`) ou `Read` com `offset/limit` mirando a função — **nunca** `Read` de arquivo inteiro quando um range resolve.
+
+**No Modo B, a coleta é fixa em 3 leituras:** o plano alvo · o doc de **intenção/origem** (o que o plano deveria entregar) · o doc de **decisões** (as regras vinculantes que ele deve obedecer). Não abrir o mockup/HTML gigante para revisar o plano — o plano se revisa contra os documentos, não contra o artefato ainda não construído.
 
 **NÃO ler:** `CLAUDE.md`/`02-CONTEXTO`/`HANDOFF` inteiros (já vêm no contexto da sessão); arquivos fora dos *Arquivos-chave* do item; histórico do git; mockups/`_descarte/`. Não varrer o repo.
 
@@ -40,6 +52,21 @@ Execute em sequência; cada uma alimenta a próxima.
 3. **Reordenar por risco/custo.** Correções baratas e de baixo risco **antes** das caras/arriscadas. Toda alternativa pesada vira **passo condicional** atrás de um *gate de medição/validação*, não premissa.
 4. **Definir critério de aceite mensurável** e **como provar sem regressão** (qual teste, qual fixture, qual medição). Sem número verificável, o passo não está pronto.
 5. **Reescrever o `ITEM-0N` no template da seção 3** e **salvar**; depois **atualizar a linha do item na tabela B** do índice (1 Edit). Fim.
+
+---
+
+## 2-B. Lentes do Modo B (plano de etapas numeradas)
+
+Substituem a ação 1 da §2 e **somam-se** às 4 lentes. Cada uma pega uma classe de defeito que as 4 lentes clássicas não enxergam. Rodar nesta ordem:
+
+1. **Regra irmã não propagada** *(a mais valiosa)* — quando o doc de decisões aplica uma cautela a um caso, procurar os **casos irmãos** e conferir se o plano a propaga. Ex.: a regra "nunca trocar ponto zero às cegas" tem irmã explícita para ferramenta (`03 §11.5`); o plano aplicava só ao ponto zero. Defeito de segurança, não de redação.
+2. **Resíduo de poda** — se alguma etapa **remove** algo, varrer o plano inteiro atrás de regras, etapas e verificações que ainda falam do removido; e atrás de etapas que **dependem** do removido sem substituto declarado (ex.: "abrir na última pasta" depois de remover o seletor de pasta).
+3. **Cobertura etapa ↔ verificação (1-a-1)** — montar a tabela mentalmente: toda etapa precisa de exatamente um item de verificação, **numerado igual à etapa**. Etapa sem verificação = etapa sem critério de conclusão. As mais esquecidas: a etapa de poda/limpeza e a de higiene de estado.
+4. **Verificação só do caminho feliz** — quando a etapa cita uma família de regras ("aplicando as N regras de X"), a verificação precisa listar **os casos de exceção**, um a um. Testar só o que dá certo não prova nada.
+5. **Dependência explícita em toda etapa** — `(depende de N)` em todas, não só nas últimas do índice. Sem isso, quem executa descobre a ordem por tentativa e erro.
+6. **Ambiguidade de tamanho e critério subjetivo** — caçar "integrar a camada X" (quantos itens?), "extras baratos", "se der", "conforme necessário": tudo que dois executores dimensionariam diferente. Fechar com número ou com regra binária ("manter só o que já existe; não construir nada novo").
+7. **Alvo indefinido** — caminho de arquivo escrito como "ex.:", destino de persistência não declarado, rótulo de tela não fixado. Se a verificação exige algo (ex.: "recarregar e continuar lá"), a etapa correspondente tem de **mandar implementar** isso.
+8. **Ordem de fechamento** — etapas de encerramento (teste de tela/responsividade, "fora de escopo documentado", limpeza) rodam **depois** das que ainda adicionam interface, senão o teste nasce vencido. Quando a numeração não pode mudar, marcar na própria linha: "executar por último, depois da etapa N".
 
 ---
 
@@ -79,6 +106,29 @@ Passo K — (Condicional) <…> só se o gate do passo anterior não bater a met
 
 ---
 
+## 3-B. Template de saída (Modo B — plano de etapas numeradas)
+
+O plano **não é reescrito do zero**: edita-se só o que muda, dentro do arquivo existente.
+
+```
+## <seção de regras vinculantes>   ← corrigir aqui o que contradiz o doc de decisões
+
+## Plano de execução (índice)
+> Toda etapa declara de quem depende. Sem "(depende de …)" = pode começar a qualquer momento.
+> Nada é renumerado: item novo entra como sub-item N.1 ou no fim da lista.
+
+N. **Título** — o que faz, com os alvos e números fechados (depende de X e Y) — **modelo**
+   - N.1 **Sub-item novo** — … (depende de N) — **modelo**
+
+## Verificação
+Um item por etapa, numerado igual à etapa (a etapa N se conclui quando o item N passa).
+N. <como provar, incluindo os casos de exceção quando a etapa cita uma família de regras>
+```
+
+**Leis de edição do Modo B:** numeração 1..N **intocada** · etapa nova só como `N.1` ou no fim · cada linha do índice **autossuficiente** (não depende de ler a linha anterior para ser executada) · caminhos de arquivo fixos, nunca "ex.:".
+
+---
+
 ## 4. Regras de descarte (o que NÃO fazer — economia)
 - **Não** gerar relatório, resumo executivo nem arquivo de auditoria separado.
 - **Não** narrar o processo ao Mestre nem pedir aprovação no meio (ele lê o arquivo).
@@ -86,6 +136,9 @@ Passo K — (Condicional) <…> só se o gate do passo anterior não bater a met
 - **Não** criar tasks, não usar subagentes, não entrar em plan mode, não rodar o app/testes (isto é refinamento de plano, não execução).
 - **Não** reler arquivos já vistos no mesmo turno; confiar no estado em contexto.
 - **Não** inventar item a partir do git/mockups antigos (regra anti-histórico do projeto).
+- **Não** renumerar etapas nem reordenar a lista para "consertar" a ordem — a numeração é o acompanhamento do Mestre. Ordem errada se resolve com a marca "executar por último, depois da etapa N" na própria linha.
+- **Não** criar plano novo nem arquivo paralelo quando já existe um plano vivo da frente: o refinamento acontece **dentro** dele.
+- **Não** recontestar decisão já fechada pelo Mestre no doc de decisões — ela é vinculante; o trabalho é conferir se o plano a obedece.
 
 ---
 
@@ -97,5 +150,14 @@ Passo K — (Condicional) <…> só se o gate do passo anterior não bater a met
 - [ ] `ITEM-0N` salvo no template; linha do índice atualizada.
 - [ ] Coleta ficou em ≤ 6 leituras (se passou, registrar como lacuna de escopo).
 
+**Extra do Modo B:**
+- [ ] Toda etapa tem `(depende de …)` ou é declaradamente livre.
+- [ ] Toda etapa tem um item de verificação com o **mesmo número** — inclusive as de poda, higiene de estado e cópia de arquivo.
+- [ ] Onde a etapa cita uma família de regras, a verificação lista os **casos de exceção**.
+- [ ] Cada regra de segurança do doc de decisões foi procurada nos **casos irmãos** (lente 1).
+- [ ] Nenhuma regra/verificação sobrou falando de algo que uma etapa remove (lente 2).
+- [ ] Zero "ex.:", "extras baratos", "se der" — todo alvo e todo tamanho fechados.
+- [ ] Numeração original preservada; itens novos só como `N.1` ou no fim.
+
 ## 6. Encerramento
-Após salvar, seguir o **fim de sessão** padrão do projeto (atualizar `HANDOFF.md`, consolidar em `02-CONTEXTO` o que for duradouro, `git add`+`commit` sem push) **somente se o Mestre pedir "encerrar sessão"**. O protocolo em si termina quando o `ITEM-0N` está salvo e completo — uma linha de confirmação ("ITEM-0N refinado e salvo: <caminho>") basta.
+Após salvar, seguir o **fim de sessão** padrão do projeto (atualizar `HANDOFF.md`, consolidar em `02-CONTEXTO` o que for duradouro, `git add`+`commit` sem push) **somente se o Mestre pedir "encerrar sessão"**. O protocolo em si termina quando o plano está salvo e completo — uma linha de confirmação ("plano refinado e salvo: <caminho>") basta. No Modo B, se a sessão rodou com gate de crítica, o resumo final diz **o que mudou no plano**, não repete a lista de achados já reportada.

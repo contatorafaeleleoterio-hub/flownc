@@ -1,3 +1,19 @@
+# Handoff — FlowNC — 2026-07-25b (Refino crítico do plano MVP Explorer + protocolo de revisão completado)
+
+Status: CONCLUÍDO. Doc puro — **não bumpa versão**. Branch `preview-melhorias`.
+Feito nesta sessão:
+- **Crítica do `05-PLANO-DE-EXECUCAO-MVP.md` em 2 fases** (achados → aprovação do Mestre → aplicação), mirando só o que a crítica de 25/07 não cobriu: **16 achados** (4 altos, 8 médios, 4 baixos).
+- **Altos:** (1) cautela de ferramenta do `03 §11.5` não estava propagada — o Setup podia trocar T/H às cegas; (2) as 5 regras Fanuc sem verificação (só caminho feliz); (3) resíduo de poda — Regra 1 falava do "Por código", removido na etapa 2; (4) etapa 15 abria "na última pasta" sem gesto de 1º uso nem persistência, com a verificação exigindo sobreviver a recarregar.
+- **Plano refinado por dentro** (nenhum arquivo novo): 15 etapas autossuficientes com `(depende de N)`, numeração intocada, sub-itens novos **2.1** (linha de contexto preservada na poda) e **6.1** (relatório em modo execução); Verificação reescrita **1-a-1** (um item por etapa, mesmo número), com os casos de exceção Fanuc/ferramenta explícitos; alvos fechados (caminho fixo do MVP, 5 grupos do Setup, extras só os existentes, gravação declarada simulada, `localStorage` para receitas/última pasta); etapas 9 e 10 marcadas "executar por último, depois da 15".
+- **`PROTOCOLO-DE-REVISAO-DE-PLANO.md` completado** (a pedido do Mestre, sem criar protocolo novo): Modo A (plano de código) × **Modo B** (plano de construção ancorado no doc de decisões) · **§2-B com 8 lentes novas** (regra irmã não propagada · resíduo de poda · cobertura etapa↔verificação · verificação só do caminho feliz · dependência em toda etapa · ambiguidade de tamanho · alvo indefinido · ordem de fechamento) · template 3-B + leis de edição · gate de crítica em 2 fases · 4 regras de descarte · 7 itens no checklist. Gatilho do `CLAUDE.md` ampliado para os 2 modos.
+Onde parou: plano pronto para execução; **nada implementado** — nenhum mockup criado ou alterado.
+Próximo passo: etapa 1 do plano (copiar `01-MOCKUP-EXPLORER.html` → `docs/experimento-explorer/Painel_explorer_otimizado/MVP-PAINEL-EXPLORER-OTIMIZADO.html`) quando o Mestre mandar.
+Blockers: nenhum.
+Arquivos: `05-PLANO-DE-EXECUCAO-MVP.md` · `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md` · `CLAUDE.md` · `_sessao/entrega.html` (arquivada+resetada) · `docs/entregas_realizadas/2026-07-25-{critica-interacao-mvp-explorer, refino-plano-mvp-explorer-e-protocolo}.html` · `HANDOFF.md` · `LESSONS.md`.
+Retomar com: "continuar"
+
+---
+
 # Handoff — FlowNC — 2026-07-25 (Revisão do plano MVP Explorer + 5 melhorias de valor)
 
 Status: CONCLUÍDO. Doc puro — **não bumpa versão**. Branch `preview-melhorias`.

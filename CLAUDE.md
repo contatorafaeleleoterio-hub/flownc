@@ -40,7 +40,7 @@ Cada gatilho abre **só** o doc indicado (fora disso, não ler — economia de c
 | criar roteiro de vídeo / animação / demo / tutorial | `docs/operacional/PROTOCOLO-DE-ROTEIRO-DE-VIDEO.md` | Fase 0 (perguntas) obrigatória → ler contrato/DS → roteiro fiel ao real → validar → entregar |
 | fazer os testes / testar o app / QA | `docs/operacional/PROTOCOLO-DE-TESTES.md` | rodar 1 comando; reportar em lista simples; só corrigir bug após aprovação |
 | limpar / arquivar docs | `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` | propor lista com motivos → aprovar → `git mv` para `_arquivo/` (nunca apagar) |
-| revisar/refinar plano do item N | `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md` | ≤6 leituras; reescreve o `ITEM-0N-*.md`, sem relatório |
+| revisar/refinar/criticar um plano (item N ou plano de construção) | `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md` | 2 modos: A = plano de código (`ITEM-0N-*.md`) · B = plano de construção (mockup/doc, ancorado no doc de decisões); ≤6 leituras, edita dentro do próprio plano, sem relatório |
 | implementar melhorias / UX | `docs/operacional/PROTOCOLO-DE-MELHORIAS.md` | ciclo DS → Contrato → Bridge → Core + verificação |
 | está travando/lento / otimizar desempenho / reduzir CPU | `docs/operacional/PROTOCOLO-DE-DESEMPENHO.md` | diagnosticar caminho quente → críticas com evidência → corrigir em loops → benchmark antes/depois até a meta |
 | revisão visual (sugerir sempre pós-UI) | `docs/operacional/PROTOCOLO-DE-REVISAO-VISUAL.md` | app↔contrato só nas áreas tocadas; homologa com ruff+mypy+pytest verdes |
