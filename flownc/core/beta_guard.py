@@ -16,8 +16,10 @@ Persistencia:
 Fluxo no boot (chamado por ``main.py``):
 
 1. ``check() -> BetaStatus``
-2. Se ``EXPIRED`` -> caixa de dialogo + ``sys.exit()``.
-3. Se ``WARNING`` -> flag para a bridge informar ao HTML.
+2. Se ``EXPIRED`` -> so fecha o app quando ``BLOQUEIA_AO_EXPIRAR`` for True.
+   Hoje e False: o app abre normalmente e a UI mostra o convite a baixar a
+   versao nova (sem parede para quem ja instalou).
+3. Se ``WARNING`` ou ``EXPIRED`` -> flag para a bridge informar ao HTML.
 4. Sempre gravar ``record_run()``.
 """
 from __future__ import annotations
@@ -32,9 +34,16 @@ from typing import NamedTuple
 # ── Constantes do build ──────────────────────────────────────────────
 BETA_EXPIRY = datetime.date(2026, 9, 1)
 WARNING_DAYS = 7
-VERSION = "4.0.4-beta"
+VERSION = "4.0.5-beta"
 PAGE_URL = "https://flownc.pages.dev"
 CONTACT_EMAIL = "contato.flownc@gmail.com"
+
+# Decisao do Mestre (26/07/2026): a expiracao NAO fecha o app.  Passada a
+# data, o FlowNC continua abrindo e so convida a baixar a versao nova — sem
+# parede para quem ja instalou.  A data nunca aparece na interface: o texto
+# fala em "versao de testes", nunca em prazo, para nao virar promessa.
+# Para religar a trava um dia, basta virar esta constante para True.
+BLOQUEIA_AO_EXPIRAR = False
 
 
 class BetaResult(Enum):
@@ -108,7 +117,7 @@ def check() -> BetaStatus:
                     days_left=0,
                     expiry_date=expiry_str,
                     message=(
-                        "A data do sistema parece ter sido alterada.\n\n"
+                        "Esta é uma versão de testes.\n\n"
                         f"Baixe a versão mais recente em:\n{PAGE_URL}"
                     ),
                 )
@@ -121,8 +130,8 @@ def check() -> BetaStatus:
             days_left=delta,
             expiry_date=expiry_str,
             message=(
-                "Sua versão de avaliação terminou.\n\n"
-                f"Baixe a versão mais recente em:\n{PAGE_URL}"
+                "Esta é uma versão de testes.\n\n"
+                f"Uma versão mais recente já está disponível em:\n{PAGE_URL}"
             ),
         )
 
@@ -131,7 +140,10 @@ def check() -> BetaStatus:
             result=BetaResult.WARNING,
             days_left=delta,
             expiry_date=expiry_str,
-            message=f"Sua avaliação termina em {delta} dia{'s' if delta != 1 else ''}.",
+            message=(
+                "Esta é uma versão de testes — em breve haverá uma versão "
+                "mais recente no site."
+            ),
         )
 
     return BetaStatus(

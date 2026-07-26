@@ -68,7 +68,13 @@ def test_beta_guard_anti_clock_rollback(tmp_path: Path):
         
         status = check()
         assert status.result == BetaResult.EXPIRED
-        assert "alterada" in status.message
+        # days_left == 0 e a marca do caminho anti-relogio (o expirado normal
+        # devolve negativo). A mensagem nao acusa o usuario de mexer no relogio
+        # desde 26/07/2026: sem bloqueio, acusar so afasta — apenas convida a
+        # baixar a versao nova. Nenhuma data pode aparecer no texto.
+        assert status.days_left == 0
+        assert "versão de testes" in status.message
+        assert "2026" not in status.message
 
 
 def test_beta_guard_first_run(tmp_path: Path):

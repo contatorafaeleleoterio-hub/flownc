@@ -147,6 +147,7 @@ def _boot() -> int:
 
     # ── Verificacao do beta (expiracao, anti-relogio) ──────────────────
     from core.beta_guard import (
+        BLOQUEIA_AO_EXPIRAR,
         BetaResult,
         check as beta_check,
         is_first_run,
@@ -154,7 +155,9 @@ def _boot() -> int:
     )
 
     beta = beta_check()
-    if beta.result == BetaResult.EXPIRED:
+    # Sem parede: por decisao do Mestre (26/07/2026) a expiracao nao fecha o
+    # app. O bloqueio so acontece se BLOQUEIA_AO_EXPIRAR for religado.
+    if beta.result == BetaResult.EXPIRED and BLOQUEIA_AO_EXPIRAR:
         _fechar_splash()
         import ctypes
 
@@ -162,16 +165,18 @@ def _boot() -> int:
         ctypes.windll.user32.MessageBoxW(
             None,
             beta.message,
-            "FlowNC — Avaliação encerrada",
+            "FlowNC — Versão de testes",
             MB_ICONERROR,
         )
         return 1
 
     record_run()
 
-    # Flags de startup para a Web UI (aviso de expiracao, primeira execucao).
+    # Flags de startup para a Web UI. Expirado sem bloqueio tambem acende o
+    # aviso — e o unico canal que sobra para convidar a baixar a versao nova.
     startup_flags = {
-        "beta_warning": beta.result == BetaResult.WARNING,
+        "beta_warning": beta.result in (BetaResult.WARNING, BetaResult.EXPIRED),
+        "beta_message": beta.message,
         "days_left": beta.days_left,
         "expiry_date": beta.expiry_date,
         "first_run": is_first_run(),

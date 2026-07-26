@@ -1298,7 +1298,7 @@ button{font-family:inherit;}
   <!-- Banner de aviso de expiração do beta (últimos 7 dias) -->
   <div class="beta-banner" id="beta-banner" role="alert">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    <span id="beta-banner-text">Sua avaliação termina em breve.</span>
+    <span id="beta-banner-text">Esta é uma versão de testes — em breve haverá uma versão mais recente no site.</span>
     <button class="beta-banner__close" onclick="document.getElementById('beta-banner').classList.remove('on')" title="Fechar" aria-label="Fechar aviso">&times;</button>
   </div>
 
@@ -1913,7 +1913,7 @@ button{font-family:inherit;}
   <div class="modal-box" style="max-width:400px;text-align:center">
     <div style="margin-bottom:16px"><img src="../logo/logo_flownc.png" alt="FlowNC" style="height:36px;width:auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'FlowNC',style:'font:800 24px/1 var(--sans);font-style:italic;color:var(--brand-blue)'}))"></div>
     <div class="modal-title" style="margin-bottom:4px">Bem-vindo ao FlowNC</div>
-    <div style="font-size:12px;color:var(--tx-3);margin-bottom:20px">Versão Demo &middot; Avaliação válida até <span id="firstrun-expiry">01/09/2026</span></div>
+    <div style="font-size:12px;color:var(--tx-3);margin-bottom:20px">Versão de testes &middot; <span id="firstrun-expiry">lançamento da versão oficial em breve</span></div>
     <div style="text-align:left;font-size:13px;line-height:1.65;color:var(--tx-2);display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;align-items:flex-start;gap:8px"><svg viewBox="0 0 24 24" style="width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--brand-blue);fill:none;stroke-width:2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Seus dados permanecem no seu computador. O FlowNC funciona 100% offline.</span></div>
       <div style="display:flex;align-items:flex-start;gap:8px"><svg viewBox="0 0 24 24" style="width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--brand-blue);fill:none;stroke-width:2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Recomendamos manter backup da sua pasta de programas antes de alterações em lote.</span></div>
@@ -2233,7 +2233,9 @@ window.FlowNC.connectBridge = function connectBridge(){
                 const b=document.getElementById('beta-banner');
                 const bt=document.getElementById('beta-banner-text');
                 if(b&&bt){
-                  bt.textContent=`Sua avaliação termina em ${st.days_left} dia${st.days_left!=1?'s':''}.`;
+                  // Sem prazo na interface (decisão 26/07/2026): a mensagem vem
+                  // pronta do beta_guard e nunca cita data — prazo vira promessa.
+                  bt.textContent=st.beta_message||'Esta é uma versão de testes — em breve haverá uma versão mais recente no site.';
                   b.classList.add('on');
                 }
               }
@@ -2531,8 +2533,10 @@ function openAbout(){
         const d=r.data;
         const verEl=document.getElementById('about-version');
         if(verEl&&d.version)verEl.textContent='Versão '+d.version;
+        // Sem data de validade no modal Sobre (decisão 26/07/2026) — o selo
+        // "Trial" já comunica que é versão de testes, sem criar prazo.
         const expEl=document.getElementById('about-expiry');
-        if(expEl&&d.expiryFormatted)expEl.textContent='Avaliação válida até '+d.expiryFormatted;
+        if(expEl)expEl.textContent='Lançamento da versão oficial em breve.';
         const ctEl=document.getElementById('about-contact');
         if(ctEl&&d.contactEmail)ctEl.innerHTML='Contato: <a href="mailto:'+d.contactEmail+'">'+d.contactEmail+'</a>';
       }catch(_){}
