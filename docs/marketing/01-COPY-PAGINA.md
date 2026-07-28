@@ -477,14 +477,17 @@ sugere que ele ordena magazine ou monta sequência sozinho.
 
 | Elemento | Texto |
 |---|---|
-| Título (H2) | Beta gratuito — licença de uso até 01/09/2026 |
+| Selo (`.date-badge`) | Versão de testes |
+| Título (H2) | Beta gratuito — versão de testes |
 | Linha 1 | Em fase de lançamento. Grátis durante todo o beta. |
-| Linha 2 | Depois de 01/09/2026 esta versão beta expira e para de abrir — antes disso, você recebe por e-mail o aviso e o caminho pra continuar. |
+| Linha 2 | Quando sair uma versão nova, você recebe o aviso por e-mail — o app continua abrindo normalmente. |
 | Linha 3 | Novas versões saem com frequência — o link chega no seu e-mail. |
 | Linha 4 | E vem mais por aí: novas funções já em desenvolvimento pras próximas versões. |
 | Linha 5 | Você é um dos primeiros usuários — sua sugestão molda as próximas versões: **contato.flownc@gmail.com** |
 
 Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo link do e-mail (nunca prometer auto-update).
+
+**Sem data e sem parede (decisão do Mestre, 26/07/2026 — opção A).** Nenhum texto desta seção pode citar `01/09/2026` nem dizer que o app "para de abrir". Dois motivos: (a) data em texto vira promessa — se a versão nova atrasar, quebra confiança à toa; (b) desde a `4.0.5-beta` o app **não fecha mais** ao passar da data (`beta_guard.BLOQUEIA_AO_EXPIRAR = False`), então a frase antiga virou factualmente falsa. Isto estende a diretriz de CTA v3 (09/07) — que já proibia data em superfície visível — para o corpo da Seção 7 e para o FAQ.
 
 ## E.9 — Seção 8 · Perguntas frequentes
 
@@ -494,7 +497,7 @@ Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo
 | 2 | Preciso de internet pra usar? | Não. Só o download precisa de internet — depois é 100% offline. |
 | 3 | Funciona no celular? | Não. É um app pra Windows (computador). Pelo celular, cadastre seu e-mail e baixe depois no PC. |
 | 4 | O TI precisa liberar alguma coisa? | Não. Sem instalação e sem senha de administrador: extraiu o ZIP, rodou. |
-| 5 | Vai ficar pago depois do beta? | Sim. Depois do beta o FlowNC será pago. Quem participa do beta é avisado por e-mail antes — preço e condições serão publicados aqui na página. |
+| 5 | Vai ficar pago depois do beta? | Sim, a versão oficial será paga — o lançamento vem em breve. Quem usa o beta é avisado por e-mail antes, e as condições serão publicadas aqui na página. |
 | 6 | O .exe não abre. E agora? | Extraia o ZIP antes de abrir (botão direito → Extrair tudo). O aviso azul do Windows é normal — o passo a passo está logo acima. |
 | 7 | Vocês veem meus programas? | Não. Tudo roda no seu computador. O único dado que pedimos é o e-mail do download. |
 
@@ -537,6 +540,7 @@ Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo
 
 # Changelog
 
+- **2026-07-26 (sem data e sem parede — Seção 7 e FAQ 5):** decisão do Mestre (opção A). A frente do MVP Explorer foi parada e a monetização sai do ar por enquanto; o 4.0 vira o sistema oficial. Dois efeitos na copy: (a) **nenhuma data** — `01/09/2026` sai do H2 e do corpo da Seção 7, porque data em texto vira promessa e, se a versão nova atrasar, quebra confiança à toa; (b) **nenhuma parede** — a linha "esta versão beta expira e para de abrir" virou factualmente falsa: desde a `4.0.5-beta` o app **continua abrindo** depois da data (`beta_guard.BLOQUEIA_AO_EXPIRAR = False`, commit `51a0549`). Novo H2 "Beta gratuito — versão de testes"; selo `.date-badge` passa a "Versão de testes" (elemento que estava no ar e não constava do contrato — dívida quitada); FAQ 5 mantém o "sim, será paga" (honestidade) e troca "depois do beta" por "lançamento em breve", sem preço nem prazo. Estende a diretriz de CTA v3 (09/07) do CTA para o corpo da S7 e o FAQ. ⚠ Resíduo pré-existente: várias linhas marcadas "(NO AR)" nas seções E.2/E.5/E.6/E.9/E.11 ainda citam "Grátis até 01/09/2026" — o HTML no ar **não** as contém (só 3 ocorrências, todas na S7). Sincronizar numa próxima passada.
 - **2026-07-20 (slogan `#17` vira o H1 da LP v4):** decisão do Mestre — a frase-assinatura "Edição de múltiplos programas, sem medo de errar." passa a ser o **H1** da página (E.2). O H1 anterior, "Corrija 30 programas de uma vez — sem medo de errar.", foi **retirado** (volta ao `05-BANCO-DE-COPY v2.md` como candidata fora do ar). A linha acima do título mantém a categoria "Editor CNC" + público, cumprindo `#17` (o slogan acompanha a categoria, nunca a substitui). O apoio da Seção 2 (E.3), que era o slogan, passa a "Uma alteração aplicada em 30 programas, do início ao fim." — recupera a concretude do "30 programas", que era o ativo do H1 antigo. Aplicado em `docs/site/_refino/lp-v4/index.html`. ⚠ Para revisão do Mestre: o topo agora abre com promessa de marca (genérica) em vez de promessa concreta com número — pode custar conversão; o número reaparece só na Seção 2.
 - **2026-07-20 (E.6-A — Seção 5B "Operador × Gestor" 🔶 PROPOSTA):** copy nova proposta (2 blocos: "pra quem edita" / "pra quem responde pela máquina"), escrita a partir do **nível 1 da hierarquia de propósito** gravada em `docs/_canonico/02-CONTEXTO-FLOWNC.md` §1.1 (commit `afd12f9`) — preparar a máquina pra rodar. Fontes de tom: dor nº 7 do `05-BANCO-DE-COPY v2.md` (operador) e ângulo ★ nº 0 do `04-PESQUISA-PAGINA-VENDAS.md` (gestor). Conflito **E.0 nº 4** aberto e decidido pelo Mestre: exceção à persona única do GATE 2, válida **só** para esta seção — sem reabrir ROI, preço ou comparativo. Alvo confirmado = LP v4 em refino (`docs/site/_refino/lp-v4/index.html`); produção (Parte D) intocada. HTML só depois da aprovação.
 - **2026-07-17 (PARTE E — LP v4 🔶):** copy completa da nova página (10 seções + metadados/peças de apoio + e-mail de boas-vindas) transportada do blueprint aprovado (`docs/site/LP_v4/LP_v4_copy-secoes.md`) para este contrato como 🔶 PROPOSTA — Estágio 2 do protocolo especializado. 3 conflitos de regra sinalizados em E.0 para o GATE 2 (CTA v3 × par de botões novo; data 01/09/2026 no H2 da S7; microcopy v3 × linha de apoio nova). Estado do topo e status da Parte D ressincronizados (Parte D NO AR desde 2026-07-15 como `docs/site/index.html`).

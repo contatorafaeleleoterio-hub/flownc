@@ -93,7 +93,7 @@ Como abrir (leva 1 minuto):
 2. Dê dois cliques em FlowNC.exe.
 3. Se o Windows mostrar o aviso azul "O Windows protegeu o computador" (SmartScreen), clique em "Mais informações" e depois em "Executar assim mesmo". O aviso aparece porque o beta ainda não tem assinatura digital paga — o programa roda 100% offline e não mexe em nada além das pastas que você escolher.
 
-O beta é gratuito até 01/09/2026. Em troca, pedimos só uma coisa: seu feedback. Achou um problema, sentiu falta de algo ou quer sugerir uma melhoria? É só RESPONDER este e-mail — cai direto comigo.
+O beta é gratuito durante a fase de testes. Em troca, pedimos só uma coisa: seu feedback. Achou um problema, sentiu falta de algo ou quer sugerir uma melhoria? É só RESPONDER este e-mail — cai direto comigo.
 
 Abraço,
 Equipe FlowNC
