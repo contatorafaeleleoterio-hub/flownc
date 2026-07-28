@@ -34,7 +34,7 @@ from typing import NamedTuple
 # ── Constantes do build ──────────────────────────────────────────────
 BETA_EXPIRY = datetime.date(2026, 9, 1)
 WARNING_DAYS = 7
-VERSION = "4.0.5-beta"
+VERSION = "4.0.6-beta"
 PAGE_URL = "https://flownc.pages.dev"
 CONTACT_EMAIL = "contato.flownc@gmail.com"
 

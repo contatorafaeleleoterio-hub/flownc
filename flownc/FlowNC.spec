@@ -14,7 +14,7 @@ a = Analysis(
         # por caminho relativo: fontes em ../../flownc/assets/fonts e logo em ../logo.
         ('../docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html', 'docs/_canonico'),
         # Manual Fanuc — fonte da Biblioteca de Consulta read-only (bridge getFanucManual)
-        ('../docs/PLANEJAMENTO/Manual_Programacao_Fanuc_CNC.md', 'docs/PLANEJAMENTO'),
+        ('../docs/PLANEJAMENTO/manuais/Manual_Programacao_Fanuc_CNC.md', 'docs/PLANEJAMENTO/manuais'),
         ('assets/fonts', 'flownc/assets/fonts'),
         ('assets/js', 'flownc/assets/js'),
         ('../docs/logo', 'docs/logo'),

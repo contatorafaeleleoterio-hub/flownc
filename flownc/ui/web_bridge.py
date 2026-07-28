@@ -1020,7 +1020,7 @@ class FlowNCBridge(QObject):
 
         meipass = getattr(sys, "_MEIPASS", None)
         root = Path(meipass) if meipass else Path(__file__).resolve().parents[2]
-        path = root / "docs" / "PLANEJAMENTO" / "Manual_Programacao_Fanuc_CNC.md"
+        path = root / "docs" / "PLANEJAMENTO" / "manuais" / "Manual_Programacao_Fanuc_CNC.md"
         try:
             return json.dumps({"ok": True, "markdown": path.read_text(encoding="utf-8")})
         except OSError as exc:
