@@ -2,8 +2,19 @@
 
 > **Versão 2.0 · 2026-07-04 — ESTE DOCUMENTO É A FONTE ÚNICA DA VERDADE DOS TEXTOS DO SITE.**
 > Fluxo obrigatório: agente propõe alteração AQUI → Mestre revisa e aprova → só então o texto vai para `site/index.html` / `site/mobile.html`. **Proibido editar texto direto no HTML sem passar por este documento.**
-> Estado: **site v2 no ar desde 06/07/2026** (Troca Atômica S8). **Hero ressincronizado em 2026-07-06** (H1/subheadline/microtexto conferidos direto em `site/index.html`): o H1 no ar é **"Edite 30 programas CNC de uma vez — sem medo de errar"**. Os demais blocos podem ter dívida de sincronia — reconferir na etapa 2 da frente `REFATORACAO-PAGINA-VENDAS`.
-> **Atualização 2026-07-17:** desde 2026-07-15 a página NO AR em `docs/site/index.html` é a **Parte D** (storytelling, H1 "A mesma troca em 30 programas. De uma vez."); a Parte 1 (v2) foi arquivada em `docs/site/_paginas-arquivadas/`. A **PARTE E (LP v4)** abaixo é a proposta 🔶 que vai substituir a página no ar.
+> ## ⚠ Estado real (ressincronizado em 2026-07-26 — conferido direto no HTML)
+>
+> **A página no ar em `docs/site/index.html` é a `PARTE E — LP v4`.** Provas: carrega `assets/lp-v4/css/lp-v4.css` e `assets/lp-v4/js/lp-v4.js`, e o H1 é o slogan `#17` ("Edição de múltiplos programas, sem medo de errar."). A promoção aconteceu entre 20 e 26/07 e **não havia sido registrada aqui**.
+>
+> | Parte | Estado real | Vale como contrato? |
+> |---|---|---|
+> | **PARTE E — LP v4** | ✅ **NO AR** | **Sim — é a única fonte da verdade do texto publicado.** |
+> | PARTE D — storytelling | 📦 arquivada (esteve no ar 15/07 → ~20/07) | Não. Histórico. |
+> | PARTE 1 — site v2 | 📦 arquivada em `docs/site/_paginas-arquivadas/` | Não. Histórico. |
+>
+> **Como ler as marcas "(NO AR)" nas Partes 1 e D:** são **falsas** — significam "estava no ar quando aquela página era a publicada". Não foram reescritas de propósito: aquelas páginas de fato traziam "Grátis até 01/09/2026", e apagar isso falsificaria o histórico. **Ao propor qualquer texto, use só a PARTE E.**
+>
+> Correções de texto pontuais posteriores à promoção estão no changelog (ver 2026-07-26).
 > Estratégia-mãe: `docs/marketing/04-PESQUISA-PAGINA-VENDAS.md` (§3 ângulos, §6 copywriting, Anexo B glossário).
 
 ## Como usar (para agentes de refino)
@@ -21,7 +32,8 @@
 - **Vocabulário:** o do chão de fábrica (rodar programa, quebrar ferramenta, máquina parada, fuso girando, magazine). Zero hype ("revolucionário"), zero inglês desnecessário ("workflow", "features"). Glossário: Anexo B da pesquisa.
 - **Padrão benefício→prova:** toda afirmação vem com número real, captura ou fato concreto ("Na prática:"). Nunca benefício solto.
 - **CTA único:** **"Experimentar grátis"** (padrão SaaS B2B — Slack, HubSpot, Autodesk). Variação aprovada: "Quero testar o FlowNC Beta" (texto longo). Nada de CTAs concorrentes.
-- **Escassez:** implícita via "beta" (não dura pra sempre) + fine-print discreto ("Teste gratuito durante o beta · Sem cartão · Sem compromisso"). **Proibido:** data explícita ("grátis até 01/09/2026") em títulos, botões ou texto de destaque — data de expiração pertence aos Termos de Uso, FAQ (resposta) e rodapé em letra mínima. Countdown falso/escassez artificial = proibido.
+- **Escassez:** implícita via "beta" (não dura pra sempre) + fine-print discreto ("Grátis no beta · Windows · Sem instalação · Funciona offline"). Countdown falso/escassez artificial = proibido.
+- **Data: proibida em QUALQUER superfície (26/07/2026 — endurece a regra anterior).** Nenhuma data de expiração pode aparecer em título, botão, corpo, FAQ, rodapé, Termos de Uso ou e-mail. Antes a data era tolerada nos Termos/FAQ; agora não é, por dois motivos: (a) data em texto vira **promessa** — se a versão nova atrasar, quebra confiança à toa; (b) desde a `4.0.5-beta` o app **não expira mais com parede** (`beta_guard.BLOQUEIA_AO_EXPIRAR = False`), então dizer que ele "para de abrir" é falso. Vocabulário correto: **"versão de testes"**, **"durante o beta"**, **"lançamento da versão oficial em breve"**.
 - **Microcopy sob CTA (v3):** "Teste gratuito durante o beta · Sem cartão · Sem compromisso" (substitui a microcopy v2 "Grátis até 01/09/2026 · Windows · Offline · Sem cartão").
 - **Vocabulário padronizado (2026-07-04):** usar **"fábrica"** no lugar de "oficina" em copy nova (padrão definido pelo Mestre).
 - **Categoria = "Editor CNC" (fixo — decisão vinculante 12/07/2026, `08-DECISOES.md` `#16`):** a categoria do produto é sempre **"Editor CNC"**; **"edição em lote"** entra como **diferencial**, nunca como categoria. **Proibido** usar "editor em lote" / "editor de G-code em lote" / "Editor CNC em lote" como rótulo de categoria em headline, tagline, meta, pitch ou qualquer copy. Fonte: `docs/pesquisas/2026-07-12-PESQUISA-CATEGORIA-MERCADO.md`.
@@ -334,9 +346,12 @@ FlowNC — contato.flownc@gmail.com
 1. **CTA:** regra v3 = CTA único "Experimentar grátis". A LP v4 usa o par "Baixar o FlowNC grátis"
    (desktop) / "Me manda o link pra baixar no PC" (celular) + "Receber o link" (formulário).
    Aprovar a LP v4 = a regra v3 de CTA deixa de valer para esta página.
-2. **Data explícita:** regra atual proíbe "grátis até 01/09/2026" em título/destaque. A LP v4 traz
+2. ~~**Data explícita:** regra atual proíbe "grátis até 01/09/2026" em título/destaque. A LP v4 traz
    "Beta gratuito — licença de uso até 01/09/2026" como H2 da Seção 7 (aprovado pelo Mestre em
-   2026-07-16 — transparência do beta > escassez implícita). Aprovar = exceção registrada.
+   2026-07-16 — transparência do beta > escassez implícita). Aprovar = exceção registrada.~~
+   **✅ RESOLVIDO em 26/07/2026 — a exceção foi revogada.** O H2 virou "Beta gratuito — versão de
+   testes" e a data saiu de toda superfície (site, Termos, e-mail). A transparência que justificava
+   a exceção deixou de existir junto com a parede: o app não expira mais.
 3. **Microcopy sob CTA:** regra v3 = "Teste gratuito durante o beta · Sem cartão · Sem compromisso".
    LP v4 usa "Grátis no beta · Windows · Sem instalação · Funciona offline" + microlinha
    "O link de download chega no seu e-mail.".
@@ -487,7 +502,7 @@ sugere que ele ordena magazine ou monta sequência sozinho.
 
 Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo link do e-mail (nunca prometer auto-update).
 
-**Sem data e sem parede (decisão do Mestre, 26/07/2026 — opção A).** Nenhum texto desta seção pode citar `01/09/2026` nem dizer que o app "para de abrir". Dois motivos: (a) data em texto vira promessa — se a versão nova atrasar, quebra confiança à toa; (b) desde a `4.0.5-beta` o app **não fecha mais** ao passar da data (`beta_guard.BLOQUEIA_AO_EXPIRAR = False`), então a frase antiga virou factualmente falsa. Isto estende a diretriz de CTA v3 (09/07) — que já proibia data em superfície visível — para o corpo da Seção 7 e para o FAQ.
+**Sem data e sem parede (decisão do Mestre, 26/07/2026 — opção A).** Nenhum texto desta seção pode citar data nem dizer que o app "para de abrir". A regra completa está em **Regras de copy → "Data: proibida em QUALQUER superfície"**, e vale para site, Termos de Uso e e-mail.
 
 ## E.9 — Seção 8 · Perguntas frequentes
 
@@ -540,6 +555,7 @@ Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo
 
 # Changelog
 
+- **2026-07-26 (ressync de estado — a LP v4 está no ar e o contrato não sabia):** conferência direta no HTML mostrou que `docs/site/index.html` carrega `assets/lp-v4/*` e o H1 do slogan `#17` — ou seja, a **Parte E (LP v4)** foi promovida entre 20 e 26/07 e o cabeçalho deste contrato ainda dizia que ela era "proposta 🔶 que vai substituir a página no ar", com a Parte D marcada como no ar. Cabeçalho reescrito com tabela de estado real das três partes. **As marcas "(NO AR)" nas Partes 1 e D foram mantidas de propósito** — significam "estava no ar naquela geração"; reescrevê-las falsificaria o histórico (aquelas páginas realmente traziam "Grátis até 01/09/2026"). Isso resolve a pendência aberta no item anterior: não havia 7 linhas erradas para consertar, havia **um cabeçalho desatualizado em duas gerações**. Regra de escassez endurecida: data proibida em **qualquer** superfície, inclusive Termos e FAQ, que antes eram exceção.
 - **2026-07-26 (sem data e sem parede — Seção 7 e FAQ 5):** decisão do Mestre (opção A). A frente do MVP Explorer foi parada e a monetização sai do ar por enquanto; o 4.0 vira o sistema oficial. Dois efeitos na copy: (a) **nenhuma data** — `01/09/2026` sai do H2 e do corpo da Seção 7, porque data em texto vira promessa e, se a versão nova atrasar, quebra confiança à toa; (b) **nenhuma parede** — a linha "esta versão beta expira e para de abrir" virou factualmente falsa: desde a `4.0.5-beta` o app **continua abrindo** depois da data (`beta_guard.BLOQUEIA_AO_EXPIRAR = False`, commit `51a0549`). Novo H2 "Beta gratuito — versão de testes"; selo `.date-badge` passa a "Versão de testes" (elemento que estava no ar e não constava do contrato — dívida quitada); FAQ 5 mantém o "sim, será paga" (honestidade) e troca "depois do beta" por "lançamento em breve", sem preço nem prazo. Estende a diretriz de CTA v3 (09/07) do CTA para o corpo da S7 e o FAQ. ⚠ Resíduo pré-existente: várias linhas marcadas "(NO AR)" nas seções E.2/E.5/E.6/E.9/E.11 ainda citam "Grátis até 01/09/2026" — o HTML no ar **não** as contém (só 3 ocorrências, todas na S7). Sincronizar numa próxima passada.
 - **2026-07-20 (slogan `#17` vira o H1 da LP v4):** decisão do Mestre — a frase-assinatura "Edição de múltiplos programas, sem medo de errar." passa a ser o **H1** da página (E.2). O H1 anterior, "Corrija 30 programas de uma vez — sem medo de errar.", foi **retirado** (volta ao `05-BANCO-DE-COPY v2.md` como candidata fora do ar). A linha acima do título mantém a categoria "Editor CNC" + público, cumprindo `#17` (o slogan acompanha a categoria, nunca a substitui). O apoio da Seção 2 (E.3), que era o slogan, passa a "Uma alteração aplicada em 30 programas, do início ao fim." — recupera a concretude do "30 programas", que era o ativo do H1 antigo. Aplicado em `docs/site/_refino/lp-v4/index.html`. ⚠ Para revisão do Mestre: o topo agora abre com promessa de marca (genérica) em vez de promessa concreta com número — pode custar conversão; o número reaparece só na Seção 2.
 - **2026-07-20 (E.6-A — Seção 5B "Operador × Gestor" 🔶 PROPOSTA):** copy nova proposta (2 blocos: "pra quem edita" / "pra quem responde pela máquina"), escrita a partir do **nível 1 da hierarquia de propósito** gravada em `docs/_canonico/02-CONTEXTO-FLOWNC.md` §1.1 (commit `afd12f9`) — preparar a máquina pra rodar. Fontes de tom: dor nº 7 do `05-BANCO-DE-COPY v2.md` (operador) e ângulo ★ nº 0 do `04-PESQUISA-PAGINA-VENDAS.md` (gestor). Conflito **E.0 nº 4** aberto e decidido pelo Mestre: exceção à persona única do GATE 2, válida **só** para esta seção — sem reabrir ROI, preço ou comparativo. Alvo confirmado = LP v4 em refino (`docs/site/_refino/lp-v4/index.html`); produção (Parte D) intocada. HTML só depois da aprovação.
