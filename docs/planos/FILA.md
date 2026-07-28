@@ -12,11 +12,11 @@
 
 | # | Plano | Status | Onde está hoje |
 |---|---|---|---|
-| 1 | **Hierarquia de propósito (documentação canônica)** — registrar o propósito de origem do FlowNC (preparar a sequência / ordem das ferramentas) como abordagem disponível para copy e posicionamento futuros. Não é regra e não altera copy existente. | 🟢 pronto | `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md` |
+| 1 | ~~**Hierarquia de propósito (documentação canônica)** — registrar o propósito de origem do FlowNC (preparar a sequência / ordem das ferramentas) como abordagem disponível para copy e posicionamento futuros. Não é regra e não altera copy existente.~~ | ✅ concluída | `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR.md` |
 | 1.1 | ~~**Animação-demo da página de vendas** — plugar a demo no modal "Ver a demo" do `d.html`~~ | ✅ concluída | `docs/marketing/recurso_visuais/roteiro_videos/02-PLANO-ANIMACAO-DEMO.md` |
-| 2 | **Página de vendas** — refatoração (etapas restantes) + decisões de copy (`REFINAMENTO-AUDITORIA-COPY.md` + destino do `d.html`) | ▶️ em execução | `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md` · `docs/marketing/REFINAMENTO-AUDITORIA-COPY.md` |
+| 2 | ~~**Página de vendas** — refatoração + decisões de copy. Encerrado pelo Mestre (2026-07-28): a página **aprovada e no ar** é a versão final; a sandbox `docs/site/v3/` é material antigo, descartado.~~ | ✅ concluída | `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md` |
 | 3 | ~~**Explorer Rodada 3** — correções da maquete do próximo painel (8 etapas, todas feitas; rodada 4 idem)~~ | ✅ concluída | `docs/experimento-explorer/Painel_interativo_explorer/PLANO-EXECUCAO-MOCKUP-RODADA-3.md` |
-| 4 | **Correções do painel** — backlog da auditoria (tarefas 1–11 e 14) | ⏸️ bloqueado (depende das decisões de copy do item 2) | `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/02-BACKLOG-REFINADO.md` |
+| 4 | **Correções do painel** — backlog da auditoria. Pendências verificadas 2026-07-28 e **em espera até segunda ordem do Mestre**. | ⏸️ em espera (segunda ordem) | `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/PENDENCIAS-EM-ESPERA.md` |
 | 5 | **Captura de e-mail** — pendências Resend/teste celular | ⏸️ bloqueado (decisão do Mestre) | `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` |
 | 6 | **Verificação da refatoração** — decidir se roda ou arquiva | ⏸️ bloqueado (decisão do Mestre) | `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` |
 | 7 | **Monetização / licença** — mecanismo de cobrança (`license_engine` não existe) | ⏸️ futuro | `docs/monetizacao/` · `docs/PLANEJAMENTO/PLANO-BETA-TESTADORES.md` |
