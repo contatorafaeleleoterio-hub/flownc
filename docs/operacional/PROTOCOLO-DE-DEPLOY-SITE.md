@@ -43,7 +43,7 @@ Esperado: **POST → 200 `{"ok":true}`**. (GET pode ser 405 quando as Functions 
 - Cache da CDN pode levar 1–2 min no domínio principal; o alias do deploy (`<hash>.flownc-site.pages.dev`) já mostra na hora.
 
 ## 4. Fluxo do download (para entender o "não está funcionando")
-No site, o botão **não baixa direto**: o usuário informa o e-mail → JS faz `POST /api/lead` → só com resposta **OK** o `window.location.href` aponta para o `.zip` no GitHub Releases. Ou seja, **qualquer falha na Function trava o download**. Desktop (`docs/site/js/script.js`) e mobile (`docs/site/js/mobile.js` + `docs/site/mobile.html`) apontam todos para a mesma URL do Release `v4.0.1-beta/FlowNC-Beta-4.0.1.zip`.
+**Atualizado 2026-07-29** — a descrição antiga (window.location após POST) valia para `js/script.js`/`js/mobile.js`, hoje código morto. O JS ativo é `docs/site/assets/lp-v4/js/lp-v4.js`: o usuário informa o e-mail → `POST /api/lead` → o front só mostra "o link tá no seu e-mail" (nunca baixa nem redireciona). O `.zip` chega por e-mail via Resend, com a URL pública do Release `v4.0.1-beta/FlowNC-Beta-4.0.1.zip` — sem token, quem tiver o link baixa direto. `PLANO-conserto-pagina-vendas-email-download.md` (raiz do repo) é o plano fechado que conserta o e-mail (Resend sem domínio verificado) e adiciona download instantâneo no desktop Windows.
 
 ---
 

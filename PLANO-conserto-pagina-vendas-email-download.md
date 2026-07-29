@@ -13,6 +13,8 @@ Arquivos ativos do site: `index.html` (form em `#baixar`), `assets/lp-v4/js/lp-v
 
 **Fato confirmado:** o release `v4.0.1-beta` existe e tem o asset `FlowNC-Beta-4.0.1.zip` (224.169.874 bytes ≈ **214 MiB**) — o link não está quebrado.
 
+**Auditoria (2026-07-29):** plano revisado por um segundo agente e depois auditado ponto a ponto no código real (`lead.js`, `lp-v4.js`, `lp-v4.css`, `index.html`, `wrangler.toml`, doc oficial da Cloudflare, `gh release view`). Todas as afirmações da revisão se confirmaram no código; os únicos ajustes feitos por causa da auditoria foram: comentário do `target="_blank"` corrigido (B2), citação da doc da Cloudflare anexada (B0), nota de MiB/MB explicada (A3), e duas ambiguidades de execução resolvidas por escrito (quem confirma "Verified" no Resend, e que a aprovação deste plano já cobre a copy da Parte C). Nenhum defeito novo encontrado. **Plano pronto pra execução direta, sem perguntas pendentes.**
+
 ---
 
 ## Parte A — E-mail passa a chegar de verdade
@@ -51,7 +53,7 @@ O `reply_to` continua sendo o Gmail (`lead.js:59`) — quem responder o e-mail c
 ⚠️ **Atenção:** com `pages_build_output_dir` no `wrangler.toml`, o arquivo vira a fonte de verdade e as variáveis definidas **no dashboard da Cloudflare são ignoradas/sobrescritas** no deploy. Antes de subir, conferir no painel se existe alguma var setada por lá que sumiria (secrets não são afetados).
 
 ### A3. Corrigir o tamanho no corpo do e-mail
-`lead.js:88` diz "~211 MB"; o arquivo tem ~214 MiB. Ajustar pra "~214 MB".
+`lead.js:88` diz "~211 MB"; o arquivo tem 224.169.874 bytes = ~214 MiB (cálculo binário — é o que o Explorer do Windows mostra nas propriedades do arquivo) ou ~224 MB decimais. Ajustar pra "~214 MB" (bate com o que o usuário Windows vai ver ao checar o arquivo).
 
 ### A4. Teste de entrega
 Após o deploy: cadastrar um e-mail externo real (Gmail/Outlook que **não** seja o dono da conta Resend), com o `deployment tail` aberto. Confirmar o e-mail de boas-vindas com o link (olhar spam) e o aviso interno. Se o Resend recusar, agora o log diz o motivo.
@@ -61,7 +63,7 @@ Após o deploy: cadastrar um e-mail externo real (Gmail/Outlook que **não** sej
 ## Parte B — Download instantâneo no desktop Windows
 
 ### B0. Fonte única da URL (`docs/site/_redirects` — arquivo novo, 1 linha)
-Evita as duas/três cópias da URL do release. Criar `docs/site/_redirects`:
+Evita as duas/três cópias da URL do release. Confirmado na doc oficial da Cloudflare (developers.cloudflare.com/pages/configuration/redirects/): redirects estáticos (301/302/307/308) aceitam destino externo — só o modo "Proxying" (200) é restrito a URL relativa do próprio site. Criar `docs/site/_redirects`:
 ```
 /baixar.zip 302 https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip
 ```
@@ -89,14 +91,14 @@ const downloadUrl = form.dataset.downloadUrl || "";
 if (podeBaixar && downloadUrl) {
   const a = document.createElement("a");
   a.href = downloadUrl;
-  a.target = "_blank";           // se o link 404ar, não navega a página pra fora
-  a.rel = "noopener";            // e não mata o POST em voo
+  a.target = "_blank";           // nunca navega esta aba pra fora (nem em 404 do redirect)
+  a.rel = "noopener";            // aba nova sem referrer pro destino
   document.body.appendChild(a);
   a.click();
   a.remove();
 }
 ```
-Só depois monta o payload e dispara o POST. O download e o cadastro passam a ser independentes — que é o objetivo ("nunca travar a conversão").
+Só depois monta o payload e dispara o POST — ou seja, quando o clique acontece, o POST ainda nem começou (não há "requisição em voo" pra proteger; o `target="_blank"` existe pra não perder esta aba, não pra proteger o fetch). O download e o cadastro passam a ser independentes — que é o objetivo ("nunca travar a conversão").
 
 **Mensagens (ramo desktop x mobile):**
 - Sucesso, desktop: *"Baixando o FlowNC… o link também foi pro seu e-mail, como garantia."* Botão → "Baixando ✓".
@@ -140,7 +142,7 @@ As duas frentes são independentes — o código não espera o DNS.
 | 6 | A2, A3 — `LEAD_FROM` + tamanho no e-mail | agente | 5 verificado |
 | 7 | Deploy + teste de e-mail real | agente, com o Mestre olhando | 4 e 6 |
 
-**Bloqueio único:** o passo 6 só fecha depois do Resend marcar "Verified" (passo 5). Tudo do 1 ao 4 pode ser feito e testado hoje, sem domínio.
+**Bloqueio único:** o passo 6 só fecha depois do Resend marcar "Verified" (passo 5). Tudo do 1 ao 4 pode ser feito e testado hoje, sem domínio. **Como confirmar "Verified":** o painel do Resend é acesso exclusivo do Mestre — o agente não tem como checar sozinho. Perguntar direto ao Mestre nesta sessão futura antes de fechar o passo 6; nunca presumir verificado sem essa confirmação explícita.
 
 ## Verificação (fim a fim)
 1. **Local:** dentro de `docs/site/`, `npx wrangler pages dev .`
@@ -161,4 +163,4 @@ As duas frentes são independentes — o código não espera o DNS.
 - **Sem bump de versão:** as mudanças tocam `docs/site/`, não `flownc/` nem o contrato visual `01-PAINEL-CONTRATO-VISUAL.html`.
 - Regra "mockup primeiro" vale pra UI do app, não pra este site de vendas (contrato próprio em `docs/marketing/`).
 - **Entrega interativa:** ao fim de cada parte (A, B, C), atualizar `_sessao/entrega.html` e avisar o Mestre pra dar F5, entregando o caminho em bloco de código.
-- Toda mudança de copy passa por: contrato (`docs/marketing/01-COPY-PAGINA.md`) → aprovação do Mestre → aplicar no `index.html`.
+- Toda mudança de copy passa por: contrato (`docs/marketing/01-COPY-PAGINA.md`) → aprovação do Mestre → aplicar no `index.html`. **Já cumprido pra Parte C:** os textos da tabela (linhas 118-123) são finais e foram aprovados junto com este plano — aprovar este plano já vale como aprovação da copy; não é preciso um gate separado antes de editar o `index.html`. Só abrir novo ciclo de aprovação se o texto mudar em relação ao que está escrito aqui.

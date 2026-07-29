@@ -7,6 +7,8 @@
 > Ordem confirmada pelo Mestre em 2026-07-15 (animação → página de vendas no topo).
 >
 > 2026-07-20: Mestre colocou a **Hierarquia de propósito** em 1º (executar já). A animação-demo, já concluída, virou `1.1` para não renumerar o resto da fila.
+>
+> 2026-07-29: item 5 (captura de e-mail + download) auditado e fechado — é o próximo a pegar (item 4 segue em espera). Ícone corrigido pra 🟢 (estava `▶️`, que na legenda é "em execução").
 
 ## Fila
 
@@ -17,7 +19,7 @@
 | 2 | ~~**Página de vendas** — refatoração + decisões de copy. Encerrado pelo Mestre (2026-07-28): a página **aprovada e no ar** é a versão final; a sandbox `docs/site/v3/` é material antigo, descartado.~~ | ✅ concluída | `docs/PLANEJAMENTO/REFATORACAO-PAGINA-VENDAS/00-PLANO-EXECUCAO.md` |
 | 3 | ~~**Explorer Rodada 3** — correções da maquete do próximo painel (8 etapas, todas feitas; rodada 4 idem)~~ | ✅ concluída | `docs/experimento-explorer/Painel_interativo_explorer/PLANO-EXECUCAO-MOCKUP-RODADA-3.md` |
 | 4 | **Correções do painel** — backlog da auditoria. Pendências verificadas 2026-07-28 e **em espera até segunda ordem do Mestre**. | ⏸️ em espera (segunda ordem) | `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/PENDENCIAS-EM-ESPERA.md` |
-| 5 | **Captura de e-mail + download** — (a) o e-mail com o link não chega ao lead (Resend sem domínio verificado); (b) desktop passa a baixar na hora. Plano revisado e **fechado para execução** em 2026-07-29: 7 passos, domínio `flownc.com.br`, copy já decidida. | ▶️ pronto para executar (passos 1-4 não dependem de DNS) | `PLANO-conserto-pagina-vendas-email-download.md` (raiz) · antecessor: `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` |
+| 5 | **Captura de e-mail + download** — (a) o e-mail com o link não chega ao lead (Resend sem domínio verificado); (b) desktop passa a baixar na hora. Plano revisado + **auditado no código** em 2026-07-29 (nenhum defeito novo, ambiguidades resolvidas): 7 passos, domínio `flownc.com.br`, copy já decidida. **Próximo item a executar.** | 🟢 pronto para executar (passos 1-4 não dependem de DNS) | `PLANO-conserto-pagina-vendas-email-download.md` (raiz) · antecessor: `docs/PLANEJAMENTO/PLANO-CAPTURA-EMAIL.md` |
 | 6 | **Verificação da refatoração** — decidir se roda ou arquiva | ⏸️ bloqueado (decisão do Mestre) | `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` |
 | 7 | **Monetização / licença** — mecanismo de cobrança (`license_engine` não existe) | ⏸️ futuro | `docs/monetizacao/` · `docs/PLANEJAMENTO/PLANO-BETA-TESTADORES.md` |
 | 8 | **Painel Admin** — v2 | ⏸️ futuro | `docs/PLANEJAMENTO/PLANO-PAINEL-ADMIN.md` |
