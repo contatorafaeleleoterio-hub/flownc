@@ -121,7 +121,17 @@
     const hp = form.querySelector('input[name="site_url"]');
     const button = form.querySelector("button");
     const message = form.querySelector("[data-form-message]");
-    const defaultLabel = button ? button.getAttribute("data-submit-label") || button.textContent : "";
+
+    const podeBaixar = /Windows/i.test(navigator.userAgent)
+      && window.matchMedia("(pointer: fine)").matches;
+    const downloadUrl = form.dataset.downloadUrl || "";
+
+    let defaultLabel = button ? button.getAttribute("data-submit-label") || button.textContent : "";
+    if (podeBaixar && downloadUrl) {
+      defaultLabel = "Baixar agora";
+      if (button) button.textContent = defaultLabel;
+      document.documentElement.classList.add("is-instant-download");
+    }
 
     function setMessage(text, type) {
       if (!message) return;
@@ -149,6 +159,16 @@
         return;
       }
 
+      if (podeBaixar && downloadUrl) {
+        const a = document.createElement("a");
+        a.href = downloadUrl;
+        a.target = "_blank";           // nunca navega esta aba pra fora (nem em 404 do redirect)
+        a.rel = "noopener";            // aba nova sem referrer pro destino
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
       if (button) {
         button.disabled = true;
         button.classList.add("is-loading");
@@ -159,7 +179,7 @@
       try {
         const payload = {
           email: value,
-          origem: window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop",
+          origem: window.matchMedia("(max-width: 640px)").matches ? "mobile" : "desktop",
           versao: document.body.dataset.versao || "LPV4",
           site_url: hp ? hp.value : ""
         };
@@ -169,12 +189,17 @@
           body: JSON.stringify(payload)
         });
         if (!response.ok) throw new Error("lead_failed");
-        setMessage("Pronto! O link tá no seu e-mail. Se não chegar em 1 minuto, olhe o spam.", "success");
+        setMessage(
+          podeBaixar && downloadUrl
+            ? "Baixando o FlowNC… o link também foi pro seu e-mail, como garantia."
+            : "Pronto! O link tá no seu e-mail. Se não chegar em 1 minuto, olhe o spam.",
+          "success"
+        );
         form.reset();
         if (button) {
           button.classList.remove("is-loading");
           button.classList.add("is-success");
-          button.textContent = "Enviado ✓";
+          button.textContent = podeBaixar && downloadUrl ? "Baixando ✓" : "Enviado ✓";
           window.setTimeout(() => {
             button.classList.remove("is-success");
             button.textContent = defaultLabel;
@@ -182,7 +207,12 @@
           }, 2600);
         }
       } catch (error) {
-        setMessage("Não foi dessa vez — tente de novo ou escreva pra contato.flownc@gmail.com", "error");
+        setMessage(
+          podeBaixar && downloadUrl
+            ? "O download começou. Só não consegui guardar seu e-mail — se quiser receber o aviso de versão nova, escreva pra contato.flownc@gmail.com."
+            : "Não foi dessa vez — tente de novo ou escreva pra contato.flownc@gmail.com",
+          "error"
+        );
         shakeRow();
         if (button) {
           button.disabled = false;

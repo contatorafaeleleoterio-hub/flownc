@@ -47,7 +47,7 @@
           <div class="hero__actions">
             <a class="btn btn--primary btn--desktop" href="#baixar">Baixar o FlowNC grátis</a>
             <a class="btn btn--primary btn--mobile" href="#baixar">Me manda o link pra baixar no PC</a>
-            <p class="cta-note">O link de download chega no seu e-mail.</p>
+            <p class="cta-note"><span class="only-email">O link de download chega no seu e-mail.</span><span class="only-instant">Baixa na hora aqui no PC — e o link vai pro seu e-mail também.</span></p>
           </div>
           <p class="support-line">Grátis no beta · Windows · Sem instalação · Funciona offline</p>
         </div>
@@ -238,7 +238,7 @@
           <h2 id="install-title">Sem instalação. Baixou, rodou.</h2>
         </div>
         <ol class="install-steps reveal">
-          <li><strong>Baixe o ZIP</strong> — chega no seu e-mail.</li>
+          <li><strong>Baixe o ZIP</strong> — direto aqui no PC ou pelo link que vai pro seu e-mail.</li>
           <li><strong>Extraia a pasta</strong> — botão direito → "Extrair tudo". Não rode de dentro do ZIP.</li>
           <li><strong>Abra o FlowNC.exe</strong> — pronto. Pode rodar até de um pendrive.</li>
         </ol>
@@ -321,8 +321,8 @@
       <div class="final-bg" aria-hidden="true"></div>
       <div class="shell final-card reveal">
         <h2 id="download-title">Chega de editar um por um.</h2>
-        <p>Digite seu e-mail e receba o link pra baixar o FlowNC Beta.</p>
-        <form class="lead-form" data-lead-form novalidate>
+        <p><span class="only-email">Digite seu e-mail e receba o link pra baixar o FlowNC Beta.</span><span class="only-instant">Digite seu e-mail: o download começa na hora, e o link ainda vai pro seu e-mail como garantia.</span></p>
+        <form class="lead-form" data-lead-form data-download-url="/baixar.zip" novalidate>
           <label for="lead-email">seu e-mail</label>
           <div class="lead-form__row">
             <input id="lead-email" type="email" name="email" autocomplete="email" placeholder="seu e-mail" required>

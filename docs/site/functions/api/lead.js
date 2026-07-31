@@ -54,15 +54,14 @@ export async function onRequestPost({ request, env }) {
   // onboarding@resend.dev (só entrega para o dono da conta — o aviso interno
   // funciona; o de boas-vindas ao lead NÃO sai). Com domínio verificado,
   // definir LEAD_FROM (ex.: "FlowNC <contato@flownc.com.br>") e os dois saem.
+  const DOWNLOAD_URL = env.DOWNLOAD_URL || 'https://flownc-site.pages.dev/baixar.zip';
+
   if (env.RESEND_API_KEY) {
     const FROM = env.LEAD_FROM || 'FlowNC <onboarding@resend.dev>';
     const REPLY_TO = env.LEAD_NOTIFY_TO || 'contato.flownc@gmail.com';
-    const DOWNLOAD_URL =
-      env.DOWNLOAD_URL ||
-      'https://github.com/contatorafaeleleoterio-hub/flownc/releases/download/v4.0.1-beta/FlowNC-Beta-4.0.1.zip';
 
-    const enviar = (payload) =>
-      fetch('https://api.resend.com/emails', {
+    const enviar = async (payload) => {
+      const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -70,6 +69,9 @@ export async function onRequestPost({ request, env }) {
         },
         body: JSON.stringify(payload),
       });
+      if (!res.ok) console.error('lead: Resend recusou', res.status, await res.text());
+      return res;
+    };
 
     // 1) Boas-vindas ao lead (relacionamento + link + instrução SmartScreen).
     //    Reply-To = Gmail do Mestre: o testador responde e abre o canal direto.
@@ -85,7 +87,7 @@ export async function onRequestPost({ request, env }) {
 
 Obrigado por se cadastrar para testar o FlowNC — o editor CNC em português que monta a fila inteira de programas em minutos.
 
-Seu link de download (Windows, .zip, ~211 MB):
+Seu link de download (Windows, .zip, ~214 MB):
 ${DOWNLOAD_URL}
 
 Como abrir (leva 1 minuto):

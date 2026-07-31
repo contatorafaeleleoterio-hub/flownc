@@ -1186,3 +1186,7 @@ a:focus-visible {
   }
   .video-fallback { display: inline-flex; }
 }
+
+.only-instant { display: none; }
+html.is-instant-download .only-instant { display: inline; }
+html.is-instant-download .only-email { display: none; }

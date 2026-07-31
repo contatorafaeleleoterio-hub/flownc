@@ -383,7 +383,7 @@ Todos os botões de baixar da página rolam para a Seção 9 (formulário de e-m
 | Título (H1) | **Edição de múltiplos programas, sem medo de errar.** 🔶 *(atualizado 2026-07-20 — decisão do Mestre: o slogan oficial `#17` vira o H1. Supera "Corrija 30 programas de uma vez — sem medo de errar.", **retirada**. A categoria "Editor CNC" segue na linha acima, como manda `#17` — o slogan acompanha, nunca substitui.)* |
 | Subtítulo | Monte a alteração uma vez, aplique em todos os programas — e confira antes de salvar. |
 | Botão (computador) | Baixar o FlowNC grátis |
-| Microlinha do botão | O link de download chega no seu e-mail. |
+| Microlinha do botão | **Padrão (celular/tablet/Mac):** O link de download chega no seu e-mail.<br>**Desktop Windows:** Baixa na hora aqui no PC — e o link vai pro seu e-mail também. |
 | Botão (celular) | Me manda o link pra baixar no PC |
 | Linha abaixo do botão | Grátis no beta · Windows · Sem instalação · Funciona offline |
 
@@ -481,7 +481,7 @@ sugere que ele ordena magazine ou monta sequência sozinho.
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Sem instalação. Baixou, rodou. |
-| Passo 1 | **Baixe o ZIP** — chega no seu e-mail. |
+| Passo 1 | **Baixe o ZIP** — direto aqui no PC ou pelo link que vai pro seu e-mail. |
 | Passo 2 | **Extraia a pasta** — botão direito → "Extrair tudo". Não rode de dentro do ZIP. |
 | Passo 3 | **Abra o FlowNC.exe** — pronto. Pode rodar até de um pendrive. |
 | Bloco destacado — título | ⚠ O Windows vai mostrar este aviso. É normal. |
@@ -521,13 +521,15 @@ Nota: atualização NÃO é automática — o usuário baixa a versão nova pelo
 | Elemento | Texto |
 |---|---|
 | Título (H2) | Chega de editar um por um. |
-| Apoio | Digite seu e-mail e receba o link pra baixar o FlowNC Beta. |
+| Apoio | **Padrão:** Digite seu e-mail e receba o link pra baixar o FlowNC Beta.<br>**Desktop Windows:** Digite seu e-mail: o download começa na hora, e o link ainda vai pro seu e-mail como garantia. |
 | Campo | seu e-mail |
-| Botão | Receber o link |
+| Botão | **Padrão:** Receber o link<br>**Desktop Windows:** Baixar agora |
 | Linha abaixo | Grátis · Sem spam — só o link e o aviso de versão nova · Política de Privacidade |
-| Mensagem pós-envio | Pronto! O link tá no seu e-mail. Se não chegar em 1 minuto, olhe o spam. |
+| Mensagem pós-envio | **Padrão:** Pronto! O link tá no seu e-mail. Se não chegar em 1 minuto, olhe o spam.<br>**Desktop Windows:** Baixando o FlowNC… o link também foi pro seu e-mail, como garantia. |
 | Erro — e-mail inválido | Confere o e-mail — parece incompleto. |
-| Erro — falha no envio | Não foi dessa vez — tente de novo ou escreva pra contato.flownc@gmail.com |
+| Erro — falha no envio | **Padrão:** Não foi dessa vez — tente de novo ou escreva pra contato.flownc@gmail.com<br>**Desktop Windows:** O download começou. Só não consegui guardar seu e-mail — se quiser receber o aviso de versão nova, escreva pra contato.flownc@gmail.com. |
+
+**Variante "Desktop Windows"** = quando o JS marca `<html class="is-instant-download">`, o que acontece em desktop Windows com mouse (`navigator.userAgent` + `pointer: fine`) — **nunca** por largura de tela. Um iPad largo recebe a variante Padrão. Fonte do comportamento: `assets/lp-v4/js/lp-v4.js` (bloco do formulário) e as regras `.only-email` / `.only-instant` em `assets/lp-v4/css/lp-v4.css`.
 
 ## E.11 — Seção 10 · Rodapé
 
