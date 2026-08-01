@@ -338,6 +338,13 @@ etapa 11 (medição final) não detecta regressão nem ganho nelas.
   Reportar os dois resultados ao Mestre antes de seguir. — *intermediário*
 
 ### 6 — Lista da área de trabalho virtualizada (`01-...html:2760` `renderFiles`)
+> **Regra obrigatória (a partir de 01/08/2026 — as etapas 2/3/5 pularam isso e o Mestre corrigiu):**
+> **nunca editar `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` direto.** Antes de tocar o contrato,
+> usar/atualizar a cópia de trabalho `docs/PLANEJAMENTO/DESEMPENHO-PASTA-GRANDE-2026-08-01/
+> SUGESTAO-ETAPA-06-LISTA-VIRTUALIZADA.html` (já existe, cópia fiel pós-gaveta), mostrar ao Mestre e
+> só aplicar no `01` oficial depois do "sim" explícito — `PROTOCOLO-DE-MELHORIAS.md §3A`. Vale para
+> esta etapa e para qualquer etapa seguinte (6b, 7, 13) que também toque o contrato. Ver `LESSONS.md`
+> 2026-08-01 e `DECISOES-DA-SESSAO.md` na mesma pasta.
 - **6.1** Reescrever `renderFiles` para desenhar só as linhas visíveis, reaproveitando o padrão de janela
   virtual já validado em `_paintEditorWindow` (`:4690`). **Critério:** com 2000 programas na área, o DOM da
   lista contém só as linhas visíveis + margem de scroll (não 2000 nós), medido inspecionando o DOM no
@@ -398,6 +405,9 @@ seguintes com o mesmo `mtime` já batem em `_texto_cacheado` (`:1226`) e são ba
   — *intermediário*
 
 ### 7 — Cortes autorizados
+> **7.1 toca o contrato visual — regra da etapa 6 vale aqui também:** cópia de trabalho primeiro
+> (`docs/PLANEJAMENTO/DESEMPENHO-PASTA-GRANDE-2026-08-01/`), aprovação do Mestre, só depois o `01`
+> oficial. Não editar `01-PAINEL-CONTRATO-VISUAL.html` direto.
 - **7.1** Remover `runVerify` (`:970`), `_codes_das_edicoes` (`:1002`), o ramo `state.verify`/`renderVerify`
   (`:2184`)/`openVerifier` (`:2196`) do contrato e do backend. **Critério:** `grep` pelos 5 nomes nos 2 arquivos
   não retorna nenhuma linha.
@@ -518,6 +528,9 @@ seguintes com o mesmo `mtime` já batem em `_texto_cacheado` (`:1226`) e são ba
 > Não é otimização: é **remoção de funcionalidade do produto**. Reverter depois custa muito mais que reverter
 > código (usuário que usava "renomear" perde a função; docs, vídeo e copy passam a descrever algo inexistente).
 > Confirmar a decisão com o Mestre uma última vez antes do primeiro `git rm` — só esta etapa exige isso.
+> **13.2 toca o contrato visual — regra da etapa 6 vale aqui também:** cópia de trabalho primeiro
+> (`docs/PLANEJAMENTO/DESEMPENHO-PASTA-GRANDE-2026-08-01/`), aprovação do Mestre, só depois o `01`
+> oficial. Não editar `01-PAINEL-CONTRATO-VISUAL.html` direto.
 - **13.1** Rodar `grep -rn "remover\|renomear\|inserir"` restrito ao caminho de edição (`web_bridge.py`,
   `lote_scan.py`, `01-PAINEL-CONTRATO-VISUAL.html`) e listar todas as ocorrências antes de apagar (regra "varra
   os irmãos" do `CLAUDE.md`). **Critério:** lista de ocorrências escrita (comentário no PR ou arquivo temporário
