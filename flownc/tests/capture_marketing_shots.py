@@ -157,18 +157,12 @@ def main() -> int:
     h._sleep(300)
     LOG["viewport"] = {"innerW": h.js("window.innerWidth"), "innerH": h.js("window.innerHeight")}
 
-    # --- estado base: tela Lote, importa os 8 programas ---
+    # --- estado base: tela Lote, importa os 8 programas (seletor nativo, sem gaveta) ---
     h.js("goScreen('lote')")
     h._sleep(300)
-    h.js("openImporter()")
-    h.wait_for("document.getElementById('side-panel').classList.contains('open')", 4000)
-    h.js("document.querySelectorAll('#imp-list .imp-row').forEach(function(r){"
-         "var id=r.querySelector('.imp-nm').textContent; if(window.toggleImport) toggleImport(id);});")
-    h.js("addImportedToWorkspace()")
+    h.js("addPrograms()")
     ok = h.wait_for("document.querySelectorAll('#file-rows .file-entry').length>=8", 5000)
     LOG["import_ok"] = bool(ok)
-    h.js("var sp=document.getElementById('side-panel'); if(sp) sp.classList.remove('open');"
-         "if(window.closeImporter) try{closeImporter()}catch(e){}")
     h._sleep(300)
 
     # --- HERO-01: 4 chips M08->M07 + 1 chip Renomear = Executar (5) ---

@@ -1,9 +1,9 @@
 """Testes da bridge da Web UI (`ui.web_bridge.FlowNCBridge`).
 
-Cobrem o fluxo de duas etapas da pasta-fonte (gaveta de importacao → area de
-trabalho) e a remocao de programa da area. Nenhum teste abre o seletor nativo:
-`pickFolder` e testado com o `QFileDialog` monkeypatchado e os demais injetam o
-estado direto.
+Cobrem importacao direta pelo seletor nativo (`addPrograms`), remocao de
+programa da area e o caminho quente de edicao/conferencia/publicacao. Nenhum
+teste abre o seletor nativo de verdade: os que precisam dele monkeypatcham
+`QFileDialog`; os demais injetam o estado direto.
 """
 from __future__ import annotations
 
@@ -30,71 +30,61 @@ def app() -> QApplication:
     return QApplication([])
 
 
-def test_pick_folder_popula_gaveta_nao_area(app, tmp_path, monkeypatch) -> None:
-    """pickFolder lista os CNC na gaveta (`importFolder`) sem tocar na area."""
+def test_reimport_last_folder_pasta_valida_sem_dialogo(app, tmp_path, monkeypatch) -> None:
+    """Pasta lembrada valida: importa direto, sem abrir o QFileDialog."""
     (tmp_path / "A.nc").write_text("M8\n", encoding="utf-8")
     (tmp_path / "B.nc").write_text("M9\n", encoding="utf-8")
-    (tmp_path / "O2303").write_text("O2303\nG54\n", encoding="utf-8")  # CNC sem extensao
-    (tmp_path / "foto.pdf").write_text("x", encoding="utf-8")  # nao-CNC: ignorado
+    bridge = FlowNCBridge()
+    bridge._quick_access_folders = [str(tmp_path) + "\\"]
+
+    chamou_dialogo = []
     monkeypatch.setattr(
         web_bridge.QFileDialog,
-        "getExistingDirectory",
-        staticmethod(lambda *a, **k: str(tmp_path)),
+        "getOpenFileNames",
+        staticmethod(lambda *a, **k: chamou_dialogo.append(1) or ([], "")),
     )
+
+    bridge.reimportLastFolder()
+
+    assert not chamou_dialogo
+    assert {p["id"] for p in bridge._state["programs"]} == {"A.nc", "B.nc"}
+
+
+def test_reimport_last_folder_pasta_inexistente_cai_no_dialogo(app, tmp_path, monkeypatch) -> None:
+    """Pasta lembrada que nao existe mais: cai para addPrograms (abre o dialogo)."""
+    pasta_sumida = tmp_path / "sumiu"
     bridge = FlowNCBridge()
-    bridge.pickFolder()
+    bridge._quick_access_folders = [str(pasta_sumida) + "\\"]
 
-    # Aguarda o processamento assincrono em background
-    import time
-    for _ in range(50):
-        if not bridge._state.get("loadingFolder"):
-            break
-        app.processEvents()
-        time.sleep(0.05)
-
-    assert bridge._state["programs"] == []  # area de trabalho intocada
-    assert bridge._state["importFolder"] is not None
-    imp_ids = [p["id"] for p in bridge._state["importFolder"]["programs"]]
-    assert "A.nc" in imp_ids and "B.nc" in imp_ids
-    assert "O2303" in imp_ids  # programa Fanuc/Mazak sem extensao tambem entra
-    assert "foto.pdf" not in imp_ids  # extensao nao-CNC continua de fora
-    assert set(bridge._import_paths) == {"A.nc", "B.nc", "O2303"}
-    bridge._folder_monitor.stop()
-
-
-def test_pick_folder_cancelado_nao_altera_estado(app, tmp_path, monkeypatch) -> None:
-    """Cancelar o seletor (string vazia) deixa o estado como estava."""
+    chamou_dialogo = []
     monkeypatch.setattr(
         web_bridge.QFileDialog,
-        "getExistingDirectory",
-        staticmethod(lambda *a, **k: ""),
+        "getOpenFileNames",
+        staticmethod(lambda *a, **k: chamou_dialogo.append(1) or ([], "")),
     )
-    bridge = FlowNCBridge()
-    bridge.pickFolder()
-    assert bridge._state["importFolder"] is None
+
+    bridge.reimportLastFolder()  # nao pode lancar excecao
+
+    assert chamou_dialogo
     assert bridge._state["programs"] == []
 
 
-def test_import_programs_move_so_os_marcados(app, tmp_path) -> None:
-    """importPrograms leva para a area apenas os ids passados, sem duplicar."""
-    a = tmp_path / "A.nc"
-    a.write_text("M8\n", encoding="utf-8")
-    b = tmp_path / "B.nc"
-    b.write_text("M9\n", encoding="utf-8")
+def test_reimport_last_folder_sem_pasta_lembrada_cai_no_dialogo(app, tmp_path, monkeypatch) -> None:
+    """Sem nenhuma pasta lembrada: mesmo fallback do caso de pasta sumida."""
     bridge = FlowNCBridge()
-    bridge._import_paths = {"A.nc": a, "B.nc": b}
-    bridge._state["importFolder"] = {
-        "path": str(tmp_path),
-        "programs": [_program_from_path(a), _program_from_path(b)],
-    }
+    assert bridge._quick_access_folders == []
 
-    bridge.importPrograms('["A.nc"]')
-    assert [p["id"] for p in bridge._state["programs"]] == ["A.nc"]
-    assert "A.nc" in bridge._paths and "B.nc" not in bridge._paths
+    chamou_dialogo = []
+    monkeypatch.setattr(
+        web_bridge.QFileDialog,
+        "getOpenFileNames",
+        staticmethod(lambda *a, **k: chamou_dialogo.append(1) or ([], "")),
+    )
 
-    # repetir o mesmo id nao duplica
-    bridge.importPrograms('["A.nc"]')
-    assert [p["id"] for p in bridge._state["programs"]] == ["A.nc"]
+    bridge.reimportLastFolder()
+
+    assert chamou_dialogo
+    assert bridge._state["programs"] == []
 
 
 def test_remove_program_sai_da_area(app, tmp_path) -> None:
@@ -570,66 +560,6 @@ def test_delete_programs_from_disk_bloqueia_quando_ha_edicao_pendente(app, tmp_p
     assert "edi" in res["error"].lower()
     assert a.exists()
     assert [p["id"] for p in bridge._state["programs"]] == ["A.nc"]
-
-
-def test_quick_access_folders_global_temporario(app, tmp_path) -> None:
-    import json
-
-    pasta_a = tmp_path / "pasta_a"
-    pasta_b = tmp_path / "pasta_b"
-    pasta_a.mkdir()
-    pasta_b.mkdir()
-    (pasta_a / "A.nc").write_text("M8\n", encoding="utf-8")
-    (pasta_b / "B.nc").write_text("M9\n", encoding="utf-8")
-
-    bridge = FlowNCBridge()
-    bridge.openQuickAccessFolder(str(pasta_a))
-    bridge.openQuickAccessFolder(str(pasta_b))
-
-    res = json.loads(bridge.getQuickAccessFolders())
-    folders = res["data"]["folders"]
-
-    assert res["ok"] is True
-    assert res["data"]["scope"] == "global-temp"
-    assert folders[0]["path"].endswith("pasta_b\\")
-    assert folders[1]["path"].endswith("pasta_a\\")
-    bridge._folder_monitor.stop()
-
-
-def test_folder_changed_merges_import_folder_sem_limpar_area(app, tmp_path) -> None:
-    import json
-
-    pasta = tmp_path / "pasta"
-    pasta.mkdir()
-    a = pasta / "A.nc"
-    b = pasta / "B.nc"
-    a.write_text("M8\n", encoding="utf-8")
-    b.write_text("M9\n", encoding="utf-8")
-
-    bridge = FlowNCBridge()
-    bridge._paths = {"A.nc": a}
-    bridge._state["programs"] = [_program_from_path(a)]
-    bridge._state["selectedProgramIds"] = ["A.nc"]
-    bridge._state["importFolder"] = {
-        "path": str(pasta) + "\\",
-        "programs": [_program_from_path(a)],
-    }
-    bridge._state["folder"] = str(pasta) + "\\"
-    bridge._import_paths = {"A.nc": a}
-    bridge._state["folderSync"] = None
-
-    sinais: list[dict[str, object]] = []
-    bridge.stateChanged.connect(lambda s: sinais.append(json.loads(s)))
-
-    bridge._on_folder_changed(str(pasta) + "\\", (a, b))
-
-    assert bridge._state["selectedProgramIds"] == ["A.nc"]
-    assert [p["id"] for p in bridge._state["programs"]] == ["A.nc"]
-    assert [p["id"] for p in bridge._state["importFolder"]["programs"]] == ["A.nc", "B.nc"]
-    assert bridge._state["folderSync"]["count"] == 2
-    assert bridge._state["folderSync"]["pulse"] is True
-    assert sinais[-1]["importFolder"]["programs"][0]["id"] == "A.nc"
-    assert sinais[-1]["folderSync"]["kind"] == "ready"
 
 
 def test_update_program_edit_substitui_no_mesmo_indice_sem_reordenar(app, tmp_path) -> None:

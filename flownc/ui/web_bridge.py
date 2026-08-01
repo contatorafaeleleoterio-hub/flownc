@@ -7,6 +7,7 @@ estado e coleta interacoes (Gate 3 do plano HTML-como-UI-real).
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import threading
 from dataclasses import replace
@@ -17,6 +18,8 @@ from typing import Any
 from PySide6.QtCore import QObject, QTimer, Signal, Slot
 from PySide6.QtWidgets import QFileDialog
 
+from core.cnc_files import CNC_SUFFIXES as _CNC_SUFFIXES
+from core.cnc_files import is_cnc_file as _is_cnc_file
 from core.folder_monitor import FolderMonitor
 from core.file_handler import read_file
 from core.inplace_save import salvar_no_lugar
@@ -25,12 +28,6 @@ from core.models import Mode, StatusAlteracao
 from core.rename_file import nome_invalido, renomear_em_duas_fases
 from ui.components.compositor_v4 import Edicao
 from ui.lote_scan import aplicar_edicoes_no_programa, scan_lote, track_renomeacoes
-
-# Extensoes reconhecidas como programas CNC (espelha program_list_v4._CNC_EXTS).
-_CNC_SUFFIXES = {
-    ".nc", ".txt", ".iso", ".ptp", ".min", ".mpf", ".cnc", ".prg", ".eia",
-    ".tap", ".gcode", ".ngc", ".spf", ".h", ".pgm", ".din", ".dnc",
-}
 
 _EXTENSION_TO_TYPE = {
     ".nc": "CNC",
@@ -51,20 +48,6 @@ _EXTENSION_TO_TYPE = {
     ".dnc": "DNC",
     ".ptp": "PTP",
 }
-
-
-def _is_cnc_file(path: Path) -> bool:
-    """Decide se um arquivo conta como programa CNC para a importacao.
-
-    Vale: extensao reconhecida (`_CNC_SUFFIXES`) OU **sem extensao nenhuma**.
-    Muitos controles (Fanuc/Mazak) gravam o programa so com o numero `O####`,
-    sem extensao — por isso esses tambem entram. Arquivos com extensao nao-CNC
-    (`.pdf`, `.png`, etc.) continuam de fora.
-    """
-    if not path.is_file():
-        return False
-    suffix = path.suffix.lower()
-    return suffix == "" or suffix in _CNC_SUFFIXES
 
 
 def initial_web_state() -> dict[str, Any]:
@@ -95,7 +78,6 @@ def initial_web_state() -> dict[str, Any]:
         "version": 1,
         "screen": "lote",
         "folder": "",
-        "importFolder": None,
         "programs": [],
         "edits": [],
         "selectedProgramIds": [],
@@ -110,7 +92,6 @@ def initial_web_state() -> dict[str, Any]:
         "activeMachineCommand": active_command,
         "library": lib_data,
         "savedModels": saved_models,
-        "folderSync": None,
         "loadingFolder": False,
     }
 
@@ -150,6 +131,20 @@ def _program_from_path(path: Path) -> dict[str, Any]:
     }
 
 
+def _programs_from_paths(paths: list[Path]) -> list[dict[str, Any]]:
+    """Le os metadados de varios arquivos de uma vez (1 `stat()` por arquivo,
+    igual a `_program_from_path`) — organizado como 1 chamada em vez de N para
+    poder rodar inteiro numa thread (ver `_async_add_programs`, etapa 4.3 do
+    plano de desempenho pasta grande).
+    """
+    return [_program_from_path(p) for p in paths]
+
+
+# Acima de quantos arquivos novos a leitura de metadados vai para uma thread
+# (overlay `loadingFolder`), em vez de rodar sincrona na thread da interface.
+_IMPORT_THREAD_THRESHOLD = 300
+
+
 class FlowNCBridge(QObject):
     """Objeto exposto ao JavaScript via QtWebChannel.
 
@@ -158,8 +153,7 @@ class FlowNCBridge(QObject):
     """
 
     stateChanged = Signal(str)
-    folderChanged = Signal(str, object)
-    _folderLoaded = Signal(str, list, list)
+    _programsLoaded = Signal(list, list)
 
     def __init__(
         self,
@@ -173,8 +167,6 @@ class FlowNCBridge(QObject):
         self._startup_flags = startup_flags or {}
         # Caminhos reais por id (id == basename), fonte de verdade dos arquivos.
         self._paths: dict[str, Path] = {}
-        # Candidatos da gaveta de importacao (id -> Path), antes de entrar na area.
-        self._import_paths: dict[str, Path] = {}
         # Edicoes do lote: (id, Edicao). Edicao e o mesmo dominio testado do app.
         self._edits: list[tuple[str, Edicao]] = []
         self._edit_seq = 0
@@ -186,11 +178,16 @@ class FlowNCBridge(QObject):
         self._text_cache: dict[str, tuple[int, str]] = {}
         # Escopo global temporario do Acesso rapido ate o bloco por maquina ficar pronto.
         self._quick_access_folders: list[str] = []
-        # Monitor combinado watcher + polling para a pasta do importador.
+        # Monitor combinado watcher + polling — so dos arquivos da area de
+        # trabalho (etapa 5 do plano de desempenho pasta grande), nao mais de
+        # uma pasta inteira.
         self._folder_monitor = FolderMonitor(self)
-        self._folder_monitor.changed.connect(self._on_folder_changed)
-        self._folderLoaded.connect(self._on_folder_loaded_main_thread)
-        self._folder_monitor_snapshot: tuple[str, tuple[Path, ...]] | None = None
+        self._folder_monitor.changed.connect(self._on_watched_files_changed)
+        # Pasta a lembrar quando a leitura de addPrograms termina em thread
+        # (etapa 4.3): guardada aqui porque so pode ser aplicada de volta na
+        # thread principal, junto com o resto do estado.
+        self._pending_remember_folder: Path | None = None
+        self._programsLoaded.connect(self._on_programs_loaded_main_thread)
         # Report de bugs: retry periodico (10min) + gatilho no boot (contrato §16 bloco I).
         self._bug_retry_timer = QTimer(self)
         self._bug_retry_timer.timeout.connect(self._flush_bug_queue_async)
@@ -240,136 +237,109 @@ class FlowNCBridge(QObject):
 
     # ----- carregamento de arquivos -----
     @Slot(result=str)
-    def pickFolder(self) -> str:
-        """Abre o seletor de pasta nativo e inicia o carregamento em background.
-
-        Os arquivos NAO entram direto na area de trabalho: ficam em `importFolder`
-        para o usuario escolher quais importar (ver `importPrograms`).
-        """
-        folder = QFileDialog.getExistingDirectory(None, "Escolher pasta de programas")
-        if not folder:
-            return self.getState()
-        
-        self._state["loadingFolder"] = True
-        self._state["folder"] = folder + "\\"
-        self._state["importFolder"] = {
-            "path": folder + "\\",
-            "programs": [],
-        }
-        self.stateChanged.emit(self.getState())
-        
-        threading.Thread(
-            target=self._async_load_folder,
-            args=(Path(folder),),
-            daemon=True
-        ).start()
-        
-        return self.getState()
-
-    def _async_load_folder(self, base: Path) -> None:
-        """Processa a leitura da pasta importada em background."""
-        try:
-            paths = sorted(p for p in base.iterdir() if _is_cnc_file(p))
-            programs = [_program_from_path(p) for p in paths]
-            # Emite o sinal para finalizar na thread principal
-            self._folderLoaded.emit(str(base), programs, [str(p) for p in paths])
-        except Exception as e:
-            print(f"Erro ao ler pasta {base}: {e}")
-            self._folderLoaded.emit(str(base), [], [])
-
-    @Slot(str, list, list)
-    def _on_folder_loaded_main_thread(self, base_str: str, programs: list, paths_str: list) -> None:
-        """Finaliza o carregamento da pasta com segurança na thread principal (GUI)."""
-        base = Path(base_str)
-        paths = [Path(p) for p in paths_str]
-        
-        self._import_paths = {p.name: p for p in paths}
-        self._state["importFolder"] = {
-            "path": base_str,
-            "programs": programs,
-        }
-        self._state["folderSync"] = self._folder_sync_payload(base, tuple(paths), pulse=False)
-        self._remember_quick_access(base)
-        self._folder_monitor.set_folder(base)
-        
-        self._state["loadingFolder"] = False
-        self.stateChanged.emit(self.getState())
-
-    @Slot(result=str)
     def addPrograms(self) -> str:
-        """Abre o seletor de arquivos e adiciona programas reais ao estado."""
+        """Abre o seletor de arquivos e adiciona programas reais ao estado.
+
+        Acima de `_IMPORT_THREAD_THRESHOLD` arquivos novos, a leitura de
+        metadados (stat por arquivo) sai da thread da interface: liga o
+        overlay `loadingFolder`, le em background e volta pelo sinal
+        `_programsLoaded` (etapa 4.3). Abaixo do limite, roda sincrono — o
+        overlay so vale a pena quando a leitura realmente demora.
+        """
         filter_str = "Programas CNC (" + " ".join(
             f"*{s}" for s in sorted(_CNC_SUFFIXES)
         ) + ");;Todos os arquivos (*.*)"
+        pasta_inicial = self._quick_access_folders[0] if self._quick_access_folders else ""
         files, _ = QFileDialog.getOpenFileNames(
-            None, "Adicionar programas", "", filter_str
+            None, "Adicionar programas", pasta_inicial, filter_str
         )
         if not files:
             return self.getState()
         existing = {p["id"] for p in self._state["programs"]}
-        for f in files:
-            path = Path(f)
+        novos = [Path(f) for f in files if Path(f).name not in existing]
+        folder = Path(files[0]).parent
+
+        if len(novos) > _IMPORT_THREAD_THRESHOLD:
+            self._pending_remember_folder = folder
+            self._state["loadingFolder"] = True
+            self.stateChanged.emit(self.getState())
+            threading.Thread(
+                target=self._async_add_programs,
+                args=(novos,),
+                daemon=True,
+            ).start()
+            return self.getState()
+
+        for path, prog in zip(novos, _programs_from_paths(novos)):
+            self._paths[path.name] = path
+            self._state["programs"].append(prog)
+        if not self._state["folder"] and self._state["programs"]:
+            self._state["folder"] = str(folder) + "\\"
+        self._remember_quick_access(folder)
+        self._recompute_summary()
+        self._sync_folder_monitor()
+        return self.getState()
+
+    def _async_add_programs(self, novos: list[Path]) -> None:
+        """Le os metadados dos arquivos novos fora da thread da interface.
+
+        So le disco (`Path.stat`) — nao toca `self._state`/`self._paths` nem
+        emite sinal Qt aqui; a aplicacao ao estado acontece no main thread via
+        `_on_programs_loaded_main_thread`, ligado ao sinal `_programsLoaded`.
+        """
+        try:
+            programs = _programs_from_paths(novos)
+            self._programsLoaded.emit([str(p) for p in novos], programs)
+        except Exception as e:  # noqa: BLE001 — nunca deixar a thread morrer muda
+            print(f"Erro ao importar programas: {e}")
+            self._programsLoaded.emit([], [])
+
+    @Slot(list, list)
+    def _on_programs_loaded_main_thread(self, paths_str: list, programs: list) -> None:
+        """Finaliza a importacao em lote com seguranca na thread principal (GUI)."""
+        existing = {p["id"] for p in self._state["programs"]}
+        for path_str, prog in zip(paths_str, programs):
+            path = Path(path_str)
             if path.name in existing:
+                continue
+            self._paths[path.name] = path
+            self._state["programs"].append(prog)
+            existing.add(path.name)
+        folder = self._pending_remember_folder
+        self._pending_remember_folder = None
+        if folder is not None:
+            if not self._state["folder"] and self._state["programs"]:
+                self._state["folder"] = str(folder) + "\\"
+            self._remember_quick_access(folder)
+        self._state["loadingFolder"] = False
+        self._recompute_summary()
+        self._sync_folder_monitor()
+        self.stateChanged.emit(self.getState())
+
+    @Slot(result=str)
+    def reimportLastFolder(self) -> str:
+        """Reimporta a última pasta usada (`_quick_access_folders[0]`) direto,
+        sem abrir o seletor nativo. Se não houver pasta lembrada ou ela não
+        existir mais no disco, cai para o comportamento normal de `addPrograms`
+        (abre o diálogo nativo) em vez de lançar exceção.
+        """
+        folder = Path(self._quick_access_folders[0]) if self._quick_access_folders else None
+        if folder is None or not folder.exists() or not folder.is_dir():
+            return self.addPrograms()
+        existing = {p["id"] for p in self._state["programs"]}
+        for entry in sorted(os.scandir(folder), key=lambda e: e.name):
+            path = Path(entry.path)
+            if not _is_cnc_file(path) or path.name in existing:
                 continue
             self._paths[path.name] = path
             self._state["programs"].append(_program_from_path(path))
             existing.add(path.name)
         if not self._state["folder"] and self._state["programs"]:
-            self._state["folder"] = str(Path(files[0]).parent) + "\\"
-        if files:
-            self._remember_quick_access(Path(files[0]).parent)
+            self._state["folder"] = str(folder) + "\\"
+        self._remember_quick_access(folder)
         self._recompute_summary()
+        self._sync_folder_monitor()
         return self.getState()
-
-    @Slot(str, result=str)
-    def importPrograms(self, ids_json: str) -> str:
-        """Move da gaveta para a area de trabalho apenas os ids marcados.
-
-        `ids_json` = lista JSON de ids (basenames). Ids fora de `_import_paths`
-        ou ja presentes na area sao ignorados (nao duplica).
-        """
-        try:
-            ids = json.loads(ids_json)
-        except (TypeError, ValueError):
-            return self._err("Lista de programas invalida")
-        existing = {p["id"] for p in self._state["programs"]}
-        for pid in ids:
-            path = self._import_paths.get(pid)
-            if path is None or pid in existing:
-                continue
-            self._paths[pid] = path
-            self._state["programs"].append(_program_from_path(path))
-            existing.add(pid)
-            self._remember_quick_access(path.parent)
-        self._rebuild_derived()
-        return self.getState()
-
-    @Slot(result=str)
-    def getQuickAccessFolders(self) -> str:
-        """Lista as pastas conhecidas do app para o menu global temporario."""
-        if self._state.get("folder"):
-            self._remember_quick_access(self._state["folder"])
-        if self._state.get("importFolder", {}).get("path"):
-            self._remember_quick_access(self._state["importFolder"]["path"])
-
-        folders = [
-            {
-                "path": folder,
-                "label": Path(folder.rstrip("\\/")).name or folder.rstrip("\\/"),
-            }
-            for folder in self._quick_access_folders[:5]
-        ]
-        return self._ok({"folders": folders, "scope": "global-temp"})
-
-    @Slot(str, result=str)
-    def openQuickAccessFolder(self, folder_path: str) -> str:
-        """Reabre uma pasta conhecida sem passar pelo seletor nativo."""
-        folder = Path(str(folder_path or "").strip())
-        if not folder:
-            return self._err("Pasta de acesso rápido inválida")
-        if not folder.exists() or not folder.is_dir():
-            return self._err("A pasta selecionada não existe mais")
-        return self._load_import_folder(folder)
 
     @Slot(str, result=str)
     def duplicatePrograms(self, ids_json: str) -> str:
@@ -393,6 +363,7 @@ class FlowNCBridge(QObject):
         if novos:
             self._state["programs"].extend(novos)
         self._rebuild_derived()
+        self._sync_folder_monitor()
         return self.getState()
 
     @Slot(str, result=str)
@@ -430,6 +401,7 @@ class FlowNCBridge(QObject):
             pid for pid in self._state.get("selectedProgramIds", []) if pid not in ids_set
         ]
         self._rebuild_derived()
+        self._sync_folder_monitor()
         return self.getState()
 
     @Slot(str, bool, result=str)
@@ -505,6 +477,7 @@ class FlowNCBridge(QObject):
         self._paths.pop(program_id, None)
         self._text_cache.pop(program_id, None)
         self._recompute_summary()
+        self._sync_folder_monitor()
         return self.getState()
 
     # ----- contexto de maquina e snippets -----
@@ -952,6 +925,7 @@ class FlowNCBridge(QObject):
         else:
             self._rebuild_derived()
 
+        self._sync_folder_monitor()
         return self.getState()
 
     def _reset_edits(self) -> None:
@@ -1111,75 +1085,29 @@ class FlowNCBridge(QObject):
                     self._state["selectedProgramIds"] = sel
         return renomeados
 
-    def _load_import_folder(self, base: Path) -> str:
-        """Carrega uma pasta conhecida na gaveta de importação."""
-        paths = sorted(p for p in base.iterdir() if _is_cnc_file(p))
-        self._import_paths = {p.name: p for p in paths}
-        self._state["folder"] = str(base) + "\\"
-        self._state["importFolder"] = {
-            "path": str(base) + "\\",
-            "programs": [_program_from_path(p) for p in paths],
-        }
-        self._state["folderSync"] = self._folder_sync_payload(base, tuple(paths), pulse=False)
-        self._remember_quick_access(base)
-        self._folder_monitor.set_folder(base)
-        return self.getState()
+    def _sync_folder_monitor(self) -> None:
+        """Mantem o monitor alinhado com os arquivos da area de trabalho.
 
-    def _on_folder_changed(self, folder_path: str, files: object) -> None:
-        """Ponte de sinal para a etapa D2.
-
-        O monitor ja detecta a mudanca de conteudo; nesta etapa a bridge so
-        registra o ultimo snapshot e reexpõe o evento para quem quiser assinar.
+        Chamado sempre que `self._paths` muda (importar, remover, duplicar,
+        apagar, renomear) — etapa 5 do plano de desempenho pasta grande.
         """
-        normalized_files: tuple[Path, ...]
-        if isinstance(files, tuple):
-            normalized_files = files
-        else:
-            normalized_files = tuple(files or ())
-        self._folder_monitor_snapshot = (folder_path, normalized_files)
-        base = Path(str(folder_path).rstrip("\\/"))
-        self._import_paths = {p.name: p for p in normalized_files}
-        self._state["folder"] = str(base) + "\\"
-        self._state["importFolder"] = {
-            "path": str(base) + "\\",
-            "programs": [_program_from_path(p) for p in normalized_files],
-        }
-        self._state["folderSync"] = self._folder_sync_payload(base, normalized_files, pulse=True)
+        self._folder_monitor.set_files(self._paths.values())
+
+    def _on_watched_files_changed(self, mudou: list) -> None:
+        """Atualiza mod/size/type dos programas cujo arquivo mudou de
+        conteudo ou sumiu do disco, detectado pelo `FolderMonitor` — nunca
+        remonta a listagem inteira (so os itens que de fato mudaram).
+        """
+        alvo = {str(p) for p in mudou}
         for prog in self._state.get("programs", []):
             path = self._paths.get(prog["id"])
-            if path is None or not path.exists() or path.parent != base:
+            if path is None or str(path) not in alvo:
                 continue
             fresh = _program_from_path(path)
             prog["mod"] = fresh["mod"]
             prog["size"] = fresh["size"]
             prog["type"] = fresh["type"]
-        self.folderChanged.emit(folder_path, normalized_files)
         self.stateChanged.emit(self.getState())
-
-    def _folder_sync_payload(
-        self,
-        base: Path,
-        files: tuple[Path, ...],
-        *,
-        pulse: bool,
-    ) -> dict[str, Any]:
-        """Resumo compacto da sincronizacao da pasta ativa para a Web UI."""
-        checked_at = datetime.now().strftime("%H:%M:%S")
-        count = len(files)
-        if count == 0:
-            message = f"Pasta vazia · {checked_at}"
-            kind = "empty"
-        else:
-            message = f"{count} programa{'s' if count != 1 else ''} · {checked_at}"
-            kind = "ready"
-        return {
-            "path": str(base) + "\\",
-            "count": count,
-            "checkedAt": checked_at,
-            "message": message,
-            "kind": kind,
-            "pulse": pulse,
-        }
 
     def _remember_quick_access(self, folder: str | Path | None) -> None:
         """Mantém as últimas pastas abertas em memória, por sessão."""

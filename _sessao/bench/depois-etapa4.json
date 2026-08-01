@@ -1,0 +1,243 @@
+{
+  "n": 2000,
+  "quando": "2026-08-01 13:25",
+  "linhas": [
+    {
+      "cenario": "ler texto sequencial (200)",
+      "ms": 121.8,
+      "cpu_ms": 125.0,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "ler texto paralelo 8w (200)",
+      "ms": 173.6,
+      "cpu_ms": 125.0,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "criar edicao #1 (acumulada, 2000)",
+      "ms": 38819.1,
+      "cpu_ms": 2328.1,
+      "stat": 4000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 653.1
+    },
+    {
+      "cenario": "criar edicao #2 (acumulada, 2000)",
+      "ms": 668.0,
+      "cpu_ms": 421.9,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 930.6
+    },
+    {
+      "cenario": "criar edicao #5 (acumulada, 2000)",
+      "ms": 1359.1,
+      "cpu_ms": 1000.0,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 1715.9
+    },
+    {
+      "cenario": "criar edicao #10 (acumulada, 2000)",
+      "ms": 2366.0,
+      "cpu_ms": 1875.0,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 3026.8
+    },
+    {
+      "cenario": "importar 200 (seletor nativo)",
+      "ms": 35.9,
+      "cpu_ms": 31.2,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 46.8
+    },
+    {
+      "cenario": "marcar caixinha (area com 200)",
+      "ms": 0.6,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 46.8
+    },
+    {
+      "cenario": "criar edicao em 200",
+      "ms": 2175.4,
+      "cpu_ms": 281.2,
+      "stat": 400,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 73.1
+    },
+    {
+      "cenario": "runCheck (200)",
+      "ms": 27.9,
+      "cpu_ms": 0.0,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 73.2
+    },
+    {
+      "cenario": "publish (200)",
+      "ms": 6103.8,
+      "cpu_ms": 1328.1,
+      "stat": 800,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 60.0
+    },
+    {
+      "cenario": "importar 2000 (seletor nativo)",
+      "ms": 442.6,
+      "cpu_ms": 234.4,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 391.3
+    },
+    {
+      "cenario": "marcar caixinha (area com 2000)",
+      "ms": 4.8,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 391.3
+    },
+    {
+      "cenario": "criar edicao em 2000",
+      "ms": 1412.3,
+      "cpu_ms": 1093.8,
+      "stat": 4000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 653.1
+    },
+    {
+      "cenario": "runCheck (2000)",
+      "ms": 244.9,
+      "cpu_ms": 203.1,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 653.3
+    },
+    {
+      "cenario": "publish (2000)",
+      "ms": 103960.3,
+      "cpu_ms": 43140.6,
+      "stat": 8000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 522.3
+    },
+    {
+      "cenario": "[grande] importar 200",
+      "ms": 19.6,
+      "cpu_ms": 15.6,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 48.4
+    },
+    {
+      "cenario": "[grande] criar edicao em 200",
+      "ms": 7679.3,
+      "cpu_ms": 1546.9,
+      "stat": 400,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 74.6
+    },
+    {
+      "cenario": "[grande] runCheck (200)",
+      "ms": 1503.6,
+      "cpu_ms": 906.2,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 74.7
+    },
+    {
+      "cenario": "[grande] publish (200)",
+      "ms": 10463.6,
+      "cpu_ms": 2609.4,
+      "stat": 800,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 61.5
+    },
+    {
+      "cenario": "[grande] criar edicao #1 (acumulada, 200)",
+      "ms": 7695.9,
+      "cpu_ms": 5015.6,
+      "stat": 400,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 81.5
+    },
+    {
+      "cenario": "[grande] criar edicao #2 (acumulada, 200)",
+      "ms": 9234.7,
+      "cpu_ms": 5781.2,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 109.3
+    },
+    {
+      "cenario": "[grande] criar edicao #5 (acumulada, 200)",
+      "ms": 11626.4,
+      "cpu_ms": 7828.1,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 188.0
+    },
+    {
+      "cenario": "[grande] criar edicao #10 (acumulada, 200)",
+      "ms": 10814.0,
+      "cpu_ms": 9609.4,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 319.4
+    }
+  ],
+  "rss_mb": [
+    {
+      "ponto": "antes de qualquer cenario",
+      "rss_mb": 47.7
+    },
+    {
+      "ponto": "depois de 10 edicoes acumuladas",
+      "rss_mb": 83.7
+    },
+    {
+      "ponto": "depois de importar 2000",
+      "rss_mb": 83.7
+    },
+    {
+      "ponto": "depois de publicar 2000",
+      "rss_mb": 83.1
+    }
+  ],
+  "json_parse": {
+    "cenario": "JSON.parse (Node, maior payload)",
+    "parse_ms": 7.13,
+    "payload_kb": 653.1
+  }
+}

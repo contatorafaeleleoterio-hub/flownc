@@ -193,17 +193,11 @@ def main() -> int:
     
     print(f"Viewport final configurada: {h.js('window.innerWidth')}x{h.js('window.innerHeight')}")
 
-    # Vai para a tela de Lote e importa os programas
+    # Vai para a tela de Lote e importa os programas (seletor nativo, sem gaveta)
     h.js("goScreen('lote')")
     h._sleep(300)
-    h.js("openImporter()")
-    h.wait_for("document.getElementById('side-panel').classList.contains('open')", 4000)
-    h.js("document.querySelectorAll('#imp-list .imp-row').forEach(function(r){"
-         "var id=r.querySelector('.imp-nm').textContent; if(window.toggleImport) toggleImport(id);});")
-    h.js("addImportedToWorkspace()")
+    h.js("addPrograms()")
     h.wait_for("document.querySelectorAll('#file-rows .file-entry').length>=8", 5000)
-    h.js("var sp=document.getElementById('side-panel'); if(sp) sp.classList.remove('open');"
-         "if(window.closeImporter) try{closeImporter()}catch(e){}")
     h._sleep(300)
 
     # Garante que todos estejam selecionados

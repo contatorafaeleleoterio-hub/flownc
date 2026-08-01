@@ -630,7 +630,6 @@ button{font-family:inherit;}
 .sp-hd .sp-ic{width:34px;height:34px;border-radius:var(--radius-md);display:flex;align-items:center;
   justify-content:center;flex:none;}
 .sp-hd .sp-ic.edit{background:var(--info-bg);color:var(--info);}
-.sp-hd .sp-ic.imp{background:var(--info-bg);color:var(--brand-blue);}
 .sp-hd .sp-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .sp-title{font:700 14px/1.2 var(--sans);color:var(--tx-1);}
 .sp-sub{font:400 12px/1.3 var(--sans);color:var(--tx-2);margin-top:2px;}
@@ -681,33 +680,6 @@ button{font-family:inherit;}
 .save-fb{font:600 12px/1 var(--sans);color:var(--ok);opacity:0;transition:opacity var(--t-slow);display:flex;align-items:center;gap:5px;}
 .save-fb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;}
 .save-fb.on{opacity:1;}
-
-/* Modo importar (pasta-fonte) */
-.imp-toolbar{display:flex;align-items:center;gap:10px;padding:var(--sp-10) var(--sp-16);
-  border-bottom:1px solid var(--border);background:var(--surface);flex:none;}
-.imp-toolbar .imp-count{font:600 12px/1 var(--sans);color:var(--tx-2);margin-left:auto;}
-.imp-link{font:600 12px/1 var(--sans);color:var(--info);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;}
-.imp-search-wrap{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);
-  background:var(--surface-2);flex:none;}
-.imp-search-wrap .imp-search-ic{width:16px;height:16px;flex:none;stroke:var(--brand-blue);fill:none;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.imp-search-wrap input{flex:1;min-width:0;height:32px;border:1px solid var(--border);border-radius:var(--radius-sm);
-  background:var(--bg);color:var(--tx-1);padding:0 10px;font:600 12px/1 var(--sans);outline:none;
-  transition:border-color var(--t),box-shadow var(--t);}
-.imp-search-wrap input:focus{border-color:var(--brand-blue);box-shadow:var(--ring);}
-.imp-empty{padding:24px 12px;text-align:center;font:600 12px/1.4 var(--sans);color:var(--tx-3);}
-.imp-list{flex:1;overflow-y:auto;padding:var(--sp-8);background:var(--surface);min-height:0;}
-.imp-list::-webkit-scrollbar{width:8px;}
-.imp-list::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
-.imp-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-md);
-  cursor:pointer;transition:background var(--t-fast);}
-.imp-row:hover{background:var(--surface-2);}
-.imp-row.sel{background:var(--accent-bg);}
-.imp-row.dis{opacity:.55;cursor:not-allowed;}
-.imp-row .imp-nm{font:600 13px/1.2 var(--mono);color:var(--tx-1);flex:1;}
-.imp-row .imp-meta{font:400 12px/1 var(--sans);color:var(--tx-3);}
-.imp-row .imp-in{font:600 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
-  color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--radius-pill);padding:3px 8px;}
 
 /* ===== MODALS ===== */
 .modal-overlay{position:fixed;inset:0;background:var(--scrim);z-index:100;
@@ -803,7 +775,7 @@ button{font-family:inherit;}
 .snack-act:focus-visible{outline:none;box-shadow:var(--ring);}
 
 /* ===== ACESSIBILIDADE — foco visível consistente em todos os interativos ===== */
-.cc-caret:focus-visible,.imp-link:focus-visible,.chip:focus-visible,
+.cc-caret:focus-visible,.chip:focus-visible,
 .chip-more:focus-visible,.rmchip .rx:focus-visible{outline:none;box-shadow:var(--ring);}
 
 /* ===== RESPONSIVO (telas comuns) ===== */
@@ -1551,8 +1523,8 @@ button{font-family:inherit;}
           <div class="empty-state" id="empty-state" style="display:none">
             <div class="ei"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></div>
             <h3>Nenhum programa na área de trabalho</h3>
-            <p>Adicione uma pasta-fonte para escolher os programas CNC e montar edições em lote.</p>
-            <button class="btn cta md" onclick="openImporter()">
+            <p>Adicione os programas CNC que quer editar em lote.</p>
+            <button class="btn cta md" onclick="addPrograms()">
               <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H16a1 1 0 011 1V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10l2 2 2-2"/></svg>
               Adicionar Programas ao Editor
             </button>
@@ -1565,7 +1537,7 @@ button{font-family:inherit;}
               <div class="work-toolbar">
                 <span class="work-toolbar__label">Área de trabalho</span>
                 <div class="work-toolbar__actions">
-                  <button class="btn ghost" onclick="openImporter()" title="Abrir os programas da pasta lembrada">
+                  <button class="btn ghost" onclick="reimportLastFolder()" title="Abrir os programas da pasta lembrada">
                     <svg viewBox="0 0 18 18"><path d="M2 6a1 1 0 011-1h4l1.5 1.5H15a1 1 0 011 1V13a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/><path d="M9 8v4M7 10h4"/></svg>
                     Adicionar programas
                   </button>
@@ -1734,7 +1706,7 @@ button{font-family:inherit;}
   <button class="drawer-tab" id="tab-edit" onclick="openEditorTab()" title="Editor de G-code" aria-label="Editor de G-code">
     <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg>
     <span class="dt-lbl">Editor</span></button>
-  <button class="drawer-tab" id="tab-imp" onclick="openImporter()" title="Adicionar programas" aria-label="Adicionar programas">
+  <button class="drawer-tab" id="tab-imp" onclick="addPrograms()" title="Adicionar programas" aria-label="Adicionar programas">
     <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
     <span class="dt-lbl">Adicionar pasta</span></button>
 </div>
@@ -1743,7 +1715,6 @@ button{font-family:inherit;}
 <aside class="side-panel" id="side-panel" role="dialog" aria-label="Painel lateral">
   <div class="sp-hd">
     <div class="sp-ic edit" id="sp-ic-edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0-3-3L5 17v3Z"/><path d="M14.5 6.5 17.5 9.5"/></svg></div>
-    <div class="sp-ic imp" id="sp-ic-imp" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></div>
     <div style="flex:1;min-width:0">
       <div class="sp-title" id="sp-title">Editar rápido</div>
       <div class="sp-sub" id="sp-sub">Salvar grava imediatamente</div>
@@ -1771,24 +1742,6 @@ button{font-family:inherit;}
     </div>
     </div><!-- /edit-main -->
    </div><!-- /edit-split -->
-  </div>
-
-  <!-- Modo IMPORTAR (pasta-fonte) -->
-  <div class="sp-mode" id="mode-import">
-    <div class="imp-toolbar">
-      <button class="imp-link" onclick="repickFolder()">Trocar pasta…</button>
-      <span class="imp-count" id="imp-count">0 selecionados</span>
-    </div>
-    <div class="imp-search-wrap">
-      <svg class="imp-search-ic" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
-      <input type="text" id="imp-search-input" placeholder="Pesquisar programa na pasta…" oninput="renderImporterDebounced()" autocomplete="off">
-      <button class="imp-link" id="imp-selvis" onclick="selectVisibleImports()" title="Selecionar todos os programas que aparecem na busca">Selecionar visíveis</button>
-    </div>
-    <div class="imp-list" id="imp-list"></div>
-    <div class="sp-foot">
-      <button class="btn cta md" id="imp-add" onclick="addImportedToWorkspace()" disabled><svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho</button>
-      <button class="btn ghost" style="margin-left:auto" onclick="closePanel()">Voltar</button>
-    </div>
   </div>
 </aside>
 
@@ -2014,13 +1967,10 @@ const CODE_LIB = {
 let files = [];
 let activeTab = 'sub';
 let panelIdx = null;
-let panelMode = 'edit';
 let executed = false;
 let executedAt = ''; // ITEM-05: horário (HH:MM) da última execução, p/ tooltip do badge
 let hasBlocker = false;
 let navCollapsed = false;
-let rememberedFolder = null;
-let importSel = {};
 
 window.FlowNC = window.FlowNC || {};
 
@@ -2030,10 +1980,9 @@ function _bridge(){return window.FlowNC&&window.FlowNC.bridge;}
 function _applyState(s){try{window.FlowNC.render(JSON.parse(s));}catch(_e){}}
 
 // Atrasa a chamada de fn ate ms passarem sem nova invocacao (evita reconstruir
-// a lista inteira do DOM a cada tecla digitada — ver renderFiles/renderImporter).
+// a lista inteira do DOM a cada tecla digitada — ver renderFiles).
 function debounce(fn,ms){let t=null;return function(...args){clearTimeout(t);t=setTimeout(()=>fn.apply(this,args),ms);};}
 const renderFilesDebounced=debounce(()=>renderFiles(),200);
-const renderImporterDebounced=debounce(()=>renderImporter(),200);
 
 let savedModels = [
   {name:'Offset G54→G55', tab:'sub', data:{from:'G54',to:'G55'}},
@@ -2083,31 +2032,16 @@ function normalizeProgram(p,state){
   };
 }
 
-let wasLoadingFolder = false;
 window.FlowNC.render = function render(state){
   if(!state||state.version!==1)return;
   window.FlowNC.lastState = state;
-  
+
   // Controle do overlay de carregamento de pasta
   const loadingOverlay = document.getElementById('loading-overlay');
   if(loadingOverlay){
-    const isLoading = !!state.loadingFolder;
-    loadingOverlay.classList.toggle('on', isLoading);
-    if(wasLoadingFolder && !isLoading){
-      const imp = state.importFolder;
-      if(imp && imp.path){
-        if(!imp.programs || imp.programs.length === 0){
-          toast('Nenhum programa CNC nessa pasta');
-        } else {
-          _openImportDrawer(imp.path);
-        }
-      }
-    }
-    wasLoadingFolder = isLoading;
+    loadingOverlay.classList.toggle('on', !!state.loadingFolder);
   }
 
-  if(state.importFolder){rememberedFolder = state.importFolder;}
-  else{rememberedFolder = state.folder ? {path: state.folder, programs: FOLDER.programs} : null;}
   const folderEl = document.getElementById('top-folder');
   const folderTxt = document.getElementById('top-folder-txt');
   if(folderEl&&folderTxt){
@@ -2589,100 +2523,32 @@ function confirmSaveModel(){
 }
 function val(id){return document.getElementById(id).value.trim();}
 
-// ===== IMPORTADOR (painel direito, modo pasta) =====
-// Com a bridge embarcada (app real), a importacao usa o seletor de pasta nativo
-// do Windows via Python; sem bridge (preview no navegador), cai no modo simulado.
-function openImporter(){
-  // Pasta ja lembrada: abre a gaveta direto com os programas dela (sem reabrir
-  // o seletor do Windows). Trocar de pasta fica no botao "Trocar pasta..." da gaveta.
-  if(rememberedFolder&&rememberedFolder.programs&&rememberedFolder.programs.length){
-    _openImportDrawer(rememberedFolder.path);
-    return;
-  }
-  // Primeira vez (nenhuma pasta lembrada): escolhe a pasta e abre a gaveta.
-  pickFolderIntoDrawer();
-}
-function _openImportDrawer(path){
-  panelMode='import';importSel={};setPanelMode();
-  document.getElementById('sp-title').textContent='Importar de pasta';
-  document.getElementById('sp-sub').innerHTML='Selecione os programas · <span class="mono">'+(path||'')+'</span>';
-  const _si=document.getElementById('imp-search-input');if(_si)_si.value='';
-  renderImporter();
-  openPanelShell();
-}
-function pickFolderIntoDrawer(){
-  const b=window.FlowNC&&window.FlowNC.bridge;
-  if(b&&b.pickFolder){
-    b.pickFolder(s=>{
-      let st;try{st=JSON.parse(s);}catch(_e){return;}
-      window.FlowNC.render(st);
-    });return;}
-  // Sem bridge (preview no navegador): usa a pasta de exemplo.
-  rememberedFolder=FOLDER;
+// ===== ADICIONAR PROGRAMAS (seletor nativo do Windows) =====
+// A gaveta de importacao saiu (PLANO-DESEMPENHO-PASTA-GRANDE.md, etapas 2-3):
+// o seletor nativo ja da de graca busca, ordenacao e multi-selecao, e e
+// virtualizado pelo proprio Windows — nao ha mais tela intermediaria.
+function addPrograms(){
+  const b=_bridge();
+  if(b&&b.addPrograms){b.addPrograms(_applyState);return;}
+  // Sem bridge (preview no navegador): simula a escolha da pasta de exemplo.
+  const existing=new Set(files.map(f=>f.id));
+  let adicionados=0;
+  FOLDER.programs.forEach(p=>{
+    if(existing.has(p.id))return;
+    files.push({id:p.id,name:p.id,path:FOLDER.path,mod:p.mod,size:p.size,chips:[],sel:false,expanded:null});
+    existing.add(p.id);adicionados++;
+  });
   document.getElementById('top-folder').classList.remove('empty');
   document.getElementById('top-folder-txt').textContent=FOLDER.path;
-  _openImportDrawer(FOLDER.path);
+  refreshEmpty();renderFiles();updateStats();
+  toast(adicionados?`${adicionados} programa(s) adicionado(s)`:'Nenhum programa novo');
 }
-function repickFolder(){pickFolderIntoDrawer();}
-// Programas da pasta que batem com a busca atual (case-insensitive, por nome).
-function _impFiltered(){
-  const q=(document.getElementById('imp-search-input')?.value||'').toLowerCase().trim();
-  const _src=(rememberedFolder||FOLDER).programs;
-  return q?_src.filter(p=>p.id.toLowerCase().includes(q)):_src;
-}
-function renderImporter(){
-  const inWs=new Set(files.map(f=>f.id));
-  const _src=_impFiltered();
-  const list=document.getElementById('imp-list');
-  if(!_src.length){
-    list.innerHTML='<div class="imp-empty">Nenhum programa encontrado para essa busca.</div>';
-  }else{
-    list.innerHTML=_src.map(p=>{
-      const already=inWs.has(p.id);
-      const sel=!!importSel[p.id];
-      return `<div class="imp-row ${already?'dis':''} ${sel?'sel':''}" ${already?'':`onclick="toggleImport('${p.id}')"`}>
-        <div class="chk ${sel?'on':''}">${sel?'<svg viewBox="0 0 16 16"><path d="M3 8l3.5 3.5L13 4"/></svg>':''}</div>
-        <span class="imp-nm">${p.id}</span>
-        <span class="imp-meta">${p.mod} · ${p.size}</span>
-        ${already?'<span class="imp-in">Na área</span>':''}
-      </div>`;
-    }).join('');
-  }
-  const n=Object.keys(importSel).length;
-  const total=(rememberedFolder||FOLDER).programs.length;
-  const cnt=document.getElementById('imp-count');
-  cnt.textContent=_src.length<total?`${n} selecionado${n!==1?'s':''} · ${_src.length} de ${total}`:`${n} selecionado${n!==1?'s':''}`;
-  document.getElementById('imp-add').disabled=n===0;
-  document.getElementById('imp-add').innerHTML=`<svg viewBox="0 0 18 18"><path d="M9 4v10M4 9h10"/></svg> Adicionar à área de trabalho${n?` (${n})`:''}`;
-}
-// Marca todos os programas atualmente visíveis na busca (que ainda não estão na área).
-function selectVisibleImports(){
-  const inWs=new Set(files.map(f=>f.id));
-  _impFiltered().forEach(p=>{if(!inWs.has(p.id))importSel[p.id]=true;});
-  renderImporter();
-}
-function toggleImport(id){importSel[id]=!importSel[id];if(!importSel[id])delete importSel[id];renderImporter();}
-function addImportedToWorkspace(){
-  const ids=Object.keys(importSel);
-  if(!ids.length)return;
+// Botao "pasta lembrada": reimporta sem reabrir o seletor nativo (backend
+// resolve a ultima pasta usada); sem bridge, cai no mesmo fallback de addPrograms.
+function reimportLastFolder(){
   const b=_bridge();
-  if(b&&b.importPrograms){
-    b.importPrograms(JSON.stringify(ids),s=>{
-      try{window.FlowNC.render(JSON.parse(s));}catch(_e){}
-      closePanel();
-      toast(`${ids.length} programa(s) adicionado(s)`);
-    });
-    return;
-  }
-  const src=(rememberedFolder||FOLDER);
-  ids.forEach(id=>{
-    const p=src.programs.find(x=>x.id===id);
-    files.push({id,name:id,path:src.path,mod:p.mod,size:p.size,chips:[],sel:false,expanded:null});
-  });
-  closePanel();
-  refreshEmpty();
-  renderFiles();updateStats();
-  toast(`${ids.length} programa(s) adicionado(s)`);
+  if(b&&b.reimportLastFolder){b.reimportLastFolder(_applyState);return;}
+  addPrograms();
 }
 
 // ===== RENDER FILE LIST =====
@@ -3209,17 +3075,10 @@ function updateStats(){
 }
 
 // ===== PAINEL (shell + modos) =====
-function setPanelMode(){
-  document.getElementById('mode-edit').classList.toggle('on',panelMode==='edit');
-  document.getElementById('mode-import').classList.toggle('on',panelMode==='import');
-  document.getElementById('sp-ic-edit').style.display=panelMode==='edit'?'':'none';
-  document.getElementById('sp-ic-imp').style.display=panelMode==='import'?'':'none';
-}
 function setActiveTab(mode){
   document.getElementById('tab-edit').classList.toggle('active',mode==='edit');
   document.getElementById('tab-imp').classList.toggle('active',mode==='import');
 }
-function openPanelShell(){document.getElementById('side-panel').classList.add('open');setActiveTab(panelMode);}
 // Aba "Editor" do trilho: reabre o editor do programa atual (ou o primeiro da área).
 function openEditorTab(){
   if(!files||!files.length){toast('Nenhum programa na área de trabalho');return;}

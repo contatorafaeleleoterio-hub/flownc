@@ -19,6 +19,7 @@ from PySide6.QtGui import (
     QDropEvent,
     QResizeEvent,
 )
+from core.cnc_files import CNC_SUFFIXES
 from ui import theme
 from ui.icons import icon_pixmap
 from ui.components.file_row import FileRow
@@ -36,10 +37,7 @@ from PySide6.QtWidgets import (
 )
 
 # Extensões reconhecidas como programas CNC (para o filtro do diálogo).
-_CNC_EXTS = (
-    "*.nc *.txt *.iso *.ptp *.min *.mpf *.cnc *.prg *.eia *.tap *.gcode "
-    "*.ngc *.spf *.h *.pgm *.din *.dnc"
-)
+_CNC_EXTS = " ".join(f"*{s}" for s in sorted(CNC_SUFFIXES))
 _COL_MOD = 116
 _COL_SIZE = 84
 

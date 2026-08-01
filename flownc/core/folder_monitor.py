@@ -1,167 +1,150 @@
-"""Monitor de pasta do FlowNC.
+"""Monitor de arquivos do FlowNC.
 
-Combina `QFileSystemWatcher` com polling para detectar:
-- inclusao / remocao de arquivos;
-- alteracao de conteudo em arquivos ja monitorados;
-- perda temporaria do watcher (o polling revalida o estado).
+Vigia os programas que estao na **area de trabalho** (nao a pasta inteira):
 
-O monitor e propositalmente generico: ele apenas observa a pasta atual e emite
-um sinal com o snapshot dos programas CNC visiveis. A sincronizacao da UI fica
-em camadas acima.
+- `QFileSystemWatcher` nas pastas-pai distintas dos arquivos vigiados, para
+  pegar rapido remocao/renomeacao (evento do SO, sem custo de polling).
+- `QTimer` que confere `mtime`/`size` SO dos arquivos vigiados (dezenas, nao
+  milhares) a cada 5s com a janela em foco, 30s sem foco.
+
+O poll e o fallback garantido: mudanca de **conteudo** de um arquivo nunca
+dispara o `QFileSystemWatcher` (ele so avisa de criar/remover/renomear) —
+so o poll detecta edicao externa de conteudo, local ou em pasta de rede.
+
+Desenho anterior (pre 01/08/2026, `PLANO-DESEMPENHO-PASTA-GRANDE.md`) vigiava
+1 pasta inteira via `iterdir()` a cada 2s, custando ~4000 syscalls/ciclo com
+2000 arquivos mesmo com o app parado (causa 1 do plano). Esta versao so toca
+disco pros arquivos que realmente estao na area — o resto da pasta, por maior
+que seja, nunca e varrido.
 """
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Iterable
 
-from PySide6.QtCore import QFileSystemWatcher, QObject, QTimer, Signal
+from PySide6.QtCore import QFileSystemWatcher, QObject, Qt, QTimer, Signal
+from PySide6.QtGui import QGuiApplication
 
-_CNC_SUFFIXES = {
-    ".nc", ".txt", ".iso", ".ptp", ".min", ".mpf", ".cnc", ".prg", ".eia",
-    ".tap", ".gcode", ".ngc", ".spf", ".h", ".pgm", ".din", ".dnc",
-}
+_FOCUSED_INTERVAL_MS = 5_000
+_UNFOCUSED_INTERVAL_MS = 30_000
 
 
-def _is_cnc_file(path: Path) -> bool:
-    """Decide se o arquivo entra no monitor da pasta do lote."""
-    if not path.is_file():
-        return False
-    suffix = path.suffix.lower()
-    return suffix == "" or suffix in _CNC_SUFFIXES
+def _current_app() -> QGuiApplication | None:
+    """`QGuiApplication.instance()` com o tipo estreitado.
+
+    Os stubs do PySide6 tipam `instance()` como `QCoreApplication | None`
+    mesmo chamado em `QGuiApplication` — o `isinstance` restringe pro mypy.
+    """
+    app = QGuiApplication.instance()
+    return app if isinstance(app, QGuiApplication) else None
 
 
 class FolderMonitor(QObject):
-    """Observa a pasta ativa e emite um snapshot quando algo muda."""
+    """Observa os arquivos da area de trabalho e emite quando algo muda.
 
-    changed = Signal(str, object)
+    `changed` carrega a lista (`list[str]`) dos caminhos que mudaram de
+    conteudo (`mtime`/`size` diferente) ou sumiram do disco desde a ultima
+    checagem.
+    """
 
-    def __init__(self, parent: QObject | None = None, poll_interval_ms: int = 2000) -> None:
+    changed = Signal(list)
+
+    def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._watcher = QFileSystemWatcher(self)
-        self._watcher.directoryChanged.connect(self._arm_refresh)
+        self._watcher.directoryChanged.connect(self._on_directory_changed)
 
         self._poll = QTimer(self)
-        self._poll.setInterval(poll_interval_ms)
-        self._poll.timeout.connect(self.refresh)
+        self._poll.timeout.connect(self._poll_tick)
 
-        self._debounce = QTimer(self)
-        self._debounce.setSingleShot(True)
-        self._debounce.setInterval(150)
-        self._debounce.timeout.connect(self.refresh)
+        # str(path) -> Path, o conjunto atualmente vigiado (a area de trabalho).
+        self._watched: dict[str, Path] = {}
+        # str(path) -> (mtime_ns, size), ultimo estado conhecido de cada um.
+        self._snapshot: dict[str, tuple[int, int]] = {}
 
-        self._folder_root: Path | None = None
-        self._active_folder: Path | None = None
-        self._files: tuple[Path, ...] = ()
-        self._snapshot: tuple[tuple[str, int, int], ...] = ()
+        app = _current_app()
+        if app is not None:
+            app.applicationStateChanged.connect(self._on_app_state_changed)
+        self._apply_interval(app is None or app.applicationState() == Qt.ApplicationState.ApplicationActive)
 
-    def folder(self) -> Path | None:
-        """Retorna a pasta monitorada atualmente."""
-        return self._folder_root
+    def _apply_interval(self, focado: bool) -> None:
+        self._poll.setInterval(_FOCUSED_INTERVAL_MS if focado else _UNFOCUSED_INTERVAL_MS)
 
-    def files(self) -> tuple[Path, ...]:
-        """Snapshot dos programas CNC visiveis na ultima leitura."""
-        return self._files
+    def _on_app_state_changed(self, state: Qt.ApplicationState) -> None:
+        self._apply_interval(state == Qt.ApplicationState.ApplicationActive)
 
-    def set_folder(self, folder: str | Path | None) -> None:
-        """Troca a pasta monitorada e recalcula o snapshot inicial."""
-        if folder is None:
-            self._folder_root = None
-            self._active_folder = None
-            self._files = ()
-            self._snapshot = ()
-            self._clear_watchers()
-            self._poll.stop()
+    def set_files(self, paths: Iterable[Path]) -> None:
+        """Troca o conjunto de arquivos vigiados pela area de trabalho atual.
+
+        Reinstala watchers so se o conjunto de fato mudou (evita reiniciar o
+        poll a cada clique irrelevante).
+        """
+        novos = {str(p): p for p in paths}
+        if novos.keys() == self._watched.keys():
             return
-
-        raw = str(folder).strip()
-        if not raw:
-            self.set_folder(None)
-            return
-
-        root = Path(raw.rstrip("\\/"))
-        if self._folder_root == root:
-            self.refresh(force=True)
-            return
-
-        self._folder_root = root
-        self._active_folder = None
-        self._files = ()
-        self._snapshot = ()
-        self._clear_watchers()
-        self._poll.start()
-        self.refresh(force=True)
-
-    def refresh(self, force: bool = False) -> bool:
-        """Revarre a pasta e emite `changed` se o snapshot mudou."""
-        root = self._folder_root
-        if root is None:
-            return False
-
-        if not root.exists() or not root.is_dir():
-            changed = self._active_folder is not None or bool(self._snapshot)
-            self._active_folder = None
-            self._files = ()
-            self._snapshot = ()
-            self._clear_watchers()
-            if changed or force:
-                self.changed.emit(str(root), self._files)
-            return changed or force
-
-        files = tuple(sorted((p for p in root.iterdir() if _is_cnc_file(p)), key=lambda p: p.name.casefold()))
-        snapshot = tuple(self._build_snapshot(files))
-        changed = force or snapshot != self._snapshot
-        self._active_folder = root
-        if changed:
-            self._files = files
-            self._snapshot = snapshot
-            self._sync_watchers(files)
-            self.changed.emit(str(root), files)
-        else:
-            self._sync_watchers(files)
-        return changed
-
-    def stop(self) -> None:
-        """Interrompe o monitor e limpa o estado atual."""
-        self._folder_root = None
-        self._active_folder = None
-        self._files = ()
-        self._snapshot = ()
-        self._clear_watchers()
-        self._poll.stop()
-        self._debounce.stop()
-
-    def _arm_refresh(self, _path: str) -> None:
-        if not self._debounce.isActive():
-            self._debounce.start()
-
-    def _clear_watchers(self) -> None:
-        watched = self._watcher.files() + self._watcher.directories()
-        if watched:
-            self._watcher.removePaths(watched)
-
-    def _sync_watchers(self, _files: Iterable[Path]) -> None:
-        # Vigia SOMENTE a pasta: um watcher por arquivo custava um handle do
-        # Windows por programa. Alteracao de conteudo de arquivo e coberta pelo
-        # polling (snapshot de mtime/size a cada ciclo).
-        root = self._folder_root
-        if root is None or not root.exists():
-            return
-
-        desired = {str(root)}
-        current = set(self._watcher.files()) | set(self._watcher.directories())
-        remove = [path for path in current if path not in desired]
-        add = [path for path in desired if path not in current]
-        if remove:
-            self._watcher.removePaths(remove)
-        if add:
-            self._watcher.addPaths(add)
-
-    @staticmethod
-    def _build_snapshot(files: Iterable[Path]) -> Iterable[tuple[str, int, int]]:
-        for path in files:
+        # So faz stat() dos arquivos realmente novos — preserva o snapshot de
+        # quem ja estava vigiado, senao cada import incremental re-stataria
+        # a area inteira de novo (o mesmo desperdicio que a etapa 5 elimina
+        # no poll, so que na hora de importar).
+        self._snapshot = {k: v for k, v in self._snapshot.items() if k in novos}
+        for key, path in novos.items():
+            if key in self._snapshot:
+                continue
             try:
                 stat = path.stat()
             except OSError:
-                yield (path.name, -1, -1)
-            else:
-                yield (path.name, stat.st_mtime_ns, stat.st_size)
+                continue
+            self._snapshot[key] = (stat.st_mtime_ns, stat.st_size)
+        self._watched = novos
+
+        pastas = sorted({str(p.parent) for p in self._watched.values()})
+        atuais = set(self._watcher.directories())
+        remover = [d for d in atuais if d not in pastas]
+        adicionar = [d for d in pastas if d not in atuais]
+        if remover:
+            self._watcher.removePaths(remover)
+        if adicionar:
+            self._watcher.addPaths(adicionar)
+
+        if self._watched:
+            self._poll.start()
+        else:
+            self._poll.stop()
+
+    def stop(self) -> None:
+        """Interrompe o monitor e limpa o estado atual."""
+        self._poll.stop()
+        atuais = self._watcher.directories() + self._watcher.files()
+        if atuais:
+            self._watcher.removePaths(atuais)
+        self._watched = {}
+        self._snapshot = {}
+
+    def _on_directory_changed(self, _path: str) -> None:
+        # Estrutura mudou numa pasta vigiada (arquivo criado/removido/
+        # renomeado) — confere na hora em vez de esperar o proximo ciclo.
+        self._poll_tick()
+
+    def _poll_tick(self) -> None:
+        # 1 `stat()` por arquivo (nao `exists()` + `stat()` separados).
+        # `FileNotFoundError` (arquivo sumiu de verdade) e tratado a parte de
+        # `OSError` generico (falha transitoria de disco/rede): so o primeiro
+        # mexe no snapshot — um erro passageiro nao pode fingir que o arquivo
+        # sumiu, nem travar o poll (5.3).
+        mudou: list[str] = []
+        for key, path in list(self._watched.items()):
+            try:
+                stat = path.stat()
+            except FileNotFoundError:
+                if key in self._snapshot:
+                    del self._snapshot[key]
+                    mudou.append(key)
+                continue
+            except OSError:
+                continue
+            atual = (stat.st_mtime_ns, stat.st_size)
+            if self._snapshot.get(key) != atual:
+                self._snapshot[key] = atual
+                mudou.append(key)
+        if mudou:
+            self.changed.emit(mudou)

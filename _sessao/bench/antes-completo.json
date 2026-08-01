@@ -1,0 +1,326 @@
+{
+  "n": 2000,
+  "quando": "2026-08-01 06:49",
+  "linhas": [
+    {
+      "cenario": "abrir pasta (2000 arquivos)",
+      "ms": 603.6,
+      "cpu_ms": 546.9,
+      "stat": 10003,
+      "listdir": 0,
+      "scandir": 2,
+      "json_kb": 391.6
+    },
+    {
+      "cenario": "importar 200 (gaveta)",
+      "ms": 64.0,
+      "cpu_ms": 62.5,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 429.9
+    },
+    {
+      "cenario": "marcar caixinha (gaveta aberta)",
+      "ms": 5.5,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 429.9
+    },
+    {
+      "cenario": "repouso 10s (pasta aberta)",
+      "ms": 10000.4,
+      "cpu_ms": 703.1,
+      "stat": 20015,
+      "listdir": 0,
+      "scandir": 5
+    },
+    {
+      "cenario": "ler texto sequencial (200)",
+      "ms": 57.9,
+      "cpu_ms": 62.5,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "ler texto paralelo 8w (200)",
+      "ms": 58.4,
+      "cpu_ms": 109.4,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "criar edicao #1 (acumulada, 2000)",
+      "ms": 10216.2,
+      "cpu_ms": 1593.8,
+      "stat": 4000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 653.2
+    },
+    {
+      "cenario": "criar edicao #2 (acumulada, 2000)",
+      "ms": 302.1,
+      "cpu_ms": 312.5,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 930.6
+    },
+    {
+      "cenario": "criar edicao #5 (acumulada, 2000)",
+      "ms": 685.5,
+      "cpu_ms": 671.9,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 1716.0
+    },
+    {
+      "cenario": "criar edicao #10 (acumulada, 2000)",
+      "ms": 1289.2,
+      "cpu_ms": 1281.2,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 3026.9
+    },
+    {
+      "cenario": "importar 200 (seletor nativo)",
+      "ms": 19.4,
+      "cpu_ms": 15.6,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 46.8
+    },
+    {
+      "cenario": "marcar caixinha (area com 200)",
+      "ms": 0.6,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 46.8
+    },
+    {
+      "cenario": "criar edicao em 200",
+      "ms": 1182.5,
+      "cpu_ms": 250.0,
+      "stat": 400,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 73.1
+    },
+    {
+      "cenario": "runCheck (200)",
+      "ms": 14.6,
+      "cpu_ms": 15.6,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 73.2
+    },
+    {
+      "cenario": "publish (200)",
+      "ms": 2823.0,
+      "cpu_ms": 1125.0,
+      "stat": 800,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 60.0
+    },
+    {
+      "cenario": "importar 2000 (seletor nativo)",
+      "ms": 122.6,
+      "cpu_ms": 125.0,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 391.4
+    },
+    {
+      "cenario": "marcar caixinha (area com 2000)",
+      "ms": 4.4,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 391.4
+    },
+    {
+      "cenario": "criar edicao em 2000",
+      "ms": 740.4,
+      "cpu_ms": 750.0,
+      "stat": 4000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 653.2
+    },
+    {
+      "cenario": "runCheck (2000)",
+      "ms": 151.2,
+      "cpu_ms": 156.2,
+      "stat": 2000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 653.3
+    },
+    {
+      "cenario": "publish (2000)",
+      "ms": 44306.1,
+      "cpu_ms": 29203.1,
+      "stat": 8000,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 522.3
+    },
+    {
+      "cenario": "[grande] importar 200",
+      "ms": 13.5,
+      "cpu_ms": 15.6,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 48.4
+    },
+    {
+      "cenario": "[grande] criar edicao em 200",
+      "ms": 3568.3,
+      "cpu_ms": 859.4,
+      "stat": 400,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 74.7
+    },
+    {
+      "cenario": "[grande] runCheck (200)",
+      "ms": 604.0,
+      "cpu_ms": 609.4,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 74.8
+    },
+    {
+      "cenario": "[grande] publish (200)",
+      "ms": 7624.0,
+      "cpu_ms": 1765.6,
+      "stat": 800,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 61.6
+    },
+    {
+      "cenario": "[grande] criar edicao #1 (acumulada, 200)",
+      "ms": 3742.7,
+      "cpu_ms": 3671.9,
+      "stat": 400,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 81.5
+    },
+    {
+      "cenario": "[grande] criar edicao #2 (acumulada, 200)",
+      "ms": 3565.5,
+      "cpu_ms": 3562.5,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 109.3
+    },
+    {
+      "cenario": "[grande] criar edicao #5 (acumulada, 200)",
+      "ms": 4944.7,
+      "cpu_ms": 4875.0,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 188.0
+    },
+    {
+      "cenario": "[grande] criar edicao #10 (acumulada, 200)",
+      "ms": 7440.8,
+      "cpu_ms": 7375.0,
+      "stat": 200,
+      "listdir": 0,
+      "scandir": 0,
+      "json_kb": 319.5
+    },
+    {
+      "cenario": "startup: ensure_seed",
+      "ms": 18.3,
+      "cpu_ms": 15.6,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "startup: beta_guard.check",
+      "ms": 0.2,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "startup: beta_guard.record_run",
+      "ms": 4.7,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "startup: ensure_machine_store_initialized (1x isolada)",
+      "ms": 17.3,
+      "cpu_ms": 15.6,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "startup: ensure_machine_store_initialized (2x seguidas)",
+      "ms": 13.4,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0
+    },
+    {
+      "cenario": "startup: FlowNCBridge()",
+      "ms": 13.7,
+      "cpu_ms": 0.0,
+      "stat": 0,
+      "listdir": 0,
+      "scandir": 0
+    }
+  ],
+  "rss_mb": [
+    {
+      "ponto": "antes de qualquer cenario",
+      "rss_mb": 47.8
+    },
+    {
+      "ponto": "depois de 10 edicoes acumuladas",
+      "rss_mb": 84.0
+    },
+    {
+      "ponto": "depois de importar 2000",
+      "rss_mb": 84.9
+    },
+    {
+      "ponto": "depois de publicar 2000",
+      "rss_mb": 83.2
+    }
+  ],
+  "json_parse": {
+    "cenario": "JSON.parse (Node, maior payload)",
+    "parse_ms": 5.69,
+    "payload_kb": 653.2
+  }
+}

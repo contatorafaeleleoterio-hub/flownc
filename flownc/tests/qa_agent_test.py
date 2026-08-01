@@ -157,12 +157,8 @@ def run() -> Report:
         shutil.rmtree(work, ignore_errors=True)
     make_test_folder(work)
 
-    # monkeypatch dos diálogos nativos -> pasta de teste / arquivos de teste
+    # monkeypatch do diálogo nativo -> arquivos da pasta de teste
     class FakeDialog:
-        @staticmethod
-        def getExistingDirectory(*a, **k):
-            return str(work)
-
         @staticmethod
         def getOpenFileNames(*a, **k):
             return ([str(p) for p in sorted(work.glob("*.nc"))], "")
@@ -223,31 +219,31 @@ def run() -> Report:
     except Exception as e:  # noqa: BLE001
         rep.bug("Navegação", "Exceção nas abas", repr(e), "Alternar abas", "BAIXO")
 
-    # ===== FLUXO 3: Importar programas (gaveta) =====
+    # ===== FLUXO 3: Importar programas (seletor nativo, sem gaveta) =====
     try:
-        h.js("openImporter()")
-        opened = h.wait_for("document.getElementById('side-panel').classList.contains('open')", 4000)
-        n_imp = h.js("document.querySelectorAll('#imp-list .imp-row').length") or 0
-        s = h.shot("03a_gaveta_importar")
-        if opened and int(n_imp) >= 3:
-            rep.ok("Importar", f"Gaveta de importação abriu com {int(n_imp)} programas da pasta.", s)
-        else:
-            rep.bug("Importar", "Gaveta de importação não listou os programas",
-                    f"open={opened} linhas={n_imp}", "Clicar em Importar", "ALTO", s)
-        # seleciona todos e adiciona à área
-        h.js("document.querySelectorAll('#imp-list .imp-row').forEach((r,i)=>{"
-             "var id=r.querySelector('.imp-nm').textContent; if(window.toggleImport) toggleImport(id);});")
-        h.js("addImportedToWorkspace()")
+        h.js("addPrograms()")
         got = h.wait_for("document.querySelectorAll('#file-rows .file-entry').length>=3", 5000)
         n_ws = h.js("document.querySelectorAll('#file-rows .file-entry').length") or 0
-        s2 = h.shot("03b_programas_na_area")
+        s = h.shot("03a_addPrograms_seletor_nativo")
         if got:
-            rep.ok("Importar", f"{int(n_ws)} programas entraram na área de trabalho.", s2)
+            rep.ok("Importar", f"{int(n_ws)} programas entraram na área de trabalho via addPrograms().", s)
         else:
             rep.bug("Importar", "Programas não entraram na área de trabalho",
-                    f"file-entry={n_ws}", "Importar pasta e adicionar à área", "CRÍTICO", s2)
+                    f"file-entry={n_ws}", "Chamar addPrograms()", "CRÍTICO", s)
+
+        # botão "pasta lembrada": reimporta sem reabrir o diálogo nativo
+        h.js("reimportLastFolder()")
+        h.wait_for("document.querySelectorAll('#file-rows .file-entry').length>=3", 3000)
+        n_ws2 = h.js("document.querySelectorAll('#file-rows .file-entry').length") or 0
+        s2 = h.shot("03b_reimportLastFolder")
+        if int(n_ws2) == int(n_ws):
+            rep.ok("Importar", "reimportLastFolder() reimporta a mesma pasta sem duplicar nem reabrir o diálogo.", s2)
+        else:
+            rep.bug("Importar", "reimportLastFolder() alterou a contagem de programas de forma inesperada",
+                    f"antes={n_ws} depois={n_ws2}", "Chamar addPrograms() e depois reimportLastFolder()",
+                    "MÉDIO", s2)
     except Exception as e:  # noqa: BLE001
-        rep.bug("Importar", "Exceção no fluxo de importação", repr(e), "Importar pasta", "ALTO")
+        rep.bug("Importar", "Exceção no fluxo de importação", repr(e), "Importar programas", "ALTO")
 
     # ===== FLUXO 3c: Navegação do Editor 2D =====
     try:
