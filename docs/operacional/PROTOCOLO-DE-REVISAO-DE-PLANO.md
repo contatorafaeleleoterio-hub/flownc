@@ -11,6 +11,10 @@
 
 No Modo B não existe "causa raiz no código" — a ação 1 da §2 é substituída pela **checagem de fidelidade às decisões** (§2-B). Todo o resto do protocolo vale igual nos dois modos.
 
+**Modo híbrido A+B (aprendido em 01/08/2026):** plano de **código** escrito como **lista de etapas numeradas** usa os dois ao mesmo tempo — âncora `arquivo:linha` do Modo A + leis de edição do template 3-B (numeração 1..N intocada, item novo só como `N.1` ou no fim, verificação numerada igual à etapa). Não escolher um só.
+
+**Revisão pós-auditoria:** quando já existe uma auditoria concluída do plano, a coleta é **fixa em 3 leituras** — plano alvo · auditoria · este protocolo. As âncoras `arquivo:linha` vêm **da auditoria**, não de releitura do código; refazer a leitura do código é retrabalho proibido.
+
 **Gate de crítica (quando o Mestre pedir em 2 fases):** reportar os achados no chat por gravidade (alto/médio/baixo), **esperar aprovação**, e só então editar o plano. Sem pedido explícito, segue direto para a edição (§4). Regra de honestidade: revisar não é inventar defeito — "ok" é resposta válida; em dúvida, sinalizar, nunca fabricar.
 
 ---
@@ -52,6 +56,10 @@ Execute em sequência; cada uma alimenta a próxima.
 3. **Reordenar por risco/custo.** Correções baratas e de baixo risco **antes** das caras/arriscadas. Toda alternativa pesada vira **passo condicional** atrás de um *gate de medição/validação*, não premissa.
 4. **Definir critério de aceite mensurável** e **como provar sem regressão** (qual teste, qual fixture, qual medição). Sem número verificável, o passo não está pronto.
 5. **Reescrever o `ITEM-0N` no template da seção 3** e **salvar**; depois **atualizar a linha do item na tabela B** do índice (1 Edit). Fim.
+
+**Triagem de achados extras (auditoria trouxe mais do que o plano pede):** classificar cada achado por ganho÷esforço em **3 baldes**, nunca despejar tudo como etapa: (a) vira **etapa nova** (`N.1` ou fim) — só o que tem fix claro e ganho relevante; (b) vira **nota em Custos honestos/Riscos** — risco real fora do caminho quente ou pendente de medição (com gate: "se o número X for ruim, vira etapa"); (c) **1 linha "medido, não prioritário"** — o resto, sem inflar o plano.
+
+**Ordem nova do Mestre chegando durante a revisão:** entra como **etapa nova no fim** (nunca renumera), com registro previsto em `08-DECISOES.md`; se remover funcionalidade, a etapa manda o executor mapear as ocorrências por grep antes de apagar (regra "varra os irmãos") — a revisão não abre leitura extra para isso.
 
 ---
 
