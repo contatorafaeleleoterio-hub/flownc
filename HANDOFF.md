@@ -1,13 +1,15 @@
 # Handoff — FlowNC — 2026-08-01
 
-Status: plano de revisão do desempenho pronto; revisão ainda não aplicada
+Status: plano de desempenho "pasta grande" totalmente refinado (disambiguate → atomize → resilience → validate), pronto para execução
 Feito nesta sessão:
-- Escrito `docs/planos/fila/PLANO-REVISAO-DESEMPENHO-PASTA-GRANDE.md` — como aplicar a auditoria no `PLANO-DESEMPENHO-PASTA-GRANDE.md`: corrigir etapas 6b/5/3, inserir bancada estendida como 1.1, triagem das 14 oportunidades em 3 baldes, etapa nova 13 = manter só a ação "substituir" (remover remover/renomear/inserir — ordem do Mestre).
-- `PROTOCOLO-DE-REVISAO-DE-PLANO.md` atualizado com 4 aprendizados (modo híbrido A+B, revisão pós-auditoria em 3 leituras, triagem em 3 baldes, ordem nova vira etapa no fim).
-- Entrega arquivada em `docs/entregas_realizadas/2026-08-01-revisao-plano-desempenho.html`; `_sessao/` resetada.
+- Achado o arquivo real do pedido inicial (`docs/planos/fila/PLANO-REVISAO-DESEMPENHO-PASTA-GRANDE.md`, já escrito por outra sessão) e executado dentro do `PLANO-DESEMPENHO-PASTA-GRANDE.md`: etapa 3 com lista de remoção completa, etapa 5 com 5s(foco)/30s(sem foco) reconciliado, etapa 6b com o fix de `_aplicar_swap` + teste E=1,2,5,10, etapa 1.1 nova (bancada estendida), etapas 8-9 refinadas, etapas novas 12 (partida enxuta) e 13 (decisão do Mestre: só "substituir", remove remover/renomear/inserir).
+- Decisão do Mestre sobre o atalho "pasta lembrada" (etapa 3): recriar via `reimportLastFolder()` — sem reabrir a listagem da gaveta.
+- Atomizado: cada etapa (1.1 a 13) quebrada em sub-passos N.M com 1 verbo + 1 critério mensurável.
+- Resiliência: cada etapa ganhou "Se falhar" (fallback nomeado) e "Verificar antes de avançar"; marcadas `[CRÍTICO]` as etapas 2+3 (par indivisível), 5 (regressão silenciosa), 6b (toca o conteúdo publicado) e 13 (remove funcionalidade).
+- Validação final: corrigidos 2 bugs de sequência (etapa 10 e etapa 9.1 referenciavam a etapa 13 antes dela rodar na Ordem declarada) e adicionado `status: pronto` no topo do plano.
 
-Onde parou: plano de revisão salvo e não executado; plano de desempenho ainda com os defeitos apontados pela auditoria.
-Próximo passo: executar o plano de revisão com **Sonnet 5** (editar o PLANO-DESEMPENHO dentro dele mesmo); depois iniciar a execução pela etapa 1.1 (bancada estendida).
+Onde parou: plano 100% refinado e validado, execução ainda não começou (aguardando "pode seguir" do Mestre).
+Próximo passo: começar a execução pela etapa 1.1 (estender a bancada `tools/bench_pasta_grande.py` + baseline das frentes novas) — não tocar código de produção antes dela terminar.
 Blockers: nenhum.
-Arquivos tocados: `docs/planos/fila/PLANO-REVISAO-DESEMPENHO-PASTA-GRANDE.md` (novo), `docs/operacional/PROTOCOLO-DE-REVISAO-DE-PLANO.md`, `_sessao/entrega.html`, `docs/entregas_realizadas/2026-08-01-revisao-plano-desempenho.html` (novo).
+Arquivos tocados: `docs/planos/fila/PLANO-DESEMPENHO-PASTA-GRANDE.md` (refinado nas 4 etapas), `HANDOFF.md`.
 Retomar com: "continuar"

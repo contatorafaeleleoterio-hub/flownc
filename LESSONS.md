@@ -1,5 +1,18 @@
 # Lessons — FlowNC
 
+## 2026-08-01 (`/plan-validate` — etapa pode citar OUTRA etapa que ainda não rodou na "Ordem" declarada)
+- **Um plano com etapas fora da ordem numérica (ex.: 9 antes de 13 na seção "Ordem") pode ter sub-passos que
+  citam o resultado de uma etapa posterior como se já existisse.** No `PLANO-DESEMPENHO-PASTA-GRANDE.md`, a
+  etapa 10 (sincronizar docs) mandava "remover as funções cortadas nas etapas 2, 3, 7, **13**" — mas a Ordem
+  do próprio plano roda 10 antes de 13; um agente executando em sequência acharia `grep` positivo (a função
+  ainda existe) e não saberia se isso é falha ou esperado. Um segundo caso no mesmo plano: etapa 9.1 tinha um
+  condicional "se a etapa 13 já tiver removido X" — sempre falso na ordem declarada, condicional morto.
+  **Regra:** na validação final, para cada menção a "etapa N" dentro do texto de uma etapa M, checar a posição
+  de N e M na linha "Ordem" — se N vem depois de M, a menção é ambígua ou morta e precisa virar "isto ainda não
+  existe neste ponto" ou ser removida. Esse bug é diferente do de 14/07 (contagem numérica driftando durante o
+  atomize) — aqui a numeração está certa, é a **referência cruzada entre etapas fora de ordem sequencial**
+  (1, 1.1, 2, 3... 6b, ..., 13) que engana.
+
 ## 2026-07-29 (execução via terminal — cwd do Bash persiste entre chamadas e quebra hook; log de processo em background pode ficar vazio mesmo com o processo no ar)
 - **Um `cd pasta && comando` no Bash tool muda o diretório de trabalho pro resto da sessão, não só para aquele comando.** Depois de `cd docs/site && npx wrangler pages dev .`, todo comando seguinte (até um `pwd` sozinho) passou a rodar com cwd em `docs/site` — e o hook `guard_bash.py` (que resolve caminho relativo à raiz do repo) começou a falhar com "arquivo não encontrado", travando comandos que não tinham nada a ver com o wrangler. Fix: rodar comandos que mudam de pasta dentro de um subshell `(cd pasta && comando)` — preserva o cwd principal — ou resetar explicitamente com `cd caminho-absoluto-da-raiz` antes de continuar. O PowerShell tool tem estado de cwd **compartilhado** com o Bash tool nesta sessão: um `Set-Location` lá também resolveu o travamento do Bash.
 - **Servidor subido com `run_in_background` pode não escrever nada no arquivo de log mesmo rodando de verdade** (buffer do processo filho do `npx`, não flush automático). Antes de concluir "não subiu" por log vazio, checar por um sinal independente: `Get-NetTCPConnection -LocalPort N` (porta escutando) ou um `curl` direto na URL. Aqui a porta 8788 já estava `Listen` e um `curl localhost:8788` respondia 200 enquanto o log seguia vazio — log vazio não é prova de falha.
