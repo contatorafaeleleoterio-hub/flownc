@@ -15,6 +15,7 @@ Esta pasta contém os **contratos** do FlowNC: a fonte de verdade do produto, da
 - `07-ARQUITETURA.md` — estrutura técnica + **contrato da ponte UI↔Python** + contrato de domínio CNC.
 - `09-GUIA-INTERACOES.md` — guia de interações.
 - `10-RESPONSIVIDADE.md` — dimensionamento/breakpoints (alinhado ao mockup).
+- **`13-PANORAMA-DA-DOR.md`** — **mapa canônico do problema** (relato primário do Mestre, 03/08/2026): hierarquia travada das 4 dores, função principal do painel (fila multi-programa), tempos oficiais de edição (5–10+ min manual → 2–4 min FlowNC, p/ 10 programas) e os 3 indivíduos-alvo (operador · programador CAM · gestão); base de todo posicionamento/copy.
 - Versionamento/changelog destes contratos: `../operacional/HISTORICO-VERSOES.md`.
 
 Documentos **vivos** (que mudam na rotina) ficam fora daqui: `../operacional/` e a raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`). Testes práticos/QA: `../operacional/PROTOCOLO-DE-TESTES.md` (abrir só quando o Mestre pedir testes). Limpeza/arquivamento: `../operacional/PROTOCOLO-DE-LIMPEZA.md` (abrir só quando o Mestre pedir limpeza). Índice geral: `../README.md`.
