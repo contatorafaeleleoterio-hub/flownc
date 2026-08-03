@@ -1,5 +1,17 @@
 # Lessons — FlowNC
 
+## 2026-08-01 (medir uma frente ≠ planejar a correção dela)
+- **A etapa 1.1 mediu `publish` e achou o maior número do projeto — 44 s para 2.000 programas — e mesmo assim
+  nenhuma etapa do plano ataca `publish`.** O plano nasceu com o foco em "abrir pasta" (o sintoma que o Mestre
+  relatou) e a 6b ficou só em `createEdit`/`_scan_lote`. A medição nova entrou como achado no relatório, não
+  como etapa.
+- **Por que aconteceu:** cenário novo na bancada vira linha na tabela automaticamente, mas virar etapa exige
+  alguém decidir. Sem esse passo, o número fica documentado e não corrigido — o pior dos dois mundos, porque
+  dá a sensação de que já foi tratado.
+- **Regra:** ao estender a bancada, todo cenário novo cujo número **piore a meta declarada** tem de sair da
+  medição com um destino explícito: vira etapa, ou entra numa lista "medido e aceito, com o motivo". Nunca
+  ficar só no relatório.
+
 ## 2026-08-01 (`/plan-validate` — etapa pode citar OUTRA etapa que ainda não rodou na "Ordem" declarada)
 - **Um plano com etapas fora da ordem numérica (ex.: 9 antes de 13 na seção "Ordem") pode ter sub-passos que
   citam o resultado de uma etapa posterior como se já existisse.** No `PLANO-DESEMPENHO-PASTA-GRANDE.md`, a
