@@ -97,6 +97,12 @@
 - MVP: **Fanuc/ISO** pleno (comentário `( … )`, marcador `%` início/fim — preservar, não confundir com conteúdo editável).
 - Engine parametrizável por dialeto (Siemens `;`, etc.) sem reescrever o núcleo.
 
+> **Requisito arquitetural acrescentado em 04/08/2026 — agnosticismo de fabricante.** "Parametrizável" acima é capacidade **interna** de código: o núcleo aceita outro dialeto sem reescrita. Isso **não basta**. Um código e sua função não são os mesmos entre fabricantes, e o usuário precisa poder **ajustar a saída** onde a sintaxe divergir — sem depender de release do FlowNC.
+>
+> **Contrato:** toda função que **gere** ou **interprete** código expõe seu formato como **dado editável pelo usuário**, não como constante compilada. Formato fixo é **impeditivo total** para usuários de outro comando, não limitação menor (`14-ROTINA-REAL-DO-OPERADOR.md` §7.7).
+>
+> **Onde isso mora:** o perfil isolado por máquina (`12-FUNCOES-DO-SISTEMA.md` #10) é o lugar natural para guardar o formato de saída ativo. Ainda **não há contrato de dados** para isso — lacuna aberta.
+
 ### Gravação atômica e verificada (sem backup)
 `ler → editar em memória → hash do conteúdo pretendido → escrever .tmp → fsync → renomear sobre o original → reler e conferir SHA-256`. **Sem backup** (fonte de verdade = PC do programador). Divergência/falha mantém o original e reporta por arquivo (falha parcial nunca silenciada).
 
@@ -140,6 +146,15 @@ A tela de Lote carrega quatro informações de estado ao mesmo tempo. Elas são 
 qualquer estado --(órfã/conflito)--------->  publicação BLOQUEADA
 ```
 Invariante: sair de "Conferido" por edição **sempre** invalida a conferência — não se publica o que não foi conferido naquele estado (conferência = publicação).
+
+> **Escopo desta máquina de estado (esclarecido em 04/08/2026).** Ela descreve **um** caminho do trabalho — o de edição em lote (caminhos **D**, **E** e **F** de `14` §2.2). Não é o modelo do trabalho inteiro.
+>
+> O trabalho real **não é linear**: são seis caminhos disparados por evento, e três deles **não passam por esta cadeia**:
+> - **A (nada a fazer)** — o caso mais comum. Não entra em `Configurando` nem termina em `Publicado`.
+> - **B (correção pontual)** — edição direta de um programa no Editor 2D, com gravação imediata; não monta lote.
+> - **C (conferência dirigida)** — só leitura. Termina sem publicar nada, e é um resultado **legítimo**, não um fluxo abandonado.
+>
+> **Consequência de projeto:** nenhum estado global de aplicação pode assumir que o usuário está a caminho de publicar. Telemetria, avisos de "trabalho não concluído" e estados vazios que empurram para importar/editar precisam tolerar os caminhos A, B e C como conclusões normais.
 
 ### Edge cases (comportamento esperado)
 | ID | Situação | Comportamento |

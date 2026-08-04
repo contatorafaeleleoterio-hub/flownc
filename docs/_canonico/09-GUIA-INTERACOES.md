@@ -8,6 +8,8 @@
 > Campos marcados com `⚠ A DEFINIR` não têm decisão tomada — não implementar sem aprovação.
 >
 > **Como funciona por dentro:** a tela é HTML real rodando no app; cada ação chama um método da ponte Python (`flownc/ui/web_bridge.py`) e a tela se redesenha a partir do estado devolvido — importar → `importPrograms`, escolher pasta → `pickFolder`, montar edição → `createEdit`, conferir → `runCheck`, **Executar** → `publish`, verificar → `runVerify`, editar/salvar G-code → `openEditor`/`saveEditor`. Mapa completo em `07-ARQUITETURA.md`.
+>
+> **⚠ Isso é a lista de métodos, não um fluxo obrigatório (esclarecido em 04/08/2026).** O trabalho real são **seis caminhos disparados por evento** (`14-ROTINA-REAL-DO-OPERADOR.md` §2.2, decisão `08-DECISOES.md` `#18`). Três deles **não chegam a `createEdit` nem a `publish`**: **A** (nada a fazer), **B** (correção pontual direto no Editor 2D) e **C** (só conferir e sair). Terminar sem publicar é **resultado legítimo** — nenhum estado de UI pode tratar isso como trabalho abandonado.
 
 ---
 
@@ -90,7 +92,7 @@ Layout em três faixas empilhadas + painel deslizante:
 ### 5.1 Editor de Lote (`.lote-editor`)
 Cartão no topo com **quatro abas segmentadas** (`.segb`): **Substituir · Inserir · Renomear · Remover**. A aba ativa é laranja. À direita do cabeçalho fica **"Salvar modelo"** (salva a configuração da aba para reuso). A ação da aba aplica a edição aos **programas marcados**, anexando os chips correspondentes às linhas deles.
 
-- **Estado `await-import`:** quando ainda não há pasta/programas, o corpo do editor fica atenuado e a área de trabalho mostra o estado vazio com a ação de importar.
+- **Estado `await-import`:** quando ainda não há pasta/programas, o corpo do editor fica atenuado e a área de trabalho mostra o estado vazio com a ação de importar. *(O texto do estado vazio não deve pressupor intenção de editar: nos caminhos A e C o operador chega sem nada para alterar — `08-DECISOES.md` `#18`.)*
 
 #### Regra dos campos de código (todas as abas)
 - Aceitam qualquer valor digitado — não exigem que o código esteja na biblioteca.
@@ -150,6 +152,8 @@ Desliza da borda direita sobre um scrim; fecha no ✕, no scrim ou Esc.
 - **Escopo:** os programas **marcados** no Lote (seleção compartilhada).
 - Operador informa os códigos a checar (chips); botão **Verificar** roda a varredura **só ao clicar** (não automática).
 - **Resultado:** tabela Código × Arquivo (presente/ausente + quantidade).
+
+> **⚠ Lacuna conhecida — falta o *onde* (registrada em 04/08/2026).** Esta tela atende o Caminho C (conferência dirigida), e o desenho está certo na forma: o operador **já sabe** qual código procura, então a matriz código × arquivo é a resposta correta. O que falta é o passo seguinte: **o custo real dele é localizar** a ocorrência dentro de um programa longo, repetido em 2/4/6+ arquivos (`14` §3.7, `13` §5). Presença/ausência **sem posição** resolve metade do problema — ele confirma que existe e ainda precisa ir caçar. O `quantidade` já é meia-ponte; o que fecharia é **linha/ocorrência + ir direto ao ponto**. Não implementar sem aprovação do Mestre.
 - Sem programa marcado: "Verificar" desabilitado com tooltip; tabela em estado vazio orientando a marcar. Export do relatório = fase futura.
 
 ---
@@ -182,6 +186,11 @@ Toda área/lista vazia: ícone + título + texto-guia + ação. Nunca área em b
 | Editar rápido | Editor 2D (como tela cheia) | painel direito de G-code |
 | Verificador em Lote | Verificar (tela solta) | menu/tela de conferência |
 | pasta lembrada | abrir pasta | origem dos programas |
+| sequência de chamada | fila / lista / mestre | programa que chama um subprograma após o outro (`12` #12) |
+| subprograma | sub / rotina | o programa chamado pela sequência |
+| formato de saída | template / modelo | sintaxe da sequência, ajustável por fabricante (`08` `#19`) |
+
+> **Cuidado com "fila" (registrado em 04/08/2026).** O termo tem **dois sentidos** no projeto e vira ambiguidade: a **lista de programas importados** no painel, e a **fila magazinada** que a máquina executa sozinha (`14` §2.2, Caminho F). Na interface, "fila" deve significar apenas o segundo; para a lista importada, usar **lote** ou **programas**.
 
 ---
 

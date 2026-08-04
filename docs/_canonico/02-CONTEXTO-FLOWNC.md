@@ -10,11 +10,17 @@
 > - **Contrato visual:** o painel-contrato é **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (refinado aprovado 24/06/2026); os tokens/componentes vêm do **design system** `docs/_canonico/03-DESIGN-SYSTEM.html` (HTML = fonte dos tokens) e `docs/_canonico/04-DESIGN-SYSTEM.md`, já alinhado ao mockup. Material anterior em `_descarte/` não serve de base.
 > - **Organização da documentação:** contratos protegidos em `docs/_canonico/` (não mudar sem autorização do Mestre — ver `docs/_canonico/00-LEIA-ME.md`); vivos em `docs/operacional/` e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`.
 
+> **★ COMO O TRABALHO REALMENTE ACONTECE (atualizado 04/08/2026):** a rotina do operador está mapeada em **`docs/_canonico/14-ROTINA-REAL-DO-OPERADOR.md`** (o processo: seis caminhos, as ações, os números, os pontos de erro) e a dor derivada em **`13-PANORAMA-DA-DOR.md`** (a narrativa e a hierarquia). **Divergência entre este documento e o `14` → o `14` vence.** Antes de especificar qualquer função ou tela, ler o `14` §2 — sem isso, o trabalho é lido como fluxo linear, que é o erro que essa atualização corrigiu em todo o projeto.
+>
+> ⚠ **A seção de histórico (final deste arquivo) NÃO foi corrigida** — é registro do que aconteceu, não afirmação de verdade atual. Entradas anteriores a 04/08/2026 podem citar premissas hoje derrubadas ("fora do turno", "abrir arquivo por arquivo para conferir", "30 programas"). Não usar o histórico como fonte; usar o `14` e o `13`.
+
 ---
 
 ## 1. O que é o FlowNC
 
-O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verificação, estabilização e edição em lote de programas** _(categoria = "Editor CNC"; "edição em lote" é o **diferencial**, nunca a categoria — nunca chamar de "editor em lote". Ver § Posicionamento Oficial de Mercado e `08-DECISOES.md` `#16`)_. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Substitui o processo manual de abrir arquivo por arquivo no Bloco de Notas.
+O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verificação, estabilização e edição em lote de programas** _(categoria = "Editor CNC"; "edição em lote" é o **diferencial**, nunca a categoria — nunca chamar de "editor em lote". Ver § Posicionamento Oficial de Mercado e `08-DECISOES.md` `#16`)_. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Faz de uma vez, sobre o lote inteiro, o que hoje só se consegue abrindo arquivo por arquivo no Bloco de Notas.
+
+> **Enquadramento obrigatório** (`13-PANORAMA-DA-DOR.md` §1, `14-ROTINA-REAL-DO-OPERADOR.md` §2.5): o Bloco de Notas **não é vilão nem gargalo**. É costume estabelecido, e para edição pontual dá conta — ninguém se importa de usá-lo. O que falta nele é **operação em lote** e **flexibilidade de formato**. A familiaridade é requisito do produto: o que se substitui é o **esforço**, não o **hábito**.
 
 **Essa é a primeira solução a ser entregue e o foco atual do desenvolvimento** — a base do sistema e o ponto de partida para validar o produto.
 
@@ -26,9 +32,11 @@ O **FlowNC** é, **inicialmente**, um **Editor CNC** especializado em **verifica
 
 **Propósito do FlowNC, em ordem de importância:**
 
-**1º — Preparar a máquina para rodar.** Deixar um conjunto de programas pronto pra entrar em sequência — com os T/H, origens e cabeçalhos batendo com a ordem de ferramentas já montada na máquina — em poucos cliques, sem precisar conferir arquivo por arquivo. É a finalidade que originou o produto; todo o resto serve a ela. *(Quem monta o magazine é o operador; o FlowNC prepara os programas dessa montagem.)* Ancora a prioridade nº 1 de §7 e o foco descrito em §8.
+**1º — Preparar a fila magazinada para rodar.** Deixar um conjunto de programas pronto pra entrar em sequência — com os T/H, origens e cabeçalhos batendo com a ordem de ferramentas montada na máquina — de uma vez, em vez de programa por programa. É a finalidade que originou o produto; todo o resto serve a ela. Ancora a prioridade nº 1 de §7 e o foco descrito em §8.
 
-**2º — Substituir o bloco de notas no dia a dia.** Editor construído para chão de fábrica — fresador, operador, programador — com as funções essenciais de edição, gestão e padronização de programa. Não é editor de texto genérico adaptado.
+> **Atenção ao dimensionar isto:** montar a fila magazinada **não é o dia a dia** do operador. O workflow padrão roda com a ferramenta na posição 1 e troca manual — sem magazine. A fila magazinada acontece por **designação**, e é justamente o que se evita, porque custa caro (`14` §2.3 e §6). É a dor mais **cara**, não a mais **frequente** — e é a única que a ferramenta converte de exceção em rotina. Quem monta o magazine físico é o operador; o FlowNC prepara os programas dessa montagem e **gera a sequência de chamada** que hoje ele digita à mão no painel (`14` §7).
+
+**2º — Ser o editor do setor no dia a dia.** Editor construído para chão de fábrica — fresador, operador, programador — com as funções essenciais de edição, gestão e padronização de programa. **Familiar como o Bloco de Notas, porém do setor**; não é editor de texto genérico adaptado, e também não se apresenta como substituto de uma ferramenta que o operador rejeitaria (ele não rejeita). Dimensionar com honestidade: um editor é útil em cerca de **30 a 40% do tempo** — o resto do trabalho já está padronizado (`14` §2.4).
 
 **3º — Centralizar o que hoje está espalhado** *(visão de longo prazo — §2 e §4, não escopo atual)*. Códigos, dados e referências que o operador procura em pasta, papel ou memória, a serem reunidos numa interface simples: agilidade, segurança, clareza na decisão e automação do repetitivo.
 
@@ -55,6 +63,8 @@ Foco da primeira versão:
 - Estabilização e padronização dos programas antes do envio às máquinas.
 - Redução de erros operacionais e de programação.
 - Aumento da produtividade na preparação de programas.
+
+**Registrado como lacuna conhecida do escopo atual:** a **montagem da sequência de chamada** — o programa que chama um subprograma após o outro (`M198 P____` no Fanuc), hoje **digitado à mão no painel da máquina**, linha por linha. É a segunda metade do trabalho da fila magazinada e a única tarefa do processo que se **elimina** por completo em vez de acelerar. Não está na primeira entrega, mas **não é função futura especulativa**: é etapa real e comprovada da rotina (`14` §7, `13` §4). Ver `docs/PLANEJAMENTO/IDEIA-SEQUENCIADOR-DE-PRODUCAO.md`.
 
 ---
 
@@ -84,6 +94,8 @@ Funções futuras previstas:
 
 **Público-alvo principal de aquisição (quem compra):** donos de empresas de usinagem · gestores industriais · gerentes de produção · administradores de fábricas. São eles que sofrem o **impacto financeiro** de: perda de tempo operacional, erros de programação, quebra de ferramentas, colisões de máquina, retrabalho, baixa produtividade e falta de padronização.
 
+> **O critério real de quem compra** (`14` §6.1, `13` §3.1): o objetivo da gestão é **máquina não parada, em qualquer horário** — não produção fora do expediente. O gestor prefere ver o **operador parado observando a máquina rodando** do que a **máquina parada** consecutivamente. O inimigo é a máquina parada, não o relógio. **Proibido** usar "produção fora do turno", "rodar a noite inteira" ou "erro noturno" como justificativa de valor.
+
 > **Direcionamento comercial:** a comunicação de venda, a validação de dores e a estratégia comercial devem mirar principalmente os **responsáveis pela gestão da operação** (não só o operador que usa).
 
 ---
@@ -93,21 +105,55 @@ Funções futuras previstas:
 ### 6.1 Contexto geral
 O ambiente CNC exige **preparação, validação, consulta e decisão** constantes antes da execução. Os programas vêm do CAM, mas adequá-los às **condições reais de produção** ainda é trabalho manual; e as informações técnicas costumam estar **dispersas**, dificultando consultas rápidas e aumentando a dependência da experiência individual. Resultado: processos **repetitivos**, **retrabalho**, **perda de produtividade** e **risco de erro humano** — tudo consumindo tempo **antes** de a usinagem começar.
 
-### 6.2 Fluxo real do operador (exemplo G54/G55)
-Cenário típico: duas peças fixadas, uma em **G54** e outra em **G55**, incluindo um caso em que não basta substituir códigos — é preciso **inserir blocos** (ex.: rotação de programa).
-1. **Pontos de referência.** Após centrar os zeros G54/G55, o operador vai ao PC; com as folhas de processo, identifica qual peça usa G54 e qual usa G55, marcando à mão.
-2. **Localiza os programas.** Abre a pasta e, pela folha, identifica sequência e numeração (ex.: `O2583`, `O2584`, `O2585`…).
-3. **Edita e confere cada programa.** Abre no editor, localiza os códigos, edita, confere visualmente, navega para checar trechos e o final. Às vezes precisa: adicionar linhas para ativar função; inserir blocos de **rotação**; verificar **prefixos específicos**; **remover** comandos com **valor variável** (ex.: a palavra `S`, qualquer número).
-4. **Retomada de usinagem** *(contexto — não coberto hoje)*: se a usinagem parou no meio, montar um programa que reinicia só com os movimentos restantes, reorganizando o cabeçalho com segurança.
-5. **Salva e repete** para todos os programas da peça G54.
-6. **Prepara para G55:** repete a sequência; a diferença é que os programas de **G54 passam a usar G55** como origem.
-7. **Finaliza:** com tudo conferido e salvo, os arquivos vão para a máquina.
+### 6.2 O trabalho real não é um fluxo — são seis caminhos
 
-### 6.3 Os quatro desafios
-- **Desafio 1 — Preparação/adequação de programas** *(coberto)*: ajustar ferramentas (T/H), origem (G54/G55/G56), substituir códigos, inserir blocos, remover comandos, conferir padrões — hoje feito manualmente, arquivo por arquivo.
-- **Desafio 2 — Validação/verificação** *(coberto)*: garantir que comandos existam ou não existam, inclusive por **prefixo com valor variável** (`S1000`, `S2500`…), repetido em todos os programas.
-- **Desafio 3 — Parâmetros e apoio técnico** *(futuro)*: parâmetros de corte (material, ferramenta, raio, altura, refrigeração, tipo de operação, Vc) e trigonometria de usinagem.
-- **Desafio 4 — Informações técnicas centralizadas** *(futuro)*: roscas, ISO, tolerâncias, dados de máquinas, manuais, alarmes — hoje dispersos.
+> **Correção estrutural de 04/08/2026.** A versão anterior desta seção descrevia um "fluxo real do operador" em 7 passos lineares. **Isso estava errado** e induziu decisões de produto e de UI ao longo do projeto. Mapa completo em `14-ROTINA-REAL-DO-OPERADOR.md` §2 — leitura obrigatória antes de qualquer especificação.
+
+**Não existe uma sequência única que todo programa percorre.** Existe um conjunto de caminhos disparados por evento. O mesmo lote pode disparar nenhum, um ou vários. E **na maioria dos dias não há o que fazer**: o processo, a ordem de ferramentas e o programa já chegam prontos.
+
+| | Caminho | Disparado por | Alcance |
+|---|---|---|---|
+| **A** | **Nada a fazer** | Programa chega pronto | — |
+| **B** | **Correção pontual** | Programador esqueceu ou errou um parâmetro | 1 programa |
+| **C** | **Conferência dirigida** | Uma operação exige que um código exista — ou não exista | 2, 4, 6 ou mais |
+| **D** | **Realinhamento de ferramentas** | Posições reais divergem da sequência prevista | Vários |
+| **E** | **Mudança de máquina** | A peça vai para outra máquina | Lote inteiro |
+| **F** | **Montar a fila magazinada** | Designação explícita | Lote inteiro + painel |
+
+**Consequências que valem como regra de projeto:**
+
+- **O operador não entra em um fluxo, entra em um estado.** Ele escolhe o caminho conforme o que o dia lhe apresentou. Qualquer estrutura que force ordem fixa de passos briga com a realidade.
+- **O workflow padrão não usa magazine.** Roda com a ferramenta na posição 1, trocando manualmente. Nesse modo quase nada precisa ser editado.
+- **A ordem entre preparar a máquina e preparar os programas é indiferente.** Depende do operador e das ferramentas disponíveis (`14` §7.9).
+- **Nenhuma ferramenta única atende todos os caminhos.** O que resolve é um ambiente com **múltiplas ferramentas coexistindo**, acionadas conforme o caminho (`14` §2.6).
+
+**O caso G54/G55 (duas peças na máquina)** continua sendo o exemplo mais ilustrativo, mas é **um** cenário, não *o* fluxo: o lote **dobra** de tamanho (6–10 vira 12–20), porque o mesmo conjunto existe duas vezes com uma **única diferença sistemática** entre as metades — a origem.
+
+**Retomada de usinagem** *(contexto — não coberto hoje)*: se a usinagem parou no meio, montar um programa que reinicia só com os movimentos restantes, reorganizando o cabeçalho com segurança.
+
+### 6.3 A ação central: substituir código
+
+Entre todas as ações de edição, **substituir código é a que faz tudo acontecer**: a mais usada de longe, e a que efetivamente transforma o programa. As outras existem ao redor dela.
+
+E ela é **irrevogável**: uma vez gravada, não há registro do que havia antes — só se descobre o erro abrindo de novo e reconhecendo pelo conhecimento técnico.
+
+> **Isso desloca a fronteira do risco.** O dano não se forma quando a máquina executa; forma-se **na gravação**. Proteger só a execução chega tarde (`14` Consolidação B, `13` §8.1).
+
+**Não confundir** substituir código (operação corrente) com **correção pontual de parâmetro** (Caminho B), que é **rara e específica**.
+
+### 6.4 Os desafios
+
+- **Desafio 1 — Preparação/adequação de programas** *(coberto)*: ajustar ferramentas (T/H), origem (G54/G55/G56), substituir códigos, inserir blocos, remover comandos, conferir padrões — hoje feito manualmente, arquivo por arquivo, quando um dos caminhos D/E/F dispara.
+- **Desafio 2 — Conferência dirigida** *(parcialmente coberto)*: garantir que comandos existam ou não existam, inclusive por **prefixo com valor variável** (`S1000`, `S2500`…), em todos os programas do lote. **O que falta:** hoje o operador já sabe qual código procura — o custo dele é **localizar** dentro de programa longo, repetido em 2/4/6+ arquivos. Presença/ausência sem **posição** resolve metade do problema.
+- **Desafio 3 — Montagem da sequência de chamada** *(não coberto — lacuna real, ver §3)*: gerar o programa que chama um subprograma após o outro, hoje digitado à mão no painel da máquina.
+- **Desafio 4 — Parâmetros e apoio técnico** *(futuro)*: parâmetros de corte (material, ferramenta, raio, altura, refrigeração, tipo de operação, Vc) e trigonometria de usinagem.
+- **Desafio 5 — Informações técnicas centralizadas** *(futuro)*: roscas, ISO, tolerâncias, dados de máquinas, manuais, alarmes — hoje dispersos.
+
+### 6.5 Requisito transversal — agnóstico de fabricante
+
+Um código e sua função **não são os mesmos** de um fabricante para outro (Fanuc, Siemens, Haas, Mazak, Heidenhain). Toda função que **gere ou interprete** código precisa permitir que a saída seja **ajustável pelo usuário**.
+
+Presumir um padrão único não é limitação menor: é **impeditivo total** para todo usuário de outro comando (`14` §7.7).
 
 ### 6.4 Impacto operacional
 Todos consomem tempo produtivo antes da usinagem: maior preparação, retrabalho, desgaste mental, dependência de pessoas específicas, erro, menor produtividade das máquinas, mais setup.
@@ -130,9 +176,10 @@ A primeira entrega resolve **1 e 2**. **3 e 4** são evolução (§4).
 
 ## 8. Métricas de sucesso e Proposta de Valor Real
 Como saber que o produto está funcionando e entregando o valor correto:
-- **Alívio da Fadiga e Estresse Mental (Foco Principal):** O principal indicador de sucesso é a eliminação da fadiga mental do operador de realizar tarefas repetitivas abrindo arquivo por arquivo (redigitar ou copiar os mesmos códigos em múltiplos programas sob pressão de tempo). A interface deve reduzir a fricção de raciocínio, trazendo tranquilidade e segurança operacional para que o operador foque sua atenção em ações mais críticas (como a preparação física da máquina, magazine e ferramentas).
-- **Eficiência e Velocidade (Consequência de Valor):** Em atividades recorrentes típicas, o operador costuma receber cerca de 10 programas marcados em uma ficha de processo para preparar/editar conforme a máquina. O tempo de edição manual no bloco de notas varia entre **5 a 10 minutos, ou mais**. Com o FlowNC (reutilizando snippets salvos e perfis de máquina), esse tempo cai para **2 a 4 minutos** — e o uso contínuo torna a automação cada vez mais ágil. *(Números canônicos fixados pelo Mestre em 03/08/2026 — fonte: `13-PANORAMA-DA-DOR.md` §2.1; qualquer alteração atualiza os dois juntos.)*
-- **Reduzir erros de programação:** Diminuir o risco de colisões ou quebra de ferramentas ao eliminar o erro humano induzido pelo cansaço visual e digitação manual repetitiva de códigos idênticos.
+- **Confiança que vem do processo, não da revisão (Foco Principal):** o indicador de sucesso é o operador **conseguir liberar uma fila magazinada sem precisar revisar tudo de novo**. Hoje ele revisa porque a gravação não deixa rastro e nada valida nada — a confiança é comprada com tempo e atenção (`14` §5, `13` §2.4). Reduzir a fadiga de repetição é consequência disso, **não** a promessa: o operador não rejeita o Bloco de Notas nem descreve o trabalho como sofrimento (`14` §2.5). A interface deve reduzir fricção de raciocínio e dar segurança operacional — sem prometer eliminar a conferência.
+- **Eficiência e Velocidade (Consequência de Valor):** um lote real tem **6 a 10 programas**, e **dobra para 12 a 20** quando a máquina usina duas peças (`G54` + `G55`). O tempo de edição manual no Bloco de Notas, para ~10 programas, varia entre **5 a 10 minutos, ou mais**. Com o FlowNC (reutilizando snippets salvos e perfis de máquina), cai para **2 a 4 minutos** — e o uso contínuo torna a automação cada vez mais ágil. *(Números canônicos: tempos fixados em 03/08/2026, tamanho de lote corrigido em 04/08/2026 — fonte `13-PANORAMA-DA-DOR.md` §2.2 e `14` §4.3–4.4; qualquer alteração atualiza os três juntos.)*
+- **Dimensionamento honesto:** um editor é útil em cerca de **30 a 40% do tempo**; o restante do trabalho já está padronizado e não exige intervenção. Varia de fábrica para fábrica. Prometer que o produto "resolve o dia inteiro" é falso e perde credibilidade com quem é do ramo.
+- **Reduzir erros de programação:** diminuir o risco de colisões ou quebra de ferramentas eliminando o erro humano da digitação manual repetitiva de códigos quase idênticos — erro que hoje **nenhuma ferramenta detecta** (só o olho, na revisão, ou a máquina, na execução — ver `14` Consolidação A).
 - **Aumentar a padronização** dos programas enviados às máquinas.
 
 ---
@@ -174,7 +221,7 @@ As necessidades de UX organizadas em 5 pilares (cada um agrupa diretrizes espec�
 
 **Pilar 2 — EFICIÊNCIA** *(seleção, navegação, proximidade)*
 - Com muitas opções, facilitar achar o relevante; minimizar esforço para itens recorrentes (poucos itens são usados com frequência).
-- Em grandes conjuntos (centenas/milhares de arquivos): busca imediata, filtragem, atalhos, menos cliques — a velocidade de acesso vale tanto quanto a função principal.
+- Em grandes conjuntos (centenas/milhares de arquivos): busca imediata, filtragem, atalhos, menos cliques — a velocidade de acesso vale tanto quanto a função principal. *(A **pasta** pode ter milhares de arquivos; o **lote de trabalho** são 6–10, dobrando para 12–20. Dimensionar a navegação pela pasta e a operação pelo lote — são escalas diferentes.)*
 - Funções complementares perto do momento de uso; executar tarefas relacionadas sem quebrar o fluxo principal.
 - Áreas de informação adaptam-se ao volume real; evitar espaço reservado a conteúdo inexistente.
 

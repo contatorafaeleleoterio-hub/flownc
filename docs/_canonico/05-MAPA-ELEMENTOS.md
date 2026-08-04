@@ -84,8 +84,14 @@ Ordem = a mesma do `03-DESIGN-SYSTEM.html`.
 ✅ `.ctx` + `.ctx-item` — menu de contexto com destrutivo `.danger`, desabilitado `.dis` e separador `.ctx-sep`; ícones antigos foram substituídos por siglas nomeadas (`ED`, `DP`, `UP`, `SV`, `EX`).
 
 ### 14. Listas e cartões reaproveitáveis
-✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; grid de 5 colunas do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+**chips inline** `.chip` + `.chip-more`/`.chip-none` · modificado `.dt` · tamanho `.sz` · ação). Responsivo: 1280px esconde `.sz`, 1080px esconde `.dt`. Expansão inline `.exprow-expand`.
+✅ **Tabela estilo Explorer** — `.explorer` com cabeçalho `.exphead` e linhas `.exprow`; estados **padrão**, **hover**, **selecionado** `.sel` e **foco** `.foc`; grid de 5 colunas do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+**chips inline** `.chip` + `.chip-more`/`.chip-none` · modificado `.dt` · tamanho `.sz` · ação) *(⚠ as colunas são **metadados de arquivo**. Colunas de **metadados de processo** — origem, `T`/`H`, rotação — nunca foram contratadas; a promessa que existia no `13` foi revista em 04/08/2026, ver `13` §5: o operador não navega para descobrir o conteúdo, ele procura um código que já conhece.)*. Responsivo: 1280px esconde `.sz`, 1080px esconde `.dt`. Expansão inline `.exprow-expand`.
 ✅ **Estados nomeados do Editor de Lote** — `.ds-editor-hint` (dica âmbar de espera) e `.ds-blocker-banner` (colisão de Renomear, não-destrutiva); estado `await-import` atenua o corpo.
+
+> **⚠ Duas lacunas de componente registradas em 04/08/2026** (não implementar sem aprovação):
+>
+> **1. Localizar ocorrência em nível de lote.** O realce de ocorrência (`.eline.hit` / `.eline.current`, §16) existe **só dentro do editor individual**. Não há equivalente para achar a mesma ocorrência nos 2/4/6+ arquivos de uma vez — que é exatamente o Caminho C (`14` §3.7). O componente certo já existe; falta a versão em lote.
+>
+> **2. Lista ordenável.** A montagem de sequência (`12-FUNCOES-DO-SISTEMA.md` #12) exige **ordenação explícita pelo usuário** — numeração de ordem, reordenar itens e prévia da saída em texto **editável**. Nenhum desses componentes está catalogado, nem em "existe", nem em "falta adicionar". Antes de especificar, reabrir a seção *"Avaliado e descartado"* (Parte 2): controles de ordenação do compositor antigo podem ter sido descartados por uma premissa que não vale mais.
 ✅ **Cartão genérico** — `.card`; estados **normal**, **editando** `.editing`, **atenção/órfão** `.warn` e **perigo** `.danger`.
 ✅ **Cartão de resumo/registro** — `.sumcard` com topo `.sumtop`, índice `.sumidx`, texto `.sumtxt`, escopo `.sumscope` e barra de ações `.sumbar`.
 

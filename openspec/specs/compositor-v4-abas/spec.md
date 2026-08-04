@@ -1,8 +1,12 @@
 # compositor-v4-abas Specification
 
-> ⚠ **DESATUALIZADO** — Esta spec descreve o compositor com 2 abas (estado implementado até 2026-06-15).
-> O redesign (change `mockup-redesign-lote`) eleva para **4 abas**: Substituir código · Inserir bloco · Renomear programa · Remover código.
-> Esta spec será atualizada pela change **C3** na FASE 2. Não usar como referência de design — o painel está em (re)definição na FASE 1 (ver `PLAN.md` + `docs/_canonico/PAINEL-DESCOBERTA-MESTRE.md`).
+> ⚠ **DESATUALIZADO EM DOIS NÍVEIS — não usar como referência.**
+>
+> **1. O conteúdo:** descreve o compositor com 2 abas (estado até 2026-06-15). O redesign (`mockup-redesign-lote`) elevou para 4 abas: Substituir código · Inserir bloco · Renomear programa · Remover código.
+>
+> **2. A própria correção prometida acima também caiu (04/08/2026).** As 4 abas tratam as quatro ações como pares. Elas não são: **substituir código é a ação central do produto** — a mais usada de longe, a que efetivamente transforma o programa, e a **irrevogável sem rastro**. As outras três existem ao redor dela (`docs/_canonico/14-ROTINA-REAL-DO-OPERADOR.md` §3.4, `12-FUNCOES-DO-SISTEMA.md` #1). Qualquer redesign futuro parte daí, não da paridade entre abas.
+>
+> Antes de retomar esta spec, ler `14-ROTINA-REAL-DO-OPERADOR.md` §2 e §3 e as decisões `08-DECISOES.md` `#18`–`#22`.
 
 ## Purpose
 TBD - created by archiving change plano-execucao-mockup-v4. Update Purpose after archive.
