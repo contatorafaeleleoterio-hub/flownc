@@ -45,12 +45,15 @@ Uma análise crítica de monetização foi produzida em 2026-07-13 com as conclu
 5. Risco de prazo: beta expira 01/09/2026 e a trava (beta_guard.py) não existe no código.
 
 Fontes usadas pela análise (verifique nelas, não varra o repo):
-- docs/monetizacao/02-DIRETRIZES-E-REGRAS-CANONICAS.md
-- docs/monetizacao/04-AUDITORIA-CRITICA-MONETIZACAO.md
-- docs/monetizacao/07-PLAYBOOK-VENDAS-CORPORATIVAS-E-DESCONTOS.md
-- docs/monetizacao/09-PROGRAMA-PARCERIAS-E-EMBAIXADORES.md
-- docs/monetizacao/banco-de-informacoes/01-PESQUISAS-E-CONCORRENCIA.md
-- docs/monetizacao/banco-de-informacoes/03-PLANOS-E-ESTRATEGIAS-DE-VENDAS.md
+⚠ **A pasta de monetização foi arquivada em 04/08/2026** — frente desativada sem previsão
+(ver `docs/_arquivo/2026-08-04-sem-previsao/MANIFESTO.md`). Os caminhos abaixo só valem se a
+frente for reaberta; **não abrir em sessão normal**.
+- docs/_arquivo/2026-08-04-sem-previsao/monetizacao/02-DIRETRIZES-E-REGRAS-CANONICAS.md
+- docs/_arquivo/2026-08-04-sem-previsao/monetizacao/04-AUDITORIA-CRITICA-MONETIZACAO.md
+- docs/_arquivo/2026-08-04-sem-previsao/monetizacao/07-PLAYBOOK-VENDAS-CORPORATIVAS-E-DESCONTOS.md
+- docs/_arquivo/2026-08-04-sem-previsao/monetizacao/09-PROGRAMA-PARCERIAS-E-EMBAIXADORES.md
+- docs/_arquivo/2026-08-04-sem-previsao/monetizacao/banco-de-informacoes/01-PESQUISAS-E-CONCORRENCIA.md
+- docs/_arquivo/2026-08-04-sem-previsao/monetizacao/banco-de-informacoes/03-PLANOS-E-ESTRATEGIAS-DE-VENDAS.md
 - docs/marketing/CONTEXTO-ESTRATEGICO.md
 - HANDOFF.md
 </contexto>

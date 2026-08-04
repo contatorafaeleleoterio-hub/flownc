@@ -37,6 +37,6 @@ status: pronto
 ---
 
 ### Arquivado
-- Redesign Geral (P1–P4) concluído 06/07/2026; planos em `docs/PLANEJAMENTO/REDESIGN-GERAL/` (referência).
+- Redesign Geral (P1–P4) concluído 06/07/2026; planos arquivados em `docs/_arquivo/2026-08-04-sem-previsao/PLANEJAMENTO/REDESIGN-GERAL/` (só consulta histórica — não abrir em sessão normal).
 - Refatoração do Painel (9 itens) concluída 02/07/2026.
 - Plano UX Explorer (28 etapas) executado até 06/07 e **revisado pela auditoria** — divergências viraram o backlog atual; docs marcados como revisados/superados.

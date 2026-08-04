@@ -2,7 +2,7 @@
 
 > **Fonte da verdade da ordem.** Número = prioridade (1 = próximo a executar). Ler este arquivo no início da sessão, pegar o item 1 que estiver 🟢 e continuar dele. Regras em `README.md`.
 >
-> Status: 🟢 pronto · ⏸️ bloqueado (motivo) · ▶️ em execução · ✅ concluído (mover pra `executados/`).
+> Status: 🟢 pronto · ⏸️ bloqueado (motivo) · ▶️ em execução · ✅ concluído (mover pra `executados/`) · ⛔ off, sem previsão (arquivado — não abrir).
 >
 > Ordem confirmada pelo Mestre em 2026-07-15 (animação → página de vendas no topo).
 >
@@ -37,7 +37,7 @@
 | 5 | **Correções do painel** — backlog da auditoria. Pendências verificadas 2026-07-28 e **em espera até segunda ordem do Mestre**. | ⏸️ em espera (segunda ordem) | `docs/PLANEJAMENTO/AUDITORIA-CORRECOES-2026-07-06/PENDENCIAS-EM-ESPERA.md` |
 | 6 | **Captura de e-mail + download** — blocos 1-4 (download instantâneo, e-mail loga erro, copy) CONCLUÍDOS e validados pelo Mestre em 2026-07-29. Falta só o domínio no Resend (SPF/DKIM/DMARC) — plano de execução via API escrito, aguardando revisão + credenciais do Mestre. | ⏸️ falta revisão do plano de API + credenciais do Mestre | `PLANO-conserto-pagina-vendas-email-download.md` (blocos 1-4 ok) · `PLANO-verificacao-dominio-resend-dns-api.md` (raiz, blocos 5-7, não revisado) |
 | 7 | **Verificação da refatoração** — decidir se roda ou arquiva | ⏸️ bloqueado (decisão do Mestre) | `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md` |
-| 8 | **Monetização / licença** — mecanismo de cobrança (`license_engine` não existe) | ⏸️ futuro | `docs/monetizacao/` · `docs/PLANEJAMENTO/PLANO-BETA-TESTADORES.md` |
+| 8 | ~~**Monetização / licença**~~ — **frente DESATIVADA em 04/08/2026 por ordem do Mestre, sem previsão de retomada.** O debate multiagente (Protocolo PDAA) foi encerrado no meio (fase 3b) e toda a pasta saiu do caminho de leitura. **Não abrir, não citar, não retomar sem ordem explícita.** Se voltar um dia, começa pelo manifesto — a fase 3a do debate foi decidida sobre uma premissa que caiu na descoberta de 04/08. | ⛔ off, sem previsão | `docs/_arquivo/2026-08-04-sem-previsao/MANIFESTO.md` |
 | 9 | **Painel Admin** — v2 | ⏸️ futuro | `docs/PLANEJAMENTO/PLANO-PAINEL-ADMIN.md` |
 
 ## Concluídos recentes (referência)

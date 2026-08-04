@@ -236,6 +236,51 @@
   .empty-state .d{font:400 12px/1.4 var(--sans);max-width:280px;}
 
   .footer-bar{flex:none;height:var(--h-bottom);display:flex;align-items:center;justify-content:space-between;padding:0 var(--sp-20);background:var(--surface);border-top:1px solid var(--border);color:var(--tx-3);font:500 11px/1.4 var(--sans);}
+
+  /* ===== TRÁFEGO DO SITE ===== */
+  .traf-filters{display:flex;gap:var(--sp-8);align-items:center;}
+  .traf-filters .chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:var(--radius-pill);font:600 11px/1 var(--sans);cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--tx-2);transition:all var(--t);}
+  .traf-filters .chip:hover{background:var(--sec-tint);color:var(--tx-1);border-color:var(--border-strong);}
+  .traf-filters .chip.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .traf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-12);}
+  .traf-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-16);display:flex;flex-direction:column;gap:4px;}
+  .traf-stat__label{font:600 11px/1 var(--sans);color:var(--tx-3);text-transform:uppercase;letter-spacing:.05em;}
+  .traf-stat__value{font:700 28px/1 var(--sans);color:var(--tx-1);}
+  .traf-stat__delta{font:600 11px/1 var(--sans);display:inline-flex;align-items:center;gap:3px;}
+  .traf-stat__delta.up{color:var(--ok);}
+  .traf-stat__delta.down{color:var(--err);}
+  .traf-stat__delta.flat{color:var(--tx-3);}
+  .traf-stat__sub{font:400 11px/1.3 var(--sans);color:var(--tx-3);}
+
+  /* Bar chart */
+  .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-20) var(--sp-24);}
+  .chart-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--sp-16);}
+  .chart-head h3{font:700 14px/1.2 var(--sans);color:var(--tx-1);}
+  .chart-legend{display:flex;gap:var(--sp-16);}
+  .chart-legend-item{display:flex;align-items:center;gap:5px;font:500 11px/1 var(--sans);color:var(--tx-2);}
+  .chart-legend-dot{width:8px;height:8px;border-radius:2px;}
+  .chart-legend-dot.visitors{background:var(--brand-blue);}
+  .chart-legend-dot.pageviews{background:var(--accent);}
+  .bar-chart{display:flex;align-items:flex-end;gap:4px;height:180px;padding-bottom:28px;position:relative;border-bottom:1px solid var(--border);}
+  .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;min-width:0;}
+  .bar-stack{display:flex;align-items:flex-end;gap:2px;width:100%;justify-content:center;height:152px;}
+  .bar{width:40%;max-width:18px;border-radius:3px 3px 0 0;transition:height var(--t-slow) var(--ease);position:relative;min-height:2px;}
+  .bar.visitors{background:var(--brand-blue);}
+  .bar.pageviews{background:var(--accent);opacity:.8;}
+  .bar:hover{opacity:1;filter:brightness(1.2);}
+  .bar-label{font:500 10px/1 var(--mono);color:var(--tx-3);position:absolute;bottom:-22px;white-space:nowrap;}
+  .bar-tooltip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:4px 8px;font:600 11px/1.3 var(--mono);color:var(--tx-1);white-space:nowrap;z-index:10;box-shadow:var(--shadow);pointer-events:none;}
+  .bar:hover .bar-tooltip{display:block;}
+
+  /* Top pages table */
+  .pages-table{width:100%;border-collapse:collapse;text-align:left;}
+  .pages-table th{font:600 11px/1 var(--sans);color:var(--tx-3);text-transform:uppercase;letter-spacing:.04em;padding:10px var(--sp-16);border-bottom:1px solid var(--border);}
+  .pages-table td{padding:10px var(--sp-16);border-bottom:1px solid var(--border);font:400 13px/1.3 var(--sans);vertical-align:middle;}
+  .pages-table tr:hover{background:var(--surface-2);}
+  .pages-table .path{font-family:var(--mono);font-size:12px;color:var(--info);}
+  .pages-table .bar-inline{display:inline-block;height:6px;border-radius:3px;background:var(--brand-blue);opacity:.7;vertical-align:middle;margin-left:8px;}
+  .traf-notice{display:flex;align-items:flex-start;gap:10px;padding:var(--sp-12) var(--sp-16);background:var(--info-bg);border:1px solid var(--info-bd);border-radius:var(--radius-md);color:var(--info);font:500 12px/1.5 var(--sans);margin-top:var(--sp-8);}
+  .traf-notice svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;flex:none;margin-top:2px;}
 </style>
 </head>
 <body>
@@ -301,6 +346,10 @@
             <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
             Pendências
             <span class="sbnav__count" id="nav-pend-count">0</span>
+          </button></li>
+          <li role="none"><button class="sbnav__item" data-sc="trafego" onclick="goScreen('trafego')">
+            <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span>
+            Tráfego do site
           </button></li>
           <li role="none"><button class="sbnav__item" data-sc="history" onclick="goScreen('history')">
             <span class="sbnav__ic"><svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg></span>
@@ -436,6 +485,88 @@
           </div>
           <div class="card-list" id="pend-list" style="gap:8px"></div>
           <button class="add-card-btn" onclick="abrirPendenciaModal()" style="max-width:220px"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar pendência</button>
+        </div></div>
+
+        <!-- ===== TRÁFEGO DO SITE ===== -->
+        <div class="screen" id="sc-trafego"><div class="pad">
+
+          <div class="sec-head">
+            <h2>Tráfego do site</h2>
+            <div class="traf-filters">
+              <button class="chip active" data-range="7" onclick="setTrafegoRange(7,this)">7 dias</button>
+              <button class="chip" data-range="14" onclick="setTrafegoRange(14,this)">14 dias</button>
+              <button class="chip" data-range="30" onclick="setTrafegoRange(30,this)">30 dias</button>
+            </div>
+          </div>
+
+          <!-- Stat cards -->
+          <div class="traf-grid" id="traf-stats">
+            <div class="traf-stat">
+              <span class="traf-stat__label">Visitantes</span>
+              <span class="traf-stat__value" id="traf-visitors">—</span>
+              <span class="traf-stat__delta up" id="traf-visitors-delta">—</span>
+              <span class="traf-stat__sub">últimos <span class="traf-range-label">7</span> dias</span>
+            </div>
+            <div class="traf-stat">
+              <span class="traf-stat__label">Pageviews</span>
+              <span class="traf-stat__value" id="traf-pageviews">—</span>
+              <span class="traf-stat__delta up" id="traf-pageviews-delta">—</span>
+              <span class="traf-stat__sub">últimos <span class="traf-range-label">7</span> dias</span>
+            </div>
+            <div class="traf-stat">
+              <span class="traf-stat__label">Únicos</span>
+              <span class="traf-stat__value" id="traf-uniques">—</span>
+              <span class="traf-stat__delta flat" id="traf-uniques-delta">—</span>
+              <span class="traf-stat__sub">visitantes distintos</span>
+            </div>
+            <div class="traf-stat">
+              <span class="traf-stat__label">Média / dia</span>
+              <span class="traf-stat__value" id="traf-avg">—</span>
+              <span class="traf-stat__delta flat" id="traf-avg-delta">—</span>
+              <span class="traf-stat__sub">pageviews por dia</span>
+            </div>
+          </div>
+
+          <!-- Bar chart -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Visitas diárias</h3>
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-legend-dot visitors"></span>Visitantes</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot pageviews"></span>Pageviews</span>
+              </div>
+            </div>
+            <div class="bar-chart" id="traf-chart"></div>
+          </div>
+
+          <!-- Top pages -->
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Páginas mais acessadas</h3>
+              <span class="hint">top 5 por pageviews</span>
+            </div>
+            <table class="pages-table">
+              <thead>
+                <tr>
+                  <th style="width:40px">#</th>
+                  <th>Página</th>
+                  <th style="width:120px;text-align:right">Pageviews</th>
+                  <th style="width:120px;text-align:right">Únicos</th>
+                  <th style="width:100px"></th>
+                </tr>
+              </thead>
+              <tbody id="traf-pages"></tbody>
+            </table>
+          </div>
+
+          <!-- Implementation notice -->
+          <div class="traf-notice">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <div>
+              <strong>Dados de demonstração.</strong> Para conectar dados reais, criar uma Pages Function <code>/api/trafego</code> que consulta a <a href="https://developers.cloudflare.com/analytics/graphql-api/" target="_blank" style="color:inherit;text-decoration:underline">Cloudflare GraphQL Analytics API</a> usando o dataset <code>httpRequestsAdaptiveGroups</code> com um API Token de escopo <em>Account Analytics:Read</em>. Detalhes no bloco de comentário do JS deste painel.
+            </div>
+          </div>
+
         </div></div>
 
         <!-- ===== HISTÓRICO ===== -->
@@ -582,7 +713,8 @@
         <p><b>3. Roadmap</b>: Contém o planejamento temporal do produto escopado por Now, Next e Later. Itens podem ser adicionados e categorizados (Técnico, Produto ou Negócio).</p>
         <p><b>4. Dívidas de sincronia</b>: Lista as divergências pontuais catalogadas entre os mockups HTML e a implementação nativa da UI. Mapeie ou resolva itens para garantir fidelidade visual.</p>
         <p><b>5. Pendências</b>: Anotações rápidas e temporárias. Podem ser marcadas como urgente, ativando um banner de alerta na tela principal.</p>
-        <p><b>6. Histórico</b>: Linha do tempo retrospectiva das sessões concluídas no projeto, alimentada pelo Agente no fim do turno ou pelo Mestre.</p>
+        <p><b>6. Tráfego do site</b>: Painel de métricas de acesso ao site (flownc-site.pages.dev). Exibe visitantes, pageviews, visitantes únicos e média diária com gráfico de barras e ranking de páginas. Dados de demonstração até integração com a API Cloudflare GraphQL Analytics.</p>
+        <p><b>7. Histórico</b>: Linha do tempo retrospectiva das sessões concluídas no projeto, alimentada pelo Agente no fim do turno ou pelo Mestre.</p>
       </div>
       <div class="modal-actions">
         <button class="btn cta" onclick="fecharModal('modal-ajuda')">Entendido</button>
@@ -767,9 +899,11 @@ function goScreen(id){
     roadmap: 'Roadmap',
     dividas: 'Dívidas de sincronia',
     pendencias: 'Pendências',
+    trafego: 'Tráfego do site',
     history: 'Histórico de sessões'
   };
   document.getElementById('top-screen').textContent = titles[id];
+  if(id === 'trafego') renderTrafego();
 }
 
 /* --- GATES --- */
@@ -1218,9 +1352,157 @@ function renderAll(){
   renderDividas();
   renderPendencias();
   renderHistorico();
+  // Tráfego renderiza sob demanda ao navegar à aba
 }
 
 document.addEventListener('DOMContentLoaded', inicializar);
+
+/* ============================================================
+   TRÁFEGO DO SITE — VISUAL (dados de demonstração)
+   ============================================================
+   NOTAS DE IMPLEMENTAÇÃO PARA DADOS REAIS:
+   ─────────────────────────────────────────
+   1. Criar uma Pages Function em:
+      deploy/functions/api/trafego.js
+
+   2. Nessa Function, consultar a Cloudflare GraphQL Analytics API:
+      POST https://api.cloudflare.com/client/v4/graphql
+      Authorization: Bearer <CF_ANALYTICS_TOKEN>
+
+   3. Obter o token:
+      Cloudflare Dashboard → My Profile → API Tokens → Create Token
+      Permissão necessária: Account Analytics:Read
+      Salvar como secret: wrangler secret put CF_ANALYTICS_TOKEN --project-name flownc-painel
+
+   4. Query GraphQL para pageviews/visitors por dia:
+      {
+        viewer {
+          zones(filter: { zoneTag: "<ZONE_TAG_DO_SITE>" }) {
+            httpRequests1dGroups(
+              filter: { date_geq: "YYYY-MM-DD", date_lt: "YYYY-MM-DD" }
+              limit: 30
+              orderBy: [date_ASC]
+            ) {
+              dimensions { date }
+              sum { requests pageViews }
+              uniq { uniques }
+            }
+          }
+        }
+      }
+
+   5. ZONE_TAG: ID da zona Cloudflare do site (não do Pages).
+      Se o site usa Pages sem custom domain, usar o dataset
+      `accountHttpRequests1dGroups` com accountTag.
+      Alternativa: ativar Cloudflare Web Analytics (RUM) no Pages
+      e consultar via `rumPageloadEventsAdaptiveGroups`.
+
+   6. A Function devolve JSON { days: [{date,visitors,pageviews,uniques},...], topPages: [...] }
+      O front-end chama GET /api/trafego?range=7 e renderiza.
+
+   7. Para topPages, usar a query com:
+      dimensions { clientRequestPath }
+      no dataset httpRequestsAdaptiveGroups, agrupando por path.
+   ============================================================ */
+
+let trafegoRange = 7;
+
+function gerarDadosMock(dias) {
+  const data = [];
+  const hoje = new Date();
+  for (let i = dias - 1; i >= 0; i--) {
+    const d = new Date(hoje);
+    d.setDate(d.getDate() - i);
+    const base = 8 + Math.floor(Math.random() * 25);
+    const pv = base + Math.floor(Math.random() * 15);
+    data.push({
+      date: d.toISOString().split('T')[0],
+      visitors: base,
+      pageviews: pv,
+      uniques: Math.max(3, base - Math.floor(Math.random() * 5))
+    });
+  }
+  return data;
+}
+
+const MOCK_TOP_PAGES = [
+  { path: '/', pageviews: 187, uniques: 142 },
+  { path: '/api/lead', pageviews: 43, uniques: 41 },
+  { path: '/assets/lp-v4/lp-v4.css', pageviews: 38, uniques: 35 },
+  { path: '/assets/lp-v4/lp-v4.js', pageviews: 36, uniques: 34 },
+  { path: '/assets/fonts/IBMPlexSans-Regular.woff2', pageviews: 31, uniques: 29 }
+];
+
+function setTrafegoRange(dias, btn) {
+  trafegoRange = dias;
+  document.querySelectorAll('.traf-filters .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.traf-range-label').forEach(el => el.textContent = dias);
+  renderTrafego();
+}
+
+function renderTrafego() {
+  const days = gerarDadosMock(trafegoRange);
+  const totalVisitors = days.reduce((s, d) => s + d.visitors, 0);
+  const totalPV = days.reduce((s, d) => s + d.pageviews, 0);
+  const totalUniques = days.reduce((s, d) => s + d.uniques, 0);
+  const avgPV = Math.round(totalPV / days.length);
+
+  // Deltas (simulated: compare to previous equivalent period)
+  const prevVisitors = Math.round(totalVisitors * (0.8 + Math.random() * 0.3));
+  const prevPV = Math.round(totalPV * (0.85 + Math.random() * 0.25));
+
+  const visDelta = totalVisitors - prevVisitors;
+  const pvDelta = totalPV - prevPV;
+
+  document.getElementById('traf-visitors').textContent = totalVisitors.toLocaleString('pt-BR');
+  document.getElementById('traf-pageviews').textContent = totalPV.toLocaleString('pt-BR');
+  document.getElementById('traf-uniques').textContent = totalUniques.toLocaleString('pt-BR');
+  document.getElementById('traf-avg').textContent = avgPV.toLocaleString('pt-BR');
+
+  const visDeltaEl = document.getElementById('traf-visitors-delta');
+  visDeltaEl.className = 'traf-stat__delta ' + (visDelta > 0 ? 'up' : visDelta < 0 ? 'down' : 'flat');
+  visDeltaEl.textContent = (visDelta > 0 ? '↑' : visDelta < 0 ? '↓' : '—') + ' ' + Math.abs(visDelta) + ' vs período anterior';
+
+  const pvDeltaEl = document.getElementById('traf-pageviews-delta');
+  pvDeltaEl.className = 'traf-stat__delta ' + (pvDelta > 0 ? 'up' : pvDelta < 0 ? 'down' : 'flat');
+  pvDeltaEl.textContent = (pvDelta > 0 ? '↑' : pvDelta < 0 ? '↓' : '—') + ' ' + Math.abs(pvDelta) + ' vs período anterior';
+
+  // Bar chart
+  const maxVal = Math.max(...days.map(d => d.pageviews), 1);
+  const chart = document.getElementById('traf-chart');
+  chart.innerHTML = days.map(d => {
+    const dd = new Date(d.date + 'T12:00:00');
+    const label = dd.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    const vH = Math.max(2, Math.round((d.visitors / maxVal) * 148));
+    const pH = Math.max(2, Math.round((d.pageviews / maxVal) * 148));
+    return `<div class="bar-group">
+      <div class="bar-stack">
+        <div class="bar visitors" style="height:${vH}px">
+          <span class="bar-tooltip">${d.visitors} visitantes</span>
+        </div>
+        <div class="bar pageviews" style="height:${pH}px">
+          <span class="bar-tooltip">${d.pageviews} pageviews</span>
+        </div>
+      </div>
+      <span class="bar-label">${label}</span>
+    </div>`;
+  }).join('');
+
+  // Top pages table
+  const maxPV = Math.max(...MOCK_TOP_PAGES.map(p => p.pageviews), 1);
+  const tbody = document.getElementById('traf-pages');
+  tbody.innerHTML = MOCK_TOP_PAGES.map((p, i) => {
+    const barW = Math.round((p.pageviews / maxPV) * 80);
+    return `<tr>
+      <td style="font:700 12px/1 var(--mono);color:var(--tx-3);">${i + 1}</td>
+      <td><span class="path">${escapeHtml(p.path)}</span></td>
+      <td style="text-align:right;font-family:var(--mono);">${p.pageviews}<span class="bar-inline" style="width:${barW}px"></span></td>
+      <td style="text-align:right;font-family:var(--mono);color:var(--tx-2)">${p.uniques}</td>
+      <td></td>
+    </tr>`;
+  }).join('');
+}
 </script>
 </body>
 </html>
