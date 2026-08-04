@@ -14,6 +14,7 @@ tudo é **movido para arquivo** (nunca apagado), preservando o histórico do git
 ## 1. Regras de ouro (inegociáveis)
 1. **Arquivar ≠ apagar.** Documento nunca é deletado: é **movido** para a pasta de
    arquivo. (Base: arquivamento preserva histórico e tira o item da vista padrão.)
+   **Única exceção:** duplicata exata verificada por hash — ver §1.1.
 2. **Preservar histórico:** mover sempre com **`git mv`** (mantém o log/blame do arquivo).
 3. **Propor antes de mover (dry-run + aprovação).** O agente primeiro **lista os
    candidatos com o motivo de cada um** e espera o "pode arquivar" do Mestre. Só então move.
@@ -21,6 +22,65 @@ tudo é **movido para arquivo** (nunca apagado), preservando o histórico do git
    **100% reversível**.
 5. **Lista de protegidos é sagrada:** nunca arquivar o que está na seção 4.
 6. **Em dúvida, NÃO arquiva.** Item ambíguo fica onde está e entra como pergunta ao Mestre.
+
+---
+
+## 1.1 Exceção única — duplicata exata se apaga, não se arquiva
+
+> Estabelecida em **04/08/2026**, a partir de um caso real: `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR - Copia.md`, cópia byte a byte do original, solta e não rastreada pelo git.
+
+### O raciocínio
+
+A regra "arquivar ≠ apagar" existe para **não perder informação**. Ela pressupõe que o
+arquivo carrega algo que só existe ali.
+
+Uma **duplicata exata não carrega nada**. Cada byte dela já está em outro arquivo, commitado.
+Mandá-la para `_arquivo/` não preserva informação nenhuma — **cria uma terceira cópia do
+mesmo texto**, dentro da pasta cuja função é justamente reduzir contexto-lixo. Aplicar a
+regra ao pé da letra aqui produz o oposto do que a regra quer.
+
+**Portanto:** duplicata exata **se apaga**. Não é exceção à regra — é a regra sendo aplicada
+ao seu propósito, em vez de à sua letra.
+
+### As 3 condições (todas obrigatórias, verificadas ANTES de apagar)
+
+1. **Hash idêntico.** `sha256sum` dos dois arquivos retorna o mesmo valor. Não vale
+   "parece igual", não vale `diff` sem conferir hash, não vale tamanho igual.
+2. **O sobrevivente está commitado.** `git log --oneline -1 -- <original>` retorna um commit.
+   Se o original também for `??` (não rastreado), **não apagar** — nesse caso arquive um dos
+   dois pelo procedimento normal, porque não há rede de segurança.
+3. **A duplicata é a não rastreada.** Apaga-se sempre a cópia `??`, nunca a versão que tem
+   histórico. Se ambas estiverem commitadas, use `git rm` na cópia (o histórico dela fica no git).
+
+### Procedimento
+
+```bash
+# 1. provar que são idênticas
+sha256sum "<original>" "<copia>"
+
+# 2. provar que o original tem rede de segurança
+git log --oneline -1 -- "<original>"
+git status --porcelain "<pasta>"
+
+# 3. só então apagar a cópia (não rastreada = Remove-Item / rm)
+
+# 4. confirmar que o original sobreviveu intacto
+sha256sum "<original>"
+```
+
+Mostrar os hashes ao Mestre **antes** de apagar. Registrar na seção 8 (histórico), mesmo sem
+manifesto — apagar não gera pasta de data.
+
+### O que NÃO se enquadra (arquivar normalmente)
+
+- **Quase-duplicata.** Um caractere de diferença já é conteúdo único. Hash diferente = arquiva.
+- **Duplicata semântica.** Dois documentos que *dizem a mesma coisa* com palavras diferentes
+  (§3, "duplica verdade que já mora num canônico"). Isso é redundância de conteúdo, não cópia
+  de arquivo — e a redação pode ter valor. **Arquiva.**
+- **Versão anterior do mesmo doc.** Não é duplicata, é histórico. Arquiva.
+- **Cópia deliberada de trabalho** (ex.: `cp` do contrato visual antes de editar, exigido pelo
+  ciclo cópia→aprovação→oficial). Enquanto o ciclo estiver aberto, **não é lixo** — é a rede
+  de segurança. Só entra em limpeza depois de o ciclo fechar.
 
 ---
 
@@ -44,7 +104,9 @@ tudo é **movido para arquivo** (nunca apagado), preservando o histórico do git
 - **Propostas / mockups / specs superados** por uma versão aprovada mais nova (o vencedor
   vira contrato; o anterior é arquivado — alinhado à regra "material anterior em `_descarte/`"
   quando for de versão antiga; senão, `_arquivo/`).
-- **Documentos duplicados** que só repetem o que já está num canônico/vivo.
+- **Documentos duplicados** que só repetem o que já está num canônico/vivo — isto é
+  **duplicata semântica** (diz a mesma coisa com outras palavras) e vai para `_arquivo/`.
+  Não confundir com **duplicata exata** (mesmo hash), que se apaga — ver §1.1.
 - **Saídas geradas** commitadas por engano (artefatos de teste, dumps, screenshots de
   rodada, JSONs de resultado) — preferir **`.gitignore`** a arquivar.
 
@@ -54,6 +116,7 @@ Marque como candidato se **qualquer** for verdade e **nenhum** protegido (seçã
 - Foi **substituído** por um documento canônico/aprovado mais novo.
 - Está **marcado como concluído/arquivado** no próprio texto ou no HANDOFF/CONTEXTO.
 - **Duplica** verdade que já mora num canônico — sem informação única a preservar.
+  *(Se a duplicação for byte a byte, não é caso de arquivamento: ver §1.1.)*
 - **Não é citado** por nenhum guia (CLAUDE.md, 02-CONTEXTO §18, 00-LEIA-ME, README).
 
 ---
@@ -107,6 +170,10 @@ original. Como o histórico foi preservado, `git log --follow` mostra a vida int
 ---
 
 ## 8. Histórico de limpezas
+- **2026-08-04** — 1 item **apagado** (não arquivado), pela exceção da §1.1 criada nesta data:
+  `docs/planos/PLANO-HIERARQUIA-PROPOSITO-E-SECAO-OPERADOR - Copia.md`, cópia byte a byte do
+  original (SHA-256 `6c07f0ec…` nos dois), não rastreada pelo git; original commitado em
+  `afd12f9` e intacto após a remoção. Sem manifesto — apagar não gera pasta de data.
 - **2026-07-02** — 4 itens arquivados (protocolo de build duplicado; pasta `REFATORACAO-2026-06-29/` concluída — auditoria pendente em `docs/PLANEJAMENTO/PLANO-VERIFICACAO-REFATORACAO.md`; 2 planos executados da raiz). `PROTOCOLO-REVISAO-VISUAL` refinado e movido para `docs/operacional/`. Manifesto: `_arquivo/2026-07-02/MANIFESTO.md`.
 - **2026-06-27** — 3 arquivos arquivados (missão Lote por port manual, superada pela UI-HTML): `MISAO-SISTEMA-FIEL-AO-CONTRATO.md` + `PROTOCOLO-EXECUCAO-MISSAO-LOTE.md` + `Protocolos/README.md`. Manifesto: `_arquivo/2026-06-27/MANIFESTO.md`.
 
