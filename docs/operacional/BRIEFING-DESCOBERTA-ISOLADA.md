@@ -67,7 +67,8 @@ programa longo, repetido em 2/4/6+ arquivos.
 - `CONTEXTO-PROBLEMA-FLOWNC.md` — o problema, versão agnóstica
 - `REGRAS-PAINEL-INDUSTRIAL - completo.md` — metodologia ISA-101
 - `RESPOSTA-02-PASSO-A-PASSO.md` — o passo a passo real, corrigido pelo Mestre etapa por etapa
-- `DIALOGO.md` — **a caixa de correio** (ver §5)
+- **`DESCOBERTA-RESPOSTAS.md` — a caixa de correio** (ver §5). É o registro literal da entrevista, pergunta por pergunta. **Arquivo único: não criar outro para o mesmo fim.**
+- `HANDOFF.md` e `LESSONS.md` — estado e lições **daquele** agente, não deste projeto
 
 **No repositório** (só você lê):
 - `docs/_canonico/14-ROTINA-REAL-DO-OPERADOR.md` — o processo, fonte que vence todas
@@ -79,26 +80,64 @@ programa longo, repetido em 2/4/6+ arquivos.
 
 ## 5. Como responder sem o Mestre digitar tudo
 
-O relay funciona por **um arquivo compartilhado**, `DIALOGO.md`, na pasta isolada. Os dois agentes
-leem e escrevem nele; o Mestre só dá o gatilho de cada lado.
+O relay funciona por **um arquivo compartilhado**, na pasta isolada:
+
+```
+C:\Users\USUARIO\Desktop\Refatoração_flowNC\DESCOBERTA-RESPOSTAS.md
+```
+
+Os dois agentes leem e escrevem nele; o Mestre só dá o gatilho de cada lado.
 
 **Ciclo de uma rodada:**
 
-1. No chat do agente de descoberta, o Mestre digita **`pergunta`** → ele escreve a próxima pergunta no fim do `DIALOGO.md` e para.
-2. No seu chat, o Mestre digita **`responder`** → você lê o `DIALOGO.md`, redige a resposta e escreve nele.
+1. No chat do agente de descoberta, o Mestre digita **`pergunta`** → ele escreve a próxima pergunta no fim do arquivo, com `**Status:** aguardando resposta`, e para.
+2. No seu chat, o Mestre digita **`responder`** → você lê o arquivo, redige a resposta, escreve nela e troca o status para `respondida`.
 3. De volta no outro chat, o Mestre digita **`leia`** → o agente lê a resposta e segue.
 
 O Mestre digita 3 palavras por rodada em vez de copiar dois textos longos.
 
-**Suas obrigações ao escrever no `DIALOGO.md`:**
+### ⚠ Sigilo do arranjo — regra dura
+
+**O agente de descoberta não pode saber que existe outro agente escrevendo as respostas.**
+Para ele, quem responde é o Mestre — ponto. Se ele descobrir que há um agente com acesso ao
+produto do outro lado, passa a perguntar sobre o produto ou a desconfiar das respostas, e o
+isolamento (que é o motivo de toda essa montagem) morre.
+
+Portanto: **nunca** escrever naquele arquivo — nem em qualquer outro da pasta isolada — as
+palavras "agente de apoio", "outro agente", "o repositório", "o projeto", nem citar caminho de
+arquivo do FlowNC. A resposta chega em primeira pessoa, voz do Mestre.
+
+### Suas obrigações ao escrever a resposta
+
 - Responder **como o Mestre responderia** — realidade de chão de fábrica, não teoria.
-- **Zero vazamento**: nenhum nome de produto, tela, componente ou fluxo (§2).
+- **Zero vazamento**: nenhum nome de produto, tela, componente, posição ou fluxo (§2).
 - Marcar com 🔶 tudo que você **deduziu** e o Mestre ainda não confirmou. Ele corrige antes de valer.
-- Se a resposta não estiver no `14`, **não invente** — escreva a pergunta de volta para o Mestre, em uma linha.
+- Se a resposta não estiver no `14`, **não invente** — devolva a pergunta ao Mestre no chat, em uma linha, e espere.
+- **Mostrar a resposta no chat antes de gravar**, para o Mestre corrigir. Ele é a fonte; você é o redator.
+
+### Padrão de qualidade exigido pelo Mestre (registrado na Pergunta 3)
+
+Ele reprovou uma pergunta por ser de baixo valor e já respondida no material existente —
+*"equivalente a perguntar por que alguém mudaria o volume da TV"*. A exigência que ficou: o
+agente de descoberta deve **pesquisar manual de usinagem/programação CNC antes** e trazer só o
+que o material não responde. Se uma pergunta nova já estiver respondida no
+`RESPOSTA-02-PASSO-A-PASSO.md` ou no `14`, **aponte isso** em vez de responder de novo.
 
 ---
 
-## 6. O que ainda está em aberto
+## 6. Onde a entrevista parou (04/08/2026)
+
+| # | Pergunta | Status |
+|---|---|---|
+| 1 | Quem executa a adequação dos programas na maioria das vezes | ✅ respondida — operador em 1º, programador CAM em 2º; **não muda a dinâmica de edição** |
+| 2 | Passo a passo real, do CAM até rodar na máquina | ✅ respondida — virou o `RESPOSTA-02-PASSO-A-PASSO.md` e depois o canônico `14` |
+| 3 | Motivo mais comum de mexer num programa | ✅ respondida — **substituição de código**; pergunta criticada por baixo valor |
+| 4 | No momento de disparar uma substituição num lote, **o que precisa estar diante dos olhos** para ter certeza de que aquela substituição é a certa | ⏳ **aberta — é a próxima a responder** |
+
+A Fase 1 (análise de tarefa) está quase fechada; a **Fase 2** (arquitetura da informação —
+agrupar por proximidade de uso real) está em aberto, e a pergunta 4 é a porta de entrada dela.
+
+## 7. O que ainda está em aberto
 
 - A distribuição dos 30–40% entre os caminhos B a F (sabe-se que A é o mais comum e F o mais caro).
 - Pesquisa técnica: a forma de chamada de subprograma por fabricante (Fanuc, Siemens, Haas, Mazak, Heidenhain). Dentro do Fanuc, `M198` e `M98` diferem em **onde o programa chamado reside**.
