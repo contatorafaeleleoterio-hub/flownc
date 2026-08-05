@@ -1,5 +1,24 @@
 # Lessons — FlowNC
 
+## 2026-08-04 — Dedução vestida de relato: nunca escrever na primeira pessoa do Mestre
+- Ao ajudar o Mestre a responder uma pergunta da descoberta, peguei do canônico a frase "erro de digitação em arquivo quase idêntico", **deduzi** que existiria um número esperado de ocorrências por programa, e escrevi essa dedução **na voz dele** — *"eu espero uma troca e aparecem quatro, tem coisa errada"*. Ele leu e respondeu: *"não sei de onde tirou essas afirmações... talvez o fato de você tentar se passar por mim; se for isso, não tente mais"*. Estava certo: a resposta real era o oposto — **não existe número esperado**, a demanda define e ela alterna constantemente.
+- **Por que é grave:** escrito em primeira pessoa, o texto some a fronteira entre o que a fonte disse e o que o agente inferiu. O Mestre perde a capacidade de auditar a própria resposta, e a dedução entra no registro como se fosse vivência.
+- **Regra prática:** ao redigir em nome de alguém, escrever em **voz neutra e descritiva**; as partes em primeira pessoa são **transcrição da fonte**, organizadas sem mexer na lógica. Dedução recebe marca explícita (🔶) e a palavra "deduzi" — nunca vira relato.
+
+## 2026-08-04 — Manual documenta o que a máquina faz; só a fonte sabe o que a pessoa faz
+- Duas rodadas da entrevista foram gastas com coisa que está no manual do Fanuc e em qualquer apostila de fresadora: o que `M7`/`M9` fazem, que `G54` é o offset padrão, que a configuração mora no cabeçalho, que código modal precisa de cancelamento. O Mestre cortou: *"está se tornando ineficiente responder a ações amplamente documentadas e que não têm relação com a forma que o operador acha que deve fazer"*.
+- **A linha divisória:** manual documenta **o que a máquina faz** — semântica de código, sintaxe, sistemas de coordenadas, chamada de subprograma por fabricante. Só a fonte sabe **o que a pessoa faz e por quê** — frequência, quem faz, o que se decide e com base em quê, o que se evita, o que custa caro, o que dá errado e como se descobre.
+- **Regra prática:** antes de perguntar, responder a si mesmo *"um manual responde isso?"*. Se sim, pesquisar. **Na dúvida, cai no lado do manual.** Vale para entrevista com especialista em qualquer domínio, não só CNC.
+
+## 2026-08-04 — Regra dada em chat evapora; comportamento persistente mora em arquivo
+- Escrevi a regra de eliminação como um bloco para o Mestre colar no chat do outro agente. Ele respondeu: *"você que tem que adicionar essas diretrizes dentro dos documentos para ele seguir, porque eu tô lá no chat não vai adiantar nada"*. Certo — instrução de chat morre no fim da sessão, e o custo de recolar a cada vez recai sobre ele.
+- **Regra prática:** se um comportamento precisa valer em **todas** as sessões futuras de um agente, ele vai para um arquivo que aquele agente lê ao iniciar — e o `HANDOFF` dele aponta para o arquivo **no topo**. Chat serve para a rodada; arquivo serve para o hábito. (Aplicado: `00-COMO-TRABALHAR.md` na pasta de descoberta.)
+
+## 2026-08-04 — O porteiro é cego para o que está publicado
+- O `verificar_projeto.py` avisou ".exe desatualizado: 2 commits". Investigando, o aviso era quase falso (1 dos 2 commits entrou 2 min **depois** do build, e era o fix que destravou aquele build). Mas ao lado dele havia um problema muito maior que **o porteiro não vê**: a release no ar era a `v4.0.1-beta` de 03/07 — **um mês e 6 versões atrás** — e ela **fecha o app quando o beta expira em 01/09**. A correção (`BLOQUEIA_AO_EXPIRAR = False`) existia desde 26/07 e nunca tinha sido publicada.
+- **Por que passou:** o check compara **exe local × código local**. Ninguém compara **release publicada × exe local**, que é o par que decide o que o usuário recebe.
+- **Regra prática:** ao investigar um aviso de ferramenta, perguntar **o que ela não mede**. Aqui: um aviso pequeno e quase falso era a única porta de entrada para um risco datado e real. Vale acrescentar ao porteiro um check de `gh release` versus a versão local.
+
 ## 2026-08-01 (medir uma frente ≠ planejar a correção dela)
 - **A etapa 1.1 mediu `publish` e achou o maior número do projeto — 44 s para 2.000 programas — e mesmo assim
   nenhuma etapa do plano ataca `publish`.** O plano nasceu com o foco em "abrir pasta" (o sintoma que o Mestre

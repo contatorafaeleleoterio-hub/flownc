@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowNC — Painel Interativo de Entrega</title>
+<!-- ============================================================================
+  11-ENTREGA-INTERATIVA.html — MODELO CANÔNICO v2 (documento vivo)
+  ============================================================================
+  CHANGELOG
+  v2 (2026-07-19, Claude) — reescrita: tokens oficiais do DS (03-DESIGN-SYSTEM),
+     IBM Plex, temas claro/escuro com alternador, motor de BLOCOS TIPADOS,
+     bloco de decisões clicáveis + barra "Copiar respostas", blocos novos
+     (metricas, plano, comparacao, codigo), compatibilidade com payload v1.
+  v1 (2026-07-13, Gemini) — versão inicial: payload JSON + 4 seções fixas.
+  ============================================================================
+  COMO USAR (qualquer agente — Claude, Gemini, Codex):
+  1. Copie este arquivo para _sessao/entrega.html (se ainda não existir lá).
+  2. Edite SOMENTE o JSON dentro de <script id="entrega-data">. Nunca o HTML/CSS/JS.
+  3. Avise o Mestre no chat para dar F5 na aba da entrega.
+
+  SCHEMA v2 — "blocos" é uma lista; cada item tem "tipo". Use o bloco certo:
+  ┌───────────────────┬──────────────────────────────────────────────────────┐
+  │ tipo              │ quando usar / campos                                 │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ resumo            │ o que foi feito. {titulo?, itens:[str]}              │
+  │ decisoes          │ TODA pergunta ao Mestre (nunca "digite sim/não").    │
+  │                   │ {titulo?, itens:[{id:"D1", pergunta, controle:       │
+  │                   │  "sim_nao"|"escolha"|"grau"|"multi",                 │
+  │                   │  opcoes?:[str] (escolha/multi),                      │
+  │                   │  min?,max?,passo?,unidade?,valor_inicial? (grau),    │
+  │                   │  previa?:"fonte" (grau: a caixa do valor exibe o     │
+  │                   │   número no próprio tamanho escolhido — feedback),   │
+  │                   │  recomendado?:str, contexto?:str}]}                  │
+  │ metricas          │ números/indicadores. {titulo?, itens:[{rotulo,valor, │
+  │                   │  delta?, sentido?:"ok"|"err"|"neutro",               │
+  │                   │  gauge?:num 0-100}]}                                 │
+  │ plano             │ índice numerado da regra global. {titulo?, etapas:   │
+  │                   │  [{n, titulo, modelo?, estado:"feita"|"atual"|       │
+  │                   │  "pendente"}]}                                       │
+  │ comparacao        │ entrega visual/imagem/design. {titulo?, itens:       │
+  │                   │  [{antes?, depois?, imagem?, legenda?}]} (caminhos   │
+  │                   │  relativos a _sessao/ ou absolutos file:///)         │
+  │ codigo            │ trecho de código/config/diff. {titulo?, linguagem?:  │
+  │                   │  "texto"|"diff", conteudo:str}                       │
+  │ arquivos          │ arquivos criados/alterados. {itens:[{nome,           │
+  │                   │  caminho_absoluto, tipo?, descricao?,                │
+  │                   │  acao_padrao?:"browser"|"notepad", url_web?}]}       │
+  │ comandos_qa       │ verificação. {itens:[{comando, descricao?}]}         │
+  │ proximos_passos   │ handoff. {itens:[str]}                               │
+  └───────────────────┴──────────────────────────────────────────────────────┘
+  Payload v1 (chaves resumo_execucao/arquivos/comandos_qa/proximos_passos na
+  raiz) continua funcionando: o motor converte automaticamente.
+============================================================================ -->
+<style>
+/* ===== TOKENS — cópia fiel do DS canônico (03-DESIGN-SYSTEM.html) ===== */
+:root{
+  --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-24:24px; --sp-32:32px; --sp-40:40px;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --radius-xs:2px; --radius-sm:4px; --radius-md:8px; --radius-lg:14px; --radius-pill:999px;
+  --h-btn:44px; --h-ghost:34px;
+  --t-fast:.12s; --t:.18s; --t-slow:.3s;
+  --brand-blue:#2E6BE6; --brand-blue-lt:#5AA0FF; --brand-orange:#E85D04; --brand-orange-lt:#FF7A1E;
+  --on-accent:#21130A; --on-sec:#FFFFFF;
+}
+[data-theme="claro"]{
+  --bg:#E8ECF4; --surface:#FFFFFF; --surface-2:#EDF1F8; --rail:#DCE3EF; --zone:#E6EBF3;
+  --border:#C5CFDD; --border-strong:#94A2B8;
+  --tx-1:#18212E; --tx-2:#4A5A70; --tx-3:#536179;
+  --accent:#E85D04; --accent-hv:#CF5204; --accent-bg:#FFF1E8; --accent-bd:#F4B48C;
+  --sec:#2B3A4A; --sec-hv:#1F2C39; --sec-tint:#E7ECF3;
+  --ok:#1A7A3C; --ok-bg:#E7F5EC; --ok-bd:#9AD3AD;
+  --warn:#97670A; --warn-bg:#FBF1DC; --warn-bd:#E4C273;
+  --err:#C0271E; --err-bg:#FCEBE9; --err-bd:#F0A49C;
+  --info:#1D5BD6; --info-bg:#E9F0FE; --info-bd:#A9C6F7;
+  --code-bg:#EEF1F7; --scrim:rgba(15,21,33,.50);
+  --ring:0 0 0 3px rgba(46,107,230,.45);
+  --shadow:0 5px 16px rgba(20,28,38,.13); --shadow-2:0 16px 40px rgba(20,28,40,.18);
+}
+[data-theme="escuro"]{
+  --bg:#0E1421; --surface:#161E2C; --surface-2:#1E2838; --rail:#0C1320; --zone:#222D3D;
+  --border:#2A3543; --border-strong:#3C4A5C;
+  --tx-1:#E9EEF6; --tx-2:#A6B3C6; --tx-3:#7E8DA3;
+  --accent:#F26511; --accent-hv:#FF7A2E; --accent-bg:#2A1E14; --accent-bd:#5A3A1E;
+  --sec:#2A3543; --sec-hv:#384556; --sec-tint:#1D2733;
+  --ok:#62D27D; --ok-bg:#15251C; --ok-bd:#2E5A38;
+  --warn:#ECC25A; --warn-bg:#2A2414; --warn-bd:#5A4A1E;
+  --err:#FB7065; --err-bg:#2A1816; --err-bd:#5A2A26;
+  --info:#5AA0FF; --info-bg:#11223A; --info-bd:#244A70;
+  --code-bg:#0B111B; --scrim:rgba(4,7,13,.64);
+  --ring:0 0 0 3px rgba(90,160,255,.50);
+  --shadow:0 6px 20px rgba(0,0,0,.45); --shadow-2:0 18px 44px rgba(0,0,0,.58);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx-1);font-family:var(--sans);line-height:1.6;
+  padding:var(--sp-32) var(--sp-16) 120px;transition:background var(--t),color var(--t);}
+.container{max-width:1040px;margin:0 auto;}
+
+/* ===== HEADER ===== */
+.header{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-16);
+  border-bottom:1px solid var(--border);padding-bottom:var(--sp-24);margin-bottom:var(--sp-32);flex-wrap:wrap;}
+.header__brand{display:flex;align-items:center;gap:var(--sp-12);}
+.header__logo{background:var(--brand-blue);color:#fff;font-weight:800;font-size:17px;
+  padding:6px 12px;border-radius:var(--radius-md);letter-spacing:.05em;}
+.header__title{font-size:22px;font-weight:700;color:var(--tx-1);line-height:1.3;}
+.header__sub{font-size:13px;color:var(--tx-3);}
+.header__meta{display:flex;gap:var(--sp-8);align-items:center;flex-wrap:wrap;}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-size:12.5px;font-weight:600;
+  border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface);color:var(--tx-2);}
+.badge--ok{border-color:var(--ok-bd);color:var(--ok);background:var(--ok-bg);}
+.badge--info{border-color:var(--info-bd);color:var(--info);background:var(--info-bg);}
+.badge--warn{border-color:var(--warn-bd);color:var(--warn);background:var(--warn-bg);}
+.theme-btn{height:var(--h-ghost);padding:0 12px;border-radius:var(--radius-md);border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--tx-2);font:600 12.5px var(--sans);cursor:pointer;transition:all var(--t);}
+.theme-btn:hover{background:var(--sec-tint);color:var(--tx-1);}
+.theme-btn:focus-visible{outline:none;box-shadow:var(--ring);}
+
+/* ===== SEÇÕES / CARTÕES ===== */
+.section{margin-bottom:var(--sp-32);}
+.section__title{font-size:17px;font-weight:700;color:var(--tx-1);margin-bottom:var(--sp-12);
+  display:flex;align-items:center;gap:var(--sp-8);}
+.section__title::before{content:"";width:4px;height:17px;background:var(--brand-blue);border-radius:2px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:var(--sp-16) var(--sp-24);margin-bottom:var(--sp-12);box-shadow:var(--shadow);}
+.summary-list{list-style:none;}
+.summary-list li{position:relative;padding-left:24px;margin:8px 0;color:var(--tx-2);}
+.summary-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:700;}
+
+/* ===== ARQUIVOS ===== */
+.file-item{display:flex;flex-direction:column;gap:var(--sp-12);padding:var(--sp-16);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:var(--sp-12);}
+@media(min-width:768px){.file-item{flex-direction:row;justify-content:space-between;align-items:center;}}
+.file-item__info{flex:1;min-width:0;}
+.file-item__name{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--info);
+  display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap;}
+.file-item__tag{font:600 10.5px var(--sans);color:var(--tx-3);border:1px solid var(--border);
+  padding:2px 6px;border-radius:var(--radius-sm);}
+.file-item__desc{font-size:13px;color:var(--tx-3);margin-top:4px;}
+.file-item__path{font-family:var(--mono);font-size:11.5px;color:var(--tx-3);background:var(--code-bg);
+  padding:4px 8px;border-radius:var(--radius-sm);margin-top:8px;word-break:break-all;display:inline-block;}
+.actions{display:flex;gap:var(--sp-8);flex-wrap:wrap;}
+
+/* ===== BOTÕES (DS: laranja = ação, azul = estrutura) ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;
+  font:600 13px var(--sans);border-radius:var(--radius-md);border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--tx-1);cursor:pointer;text-decoration:none;transition:all var(--t);}
+.btn:hover{background:var(--sec-tint);}
+.btn:focus-visible{outline:none;box-shadow:var(--ring);}
+.btn--cta{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.btn--cta:hover{background:var(--accent-hv);border-color:var(--accent-hv);}
+.btn--sec{background:var(--sec);border-color:var(--sec);color:var(--on-sec);}
+.btn--sec:hover{background:var(--sec-hv);}
+.btn--ghost{background:transparent;border-color:transparent;color:var(--tx-2);}
+.btn--ghost:hover{background:var(--sec-tint);color:var(--tx-1);}
+
+/* ===== DECISÕES ===== */
+.dec{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-2);
+  padding:var(--sp-16);margin-bottom:var(--sp-12);transition:border-color var(--t);}
+.dec.answered{border-color:var(--ok-bd);}
+.dec-top{display:flex;align-items:flex-start;gap:var(--sp-12);}
+.dec-id{flex:none;font:700 12px var(--mono);color:var(--brand-blue-lt);background:var(--info-bg);
+  border:1px solid var(--info-bd);border-radius:var(--radius-sm);padding:3px 7px;margin-top:2px;}
+[data-theme="claro"] .dec-id{color:var(--info);}
+.dec-q{font:600 14.5px/1.5 var(--sans);color:var(--tx-1);}
+.dec-ctx{font:400 12.5px/1.5 var(--sans);color:var(--tx-3);margin-top:4px;}
+.dec-body{margin:var(--sp-12) 0 0 0;display:flex;align-items:center;gap:var(--sp-12);flex-wrap:wrap;}
+.dec-state{font:600 12px var(--sans);color:var(--tx-3);}
+.dec.answered .dec-state{color:var(--ok);}
+.dec-rec{font:600 11px var(--sans);color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-bd);
+  border-radius:var(--radius-pill);padding:2px 8px;}
+.dec-obs{width:100%;margin-top:var(--sp-8);height:34px;padding:0 10px;font:400 12.5px var(--sans);
+  color:var(--tx-1);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);}
+.dec-obs::placeholder{color:var(--tx-3);}
+.dec-obs:focus{outline:none;box-shadow:var(--ring);}
+
+/* toggle do DS (+ estado neutro "sem resposta") */
+.toggle{width:42px;height:24px;border-radius:var(--radius-pill);background:var(--border-strong);
+  position:relative;cursor:pointer;border:0;flex:none;transition:background var(--t);}
+.toggle .knob{position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+  transition:left var(--t);left:3px;}
+.toggle.neutral .knob{left:12px;opacity:.65;}
+.toggle.on{background:var(--accent);}
+.toggle.on .knob{left:21px;opacity:1;}
+.toggle:focus-visible{outline:none;box-shadow:var(--ring);}
+/* segmentado do DS */
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-md);overflow:hidden;flex-wrap:wrap;}
+.segb{font:600 13px/1 var(--sans);background:var(--surface);color:var(--tx-2);border:0;
+  border-right:1px solid var(--border-strong);padding:10px 14px;cursor:pointer;transition:all var(--t-fast);}
+.segb:last-child{border-right:0;}
+.segb:hover{background:var(--sec-tint);color:var(--tx-1);}
+.segb.on{background:var(--accent);color:var(--on-accent);}
+.segb:focus-visible{outline:none;box-shadow:var(--ring);position:relative;z-index:1;}
+/* checkbox do DS */
+.chkrow{display:flex;align-items:center;gap:var(--sp-8);cursor:pointer;font:400 13.5px var(--sans);
+  color:var(--tx-2);padding:4px 0;}
+.chk{width:18px;height:18px;border-radius:var(--radius-sm);border:1.5px solid var(--border-strong);
+  background:var(--surface);display:inline-flex;align-items:center;justify-content:center;flex:none;
+  color:transparent;font-size:11px;transition:all var(--t-fast);}
+.chk.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+/* 🔶 slider (candidato ao DS — ver NOTAS-DS-ENTREGA.md) */
+.rng-wrap{display:flex;align-items:center;gap:var(--sp-12);width:100%;max-width:440px;}
+.rng{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:var(--radius-pill);
+  background:var(--border);outline:none;cursor:pointer;}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--accent);border:2px solid #fff;box-shadow:var(--shadow);cursor:pointer;}
+.rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);
+  border:2px solid #fff;box-shadow:var(--shadow);cursor:pointer;}
+.rng:focus-visible{box-shadow:var(--ring);}
+.rng-min,.rng-max{font:500 11.5px var(--mono);color:var(--tx-3);flex:none;}
+.rng-val{flex:none;min-width:64px;text-align:center;font:700 13px var(--mono);color:var(--accent);
+  background:var(--accent-bg);border:1px solid var(--accent-bd);border-radius:var(--radius-sm);padding:4px 8px;
+  transition:font-size var(--t);}
+.rng-val.bump{animation:rngBump var(--t-slow) ease;}
+@keyframes rngBump{50%{transform:scale(1.12);}}
+
+/* ===== MÉTRICAS (🔶 stat tile + gauge, candidatos ao DS) ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--sp-12);}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:var(--sp-16);text-align:center;box-shadow:var(--shadow);}
+.stat-val{font:700 28px/1.2 var(--mono);color:var(--tx-1);}
+.stat-lbl{font:600 12px var(--sans);color:var(--tx-3);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;}
+.stat-delta{font:700 12.5px var(--mono);margin-top:6px;display:inline-block;padding:2px 8px;border-radius:var(--radius-pill);}
+.stat-delta.ok{color:var(--ok);background:var(--ok-bg);}
+.stat-delta.err{color:var(--err);background:var(--err-bg);}
+.stat-delta.neutro{color:var(--tx-3);background:var(--zone);}
+.gauge{width:86px;height:86px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;position:relative;}
+.gauge::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface);}
+.gauge b{position:relative;z-index:1;font:700 19px var(--mono);color:var(--tx-1);}
+
+/* ===== PLANO ===== */
+.plan-list{list-style:none;}
+.plan-it{display:flex;align-items:baseline;gap:var(--sp-12);padding:9px 0;border-bottom:1px solid var(--border);}
+.plan-it:last-child{border-bottom:0;}
+.plan-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--zone);color:var(--tx-2);
+  font:700 12.5px/26px var(--mono);text-align:center;align-self:center;}
+.plan-t{flex:1;font:500 14px var(--sans);color:var(--tx-1);}
+.plan-model{flex:none;font:600 11px var(--sans);color:var(--tx-3);border:1px solid var(--border);
+  border-radius:var(--radius-pill);padding:2px 9px;}
+.plan-it.done .plan-t{text-decoration:line-through;color:var(--tx-3);}
+.plan-it.done .plan-n{background:var(--ok-bg);color:var(--ok);}
+.plan-it.now{background:var(--accent-bg);border-radius:var(--radius-sm);padding-left:8px;padding-right:8px;}
+.plan-it.now .plan-n{background:var(--accent);color:var(--on-accent);}
+
+/* ===== COMPARAÇÃO ANTES/DEPOIS (🔶 candidato ao DS) ===== */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-12);margin-bottom:var(--sp-12);}
+.cmp.single{grid-template-columns:1fr;}
+@media(max-width:700px){.cmp{grid-template-columns:1fr;}}
+.cmp-cell{position:relative;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--zone);}
+.cmp-tag{position:absolute;top:8px;left:8px;z-index:1;font:700 10.5px var(--sans);letter-spacing:.06em;
+  padding:3px 9px;border-radius:var(--radius-pill);text-transform:uppercase;}
+.cmp-tag.antes{background:var(--err-bg);color:var(--err);border:1px solid var(--err-bd);}
+.cmp-tag.depois{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd);}
+.cmp-cell img{display:block;width:100%;cursor:zoom-in;}
+.cmp-miss{padding:var(--sp-32) var(--sp-16);font:400 12px var(--mono);color:var(--tx-3);text-align:center;word-break:break-all;}
+.cmp-cap{font:400 12.5px var(--sans);color:var(--tx-3);margin:-4px 0 var(--sp-12);}
+.lightbox{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;z-index:1100;cursor:zoom-out;}
+.lightbox.on{display:flex;}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:var(--radius-md);box-shadow:var(--shadow-2);}
+
+/* ===== CÓDIGO / QA ===== */
+.code-box{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:var(--sp-12) var(--sp-16);font:400 13px/1.7 var(--mono);color:var(--tx-1);overflow-x:auto;
+  white-space:pre;position:relative;margin-bottom:var(--sp-8);}
+.code-box .ln-add{color:var(--ok);background:var(--ok-bg);display:block;}
+.code-box .ln-del{color:var(--err);background:var(--err-bg);display:block;}
+.code-copy{position:absolute;top:8px;right:8px;}
+.cmd-box{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-12);background:var(--code-bg);
+  border:1px solid var(--border);padding:var(--sp-12) var(--sp-16);border-radius:var(--radius-md);
+  font:400 13px var(--mono);color:var(--ok);margin-bottom:var(--sp-8);flex-wrap:wrap;}
+.cmd-desc{font:400 13px var(--sans);color:var(--tx-2);margin-bottom:4px;}
+
+/* ===== BARRA DE RESPOSTAS (fixa) ===== */
+.decbar{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--surface);
+  border-top:1px solid var(--border-strong);box-shadow:var(--shadow-2);padding:var(--sp-12) var(--sp-16);display:none;}
+.decbar.on{display:block;}
+.decbar__inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:var(--sp-16);flex-wrap:wrap;}
+.decbar__count{font:600 13.5px var(--sans);color:var(--tx-2);}
+.decbar__count b{color:var(--tx-1);}
+.decbar__count.all{color:var(--ok);}
+.decbar__spacer{flex:1;}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:88px;right:24px;background:var(--sec);color:var(--on-sec);padding:12px 20px;
+  border-radius:var(--radius-md);box-shadow:var(--shadow-2);font:600 13.5px var(--sans);
+  transform:translateY(20px);opacity:0;transition:all var(--t-slow) cubic-bezier(.16,1,.3,1);z-index:1200;
+  display:flex;align-items:center;gap:8px;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+@media print{.decbar,.theme-btn{display:none!important;}}
+</style>
+
+<!-- ============================================================================
+  PAYLOAD DO AGENTE — edite SOMENTE este JSON.
+  O payload abaixo é o EXEMPLO CANÔNICO: demonstra todos os tipos de bloco.
+============================================================================ -->
+<script id="entrega-data" type="application/json">
+{
+  "modelo": "v2",
+  "meta": {
+    "id_sessao": "2026-08-04-BUILD-LIMPEZA-DESCOBERTA",
+    "data": "2026-08-04",
+    "titulo": "Publicação do 4.0.7-beta, limpeza de docs e protocolo da descoberta",
+    "status": "CONCLUÍDO",
+    "agente": "Claude (Opus 5)",
+    "branch": "preview-melhorias"
+  },
+  "blocos": [
+    { "tipo": "resumo", "titulo": "O que foi realizado", "itens": [
+      "PUBLICADO o 4.0.7-beta. A release no ar era a v4.0.1-beta de 03/07 — 6 versões atrás — e ela FECHA o app quando o beta expirar em 01/09. A correção existia desde 26/07 e nunca tinha subido. Tag e nome do zip mantidos: nenhuma URL do site mudou, sem redeploy.",
+      "Porteiro zerado: 'projeto limpo, nenhum problema encontrado'.",
+      "PROTOCOLO-DE-LIMPEZA ganhou exceção única: duplicata exata (mesmo SHA-256, original commitado) se apaga, não se arquiva — arquivar criaria uma terceira cópia dentro da pasta que existe para reduzir contexto-lixo.",
+      "37 arquivos arquivados em docs/_arquivo/2026-08-04-sem-previsao/ com MANIFESTO: monetização inteira (frente OFF, debate PDAA encerrado na fase 3b) e 6 planos parados sem citação em guia vivo.",
+      "MEMORY.md 118 → 70 linhas: cabeçalho e índice antigos colados acima do arquivo real; conferido com comm, zero conteúdo perdido.",
+      "Gatilho novo 'descoberta' → BRIEFING-DESCOBERTA-ISOLADA.md carrega o estado inteiro da entrevista do painel sem reexplicação, e custa zero em sessão normal.",
+      "Regras da entrevista viraram 00-COMO-TRABALHAR.md na pasta isolada — regra em chat evapora, arquivo persiste. Vestígios do nome do produto removidos de lá: arquivos, conteúdo e histórico do git."
+    ]},
+    { "tipo": "metricas", "titulo": "Indicadores", "itens": [
+      { "rotulo": "Versão publicada", "valor": "4.0.7", "delta": "era 4.0.1", "sentido": "ok" },
+      { "rotulo": "Dias até o beta expirar", "valor": "28", "sentido": "neutro" },
+      { "rotulo": "Testes verdes", "valor": "284", "sentido": "ok" },
+      { "rotulo": "Arquivos arquivados", "valor": "37", "sentido": "ok" },
+      { "rotulo": "Avisos do porteiro", "valor": "0", "delta": "era 1", "sentido": "ok" }
+    ]},
+    { "tipo": "plano", "titulo": "O que foi feito, em ordem", "etapas": [
+      { "n": 1, "titulo": "Investigar o aviso do porteiro — achou a release de um mês atrás", "modelo": "avançado", "estado": "feita" },
+      { "n": 2, "titulo": "Build 4.0.7-beta + publicação no GitHub Releases", "modelo": "intermediário", "estado": "feita" },
+      { "n": 3, "titulo": "Exceção da duplicata exata no PROTOCOLO-DE-LIMPEZA", "modelo": "avançado", "estado": "feita" },
+      { "n": 4, "titulo": "Arquivar monetização + planos parados (37 arquivos)", "modelo": "intermediário", "estado": "feita" },
+      { "n": 5, "titulo": "Briefing da descoberta + gatilho no CLAUDE.md", "modelo": "avançado", "estado": "feita" },
+      { "n": 6, "titulo": "Regras da entrevista em arquivo + limpeza do nome", "modelo": "avançado", "estado": "feita" },
+      { "n": 7, "titulo": "Renomear a pasta da descoberta", "modelo": "pequeno", "estado": "pendente" }
+    ]},
+    { "tipo": "arquivos", "itens": [
+      { "nome": "FlowNC.exe (4.0.7-beta)",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\flownc\\dist\\FlowNC",
+        "tipo": "Entrega", "descricao": "Publicado no GitHub Releases — 224 MB, hoje 19:34 UTC.", "acao_padrao": "browser" },
+      { "nome": "MANIFESTO.md (arquivamento)",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\_arquivo\\2026-08-04-sem-previsao\\MANIFESTO.md",
+        "tipo": "Registro", "descricao": "O que saiu, por quê, e o que foi mantido de propósito.", "acao_padrao": "editor" },
+      { "nome": "BRIEFING-DESCOBERTA-ISOLADA.md",
+        "caminho_absoluto": "C:\\Users\\USUARIO\\Desktop\\Projetos\\Sistema_verificador_codigos_cnc\\docs\\operacional\\BRIEFING-DESCOBERTA-ISOLADA.md",
+        "tipo": "Protocolo", "descricao": "Abre com o gatilho 'descoberta'. Carrega o estado da entrevista sem reexplicação.", "acao_padrao": "editor" }
+    ]},
+    { "tipo": "comandos_qa", "itens": [
+      { "comando": "flownc\\.venv\\Scripts\\python.exe tools\\verificar_projeto.py", "descricao": "Porteiro — deve dizer 'projeto limpo'" },
+      { "comando": "gh release view v4.0.1-beta -R contatorafaeleleoterio-hub/flownc --json assets", "descricao": "Confirmar o asset publicado hoje" }
+    ]},
+    { "tipo": "proximos_passos", "itens": [
+      "PENDENTE — renomear Desktop\\Refatoração_flowNC para Desktop\\Painel_CNC_Descoberta. Travou porque a sessão do outro agente estava com a pasta aberta. Fechar aquela sessão e o Explorer, e me avisar.",
+      "Continuar a descoberta: gatilho 'descoberta', depois 'responder'. Falta gravar o corte da resposta 2 (só os 3 fatos de comportamento).",
+      "FILA 4.2 — copy e marketing REFEITOS a partir dos canônicos novos. Tudo no ar deriva de premissas derrubadas.",
+      "FILA 4.3 — lacunas de UI no contrato visual (M198 ausente na biblioteca, dialetos '1 ativo + 3 em breve', Verificador 'Em breve').",
+      "FILA 4 — retomar o desempenho de pasta grande, etapa 6 de 13.",
+      "Sugestão: acrescentar ao verificar_projeto.py um check de release publicada × versão local — hoje ele só compara exe local × código local, e foi por isso que a v4.0.1 ficou um mês no ar."
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="header__brand">
+      <span class="header__logo">FlowNC</span>
+      <div>
+        <h1 class="header__title" id="ui-titulo">Carregando entrega…</h1>
+        <span class="header__sub" id="ui-meta"></span>
+      </div>
+    </div>
+    <div class="header__meta">
+      <span id="ui-badges" style="display:contents"></span>
+      <button class="theme-btn" id="theme-btn" onclick="alternarTema()" title="Alternar tema claro/escuro">◐ Tema</button>
+    </div>
+  </header>
+  <main id="ui-blocos"></main>
+</div>
+
+<div class="decbar" id="decbar">
+  <div class="decbar__inner">
+    <span class="decbar__count" id="decbar-count"></span>
+    <span class="decbar__spacer"></span>
+    <button class="btn btn--ghost" onclick="limparRespostas()">Limpar respostas</button>
+    <button class="btn btn--cta" onclick="copiarRespostas()">📋 Copiar respostas</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('on')"><img id="lightbox-img" alt="Imagem ampliada"></div>
+<div class="toast" id="toast"><span>✓</span><span id="toast-msg"></span></div>
+
+<script>
+"use strict";
+/* ============================== ESTADO GLOBAL ============================== */
+let DATA=null, DECS=[], RESP={}, RESP_KEY="flownc.entrega.resp.padrao";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ============================== TEMA ============================== */
+(function(){const t=localStorage.getItem("flownc.entrega.tema");if(t)document.documentElement.dataset.theme=t;})();
+function alternarTema(){
+  const el=document.documentElement;
+  el.dataset.theme = el.dataset.theme==="escuro" ? "claro" : "escuro";
+  localStorage.setItem("flownc.entrega.tema", el.dataset.theme);
+}
+
+/* ============================== BOOT ============================== */
+document.addEventListener("DOMContentLoaded",()=>{
+  let data;
+  try{ data=JSON.parse($("entrega-data").textContent); }
+  catch(e){ $("ui-titulo").textContent="Erro no JSON da entrega (ver console)"; console.error(e); return; }
+  DATA = data.blocos ? data : converterV1(data);
+  RESP_KEY = "flownc.entrega.resp." + ((DATA.meta&&DATA.meta.id_sessao)||"padrao");
+  try{ RESP = JSON.parse(localStorage.getItem(RESP_KEY)||"{}"); }catch(e){ RESP={}; }
+  renderHeader(); renderBlocos(); atualizarDecbar();
+});
+
+/* Compatibilidade: converte payload v1 (Gemini) para blocos v2 */
+function converterV1(d){
+  const b=[];
+  if(d.resumo_execucao&&d.resumo_execucao.length) b.push({tipo:"resumo",titulo:"O que foi realizado",itens:d.resumo_execucao});
+  if(d.arquivos&&d.arquivos.length) b.push({tipo:"arquivos",itens:d.arquivos});
+  if(d.comandos_qa&&d.comandos_qa.length) b.push({tipo:"comandos_qa",itens:d.comandos_qa});
+  if(d.proximos_passos&&d.proximos_passos.length) b.push({tipo:"proximos_passos",itens:d.proximos_passos});
+  return {modelo:"v1-convertido",meta:d.meta||{},blocos:b};
+}
+
+function renderHeader(){
+  const m=DATA.meta||{};
+  $("ui-titulo").textContent=m.titulo||"Resumo de entrega";
+  $("ui-meta").textContent=[m.id_sessao,m.data,m.agente,m.branch?("branch "+m.branch):null].filter(Boolean).join(" · ");
+  let h="";
+  if(m.status){const cls=/conclu/i.test(m.status)?"badge--ok":/andamento|parcial/i.test(m.status)?"badge--warn":"badge--info";
+    h+=`<span class="badge ${cls}">● ${esc(m.status)}</span>`;}
+  $("ui-badges").innerHTML=h;
+}
+
+/* ============================== RENDER DE BLOCOS ============================== */
+function renderBlocos(){
+  const R={resumo:rResumo,decisoes:rDecisoes,metricas:rMetricas,plano:rPlano,comparacao:rComparacao,
+           codigo:rCodigo,arquivos:rArquivos,comandos_qa:rQA,proximos_passos:rPassos};
+  DECS=[];
+  $("ui-blocos").innerHTML=(DATA.blocos||[]).map((b,i)=>{
+    const fn=R[b.tipo];
+    if(!fn) return `<section class="section"><div class="card">Bloco desconhecido: <b>${esc(b.tipo)}</b></div></section>`;
+    return fn(b,i);
+  }).join("");
+  DECS.forEach(d=>aplicarResposta(d.id));
+}
+const secao=(titulo,inner)=>`<section class="section">${titulo?`<h2 class="section__title">${esc(titulo)}</h2>`:""}${inner}</section>`;
+
+function rResumo(b){return secao(b.titulo||"O que foi realizado",
+  `<div class="card"><ul class="summary-list">${(b.itens||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`);}
+
+function rPassos(b){return secao(b.titulo||"Próximos passos",
+  `<div class="card"><ul class="summary-list">${(b.itens||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`);}
+
+function rMetricas(b){
+  const tiles=(b.itens||[]).map(it=>{
+    const delta=it.delta?`<span class="stat-delta ${esc(it.sentido||"neutro")}">${/^[+▲]/.test(it.delta)?"▲ ":/^[-▼]/.test(it.delta)?"▼ ":""}${esc(it.delta.replace(/^[+\-▲▼]\s*/,""))}</span>`:"";
+    const g=(typeof it.gauge==="number")?gauge(it.gauge):"";
+    return `<div class="stat">${g}<div class="stat-val">${esc(it.valor)}</div><div class="stat-lbl">${esc(it.rotulo)}</div>${delta}</div>`;
+  }).join("");
+  return secao(b.titulo||"Indicadores",`<div class="stats">${tiles}</div>`);
+}
+function gauge(p){
+  p=Math.max(0,Math.min(100,p));
+  const cor=p>=85?"var(--ok)":p>=50?"var(--warn)":"var(--err)";
+  return `<div class="gauge" style="background:conic-gradient(${cor} ${p*3.6}deg, var(--zone) 0deg)"><b>${p}</b></div>`;
+}
+
+function rPlano(b){
+  const rows=(b.etapas||[]).map(e=>{
+    const cls=e.estado==="feita"?"done":e.estado==="atual"?"now":"";
+    return `<li class="plan-it ${cls}"><span class="plan-n">${e.estado==="feita"?"✓":esc(e.n)}</span>
+      <span class="plan-t">${esc(e.titulo)}</span>${e.modelo?`<span class="plan-model">${esc(e.modelo)}</span>`:""}</li>`;
+  }).join("");
+  return secao(b.titulo||"Plano de execução",`<div class="card"><ol class="plan-list">${rows}</ol></div>`);
+}
+
+function rComparacao(b){
+  const cards=(b.itens||[]).map(it=>{
+    const cell=(src,tag)=>src?`<div class="cmp-cell"><span class="cmp-tag ${tag}">${tag}</span>
+      <img src="${esc(src)}" alt="${tag}" onclick="ampliar(this.src)" onerror="this.outerHTML='<div class=cmp-miss>imagem não encontrada:<br>${esc(src)}</div>'"></div>`:"";
+    if(it.imagem) return `<div class="cmp single"><div class="cmp-cell"><img src="${esc(it.imagem)}" alt="" onclick="ampliar(this.src)" onerror="this.outerHTML='<div class=cmp-miss>imagem não encontrada:<br>${esc(it.imagem)}</div>'"></div></div>`+(it.legenda?`<p class="cmp-cap">${esc(it.legenda)}</p>`:"");
+    return `<div class="cmp">${cell(it.antes,"antes")}${cell(it.depois,"depois")}</div>`+(it.legenda?`<p class="cmp-cap">${esc(it.legenda)}</p>`:"");
+  }).join("");
+  return secao(b.titulo||"Comparação visual",cards);
+}
+function ampliar(src){$("lightbox-img").src=src;$("lightbox").classList.add("on");}
+
+const CODE_STORE=[];
+function rCodigo(b){
+  let corpo;
+  if(b.linguagem==="diff"){
+    corpo=esc(b.conteudo).split("\n").map(l=>l.startsWith("+")?`<span class="ln-add">${l}</span>`:l.startsWith("-")?`<span class="ln-del">${l}</span>`:l+"\n").join("");
+  } else corpo=esc(b.conteudo);
+  const n=CODE_STORE.push(b.conteudo)-1;
+  return secao(b.titulo||"Código",
+    `<div class="code-box"><button class="btn btn--ghost code-copy" onclick="copiarTexto(CODE_STORE[${n}],'Código copiado!')">Copiar</button>${corpo}</div>`);
+}
+
+function rArquivos(b){
+  const cards=(b.itens||[]).map(a=>{
+    const winPath=(a.caminho_absoluto||"").replace(/\\/g,"\\\\");
+    let principal="";
+    if(a.acao_padrao==="browser"||a.url_web){
+      const url=a.url_web||("file:///"+(a.caminho_absoluto||"").replace(/\\/g,"/"));
+      principal=`<a href="${esc(url)}" target="_blank" class="btn btn--sec">🌐 Abrir no navegador</a>`;
+    } else {
+      principal=`<button class="btn btn--sec" onclick="abrirOuCopiarNotepad('${winPath}')">📝 Bloco de Notas</button>`;
+    }
+    return `<div class="file-item"><div class="file-item__info">
+      <div class="file-item__name">📄 ${esc(a.nome)}${a.tipo?`<span class="file-item__tag">${esc(a.tipo)}</span>`:""}</div>
+      ${a.descricao?`<div class="file-item__desc">${esc(a.descricao)}</div>`:""}
+      <div class="file-item__path">${esc(a.caminho_absoluto)}</div></div>
+      <div class="actions">${principal}
+        <button class="btn" onclick="abrirOuCopiarExplorer('${winPath}')" title="Seleciona o arquivo no Explorer">📂 Explorer</button>
+        <button class="btn" onclick="copiarTexto('${winPath}','Caminho copiado!')">📋 Caminho</button>
+      </div></div>`;
+  }).join("");
+  return secao(b.titulo||"Arquivos modificados & criados",cards);
+}
+
+function rQA(b){
+  const rows=(b.itens||[]).map(c=>{
+    const n=CODE_STORE.push(c.comando)-1;
+    return `<div style="margin-bottom:12px">
+    ${c.descricao?`<div class="cmd-desc">${esc(c.descricao)}</div>`:""}
+    <div class="cmd-box"><code>${esc(c.comando)}</code>
+    <button class="btn btn--ghost" style="color:var(--ok)" onclick="copiarTexto(CODE_STORE[${n}],'Comando copiado!')">⚡ Copiar</button></div></div>`;
+  }).join("");
+  return secao(b.titulo||"Comandos de verificação (QA)",`<div class="card">${rows}</div>`);
+}
+
+/* ============================== DECISÕES ============================== */
+function rDecisoes(b){
+  const cards=(b.itens||[]).map(d=>{
+    DECS.push(d);
+    let ctl="";
+    if(d.controle==="sim_nao"){
+      ctl=`<button class="toggle neutral" id="ctl-${d.id}" onclick="respToggle('${d.id}')" aria-label="Sim ou não"><span class="knob"></span></button>
+           <span class="dec-state" id="st-${d.id}">Sem resposta — clique no botão</span>`;
+    } else if(d.controle==="escolha"){
+      ctl=`<div class="seg" id="ctl-${d.id}">${(d.opcoes||[]).map((o,i)=>
+        `<button class="segb" onclick="respEscolha('${d.id}',${i})">${esc(o)}</button>`).join("")}</div>`;
+    } else if(d.controle==="grau"){
+      const min=d.min??0,max=d.max??100,passo=d.passo??1,ini=d.valor_inicial??min;
+      ctl=`<div class="rng-wrap"><span class="rng-min">${min}${esc(d.unidade||"")}</span>
+        <input type="range" class="rng" id="ctl-${d.id}" min="${min}" max="${max}" step="${passo}" value="${ini}"
+          oninput="respGrau('${d.id}',this.value)">
+        <span class="rng-max">${max}${esc(d.unidade||"")}</span>
+        <span class="rng-val" id="st-${d.id}">—</span></div>`;
+    } else if(d.controle==="multi"){
+      ctl=`<div id="ctl-${d.id}" style="width:100%">${(d.opcoes||[]).map((o,i)=>
+        `<label class="chkrow" onclick="respMulti('${d.id}',${i});event.preventDefault()"><span class="chk" id="chk-${d.id}-${i}"></span>${esc(o)}</label>`).join("")}</div>`;
+    }
+    return `<div class="dec" id="dec-${d.id}"><div class="dec-top"><span class="dec-id">${esc(d.id)}</span>
+      <div style="flex:1;min-width:0"><div class="dec-q">${esc(d.pergunta)}</div>
+      ${d.contexto?`<div class="dec-ctx">${esc(d.contexto)}</div>`:""}</div>
+      ${d.recomendado?`<span class="dec-rec">★ recomendado: ${esc(d.recomendado)}</span>`:""}</div>
+      <div class="dec-body">${ctl}</div>
+      <input class="dec-obs" id="obs-${d.id}" placeholder="Observação (opcional)" oninput="respObs('${d.id}',this.value)"></div>`;
+  }).join("");
+  return secao(b.titulo||"Decisões para o Mestre",cards);
+}
+
+function salvarResp(){ localStorage.setItem(RESP_KEY,JSON.stringify(RESP)); atualizarDecbar(); }
+function marcar(id){ const el=$("dec-"+id); if(el) el.classList.toggle("answered", RESP[id]&&RESP[id].v!==undefined); }
+
+function respToggle(id){
+  const cur=RESP[id]&&RESP[id].v;
+  RESP[id]=Object.assign({},RESP[id],{v:cur==="sim"?"não":"sim"});
+  salvarResp(); aplicarResposta(id);
+}
+function respEscolha(id,i){
+  const d=DECS.find(x=>x.id===id);
+  RESP[id]=Object.assign({},RESP[id],{v:(d.opcoes||[])[i],i:i});
+  salvarResp(); aplicarResposta(id);
+}
+function respGrau(id,val){
+  const d=DECS.find(x=>x.id===id);
+  RESP[id]=Object.assign({},RESP[id],{v:val+(d.unidade||"")});
+  salvarResp(); aplicarResposta(id);
+}
+function respMulti(id,i){
+  const d=DECS.find(x=>x.id===id);
+  const sel=(RESP[id]&&RESP[id].sel)||[];
+  const pos=sel.indexOf(i);
+  pos>=0?sel.splice(pos,1):sel.push(i);
+  RESP[id]={sel:sel.sort((a,b)=>a-b), v: sel.length?sel.map(x=>(d.opcoes||[])[x]).join(" + "):undefined};
+  salvarResp(); aplicarResposta(id);
+}
+function respObs(id,txt){
+  RESP[id]=Object.assign({},RESP[id],{obs:txt||undefined});
+  localStorage.setItem(RESP_KEY,JSON.stringify(RESP));
+}
+
+/* Reflete o estado salvo nos controles (boot e após clique) */
+function aplicarResposta(id){
+  const d=DECS.find(x=>x.id===id); if(!d) return;
+  const r=RESP[id]||{};
+  if(d.controle==="sim_nao"){
+    const t=$("ctl-"+id), st=$("st-"+id);
+    if(r.v===undefined){t.className="toggle neutral";st.textContent="Sem resposta — clique no botão";}
+    else{t.className="toggle"+(r.v==="sim"?" on":"");st.textContent=r.v==="sim"?"Sim ✓":"Não";}
+  } else if(d.controle==="escolha"){
+    [...$("ctl-"+id).children].forEach((b,i)=>b.classList.toggle("on",r.i===i));
+  } else if(d.controle==="grau"){
+    const st=$("st-"+id);
+    if(r.v!==undefined){
+      $("ctl-"+id).value=parseFloat(r.v);st.textContent=r.v;
+      /* feedback vivo (obs do Mestre, D4 2026-07-19): a caixa mostra o valor NO tamanho escolhido */
+      if(d.previa==="fonte") st.style.fontSize=Math.max(11,Math.min(40,parseFloat(r.v)))+"px";
+      st.classList.remove("bump");void st.offsetWidth;st.classList.add("bump");
+    } else st.textContent="—";
+  } else if(d.controle==="multi"){
+    (d.opcoes||[]).forEach((_,i)=>{const c=$("chk-"+id+"-"+i);if(c){const on=(r.sel||[]).includes(i);c.classList.toggle("on",on);c.textContent=on?"✓":"";}});
+  }
+  const obs=$("obs-"+id); if(obs&&r.obs&&!obs.value) obs.value=r.obs;
+  marcar(id); atualizarDecbar();
+}
+
+function atualizarDecbar(){
+  const bar=$("decbar");
+  if(!DECS.length){bar.classList.remove("on");return;}
+  bar.classList.add("on");
+  const done=DECS.filter(d=>RESP[d.id]&&RESP[d.id].v!==undefined).length;
+  const c=$("decbar-count");
+  c.innerHTML=`<b>${done}</b> de <b>${DECS.length}</b> decisões respondidas`;
+  c.classList.toggle("all",done===DECS.length);
+}
+
+function copiarRespostas(){
+  const m=DATA.meta||{};
+  const linhas=["Respostas da entrega "+(m.id_sessao||"")+" ("+(m.data||"")+"):"];
+  const pendentes=[];
+  DECS.forEach(d=>{
+    const r=RESP[d.id];
+    if(r&&r.v!==undefined){
+      linhas.push(d.id+": "+r.v);
+      if(r.obs) linhas.push(d.id+" obs: \""+r.obs+"\"");
+    } else pendentes.push(d.id);
+  });
+  if(pendentes.length) linhas.push("Pendentes: "+pendentes.join(", "));
+  copiarTexto(linhas.join("\n"),"Respostas copiadas — cole no chat do agente!");
+}
+function limparRespostas(){
+  RESP={}; localStorage.removeItem(RESP_KEY);
+  DECS.forEach(d=>{const o=$("obs-"+d.id);if(o)o.value="";aplicarResposta(d.id);});
+  mostrarToast("Respostas limpas.");
+}
+
+/* ============================== UTILITÁRIOS ============================== */
+function mostrarToast(msg){
+  $("toast-msg").textContent=msg;
+  $("toast").classList.add("show");
+  clearTimeout(mostrarToast._t);
+  mostrarToast._t=setTimeout(()=>$("toast").classList.remove("show"),3200);
+}
+function copiarTexto(txt,msg){
+  navigator.clipboard.writeText(txt).then(()=>mostrarToast(msg||"Copiado!"))
+    .catch(()=>mostrarToast("Erro ao copiar — selecione manualmente."));
+}
+function _protocolo(url){
+  const f=document.createElement("iframe");f.style.display="none";f.src=url;
+  document.body.appendChild(f);setTimeout(()=>f.remove(),500);
+}
+function abrirOuCopiarExplorer(caminhoWin){
+  copiarTexto('explorer /select,"'+caminhoWin+'"',"Comando copiado — Win+R para abrir no Explorer!");
+  _protocolo("flownc-cmd://explorer/select?"+encodeURIComponent(caminhoWin));
+}
+function abrirOuCopiarNotepad(caminhoWin){
+  copiarTexto('notepad "'+caminhoWin+'"',"Comando copiado — Win+R para abrir no Bloco de Notas!");
+  _protocolo("flownc-cmd://notepad?"+encodeURIComponent(caminhoWin));
+}
+</script>
+</body>
+</html>
