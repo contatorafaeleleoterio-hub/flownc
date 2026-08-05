@@ -64,6 +64,7 @@ programa longo, repetido em 2/4/6+ arquivos.
 ## 4. Onde está cada coisa
 
 **Na pasta isolada** (o agente de descoberta lê):
+- **`00-COMO-TRABALHAR.md` — as regras da entrevista**, escritas na voz do Mestre. Define o relay, a **regra de eliminação** (manual documenta o que a máquina faz; só o Mestre sabe o que a pessoa faz e por quê), como formular e o que é proibido. O `HANDOFF.md` de lá aponta para ele logo no topo, então ele é lido no início de toda sessão.
 - `CONTEXTO-PROBLEMA-FLOWNC.md` — o problema, versão agnóstica
 - `REGRAS-PAINEL-INDUSTRIAL - completo.md` — metodologia ISA-101
 - `RESPOSTA-02-PASSO-A-PASSO.md` — o passo a passo real, corrigido pelo Mestre etapa por etapa
@@ -115,13 +116,28 @@ arquivo do FlowNC. A resposta chega em primeira pessoa, voz do Mestre.
 - Se a resposta não estiver no `14`, **não invente** — devolva a pergunta ao Mestre no chat, em uma linha, e espere.
 - **Mostrar a resposta no chat antes de gravar**, para o Mestre corrigir. Ele é a fonte; você é o redator.
 
-### Padrão de qualidade exigido pelo Mestre (registrado na Pergunta 3)
+### A regra de eliminação — vale para você também
 
-Ele reprovou uma pergunta por ser de baixo valor e já respondida no material existente —
-*"equivalente a perguntar por que alguém mudaria o volume da TV"*. A exigência que ficou: o
-agente de descoberta deve **pesquisar manual de usinagem/programação CNC antes** e trazer só o
-que o material não responde. Se uma pergunta nova já estiver respondida no
-`RESPOSTA-02-PASSO-A-PASSO.md` ou no `14`, **aponte isso** em vez de responder de novo.
+**Manual documenta o que a máquina faz. Só o Mestre sabe o que a pessoa faz, e por quê.**
+
+Está escrita para o agente de descoberta em `00-COMO-TRABALHAR.md` §2, mas é o mesmo filtro que
+você aplica antes de redigir qualquer resposta:
+
+- **É semântica de código?** (o que faz `M7`/`M9`, `G54`–`G59` e qual é o padrão, estrutura de
+  cabeçalho, código modal e cancelamento, chamada de subprograma por fabricante) → **é manual**.
+  Não gaste linha do Mestre com isso, e não escreva como se fosse relato dele.
+- **É comportamento?** (frequência, quem faz, o que se decide e com base em quê, o que se evita,
+  o que custa caro, o que dá errado e como se descobre) → **só o Mestre tem**.
+
+**Precedente que ficou.** Ele reprovou a Pergunta 3 — *"equivalente a perguntar por que alguém
+mudaria o volume da TV"* — e depois reprovou uma resposta minha por outro motivo, pior: eu
+deduzi um comportamento a partir do canônico e **escrevi a dedução na primeira pessoa dele**,
+como se fosse experiência vivida.
+
+**Duas regras que saíram daí:**
+1. **Não escreva na voz do Mestre.** Redija em voz neutra e descritiva. As partes em primeira
+   pessoa são dele — ele manda a transcrição e você organiza sem mexer na lógica.
+2. **Dedução nunca vira relato.** Se você deduziu, marque 🔶 e diga que deduziu.
 
 ---
 
