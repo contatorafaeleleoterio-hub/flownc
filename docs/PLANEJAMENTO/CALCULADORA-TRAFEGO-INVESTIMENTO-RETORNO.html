@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC — Calculadora de Tráfego, Investimento e Retorno (protótipo admin)</title>
+<style>
+  /*
+    PROTÓTIPO — pensado pro PAINEL ADMINISTRATIVO (uso interno seu, não pra página de vendas).
+    Objetivo: responder "quanto tráfego mandar / quanto investir / quanto volta" com métricas
+    de verdade de lançamento (CAC, ROI, LTV, funil).
+
+    Ao integrar no painel real:
+    - --brand-blue / --accent-orange já são os hex reais da marca.
+    - --green / --gold / --red são um palpite pros semânticos que o seu 03-DESIGN-SYSTEM.html já define
+      (verde=saudável, dourado=atenção, vermelho=erro) — troque pelos hex exatos quando for portar.
+    - Como o app inteiro já roda como HTML dentro do QWebEngineView (web_bridge.py), esse bloco
+      pode entrar direto como uma tela/gaveta nova do painel, sem adaptação de arquitetura.
+  */
+  :root {
+    --brand-blue: #2E6BE6;
+    --accent-orange: #E85D04;
+    --on-accent: #21130A;
+    --green: #2E9E4F;
+    --gold: #D89A1B;
+    --red: #D64545;
+    --bg-page: #0B1220;
+    --bg-surface: #121B2E;
+    --bg-elevated: #16213A;
+    --bg-track: #1D2A45;
+    --border-soft: rgba(255,255,255,0.08);
+    --tx-1: #F5F7FA;
+    --tx-2: #AEB9CC;
+    --tx-3: #7C879C;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --t: 180ms;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px; background: var(--bg-page); color: var(--tx-1);
+    font-family: var(--sans); display: flex; justify-content: center;
+  }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  .calc {
+    width: 100%; max-width: 980px; background: var(--bg-surface);
+    border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 36px;
+  }
+  .calc__eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent-orange); margin: 0 0 8px;
+  }
+  .calc__title { font-size: 25px; margin: 0 0 8px; font-weight: 700; }
+  .calc__subtitle { color: var(--tx-2); margin: 0 0 28px; font-size: 15px; line-height: 1.5; max-width: 68ch; }
+
+  /* ---- toggles (segmented) ---- */
+  .toggle-row { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+  .toggle-row__label { font-size: 13px; color: var(--tx-2); }
+  .segmented { display: inline-flex; background: var(--bg-elevated); border-radius: 999px; padding: 4px; gap: 2px; }
+  .segmented--sm { padding: 3px; }
+  .segmented__opt {
+    font-size: 13px; padding: 8px 16px; border-radius: 999px; cursor: pointer; color: var(--tx-2);
+    transition: background var(--t), color var(--t); white-space: nowrap;
+  }
+  input[type=radio]:checked + .segmented__opt { background: var(--accent-orange); color: var(--on-accent); font-weight: 600; }
+  input[type=radio]:focus-visible + .segmented__opt { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; gap: 28px; } }
+
+  .field { margin-bottom: 22px; }
+  .field:last-child { margin-bottom: 0; }
+  .field__label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 9px; }
+  .field__label { font-size: 14px; color: var(--tx-1); font-weight: 500; display: block; margin-bottom: 9px; }
+  .field__label-row .field__label { margin-bottom: 0; }
+  .field__value {
+    font-family: var(--mono); font-size: 13px; color: var(--accent-orange);
+    background: rgba(232,93,4,0.12); padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .field--driver { background: rgba(46,107,230,0.08); border: 1px solid rgba(46,107,230,0.3); border-radius: var(--radius-sm); padding: 14px 16px; }
+
+  input[type=range] {
+    -webkit-appearance: none; width: 100%; height: 4px; border-radius: 999px; background: var(--border-soft);
+    outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-orange);
+    border: 3px solid var(--bg-surface); box-shadow: 0 0 0 1px var(--accent-orange); cursor: pointer; transition: transform var(--t);
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--accent-orange);
+    border: 3px solid var(--bg-surface); box-shadow: 0 0 0 1px var(--accent-orange); cursor: pointer;
+  }
+  input[type=range]:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 6px; }
+
+  input[type=number] {
+    width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-soft); color: var(--tx-1);
+    font-family: var(--mono); font-size: 15px; padding: 10px 12px; border-radius: var(--radius-sm);
+  }
+  input[type=number]:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; border-color: var(--brand-blue); }
+
+  /* ---- funil visual ---- */
+  .funnel { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .funnel__row { display: flex; align-items: center; gap: 14px; }
+  .funnel__track { flex: 1; height: 38px; background: var(--bg-track); border-radius: 8px; overflow: hidden; }
+  .funnel__bar {
+    height: 100%; min-width: 44px; border-radius: 8px; background: var(--tx-3);
+    display: flex; align-items: center; padding-left: 12px; font-family: var(--mono); font-weight: 700;
+    font-size: 14px; color: var(--tx-1); transition: width 300ms ease;
+  }
+  .funnel__bar--blue { background: var(--brand-blue); }
+  .funnel__bar--orange { background: var(--accent-orange); color: var(--on-accent); }
+  .funnel__tag { width: 138px; flex-shrink: 0; font-size: 13px; color: var(--tx-2); }
+  .funnel__tag small { display: block; color: var(--tx-3); font-family: var(--mono); font-size: 11px; margin-top: 1px; }
+
+  /* ---- métricas ---- */
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .metric { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 14px 16px; }
+  .metric__label { font-size: 12px; color: var(--tx-2); margin: 0 0 4px; }
+  .metric__value { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--tx-1); margin: 0; }
+  .metric--highlight { background: var(--accent-orange); grid-column: span 2; }
+  .metric--highlight .metric__label { color: var(--on-accent); opacity: .75; }
+  .metric--highlight .metric__value { color: var(--on-accent); font-size: 26px; }
+
+  .health {
+    display: flex; align-items: center; gap: 10px; background: var(--bg-elevated);
+    border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--tx-1); line-height: 1.5;
+  }
+  .health__dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--tx-3); }
+  .health--good .health__dot { background: var(--green); }
+  .health--warn .health__dot { background: var(--gold); }
+  .health--bad .health__dot { background: var(--red); }
+
+  .calc__disclaimer { font-size: 12px; color: var(--tx-3); margin-top: 24px; line-height: 1.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="calc" role="group" aria-labelledby="calcTitle">
+    <p class="calc__eyebrow">Painel · Métricas de lançamento</p>
+    <h3 class="calc__title" id="calcTitle">Tráfego, investimento e retorno</h3>
+    <p class="calc__subtitle">Modele o funil de aquisição do beta ao cliente pagante: quanto mandar de tráfego, quanto investir, e quanto isso deve voltar — antes de colocar dinheiro em mídia de verdade.</p>
+
+    <div class="toggle-row">
+      <span class="toggle-row__label">Eu quero:</span>
+      <div class="segmented" role="radiogroup" aria-label="Direção do cálculo">
+        <input type="radio" name="calcMode" id="modeInvest" value="invest" checked class="visually-hidden">
+        <label for="modeInvest" class="segmented__opt">Investir e ver o retorno</label>
+        <input type="radio" name="calcMode" id="modeGoal" value="goal" class="visually-hidden">
+        <label for="modeGoal" class="segmented__opt">Bater uma meta de faturamento</label>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="inputs-col">
+
+        <div class="field field--driver">
+          <label class="field__label" id="driverLabel" for="driverInput">Quanto vai investir em mídia (R$)</label>
+          <input type="number" id="driverInput" min="0" step="50" value="1000">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="cpc">CPC médio — custo por clique (R$)</label>
+          <input type="number" id="cpc" min="0.1" step="0.1" value="1.5">
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <label class="field__label" for="conv1">Conversão visitante → lead (e-mail)</label>
+            <span class="field__value" id="conv1Out">6%</span>
+          </div>
+          <input type="range" id="conv1" min="1" max="20" step="0.5" value="6">
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <label class="field__label" for="conv2">Conversão lead → cliente pagante</label>
+            <span class="field__value" id="conv2Out">15%</span>
+          </div>
+          <input type="range" id="conv2" min="1" max="50" step="1" value="15">
+        </div>
+
+        <div class="field">
+          <span class="field__label">Modelo de cobrança</span>
+          <div class="segmented segmented--sm" role="radiogroup" aria-label="Modelo de cobrança">
+            <input type="radio" name="billMode" id="billOnce" value="once" checked class="visually-hidden">
+            <label for="billOnce" class="segmented__opt">Pagamento único</label>
+            <input type="radio" name="billMode" id="billSub" value="sub" class="visually-hidden">
+            <label for="billSub" class="segmented__opt">Assinatura</label>
+          </div>
+        </div>
+
+        <div class="field" id="onceFields">
+          <label class="field__label" for="priceOnce">Preço da licença (R$)</label>
+          <input type="number" id="priceOnce" min="0" step="10" value="497">
+        </div>
+
+        <div id="subFields" style="display:none;">
+          <div class="field">
+            <label class="field__label" for="priceMonthly">Preço mensal (R$)</label>
+            <input type="number" id="priceMonthly" min="0" step="5" value="79">
+          </div>
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="retention">Retenção média (meses)</label>
+              <span class="field__value" id="retentionOut">8 meses</span>
+            </div>
+            <input type="range" id="retention" min="1" max="36" step="1" value="8">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="results-col">
+
+        <div class="funnel">
+          <div class="funnel__row">
+            <div class="funnel__track"><div class="funnel__bar" id="barVisitantes" style="width:100%;"><span id="visitantesOut">666</span></div></div>
+            <div class="funnel__tag">Visitantes</div>
+          </div>
+          <div class="funnel__row">
+            <div class="funnel__track"><div class="funnel__bar funnel__bar--blue" id="barLeads" style="width:38%;"><span id="leadsOut">40</span></div></div>
+            <div class="funnel__tag">Leads <small><span id="conv1TagOut">6%</span></small></div>
+          </div>
+          <div class="funnel__row">
+            <div class="funnel__track"><div class="funnel__bar funnel__bar--orange" id="barClientes" style="width:15%;"><span id="clientesOut">6</span></div></div>
+            <div class="funnel__tag">Clientes <small><span id="conv2TagOut">15%</span></small></div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric metric--highlight">
+            <p class="metric__label" id="metricALabel">Faturamento projetado</p>
+            <p class="metric__value" id="metricAOut">R$ 2.982</p>
+          </div>
+          <div class="metric">
+            <p class="metric__label" id="metricBLabel">Lucro líquido</p>
+            <p class="metric__value" id="metricBOut">R$ 1.982</p>
+          </div>
+          <div class="metric">
+            <p class="metric__label">ROI</p>
+            <p class="metric__value" id="roiOut">198%</p>
+          </div>
+          <div class="metric">
+            <p class="metric__label">CAC — custo por cliente</p>
+            <p class="metric__value" id="cacOut">R$ 167</p>
+          </div>
+          <div class="metric" id="ltvMetric" style="display:none;">
+            <p class="metric__label">LTV — valor do cliente</p>
+            <p class="metric__value" id="ltvOut">R$ 632</p>
+          </div>
+          <div class="metric" id="ltvCacMetric" style="display:none;">
+            <p class="metric__label">Relação LTV : CAC</p>
+            <p class="metric__value" id="ltvCacOut">3,8x</p>
+          </div>
+        </div>
+
+        <div class="health" id="healthBadge">
+          <span class="health__dot"></span>
+          <span id="healthText">Funil saudável — retorno acima de 100% sobre o investido.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="calc__disclaimer">
+      Modelo simplificado (funil linear, sem sazonalidade nem custo de ferramenta de anúncio). Visitantes/leads/clientes são arredondados na tela, mas os valores em R$ usam a fração exata por trás — pequenas diferenças de centavos entre o que aparece e uma conta manual são esperadas. Ajuste as taxas de conversão assim que tiver dado real de campanha/beta.
+    </p>
+
+    <p class="visually-hidden" id="srSummary" aria-live="polite"></p>
+  </div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  function safe(n) { return (isFinite(n) && !isNaN(n)) ? n : 0; }
+
+  function fmtBRL(v) {
+    v = safe(v);
+    return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  }
+  function fmtInt(v) {
+    v = Math.round(safe(v));
+    return v.toLocaleString('pt-BR');
+  }
+  function fmtRatio(v) {
+    if (!isFinite(v) || isNaN(v)) return '—';
+    return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'x';
+  }
+  function fmtPct(v) {
+    v = safe(v);
+    return Math.round(v) + '%';
+  }
+
+  var driverInput = $('driverInput');
+  var driverLabel = $('driverLabel');
+  var cpc = $('cpc');
+  var conv1 = $('conv1');
+  var conv2 = $('conv2');
+  var priceOnce = $('priceOnce');
+  var priceMonthly = $('priceMonthly');
+  var retention = $('retention');
+
+  var modeInvest = $('modeInvest');
+  var modeGoal = $('modeGoal');
+  var billOnce = $('billOnce');
+  var billSub = $('billSub');
+
+  var DEFAULT_INVEST = 1000;
+  var DEFAULT_GOAL = 10000;
+
+  function onModeChange() {
+    var isGoal = modeGoal.checked;
+    driverLabel.textContent = isGoal ? 'Quanto quer faturar (R$)' : 'Quanto vai investir em mídia (R$)';
+    driverInput.value = isGoal ? DEFAULT_GOAL : DEFAULT_INVEST;
+    calculate();
+  }
+
+  function onBillChange() {
+    var isSub = billSub.checked;
+    $('onceFields').style.display = isSub ? 'none' : 'block';
+    $('subFields').style.display = isSub ? 'block' : 'none';
+    $('ltvMetric').style.display = isSub ? 'block' : 'none';
+    $('ltvCacMetric').style.display = isSub ? 'block' : 'none';
+    calculate();
+  }
+
+  function getPricing() {
+    if (billSub.checked) {
+      var pm = Number(priceMonthly.value);
+      var months = Number(retention.value);
+      return { isSub: true, ltv: pm * months };
+    }
+    return { isSub: false, ltv: Number(priceOnce.value) };
+  }
+
+  function barWidthPct(value, base) {
+    if (base <= 0 || value <= 0) return 6;
+    var p = Math.sqrt(value / base) * 100;
+    return Math.min(100, Math.max(p, 10));
+  }
+
+  function healthInfo(roi, ltvCac, isSub) {
+    var tone, text;
+    if (roi < 0) {
+      tone = 'bad';
+      text = 'Prejuízo — com essas taxas, o retorno não cobre o investimento.';
+    } else if (roi < 100) {
+      tone = 'warn';
+      text = 'Cobre o investimento, mas com margem apertada — vale melhorar a conversão antes de escalar tráfego.';
+    } else {
+      tone = 'good';
+      text = 'Funil saudável — retorno acima de 100% sobre o investido.';
+    }
+    if (isSub && isFinite(ltvCac)) {
+      if (ltvCac < 1) {
+        tone = 'bad';
+        text += ' Além disso, o LTV é menor que o CAC: cada cliente custa mais do que gera.';
+      } else if (ltvCac < 3) {
+        if (tone === 'good') tone = 'warn';
+        text += ' Relação LTV:CAC abaixo de 3x pede atenção (referência de mercado: 3x ou mais).';
+      }
+    }
+    return { tone: tone, text: text };
+  }
+
+  function calculate() {
+    var rateCpc = Number(cpc.value);
+    var rateConv1 = Number(conv1.value) / 100;
+    var rateConv2 = Number(conv2.value) / 100;
+    var pricing = getPricing();
+    var isGoal = modeGoal.checked;
+    var driver = Number(driverInput.value);
+
+    var visitantes, leads, clientes, faturamento, investimento;
+
+    if (!isGoal) {
+      investimento = driver;
+      visitantes = rateCpc > 0 ? investimento / rateCpc : 0;
+      leads = visitantes * rateConv1;
+      clientes = leads * rateConv2;
+      faturamento = clientes * pricing.ltv;
+    } else {
+      faturamento = driver;
+      clientes = pricing.ltv > 0 ? faturamento / pricing.ltv : 0;
+      leads = rateConv2 > 0 ? clientes / rateConv2 : 0;
+      visitantes = rateConv1 > 0 ? leads / rateConv1 : 0;
+      investimento = visitantes * rateCpc;
+    }
+
+    var lucro = faturamento - investimento;
+    var roi = investimento > 0 ? (lucro / investimento) * 100 : 0;
+    var cac = clientes > 0.0001 ? investimento / clientes : NaN;
+    var ltvCac = (isFinite(cac) && cac > 0) ? pricing.ltv / cac : NaN;
+
+    // funil
+    conv1.parentElement && ($('conv1Out').textContent = conv1.value + '%');
+    $('conv2Out').textContent = conv2.value + '%';
+    $('conv1TagOut').textContent = conv1.value + '%';
+    $('conv2TagOut').textContent = conv2.value + '%';
+    $('retentionOut').textContent = retention.value + ' meses';
+
+    $('visitantesOut').textContent = fmtInt(visitantes);
+    $('leadsOut').textContent = fmtInt(leads);
+    $('clientesOut').textContent = fmtInt(clientes);
+
+    $('barVisitantes').style.width = '100%';
+    $('barLeads').style.width = barWidthPct(leads, visitantes) + '%';
+    $('barClientes').style.width = barWidthPct(clientes, visitantes) + '%';
+
+    // métricas — rótulos mudam conforme a direção do cálculo
+    $('metricALabel').textContent = isGoal ? 'Investimento necessário' : 'Faturamento projetado';
+    $('metricAOut').textContent = fmtBRL(isGoal ? investimento : faturamento);
+    $('metricBLabel').textContent = isGoal ? 'Lucro projetado' : 'Lucro líquido';
+    $('metricBOut').textContent = fmtBRL(lucro);
+    $('roiOut').textContent = fmtPct(roi);
+    $('cacOut').textContent = isFinite(cac) ? fmtBRL(cac) : '—';
+    $('ltvOut').textContent = fmtBRL(pricing.ltv);
+    $('ltvCacOut').textContent = fmtRatio(ltvCac);
+
+    var health = healthInfo(roi, ltvCac, pricing.isSub);
+    var badge = $('healthBadge');
+    badge.className = 'health health--' + health.tone;
+    $('healthText').textContent = health.text;
+
+    return { faturamento: faturamento, investimento: investimento, lucro: lucro, roi: roi };
+  }
+
+  function announceSummary() {
+    var r = calculate();
+    $('srSummary').textContent = 'Resultado atualizado: lucro de ' + fmtBRL(r.lucro) + ', ROI de ' + fmtPct(r.roi) + '.';
+  }
+
+  [cpc, conv1, conv2, priceOnce, priceMonthly, retention, driverInput].forEach(function (el) {
+    el.addEventListener('input', calculate);
+    el.addEventListener('change', announceSummary);
+  });
+  [modeInvest, modeGoal].forEach(function (el) { el.addEventListener('change', onModeChange); });
+  [billOnce, billSub].forEach(function (el) { el.addEventListener('change', onBillChange); });
+
+  calculate();
+})();
+</script>
+
+</body>
+</html>
