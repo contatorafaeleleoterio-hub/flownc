@@ -1,0 +1,285 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .wf{font-family:"IBM Plex Sans",system-ui,sans-serif;background:#0E1421;color:#E9EEF6;width:100%;min-height:580px;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;border:1px solid #2A3543}
+  .wf-topbar{height:40px;background:#161E2C;border-bottom:1px solid #2A3543;display:flex;align-items:center;padding:0 12px;gap:10px;flex-shrink:0}
+  .wf-topbar .brand{font-weight:800;font-style:italic;font-size:13px;color:#5AA0FF;letter-spacing:-.02em}
+  .wf-topbar .brand span{color:#F26511}
+  .wf-topbar .breadcrumb{font-size:11px;color:#7E8DA3;margin-left:6px}
+  .wf-topbar .breadcrumb b{color:#A6B3C6}
+  .wf-body{display:flex;flex:1;overflow:hidden}
+  .wf-nav{width:44px;background:#0C1320;border-right:1px solid #2A3543;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex-shrink:0}
+  .wf-nav .ni{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#7E8DA3;cursor:pointer;transition:.12s}
+  .wf-nav .ni:hover{background:#1E2838;color:#A6B3C6}
+  .wf-nav .ni.active{background:#F26511;color:#21130A}
+  .wf-nav .ni-label{font-size:8px;color:#7E8DA3;text-align:center;margin-top:1px;line-height:1.2;max-width:40px}
+  .wf-center{display:flex;flex:1;overflow:hidden;gap:0}
+
+  .wf-drawer{width:220px;background:#161E2C;border-right:1px solid #2A3543;display:flex;flex-direction:column;flex-shrink:0}
+  .wf-drawer .dh{padding:10px 12px 8px;border-bottom:1px solid #2A3543;display:flex;align-items:center;justify-content:space-between}
+  .wf-drawer .dh-title{font-size:11px;font-weight:700;color:#7E8DA3;text-transform:uppercase;letter-spacing:.06em}
+  .wf-drawer .dh-close{font-size:9px;color:#7E8DA3;cursor:pointer;background:#1E2838;border:1px solid #2A3543;border-radius:4px;padding:3px 6px}
+  .wf-drawer .dpath{padding:8px 12px;font-size:10px;color:#5AA0FF;display:flex;align-items:center;gap:4px;border-bottom:1px solid #2A3543;background:#0C1320}
+  .wf-drawer .dpath span{color:#7E8DA3}
+  .wf-drawer .dfile{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:11px;color:#A6B3C6;cursor:pointer;transition:.1s;border-bottom:1px solid #1E2838}
+  .wf-drawer .dfile:hover{background:#1E2838}
+  .wf-drawer .dfile .chk{width:14px;height:14px;border-radius:3px;border:1px solid #3C4A5C;flex-shrink:0}
+  .wf-drawer .dfile .chk.on{background:#F26511;border-color:#F26511}
+  .wf-drawer .dfile .fname{font-family:"IBM Plex Mono",monospace;font-size:10px}
+  .wf-drawer .dfile .fext{color:#5A6A7C;font-size:9px}
+  .wf-drawer .dbtn{margin:10px 12px;background:#F26511;color:#21130A;font-size:11px;font-weight:700;border:none;border-radius:6px;padding:8px;text-align:center;cursor:pointer;transition:.12s}
+  .wf-drawer .dbtn:hover{background:#FF7A2E}
+  .wf-drawer .dannotation{padding:8px 12px;font-size:9px;color:#5A6A7C;line-height:1.4;border-top:1px solid #1E2838;margin-top:auto}
+
+  .wf-worklist{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+  .wf-wl-header{padding:10px 14px 8px;border-bottom:1px solid #2A3543;display:flex;align-items:center;gap:8px;background:#161E2C;flex-shrink:0}
+  .wf-wl-header .wl-title{font-size:12px;font-weight:700;color:#E9EEF6}
+  .wf-wl-header .wl-count{font-size:10px;color:#7E8DA3;background:#1E2838;border:1px solid #2A3543;border-radius:10px;padding:2px 7px}
+  .wf-wl-header .wl-selall{margin-left:auto;font-size:10px;color:#5AA0FF;cursor:pointer}
+  .wf-wl-list{flex:1;overflow-y:auto;padding:6px}
+  .wf-wl-list::-webkit-scrollbar{width:3px}
+  .wf-wl-list::-webkit-scrollbar-thumb{background:#2A3543;border-radius:99px}
+
+  .prog-item{background:#161E2C;border:1px solid #2A3543;border-radius:6px;margin-bottom:5px;overflow:hidden;cursor:pointer;transition:.1s}
+  .prog-item:hover{border-color:#3C4A5C}
+  .prog-item.selected{border-color:#F26511;background:#2A1E14}
+  .prog-item.expanded{border-color:#5AA0FF}
+  .prog-row{display:flex;align-items:center;gap:8px;padding:8px 10px}
+  .prog-chk{width:15px;height:15px;border-radius:3px;border:1px solid #3C4A5C;flex-shrink:0}
+  .prog-chk.on{background:#F26511;border-color:#F26511}
+  .prog-name{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;color:#E9EEF6;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prog-badges{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .badge{font-size:8px;font-weight:700;border-radius:4px;padding:2px 5px;white-space:nowrap;border:1px solid}
+  .badge.sub{background:#2A1E14;border-color:#5A3A1E;color:#F26511}
+  .badge.rem{background:#2A1816;border-color:#5A2A26;color:#FB7065}
+  .badge.ins{background:#15251C;border-color:#2E5A38;color:#62D27D}
+  .badge.ver{background:#11223A;border-color:#244A70;color:#5AA0FF}
+  .prog-arrow{font-size:10px;color:#7E8DA3;transition:.15s}
+  .prog-item.expanded .prog-arrow{transform:rotate(90deg)}
+
+  .prog-detail{background:#0C1320;border-top:1px solid #2A3543;padding:8px 10px;display:none}
+  .prog-item.expanded .prog-detail{display:block}
+  .pd-title{font-size:9px;font-weight:700;color:#7E8DA3;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .pd-action{display:flex;align-items:center;gap:6px;padding:5px 8px;background:#161E2C;border:1px solid #2A3543;border-radius:5px;margin-bottom:4px}
+  .pd-action .pa-type{font-size:9px;font-weight:700;color:#F26511;width:28px;flex-shrink:0}
+  .pd-action .pa-desc{font-size:9px;font-family:"IBM Plex Mono",monospace;color:#A6B3C6;flex:1}
+  .pd-action .pa-edit{font-size:8px;color:#5AA0FF;cursor:pointer}
+  .pd-action .pa-del{font-size:8px;color:#FB7065;cursor:pointer}
+  .pd-editor-btn{margin-top:6px;display:flex;align-items:center;gap:5px;font-size:9px;color:#5AA0FF;cursor:pointer;padding:4px 6px;border:1px solid #244A70;border-radius:4px;background:#11223A;width:fit-content}
+
+  .wf-config{width:240px;background:#161E2C;border-left:1px solid #2A3543;display:flex;flex-direction:column;flex-shrink:0}
+  .wf-config .ch{padding:10px 12px 8px;border-bottom:1px solid #2A3543;display:flex;align-items:center;gap:6px}
+  .wf-config .ch-title{font-size:12px;font-weight:700;color:#E9EEF6}
+  .wf-config .seg{display:flex;border:1px solid #2A3543;border-radius:5px;overflow:hidden;margin:8px 12px}
+  .wf-config .segb{flex:1;text-align:center;font-size:9px;font-weight:700;padding:5px 2px;cursor:pointer;background:#1E2838;color:#7E8DA3;border:none;transition:.1s;border-right:1px solid #2A3543}
+  .wf-config .segb:last-child{border-right:none}
+  .wf-config .segb.on{background:#F26511;color:#21130A}
+  .wf-config .cfield{margin:0 12px 8px;display:flex;flex-direction:column;gap:3px}
+  .wf-config .cfield label{font-size:9px;font-weight:700;color:#7E8DA3;text-transform:uppercase;letter-spacing:.05em}
+  .wf-config .cfield .inp{height:32px;background:#0C1320;border:1px solid #2A3543;border-radius:5px;padding:0 8px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:#E9EEF6;display:flex;align-items:center;gap:4px}
+  .wf-config .cfield .inp .arrow{color:#7E8DA3;font-size:12px}
+  .wf-config .cfield .inp .val{color:#F26511}
+  .wf-config .cfield .inp .val2{color:#62D27D}
+  .wf-config .scope-label{padding:0 12px 4px;font-size:9px;font-weight:700;color:#7E8DA3;text-transform:uppercase;letter-spacing:.05em}
+  .wf-config .scope-info{margin:0 12px 8px;padding:6px 8px;background:#0C1320;border:1px solid #2A3543;border-radius:5px;font-size:10px;color:#A6B3C6}
+  .wf-config .scope-info span{color:#E9EEF6;font-weight:700}
+  .wf-config .add-btn{margin:0 12px 12px;background:#F26511;color:#21130A;font-size:11px;font-weight:700;border:none;border-radius:6px;padding:9px;text-align:center;cursor:pointer;transition:.12s}
+  .wf-config .add-btn:hover{background:#FF7A2E}
+  .wf-config .saved-label{padding:0 12px 4px;font-size:9px;font-weight:700;color:#7E8DA3;text-transform:uppercase;letter-spacing:.05em;border-top:1px solid #2A3543;padding-top:8px}
+  .wf-config .saved-item{display:flex;align-items:center;gap:6px;padding:5px 12px;font-size:10px;color:#A6B3C6;cursor:pointer;transition:.1s}
+  .wf-config .saved-item:hover{background:#1E2838}
+  .wf-config .saved-dot{width:6px;height:6px;border-radius:50%;background:#F26511;flex-shrink:0}
+  .wf-config .config-annotation{padding:8px 12px;font-size:9px;color:#5A6A7C;line-height:1.5;border-top:1px solid #1E2838;margin-top:auto}
+
+  .wf-footer{height:44px;background:#0C1320;border-top:1px solid #2A3543;display:flex;align-items:center;padding:0 12px;gap:10px;flex-shrink:0}
+  .wf-footer .status{font-size:10px;color:#7E8DA3;flex:1}
+  .wf-footer .status b{color:#A6B3C6}
+  .wf-footer .status .ok{color:#62D27D}
+  .wf-footer .fbtn{height:30px;border-radius:5px;font-size:11px;font-weight:700;padding:0 14px;cursor:pointer;border:1px solid;transition:.12s}
+  .wf-footer .fbtn.ghost{background:transparent;border-color:#3C4A5C;color:#A6B3C6}
+  .wf-footer .fbtn.ghost:hover{background:#1E2838}
+  .wf-footer .fbtn.primary{background:#F26511;border-color:#F26511;color:#21130A}
+  .wf-footer .fbtn.primary:hover{background:#FF7A2E}
+  .wf-footer .fbtn.primary.locked{background:#2A3543;border-color:#2A3543;color:#5A6A7C;cursor:not-allowed}
+
+  .zone-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#3C4A5C;padding:4px 8px;background:#0C1320;border-bottom:1px dashed #1E2838}
+
+  .editor-strip{background:#0B111B;border-top:1px solid #244A70;padding:0;display:none}
+  .editor-strip.open{display:block}
+  .editor-header{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #1E2838;background:#0C1320}
+  .editor-header .eh-name{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;color:#5AA0FF}
+  .editor-header .eh-close{margin-left:auto;font-size:9px;color:#7E8DA3;cursor:pointer;background:#1E2838;border:1px solid #2A3543;border-radius:3px;padding:2px 6px}
+  .editor-body{display:grid;grid-template-columns:36px 1fr;height:90px;overflow:hidden}
+  .editor-gutter{background:#0C1320;padding:8px 6px;font-family:"IBM Plex Mono",monospace;font-size:9px;color:#3C4A5C;text-align:right;line-height:16px;border-right:1px solid #1E2838}
+  .editor-code{padding:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:10px;line-height:16px;color:#A6B3C6;overflow:hidden}
+  .editor-code .hl{background:rgba(242,101,17,.15);color:#F26511;display:inline}
+  .editor-code .cur{background:rgba(90,160,255,.12);box-shadow:inset 2px 0 0 #5AA0FF;display:block}
+</style>
+
+<div class="wf">
+  <div class="wf-topbar">
+    <span class="brand">Flow<span>NC</span></span>
+    <span class="breadcrumb">— <b>Edições em Lote</b></span>
+    <div style="margin-left:auto;display:flex;gap:6px">
+      <div style="width:8px;height:8px;border-radius:50%;background:#2A3543"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#2A3543"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#2A3543"></div>
+    </div>
+  </div>
+
+  <div class="wf-body">
+    <div class="wf-nav">
+      <div class="ni active" title="Edições em Lote">LT</div>
+      <div class="ni" title="Editor 2D">ED</div>
+      <div class="ni" title="Verificador em Lote">VL</div>
+      <div style="flex:1"></div>
+      <div class="ni" title="Configurações">CF</div>
+    </div>
+
+    <div class="wf-center">
+      <div class="wf-drawer">
+        <div class="zone-label">① gaveta de arquivos</div>
+        <div class="wf-drawer">
+          <div class="dh">
+            <span class="dh-title">Pasta ativa</span>
+            <span class="dh-close">← fechar</span>
+          </div>
+          <div class="dpath"><span>C:\CNC\</span>PROG_G54</div>
+          <div class="dfile"><span class="chk on"></span><span class="fname">PROG_0008<span class="fext">.NC</span></span></div>
+          <div class="dfile"><span class="chk on"></span><span class="fname">PROG_0012<span class="fext">.NC</span></span></div>
+          <div class="dfile"><span class="chk"></span><span class="fname">PROG_0042<span class="fext">.NC</span></span></div>
+          <div class="dfile"><span class="chk on"></span><span class="fname">PROG_0110<span class="fext">.NC</span></span></div>
+          <div class="dfile"><span class="chk"></span><span class="fname">PROG_0111<span class="fext">.NC</span></span></div>
+          <div class="dbtn">↓ Importar selecionados (3)</div>
+          <div class="dannotation">Expande pela esquerda sobre a área de trabalho · fecha após importar · espelho da pasta nativa Windows</div>
+        </div>
+      </div>
+
+      <div class="wf-worklist">
+        <div class="zone-label">② área de trabalho — programas importados</div>
+        <div class="wf-wl-header">
+          <span class="wl-title">Programas</span>
+          <span class="wl-count">4 importados</span>
+          <span class="wl-selall">Selecionar todos</span>
+        </div>
+        <div class="wf-wl-list">
+
+          <div class="prog-item selected">
+            <div class="prog-row">
+              <span class="prog-chk on"></span>
+              <span class="prog-name">PROG_0008.NC</span>
+              <div class="prog-badges">
+                <span class="badge sub">SUB ×2</span>
+                <span class="badge rem">REM ×1</span>
+              </div>
+              <span class="prog-arrow">▶</span>
+            </div>
+          </div>
+
+          <div class="prog-item expanded">
+            <div class="prog-row">
+              <span class="prog-chk on"></span>
+              <span class="prog-name">PROG_0012.NC</span>
+              <div class="prog-badges">
+                <span class="badge sub">SUB ×1</span>
+                <span class="badge ver">VER ×1</span>
+              </div>
+              <span class="prog-arrow">▶</span>
+            </div>
+            <div class="prog-detail">
+              <div class="pd-title">Ações configuradas</div>
+              <div class="pd-action">
+                <span class="pa-type">SUB</span>
+                <span class="pa-desc">G54 → G55</span>
+                <span class="pa-edit">editar</span>
+                <span class="pa-del">remover</span>
+              </div>
+              <div class="pd-action">
+                <span class="pa-type" style="color:#5AA0FF">VER</span>
+                <span class="pa-desc">M08 presente?</span>
+                <span class="pa-edit">editar</span>
+                <span class="pa-del">remover</span>
+              </div>
+              <div class="pd-editor-btn">↗ abrir no editor</div>
+            </div>
+          </div>
+
+          <div class="prog-item">
+            <div class="prog-row">
+              <span class="prog-chk"></span>
+              <span class="prog-name">PROG_0042.NC</span>
+              <div class="prog-badges">
+                <span class="badge ins">INS ×1</span>
+              </div>
+              <span class="prog-arrow">▶</span>
+            </div>
+          </div>
+
+          <div class="prog-item">
+            <div class="prog-row">
+              <span class="prog-chk"></span>
+              <span class="prog-name">PROG_0110.NC</span>
+              <div class="prog-badges"></div>
+              <span class="prog-arrow">▶</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="editor-strip open">
+          <div class="zone-label">③ editor inline (expansível)</div>
+          <div class="editor-header">
+            <span class="eh-name">PROG_0012.NC</span>
+            <span style="font-size:9px;color:#244A70;background:#11223A;border:1px solid #244A70;border-radius:3px;padding:1px 5px">editor</span>
+            <span class="eh-close">✕ fechar</span>
+          </div>
+          <div class="editor-body">
+            <div class="editor-gutter">101<br>102<br>103<br>104<br>105</div>
+            <div class="editor-code">
+              <span>N101 <span class="hl">G54</span> G90 G17</span><br>
+              <span class="cur">N102 T01 M06</span><br>
+              <span>N103 M08 S2500</span><br>
+              <span>N104 G00 X0 Y0</span><br>
+              <span>N105 M30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-config">
+        <div class="zone-label">④ painel de configuração (fixo 320px)</div>
+        <div class="ch">
+          <span class="ch-title">Nova ação</span>
+        </div>
+        <div class="seg">
+          <button class="segb on">SUB</button>
+          <button class="segb">REM</button>
+          <button class="segb">INS</button>
+          <button class="segb">VER</button>
+        </div>
+        <div class="cfield">
+          <label>Substituir</label>
+          <div class="inp"><span class="val">G54</span><span class="arrow">→</span><span class="val2">G55</span></div>
+        </div>
+        <div class="cfield">
+          <label>Borda CNC</label>
+          <div class="inp" style="font-size:9px;color:#62D27D">✓ palavra completa — G54 ≠ G540</div>
+        </div>
+        <div class="scope-label">Programas marcados</div>
+        <div class="scope-info"><span>2 selecionados</span> — PROG_0008, PROG_0012</div>
+        <div class="add-btn">+ Adicionar à seleção</div>
+        <div class="saved-label">Configurações salvas</div>
+        <div class="saved-item"><span class="saved-dot"></span>G54 → G55</div>
+        <div class="saved-item"><span class="saved-dot" style="background:#5AA0FF"></span>Verificar M08</div>
+        <div class="config-annotation">Campos mudam conforme o tipo de ação · 320px fixos · área de trabalho absorve o espaço restante</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-footer">
+    <div class="zone-label" style="background:transparent;border:none;padding:0;font-size:8px">⑤ rodapé fixo</div>
+    <div class="status"><b>3 ações</b> · <b>4 programas</b> · <span class="ok">sem conflitos</span></div>
+    <button class="fbtn ghost">Conferir</button>
+    <button class="fbtn primary locked">Publicar ↗</button>
+  </div>
+</div>

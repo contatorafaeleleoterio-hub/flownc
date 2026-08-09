@@ -1,0 +1,132 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FlowNC - Relatorio de Melhorias</title>
+<style>
+  :root { --blue:#0B5FA5; --orange:#E85D04; --ink:#1f2430; --muted:#5b6472; --line:#e6e8ec; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; max-width:880px;
+         margin:0 auto; padding:40px 24px 80px; color:var(--ink); line-height:1.62; background:#fff; }
+  .banner { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+            border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin-bottom:28px; }
+  h1 { color:var(--blue); font-size:30px; line-height:1.2; margin:.4em 0 .3em; }
+  h2 { color:var(--blue); font-size:23px; margin:1.8em 0 .5em; padding-bottom:.25em; border-bottom:2px solid var(--line); }
+  h3 { color:var(--orange); font-size:18px; margin:1.4em 0 .35em; }
+  a { color:var(--orange); }
+  code { background:#f4f6f8; color:#b1370a; padding:.12em .4em; border-radius:5px;
+         font-family:Consolas,Menlo,monospace; font-size:.92em; }
+  blockquote { border-left:4px solid var(--orange); background:#fff7f0; margin:1em 0;
+               padding:.6em 1em; border-radius:0 8px 8px 0; color:#3a3f4b; }
+  blockquote code { background:#ffe9d8; }
+  table { border-collapse:collapse; width:100%; margin:1.2em 0; font-size:.95em; }
+  th { background:var(--blue); color:#fff; text-align:left; padding:10px 12px; }
+  td { border:1px solid var(--line); padding:10px 12px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fafbfc; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.2em 0; }
+  ul { padding-left:1.3em; }
+  li { margin:.25em 0; }
+</style>
+</head><body><div class="banner">Relatorio &middot; FlowNC &middot; Melhorias de Monetizacao e Pagina de Vendas</div><h1>Relatório de Melhorias — Monetização &amp; Página de Vendas (FlowNC)</h1>
+<p><strong>Data:</strong> 2026-06-15 · <strong>Commit:</strong> <code>4f4a55e</code> · <strong>Arquivos:</strong> <code>docs/PEPMLS.md</code>, <code>docs/PAGINA-DE-VENDAS.md</code>, <code>docs/MONETIZACAO.md</code></p>
+<h2>Resumo</h2>
+<p>Em uma frase: revisei o protocolo de monetização (PEPMLS) e a página de vendas, <strong>corrigi promessas falsas de segurança</strong>, adicionei a feature nova <strong>"Renomear em lote"</strong> e apliquei técnicas de copy e preço validadas por pesquisa.</p>
+<hr />
+<h2>1. Protocolo PEPMLS (v1 → v2.0)</h2>
+<h3>Erros corrigidos</h3>
+<ul>
+<li><strong>Contradição</strong> "sem detalhes técnicos" × Etapa 4 (que listava componentes técnicos) → reescrito para nomear <em>capacidades e decisões</em>, nunca ferramenta/código.</li>
+<li><strong>Viés web:</strong> dizia ser neutro a tecnologias, mas as etapas assumiam web → adicionada bifurcação <strong>web × desktop × mobile/API</strong>.</li>
+<li><strong>Restrição proibia exemplos</strong> (deixava a análise abstrata e inútil) → agora permite categorias + 1 exemplo ilustrativo.</li>
+<li><strong>Faltava entrada (inputs)</strong> → nova Etapa 0: produto/público/formato/região fiscal; se faltar, declarar suposição.</li>
+</ul>
+<h3>Lacunas preenchidas</h3>
+<ul>
+<li>Validação de <strong>disposição a pagar</strong> (antes de montar a cobrança).</li>
+<li><strong>Precificação e posicionamento</strong> (modelo de receita, métrica de valor, tiers).</li>
+<li><strong>Aquisição / go-to-market</strong> — estava 100% ausente.</li>
+<li><strong>Jurídico e fiscal</strong> (LGPD, termos, nota fiscal/MEI, imposto).</li>
+<li><strong>Métricas e pós-venda</strong> (conversão, churn, MRR, CAC/LTV, suporte).</li>
+</ul>
+<h3>Técnicas validadas incorporadas</h3>
+<p>Merchant of Record × gateway de pagamento; preço por valor + métrica de valor; tiers Good-Better-Best; freemium × teste grátis (quando usar cada); janela de lançamento 30–90 dias; 4 pilares de GTM; build-in-public / Product Hunt / comunidades.</p>
+<blockquote>
+<p><strong>Resultado:</strong> o protocolo passou de <strong>6 para 12 etapas</strong> (0–11), cobrindo o funil inteiro.</p>
+</blockquote>
+<hr />
+<h2>2. Página de Vendas (v1 → v2)</h2>
+<h3>Correção crítica (factual)</h3>
+<p>A página vendia <strong>"backup versionado"</strong> e <strong>"Restaurar Originais"</strong> — recursos que <strong>não existem</strong>. A fonte de verdade (<code>docs/CONTEXTO-FLOWNC.md</code>) é explícita: <em>gravação atômica + dupla SHA-256, sem backup; "não criar backup no app"; Histórico é só registro</em>. Remover era obrigatório — promessa falsa em página de vendas destrói a confiança no nicho CNC.</p>
+<ul>
+<li><strong>Antes:</strong> segurança = "temos backup, dá pra restaurar".</li>
+<li><strong>Depois:</strong> segurança = <strong>prevenção</strong> → Borda CNC + Conferência exata antes de gravar + gravação atômica (ou grava o arquivo 100% íntegro, ou nem toca no original).</li>
+</ul>
+<h3>Feature nova adicionada</h3>
+<p><strong>Renomear programas em lote</strong> — auto-incremento (<code>O0001</code> → <code>O0002</code>…), renomeia o arquivo no disco junto, tudo-ou-nada, sem sobrescrever arquivo existente. Adicionada em Benefícios e no plano Pro.</p>
+<h3>Melhorias de copy</h3>
+<ul>
+<li>Headline orientada a <strong>resultado</strong> ("Edite 50 programas CNC numa tacada só") + alternativa A/B de dor.</li>
+<li>Nova seção <strong>"Como funciona em 3 passos"</strong> (clareza &gt; esperteza).</li>
+<li>Barra de prova social; estrutura PAS reforçada; especificidade com números reais.</li>
+</ul>
+<h3>Melhorias de oferta / preço</h3>
+<ul>
+<li>Plano <strong>anual</strong> (~2 meses grátis).</li>
+<li><strong>Ancoragem</strong> com a licença perpétua (faz a assinatura parecer barata).</li>
+<li>Linha de pagamento <strong>Stripe / Pix / Nota Fiscal</strong>.</li>
+<li><strong>Garantia de 30 dias</strong> destacada.</li>
+<li>FAQ ampliada (pagamento, garantia, offline) e corrigida (objeção "tem como desfazer?").</li>
+</ul>
+<h3>Alinhamento de documentos</h3>
+<p><code>docs/MONETIZACAO.md</code>: as 2 menções a "backup" viraram "gravação atômica + dupla SHA-256, sem backup".</p>
+<hr />
+<h2>3. Antes × Depois (a essência)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tema</th>
+<th style="text-align: left;">Antes</th>
+<th style="text-align: left;">Depois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Segurança</td>
+<td style="text-align: left;">Backup + Restaurar (<strong>falso</strong>)</td>
+<td style="text-align: left;">Prevenção: atômico + dupla SHA-256 + conferência</td>
+</tr>
+<tr>
+<td style="text-align: left;">Renomear em lote</td>
+<td style="text-align: left;">ausente</td>
+<td style="text-align: left;">feature destacada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preço</td>
+<td style="text-align: left;">só mensal</td>
+<td style="text-align: left;">mensal + anual + âncora perpétua</td>
+</tr>
+<tr>
+<td style="text-align: left;">Protocolo</td>
+<td style="text-align: left;">6 etapas, com lacunas</td>
+<td style="text-align: left;">12 etapas, funil completo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pagamento na página</td>
+<td style="text-align: left;">genérico</td>
+<td style="text-align: left;">Stripe / Pix / NF explícitos</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. O que NÃO foi feito (próximos passos sugeridos)</h2>
+<ul>
+<li>Construir a <strong>landing real</strong> em <code>site/</code> (segue <code>docs/PLANO-LANDING-PAGE.md</code>) — a prévia atual é só o roteiro de copy renderizado.</li>
+<li>Definir <strong>preços finais</strong> após o teste de demanda (hoje são preços de lançamento/hipótese).</li>
+<li>Coletar <strong>novos depoimentos reais</strong> conforme o beta avança.</li>
+</ul>
+<hr />
+<h2>5. Fontes da pesquisa (técnicas validadas)</h2>
+<ul>
+<li>Paddle — Merchant of Record: https://www.paddle.com/resources/how-to-evaluate-a-merchant-of-record</li>
+<li>Freemius — MoR para desenvolvedores: https://freemius.com/blog/best-merchant-of-record-software-developers/</li>
+<li>Maxio — SaaS pricing best practices: https://www.maxio.com/blog/guide-to-saas-pricing-models-strategies-and-best-practices</li>
+<li>Built This Week — Product launch checklist: https://www.builtthisweek.com/blog/product-launch-checklist-2025</li>
+<li>Hotmart — MEI para produtos digitais: https://hotmart.com/pt-br/blog/mei-para-vender-produtos-digitais</li>
+<li>eNotas — Nota fiscal de produtos digitais: https://enotas.com.br/blog/nota-fiscal-para-a-hotmart/</li>
+</ul></body></html>

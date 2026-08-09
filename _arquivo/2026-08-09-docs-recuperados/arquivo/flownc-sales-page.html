@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowNC - Editor de Lotes CNC | Edite 50 programas de uma vez</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Cores Precisão Laranja */
+            --color-bg: #F7F9FC;
+            --color-surface: #FFFFFF;
+            --color-header: #2B3A4A;
+            --color-text-primary: #1A2533;
+            --color-text-secondary: #4E6278;
+            --color-text-muted: #8FA5C2;
+            --color-btn-primary-bg: #E85D04;
+            --color-btn-primary-hover: #C94E00;
+            --color-btn-primary-active: #A83E00;
+            --color-border: #CCD4E0;
+            --color-status-success-text: #2D6B2D;
+            --color-status-warning-text: #A16207;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--color-header);
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #2563EB;
+        }
+
+        .logo span.orange {
+            color: var(--color-btn-primary-bg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-btn-primary-bg);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-btn-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(232, 93, 4, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-large {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #1a2533 0%, #2b3a4a 50%, #1a2533 100%);
+            color: white;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(232, 93, 4, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-superheadline {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-btn-primary-bg);
+            margin-bottom: 16px;
+        }
+
+        .hero-headline {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-headline .highlight {
+            color: var(--color-btn-primary-bg);
+        }
+
+        .hero-subheadline {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .hero-feature {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .hero-feature-icon {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--color-btn-primary-bg);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .hero-feature-text {
+            flex: 1;
+        }
+
+        .hero-feature-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .hero-feature-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-visual img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+            border-radius: 12px;
+        }
+
+        /* TRUST BAR */
+        .trust-bar {
+            background-color: var(--color-surface);
+            padding: 24px 40px;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .trust-bar strong {
+            color: var(--color-text-primary);
+        }
+
+        /* PAIN POINTS SECTION */
+        .pain-section {
+            padding: 80px 40px;
+            background-color: var(--color-surface);
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--color-text-primary);
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pain-card {
+            background: linear-gradient(135deg, #FFF3ED 0%, #FFF8F0 100%);
+            border: 1px solid #F0A87A;
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(232, 93, 4, 0.15);
+        }
+
+        .pain-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .pain-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .pain-problem {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(232, 93, 4, 0.2);
+        }
+
+        .pain-solution {
+            font-size: 14px;
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        .pain-solution strong {
+            color: var(--color-btn-primary-bg);
+        }
+
+        /* HOW IT WORKS */
+        .how-section {
+            padding: 80px 40px;
+            background-color: #F7F9FC;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            border-color: var(--color-btn-primary-bg);
+            box-shadow: 0 8px 24px rgba(232, 93, 4, 0.1);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background-color: var(--color-btn-primary-bg);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        /* BENEFITS SECTION */
+        .benefits-section {
+            padding: 80px 40px;
+            background-color: var(--color-surface);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 16px;
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #FFF3ED;
+            border: 2px solid var(--color-btn-primary-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .benefit-content p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* PRICING SECTION */
+        .pricing-section {
+            padding: 80px 40px;
+            background-color: #F7F9FC;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background-color: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-btn-primary-bg);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(232, 93, 4, 0.2);
+        }
+
+        .pricing-card.featured::before {
+            content: 'O mais vendido';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-btn-primary-bg);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pricing-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .pricing-desc {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .pricing-price {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--color-btn-primary-bg);
+            margin-bottom: 8px;
+        }
+
+        .pricing-period {
+            font-size: 13px;
+            color: var(--color-text-muted);
+            margin-bottom: 24px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 24px;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            padding: 24px 0;
+        }
+
+        .pricing-features li {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .pricing-features li:last-child {
+            margin-bottom: 0;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--color-status-success-text);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pricing-cta.primary {
+            background-color: var(--color-btn-primary-bg);
+            color: white;
+        }
+
+        .pricing-cta.primary:hover {
+            background-color: var(--color-btn-primary-hover);
+        }
+
+        .pricing-cta.secondary {
+            background-color: #EEF1F5;
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .pricing-cta.secondary:hover {
+            background-color: #DDE3EE;
+        }
+
+        /* TESTIMONIAL SECTION */
+        .testimonial-section {
+            padding: 80px 40px;
+            background-color: var(--color-surface);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #FFF3ED 0%, #FFF8F0 100%);
+            border: 1px solid #F0A87A;
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .testimonial-quote {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--color-text-primary);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .testimonial-role {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            padding: 80px 40px;
+            background-color: #F7F9FC;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #F7F9FC;
+        }
+
+        .faq-toggle {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 20px 20px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #1a2533 0%, #2b3a4a 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-desc {
+            font-size: 18px;
+            margin-bottom: 32px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--color-header);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 60px 20px;
+                min-height: auto;
+            }
+
+            .hero-headline {
+                font-size: 36px;
+            }
+
+            .hero-subheadline {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            header {
+                padding: 16px 20px;
+            }
+
+            .pain-section,
+            .how-section,
+            .benefits-section,
+            .pricing-section,
+            .testimonial-section,
+            .faq-section,
+            .cta-section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <span>Flow</span><span class="orange">NC</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#recursos">Recursos</a>
+            <a href="#preco">Preços</a>
+            <a href="#faq">FAQ</a>
+            <button class="btn btn-secondary">Entrar</button>
+            <button class="btn btn-primary">Teste Grátis</button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-superheadline">SOFTWARE DE PRODUTIVIDADE PARA O CHÃO DE FÁBRICA</div>
+            <h1 class="hero-headline">Edite <span class="highlight">50 programas CNC</span> numa tacada só.</h1>
+            <p class="hero-subheadline">Pare de abrir programa por programa no Bloco de Notas. Com o FlowNC, sua equipe padroniza cabeçalhos, troca ferramentas e ajusta parâmetros em dezenas de arquivos de uma vez — com conferência exata antes de gravar e gravação à prova de corrupção.</p>
+
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">📋</div>
+                    <div class="hero-feature-text">
+                        <div class="hero-feature-title">Edição em lote inteligente</div>
+                        <div class="hero-feature-desc">Aplique mudanças em dezenas de programas ao mesmo tempo.</div>
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">✓</div>
+                    <div class="hero-feature-text">
+                        <div class="hero-feature-title">Menos cliques, mais produção</div>
+                        <div class="hero-feature-desc">Automatize tarefas repetitivas e foque no que realmente importa.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-large">Baixar teste grátis</button>
+                <a href="#" style="color: white; text-decoration: none; font-size: 14px; font-weight: 500;">Ver demonstração →</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%232B3A4A' width='400' height='300' rx='12'/%3E%3Crect fill='%23E85D04' x='10' y='10' width='380' height='8' rx='4'/%3E%3Crect fill='%23EDF0F5' x='10' y='30' width='380' height='260' rx='4'/%3E%3Ccircle fill='%23E85D04' cx='50' cy='60' r='6'/%3E%3Crect fill='%23DDE3EE' x='70' y='55' width='100' height='10' rx='2'/%3E%3Crect fill='%23DDE3EE' x='70' y='75' width='80' height='8' rx='2'/%3E%3Crect fill='%23E85D04' x='320' y='50' width='60' height='40' rx='4'/%3E%3C/svg%3E" alt="FlowNC Interface" style="width: 100%; max-width: 400px;">
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        ✓ <strong>Teste grátis 14 dias</strong> — sem cartão &nbsp; • &nbsp;
+        ✓ <strong>Roda 100% offline</strong> — direto do pendrive &nbsp; • &nbsp;
+        ✓ <strong>Não substitui seu CAM</strong> — complementa
+    </div>
+
+    <!-- PAIN POINTS SECTION -->
+    <section class="pain-section" id="recursos">
+        <h2 class="section-title">A dor financeira × a solução</h2>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <div class="pain-icon">⏱️</div>
+                <h3 class="pain-title">Setup manual e máquina parada</h3>
+                <p class="pain-problem">Seu programador perde horas abrindo dezenas de .NC no Bloco de Notas para trocar um refrigerante, ajustar um avanço ou inserir uma rotação. Máquina esperando código é dinheiro indo pro ralo.</p>
+                <p class="pain-solution"><strong>FlowNC:</strong> Aplique a mesma alteração em todos os arquivos selecionados de uma vez. Horas de trabalho repetitivo viram segundos.</p>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-icon">⚠️</div>
+                <h3 class="pain-title">Medo da colisão e da peça refugada</h3>
+                <p class="pain-problem">Um erro bobo de digitação — trocar um M8 e acertar um M80 por engano — pode custar uma batida de cabeçote de R$ 15.000 e quebrar uma fresa importada.</p>
+                <p class="pain-solution"><strong>FlowNC:</strong> Segurança por prevenção. Conferência exata antes de gravar mostra os números reais do que vai mudar.</p>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-icon">👤</div>
+                <h3 class="pain-title">Dependência da memória do programador</h3>
+                <p class="pain-problem">Se o programador principal falta, o padrão de cabeçalho de segurança desaparece. Os arquivos saem inconsistentes e geram retrabalho.</p>
+                <p class="pain-solution"><strong>FlowNC:</strong> Monte a Biblioteca de Códigos e salve Receitas de Lote. O conhecimento fica na empresa, não na cabeça de uma pessoa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+        <h2 class="section-title">Como funciona</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 class="step-title">Selecione</h3>
+                <p class="step-desc">Carregue a pasta com os programas e monte as edições (trocar, inserir, padronizar, renomear) — uma ou várias de uma vez.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 class="step-title">Confira</h3>
+                <p class="step-desc">Na tela, veja os números exatos: quantos arquivos, quantas ocorrências, o que muda em cada um. Nada é gravado ainda.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 class="step-title">Publique</h3>
+                <p class="step-desc">O FlowNC grava de forma atômica e verificada — em segundos, com a barra de progresso mostrando cada arquivo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits-section">
+        <h2 class="section-title">Benefícios e diferenciais</h2>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">🛡️</div>
+                <div class="benefit-content">
+                    <h3>Substituição segura (Borda CNC)</h3>
+                    <p>O sistema entende a gramática do G-code e diferencia T1 de T1.0, M8 de M80 — fim das edições que pegam o código errado.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">🔐</div>
+                <div class="benefit-content">
+                    <h3>Gravação à prova de corrupção</h3>
+                    <p>Escrita atômica + dupla SHA-256. Ou o arquivo sai 100% íntegro, ou o original nem é tocado — nunca existe arquivo pela metade.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">✓</div>
+                <div class="benefit-content">
+                    <h3>Confira antes de gravar</h3>
+                    <p>A tela de Conferência mostra os números reais da varredura antes de qualquer escrita. Você decide com o dado na frente.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📝</div>
+                <div class="benefit-content">
+                    <h3>Renomear programas em lote</h3>
+                    <p>Troque o número do programa com auto-incremento (O0001, O0002, O0003…) e o FlowNC renomeia o arquivo no disco junto.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📊</div>
+                <div class="benefit-content">
+                    <h3>Histórico de publicações</h3>
+                    <p>Registro do que foi publicado, quando e em quais arquivos — rastreabilidade para auditar o que a equipe fez.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📱</div>
+                <div class="benefit-content">
+                    <h3>100% portátil e offline</h3>
+                    <p>O FlowNC roda direto do pendrive ou do PC do programador, sem instalação complexa e sem conexão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing-section" id="preco">
+        <h2 class="section-title">Planos e preços</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-name">Free</div>
+                <div class="pricing-desc">Para testar e lotes pequenos.</div>
+                <div class="pricing-price">R$ 0</div>
+                <div class="pricing-period">Para sempre</div>
+                <ul class="pricing-features">
+                    <li>Substituições simples em lote</li>
+                    <li>Até 5 arquivos por lote</li>
+                    <li>Conferência antes de gravar</li>
+                </ul>
+                <button class="pricing-cta secondary">Baixar grátis</button>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-name">Pro</div>
+                <div class="pricing-desc">Para o programador de alta produtividade.</div>
+                <div class="pricing-price">R$ 59</div>
+                <div class="pricing-period">por mês · ou R$ 590/ano</div>
+                <ul class="pricing-features">
+                    <li>Lote de edições ilimitado</li>
+                    <li>Renomear em lote (auto-incremento)</li>
+                    <li>Biblioteca de códigos</li>
+                    <li>Receitas/Presets por máquina</li>
+                    <li>Histórico de publicações</li>
+                </ul>
+                <button class="pricing-cta secondary">Assinar Pro</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-name">Shop</div>
+                <div class="pricing-desc">Para a equipe do chão de fábrica.</div>
+                <div class="pricing-price">R$ 149</div>
+                <div class="pricing-period">por mês · ou R$ 1.490/ano</div>
+                <ul class="pricing-features">
+                    <li>Tudo do Pro para até 3 PCs</li>
+                    <li>Suporte prioritário (WhatsApp/e-mail)</li>
+                    <li>Licença flutuante para a equipe</li>
+                    <li>Atualizações prioritárias</li>
+                    <li>Integração com sistemas</li>
+                </ul>
+                <button class="pricing-cta primary">Assinar para a oficina</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--color-border);">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--color-text-primary);">Licença Perpétua (vitalícia)</h3>
+            <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px;">Instalação local única por <strong style="color: var(--color-btn-primary-bg); font-size: 18px;">R$ 1.190</strong> — sem mensalidade, com 1 ano de atualizações incluso.</p>
+            <p style="font-size: 13px; color: var(--color-text-muted);">🔒 Pagamento seguro via Stripe — Pix, cartão ou boleto. Nota fiscal emitida em toda compra.</p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial-section">
+        <h2 class="section-title">Histórias reais do chão de fábrica</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"Estávamos adaptando o cabeçalho de 45 programas de um molde automotivo para um novo centro Romi. No manual levaríamos umas 2h30. Com o FlowNC fizemos o lote inteiro em 40 segundos e rodamos na máquina com total segurança."</div>
+                <div class="testimonial-author">Ricardo A.</div>
+                <div class="testimonial-role">Supervisor de Usinagem, Ferramentaria Joinville</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"O FlowNC economizou semanas de retrabalho. Conseguimos padronizar todos os nossos programas Fanuc em uma tarde, coisa que levaria dias manualmente."</div>
+                <div class="testimonial-author">Marcelo S.</div>
+                <div class="testimonial-role">Gerente de Produção, Job Shop CNC</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"A segurança é impecável. Nunca mais me preocupo com erros de digitação que podem danificar ferramentas caras. O sistema valida tudo antes de gravar."</div>
+                <div class="testimonial-author">Fernanda L.</div>
+                <div class="testimonial-role">Programadora CNC, Moldes & Matrizes</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+        <h2 class="section-title">Perguntas frequentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Precisa de internet pra funcionar?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Não. Depois de ativado, o FlowNC roda 100% offline — direto do PC do programador ou de um pendrive. A ativação tem período de carência offline, porque sabemos que o chão de fábrica nem sempre tem sinal.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>O app pode corromper meus arquivos?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Não. A gravação é atômica: o FlowNC escreve o arquivo novo num temporário, valida a integridade com SHA-256 (duas vezes) e só então substitui o original. Se faltar energia ou der qualquer erro no meio, o original fica intacto — nunca existe arquivo gravado pela metade.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Tem como desfazer uma edição?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    A segurança do FlowNC é por prevenção: você vê a Conferência exata antes de gravar e só publica depois de aprovar — então não há surpresa pra desfazer. Seus arquivos originais continuam sendo sua fonte de verdade no PC/rede da empresa; se precisar reverter uma troca, basta rodar o lote inverso.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Quais controles/comandos são suportados?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Todos os baseados no padrão ISO 6983 — Fanuc, Haas, Romi, Siemens, Heidenhain, Mach3/4, Fagor, Mitsubishi. O FlowNC trabalha sobre o arquivo de texto do programa.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Ele substitui meu CAM (Mastercam, Fusion 360, PowerMill…)?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Não. É um utilitário complementar. O CAM gera os programas; quando você precisa fazer a mesma edição em dezenas deles, o FlowNC resolve em segundos — sem recalcular e reexportar tudo.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>E se eu não gostar?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Garantia de 30 dias: devolvemos 100% do valor, sem perguntas. Risco zero para testar o FlowNC.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <h2 class="cta-title">Chega de perder tempo de máquina</h2>
+        <p class="cta-desc">Edite seu primeiro lote hoje mesmo. Teste grátis por 14 dias — sem cartão de crédito.</p>
+        <button class="btn btn-primary btn-large">Baixar teste grátis</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 FlowNC. Todos os direitos reservados. | <a href="#" style="color: rgba(255, 255, 255, 0.7); text-decoration: none;">Privacidade</a> | <a href="#" style="color: rgba(255, 255, 255, 0.7); text-decoration: none;">Termos</a></p>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('open');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Initialize
+        console.log('FlowNC Sales Page carregada');
+    </script>
+</body>
+</html>

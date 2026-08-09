@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC — Mockup UX Refinado da Tela Lote</title>
+<style>
+  /* ===== FONTES IBM Plex (ou fallback elegante) ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+
+  :root {
+    --font-sans: 'Outfit', sans-serif;
+    --font-title: 'Space Grotesk', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+
+    /* ===== PALETA DARK PREMIUM (Precisão Laranja + Titanium Slate) ===== */
+    --color-bg-base: #0B0F19;         /* Azul marinho quase preto */
+    --color-bg-surface: #131A2D;      /* Superfície dos painéis */
+    --color-bg-card: #1C2642;         /* Cartões e inputs */
+    --color-bg-hover: #26335B;        /* Estados de hover */
+    --color-border: #2B3A63;          /* Bordas sutis */
+    --color-border-focus: #4A63A3;    /* Foco de inputs */
+    
+    --color-text-primary: #F3F5FA;    /* Texto principal */
+    --color-text-secondary: #8E9BB5;  /* Texto de apoio */
+    --color-text-muted: #576585;      /* Texto desativado/legendas */
+    
+    /* Cores de Ação */
+    --color-orange: #FF6B00;          /* Laranja vibrante principal */
+    --color-orange-hover: #E05E00;
+    --color-orange-glow: rgba(255, 107, 0, 0.25);
+    
+    --color-green: #00E676;           /* Sucesso */
+    --color-green-bg: rgba(0, 230, 118, 0.1);
+    --color-green-border: rgba(0, 230, 118, 0.3);
+    
+    --color-amber: #FFB300;           /* Conflitos/Avisos */
+    --color-amber-bg: rgba(255, 179, 0, 0.08);
+    --color-amber-border: rgba(255, 179, 0, 0.3);
+    
+    --color-red: #FF1744;             /* Erro/Remover */
+    --color-red-bg: rgba(255, 23, 68, 0.1);
+    
+    /* Espaçamentos */
+    --sp-4: 4px;
+    --sp-8: 8px;
+    --sp-12: 12px;
+    --sp-16: 16px;
+    --sp-24: 24px;
+    --sp-32: 32px;
+    
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 50px;
+    
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== BARRA DE NAVEGAÇÃO SUPERIOR (STEPS) ===== */
+  header {
+    height: 70px;
+    background: rgba(19, 26, 45, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-24);
+    z-index: 100;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--color-orange), #FF9E00);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-weight: 700;
+    color: #FFF;
+    font-size: 18px;
+    box-shadow: 0 4px 12px var(--color-orange-glow);
+  }
+
+  .logo-text {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    background: linear-gradient(to right, #FFF, var(--color-text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Stepper (Linha de etapas) */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-16);
+    background: var(--color-bg-base);
+    padding: 6px var(--sp-16);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+  }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    transition: var(--transition-fast);
+  }
+
+  .step-item.active {
+    color: var(--color-orange);
+  }
+
+  .step-item.completed {
+    color: var(--color-green);
+  }
+
+  .step-number {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .step-item.active .step-number {
+    background: var(--color-orange);
+    color: white;
+    border-color: var(--color-orange);
+    box-shadow: 0 0 8px var(--color-orange-glow);
+  }
+
+  .step-item.completed .step-number {
+    background: var(--color-green);
+    color: var(--color-bg-base);
+    border-color: var(--color-green);
+  }
+
+  .step-arrow {
+    color: var(--color-border);
+    font-weight: 400;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: var(--sp-12);
+  }
+
+  .btn-secondary {
+    background: var(--color-bg-card);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    padding: 8px var(--sp-16);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    transition: var(--transition-fast);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-bg-hover);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-focus);
+  }
+
+  /* ===== ÁREA DE CONTEÚDO PRINCIPAL (SPLIT EM DUAS COLUNAS) ===== */
+  main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Coluna da Esquerda (Compositor de Regras e Lote) */
+  .col-left {
+    width: 45%;
+    min-width: 480px;
+    border-right: 1px solid var(--color-border);
+    background-color: var(--color-bg-surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Coluna da Direita (Arquivos da Pasta e Arquivos do Lote) */
+  .col-right {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .section-header {
+    padding: var(--sp-16) var(--sp-24);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+  }
+
+  .section-badge {
+    background: var(--color-orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 2px 6px var(--color-orange-glow);
+  }
+
+  /* ===== ESTILO DO COMPOSITOR (PAINEL ESQUERDO) ===== */
+  .compositor {
+    background: var(--color-bg-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--sp-16) var(--sp-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+    flex-shrink: 0;
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--color-bg-base);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    padding: 8px var(--sp-8);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: calc(var(--radius-md) - 2px);
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .tab-btn:hover {
+    color: var(--color-text-primary);
+  }
+
+  .tab-btn.active {
+    background: var(--color-bg-card);
+    color: var(--color-orange);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+  }
+
+  .input-row {
+    display: flex;
+    gap: var(--sp-12);
+  }
+
+  .input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .input-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .custom-select, .custom-input, textarea {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    padding: 10px var(--sp-12);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+    transition: var(--transition-fast);
+  }
+
+  .custom-select:focus, .custom-input:focus, textarea:focus {
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px rgba(74, 99, 163, 0.15);
+  }
+
+  textarea {
+    resize: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    height: 64px;
+  }
+
+  .preview-pane {
+    background: var(--color-bg-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-12);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 100px;
+    overflow: auto;
+  }
+
+  .preview-title {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .preview-line {
+    display: flex;
+    gap: var(--sp-8);
+  }
+
+  .preview-line.added {
+    color: var(--color-green);
+    background: rgba(0, 230, 118, 0.05);
+  }
+
+  .preview-line.removed {
+    color: var(--color-red);
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  .btn-primary {
+    background: var(--color-orange);
+    color: white;
+    border: none;
+    padding: 12px var(--sp-16);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    transition: var(--transition-normal);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-orange-hover);
+    box-shadow: 0 4px 12px var(--color-orange-glow);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* LISTA DE REGRAS NO LOTE */
+  .rules-container {
+    flex: 1;
+    overflow: auto;
+    padding: var(--sp-16) var(--sp-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+  }
+
+  .rules-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-8);
+  }
+
+  .empty-state {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-32) var(--sp-16);
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-8);
+  }
+
+  .empty-icon {
+    font-size: 24px;
+    opacity: 0.5;
+  }
+
+  /* Cartão de regra ativa */
+  .rule-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-12) var(--sp-16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-fast);
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .rule-card:hover {
+    border-color: var(--color-border-focus);
+    background: var(--color-bg-hover);
+  }
+
+  .rule-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rule-type {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-orange);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .rule-desc {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .rule-desc span {
+    font-family: var(--font-mono);
+    background: var(--color-bg-base);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    border: 1px solid var(--color-border);
+    margin: 0 4px;
+  }
+
+  .rule-actions {
+    display: flex;
+    gap: var(--sp-8);
+  }
+
+  .rule-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+  }
+
+  .rule-btn:hover {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .rule-btn.del:hover {
+    color: var(--color-red);
+    background: var(--color-red-bg);
+  }
+
+  /* ===== ORGANIZAÇÃO DO PAINEL DIREITO (SPLIT-PANELS) ===== */
+  .split-pane-top {
+    flex: 1;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .split-pane-bottom {
+    flex: 1;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: rgba(19, 26, 45, 0.25);
+  }
+
+  /* Separador Redimensionável (Splitter) */
+  .splitter {
+    height: 8px;
+    background: var(--color-border);
+    cursor: row-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 10;
+    flex-shrink: 0;
+  }
+
+  .splitter:hover {
+    background: var(--color-border-focus);
+  }
+
+  .splitter-handle {
+    width: 32px;
+    height: 4px;
+    background: var(--color-text-muted);
+    border-radius: 2px;
+  }
+
+  /* BARRA DE EXPLORAÇÃO DE PASTA */
+  .path-bar {
+    background: var(--color-bg-base);
+    padding: var(--sp-12) var(--sp-24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+
+  .path-input-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 6px var(--sp-12);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    gap: var(--sp-8);
+  }
+
+  .path-input-container svg {
+    color: var(--color-text-muted);
+  }
+
+  .path-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+  }
+
+  /* CONTROLE E TRANSFERÊNCIA DE LISTAS */
+  .list-actions-bar {
+    padding: var(--sp-8) var(--sp-24);
+    background: var(--color-bg-surface);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .bulk-select {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .checkbox-custom {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    background: var(--color-bg-card);
+    display: inline-block;
+    position: relative;
+  }
+
+  .checkbox-custom.checked::after {
+    content: "✓";
+    font-size: 10px;
+    color: var(--color-orange);
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-weight: 700;
+  }
+
+  .transfer-btns {
+    display: flex;
+    gap: var(--sp-8);
+  }
+
+  .btn-action-small {
+    background: var(--color-bg-card);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    font-family: var(--font-sans);
+    transition: var(--transition-fast);
+  }
+
+  .btn-action-small:hover:not(:disabled) {
+    background: var(--color-bg-hover);
+    border-color: var(--color-border-focus);
+  }
+
+  .btn-action-small:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* TABELA / LISTA DE ARQUIVOS */
+  .files-scroll {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--color-bg-surface);
+  }
+
+  .files-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .files-table th {
+    text-align: left;
+    padding: 10px var(--sp-24);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(11, 15, 25, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .files-table td {
+    padding: 10px var(--sp-24);
+    border-bottom: 1px solid rgba(43, 58, 99, 0.3);
+    vertical-align: middle;
+    color: var(--color-text-secondary);
+  }
+
+  .files-table tr {
+    cursor: pointer;
+    transition: var(--transition-fast);
+  }
+
+  .files-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .files-table tr.selected {
+    background: rgba(255, 107, 0, 0.06);
+  }
+
+  .files-table tr.selected td {
+    color: var(--color-text-primary);
+  }
+
+  .file-name-container {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+  }
+
+  .file-icon {
+    font-size: 16px;
+    color: var(--color-text-muted);
+  }
+
+  .selected .file-icon {
+    color: var(--color-orange);
+  }
+
+  .file-name {
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .file-size, .file-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  .file-action-cell {
+    text-align: right;
+  }
+
+  .row-action-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px var(--sp-8);
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+  }
+
+  .row-action-btn:hover {
+    background: var(--color-bg-card);
+    color: var(--color-text-primary);
+  }
+
+  .btn-remove-lote:hover {
+    color: var(--color-red);
+    background: var(--color-red-bg);
+  }
+
+  /* Empty state para o lote */
+  .lote-empty-state {
+    padding: var(--sp-32) var(--sp-24);
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-12);
+    height: 100%;
+    min-height: 140px;
+  }
+
+  .lote-empty-hint {
+    background: rgba(255, 107, 0, 0.04);
+    border: 1px dashed rgba(255, 107, 0, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--sp-16) var(--sp-24);
+    max-width: 400px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .lote-empty-hint span {
+    color: var(--color-orange);
+    font-weight: 600;
+  }
+
+  /* ===== PAINEL DE EXECUÇÃO INFERIOR ===== */
+  .execution-bar {
+    height: 80px;
+    background: var(--color-bg-surface);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-24);
+    flex-shrink: 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+  }
+
+  .execution-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stats-headline {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .stats-details {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .btn-execute {
+    background: linear-gradient(135deg, var(--color-orange), #FF8000);
+    color: white;
+    border: none;
+    height: 48px;
+    padding: 0 var(--sp-32);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+    transition: var(--transition-normal);
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+  }
+
+  .btn-execute:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.45);
+  }
+
+  .btn-execute:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-execute:disabled {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* ===== MODAL DE CONFERÊNCIA SIMULADO ===== */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(11, 15, 25, 0.75);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+  }
+
+  .modal {
+    width: 650px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-focus);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .modal-header {
+    padding: var(--sp-16) var(--sp-24);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .modal-close:hover {
+    color: var(--color-text-primary);
+  }
+
+  .modal-body {
+    padding: var(--sp-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .summary-banner {
+    background: var(--color-green-bg);
+    border: 1px solid var(--color-green-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-12) var(--sp-16);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+  }
+
+  .summary-icon {
+    color: var(--color-green);
+    font-size: 20px;
+  }
+
+  .summary-text {
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+
+  .summary-text span {
+    font-weight: 700;
+    color: var(--color-green);
+  }
+
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: var(--sp-8);
+  }
+
+  .modal-change-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-12) var(--sp-16);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .change-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .change-prog-name {
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .change-qty {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+  }
+
+  .diff-box {
+    background: var(--color-bg-base);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-sm);
+    padding: 8px var(--sp-12);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .diff-line {
+    display: flex;
+    gap: var(--sp-8);
+    line-height: 1.6;
+  }
+
+  .modal-footer {
+    padding: var(--sp-16) var(--sp-24);
+    background: rgba(11, 15, 25, 0.4);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--sp-12);
+  }
+
+  /* ===== ANIMAÇÕES ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Helper Classes */
+  .pulse {
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7);
+    animation: pulseGlow 1.6s infinite cubic-bezier(0.66, 0, 0, 1);
+  }
+
+  @keyframes pulseGlow {
+    to {
+      box-shadow: 0 0 0 12px rgba(255, 107, 0, 0);
+    }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    background: var(--color-green);
+    color: var(--color-bg-base);
+    font-weight: 600;
+    padding: var(--sp-12) var(--sp-24);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(0, 230, 118, 0.3);
+    display: none;
+    z-index: 300;
+    font-size: 13px;
+    animation: fadeIn 0.2s ease-out;
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGAÇÃO SUPERIOR (STEPS) -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">F</div>
+      <div class="logo-text">FlowNC</div>
+      <div class="btn-secondary" style="margin-left: 20px; border-color: transparent; background: transparent;">
+        <span>Lote · <b>Verificador de G-Code</b></span>
+      </div>
+    </div>
+    
+    <!-- Linha de Etapas de Trabalho (UX Didática) -->
+    <div class="stepper">
+      <div class="step-item active" id="step1">
+        <div class="step-number">1</div>
+        <span>Configurar Edições</span>
+      </div>
+      <div class="step-arrow">➔</div>
+      <div class="step-item" id="step2">
+        <div class="step-number">2</div>
+        <span>Selecionar Alvos</span>
+      </div>
+      <div class="step-arrow">➔</div>
+      <div class="step-item" id="step3">
+        <div class="step-number">3</div>
+        <span>Conferir & Executar</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-secondary" onclick="loadSavedConfig()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Abrir Configuração
+      </button>
+      <button class="btn-secondary" onclick="saveCurrentConfig()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Salvar
+      </button>
+    </div>
+  </header>
+
+  <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+  <main>
+    
+    <!-- COLUNA DA ESQUERDA: COMPOSITOR DE REGRAS -->
+    <div class="col-left">
+      <div class="section-header">
+        <div class="section-title">
+          1. O que alterar? (Configurações)
+        </div>
+        <span class="section-badge" id="badge-rules">0 regras</span>
+      </div>
+
+      <!-- Compositor de Abas -->
+      <div class="compositor">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('swap')">⇆ Trocar Código</button>
+          <button class="tab-btn" onclick="switchTab('insert')">➕ Inserir Bloco</button>
+          <button class="tab-btn" onclick="switchTab('rename')">✎ Renomear</button>
+        </div>
+
+        <!-- Aba 1: Trocar Código -->
+        <div class="tab-content active" id="tab-swap">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Código Original</label>
+              <select class="custom-select" id="swap-orig" onchange="validateCompositor()">
+                <option value="">Selecione...</option>
+                <option value="M08">M08 (Liga Refrigeração)</option>
+                <option value="M03">M03 (Sentido Horário)</option>
+                <option value="T1">T1 (Ferramenta 1)</option>
+                <option value="G54">G54 (Origem Peça)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Trocar Por</label>
+              <select class="custom-select" id="swap-dest" onchange="validateCompositor()">
+                <option value="">Selecione...</option>
+                <option value="M09">M09 (Desliga Refrigeração)</option>
+                <option value="M04">M04 (Anti-Horário)</option>
+                <option value="T2">T2 (Ferramenta 2)</option>
+                <option value="G55">G55 (Origem Secundária)</option>
+                <option value="REMOVE">✕ Remover (Sem Código)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-add-swap" disabled onclick="addSwapRule()">+ Adicionar ao Lote</button>
+        </div>
+
+        <!-- Aba 2: Inserir Bloco -->
+        <div class="tab-content" id="tab-insert">
+          <div class="input-group">
+            <label>Bloco de Instruções (G-Code)</label>
+            <textarea id="ins-content" placeholder="M09&#10;G00 X0 Y0" oninput="validateCompositor()"></textarea>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Posição de Inserção</label>
+              <select class="custom-select" id="ins-pos">
+                <option value="after-code">Abaixo da 1ª ocorrência de...</option>
+                <option value="before-code">Acima da 1ª ocorrência de...</option>
+                <option value="eof">No final do arquivo</option>
+              </select>
+            </div>
+            <div class="input-group" id="ins-target-group">
+              <label>Código Âncora</label>
+              <select class="custom-select" id="ins-anchor" onchange="validateCompositor()">
+                <option value="">Selecione...</option>
+                <option value="M30">M30 (Fim de Programa)</option>
+                <option value="M03">M03 (Eixo Ativo)</option>
+                <option value="G54">G54 (Origem)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-add-insert" disabled onclick="addInsertRule()">+ Adicionar ao Lote</button>
+        </div>
+
+        <!-- Aba 3: Renomear -->
+        <div class="tab-content" id="tab-rename">
+          <div class="input-row">
+            <div class="input-group">
+              <label>Prefixo Opcional</label>
+              <input type="text" class="custom-input" id="ren-prefix" placeholder="EX: USINAGEM_" oninput="validateCompositor()">
+            </div>
+            <div class="input-group">
+              <label>Número Inicial</label>
+              <input type="number" class="custom-input" id="ren-start" value="101" oninput="validateCompositor()">
+            </div>
+          </div>
+          <p style="font-size: 11px; color: var(--color-text-secondary); line-height: 1.4;">
+            * A renomeação é sequencial. Cada arquivo do Lote de processamento receberá o nome com o incremento automático do número inicial.
+          </p>
+          <button class="btn-primary" id="btn-add-rename" disabled onclick="addRenameRule()">+ Adicionar ao Lote</button>
+        </div>
+      </div>
+
+      <!-- Lista de Regras Configuradas -->
+      <div class="rules-container">
+        <div class="rules-title">
+          <span>Receita do Lote</span>
+          <span style="font-size: 10px; color: var(--color-orange); cursor: pointer;" onclick="clearAllRules()" id="btn-clear-rules" style="display:none;">Limpar Tudo</span>
+        </div>
+        <div class="rules-list" id="rules-list">
+          <div class="empty-state" id="rules-empty">
+            <div class="empty-icon">⚙️</div>
+            <p>Nenhuma alteração configurada ainda.</p>
+            <span style="font-size: 11px; color: var(--color-text-muted);">Use o compositor acima para definir suas trocas, inserções ou renomeações.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUNA DA DIREITA: PASTAS E ARQUIVOS (DIVISOR SPLITTER) -->
+    <div class="col-right">
+      
+      <!-- PAINEL SUPERIOR: PASTAS DE ORIGEM -->
+      <div class="split-pane-top" id="pane-source">
+        <div class="path-bar">
+          <div class="path-input-container">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <div class="path-text" id="current-path">C:\CNC_Files\Pecas_Torno\</div>
+          </div>
+          <button class="btn-secondary" style="padding: 8px 12px; height: 32px;" onclick="changePath()">Alterar Pasta</button>
+        </div>
+
+        <div class="list-actions-bar">
+          <div class="section-title" style="font-size: 13px;">
+            2. Quais arquivos alterar? (Pasta de Origem)
+          </div>
+          <div class="transfer-btns">
+            <button class="btn-action-small" id="btn-add-selected" onclick="addSelectedToLote()" disabled>
+              ↓ Incluir Selecionados no Lote (<span id="selected-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="files-scroll">
+          <table class="files-table" id="table-source">
+            <thead>
+              <tr>
+                <th width="40"><span class="checkbox-custom" id="chk-all-source" onclick="toggleSelectAllSource(event)"></span></th>
+                <th>Nome do Arquivo</th>
+                <th>Modificado</th>
+                <th>Tamanho</th>
+              </tr>
+            </thead>
+            <tbody id="source-list">
+              <tr onclick="toggleRow(this)" data-id="1">
+                <td><span class="checkbox-custom"></span></td>
+                <td><div class="file-name-container"><span class="file-icon">📄</span><span class="file-name">O2169_EIXO_PRINCIPAL.nc</span></div></td>
+                <td><span class="file-date">15/06 14:30</span></td>
+                <td><span class="file-size">14.2 KB</span></td>
+              </tr>
+              <tr onclick="toggleRow(this)" data-id="2">
+                <td><span class="checkbox-custom"></span></td>
+                <td><div class="file-name-container"><span class="file-icon">📄</span><span class="file-name">O2170_FLANGE_A.nc</span></div></td>
+                <td><span class="file-date">15/06 14:32</span></td>
+                <td><span class="file-size">8.5 KB</span></td>
+              </tr>
+              <tr onclick="toggleRow(this)" data-id="3">
+                <td><span class="checkbox-custom"></span></td>
+                <td><div class="file-name-container"><span class="file-icon">📄</span><span class="file-name">O2171_SUPORTE.tap</span></div></td>
+                <td><span class="file-date">14/06 10:15</span></td>
+                <td><span class="file-size">22.1 KB</span></td>
+              </tr>
+              <tr onclick="toggleRow(this)" data-id="4">
+                <td><span class="checkbox-custom"></span></td>
+                <td><div class="file-name-container"><span class="file-icon">📄</span><span class="file-name">O2172_TAMPA_VALVULA.nc</span></div></td>
+                <td><span class="file-date">16/06 08:20</span></td>
+                <td><span class="file-size">11.8 KB</span></td>
+              </tr>
+              <tr onclick="toggleRow(this)" data-id="5">
+                <td><span class="checkbox-custom"></span></td>
+                <td><div class="file-name-container"><span class="file-icon">📄</span><span class="file-name">O2173_BUCHA.mpf</span></div></td>
+                <td><span class="file-date">16/06 09:12</span></td>
+                <td><span class="file-size">4.3 KB</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DIVISOR REDIMENSIONÁVEL (SPLITTER) -->
+      <div class="splitter" id="drag-splitter">
+        <div class="splitter-handle"></div>
+      </div>
+
+      <!-- PAINEL INFERIOR: PROGRAMAS INCLUSOS NO LOTE -->
+      <div class="split-pane-bottom" id="pane-target">
+        <div class="list-actions-bar" style="background: rgba(19, 26, 45, 0.4);">
+          <div class="section-title" style="font-size: 13px;">
+            3. Aplicar edições nestes arquivos (Lote Ativo)
+          </div>
+          <button class="btn-action-small" id="btn-remove-all-lote" onclick="removeAllFromLote()" disabled>
+            ✕ Limpar Lote
+          </button>
+        </div>
+
+        <div class="files-scroll">
+          <div class="lote-empty-state" id="lote-files-empty">
+            <div class="empty-icon">📥</div>
+            <p>Seu lote ativo está vazio.</p>
+            <div class="lote-empty-hint">
+              Selecione arquivos acima e clique em <span>"↓ Incluir Selecionados no Lote"</span> ou dê dois cliques na linha para adicioná-los.
+            </div>
+          </div>
+          
+          <table class="files-table" id="table-target" style="display:none;">
+            <thead>
+              <tr>
+                <th>Nome do Arquivo</th>
+                <th>Modificado</th>
+                <th>Tamanho</th>
+                <th width="80"></th>
+              </tr>
+            </thead>
+            <tbody id="target-list">
+              <!-- Preenchido dinamicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- PAINEL DE EXECUÇÃO INFERIOR -->
+  <div class="execution-bar">
+    <div class="execution-stats">
+      <div class="stats-headline" id="exec-headline">Aguardando configurações...</div>
+      <div class="stats-details" id="exec-details">Defina ao menos 1 alteração e 1 arquivo no lote para prosseguir.</div>
+    </div>
+    
+    <button class="btn-execute" id="btn-execute-lote" disabled onclick="openConferenceModal()">
+      <span>CONFERIR LOTE →</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- MODAL DE CONFERÊNCIA SIMULADO -->
+  <div class="modal-overlay" id="conference-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Conferência do Lote — Simulação Real</div>
+        <button class="modal-close" onclick="closeConferenceModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-banner">
+          <span class="summary-icon">✓</span>
+          <div class="summary-text" id="modal-banner-text">
+            Simulação concluída: <span>3 alterações</span> serão realizadas em <span>2 arquivos</span>.
+          </div>
+        </div>
+
+        <div class="modal-section-title">Preview das Alterações Calculadas</div>
+        
+        <div id="modal-changes-list" style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Preenchido via JS -->
+        </div>
+
+        <p style="font-size: 11px; color: var(--color-text-secondary); line-height: 1.4; margin-top: 10px;">
+          ⚠️ <b>Aviso de Segurança:</b> O FlowNC grava as modificações diretamente nos arquivos no disco. Ao clicar em Publicar, as alterações serão salvas com validação atômica de integridade.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeConferenceModal()">Cancelar</button>
+        <button class="btn-primary" style="background: var(--color-orange);" onclick="executePublication()">Publicar Lote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Sucesso -->
+  <div class="toast" id="success-toast">
+    Lote publicado com sucesso! 🚀
+  </div>
+
+  <!-- CODIGO JAVASCRIPT DE INTERATIVIDADE -->
+  <script>
+    // Estado inicial
+    let activeTab = 'swap';
+    let rules = [];
+    let sourceFiles = [
+      { id: 1, name: 'O2169_EIXO_PRINCIPAL.nc', size: '14.2 KB', date: '15/06 14:30' },
+      { id: 2, name: 'O2170_FLANGE_A.nc', size: '8.5 KB', date: '15/06 14:32' },
+      { id: 3, name: 'O2171_SUPORTE.tap', size: '22.1 KB', date: '14/06 10:15' },
+      { id: 4, name: 'O2172_TAMPA_VALVULA.nc', size: '11.8 KB', date: '16/06 08:20' },
+      { id: 5, name: 'O2173_BUCHA.mpf', size: '4.3 KB', date: '16/06 09:12' }
+    ];
+    let selectedSourceIds = [];
+    let loteFiles = [];
+
+    // Alternar Abas do Compositor
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      // Ativar o botão correto
+      if(tabName === 'swap') {
+        document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+        document.getElementById('tab-swap').classList.add('active');
+      } else if(tabName === 'insert') {
+        document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+        document.getElementById('tab-insert').classList.add('active');
+      } else if(tabName === 'rename') {
+        document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+        document.getElementById('tab-rename').classList.add('active');
+      }
+      validateCompositor();
+    }
+
+    // Validar se os botões "+ Adicionar ao lote" podem habilitar
+    function validateCompositor() {
+      if (activeTab === 'swap') {
+        const orig = document.getElementById('swap-orig').value;
+        const dest = document.getElementById('swap-dest').value;
+        document.getElementById('btn-add-swap').disabled = !(orig && dest);
+      } else if (activeTab === 'insert') {
+        const content = document.getElementById('ins-content').value.trim();
+        const anchor = document.getElementById('ins-anchor').value;
+        document.getElementById('btn-add-insert').disabled = !(content && anchor);
+      } else if (activeTab === 'rename') {
+        const start = document.getElementById('ren-start').value;
+        document.getElementById('btn-add-rename').disabled = !(start !== "");
+      }
+    }
+
+    // Adicionar Regras
+    function addSwapRule() {
+      const orig = document.getElementById('swap-orig').value;
+      const dest = document.getElementById('swap-dest').value;
+      const destLabel = document.getElementById('swap-dest').options[document.getElementById('swap-dest').selectedIndex].text;
+      
+      rules.push({
+        id: Date.now(),
+        type: 'swap',
+        desc: `Substituir <span>${orig}</span> por <span>${dest === 'REMOVE' ? 'REMOVER' : dest}</span>`
+      });
+      
+      resetSwapInputs();
+      updateRulesUI();
+      updateStepsState();
+    }
+
+    function addInsertRule() {
+      const content = document.getElementById('ins-content').value.trim();
+      const anchor = document.getElementById('ins-anchor').value;
+      const lines = content.split('\n');
+      const preview = lines[0] + (lines.length > 1 ? '...' : '');
+      
+      rules.push({
+        id: Date.now(),
+        type: 'insert',
+        desc: `Inserir bloco <span>${preview}</span> abaixo de <span>${anchor}</span>`
+      });
+      
+      resetInsertInputs();
+      updateRulesUI();
+      updateStepsState();
+    }
+
+    function addRenameRule() {
+      const prefix = document.getElementById('ren-prefix').value;
+      const start = document.getElementById('ren-start').value;
+      
+      rules.push({
+        id: Date.now(),
+        type: 'rename',
+        desc: `Renomear arquivos com prefixo <span>"${prefix}"</span> a partir de <span>${start}</span>`
+      });
+      
+      resetRenameInputs();
+      updateRulesUI();
+      updateStepsState();
+    }
+
+    function resetSwapInputs() {
+      document.getElementById('swap-orig').value = '';
+      document.getElementById('swap-dest').value = '';
+      validateCompositor();
+    }
+
+    function resetInsertInputs() {
+      document.getElementById('ins-content').value = '';
+      document.getElementById('ins-anchor').value = '';
+      validateCompositor();
+    }
+
+    function resetRenameInputs() {
+      document.getElementById('ren-prefix').value = '';
+      document.getElementById('ren-start').value = '101';
+      validateCompositor();
+    }
+
+    function deleteRule(id) {
+      rules = rules.filter(r => r.id !== id);
+      updateRulesUI();
+      updateStepsState();
+    }
+
+    function clearAllRules() {
+      rules = [];
+      updateRulesUI();
+      updateStepsState();
+    }
+
+    function updateRulesUI() {
+      const listDiv = document.getElementById('rules-list');
+      const emptyDiv = document.getElementById('rules-empty');
+      const badge = document.getElementById('badge-rules');
+      const clearBtn = document.getElementById('btn-clear-rules');
+      
+      // Remover cartões existentes
+      const cards = listDiv.querySelectorAll('.rule-card');
+      cards.forEach(c => c.remove());
+      
+      if (rules.length === 0) {
+        emptyDiv.style.display = 'flex';
+        badge.textContent = '0 regras';
+        badge.style.background = 'var(--color-text-muted)';
+        if(clearBtn) clearBtn.style.display = 'none';
+      } else {
+        emptyDiv.style.display = 'none';
+        badge.textContent = `${rules.length} ${rules.length === 1 ? 'regra' : 'regras'}`;
+        badge.style.background = 'var(--color-orange)';
+        if(clearBtn) clearBtn.style.display = 'block';
+        
+        rules.forEach(rule => {
+          const card = document.createElement('div');
+          card.className = 'rule-card';
+          card.innerHTML = `
+            <div class="rule-info">
+              <span class="rule-type">${rule.type === 'swap' ? '⇆ Trocar' : rule.type === 'insert' ? '➕ Inserir' : '✎ Renomear'}</span>
+              <div class="rule-desc">${rule.desc}</div>
+            </div>
+            <div class="rule-actions">
+              <button class="rule-btn del" onclick="deleteRule(${rule.id})">✕</button>
+            </div>
+          `;
+          listDiv.appendChild(card);
+        });
+      }
+    }
+
+    // SELEÇÃO E MOVIMENTAÇÃO DE ARQUIVOS (PAINEL DIREITO)
+    function toggleRow(row) {
+      const fileId = parseInt(row.getAttribute('data-id'));
+      const checkbox = row.querySelector('.checkbox-custom');
+      
+      if (selectedSourceIds.includes(fileId)) {
+        selectedSourceIds = selectedSourceIds.filter(id => id !== fileId);
+        row.classList.remove('selected');
+        checkbox.classList.remove('checked');
+      } else {
+        selectedSourceIds.push(fileId);
+        row.classList.add('selected');
+        checkbox.classList.add('checked');
+      }
+      
+      updateSourceActions();
+    }
+
+    // Adição rápida ao dar duplo clique na linha da tabela de origem
+    document.querySelectorAll('#source-list tr').forEach(row => {
+      row.addEventListener('dblclick', function() {
+        const fileId = parseInt(this.getAttribute('data-id'));
+        if (!loteFiles.some(f => f.id === fileId)) {
+          const file = sourceFiles.find(f => f.id === fileId);
+          if (file) {
+            loteFiles.push(file);
+            updateLoteUI();
+            updateStepsState();
+          }
+        }
+      });
+    });
+
+    function toggleSelectAllSource(event) {
+      event.stopPropagation();
+      const chkAll = document.getElementById('chk-all-source');
+      const rows = document.querySelectorAll('#source-list tr');
+      
+      if (selectedSourceIds.length === sourceFiles.length) {
+        // Desmarcar todos
+        selectedSourceIds = [];
+        chkAll.classList.remove('checked');
+        rows.forEach(row => {
+          row.classList.remove('selected');
+          row.querySelector('.checkbox-custom').classList.remove('checked');
+        });
+      } else {
+        // Marcar todos
+        selectedSourceIds = sourceFiles.map(f => f.id);
+        chkAll.classList.add('checked');
+        rows.forEach(row => {
+          row.classList.add('selected');
+          row.querySelector('.checkbox-custom').classList.add('checked');
+        });
+      }
+      
+      updateSourceActions();
+    }
+
+    function updateSourceActions() {
+      const btn = document.getElementById('btn-add-selected');
+      const countSpan = document.getElementById('selected-count');
+      const chkAll = document.getElementById('chk-all-source');
+      
+      countSpan.textContent = selectedSourceIds.length;
+      btn.disabled = selectedSourceIds.length === 0;
+      
+      if (selectedSourceIds.length === sourceFiles.length) {
+        chkAll.classList.add('checked');
+      } else {
+        chkAll.classList.remove('checked');
+      }
+    }
+
+    function addSelectedToLote() {
+      // Filtrar arquivos originais que já não estão no lote
+      selectedSourceIds.forEach(id => {
+        const file = sourceFiles.find(f => f.id === id);
+        if (file && !loteFiles.some(lf => lf.id === id)) {
+          loteFiles.push(file);
+        }
+      });
+      
+      // Limpar seleções da origem
+      selectedSourceIds = [];
+      document.querySelectorAll('#source-list tr').forEach(row => {
+        row.classList.remove('selected');
+        row.querySelector('.checkbox-custom').classList.remove('checked');
+      });
+      document.getElementById('chk-all-source').classList.remove('checked');
+      
+      updateSourceActions();
+      updateLoteUI();
+      updateStepsState();
+    }
+
+    function removeFromFileLote(id) {
+      loteFiles = loteFiles.filter(lf => lf.id !== id);
+      updateLoteUI();
+      updateStepsState();
+    }
+
+    function removeAllFromLote() {
+      loteFiles = [];
+      updateLoteUI();
+      updateStepsState();
+    }
+
+    function updateLoteUI() {
+      const emptyDiv = document.getElementById('lote-files-empty');
+      const table = document.getElementById('table-target');
+      const tbody = document.getElementById('target-list');
+      const clearBtn = document.getElementById('btn-remove-all-lote');
+      
+      tbody.innerHTML = '';
+      
+      if (loteFiles.length === 0) {
+        emptyDiv.style.display = 'flex';
+        table.style.display = 'none';
+        clearBtn.disabled = true;
+      } else {
+        emptyDiv.style.display = 'none';
+        table.style.display = 'table';
+        clearBtn.disabled = false;
+        
+        loteFiles.forEach(file => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><div class="file-name-container"><span class="file-icon">📄</span><span class="file-name">${file.name}</span></div></td>
+            <td><span class="file-date">${file.date}</span></td>
+            <td><span class="file-size">${file.size}</span></td>
+            <td class="file-action-cell">
+              <button class="row-action-btn btn-remove-lote" onclick="removeFromFileLote(${file.id})">Remover</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    // CONTROLE DO STEPPER E ESTADOS DA INTERFACE
+    function updateStepsState() {
+      const step1 = document.getElementById('step1');
+      const step2 = document.getElementById('step2');
+      const step3 = document.getElementById('step3');
+      const execHeadline = document.getElementById('exec-headline');
+      const execDetails = document.getElementById('exec-details');
+      const btnExec = document.getElementById('btn-execute-lote');
+      
+      // Passo 1: Configurar edições
+      if (rules.length > 0) {
+        step1.className = 'step-item completed';
+        
+        // Passo 2: Selecionar Alvos
+        if (loteFiles.length > 0) {
+          step2.className = 'step-item completed';
+          step3.className = 'step-item active';
+          
+          // Lote pronto
+          execHeadline.textContent = 'Configurações prontas para aplicação!';
+          execDetails.textContent = `${rules.length} ${rules.length === 1 ? 'regra será aplicada' : 'regras serão aplicadas'} em ${loteFiles.length} ${loteFiles.length === 1 ? 'programa' : 'programas'}.`;
+          btnExec.disabled = false;
+          btnExec.classList.add('pulse');
+        } else {
+          step2.className = 'step-item active';
+          step3.className = 'step-item';
+          
+          execHeadline.textContent = 'Agora selecione os arquivos...';
+          execDetails.textContent = 'Adicione arquivos CNC da pasta de origem ao Lote Ativo no painel direito.';
+          btnExec.disabled = true;
+          btnExec.classList.remove('pulse');
+        }
+      } else {
+        step1.className = 'step-item active';
+        step2.className = 'step-item';
+        step3.className = 'step-item';
+        
+        execHeadline.textContent = 'Aguardando configurações...';
+        execDetails.textContent = 'Defina ao menos 1 alteração e 1 arquivo no lote para prosseguir.';
+        btnExec.disabled = true;
+        btnExec.classList.remove('pulse');
+      }
+    }
+
+    // MODAL DE CONFERÊNCIA
+    function openConferenceModal() {
+      const modal = document.getElementById('conference-modal');
+      const textSpan = document.getElementById('modal-banner-text');
+      const listContainer = document.getElementById('modal-changes-list');
+      
+      textSpan.innerHTML = `Simulação concluída: <span>${rules.length} regras</span> serão aplicadas em <span>${loteFiles.length} arquivos</span>.`;
+      
+      listContainer.innerHTML = '';
+      
+      // Simular algumas edições calculadas por programa
+      loteFiles.forEach(file => {
+        const card = document.createElement('div');
+        card.className = 'modal-change-card';
+        
+        let diffHTML = '';
+        rules.forEach(rule => {
+          if (rule.type === 'swap') {
+            diffHTML += `
+              <div class="diff-line removed">- G54 X100 Y50 (Origem antiga)</div>
+              <div class="diff-line added">+ G55 X100 Y50 (Nova Origem via troca)</div>
+            `;
+          } else if (rule.type === 'insert') {
+            diffHTML += `
+              <div class="diff-line">  M30 (Fim de programa)</div>
+              <div class="diff-line added">+ M09 (Desliga refrigeração inserido)</div>
+              <div class="diff-line added">+ G00 X0 Y0</div>
+            `;
+          } else if (rule.type === 'rename') {
+            diffHTML += `
+              <div class="diff-line" style="color: var(--color-orange)">✎ Nome original: ${file.name}</div>
+              <div class="diff-line" style="color: var(--color-green)">✓ Novo nome: USINAGEM_${100 + file.id}.nc</div>
+            `;
+          }
+        });
+
+        card.innerHTML = `
+          <div class="change-card-header">
+            <span class="change-prog-name">${file.name}</span>
+            <span class="change-qty">${rules.length} alterações calculadas</span>
+          </div>
+          <div class="diff-box">
+            ${diffHTML}
+          </div>
+        `;
+        listContainer.appendChild(card);
+      });
+      
+      modal.style.display = 'flex';
+    }
+
+    function closeConferenceModal() {
+      document.getElementById('conference-modal').style.display = 'none';
+    }
+
+    function executePublication() {
+      closeConferenceModal();
+      const toast = document.getElementById('success-toast');
+      toast.style.display = 'block';
+      
+      setTimeout(() => {
+        toast.style.display = 'none';
+        // Resetar lote após conclusão
+        loteFiles = [];
+        rules = [];
+        updateLoteUI();
+        updateRulesUI();
+        updateStepsState();
+      }, 3000);
+    }
+
+    // MOCKUP ACTIONS
+    function changePath() {
+      const p = prompt("Digite o caminho do diretório:", document.getElementById('current-path').textContent);
+      if(p) {
+        document.getElementById('current-path').textContent = p;
+      }
+    }
+    
+    function saveCurrentConfig() {
+      alert("Configuração de regras salva com sucesso! (Salva na biblioteca)");
+    }
+    
+    function loadSavedConfig() {
+      const confirmLoad = confirm("Deseja carregar a configuração padrão 'Padronizacao_Oficina_2026'? Isso substituirá as regras atuais.");
+      if (confirmLoad) {
+        rules = [
+          { id: 101, type: 'swap', desc: `Substituir <span>M08</span> por <span>M09</span>` },
+          { id: 102, type: 'insert', desc: `Inserir bloco <span>G00 X0 Y0</span> abaixo de <span>M30</span>` }
+        ];
+        updateRulesUI();
+        updateStepsState();
+      }
+    }
+
+    // ===== AJUSTE DO DRAG & DROP DO SPLITTER (VERTICAL SPLIT) =====
+    const splitter = document.getElementById('drag-splitter');
+    const paneTop = document.getElementById('pane-source');
+    const paneBottom = document.getElementById('pane-target');
+    const colRight = document.querySelector('.col-right');
+
+    let isDragging = false;
+
+    splitter.addEventListener('mousedown', function(e) {
+      isDragging = true;
+      document.body.style.cursor = 'row-resize';
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      
+      const colRect = colRight.getBoundingClientRect();
+      const relativeY = e.clientY - colRect.top;
+      
+      // Limites de dimensionamento
+      const minHeight = 150;
+      const maxHeight = colRect.height - minHeight;
+      
+      if (relativeY >= minHeight && relativeY <= maxHeight) {
+        const topPercent = (relativeY / colRect.height) * 100;
+        const bottomPercent = 100 - topPercent - (8 / colRect.height * 100); // descontando splitter
+        
+        paneTop.style.flex = `none`;
+        paneTop.style.height = `${relativeY}px`;
+        
+        paneBottom.style.flex = `1`;
+      }
+    });
+
+    document.addEventListener('mouseup', function() {
+      if (isDragging) {
+        isDragging = false;
+        document.body.style.cursor = 'default';
+      }
+    });
+
+  </script>
+
+</body>
+</html>

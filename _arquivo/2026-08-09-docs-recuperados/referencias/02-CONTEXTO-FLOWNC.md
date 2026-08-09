@@ -1,0 +1,280 @@
+# CONTEXTO-FLOWNC — Fonte de verdade única (ler isto primeiro)
+> **FONTE ÚNICA DA VERDADE — PAINEL.** O contrato visual é `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (refinado aprovado 24/06/2026). Os tokens/componentes vêm de `docs/_canonico/03-DESIGN-SYSTEM.html`, alinhado a esse mockup. Qualquer divergência (app, doc ou outro HTML) é dívida a quitar contra este par. Material anterior vive em `_descarte/` e **não deve ser consultado nem implementado**.
+
+> **★ REGRA DE FIDELIDADE VISUAL (inegociável — qualquer nova implementação, a qualquer momento):** todo código da parte visual e toda edição de design devem ser **fiéis ao contrato `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` e às regras do Design System `docs/_canonico/03-DESIGN-SYSTEM.html` (+ `04-DESIGN-SYSTEM.md`)**. **Proibido "port aproximado":** se o código divergir do contrato/DS em layout, espaçamento, cor, tipografia, componente, estado ou comportamento, é **defeito a corrigir contra o contrato/DS** — não variação aceitável. Antes de fechar qualquer tarefa visual, conferir **item a item**. Mudou o contrato? Re-sincronizar o app na mesma leva.
+
+> **Para a IA/agente:** este é o **único documento de contexto** do projeto (fonte da verdade). Ao iniciar uma sessão, leia **apenas** este arquivo + `HANDOFF.md` (e o `CLAUDE.md`, que é automático). Não varra o projeto. Só abra outros arquivos quando a tarefa exigir — o §18 diz qual doc abrir para cada assunto. Este documento concentra **o problema, o produto, a experiência desejada e o estado do projeto** — sem detalhes técnicos de código, sem histórico e sem versionamento.
+> - **Detalhes técnicos** (estrutura de pastas, caminhos, módulos): `docs/_canonico/07-ARQUITETURA.md`.
+> - **Comandos de teste / como rodar:** `CONTRIBUTING.md` (raiz).
+> - **Histórico de versões / changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só abrir em tarefa de versionamento).
+> - **Contrato visual:** o painel-contrato é **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (refinado aprovado 24/06/2026); os tokens/componentes vêm do **design system** `docs/_canonico/03-DESIGN-SYSTEM.html` (HTML = fonte dos tokens) e `docs/_canonico/04-DESIGN-SYSTEM.md`, já alinhado ao mockup. Material anterior em `_descarte/` não serve de base.
+> - **Organização da documentação:** contratos protegidos em `docs/_canonico/` (não mudar sem autorização do Mestre — ver `docs/_canonico/00-LEIA-ME.md`); vivos em `docs/operacional/` e na raiz (`PLAN.md`, `HANDOFF.md`, `CONTRIBUTING.md`); índice em `docs/README.md`.
+
+---
+
+## 1. O que é o FlowNC
+
+O **FlowNC** é, **inicialmente**, um sistema de **verificação, estabilização e edição em lote de programas CNC**. Ele analisa **múltiplos programas ao mesmo tempo**, faz **alterações em massa**, executa **substituições pontuais** de códigos e garante que os programas fiquem **consistentes e prontos** para envio às máquinas CNC. É um aplicativo **desktop Windows**, **offline**, com gravação segura (atômica + conferência dupla SHA-256, sem backup no app — a fonte de verdade é o PC dos programadores). Substitui o processo manual de abrir arquivo por arquivo no Bloco de Notas.
+
+**Essa é a primeira solução a ser entregue e o foco atual do desenvolvimento** — a base do sistema e o ponto de partida para validar o produto.
+
+**Usuário no dia a dia:** operador/preparador/programador de CNC em oficinas e usinagens (chão de fábrica), geralmente **não-técnico em informática**. Idioma: **português do Brasil**.
+
+---
+
+## 2. Visão de longo prazo
+
+O FlowNC **não se limita** à edição em lote. A visão é evoluir para uma **plataforma centralizadora de ferramentas** para operadores, preparadores e programadores CNC — reunindo, num único ambiente, os recursos mais usados no dia a dia da usinagem, para **reduzir perdas de tempo, aumentar a clareza operacional, acelerar decisões** e evitar que o usuário precise recorrer a vários softwares, planilhas, calculadoras ou consultas externas.
+
+O operador deve conseguir **manter o sistema aberto durante o trabalho** e acessar as informações e ferramentas necessárias **com poucos cliques**.
+
+> Em uma frase: *o FlowNC pretende se tornar uma plataforma de produtividade para preparação CNC, centralizando edição, validação, cálculos técnicos e consulta operacional.*
+
+---
+
+## 3. Escopo atual (primeira entrega)
+Foco da primeira versão:
+- Verificação de programas CNC.
+- Edição em lote de múltiplos programas simultaneamente.
+- Substituição automática de códigos e trechos de programação.
+- Inserção e remoção de comandos padronizados.
+- Estabilização e padronização dos programas antes do envio às máquinas.
+- Redução de erros operacionais e de programação.
+- Aumento da produtividade na preparação de programas.
+
+---
+
+## 4. Evolução do produto (funções futuras)
+
+Depois de consolidar a solução inicial, o sistema deve incorporar **gradualmente** novas ferramentas de apoio. Elas ficam **registradas no contexto**, mas com **prioridade secundária** até a conclusão da primeira entrega. **Não devem ser detalhadas, especificadas nem implementadas agora.**
+
+Funções futuras previstas:
+- Calculadora de parâmetros de ferramentas.
+- Calculadora visual de trigonometria (uso rápido no chão de fábrica).
+- Biblioteca de tabelas ISO padronizadas, de fácil acesso.
+- Ferramentas auxiliares para programação CNC.
+- Ferramentas de apoio à preparação de máquinas.
+- Recursos de consulta técnica rápida.
+- Centralização de informações usadas no dia a dia da usinagem.
+- Outras ferramentas que aumentem produtividade, velocidade e clareza operacional.
+
+**Regra de UI acordada (só isto):** cada função futura **já aparece no menu** como item **visível porém desabilitado / opaco**; ao clicar, mostra **apenas a mensagem "disponível em breve"**. Sem tela, sem lógica, sem parâmetros, sem regra de implementação. No menu, ficam **organizadas por categorias temáticas** (ex.: *Ferramentas* para calculadoras/auxiliares; *Referência* para ISO/consulta técnica/central de informações). A forma final do menu é **decisão do design** — aqui só fica registrado que essas funções existirão e em que tema se encaixam.
+
+> **Objetivo final:** transformar o FlowNC em uma solução completa de suporte ao operador, preparador e programador CNC.
+
+---
+
+## 5. Público-alvo
+
+**Usuários diretos do sistema:** operadores CNC · preparadores de máquinas CNC · programadores CNC.
+
+**Público-alvo principal de aquisição (quem compra):** donos de empresas de usinagem · gestores industriais · gerentes de produção · administradores de fábricas. São eles que sofrem o **impacto financeiro** de: perda de tempo operacional, erros de programação, quebra de ferramentas, colisões de máquina, retrabalho, baixa produtividade e falta de padronização.
+
+> **Direcionamento comercial:** a comunicação de venda, a validação de dores e a estratégia comercial devem mirar principalmente os **responsáveis pela gestão da operação** (não só o operador que usa).
+
+---
+
+## 6. Ambiente e problema operacional (contexto do chão de fábrica)
+
+### 6.1 Contexto geral
+O ambiente CNC exige **preparação, validação, consulta e decisão** constantes antes da execução. Os programas vêm do CAM, mas adequá-los às **condições reais de produção** ainda é trabalho manual; e as informações técnicas costumam estar **dispersas**, dificultando consultas rápidas e aumentando a dependência da experiência individual. Resultado: processos **repetitivos**, **retrabalho**, **perda de produtividade** e **risco de erro humano** — tudo consumindo tempo **antes** de a usinagem começar.
+
+### 6.2 Fluxo real do operador (exemplo G54/G55)
+Cenário típico: duas peças fixadas, uma em **G54** e outra em **G55**, incluindo um caso em que não basta substituir códigos — é preciso **inserir blocos** (ex.: rotação de programa).
+1. **Pontos de referência.** Após centrar os zeros G54/G55, o operador vai ao PC; com as folhas de processo, identifica qual peça usa G54 e qual usa G55, marcando à mão.
+2. **Localiza os programas.** Abre a pasta e, pela folha, identifica sequência e numeração (ex.: `O2583`, `O2584`, `O2585`…).
+3. **Edita e confere cada programa.** Abre no editor, localiza os códigos, edita, confere visualmente, navega para checar trechos e o final. Às vezes precisa: adicionar linhas para ativar função; inserir blocos de **rotação**; verificar **prefixos específicos**; **remover** comandos com **valor variável** (ex.: a palavra `S`, qualquer número).
+4. **Retomada de usinagem** *(contexto — não coberto hoje)*: se a usinagem parou no meio, montar um programa que reinicia só com os movimentos restantes, reorganizando o cabeçalho com segurança.
+5. **Salva e repete** para todos os programas da peça G54.
+6. **Prepara para G55:** repete a sequência; a diferença é que os programas de **G54 passam a usar G55** como origem.
+7. **Finaliza:** com tudo conferido e salvo, os arquivos vão para a máquina.
+
+### 6.3 Os quatro desafios
+- **Desafio 1 — Preparação/adequação de programas** *(coberto)*: ajustar ferramentas (T/H), origem (G54/G55/G56), substituir códigos, inserir blocos, remover comandos, conferir padrões — hoje feito manualmente, arquivo por arquivo.
+- **Desafio 2 — Validação/verificação** *(coberto)*: garantir que comandos existam ou não existam, inclusive por **prefixo com valor variável** (`S1000`, `S2500`…), repetido em todos os programas.
+- **Desafio 3 — Parâmetros e apoio técnico** *(futuro)*: parâmetros de corte (material, ferramenta, raio, altura, refrigeração, tipo de operação, Vc) e trigonometria de usinagem.
+- **Desafio 4 — Informações técnicas centralizadas** *(futuro)*: roscas, ISO, tolerâncias, dados de máquinas, manuais, alarmes — hoje dispersos.
+
+### 6.4 Impacto operacional
+Todos consomem tempo produtivo antes da usinagem: maior preparação, retrabalho, desgaste mental, dependência de pessoas específicas, erro, menor produtividade das máquinas, mais setup.
+
+---
+
+## 7. Prioridade dos problemas
+Os desafios **não têm peso igual**. Esta ordem orienta qualquer decisão de produto:
+
+| Prioridade | Problema |
+|------------|----------|
+| 1 | Preparação de programas |
+| 2 | Verificação |
+| 3 | Apoio técnico (parâmetros/cálculos) |
+| 4 | Central técnica (consulta/ISO/manuais) |
+
+A primeira entrega resolve **1 e 2**. **3 e 4** são evolução (§4).
+
+---
+
+## 8. Métricas de sucesso
+Como saber que o produto está funcionando:
+- **Reduzir o tempo de preparação** dos programas de forma expressiva (meta de referência: ~80%).
+- **Eliminar a edição manual repetitiva** (arquivo por arquivo no Bloco de Notas).
+- **Reduzir erros de programação** (e, por consequência, quebra de ferramenta e colisão).
+- **Reduzir retrabalho**.
+- **Aumentar a padronização** dos programas enviados às máquinas.
+
+---
+
+## 9. Bibliotecas de códigos (duas, distintas)
+
+O sistema tem **duas bibliotecas separadas**, com propósitos diferentes:
+
+**Biblioteca 1 — Consulta** (referência técnica): biblioteca **completa** de códigos CNC para consultar e conferir. Ajuda iniciantes, dá consulta rápida aos experientes e serve de material de referência. Características: grande quantidade de comandos, **organização por categorias**, voltada a consulta e aprendizado. **Não** é usada pelo sistema para edições automáticas.
+
+**Biblioteca 2 — Operacional** (motor de edição): a que o **sistema usa** para as edições automáticas nos programas. Características gerais: estrutura **enxuta**, só o que é realmente usado nas operações (evita poluição visual), **expansão gradual** conforme a necessidade, e o operador pode **adicionar/editar** itens.
+
+> **Regra importante:** a biblioteca Operacional **não é uma base única** — ela tem **bases de dados separadas por função**, porque cada função usa um tipo de item diferente. São, no mínimo:
+> - **Base de códigos para substituir** — usada pela função *Substituir código*. Lista de códigos isolados (ex.: `T1`, `T2`, `H1`, `H2`, `G54`, `G55`, `M7`, `M8`, `M9`, `G68`). Pode receber atualizações/edições do operador.
+> - **Base de blocos para inserir** — usada pela função *Inserir bloco*. Guarda **trechos de uma ou mais linhas** que vão numa posição específica do programa. Aqui o operador **salva uma configuração que usa direto** (um bloco montado) e a reacessa depois pela própria biblioteca, sem remontar.
+>
+> Cada função futura/edição que precise de itens próprios ganha sua **própria base** dentro da Operacional, no mesmo princípio (separadas por função, reutilizáveis, editáveis). A biblioteca de **Consulta** (Biblioteca 1) segue independente de todas elas.
+
+---
+
+## 10. Princípios de design (a "constituição" do produto)
+1. **Uma verdade por número** — nenhum contador estimado; números só após varredura real (a conferência simula o mesmo encadeamento da publicação: número conferido = número gravado).
+2. **Um caminho, uma lista** — a edição montada cai direto no lote; sem estágios intermediários nem botões duplicados.
+3. **Nome do botão = efeito do botão** — "Conferir" só confere; "Publicar" grava.
+4. **Lugares, não modos** — funcionalidades em áreas claras e previsíveis, em vez de modos/janelas que se sobrepõem. (A forma visual — telas, quantidade, layout — é decisão do design; ver §12.)
+5. **Gravação segura, sem backup no app** — atômica + SHA-256; no editor, "Desfazer" imediato após salvar.
+
+---
+
+## 11. Diretrizes de experiência — 5 pilares
+As necessidades de UX organizadas em 5 pilares (cada um agrupa diretrizes específicas). Toda decisão de interface deve ser validada contra eles.
+
+**Pilar 1 — CLAREZA** *(descoberta, etapas, consequências)*
+- Elementos comunicam sua finalidade no primeiro contato; o estado inicial orienta por onde começar; mudanças de estado são perceptíveis e previsíveis.
+- Separar visualmente seleção, configuração, confirmação e execução — deixar claro o que foi só configurado e o que entrou numa execução futura.
+- Evidenciar em que etapa o usuário está (estados vazios/incompletos identificáveis; ações refletem o estágio).
+- Comunicar **o que será afetado** por uma ação antes de executar; informação crítica visível no momento certo.
+
+**Pilar 2 — EFICIÊNCIA** *(seleção, navegação, proximidade)*
+- Com muitas opções, facilitar achar o relevante; minimizar esforço para itens recorrentes (poucos itens são usados com frequência).
+- Em grandes conjuntos (centenas/milhares de arquivos): busca imediata, filtragem, atalhos, menos cliques — a velocidade de acesso vale tanto quanto a função principal.
+- Funções complementares perto do momento de uso; executar tarefas relacionadas sem quebrar o fluxo principal.
+- Áreas de informação adaptam-se ao volume real; evitar espaço reservado a conteúdo inexistente.
+
+**Pilar 3 — CONSISTÊNCIA** *(padrões e linguagem)*
+- Elementos equivalentes têm aparência e comportamento iguais; ações importantes reconhecíveis; padrões mantidos em todo o app.
+- Terminologia do chão de fábrica; nomes de funções comunicam o propósito; nomenclatura segue o modelo mental do usuário.
+
+**Pilar 4 — SEGURANÇA / CONFIANÇA** *(feedback, transparência, reversibilidade)*
+- Toda ação relevante dá retorno perceptível (aceito / armazenado / processado).
+- Processos longos comunicam estado continuamente (iniciou / em andamento / concluiu) com progresso claro.
+- Valorizar rastreabilidade, reversibilidade, preservação dos originais e previsibilidade. *(No FlowNC: conferência prévia, gravação atômica + SHA-256, "Desfazer" no editor, Histórico — sem backup por decisão de produto.)*
+
+**Pilar 5 — PRODUTIVIDADE** *(volume, reúso, operações em massa)*
+- O usuário entende quais arquivos/programas entram na execução; operações em massa minimizam participação involuntária.
+- Suportar operações estruturais (inserir trechos, conjuntos reutilizáveis de instruções, múltiplas linhas, inserção por referência interna) — alto potencial de automação.
+- Reaproveitar configurações frequentes; conhecimento acumulado gera ganho progressivo.
+- Listas extensas legíveis e comparáveis; quantitativos associados ao contexto útil.
+- **Objetivo geral:** menos interações, mais previsibilidade, melhor percepção de estado, e permitir que **experientes** façam operações complexas com máxima eficiência **sem** comprometer a compreensão dos **iniciantes**.
+
+> **Síntese:** o desafio não é só **executar alterações**, mas fazer o usuário entender rápido **o que pode fazer**, **o que já configurou**, **o que será executado** e **qual o resultado esperado** — mantendo **alta velocidade** em grande volume e alta repetição.
+
+---
+
+## 12. Contrato visual — mockup + design system
+
+O **contrato visual e comportamental do painel** é o mockup **`docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html`** (refinado e aprovado pelo Mestre em 24/06/2026). Ele é a **fonte única** de layout, estrutura e comportamento: onde qualquer doc, DS ou o app divergir dele, **o mockup vence** — a divergência é dívida de sincronia a quitar.
+
+Os **tokens e componentes** (cor, tipografia, estados, peças de UI) vêm do design system **`docs/_canonico/03-DESIGN-SYSTEM.html`** (o HTML é a verdade dos tokens, **alinhado ao mockup** — não é uma fonte concorrente); sua referência escrita é **`docs/_canonico/04-DESIGN-SYSTEM.md`** e o mapa de elementos **`docs/_canonico/05-MAPA-ELEMENTOS.md`** (derivado do HTML).
+
+> **Importante:** **não existe painel, tela ou protótipo anterior que sirva de base.** Tudo que precede o mockup aprovado é material descartado (`_descarte/`) e **não se consulta nem implementa**.
+
+- **Paleta:** par **azul = estrutura ↔ laranja = ação**. Ação = laranja da marca (`#E85D04` claro / `#F26511` escuro) com texto/ícone escuro `--on-accent #21130A` (≥4.9:1); branco sobre laranja descartado. Neutros = cinza-ardósia frio. Foco = anel azul. Semânticos distintos: verde, dourado (atenção), vermelho (erro), azul (info).
+- **Regra:** o mockup `01-PAINEL-CONTRATO-VISUAL.html` e o HTML `03-DESIGN-SYSTEM.html` **não mudam sem ordem do Mestre**; `04-DESIGN-SYSTEM.md` e `05-MAPA-ELEMENTOS.md` são derivados.
+- **Dívida de sincronia:** o app (`flownc/`) ainda não reflete o mockup 1:1 — portar é a frente de trabalho atual, sempre no sentido **mockup/DS → app**, reconstruindo componentes Qt que espelhem o mockup e **verificando lado a lado** (testes verdes ≠ fidelidade visual; ver `LESSONS.md`).
+
+**Princípio do painel (mockup aprovado):** **foco no programa, não na alteração** — as edições viram **chips na linha de cada programa** (não há lista separada); editor de lote no **topo central** (abas Substituir/Inserir/Renomear/Remover); direita = **editor individual** do G-code; edições são **planejadas até "Executar"**; verificação = **tela própria**. A logo oficial (`logo_flownc.png`) aparece só na gaveta lateral (`.sbnav`) — proibido texto puro ou marca recriada.
+
+---
+
+## 13. Decisões de produto (firmes — independem do desenho)
+- **Web UI embarcada (2026-06-26):** o contrato HTML `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` **é a superfície visual real e executável do app** (não uma referência a copiar): carregado em PySide6 via `QWebEngineView` e ligado ao backend Python por `QtWebChannel` (bridge `flownc/ui/web_bridge.py`, shell `flownc/ui/web_shell.py`). **É o caminho oficial e PADRÃO** (a partir de 2026-06-26 o `main.py` abre a Web UI por padrão). A UI antiga em QWidgets/QSS é **fallback temporário**, acessível só com `FLOWNC_WEB_UI=0`, e será removida no Gate 7 após a conferência geral. Não criar novo port visual manual nem ajustar `flownc/ui/style.qss` para copiar o contrato. Toda mudança visual nasce primeiro no contrato HTML; trava visual automatizada: `python tools/visual_check.py check`. Telas migradas: Lote (completa) e Verificador (data-driven); Editor 2D/Painel/Biblioteca/Histórico são stubs/inexistentes neste contrato. Contrato técnico da ponte (estado JSON + métodos `@Slot`): `docs/_canonico/07-ARQUITETURA.md`. Ajustes recentes já no app (2026-06-27): importar pela **gaveta** com seleção (`importPrograms`) e **excluir programa** da área sem apagar do disco (`removeProgram`).
+- **Renomear programa:** muda o **nome do arquivo no disco** (extensão preservada; conteúdo intocado); 1 por vez; prefixo + nº que **incrementa sozinho**; nomes repetidos **bloqueiam** a publicação.
+- **Editor:** manter a vigia de alteração externa (avisar quando o arquivo muda fora do app + recarregar); implementar **realce de sintaxe (Syntax Highlighting)** de G-code por famílias de código baseadas nas cores semânticas do design system para facilitar a leitura operacional.
+- **Verificação = capacidade dedicada:** varrer os programas marcados conferindo se códigos saíram/não existem (relatório código × programa); reusa o motor do core.
+- **Salvar edição = reutilizável + multi-tipo:** blocos/renomear viram itens reutilizáveis e a configuração salva serializa troca + bloco + renomear.
+- **Design-primeiro / MOCKUP-PRIMEIRO:** toda mudança de interface nasce **no mockup** (`01-PAINEL-CONTRATO-VISUAL.html`) / design system **antes** de ir ao app.
+- **Painel aprovado:** a direção do painel está **fechada** no mockup `01-PAINEL-CONTRATO-VISUAL.html` (foco no programa, edições como chips na linha, editor de lote no topo, editor individual à direita, verificação como tela própria). O app é sincronizado a esse contrato.
+
+---
+
+## 14. Marca e padrões gerais
+- Paleta: **azul = marca**, **laranja `#E85D04` = ação**. Tipografia: **IBM Plex Sans** (interface) + **IBM Plex Mono** (códigos/nomes/números), embutidas, offline.
+- Componentes, estados e padrões de interação (botões, campos, modais, toasts, estados vazios, dropdowns, etc.) **vêm do design system** (§12) — não duplicar nem prescrever layout aqui.
+- **Logomarca = ativo oficial fiel (NUNCA recriar):** a logo aprovada é a arte `docs/logo/logo FlowNC.jpeg`, derivada **pixel-a-pixel** para `docs/logo/` (`logo_flownc.png` master transparente · `.svg` · `.b64.txt` · `flownc.ico` · `marca_velocidade.png` = **3 barras**). **Antes de exibir a logo em qualquer tela/doc/landing, copie o ativo de `docs/logo/`** (arquivo ou o `data:` de `logo_flownc.b64.txt`). **Proibido recriar/redesenhar/vetorizar/aproximar a marca** por IA ou em HTML/CSS — toda reprodução deriva desse ativo. Regerar só via `flownc/tools/gera_brand.py`. Detalhe, tokens e proibições: `docs/logo/README.md`.
+- Cores **da logomarca** (medidas da arte, distintas da paleta de UI): "Flow" azul `#1B4DC0→#57B3FC`, "NC" laranja `#C15511→#FA943A`, barras `#194AB5→#56B4F9`.
+
+---
+
+## 15. Comportamentos a manter (não regredir)
+- Gravação **atômica + dupla SHA-256, sem backup** no app.
+- **Números honestos:** contagem real só no **Conferir** (varredura em cadeia, mesma ordem da publicação).
+- **Borda CNC** no matcher (`M8` não casa em `M80`/`T1.0`).
+- **Edições rodam em cadeia, na ordem do lote** — e a conferência conta nessa ordem.
+- **Remover = trocar por vazio**, sempre por escolha explícita; linhas que ficarem vazias são apagadas.
+- Vigia de alteração externa no Editor; "Desfazer" no toast logo após salvar.
+
+---
+
+## 16. O que NÃO fazer
+- Não alterar o **conteúdo** do programa ao renomear (só o nome do arquivo).
+- Não criar backup no app.
+- Não sobrescrever arquivo existente ao renomear (bloquear/avisar).
+- Não tocar `_descarte/` nem changes **arquivadas**; não mencionar versões antigas.
+- Não criar UI no app sem que o desenho correspondente exista antes **no design system / proposta de design**.
+- Não usar nenhum painel/tela/protótipo anterior como base — o desenho é feito do zero (§12).
+- **Não detalhar, especificar nem implementar as funções futuras da §4** — só listá-las no menu (desabilitadas / "em breve").
+
+---
+
+## 17. Sincronia, aprendizados e distribuição
+
+### 17.1 Mockup/Design system ↔ app
+O **mockup (`01-PAINEL-CONTRATO-VISUAL.html`)** + o **design system (`03-DESIGN-SYSTEM.html`)** são o contrato visual. Quando o app divergir deles (ex.: paleta antiga em `theme.py`), isso é **dívida de sincronia** a quitar — sempre no sentido **mockup/design system → app**.
+
+### 17.2 Aprendizados (não repetir)
+- **A UI real é HTML-como-UI (não a Qt nativa).** O `main.py` carrega por padrão `flownc/ui/web_shell.py`, que abre o **próprio contrato `01-PAINEL-CONTRATO-VISUAL.html`** dentro de um QWebEngineView, com a lógica em JS e o backend em `flownc/ui/web_bridge.py` (`flowNCBridge`). A UI Qt em `ui/screens/` é fallback só com `FLOWNC_WEB_UI=0`. **Consequência:** corrigir bug de interação/visual = **editar o contrato canônico** (alteração de contrato consciente). Rodar: `& "flownc\.venv\Scripts\pythonw.exe" main.py` no cwd `flownc/` (PYTHONPATH=flownc).
+- **Animações somem se o Windows estiver com "menos movimento".** A regra `@media(prefers-reduced-motion:reduce){*{animation/transition:none}}` no HTML respeita a config do SO; com `HKCU\Control Panel\Desktop\WindowMetrics\MinAnimate=0` o Chromium do QWebEngine apaga tudo. Para app desktop próprio: ligar no Windows e/ou neutralizar a regra no HTML.
+- **Padrão de gaveta (IMPLEMENTADO 27/06/2026):** painel direito = gavetas que **sobrepõem sem scrim** (scrim ficou só p/ modais), com **trilho de abas recolhidas na borda direita** (`.drawer-rail`/`.drawer-tab`, 46px; `.app-body` ganha `padding-right:46px` p/ reservar o trilho); gaveta de edição = 2 colunas (lista `#edit-list` esq. + editor dir.) com troca sem fechar via `openEditor`; "Importar" = aba própria reaproveitando `openImporter`. Animação token `--t`+cubic-bezier(.4,0,.2,1).
+- **Diálogos nativos do Chromium (prompt/alert/confirm) são proibidos na UI** — quebram o DS. Usar modal próprio (`.modal-overlay`/`.modal-box`, ex.: `#modal-savemodel`). E `b.publish()` (bridge) é síncrono: p/ a barra de progresso aparecer, animar width 0→100% por ~700ms e só fechar o modal após o tempo decorrido (calcular o restante com `performance.now()`).
+- Colunas com `auto` **amontoam** → usar larguras fixas.
+- Renomear em lote deve ser **tudo-ou-nada** — validar o lote inteiro (nome inválido/repetido/colisão) ANTES de mover qualquer arquivo.
+- **Compositor de abas**: A aba Inserir e a aba Remover devem ser implementadas exatamente de acordo com o mockup. Inserir mapeia 'início' (linha 0) e 'fim' (linha 999999) no motor. Remover emite swap com destino vazio e remover=True, eliminando a dependência de opções complexas no dropdown de destino.
+- Achados da auditoria já verificados (não re-verificar): a verificação tem motor pronto no core; a configuração salva hoje serializa os 3 tipos (swap + bloco + renomear); **o histórico é persistido localmente e carregado na inicialização**.
+- **Gavetas inline e chips interativos**: A reestruturação da tela de Lote consolidou a exibição de edições via chips interativos por linha de arquivo. Clicar em um chip expande a gaveta vertical inline `_DetailPanel` correspondente diretamente sob a linha do arquivo afetado, provendo as ações rápidas de Editar e Excluir. O clique do chip consome o evento (`event.accept()`), evitando alternar a marcação (checkbox) da linha de programas.
+- **Assets do HTML usam caminho relativo à pasta do contrato (`docs/_canonico/`):** fontes = `../../flownc/assets/fonts/`, logo = `../logo/`. O `../flownc/...` estava errado (apontava `docs/flownc`, inexistente) → a IBM Plex caía no fallback do sistema; corrigido 28/06. **Empacotamento (EXE):** `web_shell.py` localiza o HTML por `sys._MEIPASS` quando congelado (senão raiz do repo); o `FlowNC.spec` embala `01-…html` + `flownc/assets/fonts` + `docs/logo`. **Atalhos de teclado** ficam no `keydown` global do HTML (Ctrl+B, Ctrl+1/2/3/0, Ctrl+F/S no editor, Esc fecha dropdown→modal→gaveta). Contrato da ponte (estado JSON + `@Slot`) documentado em `07-ARQUITETURA.md`.
+
+
+### 17.3 Estado atual de distribuição (provisório)
+Hoje o projeto é distribuído e testado em **formato EXE**, rodando direto no PC e facilitando testes de campo (pen drive, instalação rápida). **Esse formato é provisório** para a fase atual de desenvolvimento/validação. Depois de estabilizar o produto e concluir as funções principais, será avaliada a **melhor forma de distribuição desktop**, priorizando desempenho, facilidade de instalação e atualização, estabilidade e melhor experiência do usuário final. O formato definitivo ainda **não está decidido** — o desenvolvimento segue em EXE até o sistema amadurecer.
+
+---
+
+## 18. Índice de docs — o que cada agente deve verificar (detalhe sob demanda)
+Abra **só** o que a tarefa exigir:
+- **Contrato visual do painel (PRINCIPAL):** `docs/_canonico/01-PAINEL-CONTRATO-VISUAL.html` (mockup aprovado — fonte única de layout/comportamento).
+- **Tokens/componentes:** `docs/_canonico/03-DESIGN-SYSTEM.html` (HTML = verdade) + `docs/_canonico/04-DESIGN-SYSTEM.md` (+ `docs/_canonico/05-MAPA-ELEMENTOS.md`, derivado).
+- **Guia de interações:** `docs/_canonico/09-GUIA-INTERACOES.md`.
+- **Detalhes técnicos (pastas, módulos, caminhos):** `docs/_canonico/07-ARQUITETURA.md` — inclui o **contrato de domínio CNC** (tokenização/borda, encoding/EOL/BOM, estados do lote/alteração, edge cases).
+- **Produto e decisões:** `docs/_canonico/06-PRD.md` (não-objetivos, personas, riscos e métricas) + `docs/_canonico/08-DECISOES.md`.
+- **Como rodar / comandos de teste:** `CONTRIBUTING.md` (raiz).
+- **Testes práticos / QA (só abrir quando o Mestre pedir para testar):** `docs/operacional/PROTOCOLO-DE-TESTES.md` — protocolo executável (`flownc/tests/qa_agent_test.py`), o que já foi testado, armadilhas e histórico.
+- **Limpeza / arquivamento de docs (só abrir quando o Mestre pedir limpeza):** `docs/operacional/PROTOCOLO-DE-LIMPEZA.md` — como arquivar (não apagar) documentos obsoletos em `_arquivo/`, com proposta+aprovação e manifesto.
+- **Plano de execução vivo:** `PLAN.md` (raiz).
+- **Histórico de versões/changelog:** `docs/operacional/HISTORICO-VERSOES.md` (só em tarefa de versionamento).
+- **Estado entre sessões:** `HANDOFF.md`.
+
+> **Regra:** este `CONTEXTO-FLOWNC.md` é o **único documento de contexto / fonte da verdade**; o **mockup `01-PAINEL-CONTRATO-VISUAL.html` + design system** são o **contrato visual**. Os demais são apoio (detalhe sob demanda). Se algum conflitar com este, **este prevalece** — e a divergência deve ser corrigida.

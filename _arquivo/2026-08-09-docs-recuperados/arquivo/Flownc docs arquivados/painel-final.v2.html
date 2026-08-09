@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowNC — Painel v2 · refino + Editor integrado</title>
+<!--
+  Mockup v2 (painel-final.v2.html) — evolui painel-final.html conforme docs/PLANO-MOCKUP-V2-EDITOR.md.
+  Mudanças desta versão:
+    • Design system 100% por tokens (um único :root; zero inline style; zero cor/valor solto).
+    • Refino: conflito sem faixa redundante (só selo + cartão); cabeçalho sem subtítulo da máquina;
+      sem varredura/contagem automática no painel (count vira função do editor).
+    • Colunas dinâmicas: ~60/40 normal; ao abrir o editor vira ~40/60 (transição suave).
+    • FEATURE NOVA: Editor integrado por arquivo (estilo Bloco de Notas) na coluna direita —
+      botão "Editar" por arquivo, localizador (dropdown biblioteca + varredura + contador + setas),
+      substituir todos / um a um, salvar SEM backup. Nada é gravado (é mockup).
+-->
+<style>
+  /* ===== FONTES IBM Plex — embutidas localmente (OFFLINE, sem CDN) ===== */
+  /* .ttf em assets/fonts/ (caminho relativo a este HTML, que mora em mockups/).
+     Cópia canônica do app em flownc/assets/fonts/ (insumo do EXE). OFL — github.com/IBM/plex + google/fonts.
+     Pesos realmente usados no CSS: Sans 400/600/700 · Mono 500/600/700. */
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/IBMPlexSans-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/IBMPlexSans-Bold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");}
+  @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");}
+
+  :root{
+    /* ===== ESPAÇAMENTO — grade única (IBM Carbon 2x) ===== */
+    --sp-2:2px; --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px;
+    --sp-24:24px; --sp-32:32px; --sp-40:40px; --sp-48:48px;
+
+    /* ===== FONTES base ===== */
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+
+    /* ===== TIPOGRAFIA — shorthand font: weight size/line-height family ===== */
+    --t-label:700 10px/1.4 var(--sans);
+    --t-caption:600 12px/1.4 var(--sans);
+    --t-ui:600 13px/1 var(--sans);
+    --t-body:400 14px/1.5 var(--sans);
+    --t-body-strong:600 14px/1.5 var(--sans);
+    --t-heading:700 15px/1.2 var(--sans);
+    --t-display:600 16px/1 var(--sans);
+    --t-mono-sm:600 12px/1.4 var(--mono);
+    --t-mono-md:600 14px/1 var(--mono);
+    --t-mono-lg:600 16px/1 var(--mono);
+    --t-mono-display:700 24px/1 var(--mono);
+
+    /* ===== COR — Paleta "Precisão Laranja" (fonte da verdade: docs/CORRECOES_MOCKUP) ===== */
+    /* fundos em camadas */
+    --color-bg-base:#FFFFFF;          /* superfície de cards/inputs */
+    --color-bg-subtle:#FFFFFF;        /* faixas/realces leves (cards brancos) */
+    --color-bg-rail:#DDE3EE;          /* fundo de botões auxiliares/ghost */
+    --color-bg-surface:#F7F9FC;       /* canvas atrás dos painéis */
+    --color-white:#FFFFFF;
+
+    /* painéis por lado */
+    --color-panel-left:#EDF0F5;
+    --color-panel-right:#E5EAF2;
+
+    /* texto */
+    --color-text-primary:#1A2533;
+    --color-text-secondary:#4E6278;
+    --color-text-tertiary:#8FA5C2;    /* muted / placeholder / desabilitado */
+
+    /* bordas */
+    --color-border:#CCD4E0;
+    --color-border-strong:#B8C6D6;    /* borda de input / divisor forte */
+
+    /* AÇÃO NÍVEL 2 = slate (relevante, não destrutiva). Antes "interativo (azul)". */
+    --color-interactive:#2B3A4A;
+    --color-interactive-hv:#1F2C39;
+    --color-interactive-bg:#E5EAF2;   /* tint leve p/ hover/selecionado */
+    --color-slate-2:#3A4F63;          /* slate claro p/ realce sobre o header escuro */
+
+    /* sucesso (publicado/confirmado) */
+    --color-success:#2D6B2D;
+    --color-success-bg:#EAF5EA;
+    --color-success-border:#8FC98F;
+
+    /* aviso (atenção) */
+    --color-warning:#A16207;
+    --color-warning-bg:#FFF8E1;
+    --color-warning-border:#D4A840;
+
+    /* perigo (erro/falha) */
+    --color-danger:#D93025;
+    --color-danger-bg:#FEECEB;
+    --color-danger-border:#F0948D;
+    --color-danger-deep:#8a2a2a;
+    --color-danger-deep-bg:#efd6d6;
+
+    /* CTA PRINCIPAL = LARANJA — única ação executável por tela. Antes "botão escuro". */
+    --color-cta-start:#E85D04;
+    --color-cta-end:#E85D04;
+    --color-cta-text:#FFFFFF;
+    --color-cta-text-soft:#FFE3D1;
+
+    /* acento laranja — badge "em edição/ativo" + estados do CTA */
+    --color-accent:#E85D04;
+    --color-accent-hv:#C94E00;
+    --color-accent-active:#A83E00;
+    --color-accent-bg:#FFF3ED;
+    --color-accent-border:#F0A87A;
+
+    /* botões secundários (cinza, nível 3) e desabilitado */
+    --color-btn-secondary-bg:#DDE3EE;
+    --color-btn-secondary-border:#C0CEDF;
+    --color-btn-secondary-text:#2B3A4A;
+    --color-btn-secondary-hover:#CDD5E2;
+    --color-btn-disabled-bg:#EEF1F5;
+    --color-btn-disabled-text:#B0BFD0;
+
+    /* utilitários */
+    --color-overlay:rgba(15,20,25,.55);
+    --color-code-bg:#EDF0F5;
+    --color-row-deleted:#FEECEB;
+    --color-modal-footer:#E5EAF2;
+    --color-disabled-bg:#EEF1F5;
+    --color-spinner-track:#DDE3EE;
+
+    /* HEADER / SIDEBAR / TOOLTIP = slate sólido (era gradiente claro) */
+    --color-head-top:#2B3A4A;
+    --color-head-mid:#2B3A4A;
+    --color-head-bot:#2B3A4A;
+    --color-head-border:#1F2C39;
+
+    /* ===== NOVOS tokens do Editor ===== */
+    --color-editor-gutter:#EEF1F4;        /* fundo da régua de números de linha */
+    --color-editor-gutter-text:#9aa3ad;   /* número da linha */
+    --color-occurrence:#FAEED5;           /* realce de ocorrência encontrada */
+    --color-occurrence-current:#FBD46A;   /* ocorrência atual (navegada) */
+    --ed-fz:13px;                          /* corpo do editor (mono) */
+    --ed-lh:21px;                          /* altura de linha do editor + régua */
+
+    /* andaime do mockup — barra demo (fora do produto) */
+    --demo-bg:#1d242b; --demo-text:#dfe5ea; --demo-accent:#aeb8c2;
+    --demo-btn-bg:#cfd6dd; --demo-btn-bd:#b6bdc4; --demo-btn-text:#0d1318;
+    --demo-k-bg:#3a444d;
+
+    /* ===== RAIO ===== */
+    --radius-xs:2px; --radius-sm:4px; --radius-md:6px; --radius-pill:20px;
+
+    /* ===== ALTURAS de controle ===== */
+    --h-cta:56px; --h-btn:44px; --h-ghost:32px; --h-field:44px;
+
+    /* ===== DIMENSÕES estruturais (layout, fora da escala de espaçamento) ===== */
+    --dim-screen:1340px; --dim-header:70px; --dim-gutter:48px;
+    /* largura fluida com trava (ver docs/RESPONSIVIDADE.md): mín 1180 · máx 1800 */
+    --app-min:1180px; --app-max:1800px;
+    --col-left-min:620px; --col-right-min:420px;
+    /* Passo 8: grade das colunas da lista de programas — chk | Nome | Data | Tipo | Tamanho | Editar | ✕ */
+    --file-cols:20px minmax(120px,1.8fr) 1.1fr .7fr .8fr auto auto;
+
+    /* ===== DIVERSOS ===== */
+    --border-width:1px;
+    --focus-ring:0 0 0 3px rgba(43,58,74,.28);
+    --conflict-bar:inset 3px 0 0 var(--color-warning);
+    --metal:inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(20,28,38,.08);
+    --shadow-screen:0 12px 32px rgba(0,0,0,.22);
+    --shadow-modal:0 16px 40px rgba(0,0,0,.30);
+  }
+
+  *{box-sizing:border-box}
+  /* scrollbar (Precisão Laranja) */
+  *::-webkit-scrollbar{width:6px;height:6px}
+  *::-webkit-scrollbar-track{background:var(--color-panel-left)}
+  *::-webkit-scrollbar-thumb{background:var(--color-border);border-radius:var(--radius-xs)}
+  *::-webkit-scrollbar-thumb:hover{background:var(--color-border-strong)}
+  /* página preenche a janela e NÃO rola; a rolagem mora dentro dos painéis */
+  body{margin:0;background:var(--color-border-strong);color:var(--color-text-primary);
+    font:var(--t-body);height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+    padding:var(--sp-16) var(--sp-12) var(--sp-16)}
+
+  /* ====== BARRA DEMO (andaime do mockup) ====== */
+  .demo{width:clamp(var(--app-min),100%,var(--app-max));flex-shrink:0;background:var(--demo-bg);color:var(--demo-text);
+    border-radius:var(--radius-sm);padding:var(--sp-12) var(--sp-16);margin-bottom:var(--sp-8);
+    display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap;font:var(--t-caption)}
+  .demo b{color:var(--color-white)}
+  .demo button{font:var(--t-caption);cursor:pointer;color:var(--demo-btn-text);background:var(--demo-btn-bg);
+    border:var(--border-width) solid var(--demo-btn-bd);border-radius:var(--radius-sm);padding:var(--sp-8) var(--sp-12)}
+  .demo button:hover{background:var(--color-white)}
+  .demo .k{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:var(--radius-pill);
+    background:var(--demo-k-bg);color:var(--color-white);font:var(--t-label);margin-right:var(--sp-8)}
+  .demo .sep{width:var(--border-width);height:20px;background:var(--demo-k-bg);margin:0 var(--sp-2)}
+  .demo-note{color:var(--demo-accent)}
+  .hint{width:clamp(var(--app-min),100%,var(--app-max));flex-shrink:0;color:var(--color-text-secondary);font:var(--t-caption);
+    margin:0 var(--sp-2) var(--sp-12);line-height:1.5}
+
+  /* ====== JANELA — preenche a altura restante da janela ====== */
+  .screen{width:clamp(var(--app-min),100%,var(--app-max));flex:1 1 0;min-height:0;background:var(--color-bg-surface);border-radius:var(--radius-md);
+    box-shadow:var(--shadow-screen);overflow:hidden;position:relative;display:flex;flex-direction:column}
+
+  /* ====== HEADER ====== */
+  .head{height:var(--dim-header);flex-shrink:0;position:relative;display:flex;align-items:center;gap:var(--sp-16);
+    padding:0 var(--sp-16);background:linear-gradient(180deg,var(--color-head-top) 0%,var(--color-head-mid) 52%,var(--color-head-bot) 100%);
+    border-bottom:var(--border-width) solid var(--color-head-border);box-shadow:inset 0 1px 0 #ffffff22}
+  .screw{position:absolute;width:7px;height:7px;border-radius:var(--radius-pill);
+    background:radial-gradient(circle at 35% 30%,#fbfdff,#9aa3ad 70%,#6f7882);box-shadow:0 1px 1px #ffffffcc}
+  .screw.tl{top:7px;left:7px}.screw.tr{top:7px;right:7px}.screw.bl{bottom:7px;left:7px}.screw.br{bottom:7px;right:7px}
+  .brand{display:flex;align-items:center;gap:var(--sp-8)}
+  .logo{width:38px;height:38px;border-radius:var(--radius-pill);display:grid;place-items:center;color:var(--color-white);
+    font-size:18px;background:radial-gradient(circle at 35% 30%,#2f78bd,#143f63);box-shadow:var(--metal)}
+  .brand .nm{font:var(--t-heading);color:var(--color-white)}
+  .brand .sub{font:var(--t-label);letter-spacing:2px;color:var(--color-text-tertiary);text-transform:uppercase}
+  .vline{width:var(--border-width);height:40px;background:var(--color-border-strong)}
+  .label-caps{font:var(--t-label);letter-spacing:1.3px;text-transform:uppercase;color:var(--color-text-secondary)}
+  .spacer{margin-left:auto}
+  .hbtn{height:var(--h-field);padding:0 var(--sp-16);border-radius:var(--radius-sm);border:none;
+    font:var(--t-ui);cursor:pointer;background:var(--color-bg-base);box-shadow:var(--metal);color:var(--color-text-primary)}
+  .hbtn.blue{background:var(--color-slate-2);color:var(--color-white)}
+  .hbtn.blue:hover{background:var(--color-interactive-hv)}
+
+  /* ====== BODY — 2 COLUNAS DINÂMICAS ====== */
+  .body{display:flex;gap:var(--sp-16);padding:var(--sp-16);align-items:stretch;flex:1 1 0;min-height:0;overflow:hidden}
+  .left{flex:6 1 0;min-width:var(--col-left-min);min-height:0;display:flex;flex-direction:column;gap:var(--sp-16);transition:flex-grow .35s ease}  /* ~60% */
+  .right{flex:4 1 0;min-width:var(--col-right-min);min-height:0;display:flex;flex-direction:column;transition:flex-grow .35s ease}                 /* ~40% */
+  .body.editing .left{flex-grow:4}   /* encolhe ao editar */
+  .body.editing .right{flex-grow:6}  /* expande ao editar (~60%) */
+
+  .panel{background:var(--color-bg-base);border-radius:var(--radius-md);box-shadow:var(--metal);
+    padding:var(--sp-16);display:flex;flex-direction:column}
+  /* painéis por lado (Precisão Laranja): esquerda configurações, direita resumo/status */
+  .left .panel{background:var(--color-panel-left)}
+  .right .panel{background:var(--color-panel-right)}
+  .compositor{flex:0 0 auto}
+  .programas{flex:1;min-height:0}
+  .right .resumo{flex:1;min-height:0}
+  .right .editor{flex:1;min-height:0;display:none}            /* escondido até abrir o editor */
+  .body.editing .right .resumo{display:none}
+  .body.editing .right .editor{display:flex}
+
+  .ztitle{font:var(--t-caption);letter-spacing:1.4px;text-transform:uppercase;color:var(--color-text-secondary);
+    display:flex;align-items:center;gap:var(--sp-8);margin-bottom:var(--sp-16)}
+  .znum{width:20px;height:20px;border-radius:var(--radius-xs);display:grid;place-items:center;
+    background:var(--color-bg-rail);color:var(--color-text-secondary);font:var(--t-caption);box-shadow:var(--metal)}
+  /* Passo 4/13: cabeçalho da Seção 1 com a barra de ferramentas do bloco (config + salvar + add código) */
+  .c1head{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-16);flex-wrap:wrap}
+  .c1head .ztitle{margin:0}
+  .c1tools{margin-left:auto;display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap}
+  .cfgsel{position:relative;height:var(--h-ghost);display:flex;align-items:center;gap:var(--sp-8);padding:0 var(--sp-12);
+    border-radius:var(--radius-sm);background:var(--color-white);box-shadow:var(--metal);cursor:pointer;
+    border:var(--border-width) solid var(--color-border)}
+  .cfgsel:hover{background:var(--color-interactive-bg)}
+  .cfgsel .mname{font:var(--t-ui);color:var(--color-text-primary)}
+  .cfgsel .caret{color:var(--color-text-secondary)}
+  /* Passo 6: anel de foco único em todos os botões das Seções 1/2/3 (acessibilidade consistente) */
+  .ghost:focus-visible,.editbtn:focus-visible,.filex:focus-visible,.el-x:focus-visible,
+  .racts span:focus-visible,.addrule:focus-visible,.iconbtn:focus-visible,.btn-soft:focus-visible,
+  .comp-addbtn:focus-visible,.el-add:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+  /* Passo 4: campos do modal "Adicionar código" */
+  .ac-input{width:100%;height:var(--h-field);border:var(--border-width) solid var(--color-border-strong);
+    border-radius:var(--radius-sm);padding:0 var(--sp-12);font:var(--t-body);color:var(--color-text-primary);
+    background:var(--color-white)}
+  .ac-input:focus{outline:none;box-shadow:var(--focus-ring)}
+
+  /* ====== ① COMPOSITOR ====== */
+  .comp-row{display:flex;align-items:flex-start;gap:var(--sp-16);flex-wrap:wrap}
+  .comp-field{display:flex;flex-direction:column;gap:var(--sp-8)}
+  .drop{height:var(--h-field);display:flex;align-items:center;gap:var(--sp-8);padding:0 var(--sp-12);
+    border-radius:var(--radius-sm);background:var(--color-white);box-shadow:var(--metal);cursor:pointer}
+  .drop .code{font:var(--t-mono-lg)}
+  /* Passo 1: texto-guia quando o campo está vazio (estado inicial do Passo 10) */
+  .drop .code:empty::before{content:"Selecione o código";font:var(--t-body);color:var(--color-text-tertiary);white-space:nowrap}
+  /* descrição do código vai só no tooltip (Passo 12) — sem texto inline no .drop */
+  .drop .caret{margin-left:auto;color:var(--color-text-secondary);padding-left:var(--sp-8);transition:transform .15s ease}
+  /* Passo 1: seta ▾ inverte para ▴ quando a lista abre (comportamento liga no Passo 9) */
+  .drop.open .caret{transform:rotate(180deg)}
+  .comp-field .drop{min-width:200px}
+  /* botão "+ adicionar outra edição" ao lado dos campos: cada clique empilha na lista abaixo */
+  .comp-add{justify-content:flex-end}
+  .comp-addbtn{height:var(--h-field);padding:0 var(--sp-16);border:var(--border-width) dashed var(--color-interactive);
+    border-radius:var(--radius-sm);background:var(--color-interactive-bg);color:var(--color-interactive);
+    font:var(--t-body-strong);cursor:pointer;white-space:nowrap}
+  .comp-addbtn:hover{background:var(--color-interactive);color:var(--color-white)}
+  .comp-addbtn:disabled{border-color:var(--color-border);background:var(--color-disabled-bg);
+    color:var(--color-text-tertiary);cursor:not-allowed}
+  .comp-addbtn:disabled:hover{background:var(--color-disabled-bg);color:var(--color-text-tertiary)}
+  /* ② edições montadas — lista única empilhada (substitui "Configuração montada" + a antiga fila) */
+  .editlist{margin-top:var(--sp-12);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    background:var(--color-white);box-shadow:var(--metal);overflow:hidden}
+  .editlist-head{font:var(--t-label);letter-spacing:1.4px;text-transform:uppercase;color:var(--color-text-secondary);
+    padding:var(--sp-8) var(--sp-12);background:var(--color-bg-subtle)}
+  /* cap de altura: muitas edições rolam por dentro, sem empurrar a lista de programas (seção 2) */
+  #elRows{max-height:132px;overflow:auto}
+  .el-row{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-8) var(--sp-12);
+    border-top:var(--border-width) solid var(--color-border)}
+  .el-formula{display:flex;align-items:center;gap:var(--sp-8)}
+  .el-pill{font:var(--t-mono-md);background:var(--color-white);border-radius:var(--radius-sm);
+    padding:var(--sp-2) var(--sp-8);box-shadow:var(--metal)}
+  .el-arr{color:var(--color-interactive);font-size:16px}
+  .el-row.draft{background:var(--color-accent-bg);box-shadow:inset 3px 0 0 var(--color-accent)}
+  .el-row.draft .el-pill{color:var(--color-text-primary)}
+  .el-right{margin-left:auto;display:flex;align-items:center;gap:var(--sp-8)}
+  .el-tag{font:var(--t-label);letter-spacing:.6px;text-transform:uppercase;color:var(--color-accent)}
+  /* botão ✕ de excluir — padrão único (igual ao .filex da lista de programas) */
+  .el-x{margin-left:auto;width:var(--h-ghost);height:var(--h-ghost);flex-shrink:0;border:none;border-radius:var(--radius-sm);
+    background:var(--color-bg-rail);color:var(--color-danger);font:var(--t-ui);font-weight:700;cursor:pointer;box-shadow:var(--metal);
+    display:grid;place-items:center;font-family:var(--sans)}
+  .el-x:hover{background:var(--color-danger-bg)}
+  .el-add{width:100%;height:var(--h-ghost);border:none;border-top:var(--border-width) dashed var(--color-interactive);
+    background:var(--color-interactive-bg);color:var(--color-interactive);font:var(--t-body-strong);cursor:pointer;
+    text-align:left;padding:0 var(--sp-12)}
+  .el-add:hover{background:var(--color-interactive);color:var(--color-white)}
+
+  /* ====== ② PROGRAMAS ====== */
+  .c2head{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-12)}
+  .c2head .ztitle{margin:0;flex-shrink:0}
+  .c2head-actions{display:flex;gap:var(--sp-8);margin-left:auto;flex-shrink:0}
+  .ghost{height:var(--h-ghost);padding:0 var(--sp-12);border-radius:var(--radius-sm);border:none;
+    background:var(--color-bg-rail);font:var(--t-caption);color:var(--color-text-secondary);cursor:pointer;box-shadow:var(--metal)}
+  /* nota "regra em edição" — inline no cabeçalho da seção 2 (compacta, trunca se faltar espaço) */
+  .match{display:inline-flex;align-items:center;min-width:0;background:var(--color-success-bg);
+    border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-12);font:var(--t-caption);color:var(--color-success);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .match #matchTxt{overflow:hidden;text-overflow:ellipsis}
+  .files{display:flex;flex-direction:column;gap:var(--sp-8);flex:1;overflow:auto}
+  /* Passo 8: cabeçalho fixo + linhas em colunas alinhadas (estilo Explorador) */
+  .files-head{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-12);
+    padding:var(--sp-4) calc(var(--sp-12) + 6px) var(--sp-4) var(--sp-12);margin-bottom:var(--sp-8);
+    font:var(--t-label);letter-spacing:.6px;text-transform:uppercase;color:var(--color-text-tertiary);
+    border-bottom:var(--border-width) solid var(--color-border)}
+  .file{display:grid;grid-template-columns:var(--file-cols);align-items:center;gap:var(--sp-12);height:50px;cursor:pointer;
+    background:var(--color-bg-subtle);border-radius:var(--radius-sm);padding:0 var(--sp-12);box-shadow:var(--metal)}
+  .file.off{opacity:.72}
+  /* Passo 7: programa SELECIONADO toma cor (verde) — eco do ✓; clicar a linha alterna */
+  .file:not(.off){background:var(--color-success-bg);box-shadow:inset 3px 0 0 var(--color-success), var(--metal)}
+  .file:hover{outline:var(--border-width) solid var(--color-border-strong);outline-offset:-1px}
+  .chk{width:20px;height:20px;border-radius:var(--radius-xs);flex-shrink:0;display:grid;place-items:center;cursor:pointer;
+    background:var(--color-success);color:var(--color-white);font:var(--t-caption);font-weight:700;box-shadow:var(--metal)}
+  .chk.off{background:var(--color-white);color:transparent;border:var(--border-width) solid var(--color-border-strong)}
+  .chk.off:hover{border-color:var(--color-interactive);background:var(--color-interactive-bg)}
+  .fname{font:var(--t-mono-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* colunas de metadados (Data | Tipo | Tamanho) — alinhadas sob o cabeçalho */
+  .fcol{font:var(--t-caption);color:var(--color-text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .editbtn{margin-left:auto;display:flex;align-items:center;gap:var(--sp-4);height:var(--h-ghost);padding:0 var(--sp-12);
+    border:none;border-radius:var(--radius-sm);background:var(--color-interactive-bg);color:var(--color-interactive);
+    font:var(--t-caption);cursor:pointer;box-shadow:var(--metal);white-space:nowrap}
+  .editbtn:hover{background:var(--color-interactive);color:var(--color-white)}
+  /* linha em edição: o "Editar" vira "Voltar" (preenchido) e a linha ganha realce à esquerda */
+  .editbtn.is-editing{background:var(--color-interactive);color:var(--color-white)}
+  .editbtn.is-editing:hover{background:var(--color-interactive-hv)}
+  .file.editing-row{box-shadow:inset 3px 0 0 var(--color-interactive), var(--metal)}
+  .file.editing-row.off{opacity:1}
+  /* ✕ remover programa da lista (seção 2) */
+  .filex{width:var(--h-ghost);height:var(--h-ghost);flex-shrink:0;border:none;border-radius:var(--radius-sm);
+    background:var(--color-bg-rail);color:var(--color-danger);font:var(--t-ui);font-weight:700;cursor:pointer;box-shadow:var(--metal)}
+  .filex:hover{background:var(--color-danger-bg)}
+  .addrule{margin-top:var(--sp-12);height:var(--h-btn);border:none;border-radius:var(--radius-sm);
+    background:var(--color-interactive);color:var(--color-white);font:var(--t-body-strong);cursor:pointer;box-shadow:var(--metal)}
+  .addrule:disabled{background:var(--color-disabled-bg);color:var(--color-btn-disabled-text);cursor:not-allowed;opacity:.8}
+  /* arrastar-e-soltar + estado vazio (classes próprias — não colidem com drop-*/dropdown) */
+  .files.is-dragover{outline:var(--border-width) dashed var(--color-interactive);outline-offset:-4px;
+    background:var(--color-interactive-bg);border-radius:var(--radius-sm)}
+  .files:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+  .files-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-12);
+    text-align:center;border:var(--border-width) dashed var(--color-border-strong);border-radius:var(--radius-sm);
+    padding:var(--sp-32) var(--sp-16);color:var(--color-text-secondary)}
+  .files-empty .fe-ic{font-size:32px}
+  .files-empty .fe-t1{font:var(--t-body-strong);color:var(--color-text-primary)}
+  .files-empty .fe-t2{font:var(--t-caption);color:var(--color-text-tertiary)}
+  .files-empty .fe-cta{height:var(--h-btn);padding:0 var(--sp-16);border:none;border-radius:var(--radius-sm);
+    background:var(--color-interactive);color:var(--color-white);font:var(--t-body-strong);cursor:pointer;box-shadow:var(--metal)}
+  .files-empty .fe-cta:hover{background:var(--color-interactive-hv)}
+
+  /* ====== ③ RESUMO ====== */
+  .c3head{display:flex;align-items:center;gap:var(--sp-8);margin-bottom:var(--sp-16)}
+  .c3head .ztitle{margin:0;flex:1}
+  .chip-state{display:flex;align-items:center;gap:var(--sp-4);font:var(--t-caption);padding:var(--sp-4) var(--sp-12);
+    border-radius:var(--radius-sm);box-shadow:var(--metal)}
+  .chip-state.ok{color:var(--color-success);background:var(--color-success-bg)}
+  .chip-state.warn{color:var(--color-warning);background:var(--color-warning-bg)}
+  .counters{display:flex;gap:var(--sp-8);flex:0 0 auto;margin-bottom:var(--sp-16)}
+  .counter{flex:1;text-align:center}
+  .counter .n{font:var(--t-mono-display)}
+  .counter .l{font:var(--t-label);letter-spacing:.5px;text-transform:uppercase;color:var(--color-text-tertiary)}
+  .divider{height:var(--border-width);background:var(--color-border);margin:var(--sp-2) 0 var(--sp-16)}
+  .rules{display:flex;flex-direction:column;gap:var(--sp-8);flex:1;overflow:auto}
+  .rcard{display:flex;flex-direction:column;gap:var(--sp-8);background:var(--color-bg-subtle);
+    border-radius:var(--radius-sm);padding:var(--sp-12);box-shadow:var(--metal)}
+  .rcard.is-warn{background:var(--color-warning-bg);box-shadow:var(--conflict-bar), var(--metal)}
+  .rc-row{display:flex;align-items:center;gap:var(--sp-12)}
+  .ridx{font:var(--t-mono-sm);color:var(--color-text-tertiary)}
+  .rformula{font:var(--t-mono-lg);flex:1}
+  .rformula .a{color:var(--color-interactive)}
+  .rscope{font:var(--t-caption);color:var(--color-text-tertiary)}
+  .rchip{font:var(--t-label);color:var(--color-success);background:var(--color-success-bg);
+    padding:var(--sp-2) var(--sp-8);border-radius:var(--radius-sm);white-space:nowrap}
+  /* ações do resumo — grupo de botões-ícone uniforme; excluir = botão ✕ padrão */
+  .racts{display:flex;gap:var(--sp-8)}
+  .racts span{width:var(--h-ghost);height:var(--h-ghost);flex-shrink:0;display:grid;place-items:center;
+    border-radius:var(--radius-sm);background:var(--color-bg-rail);color:var(--color-text-secondary);
+    font:var(--t-ui);cursor:pointer;box-shadow:var(--metal)}
+  .racts span:hover{background:var(--color-interactive-bg)}
+  .racts .del{color:var(--color-danger);font-weight:700}
+  .racts .del:hover{background:var(--color-danger-bg)}
+  .rc-conflict{display:flex;align-items:center;gap:var(--sp-8);font:var(--t-caption);color:var(--color-warning);padding-left:var(--sp-2)}
+  .seal-big{display:flex;align-items:center;gap:var(--sp-12);background:var(--color-success-bg);border-radius:var(--radius-sm);
+    padding:var(--sp-12);margin-top:var(--sp-16);box-shadow:var(--metal)}
+  .seal-big .shield{width:34px;height:34px;border-radius:var(--radius-pill);display:grid;place-items:center;
+    background:var(--color-success);color:var(--color-white);font-size:17px;flex-shrink:0}
+  .seal-big .t1{font:var(--t-caption);color:var(--color-success)}
+  .seal-big .t2{font:var(--t-mono-sm);color:var(--color-text-secondary)}
+  .cta{margin-top:var(--sp-12);height:var(--h-cta);border:none;border-radius:var(--radius-md);
+    background:linear-gradient(180deg,var(--color-cta-start),var(--color-cta-end));color:var(--color-cta-text);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);box-shadow:var(--metal)}
+  .cta .big{font:var(--t-display);letter-spacing:1px;text-transform:uppercase}
+  .cta .small{font:var(--t-caption);color:var(--color-cta-text-soft);letter-spacing:.5px}
+  .cta:hover{background:var(--color-accent-hv)}
+  .cta:active{background:var(--color-accent-active)}
+
+  /* ====== EDITOR INTEGRADO (coluna direita) ====== */
+  .editor{flex-direction:column;min-height:0}
+  .ed-head{display:flex;align-items:center;gap:var(--sp-8);margin-bottom:var(--sp-12)}
+  .ed-title{font:var(--t-body-strong);color:var(--color-text-primary);display:flex;align-items:center;gap:var(--sp-8)}
+  .ed-fname{font:var(--t-mono-md);color:var(--color-interactive)}
+  .ed-nobackup{margin-left:auto;display:flex;align-items:center;gap:var(--sp-4);font:var(--t-caption);
+    color:var(--color-warning);background:var(--color-warning-bg);padding:var(--sp-2) var(--sp-8);border-radius:var(--radius-sm)}
+  .ed-back{height:var(--h-ghost);padding:0 var(--sp-12);border:none;border-radius:var(--radius-sm);
+    background:var(--color-bg-rail);color:var(--color-text-secondary);font:var(--t-caption);cursor:pointer;box-shadow:var(--metal)}
+  .ed-back:hover{background:var(--color-border)}
+
+  .ed-toolbar{display:flex;flex-direction:column;gap:var(--sp-8);background:var(--color-bg-subtle);
+    border-radius:var(--radius-sm);padding:var(--sp-12);margin-bottom:var(--sp-12)}
+  .ed-tgroup{display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap}
+  .ed-tgroup .label-caps{margin-right:var(--sp-2)}
+  .iconbtn{height:var(--h-ghost);min-width:var(--h-ghost);padding:0 var(--sp-8);border:none;border-radius:var(--radius-sm);
+    background:var(--color-white);color:var(--color-text-primary);font:var(--t-ui);cursor:pointer;box-shadow:var(--metal)}
+  .iconbtn:hover{background:var(--color-interactive-bg)}
+  .ed-count{font:var(--t-body-strong);color:var(--color-text-primary);white-space:nowrap}
+  .ed-count.stale{color:var(--color-text-tertiary)}
+  .ed-pos{font:var(--t-caption);color:var(--color-text-tertiary);min-width:34px;text-align:center}
+  .btn-soft{height:var(--h-ghost);padding:0 var(--sp-12);border:var(--border-width) solid var(--color-border);
+    border-radius:var(--radius-sm);background:var(--color-white);color:var(--color-interactive);
+    font:var(--t-caption);cursor:pointer;box-shadow:var(--metal);white-space:nowrap}
+  .btn-soft:hover{background:var(--color-interactive-bg)}
+  .ed-rep-by{font:var(--t-caption);color:var(--color-text-secondary)}
+  .ed-save{height:var(--h-ghost);padding:0 var(--sp-16);border:none;border-radius:var(--radius-sm);
+    background:var(--color-success);color:var(--color-white);font:var(--t-body-strong);cursor:pointer;box-shadow:var(--metal);margin-left:auto}
+  .ed-save:disabled{background:var(--color-bg-rail);color:var(--color-text-tertiary);cursor:not-allowed;box-shadow:none}
+
+  /* dropdown pesquisável da biblioteca */
+  .libdrop{position:relative}
+  .libdrop-btn{height:var(--h-ghost);min-width:96px;display:flex;align-items:center;gap:var(--sp-8);
+    padding:0 var(--sp-8) 0 var(--sp-12);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    background:var(--color-white);cursor:pointer;box-shadow:var(--metal)}
+  .libdrop-btn .code{font:var(--t-mono-md)}
+  .libdrop-btn .caret{margin-left:auto;color:var(--color-text-secondary)}
+  .libdrop-pop{display:none;position:absolute;top:calc(var(--h-ghost) + var(--sp-4));left:0;z-index:30;width:220px;
+    background:var(--color-white);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-modal);padding:var(--sp-8);flex-direction:column;gap:var(--sp-8)}
+  .libdrop.open .libdrop-pop{display:flex}
+  .libdrop-search{height:var(--h-ghost);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    padding:0 var(--sp-8);font:var(--t-caption);color:var(--color-text-primary);background:var(--color-bg-base)}
+  .libdrop-search:focus{outline:none;box-shadow:var(--focus-ring)}
+  .libdrop-list{display:flex;flex-direction:column;gap:var(--sp-2);max-height:180px;overflow:auto}
+  .libdrop-hint{font:var(--t-label);letter-spacing:.5px;text-transform:uppercase;color:var(--color-text-tertiary);padding:var(--sp-2)}
+  .libitem{display:flex;justify-content:space-between;gap:var(--sp-8);text-align:left;border:none;background:transparent;
+    border-radius:var(--radius-xs);padding:var(--sp-8);font:var(--t-mono-sm);color:var(--color-text-primary);cursor:pointer}
+  .libitem:hover{background:var(--color-interactive-bg)}
+  .libitem .desc{font:var(--t-caption);color:var(--color-text-tertiary)}
+  .libitem.code-only{justify-content:flex-start}
+  .libitem.code-only .code{font:var(--t-mono-sm)}
+  .libitem.empty{color:var(--color-text-tertiary);font:var(--t-caption);cursor:default}
+  .libitem.empty:hover{background:transparent}
+
+  /* área de texto do editor (Bloco de Notas) */
+  .ed-wrap{display:flex;flex:1;min-height:0;border-radius:var(--radius-sm);overflow:hidden;
+    border:var(--border-width) solid var(--color-border);background:var(--color-white);box-shadow:var(--metal)}
+  .ed-gutter{flex:0 0 var(--dim-gutter);width:var(--dim-gutter);overflow:hidden;background:var(--color-editor-gutter);
+    color:var(--color-editor-gutter-text);font-family:var(--mono);font-size:var(--ed-fz);line-height:var(--ed-lh);
+    font-weight:500;text-align:right;padding:var(--sp-8) var(--sp-8);white-space:pre;
+    border-right:var(--border-width) solid var(--color-border);user-select:none}
+  .ed-area{position:relative;flex:1;min-width:0;overflow:hidden}
+  .ed-hl,.ed-input{position:absolute;inset:0;margin:0;padding:var(--sp-8) var(--sp-12);border:0;
+    font-family:var(--mono);font-size:var(--ed-fz);line-height:var(--ed-lh);font-weight:500;
+    white-space:pre;overflow:auto;tab-size:2}
+  .ed-hl{z-index:1;color:var(--color-text-primary);pointer-events:none}
+  .ed-input{z-index:2;color:transparent;background:transparent;caret-color:var(--color-text-primary);resize:none}
+  .ed-input:focus{outline:none}
+  .ed-input::selection{background:#1f5f9e33}
+  .occ{background:var(--color-occurrence);border-radius:var(--radius-xs)}
+  .occ.current{background:var(--color-occurrence-current);box-shadow:0 0 0 1px var(--color-warning)}
+
+  /* barra "um a um" (passo a passo) */
+  .stepbar{display:none;align-items:center;gap:var(--sp-8);margin-top:var(--sp-12);background:var(--color-warning-bg);
+    border-radius:var(--radius-sm);padding:var(--sp-8) var(--sp-12);box-shadow:var(--metal)}
+  .stepbar.show{display:flex}
+  .stepbar-txt{flex:1;font:var(--t-caption);color:var(--color-warning)}
+  .stepbar-txt b{font-family:var(--mono)}
+  .btn-soft.ghosty{color:var(--color-text-secondary)}
+
+  /* ====== OVERLAYS / MODAIS ====== */
+  .overlay{position:absolute;inset:0;background:var(--color-overlay);display:none;place-items:center;z-index:40}
+  .overlay.show{display:grid}
+  .modal{background:var(--color-bg-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-modal);overflow:hidden;max-width:94%}
+  .mh{padding:var(--sp-16);font:var(--t-heading);color:var(--color-white);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-16);
+    background:linear-gradient(180deg,var(--color-head-top),var(--color-head-mid));border-bottom:var(--border-width) solid var(--color-head-border)}
+  .mh .x{cursor:pointer;color:var(--color-text-tertiary)}
+  .mb{padding:var(--sp-16);background:var(--color-bg-base)}
+  .run{width:460px;text-align:center}
+  .run .bigspin{width:44px;height:44px;border:5px solid var(--color-spinner-track);border-top-color:var(--color-interactive);
+    border-radius:var(--radius-pill);margin:var(--sp-8) auto var(--sp-16);animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .step{font:var(--t-body);color:var(--color-text-secondary);margin:var(--sp-8) 0}
+  .step.act{color:var(--color-text-primary);font-weight:700}
+  .step .ok{color:var(--color-success);font-weight:700}
+  .step.mono{font:var(--t-mono-sm);color:var(--color-text-secondary)}
+  .res{width:620px}
+  .resrow{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-8) 0;
+    border-bottom:var(--border-width) solid var(--color-border);font:var(--t-body)}
+  .resrow:last-of-type{border-bottom:none}
+  .badge{font:var(--t-label);padding:var(--sp-2) var(--sp-8);border-radius:var(--radius-xs);white-space:nowrap}
+  .badge.sub{background:var(--color-interactive-bg);color:var(--color-interactive)}
+  .badge.ok{background:var(--color-success-bg);color:var(--color-success)}
+  .badge.warn{background:var(--color-warning-bg);color:var(--color-warning)}
+  .resrow code{font:var(--t-mono-sm);background:var(--color-code-bg);padding:1px var(--sp-8);border-radius:var(--radius-xs)}
+  .preview{margin-top:var(--sp-16);background:var(--color-white);border-radius:var(--radius-sm);box-shadow:var(--metal);overflow:hidden}
+  .pvh{padding:var(--sp-8) var(--sp-12);font:var(--t-label);letter-spacing:1px;text-transform:uppercase;
+    color:var(--color-text-secondary);background:var(--color-bg-subtle);border-bottom:var(--border-width) solid var(--color-border)}
+  .pvrow{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-8) var(--sp-12);font:var(--t-mono-sm);
+    border-bottom:var(--border-width) solid var(--color-bg-subtle)}
+  .pvrow:last-child{border-bottom:none}
+  .pvtag{font:var(--t-label);text-transform:uppercase;padding:var(--sp-2) var(--sp-8);border-radius:var(--radius-xs);
+    width:96px;text-align:center;flex-shrink:0}
+  .pvtag.sub{background:var(--color-interactive-bg);color:var(--color-interactive)}
+  .old{color:var(--color-text-tertiary);text-decoration:line-through}
+  .new{color:var(--color-success);font-weight:600}
+  .mf{display:flex;justify-content:flex-end;gap:var(--sp-8);padding:var(--sp-16);
+    background:var(--color-modal-footer);border-top:var(--border-width) solid var(--color-border)}
+  .mbtn{height:var(--h-btn);padding:0 var(--sp-16);border:none;border-radius:var(--radius-sm);
+    font:var(--t-body-strong);cursor:pointer;box-shadow:var(--metal)}
+  .mbtn.ghost{background:var(--color-white);color:var(--color-text-primary)}
+  .mbtn.save{background:var(--color-success);color:var(--color-white)}
+  .mbtn.warn{background:var(--color-warning);color:var(--color-white)}
+  .confirm{width:440px}
+  .confirm-txt{font:var(--t-body);color:var(--color-text-secondary);margin:0;line-height:1.5}
+  .confirm-txt b{color:var(--color-text-primary);font-family:var(--mono)}
+  .saved-ic{font-size:40px;margin:var(--sp-4) 0 var(--sp-8);color:var(--color-success)}
+  .saved-actions{margin-top:var(--sp-16)}
+  /* "Salvar como…" — grupos de opção (reusa .btn-soft) */
+  #ovSaveAs .mb > .label-caps{display:block;margin-top:var(--sp-16)}
+  #ovSaveAs .mb > .confirm-txt + .label-caps{margin-top:var(--sp-12)}
+  .sa-group{display:flex;flex-wrap:wrap;gap:var(--sp-8);margin-top:var(--sp-8)}
+  .btn-soft.sel{background:var(--color-interactive-bg);border-color:var(--color-interactive);color:var(--color-interactive);font-weight:700}
+
+  /* ===== Passos 9–17 — componentes acrescentados ===== */
+  /* Passo 9/1: dropdown pesquisável grande nos campos de origem/destino (reusa .libdrop) */
+  .libdrop.big{width:100%}
+  .libdrop.big .libdrop-btn{height:var(--h-field);min-width:200px;width:100%}
+  .libdrop.big .libdrop-btn .code{font:var(--t-mono-lg)}
+  .libdrop-btn.is-empty .code{font:var(--t-body);color:var(--color-text-tertiary)}
+  .libdrop-btn.is-remove .code{color:var(--color-danger);font:var(--t-body-strong)}
+  .libdrop .libdrop-btn .caret{transition:transform .15s ease}
+  .libdrop.open .libdrop-btn .caret{transform:rotate(180deg)}
+  .libdrop.big .libdrop-pop{width:100%;min-width:240px;top:calc(var(--h-field) + var(--sp-4))}
+  .libitem.remove .code{color:var(--color-danger)}
+  /* Passo 11: lista de edições — destaque rápido ao incluir + pílula "remover" */
+  .el-pill.el-remove{color:var(--color-danger);background:var(--color-danger-bg)}
+  @keyframes elflash{from{background:var(--color-accent-bg)}to{background:transparent}}
+  .el-row.flash{animation:elflash .9s ease}
+  /* utilitário de visibilidade (evita inline style no HTML) */
+  .gone{display:none!important}
+  /* Passo 12: estado vazio do Resumo */
+  .rules-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-8);
+    text-align:center;border:var(--border-width) dashed var(--color-border-strong);border-radius:var(--radius-sm);
+    padding:var(--sp-32) var(--sp-16);color:var(--color-text-secondary)}
+  .rules-empty .re-ic{font-size:30px}
+  .rules-empty .re-t1{font:var(--t-body-strong);color:var(--color-text-primary)}
+  .rules-empty .re-t2{font:var(--t-caption);color:var(--color-text-tertiary);max-width:320px}
+  /* Passo 13: menu de configurações salvas (no bloco Configurações) */
+  .cfgmenu{display:none;position:absolute;top:calc(100% + var(--sp-4));left:0;z-index:50;min-width:220px;
+    background:var(--color-white);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-modal);padding:var(--sp-8);flex-direction:column;gap:var(--sp-2)}
+  .cfgsel.open .cfgmenu{display:flex}
+  .cfgitem{text-align:left;border:none;background:transparent;border-radius:var(--radius-xs);padding:var(--sp-8);
+    font:var(--t-body);color:var(--color-text-primary);cursor:pointer}
+  .cfgitem:hover{background:var(--color-interactive-bg)}
+  .cfgitem.sel{font-weight:700;color:var(--color-interactive)}
+  .cfgitem.new{border-top:var(--border-width) solid var(--color-border);color:var(--color-interactive);margin-top:var(--sp-2)}
+  /* Passo 15: barra de progresso da execução */
+  .progress{height:8px;background:var(--color-spinner-track);border-radius:var(--radius-pill);overflow:hidden;margin:var(--sp-12) 0 var(--sp-4)}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--color-cta-start),var(--color-accent-hv));transition:width .2s ease}
+  .progress-pct{font:var(--t-caption);color:var(--color-text-secondary)}
+  .cta:disabled{background:var(--color-btn-disabled-bg);color:var(--color-btn-disabled-text);cursor:not-allowed;box-shadow:none}
+  .cta:disabled:hover{background:var(--color-btn-disabled-bg)}
+  /* Passo 16: linha de pasta de backup (selecionável) */
+  .backup-row{display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap}
+  .backup-row code{font:var(--t-mono-sm);background:var(--color-code-bg);padding:1px var(--sp-8);border-radius:var(--radius-xs)}
+  /* Passo 17: inserir bloco — textarea + posição */
+  .ac-area{height:auto;min-height:72px;padding:var(--sp-8) var(--sp-12);font:var(--t-mono-sm);line-height:1.5;resize:vertical}
+  .ins-text{width:100%;min-height:96px;border:var(--border-width) solid var(--color-border-strong);border-radius:var(--radius-sm);
+    padding:var(--sp-8) var(--sp-12);font:var(--t-mono-sm);line-height:1.5;color:var(--color-text-primary);background:var(--color-white);resize:vertical}
+  .ins-text:focus{outline:none;box-shadow:var(--focus-ring)}
+  .ins-pos{display:flex;flex-direction:column;gap:var(--sp-8);margin-top:var(--sp-8)}
+  .ins-pos label{display:flex;align-items:center;gap:var(--sp-8);font:var(--t-body);color:var(--color-text-primary)}
+  .ins-num{width:80px;height:var(--h-ghost)}
+  .ins-preview{margin:0;padding:var(--sp-12);font:var(--t-mono-sm);line-height:1.5;color:var(--color-text-primary);white-space:pre;overflow:auto;max-height:160px}
+  .ins-chip{height:var(--h-ghost);padding:0 var(--sp-12);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-sm);
+    background:var(--color-white);color:var(--color-interactive);font:var(--t-caption);cursor:pointer;box-shadow:var(--metal)}
+  .ins-chip:hover{background:var(--color-interactive-bg)}
+  .ins-chip.empty{color:var(--color-text-tertiary);cursor:default}
+
+  /* Revisão: aviso flutuante (toast) de feedback */
+  .toast{position:absolute;left:50%;bottom:var(--sp-24);transform:translateX(-50%) translateY(8px);
+    background:var(--color-interactive);color:var(--color-white);padding:var(--sp-8) var(--sp-16);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-modal);font:var(--t-body-strong);opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;z-index:60;max-width:80%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.ok{background:var(--color-success)}
+  .toast.warn{background:var(--color-warning)}
+  /* Revisão: janela "Biblioteca de Códigos" (lista + busca + remover) */
+  .lib-head{display:flex;gap:var(--sp-8);align-items:center;margin-bottom:var(--sp-8)}
+  .lib-head .ac-input{flex:1}
+  .lib-count{font:var(--t-caption);color:var(--color-text-tertiary);margin-bottom:var(--sp-8)}
+  .lib-list{max-height:340px;overflow:auto;border:var(--border-width) solid var(--color-border);
+    border-radius:var(--radius-sm);background:var(--color-white)}
+  .lib-row{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-8) var(--sp-12);
+    border-bottom:var(--border-width) solid var(--color-bg-subtle)}
+  .lib-row:last-child{border-bottom:none}
+  .lib-row .code{font:var(--t-mono-md);min-width:72px}
+  .lib-row .desc{font:var(--t-body);color:var(--color-text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lib-row.empty{justify-content:center;color:var(--color-text-tertiary)}
+
+  /* ===== RESPONSIVIDADE — 3 faixas (ver docs/RESPONSIVIDADE.md) ===== */
+  /* Compacto (≤1440px): paddings/gaps menores p/ ganhar área útil; colunas no mínimo confortável. */
+  @media (max-width:1440px){
+    .body{gap:var(--sp-12);padding:var(--sp-12)}
+    .left{gap:var(--sp-12)}
+    .panel{padding:var(--sp-12)}
+  }
+  /* Padrão (1441–1800px): layout pleno, cresce com a tela — valores default acima, sem override. */
+  /* Cap (>1800px): a largura trava em --app-max via clamp() e a página centraliza (align-items:center). */
+  /* Piso rígido (<1280px): mantém --app-min (1180) e larguras mínimas das colunas; só aqui se aceita
+     rolagem horizontal — não ocorre em janela maximizada nos monitores-alvo (≥1280). */
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <!-- HEADER -->
+  <div class="head">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div class="brand"><div class="logo">◉</div><div><div class="nm">FlowNC</div><div class="sub">Editor de Lotes</div></div></div>
+    <span class="spacer"></span>
+    <button class="hbtn" onclick="openLibrary()">Biblioteca de Códigos</button>
+  </div>
+
+  <!-- BODY: 2 colunas dinâmicas -->
+  <div class="body" id="body">
+    <!-- ESQUERDA -->
+    <div class="left">
+      <!-- ① COMPOSITOR -->
+      <div class="panel compositor">
+        <div class="c1head">
+          <div class="ztitle"><span class="znum">1</span> Configurações</div>
+          <div class="cfgsel" id="cfgCtl" onclick="toggleCfg(event)" title="Configuração ativa — clique para trocar ou criar uma nova">
+            <div class="mname" id="cfgName">Máquina 01</div><span class="caret">▾</span>
+            <div class="cfgmenu" id="cfgMenu"></div>
+          </div>
+          <div class="c1tools">
+            <button class="ghost" onclick="openSaveConfig()" title="Salvar a configuração atual (edições + preferências)">Salvar configuração</button>
+            <button class="ghost" onclick="openAddCode()" title="Cadastrar um novo código na biblioteca">+ Adicionar código</button>
+          </div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-field"><span class="label-caps">Código de origem</span>
+            <div class="libdrop big" id="pickSrc" data-role="src" data-val="">
+              <button class="libdrop-btn is-empty" onclick="toggleLib(this)"><span class="code">Selecione o código</span><span class="caret">▾</span></button>
+              <div class="libdrop-pop">
+                <input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()">
+                <div class="libdrop-list"></div>
+              </div>
+            </div>
+          </div>
+          <div class="comp-field"><span class="label-caps">Trocar por</span>
+            <div class="libdrop big" id="pickDst" data-role="dst" data-val="">
+              <button class="libdrop-btn is-empty" onclick="toggleLib(this)"><span class="code">Selecione · vazio = remover</span><span class="caret">▾</span></button>
+              <div class="libdrop-pop">
+                <input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()">
+                <div class="libdrop-list"></div>
+              </div>
+            </div>
+          </div>
+          <div class="comp-field comp-add"><span class="label-caps">&nbsp;</span>
+            <button class="comp-addbtn" id="addEditBtn" onclick="confirmEdit()" disabled title="Escolha a origem para habilitar">+ Adicionar edição</button>
+          </div>
+        </div>
+        <div class="editlist" id="editlist" hidden>
+          <div class="editlist-head" id="editlistTitle">Edições montadas (0)</div>
+          <div id="elRows"></div>
+        </div>
+      </div>
+
+      <!-- ② PROGRAMAS -->
+      <div class="panel programas">
+        <div class="c2head"><div class="ztitle"><span class="znum">2</span> Seleção de Programas</div>
+          <span class="match" id="match" title="Marque os programas que vão receber as edições."><span id="matchTxt">Marque os programas que vão receber as edições.</span></span>
+          <div class="c2head-actions"><button class="ghost" onclick="pickFiles()">+ Adicionar programa(s)…</button></div>
+        </div>
+        <div class="files-head" id="filesHead">
+          <span></span><span>Nome</span><span>Data de modificação</span><span>Tipo</span><span>Tamanho</span><span></span><span></span>
+        </div>
+        <div class="files" id="files" tabindex="0" ondragover="fzOver(event)" ondragleave="fzLeave(event)" ondrop="fzDrop(event)" onkeydown="fzKey(event)">
+          <div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span><span class="fname">O1001_FLANGE.NC</span><span class="fcol">hoje 08:14</span><span class="fcol">NC</span><span class="fcol">12,4 KB</span><button class="editbtn" onclick="openEditor('O1001_FLANGE.NC')">✎ Editar</button><button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>
+          <div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span><span class="fname">O1002_EIXO_REV2.NC</span><span class="fcol">hoje 08:02</span><span class="fcol">NC</span><span class="fcol">8,1 KB</span><button class="editbtn" onclick="openEditor('O1002_EIXO_REV2.NC')">✎ Editar</button><button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>
+          <div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span><span class="fname">O1003_TAMPA.NC</span><span class="fcol">ontem</span><span class="fcol">NC</span><span class="fcol">21,7 KB</span><button class="editbtn" onclick="openEditor('O1003_TAMPA.NC')">✎ Editar</button><button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>
+          <div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span><span class="fname">O1004_SUPORTE.NC</span><span class="fcol">ontem</span><span class="fcol">NC</span><span class="fcol">5,9 KB</span><button class="editbtn" onclick="openEditor('O1004_SUPORTE.NC')">✎ Editar</button><button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>
+          <div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span><span class="fname">O1005_BUCHA_A.NC</span><span class="fcol">30/05</span><span class="fcol">NC</span><span class="fcol">3,2 KB</span><button class="editbtn" onclick="openEditor('O1005_BUCHA_A.NC')">✎ Editar</button><button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>
+          <div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span><span class="fname">O1006_BUCHA_B.NC</span><span class="fcol">30/05</span><span class="fcol">NC</span><span class="fcol">3,2 KB</span><button class="editbtn" onclick="openEditor('O1006_BUCHA_B.NC')">✎ Editar</button><button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>
+        </div>
+        <button class="addrule" id="addRuleBtn" onclick="addRule()" disabled>Adicionar edição ao lote <span id="addRuleCount">(0)</span> →</button>
+      </div>
+    </div>
+
+    <!-- DIREITA: ③ RESUMO  ↔  EDITOR -->
+    <div class="right">
+      <!-- ③ RESUMO -->
+      <div class="panel resumo">
+        <div class="c3head">
+          <div class="ztitle"><span class="znum">3</span> Resumo</div>
+          <span class="chip-state ok gone" id="chipState">✓ Pronto</span>
+        </div>
+        <div class="counters" id="counters">
+            <div class="counter"><div class="n">0</div><div class="l">Regras</div></div>
+            <div class="counter"><div class="n">0</div><div class="l">Programas</div></div>
+            <div class="counter"><div class="n">0</div><div class="l">Alterações</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="rules" id="rules"></div>
+        <div class="seal-big gone" id="sealBig">
+          <div class="shield">✓</div>
+          <div><div class="t1">Arquivos editados serão salvos na pasta original. Backups serão armazenados em pasta separada.</div><div class="t2" id="sealPath">Backup: D:\CNC\backup\</div></div>
+        </div>
+        <button class="cta" id="ctaBtn" onclick="execLote()" disabled><span class="big">Executar Lote</span><span class="small">Pré-visualizar antes de publicar</span></button>
+      </div>
+
+      <!-- EDITOR INTEGRADO -->
+      <div class="panel editor" id="editorPanel">
+        <div class="ed-head">
+          <span class="ed-title">Editando <span class="ed-fname" id="edFname">O1001_FLANGE.NC</span></span>
+          <span class="ed-nobackup" title="Salvar sobrescreve o original na pasta de origem, sem criar cópia.">⚠ salva direto, sem cópia</span>
+          <button class="ed-back" onclick="closeEditor()">✕ Voltar ao resumo</button>
+        </div>
+
+        <div class="ed-toolbar">
+          <!-- linha A: localizar -->
+          <div class="ed-tgroup">
+            <span class="label-caps">Localizar</span>
+            <div class="libdrop" id="libFind" data-role="find" data-val="M8">
+              <button class="libdrop-btn" onclick="toggleLib(this)" title="Liga refrigeração"><span class="code">M8</span><span class="caret">▾</span></button>
+              <div class="libdrop-pop">
+                <div class="libdrop-hint">Código da biblioteca · 247 cadastrados</div>
+                <input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()">
+                <div class="libdrop-list"></div>
+              </div>
+            </div>
+            <button class="iconbtn" title="Varredura — conta no arquivo sem mover o cursor" onclick="runScan()">🔍</button>
+            <span class="ed-count stale" id="edCount">— encontrados</span>
+            <span class="ed-pos" id="edPos">0/0</span>
+            <button class="iconbtn" title="Ocorrência anterior" onclick="nav(-1)">↑</button>
+            <button class="iconbtn" title="Próxima ocorrência" onclick="nav(1)">↓</button>
+          </div>
+          <!-- linha B: substituir em massa -->
+          <div class="ed-tgroup">
+            <span class="label-caps">Substituir</span>
+            <span class="ed-rep-by">por</span>
+            <div class="libdrop" id="libRepl" data-role="replace" data-val="M08">
+              <button class="libdrop-btn" onclick="toggleLib(this)" title="Refrigeração (normalizado)"><span class="code">M08</span><span class="caret">▾</span></button>
+              <div class="libdrop-pop">
+                <div class="libdrop-hint">Código da biblioteca · 247 cadastrados</div>
+                <input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()">
+                <div class="libdrop-list"></div>
+              </div>
+            </div>
+            <button class="btn-soft" onclick="replaceAll()">Substituir todos</button>
+            <button class="btn-soft" onclick="startStep()">Um a um</button>
+            <button class="btn-soft" onclick="insOpen()" title="Inserir um bloco de linhas em posição específica">➕ Inserir bloco</button>
+            <button class="ed-save" id="edSaveBtn" onclick="edSave()" disabled>Salvar</button>
+            <button class="btn-soft" id="edSaveAsBtn" onclick="saveAsOpen()" disabled>Salvar como…</button>
+          </div>
+        </div>
+
+        <div class="ed-wrap">
+          <div class="ed-gutter" id="edGutter">1</div>
+          <div class="ed-area">
+            <pre class="ed-hl" id="edHl" aria-hidden="true"></pre>
+            <textarea class="ed-input" id="edInput" spellcheck="false" oninput="onEdit()" onscroll="syncScroll()"></textarea>
+          </div>
+        </div>
+
+        <div class="stepbar" id="stepbar">
+          <span class="stepbar-txt" id="stepTxt">Ocorrência 1/3 — substituir <b>M8</b> → <b>M08</b>?</span>
+          <button class="btn-soft" onclick="stepReplace()">Substituir</button>
+          <button class="btn-soft" onclick="stepSkip()">Pular →</button>
+          <button class="btn-soft ghosty" onclick="stepEnd()">Concluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAYS -->
+  <div class="overlay" id="ovRun"><div class="modal run"><div class="mh">Processando lote…</div>
+    <div class="mb"><div class="bigspin"></div><div class="step act" id="rs1">Executando alterações…</div><div class="step" id="rs2">Analisando resultado…</div>
+      <div class="progress"><div class="progress-fill" id="runFill"></div></div><div class="progress-pct" id="runPct">0%</div></div></div></div>
+
+  <div class="overlay" id="ovRes"><div class="modal res">
+    <div class="mh">Resumo do lote — confira antes de publicar <span class="x" onclick="hide('ovRes')">✕</span></div>
+    <div class="mb">
+      <div id="resRows"></div>
+      <div class="resrow backup-row"><span class="badge ok">✓ originais → backup</span> salva na <code>pasta original de cada arquivo</code> · backup <code id="resBackup">D:\CNC\backup\</code> <button class="btn-soft" onclick="changeBackup()">Mudar</button></div>
+      <div class="preview" id="resPreview"></div>
+    </div>
+    <div class="mf"><button class="mbtn ghost" onclick="hide('ovRes')">Voltar</button><button class="mbtn save" onclick="runSave()">Publicar (gravar nas pastas originais)</button></div>
+  </div></div>
+
+  <div class="overlay" id="ovSave"><div class="modal run"><div class="mh" id="saveH">Publicando…</div>
+    <div class="mb" id="saveBody"><div class="bigspin"></div><div class="step act">Backup dos originais → grava na pasta original → conferência SHA-256…</div></div></div></div>
+
+  <!-- editor: confirmar troca/saída com alteração não salva -->
+  <div class="overlay" id="ovSwitch"><div class="modal confirm">
+    <div class="mh">Alterações não salvas <span class="x" onclick="cancelSwitch()">✕</span></div>
+    <div class="mb"><p class="confirm-txt">Há alterações não salvas em <b id="switchFrom">arquivo</b>. O editor grava <b>sem backup</b>. O que deseja fazer?</p></div>
+    <div class="mf"><button class="mbtn ghost" onclick="cancelSwitch()">Cancelar</button><button class="mbtn warn" onclick="discardSwitch()">Descartar</button><button class="mbtn save" onclick="saveSwitch()">Salvar e continuar</button></div>
+  </div></div>
+
+  <!-- editor: confirmação de salvamento -->
+  <div class="overlay" id="ovSaved"><div class="modal run">
+    <div class="mh">Salvo</div>
+    <div class="mb"><div class="saved-ic">✓</div>
+      <div class="step act">Gravado direto na pasta de origem.</div>
+      <div class="step mono">Sem cópia de backup — proposital (ajuste manual rápido).</div>
+      <div class="saved-actions"><button class="mbtn save" onclick="hide('ovSaved')">OK</button></div>
+    </div>
+  </div></div>
+
+  <!-- editor: Salvar como… (nova cópia com outro tipo/codificação; default = preservar o original) -->
+  <div class="overlay" id="ovSaveAs"><div class="modal confirm">
+    <div class="mh">Salvar como… <span class="x" onclick="saveAsCancel()">✕</span></div>
+    <div class="mb">
+      <p class="confirm-txt">Salvar uma nova cópia de <b id="saFrom">arquivo.NC</b>. O <b>Salvar</b> normal preserva o tipo de entrada; aqui você escolhe outro.</p>
+      <span class="label-caps">Tipo / extensão</span>
+      <div class="sa-group" id="saExt">
+        <button class="btn-soft sel" onclick="saPick(this)">.nc</button>
+        <button class="btn-soft" onclick="saPick(this)">.txt</button>
+        <button class="btn-soft" onclick="saPick(this)">.tap</button>
+        <button class="btn-soft" onclick="saPick(this)">.iso</button>
+        <button class="btn-soft" onclick="saPick(this)">.min</button>
+        <button class="btn-soft" onclick="saPick(this)">.mpf</button>
+      </div>
+      <span class="label-caps">Codificação</span>
+      <div class="sa-group" id="saEnc">
+        <button class="btn-soft sel" onclick="saPick(this)">UTF-8</button>
+        <button class="btn-soft" onclick="saPick(this)">UTF-8 c/ BOM</button>
+        <button class="btn-soft" onclick="saPick(this)">ANSI (cp1252)</button>
+      </div>
+      <span class="label-caps">Quebra de linha</span>
+      <div class="sa-group" id="saEol">
+        <button class="btn-soft sel" onclick="saPick(this)">CRLF (Windows)</button>
+        <button class="btn-soft" onclick="saPick(this)">LF (Unix)</button>
+      </div>
+      <div class="resrow"><span class="label-caps">Prévia</span> <code id="saPreview">arquivo.nc · UTF-8 · CRLF</code></div>
+    </div>
+    <div class="mf"><button class="mbtn ghost" onclick="saveAsCancel()">Cancelar</button><button class="mbtn save" onclick="saveAsConfirm()">Salvar como…</button></div>
+  </div></div>
+
+  <!-- Passo 4: adicionar código à biblioteca (simulado — sem persistência real) -->
+  <div class="overlay" id="ovAddCode"><div class="modal confirm">
+    <div class="mh">Adicionar código à biblioteca <span class="x" onclick="hide('ovAddCode')">✕</span></div>
+    <div class="mb">
+      <span class="label-caps">Código</span>
+      <div class="sa-group"><input class="ac-input" id="acCode" placeholder="ex.: M08" onkeydown="if(event.key==='Enter')addCodeConfirm()"></div>
+      <span class="label-caps">Descrição</span>
+      <div class="sa-group"><input class="ac-input" id="acDesc" placeholder="ex.: Liga refrigeração" onkeydown="if(event.key==='Enter')addCodeConfirm()"></div>
+      <span class="label-caps">Bloco de linhas (opcional)</span>
+      <div class="sa-group"><textarea class="ins-text" id="acBlock" placeholder="Várias linhas viram um modelo reutilizável em “Inserir bloco”.&#10;ex.:&#10;G43 H01&#10;M8"></textarea></div>
+      <p class="confirm-txt">O código fica disponível nos menus de origem/destino e no editor. Se preencher o bloco, ele vira um <b>modelo multi-linha</b>.</p>
+    </div>
+    <div class="mf"><button class="mbtn ghost" onclick="hide('ovAddCode')">Cancelar</button><button class="mbtn save" onclick="addCodeConfirm()">Salvar código</button></div>
+  </div></div>
+
+  <!-- Passo 13: salvar configuração (nome + pasta de backup) — simulado -->
+  <div class="overlay" id="ovSaveConfig"><div class="modal confirm">
+    <div class="mh">Salvar configuração <span class="x" onclick="hide('ovSaveConfig')">✕</span></div>
+    <div class="mb">
+      <p class="confirm-txt">Guarda as edições montadas e as preferências (máquina ativa e pasta de backup) com um nome, para reutilizar depois.</p>
+      <span class="label-caps">Nome da configuração</span>
+      <div class="sa-group"><input class="ac-input" id="cfgInput" placeholder="ex.: Máquina 03 — turno noite" onkeydown="if(event.key==='Enter')saveConfigConfirm()"></div>
+      <span class="label-caps">Pasta de backup (lembrada e fixa até você trocar)</span>
+      <div class="sa-group backup-row"><code id="cfgBackup">D:\CNC\backup\</code> <button class="btn-soft" onclick="changeBackup()">Mudar</button></div>
+    </div>
+    <div class="mf"><button class="mbtn ghost" onclick="hide('ovSaveConfig')">Cancelar</button><button class="mbtn save" onclick="saveConfigConfirm()">Salvar</button></div>
+  </div></div>
+
+  <!-- Passo 10: aviso antes de incluir uma edição que REMOVE o código (destino vazio) -->
+  <div class="overlay" id="ovRemoveWarn"><div class="modal confirm">
+    <div class="mh">Confirmar remoção <span class="x" onclick="hide('ovRemoveWarn')">✕</span></div>
+    <div class="mb"><p class="confirm-txt">O destino está vazio: esta edição vai <b>remover</b> o código <b id="rmCode">M8</b> dos programas selecionados. Incluir assim?</p></div>
+    <div class="mf"><button class="mbtn ghost" onclick="hide('ovRemoveWarn')">Cancelar</button><button class="mbtn warn" onclick="commitRemove()">Incluir remoção</button></div>
+  </div></div>
+
+  <!-- Passo 17: inserir bloco multi-linha em posição específica (simulado) -->
+  <div class="overlay" id="ovInsert"><div class="modal res">
+    <div class="mh">Inserir bloco de linhas em <span class="ed-fname" id="insFname">arquivo</span> <span class="x" onclick="hide('ovInsert')">✕</span></div>
+    <div class="mb">
+      <span class="label-caps">Modelos salvos</span>
+      <div class="sa-group" id="insBlocks"></div>
+      <span class="label-caps">Bloco a inserir (uma instrução por linha)</span>
+      <div class="sa-group"><textarea class="ins-text" id="insText" oninput="insPreview()" placeholder="ex.:&#10;G43 H01&#10;M8"></textarea></div>
+      <span class="label-caps">Posição</span>
+      <div class="ins-pos">
+        <label><input type="radio" name="insPos" value="line" checked onchange="insPreview()"> Abaixo da linha Nº <input class="ac-input ins-num" id="insLine" type="number" min="1" value="1" oninput="insPreview()"></label>
+        <label><input type="radio" name="insPos" value="code" onchange="insPreview()"> Abaixo da 1ª ocorrência do código
+          <div class="libdrop" id="insCode" data-role="inscode" data-val="M8">
+            <button class="libdrop-btn" onclick="toggleLib(this)"><span class="code">M8</span><span class="caret">▾</span></button>
+            <div class="libdrop-pop">
+              <input class="libdrop-search" placeholder="Procurar código…" oninput="filterLib(this)" onclick="event.stopPropagation()">
+              <div class="libdrop-list"></div>
+            </div>
+          </div>
+        </label>
+      </div>
+      <div class="preview"><div class="pvh">Prévia do resultado</div><pre class="ins-preview" id="insPreviewBox">—</pre></div>
+    </div>
+    <div class="mf"><button class="mbtn ghost" onclick="hide('ovInsert')">Cancelar</button><button class="mbtn save" onclick="insConfirm()">Inserir bloco</button></div>
+  </div></div>
+
+  <!-- Revisão: Biblioteca de Códigos (lista + busca + remover) -->
+  <div class="overlay" id="ovLibrary"><div class="modal res">
+    <div class="mh">Biblioteca de Códigos <span class="x" onclick="hide('ovLibrary')">✕</span></div>
+    <div class="mb">
+      <div class="lib-head">
+        <input class="ac-input" id="libSearch" placeholder="Procurar código ou descrição…" oninput="renderLibrary()">
+        <button class="btn-soft" onclick="openAddCode()">+ Adicionar código</button>
+      </div>
+      <div class="lib-count" id="libCount"></div>
+      <div class="lib-list" id="libList"></div>
+    </div>
+    <div class="mf"><button class="mbtn save" onclick="hide('ovLibrary')">Fechar</button></div>
+  </div></div>
+
+  <!-- Revisão: aviso flutuante de feedback -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  /* ============ utilidades ============ */
+  function show(id){document.getElementById(id).classList.add('show');}
+  function hide(id){document.getElementById(id).classList.remove('show');}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function reEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+
+  /* ============ ① COMPOSITOR (Passos 1/9/10/11) ============ */
+  var FREQ=['M8','M08','G54','G55','M6','T1','T01'];     /* frequentes no topo dos menus (Passo 9) */
+  var BLOCKS=[];                                          /* modelos multi-linha (Passo 17) */
+  /* edição em construção: origem obrigatória; destino vazio = remover (Passo 10) */
+  var srcVal='', srcDesc='', dstVal='', dstDesc='';
+  var pendingEdits=[];                                    /* [{code,dst}] confirmadas, ainda não no lote */
+  function libDesc(code){ for(var i=0;i<LIB.length;i++){ if(LIB[i][0]===code) return LIB[i][1]; } return ''; }
+  function paintPick(id,val,desc,emptyLabel){
+    var dd=document.getElementById(id); if(!dd) return;
+    dd.dataset.val=val;
+    var btn=dd.querySelector('.libdrop-btn'), code=btn.querySelector('.code');
+    if(val===''){ btn.classList.add('is-empty'); code.textContent=emptyLabel; btn.title=''; }
+    else{ btn.classList.remove('is-empty'); code.textContent=val; btn.title=desc||''; }
+  }
+  function setSrc(code,desc){ srcVal=code||''; srcDesc=desc||libDesc(code); paintPick('pickSrc',srcVal,srcDesc,'Selecione o código'); updateAddBtn(); }
+  var dstIsRemove=false;
+  function setDst(code,desc,isRemove){
+    dstVal=code||''; dstDesc=desc||libDesc(code); dstIsRemove=(!!isRemove && dstVal==='');
+    var dd=document.getElementById('pickDst'); if(!dd) return;
+    dd.dataset.val=dstVal;
+    var btn=dd.querySelector('.libdrop-btn'), cd=btn.querySelector('.code');
+    btn.classList.remove('is-empty','is-remove');
+    if(dstVal===''){
+      if(dstIsRemove){ btn.classList.add('is-remove'); cd.textContent='✕ remover'; btn.title='Remove o código nos programas selecionados'; }
+      else{ btn.classList.add('is-empty'); cd.textContent='Selecione · vazio = remover'; btn.title=''; }
+    } else { cd.textContent=dstVal; btn.title=dstDesc||''; }
+  }
+  function updateAddBtn(){ var b=document.getElementById('addEditBtn'); if(b){ b.disabled=!srcVal; b.title=srcVal?'Adicionar esta edição à lista':'Escolha a origem para habilitar'; } }
+  function clearComposer(){ setSrc('',''); setDst('',''); }
+  function fmtFormula(e){
+    var dst = e.dst==='' ? '<span class="el-pill el-remove">remover</span>' : '<span class="el-pill">'+esc(e.dst)+'</span>';
+    return '<span class="el-pill">'+esc(e.code)+'</span><span class="el-arr">→</span>'+dst;
+  }
+  /* Passo 10: confirmar a edição (origem obrigatória; destino vazio pede aviso antes de incluir) */
+  function confirmEdit(){
+    if(!srcVal) return;
+    if(dstVal===''){ document.getElementById('rmCode').textContent=srcVal; show('ovRemoveWarn'); return; }
+    commitEdit();
+  }
+  function commitRemove(){ hide('ovRemoveWarn'); commitEdit(); }
+  function commitEdit(){ pendingEdits.push({code:srcVal,dst:dstVal}); clearComposer(); renderEditList(true); }
+  function removePending(i){ pendingEdits.splice(i,1); renderEditList(); }
+  /* Passo 11: lista dinâmica — recolhida quando vazia; cresce e pisca ao incluir */
+  function renderEditList(flash){
+    var box=document.getElementById('editlist');
+    box.hidden = pendingEdits.length===0;
+    elRows.innerHTML=pendingEdits.map(function(e,i){
+      return '<div class="el-row"><span class="el-formula">'+fmtFormula(e)+'</span>'
+        +'<span class="el-x" onclick="removePending('+i+')" title="Remover">✕</span></div>';
+    }).join('');
+    editlistTitle.textContent='Edições montadas ('+pendingEdits.length+')';
+    if(flash && elRows.lastElementChild){ elRows.lastElementChild.classList.add('flash'); }
+    updateAddRule();
+  }
+  /* Passo 2: contador ao vivo no botão "Adicionar edição ao lote" */
+  function updateAddRule(){
+    var n=pendingEdits.length;
+    if(typeof addRuleCount!=='undefined') addRuleCount.textContent='('+n+')';
+    if(typeof addRuleBtn!=='undefined') addRuleBtn.disabled=(n===0);
+  }
+  /* Passo 4/17: cadastrar código (e, opcional, um bloco multi-linha) — simulado */
+  function openAddCode(){
+    document.getElementById('acCode').value=''; document.getElementById('acDesc').value=''; document.getElementById('acBlock').value='';
+    show('ovAddCode'); setTimeout(function(){ document.getElementById('acCode').focus(); },50);
+  }
+  function addCodeConfirm(){
+    var c=document.getElementById('acCode').value.trim();
+    var d=document.getElementById('acDesc').value.trim();
+    var blk=document.getElementById('acBlock').value.replace(/\s+$/,'');
+    if(!c){ document.getElementById('acCode').focus(); return; }
+    if(LIB.some(function(x){ return x[0].toLowerCase()===c.toLowerCase(); })){
+      toast('“'+c+'” já existe na biblioteca','warn'); document.getElementById('acCode').focus(); return;
+    }
+    LIB.unshift([c, d||'(sem descrição)']);
+    if(blk) BLOCKS.unshift({name:c, desc:d||c, text:blk});
+    buildLibLists();
+    if(document.getElementById('ovLibrary').classList.contains('show')) renderLibrary();
+    document.getElementById('acCode').value=''; document.getElementById('acDesc').value=''; document.getElementById('acBlock').value='';
+    hide('ovAddCode');
+    toast('Código “'+c+'” adicionado'+(blk?' (com bloco)':''),'ok');
+  }
+  /* "Adicionar edição ao lote" — envia as edições montadas ao Resumo (Passos 12/14) */
+  function addRule(){
+    if(!pendingEdits.length) return;
+    var n=pendingEdits.length;
+    pendingEdits.forEach(function(e){ summaryCards.push({code:e.code,dst:e.dst}); });
+    pendingEdits=[]; renderEditList();
+    renderSummary();
+    toast(n+' edição'+(n>1?'ões':'')+' adicionada'+(n>1?'s':'')+' ao lote','ok');
+  }
+
+  /* ============ ③ RESUMO — orientado a dados (Passos 12/14) ============ */
+  var summaryCards=[];                                   /* {code,dst,prog} */
+  function selectedCount(){ return document.querySelectorAll('#files .file:not(.off)').length; }
+  function setCounters(r,p,c){
+    var ns=document.querySelectorAll('#counters .counter .n');
+    if(ns[0]) ns[0].textContent=r; if(ns[1]) ns[1].textContent=p; if(ns[2]) ns[2].textContent=c;
+  }
+  function renderSummary(){
+    var rules=document.getElementById('rules');
+    var origin={}; summaryCards.forEach(function(c){ origin[c.code]=(origin[c.code]||0)+1; });
+    var conflict={}; summaryCards.forEach(function(c){ if(origin[c.code]>1) conflict[c.code]=true; });
+    var nRules=summaryCards.length, nProg=selectedCount();
+    var nChg=nRules*nProg;                 /* cada edição vale para cada programa marcado */
+    setCounters(nRules,nProg,nChg);
+    updateMatch();                          /* nota "X de Y programas marcados" reage à seleção */
+    var chip=document.getElementById('chipState'), seal=document.getElementById('sealBig'), cta=document.getElementById('ctaBtn');
+    if(!nRules){
+      rules.innerHTML='<div class="rules-empty"><div class="re-ic">📋</div>'
+        +'<div class="re-t1">Nenhuma edição no lote ainda</div>'
+        +'<div class="re-t2">Monte edições na Seção 1 e clique em “Adicionar edição ao lote”.</div></div>';
+      chip.classList.add('gone'); seal.classList.add('gone'); cta.disabled=true; return;
+    }
+    var nConf=summaryCards.filter(function(c){ return conflict[c.code]; }).length;
+    chip.classList.remove('gone');
+    if(nConf){ chip.className='chip-state warn'; chip.textContent='⚠ '+nConf+' conflito'+(nConf>1?'s':''); }
+    else if(nProg===0){ chip.className='chip-state warn'; chip.textContent='⚠ selecione programas'; }
+    else{ chip.className='chip-state ok'; chip.textContent='✓ Pronto'; }
+    seal.classList.remove('gone'); cta.disabled=(nProg===0);
+    rules.innerHTML=summaryCards.map(function(c,i){
+      var idx=('0'+(i+1)).slice(-2), warn=conflict[c.code];
+      var formula = c.dst==='' ? esc(c.code)+' → (remover)' : esc(c.code)+' → '+esc(c.dst);
+      var chipv = warn ? '' : '<span class="rchip">✓ Validado</span>';
+      var conf = warn ? '<div class="rc-conflict"><span>▲</span> Conflito: <b>'+esc(c.code)+'</b> é alterado por mais de uma edição.</div>' : '';
+      return '<div class="rcard'+(warn?' is-warn':'')+'">'
+        +'<div class="rc-row"><span class="ridx">'+idx+'</span>'
+        +'<span class="rformula"><span class="a">'+formula+'</span></span>'
+        +'<span class="rscope">'+(nProg?nProg+' programa'+(nProg>1?'s':''):'nenhum selecionado')+'</span>'+chipv
+        +'<span class="racts"><span title="Editar" onclick="editCard('+i+')">✎</span>'
+        +'<span title="Duplicar" onclick="dupCard('+i+')">⧉</span>'
+        +'<span class="del" title="Remover" onclick="delCard('+i+')">✕</span></span></div>'+conf+'</div>';
+    }).join('');
+    if(rules.lastElementChild) rules.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function delCard(i){ summaryCards.splice(i,1); renderSummary(); toast('Edição removida do lote','warn'); }
+  function dupCard(i){ var c=summaryCards[i]; summaryCards.splice(i+1,0,{code:c.code,dst:c.dst}); renderSummary(); toast('Edição duplicada','ok'); }
+  function editCard(i){ var c=summaryCards[i]; setSrc(c.code,libDesc(c.code)); setDst(c.dst,libDesc(c.dst),c.dst===''); summaryCards.splice(i,1); renderSummary(); }
+  /* nota da Seção 2: "X de Y programas marcados" — reflete a seleção atual */
+  function updateMatch(){
+    var m=document.getElementById('matchTxt'); if(!m) return;
+    var total=document.querySelectorAll('#files .file').length, sel=selectedCount();
+    m.textContent = total ? (sel+' de '+total+' programa'+(total>1?'s':'')+' marcado'+(sel===1?'':'s'))
+                          : 'Nenhum programa carregado.';
+  }
+
+  /* ============ Passo 13: configurações salvas (header) ============ */
+  var savedConfigs=['Máquina 01','Máquina 02'], activeConfig='Máquina 01';
+  function renderCfgMenu(){
+    var m=document.getElementById('cfgMenu'); if(!m) return;
+    m.innerHTML=savedConfigs.map(function(n){
+      return '<button class="cfgitem'+(n===activeConfig?' sel':'')+'" data-n="'+esc(n)+'" onclick="pickConfig(event,this.dataset.n)">'+esc(n)+'</button>';
+    }).join('')+'<button class="cfgitem new" onclick="newConfig(event)">+ Nova configuração…</button>';
+  }
+  function toggleCfg(ev){ if(ev) ev.stopPropagation(); document.getElementById('cfgCtl').classList.toggle('open'); }
+  function closeCfg(){ var c=document.getElementById('cfgCtl'); if(c) c.classList.remove('open'); }
+  function pickConfig(ev,n){ ev.stopPropagation(); activeConfig=n; document.getElementById('cfgName').textContent=n; renderCfgMenu(); closeCfg(); toast('Configuração “'+n+'” carregada',''); }
+  function newConfig(ev){ ev.stopPropagation(); closeCfg(); openSaveConfig(); }
+  function openSaveConfig(){ document.getElementById('cfgInput').value=''; show('ovSaveConfig'); setTimeout(function(){ document.getElementById('cfgInput').focus(); },50); }
+  function saveConfigConfirm(){
+    var n=document.getElementById('cfgInput').value.trim(); if(!n){ document.getElementById('cfgInput').focus(); return; }
+    if(savedConfigs.indexOf(n)<0) savedConfigs.push(n);
+    activeConfig=n; document.getElementById('cfgName').textContent=n; renderCfgMenu();
+    document.getElementById('cfgInput').value=''; hide('ovSaveConfig');
+    toast('Configuração “'+n+'” salva','ok');
+  }
+
+  /* ============ Revisão: aviso flutuante (toast) ============ */
+  var _toastT=null;
+  function toast(msg,kind){
+    var t=document.getElementById('toast'); if(!t) return;
+    t.textContent=msg; t.className='toast '+(kind||'')+' show';
+    if(_toastT) clearTimeout(_toastT);
+    _toastT=setTimeout(function(){ t.classList.remove('show'); },1900);
+  }
+
+  /* ============ Revisão: janela Biblioteca de Códigos ============ */
+  function openLibrary(){ document.getElementById('libSearch').value=''; renderLibrary(); show('ovLibrary'); }
+  function renderLibrary(){
+    var q=(document.getElementById('libSearch').value||'').toLowerCase();
+    var items=LIB.filter(function(c){ return c[0].toLowerCase().indexOf(q)>=0 || c[1].toLowerCase().indexOf(q)>=0; });
+    document.getElementById('libCount').textContent=LIB.length+' código'+(LIB.length===1?'':'s')+' cadastrado'+(LIB.length===1?'':'s')
+      +(q?(' · '+items.length+' no filtro'):'');
+    var box=document.getElementById('libList');
+    box.innerHTML = items.length ? items.map(function(c){
+      var code=esc(c[0]);
+      return '<div class="lib-row"><span class="code">'+code+'</span><span class="desc">'+esc(c[1])+'</span>'
+        +'<button class="filex" onclick="removeLibCode(\''+code.replace(/'/g,"\\'")+'\')" title="Remover da biblioteca">✕</button></div>';
+    }).join('') : '<div class="lib-row empty">Nenhum código encontrado.</div>';
+  }
+  function removeLibCode(code){
+    for(var i=0;i<LIB.length;i++){ if(LIB[i][0]===code){ LIB.splice(i,1); break; } }
+    buildLibLists(); renderLibrary(); toast('“'+code+'” removido da biblioteca','warn');
+  }
+
+  /* ============ Passo 16: pasta de backup (lembrada/fixa, trocável) ============ */
+  var backupFolders=['D:\\CNC\\backup\\','E:\\backups\\cnc\\','\\\\servidor\\cnc\\backup\\'];
+  var bki=0, backupFolder=backupFolders[0];
+  function changeBackup(){ bki=(bki+1)%backupFolders.length; backupFolder=backupFolders[bki]; reflectBackup(); toast('Pasta de backup: '+backupFolder,''); }
+  function reflectBackup(){
+    ['cfgBackup','resBackup'].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent=backupFolder; });
+    var s=document.getElementById('sealPath'); if(s) s.textContent='Backup: '+backupFolder;
+  }
+
+  /* ============ Resumo do lote (modal ovRes) — montado a partir dos dados ============ */
+  function renderRes(){
+    var rows=document.getElementById('resRows');
+    var nProg=selectedCount();
+    var origin={}; summaryCards.forEach(function(c){ origin[c.code]=(origin[c.code]||0)+1; });
+    var html=summaryCards.map(function(c){
+      if(c.dst==='') return '<div class="resrow"><span class="badge warn">remover</span> <code>'+esc(c.code)+'</code> → <b>removido</b> · '+nProg+' programas</div>';
+      return '<div class="resrow"><span class="badge sub">substituir</span> <code>'+esc(c.code)+'</code> → <code>'+esc(c.dst)+'</code> · '+nProg+' programas</div>';
+    }).join('');
+    Object.keys(origin).filter(function(k){ return origin[k]>1; }).forEach(function(k){
+      html+='<div class="resrow"><span class="badge warn">⚠ conflito</span> <code>'+esc(k)+'</code> alterado por mais de uma edição — revise antes de publicar</div>';
+    });
+    rows.innerHTML=html||'<div class="resrow">Nenhuma edição no lote.</div>';
+    var ex=summaryCards.slice(0,2).map(function(c){
+      var label=c.dst===''?'remover':'substituir';
+      var nw=c.dst===''?'<span class="new">N60</span>':'<span class="new">N60 '+esc(c.dst)+'</span>';
+      return '<div class="pvrow"><span class="pvtag sub">'+label+'</span><span class="old">N60 '+esc(c.code)+'</span> <span>→</span> '+nw+'</div>';
+    }).join('');
+    document.getElementById('resPreview').innerHTML='<div class="pvh">Pré-visualização — o que muda em cada linha</div>'+(ex||'<div class="pvrow">—</div>');
+  }
+
+  /* ============ Passo 17: inserir bloco multi-linha no editor ============ */
+  function renderInsBlocks(){
+    var box=document.getElementById('insBlocks'); if(!box) return;
+    if(!BLOCKS.length){ box.innerHTML='<span class="ins-chip empty">Nenhum modelo salvo — crie um em “+ Adicionar código”.</span>'; return; }
+    box.innerHTML=BLOCKS.map(function(b,i){ return '<button class="ins-chip" onclick="useBlock('+i+')" title="'+esc(b.desc)+'">'+esc(b.name)+'</button>'; }).join('');
+  }
+  function useBlock(i){ var b=BLOCKS[i]; if(!b) return; document.getElementById('insText').value=b.text; insPreview(); }
+  function insOpen(){
+    if(currentFile===null) return;
+    document.getElementById('insFname').textContent=currentFile;
+    renderInsBlocks(); insPreview(); show('ovInsert');
+  }
+  function insPosMode(){ var r=document.querySelector('input[name="insPos"]:checked'); return r?r.value:'line'; }
+  function insComputeLines(){
+    var lines=((edInput&&edInput.value)||'').split('\n'), at;
+    if(insPosMode()==='line'){
+      var n=parseInt(document.getElementById('insLine').value,10); if(isNaN(n)||n<1) n=1;
+      at=Math.min(n,lines.length);
+    } else {
+      var code=document.getElementById('insCode').dataset.val||'', re=new RegExp('(^|\\s)'+reEscape(code)+'(\\s|$)');
+      at=lines.length;
+      for(var i=0;i<lines.length;i++){ if(re.test(lines[i])){ at=i+1; break; } }
+    }
+    return {lines:lines, at:at};
+  }
+  function insPreview(){
+    var box=document.getElementById('insPreviewBox'); if(!box) return;
+    var blk=(document.getElementById('insText').value||'').replace(/\s+$/,'');
+    var info=insComputeLines(), lines=info.lines, at=info.at;
+    if(!blk){ box.textContent='(digite o bloco para ver a prévia)'; return; }
+    var out=[]; for(var i=Math.max(0,at-2);i<at;i++){ if(lines[i]!==undefined) out.push('   '+(i+1)+'  '+lines[i]); }
+    blk.split('\n').forEach(function(l){ out.push(' + ▶  '+l); });
+    for(var j=at;j<Math.min(lines.length,at+2);j++){ out.push('   '+(j+1)+'  '+lines[j]); }
+    box.textContent=out.join('\n');
+  }
+  function insConfirm(){
+    var blk=(document.getElementById('insText').value||'').replace(/\s+$/,'');
+    if(!blk){ document.getElementById('insText').focus(); return; }
+    var info=insComputeLines(), lines=info.lines, at=info.at;
+    edInput.value=lines.slice(0,at).concat(blk.split('\n')).concat(lines.slice(at)).join('\n');
+    markDirty(); renderPlain(); resetCount(); hide('ovInsert');
+    toast('Bloco inserido no editor','ok');
+  }
+
+  /* ============ ② PROGRAMAS — adicionar / arrastar-soltar / estado vazio ============ */
+  /* A seleção real de pasta/arquivo é OS-nativa (não prototipável em HTML); aqui é placeholder. */
+  var FILES_HTML='';
+  /* Passo 7: clicar no ✓ marca/desmarca o programa; linha desmarcada fica esmaecida */
+  function toggleChk(el){
+    var off=el.classList.toggle('off');     /* off=true → desmarcado */
+    var row=el.closest('.file'); if(row) row.classList.toggle('off', off);
+    if(typeof renderSummary==='function') renderSummary();   /* atualiza o contador "Programas" ao vivo */
+  }
+  function filesEmptyState(on){
+    var f=document.getElementById('files');
+    var head=document.getElementById('filesHead');
+    if(head) head.style.display = on ? 'none' : '';   /* Passo 8: cabeçalho some quando não há programas */
+    if(on){
+      f.innerHTML='<div class="files-empty">'
+        +'<div class="fe-ic">📂</div>'
+        +'<div><div class="fe-t1">Nenhum programa carregado</div>'
+        +'<div class="fe-t2">Arraste arquivos aqui ou use o botão abaixo.</div></div>'
+        +'<button class="fe-cta" onclick="pickFiles()">+ Adicionar programas</button>'
+        +'</div>';
+    } else if(FILES_HTML){
+      f.innerHTML=FILES_HTML;
+    }
+  }
+  /* placeholder: insere exemplos p/ demonstrar que o estado vazio some ao entrar o 1º programa */
+  var newFileSeq=0;
+  function fileRow(name,size){
+    return '<div class="file off"><span class="chk off" onclick="toggleChk(this)">✓</span>'
+      +'<span class="fname">'+esc(name)+'</span><span class="fcol">agora</span><span class="fcol">NC</span><span class="fcol">'+size+'</span>'
+      +'<button class="editbtn" onclick="openEditor(\''+esc(name)+'\')">✎ Editar</button>'
+      +'<button class="filex" onclick="removeFile(this)" title="Remover">✕</button></div>';
+  }
+  function pickFiles(){
+    var f=document.getElementById('files');
+    var head=document.getElementById('filesHead'); if(head) head.style.display='';   /* Passo 8: garante o cabeçalho */
+    if(f.querySelector('.files-empty')){
+      newFileSeq=2;
+      f.innerHTML=fileRow('O2001_NOVO_A.NC','6,4 KB')+fileRow('O2002_NOVO_B.NC','4,1 KB');
+      toast('2 programas adicionados','ok');
+    } else {
+      newFileSeq++;
+      var nm='O20'+('0'+newFileSeq).slice(-2)+'_NOVO.NC';
+      f.insertAdjacentHTML('beforeend', fileRow(nm,(3+newFileSeq)+',0 KB'));
+      toast('Programa adicionado: '+nm,'ok');
+    }
+    syncEditButtons(); if(typeof renderSummary==='function') renderSummary();
+  }
+  /* remove um programa da lista (seção 2); se esvaziar, mostra o estado vazio */
+  function removeFile(btn){
+    var row=btn.closest('.file'); if(row) row.remove();
+    var f=document.getElementById('files');
+    if(!f.querySelector('.file')) filesEmptyState(true);
+    syncEditButtons();
+    if(typeof renderSummary==='function') renderSummary();
+  }
+  function fzOver(e){ e.preventDefault(); document.getElementById('files').classList.add('is-dragover'); }
+  function fzLeave(e){ document.getElementById('files').classList.remove('is-dragover'); }
+  function fzDrop(e){ e.preventDefault(); document.getElementById('files').classList.remove('is-dragover'); pickFiles(); }
+  function fzKey(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pickFiles(); } }
+  /* Passo 15: trava o botão, mostra barra de progresso e só então abre o resumo */
+  var running=false;
+  function execLote(){
+    if(running || !summaryCards.length) return;
+    if(selectedCount()===0){ toast('Marque ao menos 1 programa para executar','warn'); return; }
+    running=true;
+    var cta=document.getElementById('ctaBtn'); cta.disabled=true; cta.querySelector('.big').textContent='Processando…';
+    renderRes();
+    show('ovRun');
+    rs1.innerHTML='Executando alterações…'; rs1.className='step act'; rs2.className='step';
+    runFill.style.width='0%'; runPct.textContent='0%';
+    var pct=0;
+    var iv=setInterval(function(){
+      pct+=Math.max(6,(100-pct)*0.16); if(pct>100)pct=100;
+      runFill.style.width=pct+'%'; runPct.textContent=Math.round(pct)+'%';
+      if(pct>=55 && rs2.className.indexOf('act')<0){ rs1.innerHTML='<span class="ok">✓</span> Alterações executadas'; rs1.className='step'; rs2.className='step act'; }
+      if(pct>=100){ clearInterval(iv); setTimeout(function(){ hide('ovRun'); show('ovRes'); endRun(); },350); }
+    },200);
+  }
+  function endRun(){
+    running=false;
+    var cta=document.getElementById('ctaBtn'); cta.querySelector('.big').textContent='Executar Lote'; cta.disabled=(summaryCards.length===0 || selectedCount()===0);
+  }
+  function runSave(){
+    hide('ovRes'); show('ovSave'); saveH.textContent='Publicando…';
+    saveBody.innerHTML='<div class="bigspin"></div><div class="step act">Backup dos originais → grava na pasta original → conferência SHA-256…</div>';
+    setTimeout(function(){ saveH.textContent='Publicado ✓';
+      saveBody.innerHTML='<div class="saved-ic">✓</div><div class="step act">Editados na pasta original · originais no backup · conferência dupla OK · pasta aberta</div>'
+        +'<div class="step mono">backup: '+backupFolder+'</div>'
+        +'<div class="saved-actions"><button class="mbtn save" onclick="newLote()">OK — novo lote</button></div>';
+    },1500);
+  }
+  function newLote(){ hide('ovSave'); summaryCards=[]; renderSummary(); }
+
+  /* ============ EDITOR INTEGRADO ============ */
+  /* biblioteca pesquisável (amostra; o app real tem 247) */
+  var LIB=[
+    ['M3','Liga eixo-árvore (horário)'],['M5','Para eixo-árvore'],['M6','Troca de ferramenta'],
+    ['M8','Liga refrigeração'],['M08','Refrigeração (normalizado)'],['M9','Desliga refrigeração'],
+    ['M30','Fim de programa'],['G54','Origem de peça 1'],['G55','Origem de peça 2'],
+    ['G43','Compensação de altura'],['T1','Ferramenta 1'],['T01','Ferramenta 1 (normalizado)'],
+    ['T1.0','Ferramenta 1 (decimal)'],['S1200','Rotação 1200 rpm'],['F150','Avanço 150 mm/min']
+  ];
+  /* conteúdo de exemplo dos arquivos (.NC) */
+  var FILES={
+    'O1001_FLANGE.NC':'%\nO1001 (FLANGE 120MM)\nN10 G21 G90 G54\nN20 T1 M6\nN30 S1200 M3\nN40 G0 X0 Y0 Z5\nN50 M8\nN60 G1 Z-2 F150\nN70 X50\nN80 Y50\nN90 M9\nN100 M8\nN110 G1 X0\nN120 Z5 M9\nN130 G0 X100 M8\nN140 M5\nN150 M30\n%',
+    'O1002_EIXO_REV2.NC':'%\nO1002 (EIXO REV2)\nN10 G21 G90 G54\nN20 T2 M6\nN30 S900 M3\nN40 M8\nN50 G1 Z-5 F120\nN60 X80\nN70 M9\nN80 M5\nN90 M30\n%',
+    'O1003_TAMPA.NC':'%\nO1003 (TAMPA)\nN10 G21 G90 G55\nN20 T3 M6\nN30 S1500 M3\nN40 M8\nN50 G1 Z-1 F100\nN60 X20\nN70 Y20\nN80 M8\nN90 G2 X40 Y40 R20\nN100 M8\nN110 M9\nN120 M8\nN130 M5\nN140 M9\nN150 M30\n%',
+    'O1004_SUPORTE.NC':'%\nO1004 (SUPORTE)\nN10 G21 G90 G54\nN20 T1 M6\nN30 S1100 M3\nN40 M8\nN50 G1 Z-3 F140\nN60 X60\nN70 M9\nN80 M5\nN90 M30\n%',
+    'O1005_BUCHA_A.NC':'%\nO1005 (BUCHA A)\nN10 G21 G90 G54\nN20 T4 M6\nN30 S2000 M3\nN40 G1 Z-1 F90\nN50 X10\nN60 M5\nN70 M30\n%',
+    'O1006_BUCHA_B.NC':'%\nO1006 (BUCHA B)\nN10 G21 G90 G54\nN20 T4 M6\nN30 S2000 M3\nN40 M8\nN50 G1 Z-1 F90\nN60 X10\nN70 M9\nN80 M5\nN90 M30\n%'
+  };
+
+  var currentFile=null, dirty=false;
+  var matches=[], current=-1;
+  var findCode='M8', replCode='M08';
+  var pendingTarget=null;   /* destino pendente: nome de arquivo ou '__summary__' */
+  var stepMode=false;
+
+  /* ---- abrir / trocar / fechar ---- */
+  function openEditor(fname){
+    if(currentFile===fname && document.getElementById('body').classList.contains('editing')) return;
+    if(dirty && currentFile && fname!==currentFile){ pendingTarget=fname; switchFrom.textContent=currentFile; show('ovSwitch'); return; }
+    loadFile(fname);
+  }
+  function loadFile(fname){
+    currentFile=fname; edFname.textContent=fname;
+    edInput.value=FILES[fname]||''; dirty=false; stepEnd();
+    renderPlain(); resetCount();
+    document.getElementById('body').classList.add('editing');
+    updateSaveBtn();
+    edInput.scrollTop=0; syncScroll();
+    syncEditButtons();
+  }
+  function closeEditor(){
+    if(dirty && currentFile){ pendingTarget='__summary__'; switchFrom.textContent=currentFile; show('ovSwitch'); return; }
+    document.getElementById('body').classList.remove('editing'); stepEnd();
+    syncEditButtons();
+  }
+  /* na lista de programas, o botão "✎ Editar" do arquivo aberto vira "✕ Voltar" (fecha o editor) */
+  function syncEditButtons(){
+    var editing=document.getElementById('body').classList.contains('editing');
+    document.querySelectorAll('#files .file').forEach(function(row){
+      var btn=row.querySelector('.editbtn'); if(!btn) return;
+      var fn=row.querySelector('.fname'), name=fn?fn.textContent:'';
+      var isOpen = editing && name===currentFile;
+      row.classList.toggle('editing-row', isOpen);
+      if(isOpen){ btn.textContent='✕ Voltar'; btn.classList.add('is-editing'); btn.title='Fechar o editor e voltar ao resumo';
+        btn.onclick=function(){ closeEditor(); }; }
+      else{ btn.textContent='✎ Editar'; btn.classList.remove('is-editing'); btn.title='Editar este programa';
+        btn.onclick=function(){ openEditor(name); }; }
+    });
+  }
+  /* fluxo do pop-up "salvar antes de trocar?" */
+  function applyPending(){
+    var t=pendingTarget; pendingTarget=null; hide('ovSwitch');
+    if(t==='__summary__'){ document.getElementById('body').classList.remove('editing'); stepEnd(); syncEditButtons(); }
+    else if(t){ loadFile(t); }
+  }
+  function cancelSwitch(){ pendingTarget=null; hide('ovSwitch'); }
+  function discardSwitch(){ dirty=false; updateSaveBtn(); applyPending(); }
+  function saveSwitch(){ dirty=false; updateSaveBtn(); applyPending(); }
+
+  /* ---- edição / régua / realce ---- */
+  function onEdit(){ renderPlain(); markDirty(); resetCount(); }
+  function renderPlain(){ edHl.innerHTML=esc(edInput.value); syncGutter(); syncScroll(); }
+  function syncGutter(){
+    var n=edInput.value.split('\n').length, s='';
+    for(var i=1;i<=n;i++) s+=i+(i<n?'\n':'');
+    edGutter.textContent=s;
+  }
+  function syncScroll(){ edHl.scrollTop=edInput.scrollTop; edHl.scrollLeft=edInput.scrollLeft; edGutter.scrollTop=edInput.scrollTop; }
+  function markDirty(){ if(!dirty){ dirty=true; updateSaveBtn(); } }
+  function updateSaveBtn(){ edSaveBtn.disabled=!dirty; edSaveAsBtn.disabled=(currentFile===null); }
+
+  /* ---- contador / varredura ---- */
+  function resetCount(){ matches=[]; current=-1; edCount.textContent='— encontrados'; edCount.classList.add('stale'); edPos.textContent='0/0'; }
+  function runScan(){
+    if(stepMode) stepEnd();
+    var val=edInput.value; var re=new RegExp(reEscape(findCode),'g'); var m;
+    matches=[];
+    while((m=re.exec(val))){ matches.push({start:m.index,end:m.index+m[0].length}); if(m.index===re.lastIndex) re.lastIndex++; }
+    current = matches.length? 0 : -1;     /* marca a 1ª como atual, MAS não rola (cursor parado) */
+    paintMatches();
+    edCount.classList.toggle('stale',matches.length===0);
+    edCount.textContent=matches.length+' encontrado'+(matches.length===1?'':'s');
+    updatePos();
+  }
+  function paintMatches(){
+    var val=edInput.value, html='', last=0;
+    matches.forEach(function(mt,i){
+      html+=esc(val.slice(last,mt.start));
+      html+='<mark class="occ'+(i===current?' current':'')+'" data-i="'+i+'">'+esc(val.slice(mt.start,mt.end))+'</mark>';
+      last=mt.end;
+    });
+    html+=esc(val.slice(last));
+    edHl.innerHTML=html; syncScroll();
+  }
+  function updatePos(){ edPos.textContent=(matches.length?(current+1):0)+'/'+matches.length; }
+  function nav(dir){
+    if(!matches.length) return;
+    current=(current+dir+matches.length)%matches.length;
+    paintMatches(); updatePos(); scrollToCurrent();
+  }
+  function scrollToCurrent(){
+    var el=edHl.querySelector('.occ.current'); if(!el) return;
+    var target=el.offsetTop - (edInput.clientHeight/2) + el.offsetHeight;
+    edInput.scrollTop=Math.max(0,target); syncScroll();
+  }
+
+  /* ---- substituir todos ---- */
+  function replaceAll(){
+    if(!matches.length){ runScan(); if(!matches.length) return; }
+    edInput.value=edInput.value.replace(new RegExp(reEscape(findCode),'g'), replCode);
+    markDirty(); runScan();   /* re-conta findCode: agora 0 (tudo trocado) */
+  }
+
+  /* ---- substituir um a um (com confirmação) ---- */
+  function startStep(){
+    if(!matches.length){ runScan(); }
+    if(!matches.length) return;
+    stepMode=true; current=0; paintMatches(); updatePos(); scrollToCurrent();
+    stepbar.classList.add('show'); refreshStep();
+  }
+  function refreshStep(){
+    stepTxt.innerHTML='Ocorrência '+(current+1)+'/'+matches.length+' — substituir <b>'+esc(findCode)+'</b> → <b>'+esc(replCode)+'</b>?';
+  }
+  function stepReplace(){
+    if(current<0||!matches.length) return;
+    var mt=matches[current], val=edInput.value;
+    edInput.value=val.slice(0,mt.start)+replCode+val.slice(mt.end);
+    markDirty();
+    /* re-conta restantes de findCode; mantém o índice atual se ainda existir */
+    var keep=current; runScanKeep(keep);
+    if(!matches.length){ stepEnd(); return; }
+    current=Math.min(keep,matches.length-1); paintMatches(); updatePos(); scrollToCurrent(); refreshStep();
+  }
+  function stepSkip(){
+    if(!matches.length){ stepEnd(); return; }
+    current=(current+1)%matches.length; paintMatches(); updatePos(); scrollToCurrent(); refreshStep();
+  }
+  function stepEnd(){ stepMode=false; stepbar.classList.remove('show'); }
+  function runScanKeep(){
+    var val=edInput.value, re=new RegExp(reEscape(findCode),'g'), m; matches=[];
+    while((m=re.exec(val))){ matches.push({start:m.index,end:m.index+m[0].length}); if(m.index===re.lastIndex) re.lastIndex++; }
+    edCount.classList.toggle('stale',matches.length===0);
+    edCount.textContent=matches.length+' encontrado'+(matches.length===1?'':'s');
+  }
+
+  /* ---- salvar (sem backup) ---- */
+  function edSave(){ if(!dirty) return; FILES[currentFile]=edInput.value; dirty=false; updateSaveBtn(); show('ovSaved'); }
+
+  /* ---- "Salvar como…" (nova cópia; default = preservar o original) ---- */
+  function saPick(btn){
+    var g=btn.parentNode;
+    g.querySelectorAll('.btn-soft').forEach(function(b){ b.classList.remove('sel'); });
+    btn.classList.add('sel');
+    saPreviewUpdate();
+  }
+  function saSel(groupId){ var el=document.querySelector('#'+groupId+' .btn-soft.sel'); return el? el.textContent.trim() : ''; }
+  function saPreviewUpdate(){
+    var base = currentFile ? currentFile.replace(/\.[^.]+$/,'') : 'arquivo';
+    document.getElementById('saPreview').textContent = base + saSel('saExt') + ' · ' + saSel('saEnc') + ' · ' + saSel('saEol').replace(/ .*$/,'');
+  }
+  function saveAsOpen(){
+    if(currentFile===null) return;
+    document.getElementById('saFrom').textContent = currentFile;
+    /* default = preservar o original: .nc / UTF-8 / CRLF já vêm com .sel no HTML */
+    saPreviewUpdate();
+    show('ovSaveAs');
+  }
+  function saveAsCancel(){ hide('ovSaveAs'); }
+  function saveAsConfirm(){ hide('ovSaveAs'); show('ovSaved'); }
+
+  /* ============ dropdown pesquisável da biblioteca ============ */
+  function buildLibLists(){
+    document.querySelectorAll('.libdrop-list').forEach(function(list){ renderLib(list,''); });
+  }
+  /* Passo 12: só o código visível; a descrição vai no tooltip (title) — busca ainda casa por descrição. */
+  function rowsLib(arr){
+    return arr.map(function(c){ return '<button class="libitem code-only" onclick="pickLib(this)" data-code="'+esc(c[0])+'" title="'+esc(c[1])+'"><span class="code">'+esc(c[0])+'</span></button>'; }).join('');
+  }
+  /* Passo 9: frequentes no topo quando a busca está vazia; campo destino ganha a opção "remover". */
+  function renderLib(list,q){
+    q=(q||'').toLowerCase();
+    var dd=list.closest('.libdrop'), role=dd?dd.dataset.role:'';
+    var head = (role==='dst' && !q)
+      ? '<button class="libitem code-only remove" onclick="pickLib(this)" data-code="" title="Destino vazio = remover o código"><span class="code">✕ Remover (sem código)</span></button>'
+      : '';
+    if(!q){
+      var freq=LIB.filter(function(c){ return FREQ.indexOf(c[0])>=0; });
+      list.innerHTML = head
+        + '<div class="libdrop-hint">★ Frequentes</div>' + rowsLib(freq)
+        + '<div class="libdrop-hint">Todos · '+LIB.length+'</div>' + rowsLib(LIB);
+      return;
+    }
+    var items=LIB.filter(function(c){ return c[0].toLowerCase().indexOf(q)>=0 || c[1].toLowerCase().indexOf(q)>=0; });
+    list.innerHTML = head + (items.length ? rowsLib(items) : '<div class="libitem empty">Nenhum código</div>');
+  }
+  function toggleLib(btn){
+    var dd=btn.closest('.libdrop'), wasOpen=dd.classList.contains('open');
+    document.querySelectorAll('.libdrop').forEach(function(d){ d.classList.remove('open'); });
+    if(!wasOpen){ dd.classList.add('open'); var s=dd.querySelector('.libdrop-search'); if(s){ s.value=''; renderLib(dd.querySelector('.libdrop-list'),''); s.focus(); } }
+  }
+  function filterLib(input){ var dd=input.closest('.libdrop'); renderLib(dd.querySelector('.libdrop-list'), input.value); }
+  function pickLib(item){
+    var dd=item.closest('.libdrop'), code=item.dataset.code, role=dd.dataset.role, desc=item.getAttribute('title')||'';
+    if(role==='src'){ setSrc(code,desc); }
+    else if(role==='dst'){ setDst(code,desc,code===''); }
+    else if(role==='inscode'){ dd.dataset.val=code; dd.querySelector('.libdrop-btn .code').textContent=code; dd.querySelector('.libdrop-btn').title=desc; insPreview(); }
+    else if(role==='find'){ dd.dataset.val=code; dd.querySelector('.libdrop-btn .code').textContent=code; dd.querySelector('.libdrop-btn').title=desc; findCode=code; resetCount(); renderPlain(); }
+    else{ dd.dataset.val=code; dd.querySelector('.libdrop-btn .code').textContent=code; dd.querySelector('.libdrop-btn').title=desc; replCode=code; if(stepMode) refreshStep(); }
+    dd.classList.remove('open');
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.libdrop')) document.querySelectorAll('.libdrop').forEach(function(d){ d.classList.remove('open'); });
+    if(!e.target.closest('#cfgCtl')) closeCfg();
+    /* clicar no fundo escuro fecha o modal (exceto os de processo: ovRun/ovSave) */
+    if(e.target.classList && e.target.classList.contains('overlay') && e.target.id!=='ovRun' && e.target.id!=='ovSave'){
+      e.target.classList.remove('show');
+    }
+  });
+  /* teclado: Esc fecha o overlay aberto; Enter confirma o "Salvar como…" (fora dos botões de opção) */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(document.getElementById('ovSaveAs').classList.contains('show')){ saveAsCancel(); return; }
+      if(document.getElementById('ovSwitch').classList.contains('show')){ cancelSwitch(); return; }
+      var open=document.querySelector('.overlay.show'); if(open){ open.classList.remove('show'); }
+      return;
+    }
+    if(e.key==='Enter' && document.getElementById('ovSaveAs').classList.contains('show')){
+      if(e.target && e.target.closest && e.target.closest('.sa-group')) return; /* Enter num botão de opção aciona o próprio botão */
+      e.preventDefault(); saveAsConfirm();
+    }
+  });
+
+  /* clicar em qualquer ponto da linha do programa (fora dos botões/✓) marca/desmarca */
+  document.getElementById('files').addEventListener('click',function(ev){
+    if(ev.target.closest('.editbtn')||ev.target.closest('.filex')||ev.target.closest('.chk')) return;
+    var row=ev.target.closest('.file'); if(!row) return;
+    var chk=row.querySelector('.chk'); if(!chk) return;
+    var off=chk.classList.toggle('off'); row.classList.toggle('off', off);
+    if(typeof renderSummary==='function') renderSummary();
+  });
+
+  /* ============ init ============ */
+  FILES_HTML=document.getElementById('files').innerHTML;   /* guarda a lista original p/ restaurar do estado vazio */
+  buildLibLists();
+  clearComposer();        /* Passos 1/10: campos vazios com texto-guia */
+  renderEditList();       /* Passo 11: lista recolhida (vazia) */
+  renderSummary();        /* Passo 12: Resumo começa no estado vazio (contadores reagem à seleção) */
+  renderCfgMenu();        /* Passo 13: menu de configurações salvas */
+  reflectBackup();        /* Passo 16: caminho de backup nos textos */
+  syncEditButtons();      /* botões Editar/Voltar coerentes com o editor */
+</script>
+</body>
+</html>

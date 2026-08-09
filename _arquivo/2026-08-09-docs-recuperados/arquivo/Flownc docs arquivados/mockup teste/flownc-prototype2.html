@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowNC - Editor de Lotes CNC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-bg: #F7F9FC;
+            --color-surface: #FFFFFF;
+            --color-header: #2B3A4A;
+            --color-panel-left: #EDF0F5;
+            --color-panel-right: #E5EAF2;
+            --color-border: #CCD4E0;
+            --color-border-input: #B8C6D6;
+            --color-text-primary: #1A2533;
+            --color-text-secondary: #4E6278;
+            --color-text-muted: #8FA5C2;
+            --color-text-on-dark: #FFFFFF;
+            --color-brand-blue: #2563EB;
+            --color-btn-secondary-bg: #DDE3EE;
+            --color-btn-secondary-border: #C0CEDF;
+            --color-btn-secondary-text: #2B3A4A;
+            --color-btn-ghost-text: #4E6278;
+            --color-btn-disabled-bg: #EEF1F5;
+            --color-btn-disabled-text: #B0BFD0;
+            --color-btn-primary-bg: #E85D04;
+            --color-btn-primary-hover: #C94E00;
+            --color-btn-primary-active: #A83E00;
+            --color-danger: #D93025;
+            --color-danger-bg: #FEECEB;
+            --color-status-active-bg: #FFF3ED;
+            --color-status-active-text: #E85D04;
+            --color-status-active-border: #F0A87A;
+            --color-status-success-bg: #EAF5EA;
+            --color-status-success-text: #2D6B2D;
+            --color-status-success-border: #8FC98F;
+            --color-status-warning-bg: #FFF8E1;
+            --color-status-warning-text: #A16207;
+            --color-status-warning-border: #D4A840;
+            --color-status-error-bg: #FEECEB;
+            --color-status-error-text: #D93025;
+            --color-status-error-border: #F0948D;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            overflow: hidden;
+        }
+
+        .container { display: flex; height: 100vh; }
+
+        /* HEADER */
+        .header {
+            background-color: var(--color-header);
+            color: var(--color-text-on-dark);
+            padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        }
+        .header-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+        .header-logo .mark { width: 26px; height: 26px; }
+        .header-logo .mark path { stroke: var(--color-brand-blue); }
+        .header-logo .mark path.flow { stroke: var(--color-btn-primary-bg); }
+        .header-logo span.blue { color: #7AA8FF; }
+        .header-logo span.orange { color: var(--color-btn-primary-bg); }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background-color: var(--color-header);
+            color: var(--color-text-on-dark);
+            padding-top: 64px;
+            display: flex; flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed; left: 0; top: 0; height: 100vh; overflow-y: auto;
+        }
+        .sidebar-item {
+            padding: 12px 16px; cursor: pointer;
+            display: flex; align-items: center; gap: 12px;
+            font-size: 14px; transition: all 0.2s ease;
+            border-left: 3px solid transparent; color: rgba(255, 255, 255, 0.7);
+        }
+        .sidebar-item:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--color-text-on-dark); }
+        .sidebar-item.active {
+            background-color: var(--color-btn-primary-bg);
+            color: var(--color-text-on-dark); border-left-color: var(--color-text-on-dark);
+        }
+        .sidebar-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .sidebar-spacer { flex: 1; }
+        .sidebar-foot { padding: 12px 16px; font-size: 11px; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.08); }
+
+        /* MAIN */
+        .main-content { margin-left: 240px; margin-top: 64px; display: flex; flex: 1; overflow: hidden; }
+
+        /* LEFT PANEL */
+        .left-panel {
+            width: 360px; background-color: var(--color-panel-left);
+            border-right: 1px solid var(--color-border);
+            display: flex; flex-direction: column; overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .left-panel.collapsed { width: 0; border-right: none; overflow: hidden; }
+        .drawer-toggle {
+            position: absolute; left: 360px; top: 64px; width: 32px; height: 32px;
+            background-color: var(--color-surface); border: 1px solid var(--color-border);
+            border-left: none; border-radius: 0 6px 6px 0; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 16px;
+            transition: all 0.3s ease; z-index: 50;
+        }
+        .drawer-toggle:hover { background-color: var(--color-panel-left); border-color: var(--color-btn-primary-bg); }
+        .left-panel.collapsed ~ .drawer-toggle { left: 0; border-radius: 0 6px 6px 0; }
+        .left-panel.collapsed ~ .drawer-toggle::after { content: '›'; }
+        .drawer-toggle::after { content: '‹'; }
+
+        .panel-header { padding: 16px; border-bottom: 1px solid var(--color-border); background-color: var(--color-surface); }
+        .panel-title { font-size: 14px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 12px; }
+        .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .btn {
+            padding: 8px 12px; border: none; border-radius: 4px;
+            font-size: 12px; font-weight: 500; cursor: pointer;
+            transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-primary { background-color: var(--color-btn-primary-bg); color: var(--color-text-on-dark); border: 1px solid var(--color-btn-primary-bg); }
+        .btn-primary:hover { background-color: var(--color-btn-primary-hover); border-color: var(--color-btn-primary-hover); }
+        .btn-secondary { background-color: var(--color-btn-secondary-bg); color: var(--color-btn-secondary-text); border: 1px solid var(--color-btn-secondary-border); }
+        .btn-secondary:hover { background-color: #CDD3E5; }
+        .btn-ghost { background-color: transparent; color: var(--color-btn-ghost-text); border: 1px solid var(--color-border); }
+        .btn-ghost:hover { background-color: rgba(0, 0, 0, 0.04); }
+        .btn-danger { background-color: transparent; color: var(--color-danger); border: 1px solid var(--color-border); }
+        .btn-danger:hover { background-color: var(--color-danger-bg); border-color: var(--color-status-error-border); }
+        .btn[disabled], .btn-disabled { background-color: var(--color-btn-disabled-bg); color: var(--color-btn-disabled-text); cursor: not-allowed; border: 1px solid var(--color-border); }
+
+        /* PROGRAM LIST — colunas estilo Explorer (Detalhes) */
+        .program-list { flex: 1; overflow-y: auto; padding: 8px; }
+        .list-columns {
+            display: grid; grid-template-columns: 18px 1fr 96px 70px;
+            gap: 10px; padding: 6px 12px; font-size: 11px; font-weight: 600;
+            color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.3px;
+        }
+        .list-columns .col-size, .program-item .col-size { text-align: right; }
+        .program-item {
+            background-color: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+            transition: all 0.2s ease;
+            display: grid; grid-template-columns: 18px 1fr 96px 70px; gap: 10px; align-items: center;
+        }
+        .program-item:hover { border-color: var(--color-btn-primary-bg); box-shadow: 0 2px 8px rgba(232, 93, 4, 0.1); }
+        .program-item.selected { background-color: #FFF3ED; border-color: var(--color-btn-primary-bg); }
+        .program-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-btn-primary-bg); }
+        .program-name { font-size: 13px; font-weight: 600; color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .col-mod { font-size: 11px; color: var(--color-text-muted); white-space: nowrap; }
+        .col-size { font-size: 11px; color: var(--color-text-muted); }
+        .program-row-actions { grid-column: 1 / -1; display: flex; gap: 4px; opacity: 0; height: 0; overflow: hidden; transition: opacity 0.2s ease; }
+        .program-item:hover .program-row-actions { opacity: 1; height: auto; margin-top: 8px; }
+
+        .btn-icon { width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 13px; }
+        .btn-action { padding: 6px 10px; font-size: 12px; }
+
+        /* CENTER PANEL */
+        .center-panel { flex: 1; display: flex; flex-direction: column; background-color: var(--color-surface); border-right: 1px solid var(--color-border); overflow: hidden; }
+        .editor-tabs { display: flex; border-bottom: 1px solid var(--color-border); background-color: var(--color-surface); padding: 0 16px; }
+        .editor-tab { padding: 12px 16px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--color-text-secondary); border-bottom: 2px solid transparent; transition: all 0.2s ease; white-space: nowrap; }
+        .editor-tab:hover { color: var(--color-text-primary); }
+        .editor-tab.active { color: var(--color-btn-primary-bg); border-bottom-color: var(--color-btn-primary-bg); }
+        .editor-content { flex: 1; overflow-y: auto; padding: 16px; display: none; }
+        .editor-content.active { display: block; }
+        .editor-section { background-color: var(--color-panel-left); border: 1px solid var(--color-border); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+        .editor-section-title { font-size: 13px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 12px; }
+        .section-hint { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 12px; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-label { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; display: block; }
+        .form-input { width: 100%; padding: 8px 12px; border: 1px solid var(--color-border-input); border-radius: 4px; font-size: 13px; color: var(--color-text-primary); background-color: var(--color-surface); transition: all 0.2s ease; }
+        .form-input:focus { outline: none; border-color: var(--color-btn-primary-bg); box-shadow: 0 0 0 2px rgba(232, 93, 4, 0.1); }
+        .form-input::placeholder { color: var(--color-text-muted); }
+
+        /* Banner edição / aviso */
+        .banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 14px; }
+        .banner-edit { background: var(--color-status-active-bg); border: 1px solid var(--color-status-active-border); color: var(--color-status-active-text); }
+        .banner-warn { background: var(--color-status-warning-bg); border: 1px solid var(--color-status-warning-border); color: var(--color-status-warning-text); }
+        .banner .grow { flex: 1; }
+
+        .batch-rule { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .batch-rule-info { flex: 1; min-width: 0; }
+        .batch-rule-title { font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+        .batch-rule-meta { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 11px; font-weight: 500; margin-right: 6px; }
+        .badge-active { background-color: var(--color-status-active-bg); color: var(--color-status-active-text); border: 1px solid var(--color-status-active-border); }
+        .badge-success { background-color: var(--color-status-success-bg); color: var(--color-status-success-text); border: 1px solid var(--color-status-success-border); }
+        .badge-warning { background-color: var(--color-status-warning-bg); color: var(--color-status-warning-text); border: 1px solid var(--color-status-warning-border); }
+        .badge-error { background-color: var(--color-status-error-bg); color: var(--color-status-error-text); border: 1px solid var(--color-status-error-border); }
+
+        .scope-select { font-size: 11px; padding: 3px 6px; border: 1px solid var(--color-border-input); border-radius: 4px; background: var(--color-surface); color: var(--color-text-secondary); }
+
+        /* RIGHT PANEL */
+        .right-panel { width: 340px; background-color: var(--color-panel-right); border-left: 1px solid var(--color-border); display: flex; flex-direction: column; overflow: hidden; }
+        .summary-section { padding: 16px; border-bottom: 1px solid var(--color-border); background-color: var(--color-surface); }
+        .summary-list { flex: 1; overflow-y: auto; padding: 16px; }
+        .summary-list .batch-rule { margin-bottom: 8px; }
+        .empty-state { text-align: center; color: var(--color-text-muted); font-size: 12px; padding: 28px 16px; }
+        .empty-state .ico { font-size: 28px; display: block; margin-bottom: 8px; opacity: 0.6; }
+
+        .action-button { padding: 16px; background-color: var(--color-surface); border-top: 1px solid var(--color-border); }
+        .btn-large { width: 100%; padding: 12px 16px; font-size: 14px; font-weight: 600; border-radius: 6px; justify-content: center; }
+        .btn-large.primary { background-color: var(--color-btn-primary-bg); color: var(--color-text-on-dark); border: none; }
+        .btn-large.primary:hover { background-color: var(--color-btn-primary-hover); }
+        .btn-large.primary:active { background-color: var(--color-btn-primary-active); }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .stat-card { background-color: var(--color-panel-left); border: 1px solid var(--color-border); border-radius: 6px; padding: 12px; text-align: center; }
+        .stat-value { font-size: 22px; font-weight: 700; color: var(--color-btn-primary-bg); }
+        .stat-label { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+        .summary-stat { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .summary-stat:last-child { margin-bottom: 0; }
+        .summary-label { font-size: 12px; color: var(--color-text-secondary); }
+        .summary-value { font-size: 18px; font-weight: 700; color: var(--color-btn-primary-bg); }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--color-panel-left); }
+        ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-btn-secondary-border); }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background-color: var(--color-surface); border-radius: 8px; max-width: 520px; width: 90%; max-height: 84vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+        .modal-header { padding: 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-title { font-size: 16px; font-weight: 700; color: var(--color-text-primary); }
+        .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--color-text-muted); }
+        .modal-body { padding: 20px; }
+        .modal-footer { padding: 16px 20px; border-top: 1px solid var(--color-border); display: flex; gap: 8px; justify-content: flex-end; }
+
+        /* NOTIFICATION */
+        .notification { position: fixed; bottom: 20px; right: 20px; background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); max-width: 320px; animation: slideIn 0.3s ease; z-index: 999; }
+        @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .notification.success { border-left: 4px solid var(--color-status-success-text); }
+        .notification.error { border-left: 4px solid var(--color-status-error-text); }
+        .notification.info { border-left: 4px solid var(--color-btn-primary-bg); }
+        .notification-title { font-weight: 600; color: var(--color-text-primary); margin-bottom: 4px; }
+        .notification-message { font-size: 13px; color: var(--color-text-secondary); }
+
+        .code-box { background-color: var(--color-panel-left); padding: 12px; border-radius: 4px; font-family: monospace; font-size: 12px; border: 1px solid var(--color-border); }
+
+        @media (max-width: 1600px) {
+            .right-panel { width: 300px; }
+            .left-panel { width: 320px; }
+            .left-panel.collapsed ~ .drawer-toggle { left: 0; }
+            .drawer-toggle { left: 320px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-logo">
+                <svg class="mark" viewBox="0 0 24 24" fill="none">
+                    <path class="flow" d="M3 8c4-4 8 4 12 0" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M3 14c4-4 8 4 12 0" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div><span class="blue">Flow</span><span class="orange">NC</span></div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-ghost" onclick="openModal('settingsModal')">⚙️ Configurações</button>
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-item active" onclick="switchTab('lote', this)">
+                <div class="sidebar-icon">📋</div><span>Lote</span>
+            </div>
+            <div class="sidebar-item" onclick="switchTab('editor', this)">
+                <div class="sidebar-icon">✏️</div><span>Editor</span>
+            </div>
+            <div class="sidebar-item" onclick="switchTab('biblioteca', this)">
+                <div class="sidebar-icon">📚</div><span>Biblioteca</span>
+            </div>
+            <div class="sidebar-item" onclick="switchTab('historico', this)">
+                <div class="sidebar-icon">📜</div><span>Histórico</span>
+            </div>
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-foot">Gravação atômica + SHA-256<br>Borda CNC (M8 ≠ M80)</div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main-content">
+            <!-- LEFT PANEL -->
+            <div class="left-panel" id="leftPanel">
+                <div class="panel-header">
+                    <div class="panel-title">Programas — pasta de trabalho</div>
+                    <div class="panel-actions">
+                        <button class="btn btn-secondary" onclick="selectAllPrograms()">Marcar tudo</button>
+                        <button class="btn btn-ghost" onclick="clearSelection()">Limpar</button>
+                        <button class="btn btn-primary" onclick="addPrograms()">+ Adicionar</button>
+                    </div>
+                </div>
+                <div class="list-columns">
+                    <span></span><span>Nome</span><span class="col-mod">Modificado</span><span class="col-size">Tamanho</span>
+                </div>
+                <div class="program-list" id="programList"></div>
+            </div>
+
+            <button class="drawer-toggle" id="drawerToggle" onclick="toggleDrawer()" title="Recolher/Expandir"></button>
+
+            <!-- CENTER PANEL -->
+            <div class="center-panel">
+                <!-- LOTE -->
+                <div id="lote-tab" class="editor-content active">
+                    <div class="editor-tabs">
+                        <div class="editor-tab active" onclick="switchEditorTab(this, 'trocar')">Trocar código</div>
+                        <div class="editor-tab" onclick="switchEditorTab(this, 'inserir')">Inserir bloco</div>
+                        <div class="editor-tab" onclick="switchEditorTab(this, 'renomear')">Renomear programa</div>
+                    </div>
+                    <div style="padding:16px;">
+                        <div class="banner banner-edit" id="editingBanner" style="display:none;">
+                            ✏️ <span class="grow">Editando a regra <strong id="editingName">—</strong>. Ajuste e clique em <strong>Atualizar</strong>.</span>
+                            <button class="btn btn-ghost btn-action" onclick="cancelEdit()">Cancelar</button>
+                        </div>
+
+                        <!-- TROCAR -->
+                        <div id="trocar-content" class="editor-content active" style="display:block;padding:0;overflow:visible;">
+                            <div class="editor-section">
+                                <div class="editor-section-title">Trocar código</div>
+                                <div class="section-hint">Substitui um código por outro respeitando a borda CNC (G54 não casa com G540).</div>
+                                <div class="form-group">
+                                    <label class="form-label">Código de origem</label>
+                                    <input id="trocarOrigem" type="text" class="form-input" placeholder="Ex: G54">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Substituir por</label>
+                                    <input id="trocarDestino" type="text" class="form-input" placeholder="Ex: G55  (deixe vazio para remover)">
+                                </div>
+                                <button class="btn btn-primary btn-large" onclick="addRule('trocar')" id="trocarBtn">Adicionar ao lote</button>
+                            </div>
+                        </div>
+
+                        <!-- INSERIR -->
+                        <div id="inserir-content" class="editor-content" style="display:none;padding:0;overflow:visible;">
+                            <div class="editor-section">
+                                <div class="editor-section-title">Inserir bloco</div>
+                                <div class="form-group">
+                                    <label class="form-label">Texto do bloco</label>
+                                    <textarea id="inserirTexto" class="form-input" placeholder="Ex: G68 R90" style="min-height:80px;font-family:monospace;"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Posição</label>
+                                    <select id="inserirPos" class="form-input">
+                                        <option>Abaixo de um código</option>
+                                        <option>Acima de um código</option>
+                                        <option>Abaixo de uma linha específica</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Referência</label>
+                                    <input id="inserirRef" type="text" class="form-input" placeholder="Ex: G54">
+                                </div>
+                                <button class="btn btn-primary btn-large" onclick="addRule('inserir')" id="inserirBtn">Adicionar ao lote</button>
+                            </div>
+                        </div>
+
+                        <!-- RENOMEAR -->
+                        <div id="renomear-content" class="editor-content" style="display:none;padding:0;overflow:visible;">
+                            <div class="editor-section">
+                                <div class="editor-section-title">Renomear programa</div>
+                                <div class="section-hint">Renomeia <strong>um programa por vez</strong>. O número avança sozinho e o programa sai da seleção. Só muda o nome do arquivo — o conteúdo fica intocado. Nome repetido é bloqueado.</div>
+                                <div class="form-group">
+                                    <label class="form-label">Programa selecionado</label>
+                                    <select id="renomearAlvo" class="form-input"></select>
+                                </div>
+                                <div style="display:flex;gap:10px;">
+                                    <div class="form-group" style="flex:2;">
+                                        <label class="form-label">Prefixo</label>
+                                        <input id="renomearPrefixo" type="text" class="form-input" value="OP" oninput="previewRename()">
+                                    </div>
+                                    <div class="form-group" style="flex:1;">
+                                        <label class="form-label">Número</label>
+                                        <input id="renomearNum" type="number" class="form-input" value="1001" oninput="previewRename()">
+                                    </div>
+                                </div>
+                                <div style="background-color:#FFF3ED;padding:12px;border-radius:4px;margin-bottom:12px;font-size:12px;">
+                                    <strong>Novo nome:</strong> <span id="renomearPreview">OP1001.NC</span>
+                                    <span class="badge badge-error" id="renomearConflict" style="display:none;margin-left:8px;">Nome já existe</span>
+                                </div>
+                                <button class="btn btn-primary btn-large" onclick="addRule('renomear')" id="renomearBtn">Adicionar ao lote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EDITOR -->
+                <div id="editor-tab" class="editor-content" style="display:none;">
+                    <div class="editor-section">
+                        <div class="banner banner-warn" id="extChangeBanner">
+                            ⚠️ <span class="grow"><strong>BRACKET_001.NC</strong> foi alterado fora do FlowNC.</span>
+                            <button class="btn btn-ghost btn-action" onclick="showNotification('Conteúdo recarregado do disco','info')">Recarregar</button>
+                        </div>
+                        <div class="editor-section-title">Editor manual — BRACKET_001.NC</div>
+                        <div class="form-group">
+                            <label class="form-label">Localizar</label>
+                            <input type="text" class="form-input" placeholder="Pesquisar código…">
+                        </div>
+                        <div class="code-box" style="max-height:300px;overflow-y:auto;line-height:1.8;">
+                            <div>% Programa exemplo</div>
+                            <div>G21 G90</div><div>G54</div><div>T1 M06</div>
+                            <div>S1000 M03</div><div>G00 X10 Y10</div>
+                            <div>G01 Z-5 F100</div><div>G00 Z10</div><div>M05 M30</div>
+                        </div>
+                        <div style="display:flex;gap:8px;margin-top:12px;">
+                            <button class="btn btn-ghost" style="flex:1;justify-content:center;">Desfazer</button>
+                            <button class="btn btn-primary" style="flex:2;justify-content:center;">Salvar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BIBLIOTECA -->
+                <div id="biblioteca-tab" class="editor-content" style="display:none;">
+                    <div class="editor-section">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                            <div class="editor-section-title" style="margin:0;">Biblioteca de códigos</div>
+                            <button class="btn btn-primary btn-action" onclick="showNotification('Novo código adicionado à biblioteca','success')">+ Novo código</button>
+                        </div>
+                        <div class="form-group"><input type="text" class="form-input" placeholder="Pesquisar código…"></div>
+                        <div style="display:flex;flex-direction:column;gap:8px;" id="libList">
+                            <div class="batch-rule">
+                                <div class="batch-rule-info"><div class="batch-rule-title">G54</div><div class="batch-rule-meta">Offset de peça 1</div></div>
+                                <div style="display:flex;gap:4px;">
+                                    <button class="btn btn-ghost btn-action" onclick="useLibCode('G54')">Usar</button>
+                                    <button class="btn btn-icon btn-ghost" title="Editar">✏️</button>
+                                    <button class="btn btn-icon btn-danger" title="Excluir">🗑</button>
+                                </div>
+                            </div>
+                            <div class="batch-rule">
+                                <div class="batch-rule-info"><div class="batch-rule-title">M08</div><div class="batch-rule-meta">Refrigerante ligado</div></div>
+                                <div style="display:flex;gap:4px;">
+                                    <button class="btn btn-ghost btn-action" onclick="useLibCode('M08')">Usar</button>
+                                    <button class="btn btn-icon btn-ghost" title="Editar">✏️</button>
+                                    <button class="btn btn-icon btn-danger" title="Excluir">🗑</button>
+                                </div>
+                            </div>
+                            <div class="batch-rule">
+                                <div class="batch-rule-info"><div class="batch-rule-title">G68</div><div class="batch-rule-meta">Rotação de plano</div></div>
+                                <div style="display:flex;gap:4px;">
+                                    <button class="btn btn-ghost btn-action" onclick="useLibCode('G68')">Usar</button>
+                                    <button class="btn btn-icon btn-ghost" title="Editar">✏️</button>
+                                    <button class="btn btn-icon btn-danger" title="Excluir">🗑</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTÓRICO -->
+                <div id="historico-tab" class="editor-content" style="display:none;">
+                    <div class="editor-section">
+                        <div class="editor-section-title">Histórico de publicações</div>
+                        <div class="section-hint">Cada publicação pode ser restaurada — o FlowNC devolve os arquivos ao estado anterior.</div>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <div class="batch-rule">
+                                <div class="batch-rule-info">
+                                    <div class="batch-rule-title">15/06/2026 — 14:32</div>
+                                    <div class="batch-rule-meta">50 alterações • 5 arquivos • Hash a3f2c1d</div>
+                                </div>
+                                <button class="btn btn-ghost btn-action" onclick="askRestore('15/06/2026 — 14:32')">↩ Restaurar</button>
+                            </div>
+                            <div class="batch-rule">
+                                <div class="batch-rule-info">
+                                    <div class="batch-rule-title">15/06/2026 — 10:15</div>
+                                    <div class="batch-rule-meta">8 alterações • 2 arquivos • Hash b7e9f4a</div>
+                                </div>
+                                <button class="btn btn-ghost btn-action" onclick="askRestore('15/06/2026 — 10:15')">↩ Restaurar</button>
+                            </div>
+                            <div class="batch-rule">
+                                <div class="batch-rule-info">
+                                    <div class="batch-rule-title">14/06/2026 — 16:45</div>
+                                    <div class="batch-rule-meta">125 alterações • 12 arquivos • Hash c2d5e8b</div>
+                                </div>
+                                <button class="btn btn-ghost btn-action" onclick="askRestore('14/06/2026 — 16:45')">↩ Restaurar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+                <div class="summary-section">
+                    <div class="panel-title">Edição em lote</div>
+                    <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Edite vários programas CNC de uma vez.</div>
+                </div>
+                <div class="summary-section">
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-value" id="statSelected">0</div><div class="stat-label">Selecionados</div></div>
+                        <div class="stat-card"><div class="stat-value" id="statRules">0</div><div class="stat-label">Regras no lote</div></div>
+                    </div>
+                    <div style="font-size:11px;color:var(--color-text-muted);margin-top:10px;text-align:center;">A contagem real de alterações aparece ao Conferir.</div>
+                </div>
+                <div class="summary-section"><div class="panel-title" style="margin:0;">Regras de edição</div></div>
+                <div class="summary-list" id="batchRulesList"></div>
+                <div class="action-button">
+                    <button class="btn btn-large primary" onclick="conferirLote()">▶ Conferir e aplicar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFERÊNCIA -->
+    <div class="modal" id="conferenceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Conferência antes de gravar</div>
+                <button class="modal-close" onclick="closeModal('conferenceModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="banner banner-warn" id="conflictBanner" style="display:none;">
+                    ⚠️ <span class="grow"><strong id="conflictCount">1</strong> conflito impede a gravação. Resolva antes de publicar.</span>
+                </div>
+                <div class="editor-section">
+                    <div class="editor-section-title">Resumo da operação</div>
+                    <div class="summary-stat"><span class="summary-label">Total de alterações</span><span class="summary-value" id="confChanges">—</span></div>
+                    <div class="summary-stat"><span class="summary-label">Arquivos afetados</span><span class="summary-value" id="confFiles">—</span></div>
+                    <div class="summary-stat"><span class="summary-label">Conflitos detectados</span><span class="summary-value" id="confConflicts" style="color:var(--color-status-success-text);">0</span></div>
+                </div>
+                <div class="editor-section">
+                    <div class="editor-section-title">Por regra</div>
+                    <div id="confByRule" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
+                <div class="editor-section">
+                    <div class="editor-section-title">Exemplo de alteração</div>
+                    <div class="code-box" style="font-size:11px;overflow-x:auto;">
+                        <div style="color:var(--color-text-muted);">ANTES:</div>
+                        <div style="margin:8px 0;">% Programa<br>G21 G90<br><span style="color:var(--color-status-error-text);">G54</span></div>
+                        <div style="color:var(--color-text-muted);margin-top:12px;">DEPOIS:</div>
+                        <div style="margin:8px 0;">% Programa<br>G21 G90<br><span style="color:var(--color-status-success-text);">G55</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('conferenceModal')">Cancelar</button>
+                <button class="btn btn-primary" id="publishBtn" onclick="publishBatch()">Publicar alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RESTAURAR -->
+    <div class="modal" id="restoreModal">
+        <div class="modal-content" style="max-width:420px;">
+            <div class="modal-header"><div class="modal-title">Restaurar publicação</div><button class="modal-close" onclick="closeModal('restoreModal')">✕</button></div>
+            <div class="modal-body">
+                <p style="font-size:13px;color:var(--color-text-secondary);">Devolver os arquivos ao estado anterior à publicação de <strong id="restoreTarget"></strong>? Esta ação reescreve os arquivos atuais.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('restoreModal')">Cancelar</button>
+                <button class="btn btn-primary" onclick="closeModal('restoreModal');showNotification('Arquivos restaurados','success')">Restaurar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIGURAÇÕES -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content" style="max-width:460px;">
+            <div class="modal-header"><div class="modal-title">Configurações</div><button class="modal-close" onclick="closeModal('settingsModal')">✕</button></div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Pasta de trabalho padrão</label>
+                    <input type="text" class="form-input" value="C:\Programas\CNC" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Perfil de controlador</label>
+                    <select class="form-input"><option>Fanuc (padrão)</option><option>Haas</option><option>Siemens</option><option>Mach3</option></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Extensões reconhecidas</label>
+                    <input type="text" class="form-input" value=".NC, .TXT, .MIN, .EIA">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('settingsModal')">Fechar</button>
+                <button class="btn btn-primary" onclick="closeModal('settingsModal');showNotification('Configurações salvas','success')">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            programs: [
+                { name: 'BRACKET_001.NC', size: '2.45 kB', mod: '24/05/2026', selected: false },
+                { name: 'BRACKET_002.NC', size: '2.17 kB', mod: '24/05/2026', selected: false },
+                { name: 'BRACKET_003.NC', size: '2.41 kB', mod: '24/05/2026', selected: false },
+                { name: 'BRACKET_004.NC', size: '2.38 kB', mod: '24/05/2026', selected: false },
+                { name: 'BRACKET_005.NC', size: '2.50 kB', mod: '24/05/2026', selected: false },
+            ],
+            rules: [],
+            editingId: null,
+        };
+
+        // ---- Programas
+        function renderPrograms() {
+            const list = document.getElementById('programList');
+            list.innerHTML = state.programs.map((p, i) => `
+                <div class="program-item ${p.selected ? 'selected' : ''}" onclick="toggleProgram(${i})">
+                    <input type="checkbox" class="program-checkbox" ${p.selected ? 'checked' : ''} onclick="event.stopPropagation();toggleProgram(${i})">
+                    <div class="program-name" title="${p.name}">${p.name}</div>
+                    <div class="col-mod">${p.mod}</div>
+                    <div class="col-size">${p.size}</div>
+                    <div class="program-row-actions">
+                        <button class="btn btn-ghost btn-action" onclick="event.stopPropagation();switchTab('editor',document.querySelectorAll('.sidebar-item')[1])">✏️ Editar</button>
+                    </div>
+                </div>`).join('');
+            updateCounts();
+            fillRenameTargets();
+        }
+        function toggleProgram(i) { state.programs[i].selected = !state.programs[i].selected; renderPrograms(); }
+        function selectAllPrograms() { state.programs.forEach(p => p.selected = true); renderPrograms(); showNotification('Todos marcados', 'info'); }
+        function clearSelection() { state.programs.forEach(p => p.selected = false); renderPrograms(); showNotification('Seleção limpa', 'info'); }
+        function addPrograms() { showNotification('Selecione arquivos NC para adicionar', 'info'); }
+        function updateCounts() {
+            document.getElementById('statSelected').textContent = state.programs.filter(p => p.selected).length;
+            document.getElementById('statRules').textContent = state.rules.length;
+        }
+
+        // ---- Abas
+        function switchTab(tabName, el) {
+            document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+            if (el) el.classList.add('active');
+            document.querySelectorAll('.center-panel > [id$="-tab"]').forEach(t => { t.classList.remove('active'); t.style.display = 'none'; });
+            const t = document.getElementById(tabName + '-tab');
+            if (t) { t.classList.add('active'); t.style.display = 'block'; }
+            document.querySelector('.right-panel').style.display = (tabName === 'lote') ? 'flex' : 'none';
+        }
+        function switchEditorTab(el, name) {
+            document.querySelectorAll('.editor-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            ['trocar','inserir','renomear'].forEach(n => {
+                const c = document.getElementById(n + '-content');
+                c.style.display = (n === name) ? 'block' : 'none';
+            });
+            if (name === 'renomear') previewRename();
+        }
+
+        // ---- Renomear
+        function fillRenameTargets() {
+            const sel = document.getElementById('renomearAlvo');
+            const chosen = state.programs.filter(p => p.selected);
+            const pool = chosen.length ? chosen : state.programs;
+            sel.innerHTML = pool.map(p => `<option>${p.name}</option>`).join('');
+            previewRename();
+        }
+        function previewRename() {
+            const pre = (document.getElementById('renomearPrefixo').value || '').trim();
+            const num = document.getElementById('renomearNum').value || '';
+            const novo = `${pre}${num}.NC`;
+            document.getElementById('renomearPreview').textContent = novo;
+            const conflict = state.programs.some(p => p.name.toUpperCase() === novo.toUpperCase());
+            const badge = document.getElementById('renomearConflict');
+            const btn = document.getElementById('renomearBtn');
+            badge.style.display = conflict ? 'inline-block' : 'none';
+            btn.disabled = conflict;
+            return novo;
+        }
+
+        // ---- Regras
+        function addRule(type) {
+            let rule = { id: Date.now(), type };
+            if (type === 'trocar') {
+                const o = document.getElementById('trocarOrigem').value.trim();
+                const d = document.getElementById('trocarDestino').value.trim();
+                if (!o) return showNotification('Informe o código de origem', 'error');
+                rule.title = `${o} → ${d || '(remover)'}`;
+                rule.scope = 'selecionados';
+            } else if (type === 'inserir') {
+                const txt = document.getElementById('inserirTexto').value.trim();
+                const ref = document.getElementById('inserirRef').value.trim();
+                if (!txt) return showNotification('Informe o texto do bloco', 'error');
+                rule.title = `Inserir "${txt}"`;
+                rule.subtitle = `${document.getElementById('inserirPos').value}${ref ? ' ' + ref : ''}`;
+                rule.scope = 'selecionados';
+            } else if (type === 'renomear') {
+                const novo = previewRename();
+                if (document.getElementById('renomearBtn').disabled) return showNotification('Nome já existe — escolha outro', 'error');
+                const alvo = document.getElementById('renomearAlvo').value;
+                rule.title = `Renomear ${alvo} → ${novo}`;
+                rule.scope = '1 programa';
+                // número incrementa e o alvo sai da seleção
+                document.getElementById('renomearNum').value = parseInt(document.getElementById('renomearNum').value || '0') + 1;
+                const p = state.programs.find(x => x.name === alvo); if (p) p.selected = false;
+            }
+
+            if (state.editingId) {
+                const idx = state.rules.findIndex(r => r.id === state.editingId);
+                if (idx > -1) { rule.id = state.editingId; state.rules[idx] = rule; }
+                cancelEdit();
+                showNotification('Regra atualizada', 'success');
+            } else {
+                state.rules.push(rule);
+                showNotification('Regra adicionada ao lote', 'success');
+            }
+            renderRules();
+            renderPrograms();
+        }
+
+        function renderRules() {
+            const list = document.getElementById('batchRulesList');
+            if (!state.rules.length) {
+                list.innerHTML = `<div class="empty-state"><span class="ico">📭</span>Nenhuma regra ainda.<br>Monte uma edição ao lado e clique em "Adicionar ao lote".</div>`;
+            } else {
+                list.innerHTML = state.rules.map((r, i) => `
+                    <div class="batch-rule" ${r.id === state.editingId ? 'style="border-color:var(--color-btn-primary-bg);background:var(--color-status-active-bg);"' : ''}>
+                        <div class="batch-rule-info">
+                            <div class="batch-rule-title">${String(i+1).padStart(2,'0')}. ${r.title}</div>
+                            ${r.subtitle ? `<div class="batch-rule-meta">${r.subtitle}</div>` : ''}
+                            <div class="batch-rule-meta" style="margin-top:6px;display:flex;align-items:center;gap:6px;">
+                                ${r.id === state.editingId ? '<span class="badge badge-active">Editando</span>' : ''}
+                                Escopo:
+                                <select class="scope-select"><option ${r.scope!=='1 programa'?'selected':''}>Selecionados</option><option>Todos da pasta</option></select>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:4px;">
+                            <button class="btn btn-icon btn-ghost" title="Editar" onclick="editRule(${r.id})">✏️</button>
+                            <button class="btn btn-icon btn-ghost" title="Duplicar" onclick="duplicateRule(${r.id})">📋</button>
+                            <button class="btn btn-icon btn-danger" title="Excluir" onclick="removeRule(${r.id})">🗑</button>
+                        </div>
+                    </div>`).join('');
+            }
+            updateCounts();
+        }
+        function removeRule(id) { state.rules = state.rules.filter(r => r.id !== id); if (state.editingId === id) cancelEdit(); renderRules(); showNotification('Regra removida', 'info'); }
+        function duplicateRule(id) { const r = state.rules.find(x => x.id === id); if (r) { state.rules.push({ ...r, id: Date.now() }); renderRules(); showNotification('Regra duplicada', 'success'); } }
+        function editRule(id) {
+            const r = state.rules.find(x => x.id === id); if (!r) return;
+            state.editingId = id;
+            switchTab('lote', document.querySelectorAll('.sidebar-item')[0]);
+            document.getElementById('editingBanner').style.display = 'flex';
+            document.getElementById('editingName').textContent = r.title;
+            ['trocarBtn','inserirBtn','renomearBtn'].forEach(b => document.getElementById(b).textContent = 'Atualizar');
+            renderRules();
+        }
+        function cancelEdit() {
+            state.editingId = null;
+            document.getElementById('editingBanner').style.display = 'none';
+            ['trocarBtn','inserirBtn','renomearBtn'].forEach(b => document.getElementById(b).textContent = 'Adicionar ao lote');
+            renderRules();
+        }
+
+        function useLibCode(code) {
+            switchTab('lote', document.querySelectorAll('.sidebar-item')[0]);
+            document.querySelector('.editor-tab').click();
+            document.getElementById('trocarOrigem').value = code;
+            document.getElementById('trocarOrigem').focus();
+            showNotification(`${code} carregado em "Trocar código"`, 'info');
+        }
+
+        // ---- Conferência
+        function conferirLote() {
+            if (!state.rules.length) return showNotification('Adicione pelo menos uma regra', 'error');
+            const files = state.programs.filter(p => p.selected).length || state.programs.length;
+            const changes = state.rules.length * files;
+            // conflito simulado: regra de renomear cujo novo nome colide
+            const conflicts = state.rules.filter(r => r.type === 'renomear' && /→ (.*)$/.test(r.title) && false).length;
+            document.getElementById('confChanges').textContent = changes;
+            document.getElementById('confFiles').textContent = files;
+            const cc = document.getElementById('confConflicts');
+            cc.textContent = conflicts;
+            cc.style.color = conflicts ? 'var(--color-danger)' : 'var(--color-status-success-text)';
+            document.getElementById('conflictBanner').style.display = conflicts ? 'flex' : 'none';
+            document.getElementById('conflictCount').textContent = conflicts;
+            document.getElementById('publishBtn').disabled = conflicts > 0;
+            document.getElementById('confByRule').innerHTML = state.rules.map(r =>
+                `<div class="batch-rule"><div class="batch-rule-info"><div class="batch-rule-title">${r.title}</div><div class="batch-rule-meta">${files} ocorrência(s) em ${files} arquivo(s)</div></div></div>`).join('');
+            openModal('conferenceModal');
+        }
+        function publishBatch() {
+            closeModal('conferenceModal');
+            showNotification('Alterações publicadas com sucesso!', 'success');
+            setTimeout(() => { state.rules = []; renderRules(); }, 400);
+        }
+
+        function askRestore(target) { document.getElementById('restoreTarget').textContent = target; openModal('restoreModal'); }
+
+        // ---- util
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function toggleDrawer() { document.getElementById('leftPanel').classList.toggle('collapsed'); }
+        function showNotification(message, type = 'info') {
+            const n = document.createElement('div');
+            n.className = `notification ${type}`;
+            n.innerHTML = `<div class="notification-title">${type==='success'?'✓':type==='error'?'✕':'ℹ'} ${type[0].toUpperCase()+type.slice(1)}</div><div class="notification-message">${message}</div>`;
+            document.body.appendChild(n);
+            setTimeout(() => n.remove(), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { renderPrograms(); renderRules(); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+# DESIGN SYSTEM — FlowNC
+
+**Versão: 1.2.2** · Criado: 2026-06-19 · Atualizado: 2026-06-23
+> **1.2.2 (2026-06-23):** Caminhos de fontes locais `@font-face` foram corrigidos para o diretório físico (`../../flownc/assets/fonts/`); estilos legados de marcas textuais em CSS foram eliminados para priorizar o uso estrito do ativo oficial da marca; a acessibilidade visual foi estendida com pseudo-classes `:focus-visible` nativas de teclado em botões, abas, select, spin e linkbtn; correção no layout responsivo da tabela Explorer ocultando a coluna Modificado (`.dt`) abaixo de 1080px; eliminação de estilos inline nos chips e botões compactos substituídos por novas classes (`.rmchip` semânticos e `.btn.iconly.sm`); e acréscimo de tags semânticas ARIA no modal.
+>
+> **1.2.1 (2026-06-20):** demos legadas da área App foram alinhadas ao padrão aprovado de ícones funcionais **nomeados e monocromáticos**; o shell de navegação/contexto deixou de usar glifos antigos, a ação auxiliar do combo virou botão semântico (`.linkbtn`), a área de proteção da marca passou a usar classe específica (`.brand-clearspace`) e o `scrollTo` foi normalizado para `behavior: auto`.
+>
+> Documento derivado do contrato `docs/_canonico/03-DESIGN-SYSTEM.html`. Em caso de divergência, o HTML vence.
+
+---
+
+## 1. Princípio central
+- **Laranja = única cor de ação.**
+- **Azul/slate = estrutura, foco e apoio.**
+- Tudo nasce de token existente; não há medida “no olho”.
+- O contrato agora prioriza **componentes visualmente estáveis** e prováveis no redesign, não detalhes presos à dinâmica atual do app.
+- Estados críticos precisam ser lidos por **forma + texto/ícone**, não só por cor.
+
+---
+
+## 2. Tokens e fundações
+
+### Cor
+- Marca fixa: `--brand-blue`, `--brand-blue-lt`, `--brand-orange`, `--brand-orange-lt`, `--brand-bg-dark`.
+- Texto sobre cor: `--on-accent`, `--on-sec`, `--on-err`.
+- Semânticos por tema: sucesso, atenção, erro e info com tríades próprias.
+- `--scrim` existe por tema e agora é demonstrado dentro do modal.
+
+### Espaçamento
+- Escala oficial: `4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64`.
+
+### Raio
+- `2 · 4 · 8 · 14 · pill`.
+
+### Elevação
+- `0` plano.
+- `1` cartão flutuante (`--shadow`).
+- `2` modal/menu (`--shadow-2`).
+
+### Movimento
+- `--t-fast .12s` · `--t .18s` · `--t-slow .3s`.
+
+### Alturas
+- CTA `56px`.
+- Botão padrão `44px`.
+- Fantasma compacto `34px`.
+- Campo padrão `40px`.
+
+### Regra de proporção
+- Campo padrão = **190px** de largura.
+- Conteúdo pode ter tamanho próprio; moldura/painel tende a ocupar largura cheia.
+- Repetir medidas existentes é regra; inventar novo número é exceção.
+
+---
+
+## 3. Componentes-base mantidos
+- Botões: CTA, secundário, fantasma, destrutivo, desabilitado, foco, perigo leve, ícone, toggle, split, CTA de 2 linhas. **FAB descontinuado** — não usar no painel (substituído pelo botão-fantasma "Adicionar programas").
+- Campos: formulário, busca, número, combo pesquisável.
+- Seleção: radio, checkbox, chip removível.
+- Navegação: rail simples, gaveta retrátil, top bar, abas sublinhadas, menu de contexto.
+- Estados rápidos: badge, pill, progresso, toast.
+- Marca e área comercial permanecem válidas sem mudança estrutural.
+
+---
+
+## 4. Novos blocos estáveis do contrato
+
+### 4.1 Listas e cartões
+- **Tabela Explorer** — grid de **5 colunas** do contrato `32px minmax(0,1fr) 132px 80px 40px` (caixa · nome+chips inline · modificado · tamanho · ação). Os **chips de ação vivem inline no nome** (sem coluna "Alterações" separada).
+- Responsivo: abaixo de **1280px** esconde Tamanho; abaixo de **1080px** esconde Modificado também.
+- Estados de linha explicitados: padrão, hover, selecionado e foco.
+- **Cartão genérico** com quatro estados estáveis: normal, editando, atenção/órfão e perigo.
+- **Cartão de resumo/registro** com índice, conteúdo read-only, escopo e barra de ações.
+
+### 4.2 Feedback e estados de tela
+- **Toast** em quatro variantes: sucesso, atenção, erro e info.
+- **Banner inline** para avisos persistentes com CTA(s).
+- **Modal/dialog shell** com cabeçalho, corpo, rodapé e scrim no contexto real.
+- **Estado vazio** com ícone, título, apoio e CTA.
+- **Drop zone** com repouso, arrasto e soltando.
+- **Tooltip** curto e multilinha.
+
+### 4.3 Editor e utilitários
+- **Faixa lateral de arquivos** com hover, ativo, foco e dirty.
+- **Editor monoespaçado** com gutter.
+- **Realce de ocorrência** em dois níveis: ocorrência comum e atual.
+- **Separador** de 1px como utilitário explícito.
+- **Estados nomeados do Editor de Lote** (contrato do refinado): `await-import` (fila vazia → corpo a `opacity:.5; pointer-events:none` + dica âmbar `.ds-editor-hint`); `.ds-blocker-banner` (colisão de Renomear — sinaliza sem descartar a linha).
+
+### 4.5 Tokens de layout do painel
+- `--h-top: 54px`, `--h-bottom: 72px`, `--maxw: 1240px`, `--gutter: max(20px, calc((100% - 1240px)/2))`.
+- Sidebar: `--sidebar-w: 232px` / `--sidebar-w-collapsed: 60px`; painel direito `--sidepanel-w: clamp(560px, 50vw, 980px)` (máx 94vw).
+- Escala de espaçamento **autoritativa** = 4·8·12·16·24·32·40·48·64. `sp-2/6/10/14/20` são **apelidos remapeados** ao vizinho válido, não novos passos.
+- Breakpoints do contrato: **1500 · 1280 · 1080**. Colapso do menu: `width .3s cubic-bezier(.4,0,.2,1)`.
+- Chip **Substituir** usa texto `--accent-ac (#A8430A)` sobre `--accent-bg` (contraste). Botão **Executar** = CTA terminal 56px com contorno interno de ação. **Tema claro = tema do contrato**; escuro é camada aditiva.
+
+### 4.4 Ícones e acessibilidade visual
+- **Sistema mínimo de ícones** com nomes estáveis para o redesign: flowmark, lote/grid, editor, códigos/tag, histórico/clock, pasta, caret, aviso, duplicar, excluir e fechar.
+- As demos antigas do App também passam a usar siglas funcionais nomeadas em mono (`GO`, `SR`, `CL`, `PV`, `NX`, `CF`, `SV`, `FC`, etc.) no lugar de glifos soltos.
+- Os blocos adicionados nesta rodada já exibem **foco visível** consistente com anel azul.
+- Componentes de erro/atenção/info/sucesso novos sempre carregam rótulo e/ou ícone junto do tom cromático.
+
+---
+
+## 5. Regras de uso
+- Se o componente for estrutural e provavelmente sobreviver ao redesign, ele merece catálogo.
+- Se o componente depender de uma interação específica que ainda pode mudar, ele não entra como contrato ainda.
+- Novas demos devem nascer com estados visíveis e nomes claros.
+- O HTML continua sendo o contrato; `MAPA-ELEMENTOS.md` descreve a ordem e os estados reais.
+
+---
+
+## 6. Fora do escopo por enquanto
+- Componentes muito presos ao fluxo atual do compositor.
+- Padrões visuais ainda não consolidados na proposta nova.
+- Detalhes operacionais de comportamento que não alterem o contrato visual.

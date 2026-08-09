@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowNC — Dossiê de Benchmark de Mercado</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#0f1115; --surface:#171a21; --card:#1d212b; --line:#2a2f3a;
+  --txt:#eef1f6; --txt2:#9aa6b8; --txt3:#6b7689;
+  --info-bg:#13314f; --info-tx:#5aa9ff; --info-ln:#2a5b91;
+  --ok-bg:#123524; --ok-tx:#4ed08a;
+  --warn-bg:#3a2a08; --warn-tx:#f0b24a;
+  --dang-bg:#3a1414; --dang-tx:#ff7b7b;
+  --neu-bg:#232833; --neu-tx:#9aa6b8;
+  --r-md:8px; --r-lg:12px;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#f4f6fa; --surface:#eef1f6; --card:#ffffff; --line:#dfe4ec;
+    --txt:#1a2533; --txt2:#4e6278; --txt3:#8fa5c2;
+    --info-bg:#e6f1fb; --info-tx:#185fa5; --info-ln:#85b7eb;
+    --ok-bg:#eaf5ea; --ok-tx:#2d6b2d;
+    --warn-bg:#fff8e1; --warn-tx:#a16207;
+    --dang-bg:#feeceb; --dang-tx:#d93025;
+    --neu-bg:#eef1f6; --neu-tx:#4e6278;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:32px 24px 64px}
+.brand{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.brand b{font-size:22px;font-weight:600}
+.brand b em{font-style:italic;color:#3b8af0}
+.brand span{font-size:13px;color:var(--txt3)}
+.sub{font-size:14px;color:var(--txt2);margin:0 0 24px}
+#nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.navb{font:inherit;font-size:13px;padding:8px 14px;border-radius:var(--r-md);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--txt);
+  border:.5px solid var(--line)}
+.navb i{font-size:16px}
+.navb[aria-pressed="true"]{background:var(--info-bg);color:var(--info-tx);border-color:var(--info-ln)}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lead{font-size:19px;font-weight:500;margin:0 0 14px}
+.big{font-size:18px;line-height:1.6;margin:0}
+.big em{font-style:italic;color:var(--txt2)}
+.note{background:var(--surface);border-radius:var(--r-md);padding:13px 15px;font-size:13px;line-height:1.6;color:var(--txt2)}
+.note i{color:var(--info-tx);margin-right:6px;vertical-align:-2px}
+.note em{font-style:italic;color:var(--txt)}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:.5px solid var(--line);border-radius:var(--r-lg);padding:13px 15px}
+.ch{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;gap:8px}
+.cs{font-size:13px;margin:8px 0 5px}
+.cp{font-size:12px;margin:0;color:var(--txt2);line-height:1.55}
+.pill{font-size:11px;padding:2px 9px;border-radius:var(--r-md);white-space:nowrap}
+.pill-g{background:var(--ok-bg);color:var(--ok-tx)}
+.pill-b{background:var(--info-bg);color:var(--info-tx)}
+.pill-r{background:var(--dang-bg);color:var(--dang-tx)}
+.pill-a{background:var(--warn-bg);color:var(--warn-tx)}
+.pill-n{background:var(--neu-bg);color:var(--neu-tx)}
+.mc{background:var(--surface);border-radius:var(--r-md);padding:15px}
+.ml{font-size:13px;color:var(--txt2)}
+.mv{font-size:25px;font-weight:600;margin:2px 0}
+.mh{font-size:12px;color:var(--txt3);line-height:1.45}
+.dif{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:.5px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-bottom:10px}
+.dn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--info-bg);color:var(--info-tx);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.dt{font-size:14px;font-weight:500;margin-bottom:3px}
+.dd{font-size:13px;color:var(--txt2);line-height:1.55}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.rn{font-size:13px;flex:0 0 230px}
+.bar{flex:1;height:8px;background:var(--surface);border-radius:4px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--info-tx)}
+.foot{margin-top:40px;padding-top:16px;border-top:.5px solid var(--line);font-size:12px;color:var(--txt3)}
+@media(max-width:560px){.rn{flex-basis:140px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b><em>Flow</em>NC</b><span>Dossiê de benchmark de mercado · jun/2026</span></div>
+  <p class="sub">Editores de G-code e utilitários CNC (software CAM excluído) · Brasil + EUA</p>
+
+  <div id="nav">
+    <button data-v="sint" class="navb" aria-pressed="true"><i class="ti ti-target"></i>Síntese</button>
+    <button data-v="dif" class="navb" aria-pressed="false"><i class="ti ti-arrows-split"></i>Diferenciação</button>
+    <button data-v="conc" class="navb" aria-pressed="false"><i class="ti ti-swords"></i>Concorrentes</button>
+    <button data-v="merc" class="navb" aria-pressed="false"><i class="ti ti-world"></i>Mercado</button>
+    <button data-v="canl" class="navb" aria-pressed="false"><i class="ti ti-speakerphone"></i>Canais</button>
+    <button data-v="oport" class="navb" aria-pressed="false"><i class="ti ti-bulb"></i>Oportunidades</button>
+  </div>
+
+  <div id="view-sint" class="view">
+    <div class="lead">O essencial em uma frase</div>
+    <p class="big">O mercado vende <em>editor profissional + simulação</em>, caro e arquivo-por-arquivo. <strong>Ninguém vende "edição em lote"</strong> — e ninguém fala com o dono da oficina. Aí está a brecha do FlowNC.</p>
+    <div class="grid g4" style="margin:22px 0">
+      <div class="mc"><div class="ml">A brecha</div><div class="mv">Lote</div><div class="mh">recurso que nenhum rival tem como núcleo</div></div>
+      <div class="mc"><div class="ml">O comprador</div><div class="mv">Gestor</div><div class="mh">tempo e erro evitado, não features</div></div>
+      <div class="mc"><div class="ml">O canal fácil</div><div class="mv">SEO PT-BR</div><div class="mh">concorrência de conteúdo fraca no BR</div></div>
+      <div class="mc"><div class="ml">O tamanho</div><div class="mv">Nicho</div><div class="mh">50–100 contas já validam</div></div>
+    </div>
+    <div class="note"><i class="ti ti-bolt"></i> Estratégia que cai do benchmark: produto barato e especialista em lote, copy para o gestor, distribuição por conteúdo PT-BR + grupos, e utilitários (calculadora de corte) como isca de marketing.</div>
+  </div>
+
+  <div id="view-dif" class="view" hidden>
+    <div class="lead">Como me diferenciar do CIMCO (e dos demais)</div>
+    <p style="font-size:14px;color:var(--txt2);margin:0 0 16px">O CIMCO Edit é forte, mas largo, caro e pensado para o programador. Não brigue no terreno dele — mude o terreno. Seis eixos:</p>
+    <div class="dif"><span class="dn">1</span><div><div class="dt">Lote como núcleo, não acessório</div><div class="dd">CIMCO edita um arquivo por vez. FlowNC nasce para aplicar a mesma troca em centenas de programas — a dor que nenhuma suíte resolve bem.</div></div></div>
+    <div class="dif"><span class="dn">2</span><div><div class="dt">Preço de entrada baixo</div><div class="dd">CIMCO/NCPlot são perpétuas de US$ 299–500 via revenda. Entre barato e self-service (Pix/Stripe) — remove o atrito de comprar.</div></div></div>
+    <div class="dif"><span class="dn">3</span><div><div class="dt">PT-BR de verdade + suporte local</div><div class="dd">Os líderes são English-first, vendidos por revenda. Fale a língua do chão de fábrica brasileiro e atenda direto.</div></div></div>
+    <div class="dif"><span class="dn">4</span><div><div class="dt">Copy para o gestor, não o programador</div><div class="dd">Todos dizem "profissional/confiável". Você diz: menos horas, menos refugo, menos prejuízo. Outro interlocutor, outra venda.</div></div></div>
+    <div class="dif"><span class="dn">5</span><div><div class="dt">Segurança visível: backup automático</div><div class="dd">Editar em massa assusta. Transforme o salvamento seguro com backup em argumento central — errar 100 arquivos é o medo do gestor.</div></div></div>
+    <div class="dif"><span class="dn">6</span><div><div class="dt">UI moderna e simples</div><div class="dd">As ferramentas do setor têm interfaces datadas. Aparência premium e curva de aprendizado curta são diferencial real aqui.</div></div></div>
+    <div class="note" style="margin-top:6px"><i class="ti ti-flag"></i> Frase-bandeira sugerida: <em>"O editor em lote que o seu CAM não tem — feito para a oficina, não para o manual."</em></div>
+  </div>
+
+  <div id="view-conc" class="view" hidden>
+    <div class="lead">Quem já está no jogo</div>
+    <div class="grid g2">
+      <div class="card"><div class="ch"><span>CIMCO Edit</span><span class="pill pill-g">líder</span></div><p class="cs">"Editor-of-choice for professional CNC programmers"</p><p class="cp">Editor + simulação 3D + DNC. Perpétua via revendas · trial 30d. Forte, largo, caro, English-first.</p></div>
+      <div class="card"><div class="ch"><span>NCPlot v3</span><span class="pill pill-b">US$ 299</span></div><p class="cs">Editor + backplot + macro B Fanuc</p><p class="cp">Perpétua. Foco no programador Fanuc. Sem lote, sem foco em gestão.</p></div>
+      <div class="card"><div class="ch"><span>G-Wizard Editor</span><span class="pill pill-r">descontinuado</span></div><p class="cs">Deixou órfão o nicho "leve e barato" nos EUA</p><p class="cp">Era assinatura barata — prova que o modelo existe e que há vácuo agora.</p></div>
+      <div class="card"><div class="ch"><span>CNC PAD</span><span class="pill pill-n">grátis</span></div><p class="cs">Editor PT-BR com highlight de sintaxe</p><p class="cp">Rival grátis mais perigoso no BR. Mas sem lote, sem backup, sem biblioteca.</p></div>
+      <div class="card"><div class="ch"><span>NC Corrector</span><span class="pill pill-n">grátis</span></div><p class="cs">Editor + visualizador básico</p><p class="cp">Leste europeu. Simples, sem ecossistema de venda.</p></div>
+      <div class="card"><div class="ch"><span>Editor secundário</span><span class="pill pill-a">embutido</span></div><p class="cs">CIMCO DNC-Max, Predator, dnc4u, Frame (BR)</p><p class="cp">Editar é feature de suítes de DNC/verificação. O "editor" sozinho vira acessório — defenda-se sendo especialista em lote.</p></div>
+    </div>
+  </div>
+
+  <div id="view-merc" class="view" hidden>
+    <div class="lead">Tamanho do mercado</div>
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="mc"><div class="ml">Ferramentarias BR</div><div class="mv">~5.500</div><div class="mh">3.500 cativas + 2.000 mercado (ABINFER)</div></div>
+      <div class="mc"><div class="ml">Machinists EUA</div><div class="mv">~300 mil</div><div class="mh">+55 mil tool &amp; die (BLS 2024)</div></div>
+      <div class="mc"><div class="ml">Joinville-SC</div><div class="mv">350</div><div class="mh">"cidade dos moldes" — cluster denso</div></div>
+      <div class="mc"><div class="ml">Penetração 1% BR</div><div class="mv">50–100</div><div class="mh">oficinas pagantes p/ validar</div></div>
+    </div>
+    <p style="font-size:14px;color:var(--txt2);margin:0">Negócio de nicho, não de escala. EUA é maior e mais maduro (idioma e cartão), mas o BR é defensável por idioma e proximidade. Comece pequeno: poucas dezenas de contas pagantes já provam a demanda e financiam o resto.</p>
+  </div>
+
+  <div id="view-canl" class="view" hidden>
+    <div class="lead">Como se vende neste mercado</div>
+    <div class="grid g2">
+      <div class="card"><div class="ch"><span>EUA</span><span class="pill pill-b">conteúdo</span></div><p class="cs">SEO + comunidade, quase sem mídia paga</p><p class="cp">Blog (CNCCookbook construiu o negócio assim), fóruns Practical Machinist e CNCzone, YouTube com demos.</p></div>
+      <div class="card"><div class="ch"><span>Brasil</span><span class="pill pill-a">revenda</span></div><p class="cs">Revendas técnicas + feiras + grupos</p><p class="cp">FIT, DNC Técnica, Infoaxis revendem CIMCO; portais (Usinagem Brasil), Intermach/ABINFER, Facebook/WhatsApp.</p></div>
+    </div>
+    <div class="note" style="margin-top:16px"><i class="ti ti-eye"></i> Brecha de mensagem: a copy do setor inteiro é "profissional/confiável/simulação". Ninguém fala de tempo, erro e prejuízo com o gestor. E o SEO PT-BR é fraco — barato de dominar com vídeos curtos de "editar 100 programas ao vivo".</div>
+  </div>
+
+  <div id="view-oport" class="view" hidden>
+    <div class="lead">Utilitários de alta procura (CAM excluído)</div>
+    <p style="font-size:14px;color:var(--txt2);margin:0 0 14px">O que o setor busca além do editor — base para features Pro e iscas de marketing.</p>
+    <div class="row"><span class="rn">Calculadora de corte (feeds &amp; speeds)</span><span class="bar"><span style="width:96%"></span></span><span class="pill pill-r">altíssima</span></div>
+    <div class="row"><span class="rn">Simulador / backplot de G-code</span><span class="bar"><span style="width:80%"></span></span><span class="pill pill-a">alta</span></div>
+    <div class="row"><span class="rn">Trigonometria de oficina</span><span class="bar"><span style="width:72%"></span></span><span class="pill pill-a">alta</span></div>
+    <div class="row"><span class="rn">Conversores (mm/pol, DXF→G-code)</span><span class="bar"><span style="width:50%"></span></span><span class="pill pill-n">média</span></div>
+    <div class="row"><span class="rn">Estimador de tempo de ciclo</span><span class="bar"><span style="width:48%"></span></span><span class="pill pill-n">média</span></div>
+    <div class="row"><span class="rn">Comparador de versões NC</span><span class="bar"><span style="width:46%"></span></span><span class="pill pill-n">média</span></div>
+    <div class="note" style="margin-top:16px"><i class="ti ti-route"></i> Jogada: calculadora de corte/trigonometria grátis em PT-BR como isca de SEO; comparador de versões e tempo de ciclo como features Pro (hoje só existem presas ao CIMCO).</div>
+  </div>
+
+  <div class="foot">Fontes: cimco.com · ncplot.com · cnccookbook.com · cnc-pad.com · bls.gov · ibisworld.com · abinfer.org.br · usinagem-brasil.com.br · fswizard.com · cncsourced.com. Estimativas BR de penetração a validar em campo. Detalhe e links em docs/BENCHMARK-MERCADO.md.</div>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  nav.addEventListener('click',function(e){
+    var b=e.target.closest('.navb'); if(!b)return;
+    nav.querySelectorAll('.navb').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.view').forEach(function(v){v.hidden=true});
+    document.getElementById('view-'+b.dataset.v).hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
