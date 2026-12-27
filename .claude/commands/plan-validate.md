@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "Plano: Validar"
 description: "Refinamento do PLAN.md — Etapa 5/5: revisão final. Quando terminar, o plano está pronto para execução por qualquer agente."
 ---

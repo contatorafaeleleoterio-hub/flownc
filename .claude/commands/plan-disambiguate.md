@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "Plano: Desambiguar"
 description: "Refinamento do PLAN.md — Etapa 2/5: remove ambiguidades e deixa cada passo claro o suficiente para qualquer agente executar."
 ---

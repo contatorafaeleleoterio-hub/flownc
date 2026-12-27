@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "OPSX: Explorar"
 description: "Quer pensar antes de decidir? Use aqui para explorar ideias e investigar o código sem implementar nada."
 category: Workflow

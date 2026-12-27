@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: openspec-apply-change
 description: Implementa tarefas de uma mudança OpenSpec. Use para começar, continuar ou avançar na implementação.
 license: MIT

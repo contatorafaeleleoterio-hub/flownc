@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: openspec-explore
 description: Modo exploração — parceiro de raciocínio para explorar ideias, investigar problemas e clarificar requisitos antes ou durante uma mudança.
 license: MIT

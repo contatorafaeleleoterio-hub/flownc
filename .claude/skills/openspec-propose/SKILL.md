@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: openspec-propose
 description: Propõe uma nova mudança com todos os artefatos gerados em um passo. Descreva o que quer construir e receba proposta, design e tarefas prontos para implementação.
 license: MIT

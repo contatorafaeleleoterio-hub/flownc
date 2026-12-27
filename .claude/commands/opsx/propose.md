@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "OPSX: Propor"
 description: "Tem algo novo (mockup aprovado, ideia, feature)? Use aqui — descreva o que quer construir e receba proposta + design + lista de tarefas pronta para implementar."
 category: Workflow

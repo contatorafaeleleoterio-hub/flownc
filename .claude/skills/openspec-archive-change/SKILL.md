@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: openspec-archive-change
 description: Arquiva uma mudança concluída. Use após terminar a implementação para fechar o ciclo.
 license: MIT

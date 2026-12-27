@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "OPSX: Aplicar"
 description: "Já tem uma mudança proposta? Use aqui para executar as tarefas uma por uma até terminar."
 category: Workflow

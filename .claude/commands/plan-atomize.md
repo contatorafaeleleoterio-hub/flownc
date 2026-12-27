@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "Plano: Atomizar"
 description: "Refinamento do PLAN.md — Etapa 3/5: quebra cada etapa em uma ação só com critério de conclusão mensurável."
 ---
